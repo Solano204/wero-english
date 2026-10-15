@@ -53,7 +53,12 @@ abajo es lo que el código dice que puede crecer o romperse, en orden de graveda
 
 ### Media
 
-5. **Efectos de sonido: un player nativo por combinación, no por archivo** (`services/audio/efectos.ts`). La llave es
+5. ~~**Efectos de sonido: un player nativo por combinación, no por archivo**~~ — **RESUELTO en 1.3.2**: el pool fijo
+   de `services/audio/pool.ts` (1 de voz + 4 de efectos, 5 en total) sustituyó todo esto, y la causa de fondo era
+   peor de lo que decía este punto: `remove()` de expo-audio no libera el player nativo. Ver
+   `docs/AUDIO_DIAGNOSTICO.md`. El diagnóstico original, como quedó escrito:
+
+   **Un player nativo por combinación, no por archivo** (`services/audio/efectos.ts`). La llave es
    `paquete:clave:escalón:variante`: `success` tiene 15 combinaciones, así que en el paquete por defecto (8 archivos)
    pueden vivir **hasta 28 players**, 15 de ellos con el mismo `success.wav`, y nunca se liberan (los juegos no llaman
    a `liberarEfectos`). Hoy, en total, pueden vivir **30 players** (1 de frase + 28 de efectos + 1 de música; 31 durante

@@ -52,7 +52,7 @@ export function BootScreen() {
         marcar('catalogo');
         // El modo de audio y el canal de notificaciones no hacen falta para ver Practicar: corren después de que
         // es interactivo. El primer play() de una frase prepara el audio por su cuenta si todavía no está.
-        trasArranque(() => audio.initAudio());
+        trasArranque(() => audio.asegurarAudioListo('arranque'));
         trasArranque(() => notifications.setupChannel());
 
         setStep('Casi listo');

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wero",
     "slug": "wero",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "icon": "./assets/icon.png",
     "orientation": "portrait",
     "scheme": "wero",
@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "app.wero.mobile",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1F5BFF"

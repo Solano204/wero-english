@@ -1,28 +1,31 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
-import { estados, marcar, soltar, suena, vigilar } from './estadoReproductor';
+import * as pool from './pool';
+import { fallo } from './registro';
+import { asegurarAudioListo } from './sesion';
+import { TOPE_NATIVO_MS, conTope } from './tipos';
 import { PAQUETES, type SfxKey, type SfxPackId } from './paquetesSfx';
 
 /* ---------- efectos cortos ----------
-   Canal separado del player de frases: uno reproduce catálogo (rutas
-   variables, se resuelven con media.resolve), el otro sonidos fijos
-   empaquetados. Mezclarlos en el mismo player forzaría un resolve()
-   innecesario cada vez que pasa algo en un juego.
+   Canal separado de la voz: uno reproduce catálogo (rutas variables, se resuelven con media.resolve), el
+   otro sonidos fijos empaquetados.
 
-   Conjunto fijo de players, reutilizados: hasta POR_ARCHIVO por archivo
-   de sonido (así dos efectos seguidos se enciman como antes, en vez de
-   cortarse) y nunca más de MAX_SFX_VIVOS en total; pasado el tope se
-   suelta el que lleva más tiempo callado. Nunca uno por toque. */
+   CUATRO ranuras, ni una más, creadas la primera vez que de verdad suena un efecto y reutilizadas toda la
+   sesión (ver pool.ts). Cada efecto toma la ranura que ya trae su archivo cargado y solo rebobina; si no
+   hay, le cambia el archivo a una ranura callada con `replace()`. Antes se creaba un player por archivo
+   del paquete y se «quitaban» con remove(), que en expo-audio 57 NO libera nada en nativo: esos players
+   huérfanos son la mitad de la falla de 1.3.1. */
 
 let paqueteActivo: SfxPackId = 'D';
+
 /** Solo __DEV__: el Muestrario de sonidos la usa para probar un paquete sin reiniciar la app. */
 export function setPaqueteSfx(id: SfxPackId): void {
   if (paqueteActivo === id) return;
   paqueteActivo = id;
-  // Los players ya creados apuntan a los archivos del paquete anterior: se sueltan para que el
-  // próximo playSfx() los cree de nuevo con la fuente correcta.
-  liberarEfectos();
+  // Las ranuras traen cargado un archivo del paquete anterior: basta con olvidar qué tenían para que el
+  // próximo efecto les haga `replace()`. Nada que liberar: el pool es el mismo.
+  pool.olvidarFuentesSfx();
 }
+
 export function paqueteSfxActual(): SfxPackId {
   return paqueteActivo;
 }
@@ -30,7 +33,12 @@ export function paqueteSfxActual(): SfxPackId {
 /** Solo __DEV__: dónde el Muestrario de sonidos guarda qué paquete se probó por última vez. */
 const CLAVE_PAQUETE_DEV = 'wero:dev:paquete_sfx';
 
-export async function cargaPaqueteDevGuardado(): Promise<void> {
+let paqueteDevCargado = false;
+
+/** Se lee una sola vez, la primera vez que suena un efecto (en release no hace nada). */
+async function cargaPaqueteDevGuardado(): Promise<void> {
+  if (paqueteDevCargado) return;
+  paqueteDevCargado = true;
   if (!__DEV__) return;
   try {
     const guardado = await AsyncStorage.getItem(CLAVE_PAQUETE_DEV);
@@ -40,7 +48,7 @@ export async function cargaPaqueteDevGuardado(): Promise<void> {
   }
 }
 
-/** La usa el Muestrario al tocar "Usar este paquete": lo aplica ya mismo y lo deja guardado para el próximo arranque. */
+/** La usa el Muestrario al tocar «Usar este paquete»: lo aplica ya y lo deja guardado para el próximo arranque. */
 export async function guardaPaqueteDevPreferido(id: SfxPackId): Promise<void> {
   setPaqueteSfx(id);
   if (!__DEV__) return;
@@ -62,7 +70,7 @@ export function reiniciaRacha(): void {
   escalonRacha = 1;
 }
 
-/** Una variante 0-2 distinta de la última usada para esa clave (si solo hay una, la repite: no hay de otra). */
+/** Una variante 0-2 distinta de la última usada para esa clave (si solo hay una, la repite). */
 function variante(key: SfxKey, total: number): number {
   if (total <= 1) return 0;
   const anterior = ultimaVariante.get(key) ?? -1;
@@ -72,177 +80,121 @@ function variante(key: SfxKey, total: number): number {
   return v;
 }
 
-/** Ajuste de tono ±2 % por variante: mismo `setPlaybackRate` que ya usa la voz, pero SIN
- * corrección de tono ('high' es lo que la voz sí necesita para "Lento"): aquí queremos que el
- * tono se mueva un poco con la velocidad, es justo el detune que pide el diseño. */
+/**
+ * Ajuste de tono ±2 % por variante: el mismo `setPlaybackRate` que usa la voz pero SIN corrección de
+ * tono, que es justo el detune que pide el diseño.
+ */
 const DETUNE_MAX = 0.02;
 export function tasaDetune(): number {
   return 1 + (Math.random() * 2 - 1) * DETUNE_MAX;
 }
 
-function fuenteSfx(key: SfxKey): { modulo: number } {
+function moduloDe(key: SfxKey): number {
   const f = PAQUETES[paqueteActivo];
   if (key === 'success') {
     // Este acierto usa el escalón actual; el SIGUIENTE acierto seguido sube uno (tope en el 5.º).
     const escalon = escalonRacha;
     escalonRacha = Math.min(MAX_ESCALON_RACHA, escalonRacha + 1);
-    const v = variante('success', 3);
-    return { modulo: f.success[escalon - 1]![v]! };
+    return f.success[escalon - 1]![variante('success', 3)]!;
   }
   if (key === 'fail' || key === 'tap' || key === 'match') {
-    // Reiniciar aquí (no solo en playFail()) porque playRoundResult()/playRoundResultBilingue()
-    // llaman playSfx('fail') directo, sin pasar por playFail().
+    // Reiniciar aquí (no solo en playFail()) porque playRoundResult()/playRoundResultBilingue() llaman
+    // playSfx('fail') directo, sin pasar por playFail().
     if (key === 'fail') reiniciaRacha();
     const lista = f[key];
-    const v = variante(key, lista.length);
-    return { modulo: lista[v]! };
+    return lista[variante(key, lista.length)]!;
   }
-  return { modulo: f[key] as number };
+  return f[key] as number;
 }
 
-/**
- * Players por archivo del paquete activo (`paquete:módulo`). Antes la llave era la combinación clave·escalón·variante:
- * los 15 escalones y variantes de `success` apuntan al mismo archivo en el paquete por defecto, y podían vivir 15
- * players con el mismo sonido (28 en total, para siempre).
- */
-const sfxPlayers = new Map<string, AudioPlayer[]>();
-/** Players del mismo archivo a la vez: el segundo deja que dos efectos seguidos se enciman. */
-const POR_ARCHIVO = 2;
-/** Tope de players de efectos vivos. Con el de frase y el de música: máximo 18 en la app (19 durante el fundido de la música). */
-export const MAX_SFX_VIVOS = 16;
-
-function todosLosSfx(): AudioPlayer[] {
-  return [...sfxPlayers.values()].flat();
-}
-
-function quitar(p: AudioPlayer): void {
-  soltar(p);
-  try {
-    p.remove();
-  } catch {
-    /* sin consecuencia */
-  }
-  sfxTocadoEn.delete(p);
-  for (const [clave, player] of ultimoPlayerPorClave) if (player === p) ultimoPlayerPorClave.delete(clave);
-}
-
-/** Pasado el tope, suelta el player callado que lleva más tiempo sin sonar. */
-function hacerLugar(): void {
-  if (todosLosSfx().length < MAX_SFX_VIVOS) return;
-  let viejo: { llave: string; p: AudioPlayer; t: number } | null = null;
-  for (const [llave, lista] of sfxPlayers) {
-    for (const p of lista) {
-      if (suena(p) || estados.get(p)?.arrancando) continue;
-      const t = sfxTocadoEn.get(p) ?? 0;
-      if (!viejo || t < viejo.t) viejo = { llave, p, t };
-    }
-  }
-  if (!viejo) return;
-  quitar(viejo.p);
-  const resto = (sfxPlayers.get(viejo.llave) ?? []).filter((p) => p !== viejo.p);
-  if (resto.length) sfxPlayers.set(viejo.llave, resto);
-  else sfxPlayers.delete(viejo.llave);
-}
 const sfxUltimaVez = new Map<SfxKey, number>();
 
 /** Toques rápidos no saturan: por debajo de esto, el toque se ignora. */
 const SFX_THROTTLE_MS = 60;
 
-/** Interruptor de "sonidos de feedback" en ajustes. */
+/** Interruptor de «sonidos de feedback» en ajustes. */
 export function setSfxEnabled(v: boolean): void {
   sfxEnabled = v;
-}
-
-function sfxPlayerPara(modulo: number): AudioPlayer {
-  const llave = `${paqueteActivo}:${modulo}`;
-  const lista = sfxPlayers.get(llave) ?? [];
-  // Uno callado del mismo archivo; si todos suenan y cabe otro, se crea; si no, el que sonó hace más tiempo.
-  const libre = lista.find((p) => !suena(p) && !estados.get(p)?.arrancando);
-  if (libre) return libre;
-  if (lista.length < POR_ARCHIVO) {
-    hacerLugar();
-    const p = createAudioPlayer(modulo);
-    vigilar(p);
-    sfxPlayers.set(llave, [...lista, p]);
-    return p;
-  }
-  return lista.reduce((a, b) => ((sfxTocadoEn.get(a) ?? 0) <= (sfxTocadoEn.get(b) ?? 0) ? a : b));
-}
-
-/** Cuándo se le dio play() por última vez a cada player de efecto: stop() solo pausa los que pueden estar sonando. */
-const sfxTocadoEn = new Map<AudioPlayer, number>();
-/** Un efecto dura menos que esto; pasado este rato ya no hace falta pausarlo. */
-const SFX_VIVO_MS = 3000;
-
-/** El player que de verdad sonó la última vez para cada clave: lo que `esperarSfx` mira (con variantes, no siempre es el mismo objeto `AudioPlayer`). */
-const ultimoPlayerPorClave = new Map<SfxKey, AudioPlayer>();
-
-/** Lo que tarda como mucho un efecto en pasar de play() a sonando. */
-const SFX_ARRANQUE_MS = 400;
-
-/**
- * Se resuelve cuando ese efecto termina, o de inmediato si no sonó. Mira
- * el estado que avisa el player, nunca `.playing` (que bloquea a JS), y
- * nunca pasa de `timeoutMs`.
- */
-export async function esperarSfx(key: SfxKey, timeoutMs = 2000): Promise<void> {
-  const inicio = Date.now();
-  const p = ultimoPlayerPorClave.get(key);
-  if (!p) return;
-  // Justo después de play() el aviso de "sonando" tarda un instante:
-  // sin esta espera corta se creería que ya terminó cuando apenas empieza.
-  while (estados.get(p)?.arrancando && Date.now() - inicio < SFX_ARRANQUE_MS) {
-    await new Promise((r) => setTimeout(r, 30));
-  }
-  while (suena(p) && Date.now() - inicio < timeoutMs) {
-    await new Promise((r) => setTimeout(r, 40));
-  }
 }
 
 /** Sonidos apagados en Ajustes, o el mismo efecto hace menos de SFX_THROTTLE_MS: este toque no suena. */
 export function efectoPermitido(key: SfxKey): boolean {
   if (!sfxEnabled) return false;
-
   const ahora = Date.now();
   if (ahora - (sfxUltimaVez.get(key) ?? 0) < SFX_THROTTLE_MS) return false;
   sfxUltimaVez.set(key, ahora);
   return true;
 }
 
-/** El player del efecto (variante y escalón de la racha incluidos), listo para rebobinar y sonar. */
-export function prepararEfecto(key: SfxKey): AudioPlayer {
-  const { modulo } = fuenteSfx(key);
-  const p = sfxPlayerPara(modulo);
-  ultimoPlayerPorClave.set(key, p);
-  return p;
-}
+/** La ranura en la que de verdad sonó cada clave: lo que `esperarSfx` mira. */
+const ultimaRanuraPorClave = new Map<SfxKey, pool.Ranura>();
 
-export function marcarEfectoTocado(p: AudioPlayer): void {
-  sfxTocadoEn.set(p, Date.now());
-}
+/** Lo que tarda como mucho un efecto en pasar de play() a sonando. */
+const SFX_ARRANQUE_MS = 400;
 
 /**
- * Pausa los efectos que pueden estar sonando. Solo esos: cada pause() es una llamada síncrona al hilo
- * de UI, y pausar una docena de players callados en cada toque no sirve de nada.
+ * Reproduce un efecto. Nunca crea más de las 4 ranuras del pool y NO toca la voz: un efecto se mezcla con
+ * lo que esté diciendo la app en vez de cortarlo (el foco de audio en expo-audio es uno para todo el
+ * módulo, así que no se lo quitan entre ellos).
  */
-export function pausarEfectosVivos(): void {
-  const ahora = Date.now();
-  for (const p of todosLosSfx()) {
-    if (!suena(p) && ahora - (sfxTocadoEn.get(p) ?? 0) > SFX_VIVO_MS) continue;
-    try {
-      p.pause();
-    } catch {
-      /* sin consecuencia */
-    }
-    marcar(p, { playing: false, arrancando: false });
+export async function tocarEfecto(key: SfxKey): Promise<void> {
+  if (!efectoPermitido(key)) return;
+  try {
+    await cargaPaqueteDevGuardado();
+    await conTope(asegurarAudioListo(), TOPE_NATIVO_MS, undefined);
+
+    const modulo = moduloDe(key);
+    const r = pool.sfxPara(modulo);
+    const p = pool.asegurar(r, modulo);
+    ultimaRanuraPorClave.set(key, r);
+
+    // Rebobinar: con tope, porque un seekTo nativo que no vuelve dejaría el efecto mudo para siempre.
+    await conTope(p.seekTo(0), TOPE_NATIVO_MS, undefined);
+    pool.marcar(r, { playing: false, currentTime: 0, arrancando: false });
+    // Sin corrección de tono: aquí SÍ se quiere que el tono se mueva con la velocidad (el detune).
+    pool.prepararParaSonar(r, tasaDetune(), false);
+    p.play();
+    pool.marcar(r, { arrancando: true });
+    pool.marcarTocada(r);
+  } catch (err) {
+    fallo(`sfx:${key}`, String(err));
+    if (__DEV__) console.warn('[audio] no se pudo reproducir el efecto', key, err);
   }
 }
 
-/** Suelta todos los players de efectos (al salir de la sesión de estudio). */
-export function liberarEfectos(): void {
-  for (const p of todosLosSfx()) quitar(p);
-  sfxPlayers.clear();
-  sfxTocadoEn.clear();
-  ultimoPlayerPorClave.clear();
+/**
+ * Se resuelve cuando ese efecto termina, o de inmediato si no sonó. Mira el estado que avisa el player,
+ * nunca `.playing` (que bloquea a JS), y nunca pasa de `timeoutMs`.
+ */
+export async function esperarSfx(key: SfxKey, timeoutMs = 2000): Promise<void> {
+  const inicio = Date.now();
+  const r = ultimaRanuraPorClave.get(key);
+  if (!r) return;
+  // Justo después de play() el aviso de «sonando» tarda un instante: sin esta espera corta se creería que
+  // ya terminó cuando apenas empieza.
+  while (r.arrancando && Date.now() - inicio < SFX_ARRANQUE_MS) {
+    await new Promise((res) => setTimeout(res, 30));
+  }
+  while (pool.suena(r) && Date.now() - inicio < timeoutMs) {
+    await new Promise((res) => setTimeout(res, 40));
+  }
 }
 
+/** Pausa los efectos que pueden estar sonando, sin liberar nada: el pool sigue vivo. */
+export function pausarEfectosVivos(): void {
+  for (const r of pool.ranuras()) {
+    if (r.nombre === 'voz') continue;
+    if (!r.player || (!pool.suena(r) && !r.arrancando)) continue;
+    try {
+      r.player.pause();
+    } catch {
+      /* sin consecuencia */
+    }
+    pool.marcar(r, { playing: false, arrancando: false });
+  }
+}
+
+/** Al liberar el pool hay que olvidar en qué ranura sonó cada clave. */
+export function olvidarRanuras(): void {
+  ultimaRanuraPorClave.clear();
+}

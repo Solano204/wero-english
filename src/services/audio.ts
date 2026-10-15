@@ -1,107 +1,70 @@
 import * as media from './media';
-import { marcar, soltar } from '@/services/audio/estadoReproductor';
+import * as pool from '@/services/audio/pool';
 import type { SfxKey } from '@/services/audio/paquetesSfx';
 import {
-  efectoPermitido,
   esperarSfx,
-  liberarEfectos,
-  marcarEfectoTocado,
+  olvidarRanuras,
   pausarEfectosVivos,
-  prepararEfecto,
   reiniciaRacha,
-  tasaDetune,
+  tocarEfecto,
 } from '@/services/audio/efectos';
-import { TOPE_NATIVO_MS, conTope, frase, initAudio } from '@/services/audio/estado';
-import { play, playAndWait } from '@/services/audio/reproductor';
+import { cancelar, generacionActual, olvidarRuta, play, playAndWait } from '@/services/audio/reproductor';
 
 /**
- * Reproductor de audio.
+ * Reproductor de audio: la única puerta al audio de Wero.
  *
- * Un solo player reutilizado en vez de uno por sonido. Crear un player
- * por reproducción filtra memoria nativa y en una sesión de 60 tarjetas
- * con dos toques cada una la app se pone a tirones.
+ * Ninguna pantalla, componente ni hook crea players: aquí se pide reproducir, reproducir lento, un efecto
+ * o detener, y el pool de `audio/pool.ts` es el dueño de los (como mucho 5) players nativos de la sesión.
+ * `npm run check:audio` falla si alguien se salta esta puerta.
  */
-
-async function playSfx(key: SfxKey): Promise<void> {
-  if (!efectoPermitido(key)) return;
-
-  try {
-    await conTope(initAudio(), TOPE_NATIVO_MS, undefined);
-
-    // Nunca encimado con la frase: el efecto la corta, no suena junto a ella.
-    stop();
-
-    const p = prepararEfecto(key);
-    try {
-      await conTope(p.seekTo(0), TOPE_NATIVO_MS, undefined);
-    } catch {
-      // Si no puede rebobinar, suena desde donde iba.
-    }
-    marcar(p, { playing: false, currentTime: 0, arrancando: false });
-    try {
-      // Sin 'high': a diferencia de la voz, aquí SÍ se quiere que el tono
-      // se mueva un poco con la velocidad (es el detune de ±2 %).
-      p.setPlaybackRate(tasaDetune());
-    } catch {
-      // Si el dispositivo no lo permite, suena a tono fijo: solo varían timbre/nota.
-    }
-    p.play();
-    marcar(p, { arrancando: true });
-    marcarEfectoTocado(p);
-  } catch (err) {
-    if (__DEV__) console.warn('[audio] no se pudo reproducir el efecto', key, err);
-  }
-}
 
 /** Efecto corto al acertar. */
 export function playSuccess(): Promise<void> {
-  return playSfx('success');
+  return tocarEfecto('success');
 }
 
 /** Efecto corto y suave al fallar. Nunca debe sonar a regaño. */
 export function playFail(): Promise<void> {
-  return playSfx('fail');
+  return tocarEfecto('fail');
 }
 
 /** Toque muy corto y discreto: fichas, letras, cartas. */
 export function playTap(): Promise<void> {
-  return playSfx('tap');
+  return tocarEfecto('tap');
 }
 
-/** Pareja encontrada: un "pop" satisfactorio (Pares, Dulces). */
+/** Pareja encontrada: un «pop» satisfactorio (Pares, Dulces). */
 export function playMatch(): Promise<void> {
-  return playSfx('match');
+  return tocarEfecto('match');
 }
 
 /** Racha/combo: algo se está acumulando. */
 export function playCombo(): Promise<void> {
-  return playSfx('combo');
+  return tocarEfecto('combo');
 }
 
 /** La fanfarria grande, para GameEndScreen cuando el resultado es bueno. */
 export function playNivelCompleto(): Promise<void> {
-  return playSfx('nivelCompleto');
+  return tocarEfecto('nivelCompleto');
 }
 
 /** Una pieza/carta aterriza, en Caída. */
 export function playCaidaPieza(): Promise<void> {
-  return playSfx('caidaPieza');
+  return tocarEfecto('caidaPieza');
 }
 
 /** Empujoncito al usar una pista de letra (Colmena y similares). */
 export function playPista(): Promise<void> {
-  return playSfx('pista');
+  return tocarEfecto('pista');
 }
 
 /**
- * Secuencia de fin de ronda en los juegos: primero el efecto de
- * acierto/fallo y, cuando termina, la frase correcta en inglés a
- * velocidad normal (si autoAudio está activo).
+ * Secuencia de fin de ronda en los juegos: primero el efecto de acierto/fallo y, cuando termina, la frase
+ * correcta en inglés a velocidad normal (si autoAudio está activo).
  *
- * Se puede cancelar en cualquier punto llamando a stop(): el id que
- * playSfx() ya fijó (stop() corre dentro de ella) queda viejo y la voz
- * nunca llega a sonar. Así "avanzar de ronda" cancela SFX y voz con el
- * mismo mecanismo que ya cancela un salto en la sesión de estudio.
+ * El corte de la voz se hace aquí a mano (los efectos ya no la cortan solos): el resultado de la ronda
+ * manda sobre lo que estuviera sonando. Se puede cancelar en cualquier punto con stop(): el token queda
+ * viejo y la voz nunca llega a sonar.
  */
 export async function playRoundResult(
   correct: boolean,
@@ -109,22 +72,21 @@ export async function playRoundResult(
   autoAudio: boolean
 ): Promise<void> {
   const key: SfxKey = correct ? 'success' : 'fail';
-  await playSfx(key);
-  const miId = frase.reproduccionId;
+  cancelar();
+  await tocarEfecto(key);
+  const miId = generacionActual();
   await esperarSfx(key);
-  if (!autoAudio || miId !== frase.reproduccionId) return;
+  if (!autoAudio || miId !== generacionActual()) return;
   await play(phrasePath);
 }
 
 /**
- * Igual que playRoundResult, pero SIEMPRE reproduce la frase completa en
- * inglés y luego en español al terminar el efecto, sin mirar "Audio
- * automático": para Colmena, donde oír cómo se dice correctamente
+ * Igual que playRoundResult, pero SIEMPRE reproduce la frase completa en inglés y luego en español al
+ * terminar el efecto, sin mirar «Audio automático»: para Colmena, donde oír cómo se dice correctamente
  * importa tanto si acertaste la ronda como si no.
  *
- * Si algo corta la reproducción entre el SFX y el inglés, o entre el
- * inglés y el español (avanzar de ronda, salir), no sigue: nunca deja
- * sonando la voz de una ronda que el usuario ya dejó atrás.
+ * Si algo corta la reproducción entre el efecto y el inglés, o entre el inglés y el español (avanzar de
+ * ronda, salir), no sigue: nunca deja sonando la voz de una ronda que el usuario ya dejó atrás.
  */
 export async function playRoundResultBilingue(
   correct: boolean,
@@ -132,15 +94,16 @@ export async function playRoundResultBilingue(
   phraseEs: string | null
 ): Promise<void> {
   const key: SfxKey = correct ? 'success' : 'fail';
-  await playSfx(key);
-  const miId = frase.reproduccionId;
+  cancelar();
+  await tocarEfecto(key);
+  const miId = generacionActual();
   await esperarSfx(key);
-  if (miId !== frase.reproduccionId) return;
+  if (miId !== generacionActual()) return;
 
   if (phraseEn) {
-    const antes = frase.reproduccionId;
+    const antes = generacionActual();
     const sonó = await playAndWait(phraseEn);
-    if (!sonó || frase.reproduccionId !== antes + 1) return;
+    if (!sonó || generacionActual() !== antes + 1) return;
   }
   if (phraseEs) {
     await playAndWait(phraseEs);
@@ -148,10 +111,9 @@ export async function playRoundResultBilingue(
 }
 
 /**
- * Reproductores que viven fuera de este archivo (hoy, el capítulo de
- * Lecturas) y necesitan enterarse de un corte total. Cada uno se registra
- * con su propia función de corte al montar y se quita al desmontar;
- * detenerTodo() las llama todas. audio.ts no necesita saber qué son.
+ * Reproductores que viven fuera de este archivo (hoy, el capítulo de Lecturas y el reconocedor de voz) y
+ * necesitan enterarse de un corte total. Cada uno se registra con su propia función de corte al montar y
+ * se quita al desmontar; detenerTodo() las llama todas.
  */
 const otrosReproductores = new Set<() => void>();
 
@@ -161,9 +123,8 @@ export function registrarCorte(cortar: () => void): () => void {
 }
 
 /**
- * El corte total: frase, SFX, cualquier secuencia en curso (playSequence y
- * sleep ya revisan reproduccionId, así que no esperan su duración completa)
- * y todo lo que se haya registrado aparte con registrarCorte().
+ * El corte total: voz, efectos, cualquier secuencia en curso (playSequence y sleep ya revisan la
+ * generación, así que no esperan su duración completa) y todo lo registrado con registrarCorte().
  */
 export function detenerTodo(): void {
   stop();
@@ -176,56 +137,35 @@ export function detenerTodo(): void {
   }
 }
 
+/**
+ * Detiene el sonido. NO destruye el pool: una pantalla al salir calla lo que suena y deja los players
+ * listos para la siguiente. Recrear el pool por pantalla era volver a crear players sin parar.
+ */
 export function stop(): void {
-  // Invalida cualquier reproducción de frase en camino (en la cola o a
-  // medio resolver): al llegar a su turno se va a encontrar con un id
-  // viejo y va a abortar sin tocar el player.
-  frase.reproduccionId++;
-  try {
-    frase.player?.pause();
-  } catch {
-    /* sin consecuencia */
-  }
-  if (frase.player) marcar(frase.player, { playing: false, arrancando: false });
-  // También corta los efectos: "avanzar" o salir de pantalla no debe
-  // dejar un SFX terminando de sonar de fondo (solo los que pueden estar sonando).
+  cancelar();
   pausarEfectosVivos();
 }
 
-/** Libera el player nativo. Se llama al salir de la sesión de estudio: la próxima empieza con la racha en 1. */
+/**
+ * Libera los players nativos de verdad (remove + release). Solo al cerrar sesión o al borrar los datos:
+ * con el pool fijo ya no hace falta liberar al salir de una sesión de estudio.
+ */
 export function releaseAudio(): void {
   reiniciaRacha();
-  frase.reproduccionId++;
-  try {
-    frase.player?.pause();
-  } catch {
-    /* sin consecuencia */
-  }
-  if (frase.player) soltar(frase.player);
-  try {
-    frase.player?.remove();
-  } catch {
-    /* sin consecuencia */
-  }
-  liberarEfectos();
-  frase.player = null;
-  frase.currentPath = null;
-  frase.fuente = null;
+  cancelar();
+  pool.liberarTodas();
+  olvidarRuta();
+  olvidarRanuras();
   media.invalidate();
 }
 
 /**
- * Reproduce una secuencia con pausas. Lo usa el Modo Oído (P-09):
- * inglés, pausa, español, pausa.
+ * Reproduce una secuencia con pausas. Lo usa el Modo Oído (P-09): inglés, pausa, español, pausa.
  *
- * Cada paso espera a que su audio TERMINE de sonar (playAndWait) antes
- * de arrancar su pausa: la pausa empieza cuando termina el audio,
- * nunca antes. Sin esto, una frase más larga que su pausa quedaba
- * cortada por la siguiente.
+ * Cada paso espera a que su audio TERMINE de sonar (playAndWait) antes de arrancar su pausa. Sin esto,
+ * una frase más larga que su pausa quedaba cortada por la siguiente.
  *
- * `onStep`, si viene, se llama justo antes de reproducir cada paso con
- * su índice — lo usa P-09 para mostrar "Repetición X/3" y resaltar el
- * idioma que suena.
+ * `onStep`, si viene, se llama justo antes de reproducir cada paso con su índice.
  */
 export async function playSequence(
   steps: { path: string | null; pauseMs: number }[],
@@ -236,49 +176,49 @@ export async function playSequence(
     if (!shouldContinue()) return;
     onStep?.(i);
     const sonó = await playAndWait(steps[i]!.path);
-    // stop()/detenerTodo() ya cortó el player mientras sonaba este paso:
-    // no sigas a la pausa ni al siguiente paso.
+    // stop()/detenerTodo() ya cortó la voz mientras sonaba este paso: no sigas a la pausa.
     if (!shouldContinue() || !sonó) return;
-    const generacionPaso = frase.reproduccionId;
+    const generacionPaso = generacionActual();
     await sleep(steps[i]!.pauseMs, shouldContinue);
-    // La pausa terminó por su cuenta, pero algo cortó el audio mientras
-    // esperaba (reproduccionId cambió): no avances al siguiente paso.
-    if (!shouldContinue() || frase.reproduccionId !== generacionPaso) return;
+    // La pausa terminó por su cuenta, pero algo cortó el audio mientras esperaba.
+    if (!shouldContinue() || generacionActual() !== generacionPaso) return;
   }
 }
 
 /**
- * Espera `ms`, o menos si `shouldContinue()` se apaga o si algo más tocó el
- * audio mientras tanto (reproduccionId cambió). Así una pausa entre pasos de
- * playSequence no se queda esperando su duración completa después de un
- * detenerTodo() que la pantalla que llamó a playSequence todavía no reflejó
- * en su propio shouldContinue (por ejemplo, el corte global de App.tsx).
+ * Espera `ms`, o menos si `shouldContinue()` se apaga o si algo más tocó el audio mientras tanto. Así una
+ * pausa entre pasos no se queda esperando su duración completa después de un detenerTodo() que la
+ * pantalla todavía no reflejó en su propio shouldContinue.
  */
 function sleep(ms: number, shouldContinue: () => boolean): Promise<void> {
-  const miGeneracion = frase.reproduccionId;
+  const miGeneracion = generacionActual();
   return new Promise((resolve) => {
     const step = 100;
     let waited = 0;
     const tick = setInterval(() => {
       waited += step;
-      if (waited >= ms || !shouldContinue() || frase.reproduccionId !== miGeneracion) {
+      if (waited >= ms || !shouldContinue() || generacionActual() !== miGeneracion) {
         clearInterval(tick);
         resolve();
       }
     }, step);
   });
 }
-export type { SfxPackId } from '@/services/audio/paquetesSfx';
+
+export type { SfxPackId, SfxKey } from '@/services/audio/paquetesSfx';
 export {
+  esperarSfx,
   guardaPaqueteDevPreferido,
   paqueteSfxActual,
   reiniciaRacha,
   setPaqueteSfx,
   setSfxEnabled,
+  tocarEfecto,
 } from '@/services/audio/efectos';
-export { initAudio } from '@/services/audio/estado';
+export { asegurarAudioListo, audioListo, conMicrofono } from '@/services/audio/sesion';
 export {
   alReproducir,
+  cancelar,
   generacionActual,
   isPlaying,
   pauseFrase,
@@ -292,3 +232,14 @@ export {
   type ArranqueFrase,
   type OpcionesReproduccion,
 } from '@/services/audio/reproductor';
+export {
+  MAX_OYENTES_VIVOS,
+  MAX_PLAYERS_VIVOS,
+  contadores as contadoresAudio,
+  reiniciar as reiniciarRegistroAudio,
+  reporte as reporteAudio,
+  setPantalla as setPantallaAudio,
+  ultimosEventos as eventosAudio,
+  type ContadoresAudio,
+  type EventoAudio,
+} from '@/services/audio/registro';

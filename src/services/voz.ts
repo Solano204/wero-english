@@ -1,6 +1,6 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
-import { detenerTodo, registrarCorte } from './audio';
+import { conMicrofono, detenerTodo, registrarCorte } from './audio';
 import { extraerAlternativas, ordenarPorConfianza } from '@/domain/voz';
 import type { AlternativaVoz } from '@/types';
 
@@ -231,6 +231,17 @@ export async function listenOnce(opts: ListenOptions): Promise<ResultadoEscucha>
   });
   if (!m || !m.addListener) return vacio('no_disponible');
 
+  // Todo el uso del micrófono va dentro de conMicrofono(): al terminar (éxito, error, cancelación o
+  // salir de la pantalla) SIEMPRE se vuelve a aplicar el modo de audio de la app, que el reconocedor de
+  // Android deja en grabación. Sin esto, después de hablar la app seguía avanzando en silencio.
+  return conMicrofono(() => escucha(m, opts, vacio));
+}
+
+async function escucha(
+  m: RecognitionModule,
+  opts: ListenOptions,
+  vacio: (error: string | null, enDispositivo?: boolean) => ResultadoEscucha
+): Promise<ResultadoEscucha> {
   opts.onEstado?.('preparando');
   detenerTodo();
   // Después del corte (que también llama a `cancel`): si alguien cancela durante las esperas de abajo (la pantalla se

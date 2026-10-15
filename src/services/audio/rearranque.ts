@@ -1,60 +1,63 @@
-import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
-import { INTERVALO_ESTADO_MS, estados, marcar, soltar, suena, vigilar } from './estadoReproductor';
-import { ARRANQUE_TIMEOUT_MS, TOPE_ABSOLUTO_MS, TOPE_NATIVO_MS, conTope, frase } from './estado';
-
-/** La red de seguridad del player de frases: si no arranca, se rehace (la usan reproducir() y resumeFrase()). */
+import * as pool from './pool';
+import { fallaGrave, fallo } from './registro';
+import { ARRANQUE_TIMEOUT_MS, TOPE_NATIVO_MS, conTope } from './tipos';
 
 /**
- * Un player que recibió play() y no arranca nunca (perdió el foco de audio, quedó en error tras ir a segundo plano, un
- * seek nativo que no volvió) se seguía reutilizando para el mismo audio: desde ahí nada sonaba hasta reiniciar la app.
- * Si a ARRANQUE_TIMEOUT_MS sigue sin sonar y nadie más tomó el player, se tira y se rehace desde la misma fuente, en la
- * misma posición, una sola vez. No cambia `reproduccionId`: para quien escucha es la misma reproducción.
+ * La red de seguridad de la ranura de voz: si un play() no arranca, se rehace el player.
+ *
+ * Un player que recibió play() y no arranca nunca (perdió el foco de audio, quedó en error tras ir a
+ * segundo plano, un seek nativo que no volvió) se seguía reutilizando: desde ahí nada sonaba hasta
+ * reiniciar la app. A ARRANQUE_TIMEOUT_MS sin sonar:
+ *
+ *  1. primer intento: se libera ESE player en nativo (remove + release), se crea uno solo en su lugar y
+ *     se reintenta desde la misma posición;
+ *  2. si vuelve a fallar: se rehace TODO el pool y queda anotado como falla grave, visible en Ajustes →
+ *     Diagnóstico de audio.
+ *
+ * No toca el token de reproducción: para quien escucha es la misma reproducción. Recibe `vigente()` en
+ * vez de leer el token del reproductor para no cerrar un ciclo de imports (ver `npm run check:capas`).
  */
-export function vigilarArranque(p: AudioPlayer, miId: number, rate: number, desde: number): void {
+
+export interface Vigilancia {
+  /** ¿Esta reproducción sigue siendo la actual? Si no, no hay nada que rescatar. */
+  vigente: () => boolean;
+  rate: number;
+  /** Desde qué segundo reintentar (0 salvo que se estuviera reanudando una pausa). */
+  desde: number;
+  /** Para anotar qué no arrancó. */
+  ruta: string;
+}
+
+export function vigilarArranque(v: Vigilancia, intento = 0): void {
   setTimeout(() => {
-    const e = estados.get(p);
-    if (miId !== frase.reproduccionId || frase.player !== p || suena(p) || !e?.arrancando) return;
-    frase.colaFrase = frase.colaFrase.then(() =>
-      conTope(
-        (async () => {
-          // Otra vez dentro de la cola: mientras esperaba turno pudo arrancar o cambiar todo.
-          if (miId !== frase.reproduccionId || frase.player !== p || suena(p) || !frase.fuente) return;
-          if (__DEV__) console.warn('[audio] el player no arrancó: se rehace');
-          try {
-            p.pause();
-          } catch {
-            /* sin consecuencia */
-          }
-          soltar(p);
-          try {
-            p.remove();
-          } catch {
-            /* sin consecuencia */
-          }
-          const nuevo = createAudioPlayer(frase.fuente, { updateInterval: INTERVALO_ESTADO_MS });
-          frase.player = nuevo;
-          vigilar(nuevo);
-          try {
-            nuevo.setPlaybackRate(rate, 'high');
-          } catch {
-            /* suena a velocidad normal */
-          }
-          if (desde > 0) {
-            try {
-              await conTope(nuevo.seekTo(desde), TOPE_NATIVO_MS, undefined);
-            } catch {
-              /* desde el principio */
-            }
-          }
-          if (miId !== frase.reproduccionId || frase.player !== nuevo) return;
-          nuevo.play();
-          marcar(nuevo, { arrancando: true });
-        })().catch((err) => {
-          if (__DEV__) console.warn('[audio] no se pudo rehacer el player', err);
-        }),
-        TOPE_ABSOLUTO_MS,
-        undefined
-      )
-    );
+    const r = pool.voz();
+    if (!v.vigente() || !r.player || pool.suena(r) || !r.arrancando) return;
+    fallo(v.ruta, intento === 0 ? 'no arrancó: se rehace el player' : 'no arrancó al reintentar');
+
+    if (intento > 0) {
+      // Segundo fallo seguido: el problema no es un player suelto. Se rehace todo y queda anotado.
+      fallaGrave(`la voz no arranca ni tras rehacer el player (${v.ruta})`);
+      pool.recrearTodas('voz sin arrancar dos veces');
+      void reintentar(v, 1);
+      return;
+    }
+    void reintentar(v, 0);
   }, ARRANQUE_TIMEOUT_MS);
+}
+
+async function reintentar(v: Vigilancia, intento: number): Promise<void> {
+  try {
+    const r = pool.voz();
+    if (intento === 0 && !pool.recrear(r, 'la voz no arrancó')) return;
+    if (!v.vigente() || !r.player) return;
+    pool.prepararParaSonar(r, v.rate, true);
+    if (v.desde > 0) await conTope(r.player.seekTo(v.desde), TOPE_NATIVO_MS, undefined);
+    if (!v.vigente() || !r.player) return;
+    r.player.play();
+    pool.marcar(r, { arrancando: true });
+    // Solo se vigila el primer reintento: el segundo ya rehízo el pool y no hay otro recurso.
+    if (intento === 0) vigilarArranque(v, 1);
+  } catch (err) {
+    fallo(v.ruta, `no se pudo rehacer el player: ${String(err)}`);
+  }
 }

@@ -57,8 +57,9 @@ los dos comandos de arriba. Lo que sí se midió aquí:
 10. `seedCatalog`: `COUNT(*)`, lee la versión guardada, a veces un `COUNT` más; calcula la huella recorriendo las
     1,524 entradas. En la primera instalación (o si cambia el catálogo) inserta las 1,524 filas en 77 `INSERT` dentro de
     una transacción, con barra de progreso.
-11. `audio.initAudio()`: modo de audio nativo (`setAudioModeAsync`) y, solo en dev, el paquete de SFX guardado
-    (AsyncStorage). Los SFX **ya no** se precargan: cada uno crea su player al primer uso.
+11. `audio.asegurarAudioListo('arranque')`: modo de audio nativo (`setAudioModeAsync`), una sola vez. Los players
+    **no** se crean aquí: las 5 ranuras del pool (1 de voz + 4 de efectos) se crean al primer uso de cada una y
+    viven el resto de la sesión. El paquete de SFX guardado (AsyncStorage, solo en dev) se lee al primer efecto.
 12. `notifications.setupChannel()`: crea el canal de Android (nativo).
 13. `restore()`: AsyncStorage (sesión) → SQL (usuario). Sin sesión: AsyncStorage (consentimiento de Google) y, si
     aplica, el inicio de sesión automático de Google. Al entrar: `useUnlockStore.cargar` (SQL).

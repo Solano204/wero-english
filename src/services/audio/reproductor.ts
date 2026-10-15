@@ -1,6 +1,8 @@
-import { createAudioPlayer } from 'expo-audio';
 import * as media from '@/services/media';
-import { INTERVALO_ESTADO_MS, estados, marcar, posicionDe, soltar, suena, vigilar } from './estadoReproductor';
+import * as pool from './pool';
+import { vigilarArranque } from './rearranque';
+import { arranco, fallo, pedida } from './registro';
+import { asegurarAudioListo } from './sesion';
 import {
   ARRANQUE_TIMEOUT_MS,
   FIN_MARGEN_MS,
@@ -9,12 +11,16 @@ import {
   TOPE_ABSOLUTO_MS,
   TOPE_NATIVO_MS,
   conTope,
-  frase,
-  initAudio,
-} from './estado';
-import { vigilarArranque } from './rearranque';
+  type FuenteAudio,
+} from './tipos';
 
-/** El reproductor de frases: reproducir con cola y token, esperar el fin, pausar, reanudar y saltar. */
+/**
+ * La voz: reproducir con cola y token, esperar el fin, pausar, reanudar y saltar.
+ *
+ * UN SOLO player para toda la voz (frases, traducciones, lecturas, fonemas, pares mínimos, gramática,
+ * phrasal). Cambiar de archivo es `replace()` sobre el MISMO player, nunca un player nuevo: crear uno por
+ * archivo es lo que agotaba los AudioTrack de Android a los 2-3 minutos (ver el comentario de `pool.ts`).
+ */
 
 /** Una frase acaba de arrancar. La usa la onda de voz de Estudio; el audio no depende de ella. */
 export interface ArranqueFrase {
@@ -43,120 +49,109 @@ function avisarReproduccion(ruta: string, rate: number): void {
 }
 
 /**
- * Resuelve, crea o reutiliza el player y reproduce a la velocidad pedida.
- *
- * Dos protecciones contra toques rápidos (p. ej. "Saltar" repetido):
- *
- * 1. Token: si mientras esta llamada esperaba (resolve, initAudio) llegó
- *    una más nueva, se aborta sin tocar el player. Así de un salto de
- *    diez toques solo la última tarjeta llega a sonar (o ninguna).
- * 2. Cola: el trabajo real (resolver, crear o reutilizar el player,
- *    reproducir) se encadena, nunca corre en paralelo con otra llamada.
- *    Sin esto, dos createAudioPlayer() casi simultáneos podían dejar el
- *    anterior sonando sin nadie que lo pausara ni lo liberara: voces
- *    encimadas y, a la larga, el crash por memoria nativa reportado.
- *
- * La velocidad se fija SIEMPRE, se reutilice o se cree el player: es lo
- * que evita que "Lento" se quede pegado al volver a "Escuchar".
+ * Token de reproducción vigente. Cada play()/playSlow() saca uno nuevo; si al llegar a tocar el player el
+ * suyo ya no es el vigente (llegó un salto más nuevo mientras esperaba), aborta sin tocar nada.
+ * `cancelar()` también lo avanza, para invalidar lo que esté en camino.
  */
+let reproduccionId = 0;
+/**
+ * Cola de la voz. Encadenar sobre esta promesa garantiza que nunca haya dos `replace()`/`play()` de voz
+ * en el aire a la vez. Cada paso lleva su propio tope: si un await nativo no vuelve, la cola sigue con la
+ * próxima reproducción en vez de quedarse atorada el resto de la sesión.
+ */
+let cola: Promise<void> = Promise.resolve();
+/** Qué archivo trae cargada la ranura de voz, para saber si hay que rebobinar o cambiar de fuente. */
+let rutaActual: string | null = null;
+
+/** Generación actual del token. La usa «Repetir» de P-10 para apagarse si otro botón tomó la voz. */
+export function generacionActual(): number {
+  return reproduccionId;
+}
+
+/**
+ * Invalida cualquier reproducción en camino y calla la voz YA MISMO (sin esperar turno en la cola): es la
+ * cancelación limpia que pide una reproducción nueva o un stop().
+ */
+export function cancelar(): void {
+  reproduccionId++;
+  const r = pool.voz();
+  if (!r.player) return;
+  try {
+    r.player.pause();
+  } catch {
+    /* sin consecuencia */
+  }
+  pool.marcar(r, { playing: false, arrancando: false });
+}
+
 function reproducir(relPath: string | null, rate: number): Promise<boolean> {
   if (!relPath) {
     if (__DEV__) console.warn('[audio] play() llamado con relPath null');
     return Promise.resolve(false);
   }
 
-  const miId = ++frase.reproduccionId;
+  pedida(relPath);
+  // La anterior se calla aquí mismo, no al llegar su turno: así diez toques de «Saltar» no dejan voces
+  // encimadas mientras la cola se desahoga.
+  cancelar();
+  const miId = reproduccionId;
+  const vigente = () => miId === reproduccionId;
   let resultado = false;
 
   const paso = async () => {
-    // Todo el paso va en un solo try/catch: si algo truena (incluso
-    // media.resolve), la cola sigue viva para la próxima reproducción.
-    // Un solo throw sin atrapar aquí dejaría `colaFrase` rechazada para
-    // siempre y ningún audio de frase volvería a sonar en la sesión.
+    // Todo el paso va en un solo try/catch: si algo truena (incluso media.resolve), la cola sigue viva.
+    // Un throw sin atrapar aquí dejaría `cola` rechazada para siempre y ninguna voz volvería a sonar.
     try {
-      if (miId !== frase.reproduccionId) return; // ya hay un toque más nuevo
+      if (!vigente()) return;
 
       const resolved = await media.resolve(relPath);
-      if (miId !== frase.reproduccionId) return; // se saltó mientras resolvía
-
+      if (!vigente()) return;
       if (!resolved) {
-        if (__DEV__) console.warn('[audio] media.resolve() no encontró el archivo', relPath);
+        fallo(relPath, 'media.resolve() no encontró el archivo');
         return;
       }
 
-      await conTope(initAudio(), TOPE_NATIVO_MS, undefined);
-      if (miId !== frase.reproduccionId) return; // se saltó durante initAudio
+      await conTope(asegurarAudioListo(), TOPE_NATIVO_MS, undefined);
+      if (!vigente()) return;
 
-      if (frase.player && frase.currentPath === relPath) {
-        // Se reutiliza el mismo player: se detiene y rebobina antes de
-        // tocarle la velocidad o la posición.
-        try {
-          frase.player.pause();
-        } catch {
-          /* sin consecuencia */
-        }
-        try {
-          // Con tope: un seekTo nativo que no vuelve dejaba la cola
-          // atorada y ninguna frase volvía a sonar en la sesión.
-          await conTope(frase.player.seekTo(0), TOPE_NATIVO_MS, undefined);
-        } catch {
-          // Si el dispositivo no puede rebobinar, se reproduce igual.
-        }
-        marcar(frase.player, { playing: false, currentTime: 0, arrancando: false });
-      } else {
-        // Se pausa antes de soltarlo: remove() sin pausar puede dejar
-        // el sonido anterior terminando de salir mientras el nuevo ya
-        // empezó, que es justo el "voz encimada" reportado.
-        try {
-          frase.player?.pause();
-        } catch {
-          /* sin consecuencia */
-        }
-        if (frase.player) soltar(frase.player);
-        try {
-          frase.player?.remove();
-        } catch {
-          /* sin consecuencia */
-        }
-        // Empaquetado: se le pasa el módulo de require() tal cual, igual que
-        // en darenow/app. Resolverlo primero a un `uri` vía Asset.downloadAsync()
-        // (como hacía antes) depende de bajar el archivo desde el packager y
-        // fallaba en silencio: el player se creaba con la URL del bundler en
-        // vez de un archivo local, y no sonaba nada.
-        frase.fuente = resolved.kind === 'bundled' ? resolved.module : { uri: resolved.uri };
-        frase.player = createAudioPlayer(frase.fuente, { updateInterval: INTERVALO_ESTADO_MS });
-        vigilar(frase.player);
-        frase.currentPath = relPath;
+      const r = pool.voz();
+      const fuente: FuenteAudio = resolved.kind === 'bundled' ? resolved.module : { uri: resolved.uri };
+      const mismoArchivo = r.player !== null && rutaActual === relPath;
+      // `asegurar` crea el player la primera vez y a partir de ahí solo le cambia el archivo.
+      const p = pool.asegurar(r, fuente);
+      rutaActual = relPath;
+
+      if (mismoArchivo) {
+        // Mismo archivo: hay que rebobinar a mano (un `replace` ya habría dejado la posición en 0). Con
+        // tope, porque un seekTo nativo que no vuelve atoraba la cola y ninguna frase volvía a sonar.
+        await conTope(p.seekTo(0), TOPE_NATIVO_MS, undefined);
+        pool.marcar(r, { playing: false, currentTime: 0, arrancando: false });
       }
+      if (!vigente()) return;
 
-      if (miId !== frase.reproduccionId) return; // se saltó justo antes de sonar
-
-      try {
-        // 'high': corrige el tono al bajar la velocidad, para que "Lento"
-        // no suene grave además de lento.
-        frase.player.setPlaybackRate(rate, 'high');
-      } catch {
-        // Si el dispositivo no soporta cambiar la velocidad, suena normal.
-      }
-
-      frase.player.play();
-      marcar(frase.player, { arrancando: true });
-      vigilarArranque(frase.player, miId, rate, 0);
+      // Estado limpio SIEMPRE: volumen 1, sin mute y la velocidad pedida. Es lo que evita que «Lento»
+      // se quede pegado al volver a «Escuchar», o que un fundido viejo deje la voz en volumen 0.
+      pool.prepararParaSonar(r, rate, true);
+      p.play();
+      pool.marcar(r, { arrancando: true });
+      vigilarArranque({ vigente, rate, desde: 0, ruta: relPath });
       resultado = true;
+      arranco(relPath);
       avisarReproduccion(relPath, rate);
     } catch (err) {
+      fallo(relPath, String(err));
       if (__DEV__) console.warn('[audio] no se pudo reproducir', relPath, err);
     }
   };
 
-  // Cada paso de la cola lleva su propio tope: si un await nativo no
-  // vuelve, la cola sigue con la próxima reproducción en vez de quedarse
-  // atorada el resto de la sesión.
-  frase.colaFrase = frase.colaFrase.then(() => conTope(paso(), TOPE_ABSOLUTO_MS, undefined));
-
-  // Y quien llamó a play()/playSlow()/playAndWait() recibe respuesta
-  // aunque la cola traiga pasos anteriores atorados.
-  return conTope(frase.colaFrase.then(() => resultado), TOPE_ABSOLUTO_MS, false);
+  cola = cola.then(() => conTope(paso(), TOPE_ABSOLUTO_MS, undefined));
+  // Y quien llamó a play()/playSlow()/playAndWait() recibe respuesta aunque la cola traiga pasos
+  // anteriores atorados.
+  return conTope(
+    cola.then(() => resultado),
+    TOPE_ABSOLUTO_MS,
+    false
+  );
 }
 
 /** Reproduce siempre a velocidad normal (1.0). */
@@ -170,66 +165,41 @@ export function playSlow(relPath: string | null, rate = 0.7): Promise<boolean> {
 }
 
 /**
- * ¿Está sonando algo ahorita?
- *
- * Lo usa la tarjeta para no dejar pasar a la siguiente a media
- * reproducción. Sin esto, tocar "siguiente" tres veces seguidas deja
- * tres audios encimados y el usuario oye el primero mientras ve la
- * cuarta frase, que fue exactamente lo que pasó en pruebas.
+ * ¿Está sonando algo ahorita? Del último aviso del player, no de `player.playing`: esa lectura bloquea el
+ * hilo de JS hasta que contesta el de UI.
  */
 export function isPlaying(): boolean {
-  // Del último aviso del player, no de `player.playing`: esa lectura
-  // bloquea el hilo de JS hasta que contesta el de UI (ver `vigilar`).
-  return suena(frase.player);
+  return pool.suena(pool.voz());
 }
 
 /**
- * Generación actual del token de reproducción de frases (sube en cada
- * play()/playSlow()/stop()). La usa el modo "Repetir" de P-10 para
- * darse cuenta de que otro botón tomó el player mientras esperaba y
- * apagarse solo, en vez de competir por el audio.
- */
-export function generacionActual(): number {
-  return frase.reproduccionId;
-}
-
-/**
- * ¿Se le acaba de dar play() y el player todavía no avisa que suena? Es la
- * señal de "está por arrancar", no de "ya terminó": un audio que YA
- * terminó no queda marcado como arrancando, así que esto evita meter una
- * espera muerta de hasta arranqueTimeoutMs en algo como "Siguiente"
- * cuando el audio ya se acabó hace rato.
+ * ¿Se le acaba de dar play() y el player todavía no avisa que suena? Es la señal de «está por arrancar»,
+ * no de «ya terminó»: así no se mete una espera muerta de hasta arranqueTimeoutMs en algo como
+ * «Siguiente» cuando el audio ya se acabó hace rato.
  */
 function pareceAPuntoDeArrancar(): boolean {
-  const e = frase.player ? estados.get(frase.player) : undefined;
-  return !isPlaying() && (e?.arrancando ?? false);
+  const r = pool.voz();
+  return !isPlaying() && r.arrancando;
 }
 
 /**
- * Cuánto se espera, como mucho, a que termine lo que suena: su duración
- * (a la velocidad a la que va) más FIN_MARGEN_MS. Sin duración conocida,
- * FIN_TIMEOUT_SIN_DURACION_MS.
+ * Cuánto se espera, como mucho, a que termine lo que suena: su duración (a la velocidad a la que va) más
+ * FIN_MARGEN_MS. Sin duración conocida, FIN_TIMEOUT_SIN_DURACION_MS.
  */
 function topeFin(finTimeoutMs?: number): number {
   if (finTimeoutMs !== undefined) return finTimeoutMs;
-  const e = frase.player ? estados.get(frase.player) : undefined;
-  if (!e || e.duration <= 0) return FIN_TIMEOUT_SIN_DURACION_MS;
-  return (e.duration * 1000) / e.rate + FIN_MARGEN_MS;
+  const r = pool.voz();
+  if (r.duration <= 0) return FIN_TIMEOUT_SIN_DURACION_MS;
+  return (r.duration * 1000) / r.rate + FIN_MARGEN_MS;
 }
 
 /**
- * Espera a que el player REALMENTE arranque (si acaba de arrancar y
- * el nativo aún no lo refleja, hasta arranqueTimeoutMs) y luego a que
- * termine de sonar. Se corta de inmediato si el token de reproducción
- * cambia mientras espera: alguien más (otro play(), otro stop()) tomó
- * el player y ya no hay nada que esperar aquí.
+ * Espera a que el player REALMENTE arranque (hasta arranqueTimeoutMs) y luego a que termine de sonar. Se
+ * corta de inmediato si el token cambia mientras espera: alguien más tomó la voz y ya no hay nada que
+ * esperar aquí.
  */
-async function esperaReproduccion(
-  miId: number,
-  arranqueTimeoutMs: number,
-  finTimeoutMs?: number
-): Promise<void> {
-  const vigente = () => frase.reproduccionId === miId;
+async function esperaReproduccion(miId: number, arranqueTimeoutMs: number, finTimeoutMs?: number): Promise<void> {
+  const vigente = () => reproduccionId === miId;
 
   if (pareceAPuntoDeArrancar()) {
     const t0 = Date.now();
@@ -239,20 +209,15 @@ async function esperaReproduccion(
   }
   if (!vigente()) return;
 
-  // El tope se recalcula en cada vuelta: la duración puede llegar en un
-  // aviso del player después de que ya empezó a sonar.
+  // El tope se recalcula en cada vuelta: la duración puede llegar en un aviso del player después de que
+  // ya empezó a sonar.
   const t1 = Date.now();
   while (isPlaying() && vigente() && Date.now() - t1 < topeFin(finTimeoutMs)) {
     await new Promise((r) => setTimeout(r, POLL_MS));
   }
 }
 
-/**
- * Tope de toda una espera (arranque + fin) por si el bucle de arriba se
- * quedara sin turno: arranque, duración (o el tope sin duración) y el
- * margen. Es el Promise.race que garantiza que ninguna espera de audio de
- * un juego se quede colgada.
- */
+/** Tope de toda una espera (arranque + fin), por si el bucle de arriba se quedara sin turno. */
 function topeEspera(arranqueTimeoutMs: number, finTimeoutMs?: number): number {
   return arranqueTimeoutMs + topeFin(finTimeoutMs);
 }
@@ -265,93 +230,79 @@ export interface OpcionesReproduccion {
 }
 
 /**
- * Reproduce y no resuelve hasta que el audio TERMINÓ de sonar de
- * verdad: a diferencia de play(), que solo espera a que se le dé
- * play() al player, esta espera arranque real + fin real. Es lo que
- * necesita una secuencia (Modo Oído) para no cortar una frase larga
- * con la siguiente.
- *
- * Cancelable con el mismo token que play()/playSlow()/stop(): si
- * alguien más reproduce algo mientras espera, resuelve de inmediato en
- * vez de seguir bloqueando.
+ * Reproduce y no resuelve hasta que el audio TERMINÓ de sonar de verdad. Es lo que necesita una secuencia
+ * (Modo Oído) para no cortar una frase larga con la siguiente. Cancelable con el mismo token.
  */
-export async function playAndWait(
-  relPath: string | null,
-  opciones: OpcionesReproduccion = {}
-): Promise<boolean> {
+export async function playAndWait(relPath: string | null, opciones: OpcionesReproduccion = {}): Promise<boolean> {
   const sonó = await reproducir(relPath, opciones.rate ?? 1.0);
   if (!sonó) return false;
   const arranque = opciones.arranqueTimeoutMs ?? ARRANQUE_TIMEOUT_MS;
-  await conTope(esperaReproduccion(frase.reproduccionId, arranque), topeEspera(arranque), undefined);
+  await conTope(esperaReproduccion(reproduccionId, arranque), topeEspera(arranque), undefined);
   return true;
 }
 
-/**
- * Se resuelve cuando el audio actual termina de sonar. Antes solo
- * miraba isPlaying() una vez: si se llamaba justo después de play(),
- * el player todavía no había arrancado y salía sin esperar nada. Ahora
- * espera arranque real y luego fin real, igual que playAndWait().
- */
+/** Se resuelve cuando el audio actual termina de sonar: espera arranque real y luego fin real. */
 export async function waitUntilDone(timeoutMs?: number): Promise<void> {
-  if (!frase.player) return;
+  if (!pool.voz().player) return;
   await conTope(
-    esperaReproduccion(frase.reproduccionId, ARRANQUE_TIMEOUT_MS, timeoutMs),
+    esperaReproduccion(reproduccionId, ARRANQUE_TIMEOUT_MS, timeoutMs),
     topeEspera(ARRANQUE_TIMEOUT_MS, timeoutMs),
     undefined
   );
 }
 
-/**
- * Pausa la frase sin cancelarla: NO toca reproduccionId, así que
- * resumeFrase() puede seguir donde iba. stop() es el que cancela.
- */
+/** Pausa la voz sin cancelarla: NO toca el token, así que resumeFrase() sigue donde iba. */
 export function pauseFrase(): void {
+  const r = pool.voz();
   try {
-    frase.player?.pause();
+    r.player?.pause();
   } catch {
     /* sin consecuencia */
   }
-  if (frase.player) marcar(frase.player, { playing: false, arrancando: false });
+  pool.marcar(r, { playing: false, arrancando: false });
 }
 
-/**
- * Reanuda la frase pausada donde iba. Devuelve false si ya no hay
- * player o si no pudo arrancar.
- */
+/** Reanuda la voz pausada donde iba. Devuelve false si no hay player o si no pudo arrancar. */
 export function resumeFrase(): boolean {
-  if (!frase.player) return false;
-  const e = estados.get(frase.player);
-  const desde = e ? posicionDe(e) : 0;
+  const r = pool.voz();
+  if (!r.player) return false;
+  const desde = pool.posicionDe(r);
+  const rate = r.rate;
+  pool.prepararParaSonar(r, rate, true);
   try {
-    frase.player.play();
+    r.player.play();
   } catch {
     return false;
   }
-  marcar(frase.player, { arrancando: true });
-  vigilarArranque(frase.player, frase.reproduccionId, e?.rate ?? 1, desde);
+  pool.marcar(r, { arrancando: true });
+  const miId = reproduccionId;
+  vigilarArranque({ vigente: () => miId === reproduccionId, rate, desde, ruta: rutaActual ?? 'reanudar' });
   return true;
 }
 
 /**
- * Lleva la frase que suena (o está en pausa) a `seg` segundos, sin cambiar si suena o no. No toca `reproduccionId`: es
- * el mismo audio, solo que desde otro punto. La usa la lectura acompañada al tocar una oración. Devuelve false si no hay
- * nada cargado o el dispositivo no puede moverse.
+ * Lleva la voz que suena (o está en pausa) a `seg` segundos, sin cambiar si suena o no. No toca el token:
+ * es el mismo audio, solo que desde otro punto. La usa la lectura acompañada al tocar una oración.
  */
 export async function saltarFrase(seg: number): Promise<boolean> {
-  if (!frase.player) return false;
+  const r = pool.voz();
+  if (!r.player) return false;
   try {
-    // Con tope, como el resto de las llamadas nativas: si el player no contesta, la lectura sigue sin moverse.
-    return await conTope(frase.player.seekTo(Math.max(0, seg)).then(() => true), TOPE_NATIVO_MS, false);
+    return await conTope(r.player.seekTo(Math.max(0, seg)).then(() => true), TOPE_NATIVO_MS, false);
   } catch {
     return false;
   }
 }
 
-/** Posición y duración de la frase actual, en segundos. */
+/** Posición y duración de la voz actual, en segundos. */
 export function progresoFrase(): { pos: number; dur: number } {
-  // La onda, el karaoke y la lectura la leen cada 50 ms: sale del último
-  // aviso del player más lo que avanzó desde entonces, nunca de
-  // `currentTime`/`duration` (bloquean el hilo de JS, ver `vigilar`).
-  const e = frase.player ? estados.get(frase.player) : undefined;
-  return e ? { pos: posicionDe(e), dur: e.duration } : { pos: 0, dur: 0 };
+  // La onda, el karaoke y la lectura la leen cada 50 ms: sale del último aviso del player más lo que
+  // avanzó desde entonces, nunca de `currentTime`/`duration` (bloquean el hilo de JS).
+  const r = pool.voz();
+  return { pos: pool.posicionDe(r), dur: r.duration };
+}
+
+/** Al liberar el pool hay que olvidar qué archivo traía cargada la ranura. */
+export function olvidarRuta(): void {
+  rutaActual = null;
 }

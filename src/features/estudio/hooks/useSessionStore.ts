@@ -332,10 +332,11 @@ export const useSessionStore = create<SessionState>((set, get) => {
         set({ phase: 'finished' });
         return;
       }
-      // Se libera aquí, no solo se pausa: se sale de la sesión de
-      // estudio, así que no vale la pena seguir cargando el player nativo
-      // hasta la próxima.
-      audio.releaseAudio();
+      // Se detiene el sonido, pero el pool de players NO se destruye: son 5 fijos para toda la sesión
+      // de la app, y recrearlos al salir de cada pantalla era justo la fuga de 1.3.1. La racha de
+      // aciertos sí vuelve a 1: la siguiente sesión empieza de cero.
+      audio.stop();
+      audio.reiniciaRacha();
 
       const { racha } = await touchStreak(usuarioId);
       const summary = engine.summary(racha);
@@ -369,7 +370,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
     engine = null;
     sesionId = null;
     limpiarAvanzarTimer();
-    audio.releaseAudio();
+    audio.stop();
+    audio.reiniciaRacha();
     set({
       phase: 'idle',
       card: null,
