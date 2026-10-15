@@ -31,8 +31,6 @@ export function useAjustes() {
       metaDiaria: st.metaDiaria,
       modoLimpio: st.modoLimpio,
       mostrarSeguidas: st.mostrarSeguidas,
-      musica: st.musica,
-      musicaJuegosDistinta: st.musicaJuegosDistinta,
       niveles: st.niveles,
       notifDesde: st.notifDesde,
       notifHasta: st.notifHasta,
@@ -42,7 +40,6 @@ export function useAjustes() {
       set: st.set,
       soloWifi: st.soloWifi,
       sonidosFeedback: st.sonidosFeedback,
-      volumenMusica: st.volumenMusica,
     }))
   );
   const [cargaLenta, setCargaLenta] = useState(false);

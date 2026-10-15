@@ -4,7 +4,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { nivelMaximo } from '@/domain/gramatica';
 import { loadContent } from '@/data/contenido';
 import { useUnlockStore } from '@/estado/useUnlockStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { RootStackParams } from '@/types/rutas';
 import type { GramaticaTema } from '@/types';
@@ -24,7 +23,6 @@ export function useGramatica() {
   const [clavesVistas, setClavesVistas] = useState(claves);
   const [abierto, setAbierto] = useState<string | null>(null);
   // Misma pista que el resto de la app, pero más baja: aquí se lee.
-  useMusicaPantalla('app', { volumenFactor: 0.4 });
 
   useEffect(() => {
     if (enfocada) setClavesVistas(claves);

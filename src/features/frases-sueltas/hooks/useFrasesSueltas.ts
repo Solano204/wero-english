@@ -10,7 +10,6 @@ import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
 import type { Entry } from '@/types';
@@ -52,8 +51,6 @@ export function useFrasesSueltas() {
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
   const autoAudio = useSettingsStore((s) => s.autoAudio);
-  // Esta pantalla es puro oído: la música de fondo compite con la frase.
-  useMusicaPantalla('silencio');
 
   const [pool, setPool] = useState<Entry[]>([]);
   const [i, setI] = useState(0);
@@ -109,7 +106,7 @@ export function useFrasesSueltas() {
   // igual al desmontar (recarga en caliente, navegación hacia atrás).
   useEffect(() => {
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado !== 'active') {
+      if (estado === 'background') {
         vozToken.current++;
         audio.stop();
         setSonando(null);

@@ -16,12 +16,6 @@ export interface Settings {
   haptics: boolean;
   /** Ping de acierto / tono suave de fallo al responder una tarjeta. */
   sonidosFeedback: boolean;
-  /** Música de fondo en toda la app. */
-  musica: boolean;
-  /** 0 a 100. Se guarda aparte del interruptor para no perder el nivel al apagarla. */
-  volumenMusica: number;
-  /** Si está apagado, los juegos usan la misma pista de app.mp3. */
-  musicaJuegosDistinta: boolean;
   notificaciones: boolean;
   horaNotificacion: string;
   soloWifi: boolean;
@@ -63,9 +57,6 @@ export const DEFAULT_SETTINGS: Settings = {
   autoAudio: true,
   haptics: true,
   sonidosFeedback: true,
-  musica: true,
-  volumenMusica: 35,
-  musicaJuegosDistinta: true,
   notificaciones: true,
   horaNotificacion: '20:00',
   soloWifi: true,

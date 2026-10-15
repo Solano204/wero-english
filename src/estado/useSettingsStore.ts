@@ -8,7 +8,6 @@ import {
 } from '@/data/repos/ajustes';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
-import * as music from '@/services/musica';
 import type { ContentFilter } from '@/types';
 
 interface SettingsState extends Settings {
@@ -41,8 +40,6 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const s = await loadSettings(usuarioId);
     haptics.setHapticsEnabled(s.haptics);
     audio.setSfxEnabled(s.sonidosFeedback);
-    music.setVolumen(s.volumenMusica / 100);
-    music.setActiva(s.musica);
     set({ ...s, loaded: true, filter: filtroDe(s.modoLimpio, s.niveles) });
   },
 
@@ -51,8 +48,6 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     if (key === 'modoLimpio' || key === 'niveles') set({ filter: filtroDe(get().modoLimpio, get().niveles) });
     if (key === 'haptics') haptics.setHapticsEnabled(Boolean(value));
     if (key === 'sonidosFeedback') audio.setSfxEnabled(Boolean(value));
-    if (key === 'volumenMusica') music.setVolumen(Number(value) / 100);
-    if (key === 'musica') music.setActiva(Boolean(value));
     await saveSetting(usuarioId, key, value);
   },
 

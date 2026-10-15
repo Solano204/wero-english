@@ -11,7 +11,6 @@ import { applyGameGrade } from '@/data/repos/juegos';
 import { getRandomSpellable } from '@/data/repos/frases';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -52,17 +51,13 @@ export function useRondaColmena() {
   const { nivel, config, filtrar } = useNivel('colmena', params?.nivel);
   const nv = config as NivelColmena | null;
   const filter = useSettingsStore((s) => s.filter);
-  // Colmena exige leer y escuchar con atención: la música de fondo, aun
-  // baja, estorba más de lo que ayuda. useMusicaPantalla('silencio') la
-  // pausa con fundido al entrar y la retoma sola al salir.
-  useMusicaPantalla('silencio');
   useCortarAudioAlSalir();
 
   useEffect(() => {
     // Al salir de la pantalla o ir a background: corta voz y SFX. stop()
     // ya para ambos (ver audio.ts).
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado !== 'active') audio.stop();
+      if (estado === 'background') audio.stop();
     });
     return () => {
       sub.remove();

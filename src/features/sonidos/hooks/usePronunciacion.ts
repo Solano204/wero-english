@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState, useEffectEvent } from 'react'
 import { BackHandler, useWindowDimensions } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useKeepAwake } from 'expo-keep-awake';
 import { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { type Viaje } from '@/features/sonidos/components/ViajeSimbolo';
 import { sinBarras } from '@/domain/vocales';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as audio from '@/services/audio';
 import { loadContent } from '@/data/contenido';
@@ -52,6 +52,9 @@ type Ruta = RouteProp<RootStackParams, 'Pronunciation'>;
  * El laboratorio de sonidos: fonemas, el que está abierto y su audio.
  */
 export function usePronunciacion() {
+  // Igual que Estudio y Modo oído: oír el modelo no cuenta como «tocar la pantalla», y si se
+  // apaga, la app se va a segundo plano y el sonido se corta.
+  useKeepAwake();
   const nav = useNavigation<Nav>();
   const { params } = useRoute<Ruta>();
   const content = loadContent();
@@ -73,10 +76,6 @@ export function usePronunciacion() {
   const [viaje, setViaje] = useState<Viaje | null>(null);
   const enPagina = pagina !== null;
   const transicion = useSharedValue(enPagina ? 1 : 0);
-
-  // Este ejercicio es puro oído: la música compite con el sonido que hay
-  // que distinguir.
-  useMusicaPantalla('silencio');
 
   // Qué fonema está en modo "Repetir" ahorita, o null si ninguno.
   const [repitiendo, setRepitiendo] = useState<string | null>(null);

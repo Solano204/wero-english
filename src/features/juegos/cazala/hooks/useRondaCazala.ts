@@ -11,7 +11,6 @@ import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
 import { shuffle } from '@/domain/arreglos';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
@@ -59,7 +58,6 @@ export function useRondaCazala() {
   const autoAudio = useSettingsStore((s) => s.autoAudio);
   const { height: alto } = useWindowDimensions();
   const compacta = alto < ALTO_COMPACTO;
-  useMusicaPantalla('juegos');
   useCortarAudioAlSalir();
 
   const item = items[idx];
@@ -91,7 +89,7 @@ export function useRondaCazala() {
   useEffect(() => {
     // Al salir de la pantalla o ir a segundo plano se corta la voz.
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado !== 'active') audio.stop();
+      if (estado === 'background') audio.stop();
     });
     return () => {
       sub.remove();

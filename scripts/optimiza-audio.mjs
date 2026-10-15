@@ -7,7 +7,6 @@
  *
  * Perfiles:
  *   voz     assets/aud/**.mp3   MP3 mono, 22,050 Hz, 32 kbps
- *   música  assets/music/*.mp3  MP3 estéreo, 44,100 Hz, 96 kbps
  *   efectos assets/sfx/**.wav   WAV PCM 16 bits, mono, 22,050 Hz (se quedan en WAV: MP3 y AAC meten silencio al
  *                               inicio y un efecto tiene que sonar en el mismo cuadro del toque)
  *
@@ -31,13 +30,6 @@ export const PERFILES = [
     args: ['-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k'],
     // Ya está en perfil si es mono, ≤ 22,050 Hz y ≤ 36 kbps (margen del VBR/cabeceras).
     enPerfil: (i) => i.canales === 1 && i.tasa <= 22050 && i.kbps <= 36,
-  },
-  {
-    nombre: 'música',
-    carpeta: 'assets/music',
-    ext: '.mp3',
-    args: ['-ac', '2', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '96k'],
-    enPerfil: (i) => i.kbps <= 100,
   },
   {
     nombre: 'efectos',

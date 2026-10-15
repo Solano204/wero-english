@@ -8,7 +8,7 @@ import { space } from '@/theme';
 
 type Ajustes = ReturnType<typeof useAjustes>;
 
-/** Ajustes › Sesión: tamaño de la sesión, nuevas por día, audio, vibración, efectos y música. */
+/** Ajustes › Sesión: tamaño de la sesión, nuevas por día, audio, vibración y efectos. */
 export function SeccionSesion({ s, cambiar }: Pick<Ajustes, 's' | 'cambiar'>) {
   return (
     <>
@@ -47,30 +47,6 @@ export function SeccionSesion({ s, cambiar }: Pick<Ajustes, 's' | 'cambiar'>) {
           value={s.sonidosFeedback}
           onChange={(v) => void cambiar('sonidosFeedback', v as never)}
         />
-        <Toggle
-          label="Música"
-          hint="Suena de fondo en toda la app, más baja en estudio y gramática"
-          value={s.musica}
-          onChange={(v) => void cambiar('musica', v as never)}
-        />
-        {s.musica ? (
-          <>
-            <Stepper
-              label="Volumen de la música"
-              value={s.volumenMusica}
-              min={0}
-              max={100}
-              step={10}
-              onChange={(v) => void cambiar('volumenMusica', v as never)}
-            />
-            <Toggle
-              label="Música en juegos distinta"
-              hint="Apagado: los juegos usan la misma pista que el resto de la app"
-              value={s.musicaJuegosDistinta}
-              onChange={(v) => void cambiar('musicaJuegosDistinta', v as never)}
-            />
-          </>
-        ) : null}
         <Toggle
           label="Contador de seguidas"
           hint="Cuántas llevas bien seguidas. Se borra al terminar la sesión."

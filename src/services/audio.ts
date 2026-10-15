@@ -163,8 +163,7 @@ export function registrarCorte(cortar: () => void): () => void {
 /**
  * El corte total: frase, SFX, cualquier secuencia en curso (playSequence y
  * sleep ya revisan reproduccionId, así que no esperan su duración completa)
- * y todo lo que se haya registrado aparte con registrarCorte(). La música de
- * fondo NO se toca aquí: tiene su propio volumen por pantalla en music.ts.
+ * y todo lo que se haya registrado aparte con registrarCorte().
  */
 export function detenerTodo(): void {
   stop();

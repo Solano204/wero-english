@@ -11,7 +11,6 @@ import { analizar } from '@/domain/marcas';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as audio from '@/services/audio';
 import { marcasDe } from '@/services/marcas';
@@ -63,7 +62,6 @@ export function useModoOido() {
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
   const { height: altoVentana } = useWindowDimensions();
-  useMusicaPantalla('silencio');
 
   const [queue, setQueue] = useState<Entry[]>([]);
   const [idx, setIdx] = useState(0);
@@ -74,6 +72,9 @@ export function useModoOido() {
   // para mostrar "Repetición X/3" y para que "reanudar" retome ESE
   // paso en vez de reiniciar la frase desde la ronda 1.
   const [pasoIdx, setPasoIdx] = useState(0);
+  // La app se fue a segundo plano (pantalla apagada, otra app) mientras sonaba: se dice que quedó
+  // en pausa y el botón ofrece seguir en el mismo paso, en vez de dejar la pantalla muda y quieta.
+  const [pausadoPorSistema, setPausadoPorSistema] = useState(false);
 
   // Refs además del state: el bucle asíncrono no ve el state nuevo.
   const playingRef = useRef(false);
@@ -119,10 +120,15 @@ export function useModoOido() {
   useCortarAudioAlSalir(detener);
 
   useEffect(() => {
-    // Al salir de la pantalla o ir a background: corta la voz y el
-    // bucle. stop() ya invalida cualquier playAndWait() en camino.
+    // Ir a segundo plano (la app ya no se ve) corta la voz y el bucle: no hay reproducción en
+    // segundo plano a propósito. Un 'inactive' (cortina de notificaciones, un diálogo) NO corta:
+    // la pantalla sigue ahí y el audio tiene que seguir. stop() ya invalida cualquier
+    // playAndWait() en camino.
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado !== 'active' && playingRef.current) detener();
+      if (estado === 'background' && playingRef.current) {
+        setPausadoPorSistema(true);
+        detener();
+      }
     });
     return () => {
       sub.remove();
@@ -165,6 +171,7 @@ export function useModoOido() {
   };
 
   const alternar = () => {
+    setPausadoPorSistema(false);
     if (playingRef.current) {
       // Pausar corta el audio ya. pasoIdxRef se queda tal cual: es lo
       // que usa "reanudar" para retomar desde ese mismo paso.
@@ -182,6 +189,7 @@ export function useModoOido() {
     const destino = idxRef.current + delta;
     if (destino < 0 || destino >= queue.length) return;
     cicloRef.current++;
+    setPausadoPorSistema(false);
     audio.stop();
     idxRef.current = destino;
     setIdx(destino);
@@ -191,5 +199,5 @@ export function useModoOido() {
     if (playingRef.current) void loop(destino, 0);
   };
 
-  return { nav, altoVentana, queue, idx, playing, empezo, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar };
+  return { nav, altoVentana, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar };
 }

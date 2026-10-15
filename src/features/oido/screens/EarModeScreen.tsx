@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Button, EmptyState, ErrorCarga, Header, IconButton, Screen } from '@/shared/ui';
 import { Hueso, HuesoBoton, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
@@ -59,7 +59,7 @@ function Traduccion({ texto, luz }: { texto: string; luz: boolean }) {
  * tiene un botón principal: no se mira, se escucha.
  */
 export function EarModeScreen() {
-  const { nav, altoVentana, queue, idx, playing, empezo, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar } = useModoOido();
+  const { nav, altoVentana, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar } = useModoOido();
 
   if (carga.estado === 'error') {
     return (
@@ -157,10 +157,16 @@ export function EarModeScreen() {
         )}
       </ScrollView>
 
+      {pausadoPorSistema && !playing ? (
+        <Text style={styles.pausado} accessibilityLiveRegion="polite">
+          Pausado
+        </Text>
+      ) : null}
+
       <Animated.View style={[styles.controles, estiloBrillo]}>
         <IconButton icono="previous" etiqueta="Anterior" tamano="lg" onPress={() => saltar(-1)} disabled={idx === 0} />
         <Button
-          label={playing ? 'Pausar' : empezo ? 'Reanudar' : 'Empezar'}
+          label={playing ? 'Pausar' : pausadoPorSistema ? 'Seguir escuchando' : empezo ? 'Reanudar' : 'Empezar'}
           icon={playing ? 'pause' : 'play'}
           onPress={alternar}
           size="lg"
@@ -210,6 +216,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: font.size.md * 1.5,
     paddingHorizontal: space.lg,
+  },
+  // Justo encima de los controles: se entiende de un vistazo por qué dejó de sonar.
+  pausado: {
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.sm,
+    color: color.textMuted,
+    textAlign: 'center',
+    paddingHorizontal: space.lg,
+    paddingBottom: space.xs,
   },
   // Los controles van fijos abajo, con el aspecto del footer de `Screen`, en la zona del pulgar.
   controles: {

@@ -5,7 +5,6 @@ import { logGame } from '@/data/repos/partidas';
 import { estrellasPara, guardarNivel } from '@/data/repos/niveles';
 import { loadContent } from '@/data/contenido';
 import { useAuthStore } from '@/estado/useAuthStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as audio from '@/services/audio';
 import { PARTIDA_PERFECTA, TRES_ESTRELLAS, elegirFrase } from '@/domain/frases';
@@ -26,7 +25,6 @@ export function useFinJuego() {
 
   const { juego, rondas, aciertos, nivel } = params;
   const content = useMemo(() => loadContent(), []);
-  useMusicaPantalla('juegos');
   useCortarAudioAlSalir();
 
   /**

@@ -5,7 +5,6 @@ import { AuthFailure } from '@/services/cuenta/auth';
 import * as googleAuth from '@modules/wero-google-auth';
 import { trasArranque } from '@/services/trasArranque';
 import * as audio from '@/services/audio';
-import * as music from '@/services/musica';
 import * as notifications from '@/services/notificaciones';
 import * as borrado from '@/services/cuenta/borrado';
 import { useSettingsStore } from './useSettingsStore';
@@ -187,7 +186,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   signOut: async () => {
     audio.releaseAudio();
-    music.liberar();
     await authService.signOut();
     await googleAuth.cerrarSesion();
     set({ user: null, status: 'anon', error: null });
@@ -200,7 +198,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       audio.detenerTodo();
       audio.releaseAudio();
-      music.liberar();
       await notifications.cancelAll();
       await borrado.borrarCuenta(user.id);
       // Sin esto, la próxima vez que se abra la app la entrada automática volvería a entrar con

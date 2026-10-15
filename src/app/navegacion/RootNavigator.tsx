@@ -10,7 +10,6 @@ import { AuthScreen } from '@/features/cuenta/screens/AuthScreen';
 import { BootScreen } from '@/app/arranque/BootScreen';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import * as music from '@/services/musica';
 import { precargarDistractores } from '@/data/repos/distractores';
 import * as notifications from '@/services/notificaciones';
 import { color, motionDuration } from '@/theme';
@@ -38,13 +37,6 @@ export function RootNavigator() {
   useEffect(() => {
     if (status === 'anon' || (status === 'signed' && settingsLoaded && !onboardingHecho)) listoParaDiferidos();
   }, [status, settingsLoaded, onboardingHecho]);
-
-  // Arranca UNA vez, en cuanto se sale de Boot. Cada pantalla declara
-  // su propia pista con useMusicaPantalla; esto solo prende el motor.
-  useEffect(() => {
-    if (status === 'booting') return;
-    void music.iniciar();
-  }, [status]);
 
   // Ya dentro y con Practicar pintado, se prepara en segundo plano lo que Estudiar va a pedir.
   useEffect(() => {

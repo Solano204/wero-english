@@ -13,7 +13,6 @@ import { applyGameGrade } from '@/data/repos/juegos';
 import { getRandomEntries } from '@/data/repos/frases';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -66,9 +65,6 @@ export function usePartidaPares() {
   const { nivel, config, filtrar } = useNivel('pares', params?.nivel);
   const nv = config as NivelPares | null;
   const filter = useSettingsStore((s) => s.filter);
-  // Se necesita oír bien las dos frases al acertar un par: la música,
-  // aunque fuera baja, competiría justo en ese momento.
-  useMusicaPantalla('silencio');
   useCortarAudioAlSalir();
 
   const [tablero, setTablero] = useState<ParesTablero | null>(null);

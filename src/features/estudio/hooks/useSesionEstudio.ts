@@ -13,7 +13,6 @@ import { useAuthStore } from '@/estado/useAuthStore';
 import { useSessionStore } from '@/features/estudio/hooks/useSessionStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as notifications from '@/services/notificaciones';
 import type { StudyCard } from '@/types';
@@ -146,7 +145,6 @@ export function useSesionEstudio() {
   const [origenTrozos, setOrigenTrozos] = useState<{ x: number; y: number } | null>(null);
 
   // Misma pista que el resto de la app, pero más baja: aquí se estudia.
-  useMusicaPantalla('app', { volumenFactor: 0.4 });
 
   const alMontar = useEffectEvent(() => {
     if (!user) return;

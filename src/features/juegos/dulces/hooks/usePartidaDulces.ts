@@ -17,7 +17,6 @@ import { shuffle } from '@/domain/arreglos';
 import { getRandomEntries } from '@/data/repos/frases';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -52,9 +51,6 @@ export function usePartidaDulces() {
   const autoAudio = useSettingsStore((s) => s.autoAudio);
   const { nivel, config, filtrar } = useNivel('dulces', params?.nivel);
   const nv = config as NivelDulces | null;
-  // Se necesita oír bien la voz del match y de la pregunta: la música
-  // competiría justo en esos momentos.
-  useMusicaPantalla('silencio');
   useCortarAudioAlSalir();
 
   const { COLS_DEF, ROWS_DEF, COLORES_DEF, JUGADAS_DEF, META_DEF } = RESPALDO_DULCES;
@@ -150,7 +146,7 @@ export function usePartidaDulces() {
   useEffect(() => {
     montado.current = true;
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado === 'active') return;
+      if (estado !== 'background') return;
       audio.stop();
       cancelarVozMatch(false);
       // El tope de la respuesta se queda: si la voz no vuelve, al regresar

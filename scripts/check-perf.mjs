@@ -56,8 +56,8 @@ const MODAL_PERMITIDO = new Set(['src/shared/ui/HojaConsentimiento.tsx']);
 
 /** 5 · Listeners a nivel de módulo, que viven lo que vive la app a propósito. */
 const LISTENER_DE_MODULO = new Set([
-  'src/services/musica.ts', // pausa la música al ir a segundo plano, toda la vida de la app
   'src/shared/hooks/usePrimerPlano.ts', // un solo AppState compartido: se quita con el último suscriptor
+  'src/services/audio/estado.ts', // rearma la sesión de audio al volver de segundo plano, toda la vida de la app
 ]);
 
 /** 8 · Módulos que se evalúan en el arranque en frío. */

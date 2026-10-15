@@ -14,7 +14,6 @@ import { answerMode, imagenRevelaSignificado, instructionFor, promptFor } from '
 import { isCloseEnough } from '@/domain/texto';
 import { color, font, layout, motionDuration, space, aparecer, desaparecer, tarjetaEntra, tarjetaSale, type WorldId } from '@/theme';
 import type { RellenoHueco } from './FraseHueco';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import * as audio from '@/services/audio';
 import type { StudyCard } from '@/types';
 import { useEfectoResultado } from '@/shared/hooks/useEfectoResultado';
@@ -153,14 +152,6 @@ export function StudyCardView({
     return () => clearTimeout(t);
   });
   useEffect(() => efectoCardId(), [cardId, autoAudio]);
-
-  // Escuchar y Dictado son ejercicios de oído puro: hasta la música de
-  // fondo suave estorba. Cada tarjeta es un montaje nuevo (StudyScreen le
-  // da key por card.kind), así que esto alcanza sin más lógica: se
-  // pausa al entrar a una de oído y se retoma sola al salir.
-  useMusicaPantalla(
-    card.kind === 'escuchar' || card.kind === 'dictado' ? 'silencio' : 'app'
-  );
 
   const handleChoice = (value: string) => {
     if (locked) return;

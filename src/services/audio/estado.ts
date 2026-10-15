@@ -1,3 +1,4 @@
+import { AppState } from 'react-native';
 import { setAudioModeAsync, type AudioPlayer, type AudioSource } from 'expo-audio';
 import { cargaPaqueteDevGuardado } from './efectos';
 
@@ -54,7 +55,7 @@ export const TOPE_NATIVO_MS = 1500;
  * respuesta en vez de quedarse colgado. Las esperas de fin (playAndWait,
  * waitUntilDone) llevan además su propio tope por duración: ver topeEspera.
  */
-export const TOPE_ABSOLUTO_MS = 20000;
+export const TOPE_ABSOLUTO_MS = 8000;
 
 export function conTope<T>(promesa: Promise<T>, ms: number, siExpira: T): Promise<T> {
   let vencido: ReturnType<typeof setTimeout>;
@@ -63,6 +64,18 @@ export function conTope<T>(promesa: Promise<T>, ms: number, siExpira: T): Promis
   });
   return Promise.race([promesa, tope]).finally(() => clearTimeout(vencido));
 }
+
+/**
+ * Al ir a segundo plano, expo-audio suelta el foco de audio de Android y deja los players
+ * inactivos (AudioModule.kt, `OnActivityEntersBackground` → `releaseAudioFocus()`). El modo de
+ * audio que se aplicó al arrancar ya no vale: si nadie lo vuelve a pedir, todo lo que se
+ * reproduzca después sale mudo y la app no se entera. Aquí se baja el seguro para que el
+ * siguiente `initAudio()` —que ya corre antes de CADA reproducción, en reproducir() y en
+ * playSfx()— lo aplique otra vez. Es la autorreparación de la sesión de audio.
+ */
+AppState.addEventListener('change', (estado) => {
+  if (estado !== 'active') frase.ready = false;
+});
 
 export async function initAudio(): Promise<void> {
   if (frase.ready) return;

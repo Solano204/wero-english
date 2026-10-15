@@ -1,6 +1,5 @@
 import { createAudioPlayer } from 'expo-audio';
 import * as media from '@/services/media';
-import * as music from '@/services/musica';
 import { INTERVALO_ESTADO_MS, estados, marcar, posicionDe, soltar, suena, vigilar } from './estadoReproductor';
 import {
   ARRANQUE_TIMEOUT_MS,
@@ -145,11 +144,6 @@ function reproducir(relPath: string | null, rate: number): Promise<boolean> {
       vigilarArranque(frase.player, miId, rate, 0);
       resultado = true;
       avisarReproduccion(relPath, rate);
-      // Ducking: la música se agacha mientras suena esta voz y se
-      // recupera sola cuando isPlaying() diga que ya no hay nada
-      // sonando en el player de frases (por fin natural o por stop()).
-      void music.duck(true);
-      void waitUntilDone().then(() => music.duck(false));
     } catch (err) {
       if (__DEV__) console.warn('[audio] no se pudo reproducir', relPath, err);
     }
@@ -318,13 +312,11 @@ export function pauseFrase(): void {
     /* sin consecuencia */
   }
   if (frase.player) marcar(frase.player, { playing: false, arrancando: false });
-  // La música vuelve mientras la voz está en pausa.
-  void music.duck(false);
 }
 
 /**
  * Reanuda la frase pausada donde iba. Devuelve false si ya no hay
- * player o si no pudo arrancar (nadie sonando, nada que agachar).
+ * player o si no pudo arrancar.
  */
 export function resumeFrase(): boolean {
   if (!frase.player) return false;
@@ -337,25 +329,7 @@ export function resumeFrase(): boolean {
   }
   marcar(frase.player, { arrancando: true });
   vigilarArranque(frase.player, frase.reproduccionId, e?.rate ?? 1, desde);
-  void music.duck(true);
-  void esperarFinReanudado(frase.reproduccionId).then(() => music.duck(false));
   return true;
-}
-
-/**
- * Espera a que la frase reanudada termine para subir la música. Tras
- * play() el estado "playing" tarda un instante en reflejarse, y aquí
- * currentTime ya no es 0, así que waitUntilDone() no esperaría el
- * arranque y creería que ya terminó. Si stop() o una frase nueva toman
- * el player (cambia el token) sale de inmediato: la música no se queda
- * agachada esperando el timeout.
- */
-async function esperarFinReanudado(miId: number): Promise<void> {
-  const t0 = Date.now();
-  while (!isPlaying() && frase.reproduccionId === miId && Date.now() - t0 < ARRANQUE_TIMEOUT_MS) {
-    await new Promise((r) => setTimeout(r, 30));
-  }
-  if (frase.reproduccionId === miId) await waitUntilDone();
 }
 
 /**

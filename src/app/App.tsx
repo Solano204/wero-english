@@ -50,7 +50,7 @@ export default function App() {
   // pausa) sigue ahí, pero el usuario decide cuándo seguir.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (estado) => {
-      if (estado !== 'active') audio.detenerTodo();
+      if (estado === 'background') audio.detenerTodo();
     });
     return () => sub.remove();
   }, []);

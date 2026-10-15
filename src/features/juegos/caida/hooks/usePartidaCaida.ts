@@ -15,7 +15,6 @@ import { getNiveles } from '@/data/repos/niveles';
 import { getRandomEntries } from '@/data/repos/frases';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -55,9 +54,6 @@ export function usePartidaCaida() {
   const filter = useSettingsStore((s) => s.filter);
   const autoAudio = useSettingsStore((s) => s.autoAudio);
   const reducido = useMovimientoReducido();
-  // Se necesita oír bien la voz de la pausa al acertar: la música,
-  // aunque fuera baja, competiría justo en ese momento.
-  useMusicaPantalla('silencio');
   useCortarAudioAlSalir();
 
   const [rounds, setRounds] = useState<CaidaRound[]>([]);

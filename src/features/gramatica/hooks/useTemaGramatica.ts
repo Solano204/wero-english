@@ -6,7 +6,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { runOnUI, scrollTo, useAnimatedRef, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated';
 import { loadContent } from '@/data/contenido';
-import { useMusicaPantalla } from '@/estado/useMusicaPantalla';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as audio from '@/services/audio';
 import { layout, motionDuration, motionEasing, space } from '@/theme';
@@ -57,10 +56,6 @@ export function useTemaGramatica() {
   const nav = useNavigation<Nav>();
   const { params } = useRoute<R>();
   const { gramatica } = loadContent();
-  // Silencio total: entre la voz de los ejemplos y "Escuchar todos" la
-  // música de fondo solo estorba, a diferencia de Estudio donde queda
-  // más baja de fondo.
-  useMusicaPantalla('silencio');
   const reducido = useMovimientoReducido();
   const scrollY = useSharedValue(0);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
