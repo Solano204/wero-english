@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Button, Card, EmptyState, Header, ProgressBar, Screen } from '@/shared/ui';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { explicar } from '@/domain/minimalPairs';
 import { MedidorMicrofono } from '@/shared/ui/MedidorMicrofono';
-import { color, font, radius, space, aparecer } from '@/theme';
+import { color, font, space, aparecer } from '@/theme';
 import { useParesMinimos } from '@/features/sonidos/hooks/useParesMinimos';
 
 /**
@@ -22,6 +22,24 @@ import { useParesMinimos } from '@/features/sonidos/hooks/useParesMinimos';
  */
 export function MinimalPairsScreen() {
   const { nav, estado, rounds, idx, fase, ocupado, sinVoz, nivel, enDispositivo, veredicto, hoja, efecto, fallidos, round, escuchar, siguiente } = useParesMinimos();
+  const scroll = useRef<ScrollView>(null);
+  /** Dónde empieza la tarjeta de resultado dentro del scroll (la mide su onLayout). */
+  const yResultado = useRef(0);
+
+  // Lo más importante de esta pantalla es LEER el resultado: al aparecer, el
+  // scroll baja hasta él en vez de dejarlo fuera de la vista.
+  useEffect(() => {
+    if (!veredicto) return;
+    const id = requestAnimationFrame(() => {
+      scroll.current?.scrollTo({ y: Math.max(0, yResultado.current - space.md), animated: true });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [veredicto]);
+
+  // Palabra nueva: se empieza por arriba, no donde quedó el resultado anterior.
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [idx]);
 
   if (!estado.ok) {
     return (
@@ -80,8 +98,14 @@ export function MinimalPairsScreen() {
         <ProgressBar value={idx} total={rounds.length} />
       </View>
 
-      {/* El cuerpo hace scroll si no cabe; el pie (micrófono y botones) queda fijo y nunca se encima. */}
-      <ScrollView style={styles.cuerpo} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+      {/* Todo el contenido va en una sola columna dentro del scroll, en orden y sin encimarse:
+          lo único fijo abajo son los botones. */}
+      <ScrollView
+        ref={scroll}
+        style={styles.cuerpo}
+        contentContainerStyle={styles.body}
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={styles.instruccion}>Di esta palabra</Text>
         <Text style={styles.palabra}>{round.objetivo}</Text>
         <Text style={styles.significado}>{round.objetivoEs}</Text>
@@ -92,14 +116,21 @@ export function MinimalPairsScreen() {
         />
 
         <Card style={styles.contraste}>
-          <Text style={styles.contrasteTexto}>
+          {/* Sin numberOfLines: con una palabra larga el aviso pasa a dos renglones y la tarjeta crece. */}
+          <Text style={styles.contrasteTexto} textBreakStrategy="simple">
             No vaya a sonar como <Text style={styles.confusa}>{round.confusa}</Text>
             {round.confusaEs ? ` (${round.confusaEs})` : ''}
           </Text>
         </Card>
 
         {exp ? (
-          <Animated.View entering={aparecer()} style={styles.resultado}>
+          <Animated.View
+            entering={aparecer()}
+            style={styles.resultado}
+            onLayout={(e) => {
+              yResultado.current = e.nativeEvent.layout.y;
+            }}
+          >
             <Animated.View style={efecto.estilo}>
               <Card
                 style={styles.resultadoCard}
@@ -126,16 +157,24 @@ export function MinimalPairsScreen() {
             ) : null}
           </Animated.View>
         ) : null}
-      </ScrollView>
 
-      <View style={styles.pie}>
+        {/* El micrófono va DEBAJO del resultado, en su caja del tamaño máximo: crecer con la voz no tapa la tarjeta. */}
         <View style={styles.medidor}>
           <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
-          {/* Siempre ocupa su renglón: aparecer o irse no mueve el botón. */}
+          {/* Siempre ocupa su renglón: aparecer o irse no mueve nada. */}
           <Text style={styles.sinVoz} accessibilityLiveRegion="polite">
             {sinVoz ? 'No te escucho. Acércate al teléfono o habla un poco más fuerte.' : ' '}
           </Text>
         </View>
+
+        <Text style={styles.privacidad}>
+          {enDispositivo
+            ? 'Tu voz se reconoce en este teléfono. No se graba nada.'
+            : 'El servicio de voz del teléfono puede procesar tu voz en sus servidores. Wero no graba nada.'}
+        </Text>
+      </ScrollView>
+
+      <View style={styles.pie}>
         <Button
           label={etiquetaBoton}
           onPress={() => void escuchar()}
@@ -155,11 +194,6 @@ export function MinimalPairsScreen() {
             full
           />
         ) : null}
-        <Text style={styles.privacidad}>
-          {enDispositivo
-            ? 'Tu voz se reconoce en este teléfono. No se graba nada.'
-            : 'El servicio de voz del teléfono puede procesar tu voz en sus servidores. Wero no graba nada.'}
-        </Text>
       </View>
       {hoja}
     </Screen>
@@ -175,7 +209,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.lg,
     paddingTop: space.lg,
-    paddingBottom: space.lg,
+    // Aire de sobra al final: con el resultado abajo, el scroll llega hasta
+    // el final sin que el pie fijo tape la nota de privacidad.
+    paddingBottom: space.xl,
   },
   instruccion: {
     fontSize: font.size.xs,
@@ -191,12 +227,12 @@ const styles = StyleSheet.create({
     color: color.text,
   },
   significado: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
-  contraste: {
-    alignSelf: 'stretch',
-    backgroundColor: color.surfaceAlt,
-    borderRadius: radius.md,
-  },
+  contraste: { alignSelf: 'stretch' },
   contrasteTexto: {
+    // `alignSelf` y `flexShrink`: el renglón se ajusta al ancho de la tarjeta y
+    // parte en dos en vez de salirse por la derecha («…cap (gorra)» cortado).
+    alignSelf: 'stretch',
+    flexShrink: 1,
     fontFamily: font.family.body,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.5,
