@@ -128,6 +128,11 @@ export function RootNavigator() {
       <Stack.Screen name="Lecturas" getComponent={() => require('@/features/lecturas/screens/LecturasScreen').LecturasScreen} />
       <Stack.Screen name="Lectura" getComponent={() => require('@/features/lecturas/screens/LecturaScreen').LecturaScreen} />
       <Stack.Screen name="Diagnostics" getComponent={() => require('@/features/ajustes/screens/DiagnosticsScreen').DiagnosticsScreen} />
+      {/* Oculta, pero NO solo en __DEV__: los testers corren release y es ahí donde hay que medir el audio. */}
+      <Stack.Screen
+        name="DiagnosticoAudio"
+        getComponent={() => require('@/features/ajustes/screens/DiagnosticoAudioScreen').DiagnosticoAudioScreen}
+      />
       {__DEV__ ? <Stack.Screen name="SfxSampler" getComponent={() => require('@/features/ajustes/screens/SfxSamplerScreen').SfxSamplerScreen} /> : null}
       {__DEV__ ? <Stack.Screen name="ProbarVoz" getComponent={() => require('@/features/ajustes/screens/ProbarVozScreen').ProbarVozScreen} /> : null}
     </Stack.Navigator>

@@ -243,3 +243,4 @@ export {
   type ContadoresAudio,
   type EventoAudio,
 } from '@/services/audio/registro';
+export { pruebaConMicrofono, pruebaDeEstres, type ResultadoPrueba } from '@/services/audio/diagnostico';

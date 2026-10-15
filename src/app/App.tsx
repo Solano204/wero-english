@@ -68,6 +68,7 @@ export default function App() {
             onReady={() => {
               rutaPrevia.current = navigationRef.getCurrentRoute()?.name;
               setPantallaActual(rutaPrevia.current);
+              audio.setPantallaAudio(rutaPrevia.current ?? null);
             }}
             onStateChange={() => {
               const actual = navigationRef.getCurrentRoute()?.name;
@@ -80,6 +81,7 @@ export default function App() {
               if (actual !== previa) audio.detenerTodo();
               rutaPrevia.current = actual;
               setPantallaActual(actual);
+              audio.setPantallaAudio(actual ?? null);
             }}
           >
             <StatusBar hidden={OCULTAR_BARRA_ESTADO} style={tema.claro ? 'dark' : 'light'} />

@@ -63,6 +63,8 @@ export type RootStackParams = {
   Stuck: undefined;
   Deck: undefined;
   Diagnostics: undefined;
+  /** Pantalla oculta: 7 toques en la versión, en Ajustes → Acerca de. También en release. */
+  DiagnosticoAudio: undefined;
   SfxSampler: undefined;
   ProbarVoz: undefined;
 };

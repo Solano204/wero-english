@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Button, Card, Header, Screen } from '@/shared/ui';
+import Constants from 'expo-constants';
+import { Button, Card, Header, Presionable, Screen } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { FilaLegal } from '@/features/ajustes/components/FilaLegal';
 import { setSimularCargaLenta } from '@/shared/hooks/useCarga';
@@ -161,6 +162,7 @@ export function SettingsScreen() {
           }
           onPress={() => void copiarReporte()}
         />
+        <FilaVersion onSieteToques={() => nav.navigate('DiagnosticoAudio')} />
       </Card>
 
       <Button
@@ -203,8 +205,40 @@ export function SettingsScreen() {
   );
 }
 
+/** Toques seguidos que abren el Diagnóstico de audio. */
+const TOQUES_DIAGNOSTICO = 7;
+/** Si pasa más de esto entre dos toques, la cuenta vuelve a empezar: nadie lo abre por accidente. */
+const VENTANA_TOQUES_MS = 2000;
+
+/**
+ * La versión de la app. Siete toques seguidos abren el Diagnóstico de audio: es la puerta que usan los
+ * testers para correr la prueba de estrés y copiar el reporte sin necesitar un cable.
+ */
+function FilaVersion({ onSieteToques }: { onSieteToques: () => void }) {
+  const toques = React.useRef(0);
+  const ultimo = React.useRef(0);
+  const version = Constants.expoConfig?.version ?? '?';
+
+  const tocar = () => {
+    const ahora = Date.now();
+    toques.current = ahora - ultimo.current > VENTANA_TOQUES_MS ? 1 : toques.current + 1;
+    ultimo.current = ahora;
+    if (toques.current < TOQUES_DIAGNOSTICO) return;
+    toques.current = 0;
+    onSieteToques();
+  };
+
+  return (
+    <Presionable onPress={tocar} style={styles.version}>
+      <Text style={styles.versionTexto}>Versión {version}</Text>
+    </Presionable>
+  );
+}
+
 const styles = StyleSheet.create({
   card: { gap: space.lg },
+  version: { paddingVertical: space.sm },
+  versionTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   label: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, marginTop: space.xs },
   perfilFila: { gap: space.xs },
