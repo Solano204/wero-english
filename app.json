@@ -2,15 +2,12 @@
   "expo": {
     "name": "Wero",
     "slug": "wero",
-    "version": "1.3.0",
+    "version": "1.3.1",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "scheme": "wero",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "splash": {
-      "resizeMode": "contain",
-      "backgroundColor": "#07080B"
-    },
     "assetBundlePatterns": [
       "assets/data/**/*",
       "assets/aud/**/*",
@@ -26,9 +23,10 @@
     },
     "android": {
       "package": "app.wero.mobile",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
-        "backgroundColor": "#07080B"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1F5BFF"
       },
       "permissions": [
         "RECEIVE_BOOT_COMPLETED",
@@ -123,7 +121,15 @@
       ],
       ["expo-audio", { "enableBackgroundPlayback": false }],
       "./plugins/withFirmaRelease.js",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon.png",
+          "backgroundColor": "#07080B",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ],
       "expo-sqlite",
       [
         "expo-navigation-bar",
