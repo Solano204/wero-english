@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generado": "2026-08-30",
-  "total_entradas": 1524,
-  "total_packs": 17,
+  "total_entradas": 3764,
+  "total_packs": 24,
   "mundos": [
     {
       "id": "dia_a_dia",
@@ -15,8 +15,8 @@
         "conversation",
         "cars"
       ],
-      "total_entradas": 262,
-      "total_packs": 3,
+      "total_entradas": 1011,
+      "total_packs": 5,
       "tiene_lenguaje_fuerte": true
     },
     {
@@ -43,8 +43,8 @@
         "money",
         "work"
       ],
-      "total_entradas": 289,
-      "total_packs": 3,
+      "total_entradas": 416,
+      "total_packs": 4,
       "tiene_lenguaje_fuerte": true
     },
     {
@@ -57,8 +57,8 @@
         "relations",
         "emotions"
       ],
-      "total_entradas": 176,
-      "total_packs": 2,
+      "total_entradas": 645,
+      "total_packs": 3,
       "tiene_lenguaje_fuerte": true
     },
     {
@@ -71,8 +71,8 @@
         "culture",
         "school"
       ],
-      "total_entradas": 169,
-      "total_packs": 2,
+      "total_entradas": 1064,
+      "total_packs": 5,
       "tiene_lenguaje_fuerte": true
     },
     {
@@ -606,6 +606,167 @@
       "archivos_imagen": 0,
       "peso_mb": 2.9,
       "url": "https://media.wero.app/v1/fonetica_sonido/"
+    },
+    {
+      "id": "cultura_modismos",
+      "mundo": "cultura",
+      "nombre": "Modismos y dichos",
+      "descripcion": "Lo que no se traduce literal",
+      "orden": 3,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v17_modismos"
+      ],
+      "total_entradas": 746,
+      "nivel_1": 26,
+      "nivel_2": 582,
+      "nivel_3": 138,
+      "vulgaridad_0": 728,
+      "vulgaridad_1": 14,
+      "vulgaridad_2": 4,
+      "archivos_audio": 1492,
+      "archivos_imagen": 746,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "dia_a_dia_phrasal",
+      "mundo": "dia_a_dia",
+      "nombre": "Phrasal verbs de diario",
+      "descripcion": "El verbo y su preposición",
+      "orden": 4,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v18_phrasal"
+      ],
+      "total_entradas": 202,
+      "nivel_1": 43,
+      "nivel_2": 152,
+      "nivel_3": 7,
+      "vulgaridad_0": 197,
+      "vulgaridad_1": 4,
+      "vulgaridad_2": 1,
+      "archivos_audio": 404,
+      "archivos_imagen": 202,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "cultura_pantalla",
+      "mundo": "cultura",
+      "nombre": "Frases de series y películas",
+      "descripcion": "Lo que oyes en pantalla",
+      "orden": 4,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v19_pantalla"
+      ],
+      "total_entradas": 55,
+      "nivel_1": 3,
+      "nivel_2": 34,
+      "nivel_3": 18,
+      "vulgaridad_0": 51,
+      "vulgaridad_1": 3,
+      "vulgaridad_2": 1,
+      "archivos_audio": 110,
+      "archivos_imagen": 55,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "cultura_gramatica",
+      "mundo": "cultura",
+      "nombre": "Palabras que se confunden",
+      "descripcion": "Las que siempre se cambian",
+      "orden": 5,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v20_gramatica"
+      ],
+      "total_entradas": 94,
+      "nivel_1": 35,
+      "nivel_2": 53,
+      "nivel_3": 6,
+      "vulgaridad_0": 94,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
+      "archivos_audio": 188,
+      "archivos_imagen": 94,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "dinero_cortesia",
+      "mundo": "dinero",
+      "nombre": "Cortesía y trato en el trabajo",
+      "descripcion": "Cómo pedir y cómo contestar",
+      "orden": 4,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v21_cortesia"
+      ],
+      "total_entradas": 127,
+      "nivel_1": 42,
+      "nivel_2": 72,
+      "nivel_3": 13,
+      "vulgaridad_0": 127,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
+      "archivos_audio": 254,
+      "archivos_imagen": 127,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "dia_a_dia_frases",
+      "mundo": "dia_a_dia",
+      "nombre": "Frases de todos los días",
+      "descripcion": "Lo que se dice a diario",
+      "orden": 5,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v22_frases_diario"
+      ],
+      "total_entradas": 547,
+      "nivel_1": 298,
+      "nivel_2": 223,
+      "nivel_3": 26,
+      "vulgaridad_0": 541,
+      "vulgaridad_1": 5,
+      "vulgaridad_2": 1,
+      "archivos_audio": 1094,
+      "archivos_imagen": 547,
+      "peso_mb": 0,
+      "url": null
+    },
+    {
+      "id": "gente_trato",
+      "mundo": "gente",
+      "nombre": "Trato, ánimo y relaciones",
+      "descripcion": "Con la gente de tu vida",
+      "orden": 3,
+      "gratis": true,
+      "empaquetado": true,
+      "pack_ids_origen": [
+        "v23_gente_trato"
+      ],
+      "total_entradas": 469,
+      "nivel_1": 169,
+      "nivel_2": 269,
+      "nivel_3": 31,
+      "vulgaridad_0": 440,
+      "vulgaridad_1": 15,
+      "vulgaridad_2": 14,
+      "archivos_audio": 938,
+      "archivos_imagen": 469,
+      "peso_mb": 0,
+      "url": null
     }
   ]
 }
