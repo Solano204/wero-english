@@ -43,7 +43,7 @@ export function EncabezadoNiveles({ titulo, estrellas, maximo, scrollY, onBack }
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, banda]}>
         {Platform.OS === 'ios' ? (
           <>
-            <BlurView intensity={blur.medio} tint="dark" style={StyleSheet.absoluteFill} />
+            <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
             <View style={[StyleSheet.absoluteFill, styles.velo]} />
           </>
         ) : (

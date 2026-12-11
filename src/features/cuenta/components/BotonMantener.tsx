@@ -3,7 +3,7 @@ import { AccessibilityInfo, ActivityIndicator, Alert, StyleSheet, Text, View } f
 import Animated, { cancelAnimation, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Presionable } from '@/shared/ui/Presionable';
 import * as haptics from '@/services/haptics';
-import { color, font, motionConfirmar, motionDuration, motionEasing, radius, space } from '@/theme';
+import { acento, color, font, motionConfirmar, motionDuration, motionEasing, radius, space } from '@/theme';
 import { corrimientoRelleno, useAnchoRelleno } from '@/shared/ui/fx/rellenoBarra';
 
 interface Props {
@@ -75,7 +75,7 @@ export function BotonMantener({ etiqueta, onConfirmar, cargando = false, dialogo
     >
       <Animated.View style={[styles.relleno, relleno]} onLayout={alMedir} pointerEvents="none" />
       <View style={styles.contenido} pointerEvents="none">
-        {cargando ? <ActivityIndicator color={color.wrong} size="small" /> : null}
+        {cargando ? <ActivityIndicator color={acento.terracota} size="small" /> : null}
         <Text style={styles.texto}>{cargando ? 'Borrando…' : etiqueta}</Text>
       </View>
     </Presionable>
@@ -87,11 +87,12 @@ const styles = StyleSheet.create({
     minHeight: 58,
     borderRadius: radius.pill,
     borderWidth: 1.5,
-    borderColor: color.wrong,
+    borderColor: acento.terracota,
+    backgroundColor: color.surface,
     overflow: 'hidden',
     justifyContent: 'center',
   },
-  relleno: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.wrongSoft },
+  relleno: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.terracotaSoft },
   contenido: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -99,5 +100,5 @@ const styles = StyleSheet.create({
     gap: space.sm,
     paddingHorizontal: space.lg,
   },
-  texto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.wrong },
+  texto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: acento.terracota },
 });

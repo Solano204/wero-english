@@ -23,7 +23,9 @@ export function ContractionsScreen() {
         <EmptyState
           icon="warning"
           title="Falta el contenido"
-          body="Pega contracciones.json en assets/data y recarga la app."
+          body="Esta sección requiere la descarga del paquete de contenido."
+          actionLabel="Descargar ahora"
+          onAction={() => nav.navigate('Downloads')}
         />
       </Screen>
     );
@@ -136,11 +138,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingVertical: space.sm,
     borderRadius: radius.pill,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
-  tabOn: { backgroundColor: color.accentSoft, borderColor: color.accent },
+  tabOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
   tabText: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   tabTextOn: { color: color.accent, fontFamily: font.family.bodyStrong },
 

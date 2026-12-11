@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { color, font, radius, space } from '@/theme';
+import { acento, color, font, radius, space } from '@/theme';
 import type { Registro, Vulgaridad } from '@/types';
 import { Icon, type IconName } from './Icon';
 
@@ -73,7 +73,7 @@ const tones: Record<Tone, { wrap: object; text: object }> = {
     text: { color: color.textMuted },
   },
   warn: {
-    wrap: { backgroundColor: color.riskWarnSoft },
+    wrap: { backgroundColor: color.riskWarnSoft, borderWidth: 1, borderColor: acento.ambar },
     text: { color: color.riskWarn },
   },
   strong: {

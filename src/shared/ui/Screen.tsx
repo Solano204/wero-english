@@ -225,7 +225,15 @@ export function Screen({
         </View>
       ) : null}
       {footer ? (
-        <View style={styles.footer} onLayout={flotante !== undefined ? (e) => setInicioFooter(e.nativeEvent.layout.y) : undefined}>
+        <View
+          style={[
+            styles.footer,
+            altoPestanas > 0
+              ? { paddingBottom: altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.md }
+              : null,
+          ]}
+          onLayout={flotante !== undefined ? (e) => setInicioFooter(e.nativeEvent.layout.y) : undefined}
+        >
           {footer}
         </View>
       ) : null}
@@ -259,7 +267,7 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.borderStrong,
-    backgroundColor: color.bgFin,
+    borderTopColor: color.border,
+    backgroundColor: color.surface,
   },
 });

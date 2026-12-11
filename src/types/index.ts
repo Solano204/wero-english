@@ -8,3 +8,4 @@ export * from './study';
 export * from './game';
 export * from './auth';
 export * from './economy';
+export * from './aventura';

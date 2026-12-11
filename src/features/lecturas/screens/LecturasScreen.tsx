@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Carga, Header, Screen } from '@/shared/ui';
+import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { Hueso, HuesoTarjeta, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { TarjetaLectura, type LecturaFila } from '@/features/lecturas/components/TarjetaLectura';
@@ -69,12 +69,11 @@ export function LecturasScreen() {
           </ProveedorEsqueleto>
         }
         vacio={
-          <Card>
-            <Text style={styles.vacio}>
-              Todavía no hay historias cargadas. El archivo lecturas.json está
-              vacío o no se generó.
-            </Text>
-          </Card>
+          <EmptyState
+            icon="books"
+            title="Todavía no hay historias cargadas"
+            body="El archivo lecturas.json está vacío o no se generó."
+          />
         }
       >
         {(filas) => (
@@ -99,5 +98,4 @@ const styles = StyleSheet.create({
   list: { gap: space.sm, marginBottom: space.md },
   // Mide lo que SectionTitle (título de 18 con su margen).
   tituloHueso: { height: Math.round(font.size.lg * 1.35), justifyContent: 'center', marginTop: space.md, marginBottom: space.sm },
-  vacio: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
 });

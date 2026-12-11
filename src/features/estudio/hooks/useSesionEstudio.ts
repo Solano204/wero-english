@@ -150,6 +150,7 @@ export function useSesionEstudio() {
     if (!user) return;
     void start(user.id, settings.filter(), settings.metaDiaria, settings.nuevasPorDia, {
       soloNuevas: params?.modo === 'nuevas',
+      rutina: params?.modo === 'rutina',
     });
     return () => reset();
     // Se arranca una sola vez al montar: las dependencias completas
@@ -222,7 +223,10 @@ export function useSesionEstudio() {
     setFin(null);
     cerrada.current = false;
     salidaManual.current = false;
-    void start(user.id, settings.filter(), settings.metaDiaria, settings.nuevasPorDia, { soloNuevas });
+    void start(user.id, settings.filter(), settings.metaDiaria, settings.nuevasPorDia, {
+      soloNuevas,
+      rutina: !soloNuevas && params?.modo === 'rutina',
+    });
   };
   const seguirRepasando = () => otraSesion(false);
   const aprenderNuevas = () => otraSesion(true);

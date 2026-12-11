@@ -57,10 +57,10 @@ const styles = StyleSheet.create({
   grupo: {
     flexDirection: 'row',
     alignSelf: 'flex-start',
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.borderStrong,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
     overflow: 'hidden',
   },
   centro: { alignSelf: 'center' },

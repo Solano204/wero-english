@@ -20,8 +20,14 @@ import {
 } from '@/domain/perfilInicial';
 import { useShallow } from 'zustand/react/shallow';
 
-export type PasoOnboarding = 'intro' | PasoPerfil;
+export type PasoOnboarding = 'intro' | PasoPerfil | 'meta';
 export type Direccion = 'adelante' | 'atras';
+
+export const METAS_ONBOARDING = [
+  { valor: 5, subtitulo: 'frases al día', etiqueta: 'Ritmo ligero' },
+  { valor: 15, subtitulo: 'frases al día', etiqueta: 'Recomendado' },
+  { valor: 30, subtitulo: 'frases al día', etiqueta: 'Ritmo intensivo' },
+] as const;
 
 /**
  * Los primeros pasos: la presentación, las preguntas del perfil y el resumen.
@@ -54,6 +60,7 @@ export function usePrimerosPasos() {
   const [direccion, setDireccion] = useState<Direccion>('adelante');
   const [slide, setSlide] = useState(0);
   const [permisoNegado, setPermisoNegado] = useState(false);
+  const [metaDiaria, setMetaDiaria] = useState<number>(15);
   const { pedir: pedirConsentimiento, hoja } = useConsentimiento();
   // En Expo Go no hay notificaciones desde el SDK 53. Se dice tal cual
   // en vez de fingir que el usuario negó un permiso que nunca se pidió.
@@ -66,12 +73,14 @@ export function usePrimerosPasos() {
   const mover = (destino: PasoOnboarding, dir: Direccion, r: RespuestasPerfil, alc: number) => {
     setDireccion(dir);
     setPaso(destino);
-    if (destino !== 'intro') guardarBorrador({ paso: destino, alcanzado: alc, respuestas: r });
+    if (destino !== 'intro' && destino !== 'meta') {
+      guardarBorrador({ paso: destino, alcanzado: alc, respuestas: r });
+    }
   };
 
   const actualizar = (r: RespuestasPerfil) => {
     setRespuestas(r);
-    if (paso !== 'intro') guardarBorrador({ paso, alcanzado, respuestas: r });
+    if (paso !== 'intro' && paso !== 'meta') guardarBorrador({ paso, alcanzado, respuestas: r });
   };
 
   const empezar = () => mover('p1', 'adelante', respuestas, alcanzado);
@@ -80,7 +89,11 @@ export function usePrimerosPasos() {
   const cambiarVentana = (desde: string, hasta: string) => actualizar({ ...respuestas, desde, hasta });
 
   const siguiente = () => {
-    if (paso === 'intro' || paso === 'resumen' || !puedeAvanzar(respuestas, paso)) return;
+    if (paso === 'intro' || paso === 'resumen' || paso === 'meta' || !puedeAvanzar(respuestas, paso)) return;
+    if (paso === 'p2' && !volverAlResumen) {
+      mover('meta', 'adelante', respuestas, alcanzado);
+      return;
+    }
     const destino = destinoSiguiente(paso, volverAlResumen);
     const alc = Math.max(alcanzado, indicePaso(destino));
     setAlcanzado(alc);
@@ -88,16 +101,30 @@ export function usePrimerosPasos() {
     mover(destino, 'adelante', respuestas, alc);
   };
 
-  /** Regresa un paso (o al resumen, si venía de «Cambiar»). En la primera pregunta no hace nada: la pantalla pregunta si sale. */
+  /** En la primera pregunta solo hay atrás si llegó con «Cambiar» (regresa al resumen); si no, la pantalla pregunta si sale. */
+  const puedeAtras = paso !== 'intro' && (paso !== 'p1' || volverAlResumen);
+
+  /** Regresa un paso (o al resumen, si venía de «Cambiar»). */
   const atras = () => {
-    if (paso === 'intro' || paso === 'p1') return;
+    if (!puedeAtras) return;
+    if (paso === 'meta') {
+      const destino = volverAlResumen ? 'resumen' : 'p2';
+      setVolverAlResumen(false);
+      mover(destino, 'atras', respuestas, alcanzado);
+      return;
+    }
+    if (paso === 'resumen') {
+      setVolverAlResumen(false);
+      mover('meta', 'atras', respuestas, alcanzado);
+      return;
+    }
     const destino = volverAlResumen ? 'resumen' : pasoAnterior(paso);
     setVolverAlResumen(false);
     mover(destino, 'atras', respuestas, alcanzado);
   };
 
   const irA = (destino: PasoPerfil) => {
-    if (paso === 'intro' || destino === paso || !puedeSaltarA(alcanzado, destino)) return;
+    if (paso === 'intro' || paso === 'meta' || destino === paso || !puedeSaltarA(alcanzado, destino)) return;
     setVolverAlResumen(false);
     mover(destino, indicePaso(destino) > indicePaso(paso) ? 'adelante' : 'atras', respuestas, alcanzado);
   };
@@ -107,11 +134,24 @@ export function usePrimerosPasos() {
     mover(destino, 'atras', respuestas, alcanzado);
   };
 
-  /** Una sola transacción: el perfil, el interruptor de avisos (si ya se decidió) y el fin del onboarding. */
+  const cambiarMetaDesdeResumen = () => {
+    setVolverAlResumen(true);
+    mover('meta', 'atras', respuestas, alcanzado);
+  };
+
+  const continuarDesdeMeta = () => {
+    const alc = Math.max(alcanzado, indicePaso('resumen'));
+    setAlcanzado(alc);
+    setVolverAlResumen(false);
+    mover('resumen', 'adelante', respuestas, alc);
+  };
+
+  /** Una sola transacción: el perfil, la meta diaria, el interruptor de avisos y el fin del onboarding. */
   const aplicarYSalir = async (notificaciones?: boolean) => {
     if (!user) return;
     await settings.setVarios(user.id, {
       ...valoresFinales(respuestas),
+      metaDiaria,
       ...(notificaciones === undefined ? {} : { notificaciones }),
       onboardingBorrador: null,
       onboardingHecho: true,
@@ -166,6 +206,8 @@ export function usePrimerosPasos() {
     direccion,
     respuestas,
     alcanzado,
+    metaDiaria,
+    setMetaDiaria,
     slide,
     setSlide,
     permisoNegado,
@@ -176,9 +218,12 @@ export function usePrimerosPasos() {
     cambiarPorDia,
     cambiarVentana,
     siguiente,
+    continuarDesdeMeta,
+    puedeAtras,
     atras,
     irA,
     cambiarDesdeResumen,
+    cambiarMetaDesdeResumen,
     terminar,
     saltarTodo,
     pedirNotificaciones,

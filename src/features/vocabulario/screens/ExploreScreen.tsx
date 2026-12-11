@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Carga, Input, ProgressBar, Screen } from '@/shared/ui';
+import { Card, Carga, EmptyState, Input, ProgressBar, Screen } from '@/shared/ui';
 import { Hueso, HuesoCirculo, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { EntryRow } from '@/features/vocabulario/components/EntryRow';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
-import { PORTADA_MUNDO, color, font, radius, space } from '@/theme';
+import { PORTADA_MUNDO, color, font, radius, space, text } from '@/theme';
 import { useExplorar } from '@/features/vocabulario/hooks/useExplorar';
 
 /** P-03, los ocho mundos, con buscador encima. */
@@ -29,7 +29,11 @@ export function ExploreScreen() {
         <View style={styles.results}>
           <SectionTitle title="Resultados" count={results.length} />
           {results.length === 0 ? (
-            <Text style={styles.none}>Nada con esas palabras.</Text>
+            <EmptyState
+              icon="info"
+              title="Sin resultados"
+              body="Nada con esas palabras. Prueba con otra frase o traducción."
+            />
           ) : (
             results.map((e, i) => (
               <EntryRow
@@ -110,15 +114,20 @@ export function ExploreScreen() {
 
 const styles = StyleSheet.create({
   title: {
-    fontSize: font.size.xxl,
-    letterSpacing: font.size.xxl * -0.015,
-    fontFamily: font.family.display,
-    color: color.text,
+    ...text.display,
     marginBottom: space.lg,
   },
   worlds: { gap: space.sm, marginTop: space.lg },
   world: { gap: space.sm },
-  esqueletoMundo: { backgroundColor: color.surface, borderRadius: radius.lg, overflow: 'hidden', gap: space.sm, paddingBottom: space.md },
+  esqueletoMundo: {
+    backgroundColor: color.cardVidrio,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    gap: space.sm,
+    paddingBottom: space.md,
+  },
   esqueletoMundoTexto: { paddingHorizontal: space.lg, gap: space.sm },
   esqueletoMundoTitulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   worldHead: {
@@ -135,5 +144,4 @@ const styles = StyleSheet.create({
   worldCount: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
   worldDesc: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
   results: { gap: space.sm },
-  none: { color: color.textMuted, fontFamily: font.family.body, fontSize: font.size.md, marginTop: space.md },
 });

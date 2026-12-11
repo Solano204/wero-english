@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
@@ -134,22 +134,18 @@ export function Card({
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
-      ) : Platform.OS === 'ios' ? (
-        // El desenfoque solo en iOS. En Android una BlurView cuesta una
-        // vista nativa por tarjeta y con quince en pantalla se siente al
-        // hacer scroll. Ahí la tarjeta va sólida y, gracias al filo de
-        // luz, nadie nota la diferencia.
+      ) : (
         <BlurView
           intensity={blur.suave}
-          tint="dark"
+          tint="light"
           style={StyleSheet.absoluteFill}
         />
-      ) : null}
+      )}
       {colores || fuente ? <View style={styles.velo} /> : null}
 
       {altoPortada ? <View style={{ height: altoPortada }} /> : null}
 
-      <View style={[compacta ? styles.contenidoCompacto : styles.contenido, llena && styles.llena]}>{children}</View>
+      <View style={[compacta ? styles.contenidoCompacto : styles.contenido, llena && styles.llena, estiloDentro as ViewStyle]}>{children}</View>
     </View>
   );
 
@@ -196,7 +192,7 @@ const styles = StyleSheet.create({
     // Un punto menos de radio que el filo, para que el canto quede
     // parejo por dentro y por fuera.
     borderRadius: radius.lg - 1,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     overflow: 'hidden',
   },
   /**

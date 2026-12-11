@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { Icon, RiskBadge, Presionable } from '@/shared/ui';
-import { color, font, radius, space, aparecerSubiendo, escalon, motionEscalon } from '@/theme';
+import { color, font, radius, shadow, space, aparecerSubiendo, escalon, motionEscalon } from '@/theme';
 import type { Entry } from '@/types';
 
 interface Props {
@@ -135,10 +135,11 @@ const styles = StyleSheet.create({
     gap: space.md,
     paddingVertical: space.md,
     paddingHorizontal: space.md,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
   },
   // Pisa el flexDirection, el alineado y el gap de `row`: en columna, con
   // alignItems 'center' el texto se encogería a su contenido.

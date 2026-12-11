@@ -7,7 +7,7 @@ import {
   type GestureResponderEvent,
   type ViewStyle,
 } from 'react-native';
-import { color, font, layout, radius, shadow, space } from '@/theme';
+import { acento, color, font, layout, radius, shadow, space } from '@/theme';
 import * as haptics from '@/services/haptics';
 import { Icon, type IconName } from './Icon';
 import { Presionable } from './Presionable';
@@ -136,8 +136,8 @@ export function Button({
 const textColor: Record<Variant, string> = {
   primary: color.onPrimario,
   secondary: color.text,
-  ghost: color.textMuted,
-  danger: color.onAccent,
+  ghost: color.accent,
+  danger: color.onPrimario,
 };
 
 /**
@@ -155,13 +155,13 @@ const variants: Record<Variant, ViewStyle> = {
     ...shadow.soft,
   },
   secondary: {
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.surface,
     borderWidth: 1,
-    borderColor: color.borderStrong,
+    borderColor: color.border,
     ...shadow.soft,
   },
   ghost: { backgroundColor: 'transparent' },
-  danger: { backgroundColor: color.wrong, ...shadow.soft },
+  danger: { backgroundColor: acento.terracota, ...shadow.soft },
 };
 
 const sizes: Record<Size, ViewStyle> = {

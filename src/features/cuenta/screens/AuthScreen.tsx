@@ -1,9 +1,9 @@
 import React from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Button, Card, Icon, Input, Presionable, Screen, type IconName } from '@/shared/ui';
-import { BotonGoogle, ALTO_BOTON_ENTRADA } from '@/features/cuenta/components/BotonGoogle';
-import { color, font, radius, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
+import { BotonGoogle } from '@/features/cuenta/components/BotonGoogle';
+import { acento, color, font, radius, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
 import * as googleAuth from '@modules/wero-google-auth';
 import { useEntrada } from '@/features/cuenta/hooks/useEntrada';
 
@@ -25,7 +25,7 @@ const ALTO_ENLACE = 44;
  * la tarjeta «Qué guardamos» lo dice de frente.
  */
 export function AuthScreen() {
-  const { nav, vista, setVista, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, sinCuenta, conUsuario } = useEntrada();
+  const { nav, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, conUsuario } = useEntrada();
   const { height } = useWindowDimensions();
 
   const aviso = error ? (
@@ -76,44 +76,8 @@ export function AuthScreen() {
         <Button label="Cancelar" variant="ghost" onPress={cancelarVinculo} disabled={busy} full />
       </Animated.View>
     );
-  } else if (vista === 'usuario') {
-    const listo = username.trim().length >= 3 && password.length >= 6;
-    cuerpo = (
-      <Animated.View entering={aparecer()} style={styles.form}>
-        <Input
-          label="Usuario"
-          value={username}
-          onChangeText={setUsername}
-          autoCapitalize="none"
-          autoCorrect={false}
-          placeholder="carlos_92"
-          textContentType="username"
-        />
-        <Input
-          label="Contraseña"
-          value={password}
-          onChangeText={setPassword}
-          secureToggle
-          placeholder="Mínimo 6 caracteres"
-          textContentType="password"
-          onSubmitEditing={() => {
-            if (listo) void conUsuario();
-          }}
-          returnKeyType="go"
-        />
-        {aviso}
-        <Button
-          label="Entrar"
-          onPress={() => void conUsuario()}
-          disabled={!listo || busy}
-          loading={busy && accion === 'usuario'}
-          size="lg"
-          full
-        />
-        <Enlace texto="Volver" onPress={() => setVista('inicio')} />
-      </Animated.View>
-    );
   } else {
+    const listo = username.trim().length >= 3 && password.length >= 6;
     cuerpo = (
       <View style={styles.form}>
         <Animated.Text entering={aparecerSubiendo(escalon(1))} style={styles.subtitulo}>
@@ -128,13 +92,15 @@ export function AuthScreen() {
           </Card>
         ) : null}
 
-        <Animated.View entering={aparecerSubiendo(escalon(2))} style={styles.tarjeta}>
-          <Text style={styles.tarjetaTitulo} accessibilityRole="header">
-            Qué guardamos
-          </Text>
-          <Renglon icono="lock" texto="Tu nombre y tu correo, solo en este teléfono." />
-          <Renglon icono="list" texto="Tu avance: frases, repasos, racha, juegos y lecturas." />
-          <Renglon icono="phone" texto="Todo vive en este teléfono. Si desinstalas la app, se borra." />
+        <Animated.View entering={aparecerSubiendo(escalon(2))}>
+          <Card compacta style={styles.tarjeta}>
+            <Text style={styles.tarjetaTitulo} accessibilityRole="header">
+              Qué guardamos
+            </Text>
+            <Renglon icono="lock" texto="Tu nombre y tu correo, solo en este teléfono." />
+            <Renglon icono="list" texto="Tu avance: frases, repasos, racha, juegos y lecturas." />
+            <Renglon icono="phone" texto="Todo vive en este teléfono. Si desinstalas la app, se borra." />
+          </Card>
         </Animated.View>
 
         <Animated.View entering={aparecerSubiendo(escalon(3))} style={styles.botones}>
@@ -143,23 +109,45 @@ export function AuthScreen() {
           ) : (
             <Text style={styles.nota}>Entrar con Google está disponible en la app instalada.</Text>
           )}
-          <Presionable
-            onPress={() => void sinCuenta()}
-            disabled={busy}
-            accessibilityRole="button"
-            accessibilityLabel="Entrar sin cuenta"
-            accessibilityState={{ disabled: busy, busy: busy && accion === 'sin' }}
-            style={[styles.botonSecundario, busy && accion !== 'sin' && styles.apagado]}
-          >
-            {busy && accion === 'sin' ? <ActivityIndicator size="small" color={color.text} /> : null}
-            <Text style={styles.botonSecundarioTexto}>Entrar sin cuenta</Text>
-          </Presionable>
-          {aviso}
         </Animated.View>
 
-        <Animated.View entering={aparecerSubiendo(escalon(4))} style={styles.pie}>
-          <Text style={styles.notaSm}>Puedes vincular o borrar tu cuenta cuando quieras, desde Ajustes.</Text>
-          <Enlace texto="Ya tengo usuario y contraseña" onPress={() => setVista('usuario')} />
+        <Animated.View entering={aparecerSubiendo(escalon(4))} style={styles.botones}>
+          <Input
+            label="Correo o usuario"
+            value={username}
+            onChangeText={setUsername}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="email-address"
+            placeholder="tu@correo.com o carlos_92"
+            textContentType="emailAddress"
+            autoComplete="email"
+          />
+          <Input
+            label="Contraseña"
+            value={password}
+            onChangeText={setPassword}
+            secureToggle
+            placeholder="Mínimo 6 caracteres"
+            textContentType="password"
+            onSubmitEditing={() => {
+              if (listo) void conUsuario();
+            }}
+            returnKeyType="go"
+          />
+          {aviso}
+          <Button
+            label="Entrar"
+            onPress={() => void conUsuario()}
+            disabled={!listo || busy}
+            loading={busy && accion === 'usuario'}
+            size="lg"
+            full
+          />
+        </Animated.View>
+
+        <Animated.View entering={aparecerSubiendo(escalon(5))} style={styles.pie}>
+          <Text style={styles.notaSm}>Puedes cerrar o borrar tu cuenta cuando quieras, desde Ajustes.</Text>
           <View style={styles.legalFila}>
             <Text style={styles.legalTexto}>Al continuar aceptas los</Text>
             <EnlaceLegal texto="Términos" onPress={() => nav.navigate('LegalDoc', { doc: 'terminos' })} />
@@ -199,14 +187,6 @@ function Renglon({ icono, texto }: { icono: IconName; texto: string }) {
   );
 }
 
-function Enlace({ texto, onPress }: { texto: string; onPress: () => void }) {
-  return (
-    <Presionable onPress={onPress} accessibilityRole="button" style={styles.enlaceToque}>
-      <Text style={styles.enlace}>{texto}</Text>
-    </Presionable>
-  );
-}
-
 /** Un enlace legal dentro de la frase: chico a la vista, de 44 dp de alto para el dedo. */
 function EnlaceLegal({ texto, onPress }: { texto: string; onPress: () => void }) {
   return (
@@ -234,11 +214,6 @@ const styles = StyleSheet.create({
   form: { gap: space.lg },
   tarjeta: {
     gap: space.md,
-    padding: space.lg,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: color.border,
-    backgroundColor: color.surface,
   },
   tarjetaTitulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
   renglon: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
@@ -250,22 +225,10 @@ const styles = StyleSheet.create({
     color: color.text,
   },
   botones: { gap: space.md },
-  botonSecundario: {
-    height: ALTO_BOTON_ENTRADA,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.md,
-    paddingHorizontal: space.lg,
-    borderRadius: radius.pill,
-    backgroundColor: color.surface,
-  },
-  botonSecundarioTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  apagado: { opacity: 0.5 },
   error: {
     fontFamily: font.family.body,
     fontSize: font.size.sm,
-    color: color.wrong,
+    color: acento.terracota,
     lineHeight: font.size.sm * 1.5,
   },
   nota: {

@@ -8,7 +8,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { Badge, Icon, Presionable } from '@/shared/ui';
-import { color, font, layout, motionDuration, motionEasing, radius, space, text } from '@/theme';
+import { color, font, layout, motionDuration, motionEasing, radius, shadow, space, text } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
@@ -112,10 +112,11 @@ export function BloqueGramatica({ nombre, resumen, total, abierto, onAlternar, c
 
 const styles = StyleSheet.create({
   bloque: {
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
     overflow: 'hidden',
   },
   cabecera: {

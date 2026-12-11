@@ -1,17 +1,17 @@
-import { DarkTheme, type Theme } from '@react-navigation/native';
+import { DefaultTheme, type Theme } from '@react-navigation/native';
 import { color } from '@/theme';
 
-/** Tema de react-navigation, alineado con los tokens de la app. */
+/** Tema de react-navigation, alineado con los tokens claros de la app. */
 export const navTheme: Theme = {
-  ...DarkTheme,
-  dark: true,
+  ...DefaultTheme,
+  dark: false,
   colors: {
-    ...DarkTheme.colors,
-    primary: color.accent,
+    ...DefaultTheme.colors,
+    primary: color.primario,
     background: color.bg,
     card: color.surface,
     text: color.text,
     border: color.border,
-    notification: color.accent,
+    notification: color.primario,
   },
 };

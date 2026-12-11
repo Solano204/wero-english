@@ -77,12 +77,45 @@ export interface GramaticaTema {
   cuando: string;
   /** Cómo se arma. Admite **negritas** con dobles asteriscos. */
   formula: string;
-  ejemplos: { en: string; es: string; audio: string; audio_lento: string; audio_es: string }[];
-  error_tipico: { mal: string; bien: string; por_que: string; audio_bien: string };
+  /** En v3 son 8–12 y casi ninguno trae audio todavía. */
+  ejemplos: GramaticaEjemplo[];
+  /** El error único de v2. Los temas v3 traen `errores` y uno nuevo puede no tenerlo. */
+  error_tipico?: { mal: string; bien: string; por_que: string };
   /** Nota extra. Puede faltar. */
   ojo?: string | null;
   /** Comparación entre dos formas parecidas. Puede faltar. */
   contraste?: string | null;
+  /* ---- v3: un tema es v3 si trae `formas`; cada campo puede faltar y la pantalla lo salta ---- */
+  usos?: { nombre: string; ejemplo: string }[];
+  formas?: Partial<Record<TipoForma, GramaticaForma>>;
+  cortas?: { pregunta: string; si: string; no: string }[];
+  formacion?: { regla: string; ejemplo: string }[];
+  errores?: { mal: string; bien: string; por_que: string }[];
+  al_hablar?: string[];
+  se_confunde?: { con: string; como: string }[];
+  ejercicios?: GramaticaEjercicio[];
+}
+
+/** Gramática es solo de lectura: sus ejemplos no llevan audio. */
+export interface GramaticaEjemplo {
+  en: string;
+  es: string;
+}
+
+export type TipoForma = 'afirmativa' | 'negativa' | 'interrogativa';
+
+export interface GramaticaForma {
+  formula: string;
+  tabla: { sujeto: string; forma: string }[];
+  ejemplos: GramaticaEjemplo[];
+  nota?: string;
+}
+
+/** `hueco` marca cada respuesta con ______; si la respuesta trae « / », son varios huecos en orden. */
+export interface GramaticaEjercicio {
+  pide: string;
+  hueco: string;
+  respuesta: string;
 }
 
 export interface GramaticaBloque {

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Screen, ProgressBar } from '@/shared/ui';
+import { Button, ProgressBar, Screen, Icon } from '@/shared/ui';
 import { seedCatalog } from '@/data/semilla/sembrar';
-import { getDb } from '@/data/cliente';
+import { getDb, getFallosMigracion } from '@/data/cliente';
+import { registrarFalla } from '@/services/fallas';
 import { ENTRADAS_CATALOGO } from '@/data/resumenContenido';
 import { useAuthStore } from '@/estado/useAuthStore';
 import * as audio from '@/services/audio';
 import * as notifications from '@/services/notificaciones';
-import { color, font, space } from '@/theme';
+import { acento, color, font, space } from '@/theme';
 import { marcar } from '@/shared/utils/marcasArranque';
 import { trasArranque } from '@/services/trasArranque';
 
@@ -25,14 +26,22 @@ export function BootScreen() {
   const [done, setDone] = useState(0);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [intento, setIntento] = useState(0);
 
   useEffect(() => {
     let alive = true;
+    setError(null);
+    setStep('Preparando');
+    setDone(0);
+    setTotal(0);
 
     (async () => {
       try {
         setStep('Abriendo la base');
         await getDb();
+        for (const f of getFallosMigracion()) {
+          void registrarFalla(new Error(f.mensaje), `db:migracion-v${f.version}`, 'Boot');
+        }
         marcar('base');
 
         if (ENTRADAS_CATALOGO === 0) {
@@ -68,7 +77,7 @@ export function BootScreen() {
     return () => {
       alive = false;
     };
-  }, [restore]);
+  }, [restore, intento]);
 
   return (
     <Screen edges={['top', 'bottom']}>
@@ -76,19 +85,32 @@ export function BootScreen() {
         <Text style={styles.logo}>Wero</Text>
 
         {error ? (
-          <Text style={styles.error}>{error}</Text>
+          <View style={styles.errorBloque}>
+            <Icon name="warning" size="xl" color={acento.terracota} />
+            <Text style={styles.errorTitulo}>No se pudo iniciar la app.</Text>
+            <Text style={styles.error}>{error}</Text>
+            <Button
+              label="Reintentar"
+              onPress={() => setIntento((n) => n + 1)}
+              style={styles.reintentar}
+              full
+            />
+          </View>
         ) : (
           <>
-            <Text style={styles.step}>{step}</Text>
             {total > 0 ? (
               <View style={styles.bar}>
                 <ProgressBar value={done} total={total} />
+                <Text style={styles.step}>{step}</Text>
                 <Text style={styles.count}>
                   {done} de {total}
                 </Text>
               </View>
             ) : (
-              <ActivityIndicator color={color.accent} />
+              <>
+                <ActivityIndicator color={color.primario} />
+                <Text style={styles.step}>{step}</Text>
+              </>
             )}
           </>
         )}
@@ -107,17 +129,30 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 44,
     fontFamily: font.family.display,
-    color: color.accent,
+    color: color.text,
     letterSpacing: 44 * -0.015,
   },
   step: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
   bar: { width: 220, gap: space.sm, alignItems: 'center' },
   count: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
+  errorBloque: {
+    alignItems: 'center',
+    gap: space.md,
+    paddingHorizontal: space.xl,
+    alignSelf: 'stretch',
+  },
+  errorTitulo: {
+    fontFamily: font.family.heading,
+    fontSize: font.size.lg,
+    color: color.text,
+    textAlign: 'center',
+  },
   error: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
-    color: color.wrong,
+    color: color.textMuted,
     textAlign: 'center',
-    paddingHorizontal: space.xl,
+    lineHeight: font.size.md * 1.5,
   },
+  reintentar: { marginTop: space.sm },
 });

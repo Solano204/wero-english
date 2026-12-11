@@ -11,16 +11,20 @@ import { color, font, layout, space } from '@/theme';
  */
 export function ResumenPerfil({
   respuestas,
+  metaDiaria,
   notifEstado,
   permisoNegado,
   onCambiar,
+  onCambiarMeta,
   onListo,
   onSinAvisos,
 }: {
   respuestas: RespuestasPerfil;
+  metaDiaria?: number;
   notifEstado: { ok: boolean; razon?: string };
   permisoNegado: boolean;
   onCambiar: (paso: PasoPerfil) => void;
+  onCambiarMeta?: () => void;
   onListo: () => void;
   onSinAvisos: () => void;
 }) {
@@ -49,6 +53,24 @@ export function ResumenPerfil({
             </Presionable>
           </Card>
         ))}
+        {metaDiaria !== undefined ? (
+          <Card style={styles.renglon}>
+            <View style={styles.textos}>
+              <Text style={styles.pregunta}>¿Cuántas frases quieres por sesión?</Text>
+              <Text style={styles.respuesta}>{metaDiaria} frases al día</Text>
+            </View>
+            {onCambiarMeta ? (
+              <Presionable
+                onPress={onCambiarMeta}
+                accessibilityRole="button"
+                accessibilityLabel="Cambiar: ¿Cuántas frases quieres por sesión?"
+                style={styles.cambiar}
+              >
+                <Text style={styles.cambiarTexto}>Cambiar</Text>
+              </Presionable>
+            ) : null}
+          </Card>
+        ) : null}
       </View>
 
       {!notifEstado.ok ? (

@@ -9,10 +9,10 @@ import { useShallow } from 'zustand/react/shallow';
 
 type Vista = 'inicio' | 'usuario';
 
-type Accion = 'google' | 'sin' | 'usuario' | 'vincular' | 'nueva' | null;
+type Accion = 'google' | 'usuario' | 'vincular' | 'nueva' | null;
 
 /**
- * La entrada: Google, usuario y contraseña, entrar sin cuenta y vincular el avance.
+ * La entrada: Google, usuario y contraseña y vincular el avance.
  */
 export function useEntrada() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
@@ -23,7 +23,6 @@ export function useEntrada() {
 
   const {
     signIn,
-    continuarSinCuenta,
     entrarConGoogle,
     resolverVinculo,
     cancelarVinculo,
@@ -36,7 +35,6 @@ export function useEntrada() {
   } = useAuthStore(
     useShallow((st) => ({
       signIn: st.signIn,
-      continuarSinCuenta: st.continuarSinCuenta,
       entrarConGoogle: st.entrarConGoogle,
       resolverVinculo: st.resolverVinculo,
       cancelarVinculo: st.cancelarVinculo,
@@ -71,8 +69,7 @@ export function useEntrada() {
     if (!(await pedirConsentimiento('google'))) return;
     await correr('google', entrarConGoogle);
   };
-  const sinCuenta = () => correr('sin', continuarSinCuenta);
   const conUsuario = () => correr('usuario', () => signIn(username, password));
 
-  return { nav, vista, setVista, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, sinCuenta, conUsuario };
+  return { nav, vista, setVista, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, conUsuario };
 }

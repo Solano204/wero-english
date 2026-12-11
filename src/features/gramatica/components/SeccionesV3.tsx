@@ -1,0 +1,193 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Card, Icon } from '@/shared/ui';
+import { TextoNegrita } from '@/shared/ui/TextoNegrita';
+import { conDatos } from '@/domain/gramatica';
+import { color, font, space } from '@/theme';
+import type { GramaticaEjemplo, GramaticaForma, GramaticaTema, TipoForma } from '@/types';
+
+const NOMBRE_FORMA: Record<TipoForma, string> = {
+  afirmativa: 'Afirmativa',
+  negativa: 'Negativa',
+  interrogativa: 'Pregunta',
+};
+
+const ORDEN_FORMAS: readonly TipoForma[] = ['afirmativa', 'negativa', 'interrogativa'];
+
+type Formas = NonNullable<GramaticaTema['formas']>;
+
+export const hayFormas = (formas: Formas): boolean => ORDEN_FORMAS.some((t) => formas[t]);
+
+/** Afirmativa, negativa y pregunta, en ese orden; la que no venga no se pinta. */
+export function ListaFormas({ formas }: { formas: Formas }) {
+  return (
+    <View style={styles.pila}>
+      {ORDEN_FORMAS.map((tipo) => {
+        const forma = formas[tipo];
+        return forma ? <FormaTema key={tipo} tipo={tipo} forma={forma} /> : null;
+      })}
+    </View>
+  );
+}
+
+type Lista<K extends keyof GramaticaTema> = NonNullable<GramaticaTema[K]>;
+
+export function ListaUsos({ usos }: { usos: Lista<'usos'> }) {
+  return (
+    <Card>
+      {usos.map((u, i) => (
+        <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
+          <Text style={styles.etiqueta}>{u.nombre}</Text>
+          <TextoNegrita texto={u.ejemplo} estilo={styles.ingles} />
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) {
+  return (
+    <Card>
+      <Text style={styles.subtitulo}>{NOMBRE_FORMA[tipo]}</Text>
+      <TextoNegrita texto={forma.formula} estilo={styles.formula} />
+      {conDatos(forma.tabla) ? (
+        <View style={styles.tabla}>
+          {forma.tabla.map((f, i) => (
+            <View key={i} style={[styles.fila, i > 0 && styles.separado]}>
+              <Text style={styles.sujeto}>{f.sujeto}</Text>
+              <TextoNegrita texto={f.forma} estilo={styles.celda} />
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {conDatos(forma.ejemplos) ? (
+        <View style={styles.ejemplos}>
+          {forma.ejemplos.map((e, i) => (
+            <View key={i}>
+              <Text style={styles.ingles}>{e.en}</Text>
+              <Text style={styles.espanol}>{e.es}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {forma.nota ? <TextoNegrita texto={forma.nota} estilo={styles.nota} /> : null}
+    </Card>
+  );
+}
+
+/** Los ejemplos del tema: frase y traducción. Gramática es solo de lectura, sin audio. */
+export function ListaEjemplos({ ejemplos }: { ejemplos: readonly GramaticaEjemplo[] }) {
+  return (
+    <View style={styles.pila}>
+      {ejemplos.map((e, i) => (
+        <Card key={i}>
+          <Text style={styles.ingles}>{e.en}</Text>
+          <Text style={styles.espanol}>{e.es}</Text>
+        </Card>
+      ))}
+    </View>
+  );
+}
+
+export function RespuestasCortas({ cortas }: { cortas: Lista<'cortas'> }) {
+  return (
+    <Card>
+      {cortas.map((c, i) => (
+        <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
+          <Text style={styles.ingles}>{c.pregunta}</Text>
+          <Text style={styles.espanol}>
+            <Text style={styles.si}>{c.si}</Text>
+            {'   '}
+            <Text style={styles.no}>{c.no}</Text>
+          </Text>
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+export function ListaFormacion({ formacion }: { formacion: Lista<'formacion'> }) {
+  return (
+    <Card>
+      {formacion.map((f, i) => (
+        <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
+          <TextoNegrita texto={f.regla} estilo={styles.parrafo} />
+          <TextoNegrita texto={f.ejemplo} estilo={styles.ingles} />
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+export function ListaErrores({ errores }: { errores: Lista<'errores'> }) {
+  return (
+    <View style={styles.pila}>
+      {errores.map((e, i) => (
+        <Card key={i}>
+          <View style={styles.conIcono}>
+            <Icon name="close" size="sm" color={color.wrong} />
+            <Text style={[styles.ingles, styles.mal, styles.flexible]}>{e.mal}</Text>
+          </View>
+          <View style={styles.conIcono}>
+            <Icon name="check" size="sm" color={color.correct} />
+            <Text style={[styles.ingles, styles.flexible]}>{e.bien}</Text>
+          </View>
+          <TextoNegrita texto={e.por_que} estilo={styles.espanol} />
+        </Card>
+      ))}
+    </View>
+  );
+}
+
+export function ListaAlHablar({ notas }: { notas: Lista<'al_hablar'> }) {
+  return (
+    <Card>
+      {notas.map((n, i) => (
+        <View key={i} style={[styles.vinetaFila, i > 0 && styles.separado]}>
+          <Text style={styles.vineta}>•</Text>
+          <TextoNegrita texto={n} estilo={[styles.parrafo, styles.flexible]} />
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+export function ListaSeConfunde({ pares }: { pares: Lista<'se_confunde'> }) {
+  return (
+    <Card>
+      {pares.map((p, i) => (
+        <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
+          <Text style={styles.etiqueta}>Con {p.con}</Text>
+          <TextoNegrita texto={p.como} estilo={styles.parrafo} />
+        </View>
+      ))}
+    </Card>
+  );
+}
+
+const cuerpo = { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5 } as const;
+
+const styles = StyleSheet.create({
+  renglon: { gap: space.xs },
+  separado: { marginTop: space.md },
+  pila: { gap: space.md },
+  etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
+  subtitulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.accent, marginBottom: space.xs },
+  formula: { ...cuerpo, color: color.text },
+  tabla: { marginTop: space.md },
+  fila: { flexDirection: 'row', gap: space.md },
+  sujeto: { ...cuerpo, color: color.textMuted, width: 88 },
+  celda: { ...cuerpo, color: color.text, flex: 1 },
+  ejemplos: { gap: space.sm, marginTop: space.md },
+  ingles: { ...cuerpo, fontFamily: font.family.bodyStrong, color: color.text },
+  espanol: { ...cuerpo, color: color.textMuted },
+  parrafo: { ...cuerpo, color: color.text },
+  nota: { ...cuerpo, color: color.textMuted, marginTop: space.md },
+  si: { color: color.correct },
+  no: { color: color.wrong },
+  mal: { color: color.wrong, textDecorationLine: 'line-through' },
+  conIcono: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xs },
+  vinetaFila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  vineta: { ...cuerpo, color: color.accent },
+  flexible: { flex: 1 },
+});

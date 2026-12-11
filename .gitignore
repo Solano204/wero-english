@@ -56,3 +56,7 @@ src/assets/medios/
 muestras-audio/
 medios-originales/
 memoria.csv
+
+# Mockups de rediseño (nunca comitear)
+docs/mockups/
+WERO_MOCKUPS/

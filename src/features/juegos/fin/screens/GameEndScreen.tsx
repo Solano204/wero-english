@@ -40,45 +40,47 @@ export function GameEndScreen() {
        * que poder leer sin buscar es el marcador.
        */}
       {/* Con buen resultado el resumen sube; sin él, entra sobrio. */}
-      <Animated.View entering={merece ? aparecerSubiendo() : aparecer()} style={styles.head}>
-        <Text style={styles.marcador} maxFontSizeMultiplier={1.2}>
-          {aciertos}
-          <Text style={styles.marcadorTotal}> / {rondas}</Text>
-        </Text>
+      <Animated.View entering={merece ? aparecerSubiendo() : aparecer()} style={styles.headWrap}>
+        <Card elevated style={styles.head}>
+          <Text style={styles.marcador} maxFontSizeMultiplier={1.2}>
+            {aciertos}
+            <Text style={styles.marcadorTotal}> / {rondas}</Text>
+          </Text>
 
-        <Text style={styles.sub}>
-          {aciertos === rondas
-            ? perfecta
-            : aciertos === 0
-              ? 'Ninguna esta vez.'
-              : `${pct}% de acierto`}
-        </Text>
+          <Text style={styles.sub}>
+            {aciertos === rondas
+              ? perfecta
+              : aciertos === 0
+                ? 'Ninguna esta vez.'
+                : `${pct}% de acierto`}
+          </Text>
 
-        <Text style={styles.donde}>
-          {NOMBRE[juego] ?? 'Partida'}
-          {nivel ? ` · nivel ${nivel}` : ''}
-        </Text>
+          <Text style={styles.donde}>
+            {NOMBRE[juego] ?? 'Partida'}
+            {nivel ? ` · nivel ${nivel}` : ''}
+          </Text>
 
-        {umbrales ? (
-          <>
-            <View style={styles.estrellas}>
-              <FilaEstrellas
-                llenas={estrellas}
-                size="xl"
-                color={color.star}
-                colorVacia={color.border}
-                gap={space.sm}
-              />
-            </View>
-            <Text style={styles.estrellasNota}>
-              {estrellas === 3
-                ? tresEstrellas
-                : estrellas === 0
-                  ? `El siguiente ya está abierto. Con ${umbrales[0]} sacas tu primera estrella aquí.`
-                  : `Con ${umbrales[estrellas]} sacas ${estrellas + 1}.`}
-            </Text>
-          </>
-        ) : null}
+          {umbrales ? (
+            <>
+              <View style={styles.estrellas}>
+                <FilaEstrellas
+                  llenas={estrellas}
+                  size="xl"
+                  color={color.star}
+                  colorVacia={color.border}
+                  gap={space.sm}
+                />
+              </View>
+              <Text style={styles.estrellasNota}>
+                {estrellas === 3
+                  ? tresEstrellas
+                  : estrellas === 0
+                    ? `El siguiente ya está abierto. Con ${umbrales[0]} sacas tu primera estrella aquí.`
+                    : `Con ${umbrales[estrellas]} sacas ${estrellas + 1}.`}
+              </Text>
+            </>
+          ) : null}
+        </Card>
       </Animated.View>
 
       {aciertos > 0 ? (
@@ -162,7 +164,8 @@ const NOMBRE: Record<string, string> = {
 };
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', gap: space.xs, marginBottom: space.lg },
+  headWrap: { marginBottom: space.lg },
+  head: { alignItems: 'center', gap: space.xs },
   marcador: {
     fontSize: 68,
     letterSpacing: 68 * -0.015,

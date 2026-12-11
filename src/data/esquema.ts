@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 12;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -251,22 +251,7 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     `,
   },
 
-  /* ------------------------------------------------------------------
-     v4 · desbloqueo por anuncio
-
-     Una fila por cosa desbloqueada. El trato con el usuario es: ves el
-     anuncio UNA vez y esa parte queda abierta para siempre, tambien sin
-     internet. Por eso vive en la base local y no en un servidor: si el
-     desbloqueo dependiera de la red, el usuario que ya pago con su
-     atencion volveria a encontrarse el muro en el metro.
-
-     `clave` es del tipo 'pack:calle_01', 'juego:dulces', 'lectura:l_07',
-     'gramatica:g_12'. Un solo espacio de nombres para no crear una tabla
-     por cada cosa desbloqueable que se invente despues.
-
-     No se prellena nada: una fila que no existe es algo que no se ha
-     desbloqueado.
-     ------------------------------------------------------------------ */
+  /* v4 · desbloqueo por anuncio (clave del tipo 'pack:calle_01', 'juego:dulces'). */
   {
     version: 4,
     sql: `
@@ -282,12 +267,7 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     `,
   },
 
-  /* ------------------------------------------------------------------
-     v5 · audio en inglés y español por separado
-
-     La columna `audio` vieja se queda donde está, sin usar: SQLite no
-     borra columnas sin recrear la tabla y no vale la pena el riesgo.
-     ------------------------------------------------------------------ */
+  /* v5 · audio en inglés y español por separado. */
   {
     version: 5,
     sql: `
@@ -296,15 +276,7 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     `,
   },
 
-  /* ------------------------------------------------------------------
-     v6 · metadatos globales de la app
-
-     Clave/valor sin usuario_id: hace falta un lugar para marcas como
-     "catalog_version" que se leen ANTES de que exista ningún usuario
-     (el sembrado corre en BootScreen antes de restore()), y que no
-     desaparezcan si se borra una cuenta. La tabla `ajuste` no sirve
-     para esto porque su clave foránea exige un usuario_id existente.
-     ------------------------------------------------------------------ */
+  /* v6 · metadatos globales de la app. */
   {
     version: 6,
     sql: `
@@ -314,14 +286,7 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     );
     `,
   },
-  /* ------------------------------------------------------------------
-     v7: cuentas de Google. `username`/`pass_hash`/`pass_salt` siguen
-     NOT NULL (rehacer esa tabla es riesgo que esta app no necesita);
-     una cuenta de Google o "sin cuenta" solo guarda ahí valores
-     sintéticos que nunca se usan para entrar. La identidad de una
-     cuenta de Google es `google_sub`, no el email (el email puede
-     cambiar o repetirse entre proveedores).
-     ------------------------------------------------------------------ */
+  /* v7 · cuentas de Google. */
   {
     version: 7,
     sql: `
@@ -332,19 +297,7 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     CREATE UNIQUE INDEX IF NOT EXISTS ux_usuario_google_sub ON usuario(google_sub) WHERE google_sub IS NOT NULL;
     `,
   },
-  /* ------------------------------------------------------------------
-     v8: frases nuevas en orden al azar por usuario, sin «plan».
-     - `semilla`: de ella sale el orden propio de las frases nuevas de
-       cada usuario (ver `ordenDeSemilla` en db/cola.ts). Los usuarios
-       nuevos la reciben de expo-crypto al crearse; a los que ya existen
-       se les da aquí una al azar. Lo ya estudiado (tarjetas, SM-2,
-       racha, mazo) no cambia: solo el orden de las nuevas pendientes.
-     - El onboarding ya no pregunta el nivel: quien contestó «Entiendo
-       poco» quedó limitado a nivel 1 en Frases sueltas, Modo oído,
-       juegos y listas. Todos vuelven a los tres niveles; la Dificultad
-       de Ajustes sigue ahí para quien la quiera cambiar a mano.
-     - `dondeSeTraba` se guardaba y nada lo usaba.
-     ------------------------------------------------------------------ */
+  /* v8 · semilla aleatoria para frases nuevas y limpieza de ajustes heredados. */
   {
     version: 8,
     sql: `
@@ -355,19 +308,65 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     `,
   },
 
-  /* ------------------------------------------------------------------
-     v9 - «Di la palabra» guarda todas las alternativas del reconocedor
-     (JSON: [{ texto, confianza }]) y el veredicto, para revisar después
-     qué palabras fallan más. `veredicto` = 'acierto' | 'confusa' |
-     'no_entendi'; NULL en las filas viejas (eran aciertos o confusas).
-     Las filas 'no_entendi' no cuentan en los resúmenes: no son un error
-     de quien habla.
-     ------------------------------------------------------------------ */
+  /* v9 · alternativas y veredicto en habla_log. */
   {
     version: 9,
     sql: `
     ALTER TABLE habla_log ADD COLUMN alternativas TEXT;
     ALTER TABLE habla_log ADD COLUMN veredicto TEXT;
+    `,
+  },
+
+  /* v10 · avance del modo Aventura por escenario y usuario. */
+  {
+    version: 10,
+    sql: `
+    CREATE TABLE IF NOT EXISTS aventura_progreso (
+      usuario_id     INTEGER NOT NULL,
+      escenario_id   TEXT    NOT NULL,
+      estado         TEXT    NOT NULL DEFAULT 'sin_empezar',
+      acto_id        TEXT    NOT NULL DEFAULT 'a1',
+      nodo_idx       INTEGER NOT NULL DEFAULT 0,
+      puntos         INTEGER NOT NULL DEFAULT 0,
+      pasos_hechos   INTEGER NOT NULL DEFAULT 0,
+      final_cual     TEXT,
+      actualizado_en INTEGER NOT NULL,
+      PRIMARY KEY (usuario_id, escenario_id),
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS ix_aventura_progreso
+      ON aventura_progreso(usuario_id, escenario_id);
+    `,
+  },
+
+  /* v11 · rutina diaria de frases por usuario y día local. */
+  {
+    version: 11,
+    sql: `
+    CREATE TABLE IF NOT EXISTS rutina_diaria (
+      usuario_id    INTEGER NOT NULL,
+      dia           TEXT    NOT NULL,
+      entry_ids     TEXT    NOT NULL,
+      hecha         INTEGER NOT NULL DEFAULT 0,
+      completada_en INTEGER,
+      PRIMARY KEY (usuario_id, dia),
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    `,
+  },
+
+  /* v12 · notas propias por tema de gramática y usuario. */
+  {
+    version: 12,
+    sql: `
+    CREATE TABLE IF NOT EXISTS nota_tema (
+      usuario_id INTEGER NOT NULL,
+      tema_id    TEXT    NOT NULL,
+      texto      TEXT    NOT NULL,
+      editada_en INTEGER NOT NULL,
+      PRIMARY KEY (usuario_id, tema_id),
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
     `,
   },
 ];

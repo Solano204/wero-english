@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@/shared/ui/Icon';
 import { Presionable } from '@/shared/ui/Presionable';
-import { color, font, layout, space } from '@/theme';
+import { acento, color, font, layout, space } from '@/theme';
 
 interface Props {
   icono: IconName;
@@ -24,7 +24,7 @@ export function FilaLegal({ icono, titulo, detalle, onPress, borra = false }: Pr
       accessibilityHint={detalle}
       style={styles.fila}
     >
-      <Icon name={icono} size="md" color={borra ? color.wrong : color.accent} />
+      <Icon name={icono} size="md" color={borra ? acento.terracota : color.accent} />
       <View style={styles.textos}>
         <Text style={[styles.titulo, borra && styles.tituloBorra]}>{titulo}</Text>
         <Text style={styles.detalle}>{detalle}</Text>
@@ -44,6 +44,6 @@ const styles = StyleSheet.create({
   },
   textos: { flex: 1, gap: space.xs },
   titulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  tituloBorra: { color: color.wrong },
+  tituloBorra: { color: acento.terracota },
   detalle: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, lineHeight: font.size.sm * 1.5 },
 });

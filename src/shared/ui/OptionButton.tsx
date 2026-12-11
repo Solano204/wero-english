@@ -18,6 +18,7 @@ import {
   motionEasing,
   motionSpring,
   radius,
+  shadow,
   sol,
   space,
 } from '@/theme';
@@ -179,7 +180,7 @@ export function OptionButton({
 }
 
 const styles = StyleSheet.create({
-  contenedor: { borderRadius: radius.md },
+  contenedor: { borderRadius: radius.md, ...shadow.soft },
   atenuada: { opacity: 0.45 },
   filo: { borderRadius: radius.md, overflow: 'hidden' },
   // Sin borde en reposo: la opción se separa del fondo por su superficie, no por un
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
     minHeight: layout.tapMin + 8 - FILO * 2,
     borderRadius: radius.md - FILO,
     overflow: 'hidden',
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     paddingLeft: space.lg,
     paddingRight: space.lg + HUECO_MARCA,
     paddingVertical: space.md,

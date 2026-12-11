@@ -51,7 +51,7 @@ export interface Rechazo {
   dy: number;
 }
 
-const CARA = { fondo: color.surfaceAlt, borde: color.border, letra: color.text };
+const CARA = { fondo: color.surface, borde: color.borderStrong, letra: color.text };
 const CARA_AYUDA = { fondo: color.wrongSoft, borde: color.wrong, letra: color.wrong };
 
 interface RastroProps {

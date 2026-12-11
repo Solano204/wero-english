@@ -25,8 +25,8 @@ export function Toggle({
       <Switch
         value={value}
         onValueChange={onChange}
-        trackColor={{ false: color.surfaceHigh, true: color.accentSoft }}
-        thumbColor={value ? color.accent : color.textFaint}
+        trackColor={{ false: color.surfaceHigh, true: color.primario }}
+        thumbColor={color.onPrimario}
       />
     </View>
   );
@@ -120,11 +120,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
-  horaChipOn: { backgroundColor: color.accentSoft, borderColor: color.accent },
+  horaChipOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
   horaTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   horaTextoOn: { color: color.accent, fontFamily: font.family.bodyStrong },
   label: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },

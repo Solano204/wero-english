@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { color, escalon, font, motionDuration, motionEasing, motionSpring, radius, space } from '@/theme';
+import { color, escalon, font, motionDuration, motionEasing, motionSpring, radius, shadow, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { DulceObjetivo } from '@/types';
 import { CaraPieza, tinteDe } from './SimboloPieza';
@@ -188,10 +188,11 @@ export function TarjetaMetas({ objetivos, registrarBarra, registrarFrase, llenaC
 
 const styles = StyleSheet.create({
   tarjeta: {
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
     padding: space.sm,
     gap: space.xs,
   },

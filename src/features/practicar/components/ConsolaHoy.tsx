@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useEffectEvent } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   Extrapolation,
@@ -23,7 +24,9 @@ import { useVisibilidad } from '@/shared/hooks/useVisibilidad';
 import {
   anillo,
   aparecerSubiendo,
+  blur,
   color,
+  filoLuz,
   font,
   motionDuration,
   motionEasing,
@@ -32,6 +35,7 @@ import {
   radius,
   reflejo,
   shadow,
+  sol,
   space,
 } from '@/theme';
 import { conteo, plural } from '@/domain/texto';
@@ -187,26 +191,32 @@ export function ConsolaHoy({
   return (
     <Animated.View
       entering={entrada ? aparecerSubiendo(motionEntrada.hoy) : FadeIn.duration(motionDuration.rapido)}
-      style={styles.sombra}
     >
-      <View
-        ref={tarjeta}
-        collapsable={false}
-        style={styles.hoy}
-        onLayout={(e) => setAncho(e.nativeEvent.layout.width)}
-        onTouchStart={interferir}
+      <LinearGradient
+        colors={filoLuz}
+        start={sol.start}
+        end={sol.end}
+        style={styles.sombra}
       >
-        <Animated.View ref={refOnda} collapsable={false} onLayout={acomodarOnda} style={styles.recorte} pointerEvents="none">
-          <OndaSenal
-            energia={energiaOnda(pendientes)}
-            encendido={encendido}
-            interferencia={interferencia}
-            visible={scrollY ? ondaVisible : undefined}
-          />
-          <BarridoLuz ancho={ancho} activo={entrada && !reducido} />
-        </Animated.View>
+        <View
+          ref={tarjeta}
+          collapsable={false}
+          style={styles.hoy}
+          onLayout={(e) => setAncho(e.nativeEvent.layout.width)}
+          onTouchStart={interferir}
+        >
+          <Animated.View ref={refOnda} collapsable={false} onLayout={acomodarOnda} style={styles.recorte} pointerEvents="none">
+            <BlurView intensity={blur.suave} tint="light" style={StyleSheet.absoluteFill} />
+            <OndaSenal
+              energia={energiaOnda(pendientes)}
+              encendido={encendido}
+              interferencia={interferencia}
+              visible={scrollY ? ondaVisible : undefined}
+            />
+            <BarridoLuz ancho={ancho} activo={entrada && !reducido} />
+          </Animated.View>
         {cargando ? (
-          <ProveedorEsqueleto etiqueta="Cargando tu resumen de hoy" style={StyleSheet.absoluteFill}>
+          <ProveedorEsqueleto etiqueta="Cargando tu resumen de hoy" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
             <Skeleton relleno style={styles.esqueleto} />
           </ProveedorEsqueleto>
         ) : null}
@@ -257,23 +267,22 @@ export function ConsolaHoy({
           </View>
           <BotonSenal label={etiquetaBoton} onPress={alTocar} visible={scrollY ? ondaVisible : undefined} />
         </Animated.View>
-      </View>
+        </View>
+      </LinearGradient>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  // La única superficie de color de la app (ver tokens.ts, decisión 5). La sombra vive
-  // fuera de la tarjeta: con `overflow: hidden` en la misma vista, iOS la recortaría.
-  sombra: { borderRadius: radius.lg, backgroundColor: color.contraste, ...shadow.card },
+  sombra: { borderRadius: radius.lg, padding: 1, ...shadow.card },
   hoy: {
-    backgroundColor: color.contraste,
-    borderRadius: radius.lg,
+    backgroundColor: color.cardVidrio,
+    borderRadius: radius.lg - 1,
     padding: space.xl,
     gap: space.lg,
   },
-  recorte: { ...StyleSheet.absoluteFill, borderRadius: radius.lg, overflow: 'hidden' },
-  esqueleto: { borderRadius: radius.lg },
+  recorte: { ...StyleSheet.absoluteFill, borderRadius: radius.lg - 1, overflow: 'hidden' },
+  esqueleto: { borderRadius: radius.lg - 1 },
   contenido: { gap: space.lg },
   oculto: { pointerEvents: 'none' },
   fila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
@@ -288,26 +297,26 @@ const styles = StyleSheet.create({
   titulo: {
     fontFamily: font.family.heading,
     fontSize: font.size.xl,
-    color: color.onContraste,
+    color: color.text,
   },
   cuerpo: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.5,
-    color: color.onContraste,
+    color: color.textMuted,
   },
   anilloNumero: {
     fontFamily: font.family.display,
     fontSize: font.size.xl,
     fontVariant: ['tabular-nums'],
-    color: color.onContraste,
+    color: color.text,
     maxWidth: anillo.hoy - anillo.trazo * 2,
     textAlign: 'center',
   },
   anilloMeta: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
-    color: color.contraste200,
+    color: color.textMuted,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: {
@@ -317,12 +326,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingVertical: space.xs,
     borderRadius: radius.pill,
-    backgroundColor: color.contraste900,
+    backgroundColor: color.surfaceHigh,
   },
   chipTexto: {
     fontFamily: font.family.bodyStrong,
     fontSize: font.size.md,
-    color: color.onContraste,
+    color: color.text,
   },
   barrido: { position: 'absolute', top: 0, bottom: 0, left: 0, width: '40%' },
 });

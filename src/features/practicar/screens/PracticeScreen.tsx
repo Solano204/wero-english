@@ -1,11 +1,12 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ErrorCarga, Screen } from '@/shared/ui';
+import { ErrorCarga, Icon, Presionable, Screen, Card } from '@/shared/ui';
+import { getFallosMigracion } from '@/data/cliente';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { FondoAurora } from '@/features/practicar/components/FondoAurora';
-import { PORTADA_JUEGO, radius, space, tarjeta } from '@/theme';
+import { PORTADA_JUEGO, acento, color, font, radius, space, tarjeta } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { dayKey } from '@/domain/fechas';
 import { ConsolaHoy } from '@/features/practicar/components/ConsolaHoy';
@@ -17,6 +18,7 @@ import { GrupoPracticar } from '@/features/practicar/components/GrupoPracticar';
 import { ICONO_GRUPO, ICONO_MODO } from '@/shared/navegacion/iconosModo';
 import { metaDe } from '@/features/practicar/logic/metadatos';
 import { RetoSemana } from '@/features/practicar/components/RetoSemana';
+import { TarjetaRutina } from '@/features/practicar/components/TarjetaRutina';
 import { ORDEN, type ModoId, type MotivoHoy } from '@/features/practicar/logic/hoy';
 import { GRUPOS, MODOS } from '@/shared/navegacion/modos';
 import { usePracticar } from '@/features/practicar/hooks/usePracticar';
@@ -58,7 +60,9 @@ function etiquetaHoy(
  * el último modo usado o, sin historial, Estudiar.
  */
 export function PracticeScreen() {
-  const { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe } = usePracticar();
+  const { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe } = usePracticar();
+  const fallosMigracion = getFallosMigracion();
+  const primerFallo = fallosMigracion[0];
 
   return (
     <Screen
@@ -73,6 +77,25 @@ export function PracticeScreen() {
     >
       <Animated.View style={[styles.bloques, estiloFundido]}>
         <View style={styles.bloque}>
+          {primerFallo ? (
+            <Presionable
+              onPress={() => nav.navigate('Diagnostics')}
+              accessibilityRole="button"
+              accessibilityLabel={`Error en migración v${primerFallo.version}. Toca para ver Diagnóstico.`}
+            >
+              <Card compacta style={styles.avisoMigracion}>
+                <Icon name="warning" size="md" color={acento.terracota} />
+                <Text style={styles.avisoMigracionTexto}>
+                  {`Falló migración de base v${primerFallo.version}: ${primerFallo.mensaje}`}
+                </Text>
+              </Card>
+            </Presionable>
+          ) : null}
+          <TarjetaRutina
+            rutina={rutina}
+            cargando={carga.estado === 'cargando' && carga.demora}
+            onEmpezar={() => nav.navigate('Study', { modo: 'rutina' })}
+          />
           {carga.estado === 'error' ? (
             <ErrorCarga onReintentar={carga.reintentar} />
           ) : (
@@ -101,10 +124,10 @@ export function PracticeScreen() {
         </View>
 
         <View style={styles.bloque}>
-          <SectionTitle title="Destacados" variante="bloque" />
+          <SectionTitle title="Destacados" variante="etiqueta" />
           {carga.estado === 'cargando' ? (
             carga.demora ? (
-              <ProveedorEsqueleto etiqueta="Cargando destacados" style={styles.reservaDestacados}>
+              <ProveedorEsqueleto etiqueta="Cargando destacados" mostrarEtiqueta={false} style={styles.reservaDestacados}>
                 <Hueso height={tarjeta.heroe} radius={radius.lg} />
                 <View style={styles.esqueletoFilaDestacados}>
                   <Hueso height={tarjeta.compacta} radius={radius.lg} style={styles.esqueletoCompacta} />
@@ -185,4 +208,11 @@ const styles = StyleSheet.create({
   reservaDestacados: { height: tarjeta.heroe + space.md + tarjeta.compacta, gap: space.md },
   esqueletoFilaDestacados: { flexDirection: 'row', gap: space.md, flex: 1 },
   esqueletoCompacta: { flex: 1 },
+  avisoMigracion: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  avisoMigracionTexto: {
+    flex: 1,
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.sm,
+    color: acento.terracota,
+  },
 });

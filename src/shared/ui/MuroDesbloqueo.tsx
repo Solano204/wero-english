@@ -4,7 +4,7 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated from 'react-native-reanimated';
 import { Button, Icon } from '@/shared/ui';
-import { color, filoLuz, font, radius, shadow, sol, space, aparecer, aparecerSubiendo } from '@/theme';
+import { blur, color, filoLuz, font, radius, shadow, sol, space, aparecer, aparecerSubiendo } from '@/theme';
 
 interface Props {
   /** Del estado (estado/useDesbloqueo): si ya está abierto, si hay usuario y cómo abrirlo. */
@@ -66,7 +66,7 @@ export function MuroDesbloqueo({
       </View>
 
       <Animated.View entering={aparecer()} style={StyleSheet.absoluteFill}>
-        <BlurView intensity={38} tint="dark" style={StyleSheet.absoluteFill} />
+        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, styles.velo]} />
       </Animated.View>
 

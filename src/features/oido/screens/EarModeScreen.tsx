@@ -235,8 +235,8 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.borderStrong,
-    backgroundColor: color.bgFin,
+    borderTopColor: color.border,
+    backgroundColor: color.cardVidrio,
   },
   principal: { flex: 1 },
 });

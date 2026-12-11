@@ -48,7 +48,12 @@ export function PhrasalScreen() {
       onAction={() => setConsulta('')}
     />
   ) : (
-    <EmptyState title="Todavía no hay phrasal verbs cargados" />
+    <EmptyState
+      title="Todavía no hay phrasal verbs cargados"
+      body="Instala el catálogo de verbos para empezar a estudiar."
+      actionLabel="Ir a Descargas"
+      onAction={() => nav.navigate('Downloads')}
+    />
   );
 
   return (

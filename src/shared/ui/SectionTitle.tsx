@@ -12,16 +12,17 @@ interface Props {
    * `lista` (por omisión): título de 18 con margen, para pantallas de listas. `bloque`: h2 sin
    * margen, para bloques ya separados por `gap` (Practicar).
    */
-  variante?: 'lista' | 'bloque';
+  variante?: 'lista' | 'bloque' | 'etiqueta';
   /** Dato corto a la derecha, sm (p. ej. un contador). */
   derecha?: string;
 }
 
 export function SectionTitle({ title, count, actionLabel, onAction, variante = 'lista', derecha }: Props) {
   const bloque = variante === 'bloque';
+  const etiqueta = variante === 'etiqueta';
   return (
-    <View style={[styles.wrap, bloque && styles.wrapBloque]}>
-      <Text style={bloque ? text.h2 : styles.title} accessibilityRole="header">
+    <View style={[styles.wrap, bloque && styles.wrapBloque, etiqueta && styles.wrapEtiqueta]}>
+      <Text style={etiqueta ? styles.etiqueta : bloque ? text.h2 : styles.title} accessibilityRole="header">
         {title}
         {typeof count === 'number' ? (
           <Text style={styles.count}>  {count}</Text>
@@ -46,6 +47,14 @@ const styles = StyleSheet.create({
     marginTop: space.md,
   },
   wrapBloque: { marginTop: 0, marginBottom: 0 },
+  wrapEtiqueta: { marginTop: space.md, marginBottom: space.xs },
+  etiqueta: {
+    fontSize: font.size.xs,
+    fontFamily: font.family.bodyStrong,
+    color: color.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+  },
   title: {
     fontSize: font.size.lg,
     fontFamily: font.family.heading,

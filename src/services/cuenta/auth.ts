@@ -1,6 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { initProgress } from '@/data/repos/progreso';
+import { rescatarInvitadoSiAplica } from '@/data/repos/rescateInvitado';
 import * as usuarios from '@/data/repos/usuarios';
 import * as consentimiento from './consentimiento';
 import { filaAUsuario } from '@/data/repos/usuarios';
@@ -219,6 +220,7 @@ export async function crearCuentaGoogle(perfil: PerfilGoogle): Promise<User> {
   const now = Date.now();
 
   const id = await usuarios.insertarUsuarioGoogle(perfil, pass, salt, now);
+  await rescatarInvitadoSiAplica(id);
   await initProgress(id);
   await persistSession(id);
 

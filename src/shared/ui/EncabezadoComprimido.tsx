@@ -53,7 +53,7 @@ export function EncabezadoComprimido({ titulo, scrollY, entrada = false, derecha
       <Animated.View pointerEvents="none" style={[styles.banda, { height: top + ALTO_BANDA }, banda]}>
         {Platform.OS === 'ios' ? (
           <>
-            <BlurView intensity={blur.medio} tint="dark" style={StyleSheet.absoluteFill} />
+            <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
             <View style={[StyleSheet.absoluteFill, styles.velo]} />
           </>
         ) : (

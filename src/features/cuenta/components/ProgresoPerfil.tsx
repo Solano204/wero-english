@@ -57,6 +57,6 @@ const styles = StyleSheet.create({
   // El área táctil mide lo que el resto de la app; la barra se ve fina en el centro.
   toque: { flex: 1, minHeight: layout.tapMin, justifyContent: 'center' },
   segmento: { height: ALTO_SEGMENTO, borderRadius: radius.pill, backgroundColor: color.border },
-  lleno: { backgroundColor: color.accent },
+  lleno: { backgroundColor: color.primario },
   alcanzado: { backgroundColor: color.borderStrong },
 });

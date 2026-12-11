@@ -12,7 +12,7 @@ type Ajustes = ReturnType<typeof useAjustes>;
 export function SeccionSesion({ s, cambiar }: Pick<Ajustes, 's' | 'cambiar'>) {
   return (
     <>
-      <SectionTitle title="Sesión" />
+      <SectionTitle title="Sesión" variante="etiqueta" />
       <Card style={styles.card}>
         <Stepper
           label="Frases por sesión"

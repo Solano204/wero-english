@@ -1,11 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Header, Screen } from '@/shared/ui';
+import { EmptyState, Header, Screen } from '@/shared/ui';
 import { BloqueGramatica } from '@/features/gramatica/components/BloqueGramatica';
 import { MedidorNivel } from '@/features/gramatica/components/MedidorNivel';
 import { RenglonTema } from '@/features/gramatica/components/RenglonTema';
-import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space, aparecerSubiendo, escalon } from '@/theme';
 import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
@@ -28,7 +27,7 @@ import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
 export const GRATIS_POR_BLOQUE = 3;
 
 export function GramaticaScreen() {
-  const { nav, reducido, gramatica, clavesVistas, abierto, setAbierto, porBloque, niveles, bloques, abrirTema } = useGramatica();
+  const { nav, reducido, gramatica, clavesVistas, conNota, abierto, setAbierto, porBloque, niveles, bloques, abrirTema } = useGramatica();
 
   return (
     <Screen scroll>
@@ -62,6 +61,7 @@ export function GramaticaScreen() {
                       tema={tema}
                       niveles={niveles}
                       cerrado={ANUNCIOS_ACTIVOS && n >= GRATIS_POR_BLOQUE && !clavesVistas.has(`gramatica:${tema.id}`)}
+                      conNota={conNota.has(tema.id)}
                       primero={n === 0}
                       indice={n}
                       avance={avance}
@@ -76,7 +76,13 @@ export function GramaticaScreen() {
       </View>
 
       {gramatica.temas.length === 0 ? (
-        <SectionTitle title="Todavía no hay temas cargados" />
+        <EmptyState
+          icon="book"
+          title="Todavía no hay temas cargados"
+          body="El contenido llegará con la descarga del paquete."
+          actionLabel="Ir a Descargas"
+          onAction={() => nav.navigate('Downloads')}
+        />
       ) : null}
     </Screen>
   );

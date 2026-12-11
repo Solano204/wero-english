@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ALTO_ENCABEZADO, Card, Carga, EncabezadoComprimido, IconButton, Screen } from '@/shared/ui';
+import { ALTO_ENCABEZADO, Card, Carga, EncabezadoComprimido, IconButton, Screen, type IconName } from '@/shared/ui';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { Detalle } from '@/features/progreso/components/Detalle';
@@ -9,11 +9,30 @@ import { FichaJuego } from '@/features/progreso/components/FichaJuego';
 import { FilaMundo } from '@/features/progreso/components/FilaMundo';
 import { PanelSenal } from '@/features/progreso/components/PanelSenal';
 import { Espectrograma } from '@/features/progreso/components/Espectrograma';
-import { JUEGOS_PROGRESO, filasMundo, resumenJuego } from '@/features/progreso/logic/datos';
+import { JUEGOS_PROGRESO, filasMundo, resumenJuego, type JuegoProgreso } from '@/features/progreso/logic/datos';
 import { ICONO_MODO } from '@/shared/navegacion/iconosModo';
 import { MODOS } from '@/shared/navegacion/modos';
-import { color, font, motionEntrada, radius, space, type WorldId } from '@/theme';
+import { color, font, motionEntrada, radius, shadow, space, type WorldId } from '@/theme';
 import { useProgreso } from '@/features/progreso/hooks/useProgreso';
+
+/** Título visible e ícono de cada juego en «Por juego». */
+const NOMBRE_JUEGO: Record<JuegoProgreso, string> = {
+  colmena: MODOS.colmena.titulo,
+  pares: MODOS.pares.titulo,
+  caida: MODOS.caida.titulo,
+  cazala: MODOS.cazala.titulo,
+  dulces: 'Dulces',
+  pares_minimos: MODOS.pares_minimos.titulo,
+};
+
+const ICONO_JUEGO: Record<JuegoProgreso, IconName> = {
+  colmena: ICONO_MODO.colmena,
+  pares: ICONO_MODO.pares,
+  caida: ICONO_MODO.caida,
+  cazala: ICONO_MODO.cazala,
+  dulces: 'game',
+  pares_minimos: ICONO_MODO.pares_minimos,
+};
 
 /** Las fichas de «Por juego», de dos en dos. */
 const FILAS_JUEGOS = [JUEGOS_PROGRESO.slice(0, 2), JUEGOS_PROGRESO.slice(2, 4), JUEGOS_PROGRESO.slice(4)];
@@ -36,7 +55,12 @@ export function ProgressScreen() {
           titulo="Tu progreso"
           scrollY={scrollY}
           entrada={primera}
-          derecha={<IconButton icono="settings" etiqueta="Ajustes" onPress={() => nav.navigate('Settings')} />}
+          derecha={
+            <View style={styles.encabezadoAcciones} pointerEvents="box-none">
+              <IconButton icono="fire" etiqueta="Mi perfil y logros" onPress={() => nav.navigate('PerfilRacha')} />
+              <IconButton icono="settings" etiqueta="Ajustes" onPress={() => nav.navigate('Settings')} />
+            </View>
+          }
         />
       }
       style={{ paddingTop: top + ALTO_ENCABEZADO }}
@@ -131,13 +155,19 @@ export function ProgressScreen() {
                         {par.map((id, c) => (
                           <FichaJuego
                             key={id}
-                            nombre={MODOS[id].titulo}
-                            icono={ICONO_MODO[id]}
+                            nombre={NOMBRE_JUEGO[id]}
+                            icono={ICONO_JUEGO[id]}
                             resumen={resumenJuego(id, niveles, records)}
-                            conNiveles={id !== 'cazala'}
+                            conNiveles={id !== 'cazala' && id !== 'pares_minimos'}
                             indice={r * 2 + c}
                             activo={seccionJuegos.visto}
-                            onPress={() => (id === 'cazala' ? nav.navigate('Cazala') : nav.navigate('Niveles', { juego: id }))}
+                            onPress={() =>
+                              id === 'cazala'
+                                ? nav.navigate('Cazala')
+                                : id === 'pares_minimos'
+                                  ? nav.navigate('MinimalPairs', undefined)
+                                  : nav.navigate('Niveles', { juego: id })
+                            }
                           />
                         ))}
                         {par.length === 1 ? <View style={styles.hueco} /> : null}
@@ -168,6 +198,7 @@ export function ProgressScreen() {
 const styles = StyleSheet.create({
   // Entre bloques 32; dentro de un bloque 16 (ESP-2).
   bloques: { gap: space.xxl },
+  encabezadoAcciones: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   bloque: { gap: space.lg },
   esqueletoCentrado: { alignSelf: 'center' },
   esqueletoEspectro: { flexDirection: 'row', alignItems: 'flex-end', gap: space.xs, height: 64 },
@@ -176,10 +207,11 @@ const styles = StyleSheet.create({
   parFichas: { flexDirection: 'row', gap: space.md },
   hueco: { flex: 1 },
   grupo: {
-    backgroundColor: color.surface,
-    borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    backgroundColor: color.cardVidrio,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.card,
     overflow: 'hidden',
   },
 });

@@ -66,7 +66,9 @@ export function ErrorsScreen() {
         <EmptyState
           icon="warning"
           title="Falta el contenido"
-          body="Pega errores.json en assets/data y recarga la app."
+          body="Esta sección requiere la descarga del paquete de contenido."
+          actionLabel="Descargar ahora"
+          onAction={() => nav.navigate('Downloads')}
         />
       </Screen>
     );
@@ -148,11 +150,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
-  chipOn: { backgroundColor: color.accentSoft, borderColor: color.accent },
+  chipOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
   chipLetra: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   chipCuenta: { fontFamily: font.family.bodyStrong, color: color.textFaint },
   chipLetraOn: { color: color.accent, fontFamily: font.family.bodyStrong },

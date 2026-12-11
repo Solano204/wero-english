@@ -2,7 +2,7 @@ import React, { useEffect, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Badge, Icon, Presionable, type IconName } from '@/shared/ui';
-import { color, font, layout, motionDuration, motionEasing, radius, space } from '@/theme';
+import { color, font, layout, motionDuration, motionEasing, radius, shadow, space } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
@@ -97,10 +97,11 @@ export function GrupoPlegable({ titulo, icono, total, abierto, onAlternar, child
 
 const styles = StyleSheet.create({
   grupo: {
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
     overflow: 'hidden',
   },
   cabecera: {

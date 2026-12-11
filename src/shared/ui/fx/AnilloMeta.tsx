@@ -79,14 +79,14 @@ function Arco({ valor, total, diametro, trazo, retraso = 0, celebrar = false }: 
 
   return (
     <Canvas style={{ width: lado, height: lado }} pointerEvents="none" accessible={false}>
-      <Circle cx={centro} cy={centro} r={radio} style="stroke" strokeWidth={trazo} color={color.contraste700} />
+      <Circle cx={centro} cy={centro} r={radio} style="stroke" strokeWidth={trazo} color={color.trackFondo} />
       <Group transform={[{ rotate: -Math.PI / 2 }]} origin={vec(centro, centro)}>
         <Path
           path={circulo}
           style="stroke"
           strokeWidth={trazo}
           strokeCap="round"
-          color={color.accent}
+          color={color.primario}
           start={0}
           end={avance}
           opacity={visible}

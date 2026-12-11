@@ -1,8 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
+import { Icon } from './Icon';
 import { Presionable } from './Presionable';
-import { color, font, radius, space } from '@/theme';
+import { color, font, radius, shadow, space } from '@/theme';
 
 export interface Opcion {
   label: string;
@@ -54,6 +55,9 @@ export function PreguntaPerfil({
               style={[styles.opcion, activa && styles.opcionOn]}
             >
               <Text style={[styles.opcionTexto, activa && styles.opcionTextoOn]}>{o.label}</Text>
+              <View style={[styles.radio, activa && styles.radioOn]}>
+                {activa ? <Icon name="check" size="sm" color={color.onPrimario} /> : null}
+              </View>
             </Presionable>
           );
         })}
@@ -78,15 +82,32 @@ const styles = StyleSheet.create({
   opciones: { gap: space.sm, marginTop: space.md },
   opcion: {
     minHeight: 58,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
     paddingHorizontal: space.lg,
     borderRadius: radius.lg,
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
   },
-  opcionOn: { backgroundColor: color.accentSoft, borderColor: color.accent },
-  opcionTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
+  opcionOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
+  opcionTexto: { flex: 1, fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   opcionTextoOn: { fontFamily: font.family.bodyStrong },
+  radio: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: color.borderStrong,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioOn: {
+    backgroundColor: color.primario,
+    borderColor: color.primario,
+  },
   nota: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
 });

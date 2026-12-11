@@ -71,12 +71,12 @@ export async function insertarUsuarioGoogle(perfil: PerfilGoogle, passHash: stri
   return res.lastInsertRowId;
 }
 
-/** El usuario y su credencial, por nombre (sin distinguir mayúsculas). */
+/** El usuario y su credencial, por nombre o correo (sin distinguir mayúsculas). */
 export async function usuarioConCredencial(username: string): Promise<(UsuarioRow & Credencial) | null> {
   const db = await getDb();
   return db.getFirstAsync<UsuarioRow & Credencial>(
-    `SELECT ${COLUMNAS_USUARIO}, pass_hash, pass_salt FROM usuario WHERE username = ? COLLATE NOCASE;`,
-    [username]
+    `SELECT ${COLUMNAS_USUARIO}, pass_hash, pass_salt FROM usuario WHERE (username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE);`,
+    [username, username]
   );
 }
 
@@ -122,11 +122,13 @@ export async function invitadoMasReciente(): Promise<UsuarioRow | null> {
   );
 }
 
-/** El usuario local (sin Google) que se usó más recientemente en este teléfono, si hay alguno. */
+/** El usuario local con credenciales (sin Google ni invitado_) más reciente en este teléfono. */
 export async function localSinGoogle(): Promise<{ id: number; username: string } | null> {
   const db = await getDb();
   const row = await db.getFirstAsync<{ id: number; username: string }>(
-    `SELECT id, username FROM usuario WHERE google_sub IS NULL ORDER BY last_login DESC LIMIT 1;`
+    `SELECT id, username FROM usuario
+      WHERE google_sub IS NULL AND substr(username, 1, 9) != 'invitado_'
+      ORDER BY last_login DESC LIMIT 1;`
   );
   return row ?? null;
 }

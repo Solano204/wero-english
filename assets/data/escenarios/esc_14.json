@@ -1,0 +1,1098 @@
+{
+  "id": "esc_14",
+  "titulo": "Secondary Inspection",
+  "nivel": "intermedio",
+  "tema": "contestar a una autoridad, pedir que repitan, decir que no entendiste",
+  "gancho": "Te mandan al cuartito del aeropuerto. Son las once de la noche, tu vuelo de conexion sale en dos horas y el oficial tiene tu pasaporte.",
+  "personaje": {
+    "nombre": "Officer Reyes",
+    "voz": "voz_masculina_11"
+  },
+  "actos": [
+    {
+      "id": "a1",
+      "titulo": "The Room",
+      "situacion": "Cuarto chico, sillas de plastico, sin ventanas. El oficial se sienta con tu pasaporte y una hoja impresa. Habla rapido y claro.",
+      "quien": "Officer Reyes",
+      "voz": "voz_masculina_11",
+      "nodos": [
+        {
+          "id": "a1n1",
+          "audio": "esc14_a1n1.mp3",
+          "texto": "Have a seat. Do you understand why you were referred to secondary?",
+          "opciones": [
+            {
+              "texto": "No, I don't. Could you tell me the reason, please?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n1_a.mp3",
+              "respuesta_texto": "Your name came up as a possible match. It happens. We clear it here."
+            },
+            {
+              "texto": "No. Nobody told me anything.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n1_b.mp3",
+              "respuesta_texto": "That's normal. The officer out front doesn't always explain."
+            },
+            {
+              "texto": "I have no idea. This is ridiculous.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n1_c.mp3",
+              "respuesta_texto": "I'd keep that to yourself. Let's go through it."
+            }
+          ]
+        },
+        {
+          "id": "a1n2",
+          "audio": "esc14_a1n2.mp3",
+          "texto": "I'm going to ask you some questions. Some I already know the answers to.",
+          "opciones": [
+            {
+              "texto": "Understood. If I don't catch a question, I'll ask you to repeat it.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n2_a.mp3",
+              "respuesta_texto": "That's fine. Better than guessing. Go ahead when ready."
+            },
+            {
+              "texto": "Okay. Go ahead.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n2_b.mp3",
+              "respuesta_texto": "What's the purpose of your trip?"
+            },
+            {
+              "texto": "Why would you ask things you already know?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n2_c.mp3",
+              "respuesta_texto": "Because it's how this works. Let's begin."
+            }
+          ]
+        },
+        {
+          "id": "a1n3",
+          "audio": "esc14_a1n3.mp3",
+          "texto": "What's the purpose of your trip, and how long do you intend to stay?",
+          "opciones": [
+            {
+              "texto": "I'm visiting my sister for eleven days. I fly home on the twenty-second.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n3_a.mp3",
+              "respuesta_texto": "Eleven days. Do you have the return booked?"
+            },
+            {
+              "texto": "I'm visiting family for about two weeks.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n3_b.mp3",
+              "respuesta_texto": "About? Give me the exact return date."
+            },
+            {
+              "texto": "I already answered that outside.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n3_c.mp3",
+              "respuesta_texto": "Answer it again, please. For me."
+            }
+          ]
+        },
+        {
+          "id": "a1n4",
+          "audio": "esc14_a1n4.mp3",
+          "texto": "Who's paying for the trip? Are you employed currently?",
+          "opciones": [
+            {
+              "texto": "I'm paying. I work at a logistics company in Monterrey, five years. I have a letter.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n4_a.mp3",
+              "respuesta_texto": "A letter is good. Keep it out, I'll want to see it."
+            },
+            {
+              "texto": "I'm paying for it myself. Yes, I'm employed.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n4_b.mp3",
+              "respuesta_texto": "What's the company and how long have you been there?"
+            },
+            {
+              "texto": "Is that relevant to a tourist visa?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n4_c.mp3",
+              "respuesta_texto": "I decide what's relevant in this room."
+            }
+          ]
+        },
+        {
+          "id": "a1n5",
+          "audio": "esc14_a1n5.mp3",
+          "texto": "I'm sorry, I didn't catch that last part. Say it again?",
+          "opciones": [
+            {
+              "texto": "I said five years at the same company. Should I spell the name?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n5_a.mp3",
+              "respuesta_texto": "Spell it, please. And slow down, you're nervous and talking fast."
+            },
+            {
+              "texto": "Five years. Same company.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n5_b.mp3",
+              "respuesta_texto": "Got it. Write the name here for me."
+            },
+            {
+              "texto": "I already said it twice.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n5_c.mp3",
+              "respuesta_texto": "Once, actually. Say it once more."
+            }
+          ]
+        },
+        {
+          "id": "a1n6",
+          "audio": "esc14_a1n6.mp3",
+          "texto": "Has anyone asked you to carry anything for them on this trip?",
+          "opciones": [
+            {
+              "texto": "No. Everything in my bags is mine and I packed it myself.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n6_a.mp3",
+              "respuesta_texto": "Good. That's the answer I need, clearly stated."
+            },
+            {
+              "texto": "No, nobody.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n6_b.mp3",
+              "respuesta_texto": "Are both bags yours? Did you pack them yourself?"
+            },
+            {
+              "texto": "What kind of question is that?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n6_c.mp3",
+              "respuesta_texto": "A standard one. Yes or no, please."
+            }
+          ]
+        },
+        {
+          "id": "a1n7",
+          "audio": "esc14_a1n7.mp3",
+          "texto": "I need to look through your carry-on. Do you understand what I'm asking?",
+          "opciones": [
+            {
+              "texto": "Yes. Go ahead. There's a laptop and medication in the front pocket.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n7_a.mp3",
+              "respuesta_texto": "Thanks for telling me about the medication before I found it."
+            },
+            {
+              "texto": "Yes, that's fine.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n7_b.mp3",
+              "respuesta_texto": "Anything in there I should know about first?"
+            },
+            {
+              "texto": "Do I have a choice?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n7_c.mp3",
+              "respuesta_texto": "No. But I appreciate being told that way instead of asked."
+            }
+          ]
+        },
+        {
+          "id": "a1n8",
+          "audio": "esc14_a1n8.mp3",
+          "texto": "This is going to take about thirty minutes. Do you have a connection?",
+          "opciones": [
+            {
+              "texto": "Yes, at one fifteen. If we won't make it, can someone tell the airline?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a1n8_a.mp3",
+              "respuesta_texto": "I'll make a note. Ask the agent at the desk when you're out."
+            },
+            {
+              "texto": "Yes, at one fifteen.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a1n8_b.mp3",
+              "respuesta_texto": "That's tight. Might be tight."
+            },
+            {
+              "texto": "Yes, and I'm going to miss it because of this.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a1n8_c.mp3",
+              "respuesta_texto": "Maybe. That's not something I control."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a2a",
+        "si_menor": "a2b"
+      }
+    },
+    {
+      "id": "a2a",
+      "titulo": "The Supervisor",
+      "situacion": "Treinta minutos despues. Entra una segunda oficial con una carpeta. El primero le resume en voz baja y despues te hablan los dos.",
+      "quien": "Supervisor Hayes",
+      "voz": "voz_femenina_18",
+      "nodos": [
+        {
+          "id": "a2an1",
+          "audio": "esc14_a2an1.mp3",
+          "texto": "Officer Reyes says you've been cooperative. I want to confirm a few things.",
+          "opciones": [
+            {
+              "texto": "Of course. Ask anything, and I'll say so if I don't understand a word.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an1_a.mp3",
+              "respuesta_texto": "Good. That saves everyone time. Your sister's address?"
+            },
+            {
+              "texto": "Yes, go ahead.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an1_b.mp3",
+              "respuesta_texto": "Where exactly will you be staying?"
+            },
+            {
+              "texto": "I've answered everything twice already.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an1_c.mp3",
+              "respuesta_texto": "And you may answer it a third time. That's how confirming works."
+            }
+          ]
+        },
+        {
+          "id": "a2an2",
+          "audio": "esc14_a2an2.mp3",
+          "texto": "The name match is a different person, born in 1974. You see the problem.",
+          "opciones": [
+            {
+              "texto": "I do. Same name, different year. Is there something I should carry to avoid this?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an2_a.mp3",
+              "respuesta_texto": "Ask about a redress number when you get home. Write that down."
+            },
+            {
+              "texto": "So it's not me. Can I go?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an2_b.mp3",
+              "respuesta_texto": "Not yet. I still have to close the file properly."
+            },
+            {
+              "texto": "So I was held for somebody else's name.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an2_c.mp3",
+              "respuesta_texto": "Yes. And it'll happen again if you don't fix it on your end."
+            }
+          ]
+        },
+        {
+          "id": "a2an3",
+          "audio": "esc14_a2an3.mp3",
+          "texto": "You said eleven days. Your sister's invitation letter says three weeks.",
+          "opciones": [
+            {
+              "texto": "She wrote three weeks hoping I'd stay. My ticket is eleven days. The ticket is the truth.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an3_a.mp3",
+              "respuesta_texto": "That's a clean explanation. Show me the ticket again."
+            },
+            {
+              "texto": "The letter is wrong. My return flight is the twenty-second.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an3_b.mp3",
+              "respuesta_texto": "Then the letter is optimistic, not wrong. Let's see the ticket."
+            },
+            {
+              "texto": "I don't know why she wrote that.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an3_c.mp3",
+              "respuesta_texto": "Inconsistencies are what keep people in this room."
+            }
+          ]
+        },
+        {
+          "id": "a2an4",
+          "audio": "esc14_a2an4.mp3",
+          "texto": "Have you ever been denied entry to any country? Take your time.",
+          "opciones": [
+            {
+              "texto": "No, never. I've traveled to the US four times and Canada once, all without issues.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an4_a.mp3",
+              "respuesta_texto": "That matches what I have. Thank you."
+            },
+            {
+              "texto": "No.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an4_b.mp3",
+              "respuesta_texto": "Any visa applications refused, anywhere?"
+            },
+            {
+              "texto": "I don't think so.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an4_c.mp3",
+              "respuesta_texto": "'I don't think so' is the kind of answer that extends this."
+            }
+          ]
+        },
+        {
+          "id": "a2an5",
+          "audio": "esc14_a2an5.mp3",
+          "texto": "I'm going to ask you to repeat your sister's phone number from memory.",
+          "opciones": [
+            {
+              "texto": "I know the last four but not all of it. It's saved in my phone, can I check?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an5_a.mp3",
+              "respuesta_texto": "Honest answer. Yes, get your phone. That's better than a guess."
+            },
+            {
+              "texto": "Can I look at my phone? I don't have it memorized.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an5_b.mp3",
+              "respuesta_texto": "Go ahead. Most people don't anymore."
+            },
+            {
+              "texto": "I have it memorized, hold on, it's... give me a second.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an5_c.mp3",
+              "respuesta_texto": "Don't invent it. Just tell me you need the phone."
+            }
+          ]
+        },
+        {
+          "id": "a2an6",
+          "audio": "esc14_a2an6.mp3",
+          "texto": "Your English is good. Is there anything in this conversation you didn't follow?",
+          "opciones": [
+            {
+              "texto": "One thing: the word 'redress'. Could you spell it so I look it up right?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an6_a.mp3",
+              "respuesta_texto": "R-E-D-R-E-S-S. Good instinct to ask instead of nodding."
+            },
+            {
+              "texto": "I followed most of it.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an6_b.mp3",
+              "respuesta_texto": "Which part didn't you follow? I'd rather fix it now."
+            },
+            {
+              "texto": "I understood everything perfectly.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an6_c.mp3",
+              "respuesta_texto": "Then tell me what 'secondary' means in this building."
+            }
+          ]
+        },
+        {
+          "id": "a2an7",
+          "audio": "esc14_a2an7.mp3",
+          "texto": "You're cleared. Before you go, do you have any questions for me?",
+          "opciones": [
+            {
+              "texto": "Two: how do I file for a redress number, and will this happen every trip?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an7_a.mp3",
+              "respuesta_texto": "Website's on this card. And yes, until it's filed. That's the honest answer."
+            },
+            {
+              "texto": "Just one. Will this happen again?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an7_b.mp3",
+              "respuesta_texto": "Probably, until you file. Take this card."
+            },
+            {
+              "texto": "No. I just want to get out of here.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an7_c.mp3",
+              "respuesta_texto": "Then you'll be back in this room next year."
+            }
+          ]
+        },
+        {
+          "id": "a2an8",
+          "audio": "esc14_a2an8.mp3",
+          "texto": "Your connection left twenty minutes ago. Talk to the airline desk, gate side.",
+          "opciones": [
+            {
+              "texto": "Okay. Is there anything in writing I can show them about why I was delayed?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2an8_a.mp3",
+              "respuesta_texto": "Yes. Here. They'll rebook you free with that in hand."
+            },
+            {
+              "texto": "Alright. Who do I ask for?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2an8_b.mp3",
+              "respuesta_texto": "Any agent. Say you were in secondary."
+            },
+            {
+              "texto": "And who's paying for the hotel tonight?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2an8_c.mp3",
+              "respuesta_texto": "Not us. Go talk to the airline."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a2b",
+      "titulo": "Two More Hours",
+      "situacion": "Contestaste de mala gana y con prisa. El oficial cerro la carpeta, salio, y volvio con otra oficial y un formulario nuevo.",
+      "quien": "Supervisor Hayes",
+      "voz": "voz_femenina_18",
+      "nodos": [
+        {
+          "id": "a2bn1",
+          "audio": "esc14_a2bn1.mp3",
+          "texto": "Officer Reyes noted that you were argumentative. We're starting over.",
+          "opciones": [
+            {
+              "texto": "That's fair. I was short with him and I'd like to restart properly.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn1_a.mp3",
+              "respuesta_texto": "Okay. That resets the tone, at least. Sit down."
+            },
+            {
+              "texto": "I wasn't argumentative. I was frustrated.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn1_b.mp3",
+              "respuesta_texto": "Both can be true. Let's go through it again."
+            },
+            {
+              "texto": "This is harassment.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn1_c.mp3",
+              "respuesta_texto": "No, it's a secondary inspection. Those are different."
+            }
+          ]
+        },
+        {
+          "id": "a2bn2",
+          "audio": "esc14_a2bn2.mp3",
+          "texto": "You told him 'about two weeks' and then 'eleven days'. Which is it?",
+          "opciones": [
+            {
+              "texto": "Eleven days. I said 'about' first because I was nervous, and that was sloppy of me.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn2_a.mp3",
+              "respuesta_texto": "Nervous is normal. Vague is what costs you time."
+            },
+            {
+              "texto": "Eleven days. That's what my ticket says.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn2_b.mp3",
+              "respuesta_texto": "Then lead with the ticket next time, not with 'about'."
+            },
+            {
+              "texto": "Those are basically the same thing.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn2_c.mp3",
+              "respuesta_texto": "Not in this room they're not."
+            }
+          ]
+        },
+        {
+          "id": "a2bn3",
+          "audio": "esc14_a2bn3.mp3",
+          "texto": "You asked him if this was relevant. Do you want to know why that matters?",
+          "opciones": [
+            {
+              "texto": "Yes, actually. I'd like to understand so I don't do it again.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn3_a.mp3",
+              "respuesta_texto": "Because refusing a question looks like avoiding one. That's all."
+            },
+            {
+              "texto": "I was just asking a question.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn3_b.mp3",
+              "respuesta_texto": "A question that sounds like a refusal extends the interview."
+            },
+            {
+              "texto": "I have rights.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn3_c.mp3",
+              "respuesta_texto": "You do. None of them make an inspection shorter."
+            }
+          ]
+        },
+        {
+          "id": "a2bn4",
+          "audio": "esc14_a2bn4.mp3",
+          "texto": "Let's go again. Purpose of travel, dates, address, and who's paying.",
+          "opciones": [
+            {
+              "texto": "Visiting my sister. Arrive today, leave the twenty-second. Her address is on this letter. I'm paying.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn4_a.mp3",
+              "respuesta_texto": "That's four answers in one breath. That's what we needed two hours ago."
+            },
+            {
+              "texto": "Visiting family, eleven days, here's the address, I'm paying.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn4_b.mp3",
+              "respuesta_texto": "Good. Say the dates as dates, not as a number of days."
+            },
+            {
+              "texto": "Same answers as before.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn4_c.mp3",
+              "respuesta_texto": "Then say them again. It's not a trick."
+            }
+          ]
+        },
+        {
+          "id": "a2bn5",
+          "audio": "esc14_a2bn5.mp3",
+          "texto": "Did you understand everything Officer Reyes asked you? Honestly.",
+          "opciones": [
+            {
+              "texto": "No. I missed two questions and I answered anyway instead of asking him to repeat.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn5_a.mp3",
+              "respuesta_texto": "There it is. That's most of why you're still here."
+            },
+            {
+              "texto": "I understood most of it.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn5_b.mp3",
+              "respuesta_texto": "Which ones did you miss? Specifically."
+            },
+            {
+              "texto": "I understood all of it.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn5_c.mp3",
+              "respuesta_texto": "Then explain what he meant by 'referred to secondary'."
+            }
+          ]
+        },
+        {
+          "id": "a2bn6",
+          "audio": "esc14_a2bn6.mp3",
+          "texto": "If you don't understand a question, what should you say? I want to hear it.",
+          "opciones": [
+            {
+              "texto": "'I'm sorry, I didn't understand. Could you repeat that more slowly?'",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn6_a.mp3",
+              "respuesta_texto": "Exactly that. Say it as many times as you need and nobody minds."
+            },
+            {
+              "texto": "I'd ask you to repeat it.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn6_b.mp3",
+              "respuesta_texto": "Say the sentence. Out loud. It's worth practicing."
+            },
+            {
+              "texto": "I'd figure it out from context.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn6_c.mp3",
+              "respuesta_texto": "That's the strategy that built this file."
+            }
+          ]
+        },
+        {
+          "id": "a2bn7",
+          "audio": "esc14_a2bn7.mp3",
+          "texto": "You're cleared, but I'm noting the interview length. That stays on record.",
+          "opciones": [
+            {
+              "texto": "I understand. Is there anything I can do before my next trip to shorten this?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn7_a.mp3",
+              "respuesta_texto": "File for a redress number, and bring the employment letter out before we ask."
+            },
+            {
+              "texto": "Does that affect my next trip?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn7_b.mp3",
+              "respuesta_texto": "It might add time. Not a denial, just time."
+            },
+            {
+              "texto": "That's not fair, I cooperated eventually.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn7_c.mp3",
+              "respuesta_texto": "Eventually is also on the record."
+            }
+          ]
+        },
+        {
+          "id": "a2bn8",
+          "audio": "esc14_a2bn8.mp3",
+          "texto": "Your flight's gone and the next one's at six a.m. Anything else?",
+          "opciones": [
+            {
+              "texto": "Can I get something in writing about the delay for the airline desk?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a2bn8_a.mp3",
+              "respuesta_texto": "Yes. Here. Ask for a rebooking, not a refund."
+            },
+            {
+              "texto": "Where do I go to rebook?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a2bn8_b.mp3",
+              "respuesta_texto": "Airline desk. Tell them secondary, nothing more."
+            },
+            {
+              "texto": "Six a.m.? I have a meeting tomorrow.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a2bn8_c.mp3",
+              "respuesta_texto": "Then you'll want to call them tonight."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a3a",
+      "titulo": "The Airline Desk",
+      "situacion": "Medianoche pasada. Mostrador casi vacio. Una agente cansada, una computadora lenta, y tu con el papel del oficial en la mano.",
+      "quien": "Dana",
+      "voz": "voz_femenina_19",
+      "nodos": [
+        {
+          "id": "a3an1",
+          "audio": "esc14_a3an1.mp3",
+          "texto": "Hi. I'm guessing you missed something. What happened?",
+          "opciones": [
+            {
+              "texto": "I was held in secondary inspection. Here's the paper they gave me.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an1_a.mp3",
+              "respuesta_texto": "Oh, you have the slip. That changes what I can do for you."
+            },
+            {
+              "texto": "I missed my connection. Immigration held me.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an1_b.mp3",
+              "respuesta_texto": "Did they give you anything in writing?"
+            },
+            {
+              "texto": "Your airline left without me.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an1_c.mp3",
+              "respuesta_texto": "The aircraft left on schedule. Let's start over."
+            }
+          ]
+        },
+        {
+          "id": "a3an2",
+          "audio": "esc14_a3an2.mp3",
+          "texto": "Okay. With this slip I can rebook you without a fee. Six ten tomorrow work?",
+          "opciones": [
+            {
+              "texto": "Six ten works. Is there anything earlier on standby I could try for?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an2_a.mp3",
+              "respuesta_texto": "There's a four fifty. I'll put you on standby for it too."
+            },
+            {
+              "texto": "Six ten is fine. Thank you.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an2_b.mp3",
+              "respuesta_texto": "Done. You'll get a text in a minute."
+            },
+            {
+              "texto": "That's seven hours from now.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an2_c.mp3",
+              "respuesta_texto": "It is. It's also the next flight that exists."
+            }
+          ]
+        },
+        {
+          "id": "a3an3",
+          "audio": "esc14_a3an3.mp3",
+          "texto": "Do you want to know about a hotel voucher? Most people don't ask.",
+          "opciones": [
+            {
+              "texto": "Yes, please. What do I qualify for, and what does it not cover?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an3_a.mp3",
+              "respuesta_texto": "Room and shuttle. Not food. I'll print it, don't lose it."
+            },
+            {
+              "texto": "Yes, is there one available?",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an3_b.mp3",
+              "respuesta_texto": "There is. It doesn't cover meals, just so you know."
+            },
+            {
+              "texto": "I should get one after all this.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an3_c.mp3",
+              "respuesta_texto": "You do get one. Asking works better than 'should'."
+            }
+          ]
+        },
+        {
+          "id": "a3an4",
+          "audio": "esc14_a3an4.mp3",
+          "texto": "Your bag already went to the destination. Is that a problem tonight?",
+          "opciones": [
+            {
+              "texto": "It is, a bit. My medication is in my carry-on, so just clothes. I'll manage.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an4_a.mp3",
+              "respuesta_texto": "Good. If it were medication I'd have to do something different."
+            },
+            {
+              "texto": "Just clothes. It's fine.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an4_b.mp3",
+              "respuesta_texto": "Okay. It'll be waiting at the carousel tomorrow."
+            },
+            {
+              "texto": "So you lost my bag too.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an4_c.mp3",
+              "respuesta_texto": "It's not lost. It's where your ticket said to send it."
+            }
+          ]
+        },
+        {
+          "id": "a3an5",
+          "audio": "esc14_a3an5.mp3",
+          "texto": "I need to say one thing, and don't take it wrong. You're being very calm.",
+          "opciones": [
+            {
+              "texto": "I've been in a windowless room for two hours. You're the first person helping me.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an5_a.mp3",
+              "respuesta_texto": "Well. I'm going to try the four fifty harder, then."
+            },
+            {
+              "texto": "Thank you. It's been a long night.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an5_b.mp3",
+              "respuesta_texto": "I can tell. Sit tight, this screen is slow."
+            },
+            {
+              "texto": "I'm calm because yelling doesn't work.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an5_c.mp3",
+              "respuesta_texto": "True. It also doesn't make me faster."
+            }
+          ]
+        },
+        {
+          "id": "a3an6",
+          "audio": "esc14_a3an6.mp3",
+          "texto": "Who's meeting you on the other side? You might want to call them now.",
+          "opciones": [
+            {
+              "texto": "My sister. I'll message her as soon as I have the new time. Can you print it?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an6_a.mp3",
+              "respuesta_texto": "Printing it now. Message her the flight number, not just the time."
+            },
+            {
+              "texto": "My sister. I'll let her know.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an6_b.mp3",
+              "respuesta_texto": "Tell her the flight number. Times change, numbers don't."
+            },
+            {
+              "texto": "She'll figure it out.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an6_c.mp3",
+              "respuesta_texto": "She'll be at an airport at one a.m. Call her."
+            }
+          ]
+        },
+        {
+          "id": "a3an7",
+          "audio": "esc14_a3an7.mp3",
+          "texto": "Anything else before I close this out? Last chance for free stuff.",
+          "opciones": [
+            {
+              "texto": "One thing: can you note the delay reason on the record, in case of a visa question later?",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an7_a.mp3",
+              "respuesta_texto": "Smart. Noted. Nobody ever asks me for that."
+            },
+            {
+              "texto": "No, I think that's everything.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an7_b.mp3",
+              "respuesta_texto": "Take the slip and the voucher. Don't lose the slip."
+            },
+            {
+              "texto": "Can I get miles for this?",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an7_c.mp3",
+              "respuesta_texto": "No. But I like that you tried."
+            }
+          ]
+        },
+        {
+          "id": "a3an8",
+          "audio": "esc14_a3an8.mp3",
+          "texto": "Shuttle's outside door four, every twenty minutes. Get some sleep.",
+          "opciones": [
+            {
+              "texto": "Door four, every twenty minutes. Thank you for actually helping.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3an8_a.mp3",
+              "respuesta_texto": "Safe trip. Fix that redress thing, by the way."
+            },
+            {
+              "texto": "Door four. Got it, thanks.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3an8_b.mp3",
+              "respuesta_texto": "Good luck tomorrow."
+            },
+            {
+              "texto": "Finally. Thanks.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3an8_c.mp3",
+              "respuesta_texto": "Mm. Goodnight."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    },
+    {
+      "id": "a3b",
+      "titulo": "The Phone Call Home",
+      "situacion": "Una de la manana, piso del aeropuerto, bateria al nueve por ciento. Llamas a tu hermana que lleva tres horas esperando.",
+      "quien": "Hermana",
+      "voz": "voz_femenina_20",
+      "nodos": [
+        {
+          "id": "a3bn1",
+          "audio": "esc14_a3bn1.mp3",
+          "texto": "Where have you been? I've been standing at arrivals for three hours.",
+          "opciones": [
+            {
+              "texto": "I'm sorry. I was in secondary inspection and they took my phone. I'm out now.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn1_a.mp3",
+              "respuesta_texto": "Secondary? Are you okay? Are you being deported?"
+            },
+            {
+              "texto": "I got held by immigration. I'm fine.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn1_b.mp3",
+              "respuesta_texto": "Held? For what? Nobody told me anything."
+            },
+            {
+              "texto": "It wasn't my fault, calm down.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn1_c.mp3",
+              "respuesta_texto": "Don't tell me to calm down, I've been here since ten."
+            }
+          ]
+        },
+        {
+          "id": "a3bn2",
+          "audio": "esc14_a3bn2.mp3",
+          "texto": "Your letter. Oh God, was it my letter? I put three weeks on it.",
+          "opciones": [
+            {
+              "texto": "It came up. I explained the ticket says eleven days and that settled it.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn2_a.mp3",
+              "respuesta_texto": "I'm so sorry. I thought I was being welcoming."
+            },
+            {
+              "texto": "They did ask about it.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn2_b.mp3",
+              "respuesta_texto": "Did it cause this? Just tell me if it caused this."
+            },
+            {
+              "texto": "Yes. That's exactly what caused it.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn2_c.mp3",
+              "respuesta_texto": "Okay, so this is my fault. Great. Wonderful."
+            }
+          ]
+        },
+        {
+          "id": "a3bn3",
+          "audio": "esc14_a3bn3.mp3",
+          "texto": "What do I do? Should I come inside? Should I call somebody?",
+          "opciones": [
+            {
+              "texto": "Go home and sleep. I'm rebooked for six ten. Pick me up at eight.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn3_a.mp3",
+              "respuesta_texto": "Six ten. Send me the flight number before your battery dies."
+            },
+            {
+              "texto": "Nothing. Go home. I'll get there tomorrow.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn3_b.mp3",
+              "respuesta_texto": "Tomorrow when? Give me a time."
+            },
+            {
+              "texto": "I don't know, I can't think right now.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn3_c.mp3",
+              "respuesta_texto": "One of us has to think. My kids are in the car."
+            }
+          ]
+        },
+        {
+          "id": "a3bn4",
+          "audio": "esc14_a3bn4.mp3",
+          "texto": "Mom's been calling me every twenty minutes. What do I tell her?",
+          "opciones": [
+            {
+              "texto": "Tell her it was a name mix-up, it's resolved, and I land at eight.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn4_a.mp3",
+              "respuesta_texto": "A name mix-up. Okay, that's a sentence I can say to her."
+            },
+            {
+              "texto": "Tell her I'm fine and I'll call tomorrow.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn4_b.mp3",
+              "respuesta_texto": "She'll ask what happened. Give me words."
+            },
+            {
+              "texto": "Don't tell her anything.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn4_c.mp3",
+              "respuesta_texto": "She's going to call me nine more times tonight."
+            }
+          ]
+        },
+        {
+          "id": "a3bn5",
+          "audio": "esc14_a3bn5.mp3",
+          "texto": "Are you going to have problems every time now? Because of this?",
+          "opciones": [
+            {
+              "texto": "Probably, until I file something called a redress number. They gave me the website.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn5_a.mp3",
+              "respuesta_texto": "Then do it next week. Don't put it off like the passport."
+            },
+            {
+              "texto": "Maybe. They said it might happen again.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn5_b.mp3",
+              "respuesta_texto": "Then let's fix it while you're here. I'll sit with you."
+            },
+            {
+              "texto": "I hope not. We'll see.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn5_c.mp3",
+              "respuesta_texto": "'We'll see' is how it happens again."
+            }
+          ]
+        },
+        {
+          "id": "a3bn6",
+          "audio": "esc14_a3bn6.mp3",
+          "texto": "I feel terrible. I've been imagining you in a cell.",
+          "opciones": [
+            {
+              "texto": "It wasn't a cell. Plastic chairs and no windows. The officer was decent about it.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn6_a.mp3",
+              "respuesta_texto": "Okay. Okay, that's better than what I pictured."
+            },
+            {
+              "texto": "It wasn't that bad. Just long.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn6_b.mp3",
+              "respuesta_texto": "Tell me one detail so I stop imagining things."
+            },
+            {
+              "texto": "It was awful.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn6_c.mp3",
+              "respuesta_texto": "Now I'm going to be up all night."
+            }
+          ]
+        },
+        {
+          "id": "a3bn7",
+          "audio": "esc14_a3bn7.mp3",
+          "texto": "My phone's at nine percent too. Anything else before we hang up?",
+          "opciones": [
+            {
+              "texto": "Flight number first, then everything else can wait. Sending it now.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn7_a.mp3",
+              "respuesta_texto": "Got it. See you at eight. I'm bringing coffee."
+            },
+            {
+              "texto": "No, that's it. See you tomorrow.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn7_b.mp3",
+              "respuesta_texto": "Send the number before you hang up."
+            },
+            {
+              "texto": "Let's just talk tomorrow.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn7_c.mp3",
+              "respuesta_texto": "Send me the number! I'm not guessing at a terminal again."
+            }
+          ]
+        },
+        {
+          "id": "a3bn8",
+          "audio": "esc14_a3bn8.mp3",
+          "texto": "Okay. I love you. Don't sleep on the airport floor, get the hotel.",
+          "opciones": [
+            {
+              "texto": "I've got the voucher, shuttle's at door four. Love you. Go home.",
+              "puntos": 2,
+              "respuesta_audio": "esc14_a3bn8_a.mp3",
+              "respuesta_texto": "Go. Goodnight."
+            },
+            {
+              "texto": "I'll get the hotel. Goodnight.",
+              "puntos": 0,
+              "respuesta_audio": "esc14_a3bn8_b.mp3",
+              "respuesta_texto": "Promise me you'll actually go."
+            },
+            {
+              "texto": "I'll be fine right here.",
+              "puntos": -2,
+              "respuesta_audio": "esc14_a3bn8_c.mp3",
+              "respuesta_texto": "You're forty-one years old. Get the hotel."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    }
+  ],
+  "finales": [
+    {
+      "cual": "bueno",
+      "min": 25,
+      "audio": "esc14_fin_bueno.mp3",
+      "texto": "Cleared in forty minutes, rebooked without a fee, hotel voucher, and I filed the redress thing the week I got back. Last trip they waved me through in nine seconds.",
+      "aprendizaje": "La frase mas util frente a una autoridad en ingles es 'I didn't understand, could you repeat that more slowly?'. Practicaste contestar con fechas exactas y pedir cosas en vez de exigirlas."
+    },
+    {
+      "cual": "triste",
+      "min": 6,
+      "audio": "esc14_fin_triste.mp3",
+      "texto": "Two hours, missed connection, six a.m. flight. Nobody was rude and nothing got fixed. I still haven't filed the form.",
+      "aprendizaje": "Contestar vago alarga todo. 'About two weeks' cuesta mas que una fecha."
+    },
+    {
+      "cual": "malo",
+      "min": -40,
+      "audio": "esc14_fin_malo.mp3",
+      "texto": "Interview length noted on the record. Four hours, no voucher, because I never asked for one. My sister waited at arrivals until two and I told her it was her letter's fault.",
+      "aprendizaje": "El tono es parte de la respuesta. En ingles practicaste discutir con una autoridad y lo que cuesta exactamente."
+    }
+  ]
+}

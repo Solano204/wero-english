@@ -1,11 +1,11 @@
 import React from 'react';
 import { conteo } from '@/domain/texto';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
-import { Button, Carga, Header, Screen } from '@/shared/ui';
+import { Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { EntryRow } from '@/features/vocabulario/components/EntryRow';
 import { EntryRowHueso } from '@/features/vocabulario/components/EntryRowHueso';
-import { color, font, space } from '@/theme';
+import { space } from '@/theme';
 import type { Entry } from '@/types';
 import { useDetallePack } from '@/features/vocabulario/hooks/useDetallePack';
 
@@ -53,9 +53,11 @@ export function PackDetailScreen() {
             contentContainerStyle={styles.list}
             ItemSeparatorComponent={Separador}
             ListEmptyComponent={
-              <Text style={styles.empty}>
-                No hay frases con los filtros actuales.
-              </Text>
+              <EmptyState
+                icon="book"
+                title="Sin frases disponibles"
+                body="No hay frases en este pack con los filtros actuales."
+              />
             }
             initialNumToRender={12}
             maxToRenderPerBatch={10}
@@ -80,11 +82,4 @@ const styles = StyleSheet.create({
   sep: { height: space.sm },
   // El mismo separador que la lista real.
   esqueleto: { gap: space.sm },
-  empty: {
-    color: color.textMuted,
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    textAlign: 'center',
-    marginTop: space.xxl,
-  },
 });

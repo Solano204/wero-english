@@ -32,7 +32,6 @@ interface AuthState {
   restore: () => Promise<void>;
   signUp: (username: string, password: string) => Promise<boolean>;
   signIn: (username: string, password: string) => Promise<boolean>;
-  continuarSinCuenta: () => Promise<boolean>;
   /** Sube la hoja de Google. Si hay una cuenta local para vincular, deja `vinculoPendiente` puesto y no entra todavía. */
   entrarConGoogle: () => Promise<boolean>;
   /** Resuelve `vinculoPendiente`: true vincula con la cuenta local, false empieza una cuenta nueva. */
@@ -73,9 +72,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const { sesion, googleVigente } = await authService.leerArranque();
       const user = await authService.restoreSession(sesion);
       if (user) {
-        set({ user, status: 'signed' });
-        void alEntrar(user);
-        return;
+        // Sin cuenta (invitados heredados): ahora el inicio de sesión es obligatorio.
+        if (user.google_sub === null && user.username.startsWith('invitado_')) {
+          await authService.signOut();
+        } else {
+          set({ user, status: 'signed' });
+          void alEntrar(user);
+          return;
+        }
       }
       // Sin sesión local guardada: si este teléfono ya autorizó una
       // cuenta de Google antes (aunque sea en otra instalación), entra
@@ -124,19 +128,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ busy: true, error: null });
     try {
       const user = await authService.signIn({ username, password });
-      set({ user, status: 'signed', busy: false });
-      void alEntrar(user);
-      return true;
-    } catch (err) {
-      set({ error: messageFor(err), busy: false });
-      return false;
-    }
-  },
-
-  continuarSinCuenta: async () => {
-    set({ busy: true, error: null });
-    try {
-      const user = await authService.continuarSinCuenta();
       set({ user, status: 'signed', busy: false });
       void alEntrar(user);
       return true;

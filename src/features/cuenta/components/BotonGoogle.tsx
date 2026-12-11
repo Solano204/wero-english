@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Presionable } from '@/shared/ui/Presionable';
 import * as haptics from '@/services/haptics';
-import { color, font, marcaGoogle, radius, space } from '@/theme';
+import { color, font, marcaGoogle, radius, shadow, space } from '@/theme';
 
 /** Alto del botón de la entrada. */
 export const ALTO_BOTON_ENTRADA = 56;
@@ -80,8 +80,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: color.borderStrong,
-    backgroundColor: color.bg,
+    borderColor: color.border,
+    backgroundColor: color.surface,
+    ...shadow.soft,
   },
   apagado: { opacity: 0.5 },
   logo: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },

@@ -3,8 +3,25 @@ import { MIGRATIONS, SCHEMA_VERSION } from './esquema';
 
 const DB_NAME = 'wero.db';
 
+export interface FalloMigracion {
+  version: number;
+  mensaje: string;
+}
+
 let db: SQLite.SQLiteDatabase | null = null;
 let opening: Promise<SQLite.SQLiteDatabase> | null = null;
+let fallosMigracion: FalloMigracion[] = [];
+
+/** Fallos ocurridos al correr migraciones en este arranque (vacío si todo corrió bien). */
+export function getFallosMigracion(): readonly FalloMigracion[] {
+  return fallosMigracion;
+}
+
+/** True solo cuando SQLite reporta que la tabla consultada todavía no existe. */
+export function esTablaInexistente(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return /\bno such table\b/i.test(msg);
+}
 
 /**
  * Devuelve la conexión, abriéndola la primera vez.
@@ -44,6 +61,7 @@ export async function getDb(): Promise<SQLite.SQLiteDatabase> {
 }
 
 async function migrate(conn: SQLite.SQLiteDatabase): Promise<void> {
+  fallosMigracion = [];
   const row = await conn.getFirstAsync<{ user_version: number }>(
     'PRAGMA user_version;'
   );
@@ -51,12 +69,19 @@ async function migrate(conn: SQLite.SQLiteDatabase): Promise<void> {
 
   for (const m of MIGRATIONS) {
     if (m.version <= current) continue;
-    // La versión se escribe dentro de la misma transacción: si la app se cierra a la mitad, o quedan las dos cosas o
-    // ninguna (antes, un cierre entre las dos volvía a correr la migración al abrir).
-    await conn.withTransactionAsync(async () => {
-      await conn.execAsync(m.sql);
-      await conn.execAsync(`PRAGMA user_version = ${m.version};`);
-    });
+    // Cada migración corre en su propia transacción y atrapa fallos: así una migración rota no tumba el arranque,
+    // no avanza user_version más allá de lo aplicado y deja registrado exactamente qué versión falló.
+    try {
+      await conn.withTransactionAsync(async () => {
+        await conn.execAsync(m.sql);
+        await conn.execAsync(`PRAGMA user_version = ${m.version};`);
+      });
+    } catch (err) {
+      const mensaje = err instanceof Error ? err.message : String(err);
+      fallosMigracion = [...fallosMigracion, { version: m.version, mensaje }];
+      if (__DEV__) console.warn(`[db] Falló la migración v${m.version}:`, mensaje);
+      break;
+    }
   }
 
   if (current > SCHEMA_VERSION) {

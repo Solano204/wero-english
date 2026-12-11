@@ -23,7 +23,7 @@ export function SettingsScreen() {
     <Screen scroll>
       <Header onBack={() => nav.goBack()} title="Ajustes" />
 
-      <SectionTitle title="Contenido" />
+      <SectionTitle title="Contenido" variante="etiqueta" />
       <Card style={styles.card}>
         <Toggle
           label="Modo limpio"
@@ -55,7 +55,7 @@ export function SettingsScreen() {
 
       <SeccionRecordatorios s={s} cambiar={cambiar} notifEstado={notifEstado} pedirConsentimiento={pedirConsentimiento} />
 
-      <SectionTitle title="Micrófono" />
+      <SectionTitle title="Micrófono" variante="etiqueta" />
       <Card style={styles.card}>
         <Text style={styles.label}>
           {micEstado.ok ? 'Disponible' : 'No disponible aquí'}
@@ -75,7 +75,7 @@ export function SettingsScreen() {
         ) : null}
       </Card>
 
-      <SectionTitle title="Mi perfil" />
+      <SectionTitle title="Mi perfil" variante="etiqueta" />
       <Card style={styles.card}>
         {resumenRespuestas({ limpio: s.modoLimpio, porDia: s.notifPorDia, desde: s.notifDesde, hasta: s.notifHasta }).map((r) => (
           <View key={r.paso} style={styles.perfilFila}>
@@ -88,7 +88,7 @@ export function SettingsScreen() {
 
       {todoIncluido() ? null : (
         <>
-          <SectionTitle title="Descargas" />
+          <SectionTitle title="Descargas" variante="etiqueta" />
           <Card style={styles.card}>
             <Toggle
               label="Solo con wifi"
@@ -106,7 +106,7 @@ export function SettingsScreen() {
         </>
       )}
 
-      <SectionTitle title="Cuenta" />
+      <SectionTitle title="Cuenta" variante="etiqueta" />
       <Card style={styles.card}>
         {user ? <Identidad user={user} /> : null}
         <Button
@@ -118,7 +118,7 @@ export function SettingsScreen() {
         <Text style={styles.hint}>Al cerrar sesión, tu avance se queda en este teléfono.</Text>
       </Card>
 
-      <SectionTitle title="Legal" />
+      <SectionTitle title="Legal" variante="etiqueta" />
       <Card style={styles.card}>
         <FilaLegal
           icono="info"
@@ -148,7 +148,7 @@ export function SettingsScreen() {
         />
       </Card>
 
-      <SectionTitle title="Acerca de" />
+      <SectionTitle title="Acerca de" variante="etiqueta" />
       <Card style={styles.card}>
         <FilaLegal
           icono="share"
@@ -245,6 +245,6 @@ const styles = StyleSheet.create({
   perfilRespuesta: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
   levels: { flexDirection: 'row', gap: space.sm },
   level: { flex: 1 },
-  levelOn: { flex: 1, backgroundColor: color.accentSoft, borderColor: color.accent },
+  levelOn: { flex: 1, backgroundColor: color.accentSoft, borderColor: color.primario },
   diag: { marginTop: space.xl },
 });

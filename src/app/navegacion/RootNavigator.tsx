@@ -29,6 +29,10 @@ export function RootNavigator() {
   useEffect(() => {
     return notifications.onNotificationTap((abreEn) => {
       const target = NOTIF_TARGETS[abreEn] ?? 'Main';
+      if (target === 'Errors' || target === 'Lecturas') {
+        navigate('Main', { screen: 'Practice', params: { screen: target } });
+        return;
+      }
       navigate(target, undefined);
     });
   }, []);
@@ -103,29 +107,16 @@ export function RootNavigator() {
       <Stack.Screen name="Detail" getComponent={() => require('@/features/detalle/screens/DetailScreen').DetailScreen} />
       <Stack.Screen name="PackDetail" getComponent={() => require('@/features/vocabulario/screens/PackDetailScreen').PackDetailScreen} />
       <Stack.Screen name="WorldDetail" getComponent={() => require('@/features/vocabulario/screens/WorldDetailScreen').WorldDetailScreen} />
-      <Stack.Screen name="Pronunciation" getComponent={() => require('@/features/sonidos/screens/PronunciationScreen').PronunciationScreen} />
-      <Stack.Screen name="Contractions" getComponent={() => require('@/features/sonidos/screens/ContractionsScreen').ContractionsScreen} />
-      <Stack.Screen name="Errors" getComponent={() => require('@/features/errores/screens/ErrorsScreen').ErrorsScreen} />
       <Stack.Screen name="ErrorDetail" getComponent={() => require('@/features/errores/screens/ErrorDetailScreen').ErrorDetailScreen} />
       <Stack.Screen name="Downloads" getComponent={() => require('@/features/ajustes/screens/DownloadsScreen').DownloadsScreen} />
-      <Stack.Screen name="Settings" getComponent={() => require('@/features/ajustes/screens/SettingsScreen').SettingsScreen} />
       <Stack.Screen name="MiPerfil" getComponent={() => require('@/features/ajustes/screens/PerfilScreen').PerfilScreen} />
       <Stack.Screen name="LegalDoc" getComponent={() => require('@/features/cuenta/screens/LegalDocScreen').LegalDocScreen} />
+      <Stack.Screen name="AventuraMapa" getComponent={() => require('@/features/aventura/screens/AventuraMapaScreen').AventuraMapaScreen} />
+      <Stack.Screen name="Aventura" getComponent={() => require('@/features/aventura/screens/AventuraScreen').AventuraScreen} />
+      <Stack.Screen name="PerfilRacha" getComponent={() => require('@/features/progreso/screens/PerfilRachaScreen').PerfilRachaScreen} />
+      <Stack.Screen name="Logros" getComponent={() => require('@/features/progreso/screens/LogrosScreen').LogrosScreen} />
       <Stack.Screen name="Borrar" getComponent={() => require('@/features/cuenta/screens/BorrarScreen').BorrarScreen} />
-      <Stack.Screen name="Stuck" getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen} />
-      <Stack.Screen name="Deck" getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen} />
-      <Stack.Screen name="Niveles" getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen} />
-      <Stack.Screen name="Gramatica" getComponent={() => require('@/features/gramatica/screens/GramaticaScreen').GramaticaScreen} />
-      <Stack.Screen name="GramaticaTema" getComponent={() => require('@/features/gramatica/screens/GramaticaTemaScreen').GramaticaTemaScreen} />
-      <Stack.Screen name="Phrasal" getComponent={() => require('@/features/phrasal/screens/PhrasalScreen').PhrasalScreen} />
-      {/* El verbo viaja del renglón a su título: la pantalla entra con un fundido y ese vuelo es la transición. */}
-      <Stack.Screen
-        name="PhrasalVerbo"
-        getComponent={() => require('@/features/phrasal/screens/PhrasalVerboScreen').PhrasalVerboScreen}
-        options={OPCIONES_FUNDIDO}
-      />
       <Stack.Screen name="Azar" getComponent={() => require('@/features/frases-sueltas/screens/AzarScreen').AzarScreen} />
-      <Stack.Screen name="Lecturas" getComponent={() => require('@/features/lecturas/screens/LecturasScreen').LecturasScreen} />
       <Stack.Screen name="Lectura" getComponent={() => require('@/features/lecturas/screens/LecturaScreen').LecturaScreen} />
       <Stack.Screen name="Diagnostics" getComponent={() => require('@/features/ajustes/screens/DiagnosticsScreen').DiagnosticsScreen} />
       {/* Oculta, pero NO solo en __DEV__: los testers corren release y es ahí donde hay que medir el audio. */}

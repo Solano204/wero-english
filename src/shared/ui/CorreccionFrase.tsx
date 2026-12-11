@@ -10,6 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Icon } from '@/shared/ui';
 import {
+  acento,
   aparecer,
   aparecerSubiendo,
   color,
@@ -313,5 +314,5 @@ const styles = StyleSheet.create({
   correcta: { color: color.text },
   tachada: { textDecorationLine: 'line-through' },
   tachaCaja: { position: 'absolute', left: 0, right: 0, top: '55%', height: 2 },
-  tacha: { flex: 1, backgroundColor: color.text, transformOrigin: 'left' },
+  tacha: { flex: 1, backgroundColor: acento.terracota, transformOrigin: 'left' },
 });

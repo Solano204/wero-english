@@ -9,7 +9,7 @@ import { EsqueletoNiveles } from '@/features/juegos/niveles/components/Esqueleto
 import { type ItemLista } from '@/domain/niveles';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
-import { aparecer, color, desaparecer, font, radius, space } from '@/theme';
+import { aparecer, color, desaparecer, font, radius, shadow, space } from '@/theme';
 import { RUTA, useNivelesJuego } from '@/features/juegos/niveles/hooks/useNivelesJuego';
 
 const claveItem = (it: ItemLista) => it.key;
@@ -178,10 +178,11 @@ const styles = StyleSheet.create({
   flotante: { position: 'absolute', left: 0, right: 0, bottom: space.md, alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg },
   aviso: {
     alignSelf: 'stretch',
-    backgroundColor: color.surfaceHigh,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.borderStrong,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.card,
     padding: space.md,
   },
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text, textAlign: 'center', lineHeight: font.size.md * 1.5 },

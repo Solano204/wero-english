@@ -48,7 +48,7 @@ export function FichaJuego({ nombre, icono, resumen, conNiveles, indice, activo,
       {conNiveles ? (
         <BarraFina
           fraccion={resumen.tipo === 'nivel' ? resumen.fraccion : 0}
-          tinte={color.accent}
+          tinte={color.primario}
           activo={activo}
           retraso={escalon(indice)}
         />

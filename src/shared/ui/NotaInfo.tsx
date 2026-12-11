@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { color, radius, space } from '@/theme';
+import { color, radius, shadow, space } from '@/theme';
 import { Icon } from './Icon';
 
 /** Ancho del filo de la izquierda, en dp. */
@@ -25,7 +25,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space.md,
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.cardVidrio,
+    borderWidth: 1,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
     borderRadius: radius.md,
     overflow: 'hidden',
     paddingVertical: space.lg,

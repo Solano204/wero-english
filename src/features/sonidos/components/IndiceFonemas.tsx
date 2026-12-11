@@ -4,7 +4,7 @@ import { Header } from '@/shared/ui/Header';
 import { Presionable } from '@/shared/ui/Presionable';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { sinBarras } from '@/domain/vocales';
-import { color, font, layout, radius, space } from '@/theme';
+import { color, font, layout, radius, shadow, space } from '@/theme';
 import { conteo } from '@/domain/texto';
 import type { Fonema } from '@/types';
 
@@ -109,9 +109,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
+    ...shadow.soft,
   },
   // Charis SIL solo trae Regular: se compensa con tamaño, no con peso.
   simbolo: { fontFamily: font.family.ipa, fontSize: SIMBOLO_CHIP, color: color.text },

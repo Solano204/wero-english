@@ -10,7 +10,7 @@ import { useReloj, useSenalActiva } from '@/shared/ui/fx/useSenalActiva';
 /** Fotograma de la onda cuando no se mueve (reducir movimiento). */
 const FASE_QUIETA = 0.25;
 /** Las barras se ven como una textura de fondo: no compiten con el texto. */
-const OPACIDAD = 0.4;
+const OPACIDAD = 0.14;
 
 interface Props {
   /** 0.06 a 1. Sale de las frases pendientes (`energiaOnda`). */

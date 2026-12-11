@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinContestar';
+import { cargarTarjetasRutinaHoy, marcarRutinaHecha } from '@/data/repos/rutina';
 import { countDue, countNew, getProximoRepaso, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
 import { endSession, getNuevasHoy, startSession, touchStreak } from '@/data/repos/progreso';
@@ -56,6 +57,7 @@ interface SessionState {
   nuevasCatalogo: number;
   /** La sesión en curso es la extra de «Aprender frases nuevas» (solo nuevas). */
   soloNuevas: boolean;
+  enRutina: boolean;
 
   refreshCounts: (usuarioId: number, filter: ContentFilter) => Promise<void>;
   start: (
@@ -63,7 +65,7 @@ interface SessionState {
     filter: ContentFilter,
     meta: number,
     nuevasPorDia: number,
-    opciones?: { soloNuevas?: boolean }
+    opciones?: { soloNuevas?: boolean; rutina?: boolean }
   ) => Promise<void>;
   answer: (
     usuarioId: number,
@@ -77,14 +79,10 @@ interface SessionState {
   reset: () => void;
 }
 
-/* La instancia de la sesión vive fuera del store: es un objeto mutable
-   y meterlo en el estado de zustand haría que cada respuesta clonara
-   toda la cola. Con 60 tarjetas eso se nota en dispositivos lentos. */
 let engine: StudySession | null = null;
 let sesionId: number | null = null;
-/** El filtro con el que arrancó la sesión, para contar lo que queda al terminarla. */
 let filtroSesion: ContentFilter | null = null;
-/** Candado de finish(): ver el comentario dentro de la acción. */
+let rutinaDia: string | null = null;
 let terminandoSesion = false;
 
 /**
@@ -141,38 +139,38 @@ export const useSessionStore = create<SessionState>((set, get) => {
     filter: ContentFilter,
     meta: number,
     nuevasPorDia: number,
-    soloNuevas: boolean
+    soloNuevas: boolean,
+    rutina: boolean
   ): Promise<void> {
-    // El modo limpio sí se respeta; el nivel no (ver filtroEstudio): uno es
-    // una decisión del usuario sobre qué quiere ver, el otro era una
-    // suposición de la app sobre qué puede.
     const filtro = filtroEstudio(filter);
     filtroSesion = filtro;
 
-    /*
-     * La sesión (ver domain/cola.ts): tamaño = meta. Entran las vencidas
-     * más atrasadas y nuevas hasta el límite de hoy (hasta 3 lugares se
-     * reservan para nuevas aunque la cola sea larga).
-     *
-     * Cada sesión es distinta: las nuevas salen de un sorteo nuevo (una sal
-     * de expo-crypto por sesión, `semillaDeSesion`), se evitan las que la
-     * sesión anterior mostró y no se contestaron, y las vencidas van en orden
-     * al azar intercaladas con las nuevas.
-     *
-     * «Aprender frases nuevas» (`soloNuevas`) es una sesión extra: solo
-     * nuevas, hasta la meta, aunque ya se haya llegado al límite de hoy.
-     */
-    const sal = nuevaSemilla();
-    const excluir = await leerSinContestar(usuarioId);
-    const { due, fresh } = await armarSesion({
-      size: meta,
-      nuevasPorDia: soloNuevas ? meta : nuevasPorDia,
-      yaHoy: soloNuevas ? 0 : await getNuevasHoy(usuarioId),
-      traerNuevas: (n) => getNewCards(usuarioId, filtro, n, sal),
-      traerVencidas: soloNuevas ? async () => [] : (n) => getDueCards(usuarioId, filtro, n),
-      excluir,
-      idDe: (c) => c.entry.id,
-    });
+    let due: Awaited<ReturnType<typeof getDueCards>>;
+    let fresh: Awaited<ReturnType<typeof getNewCards>>;
+    let metaSesion = meta;
+
+    if (rutina) {
+      const r = await cargarTarjetasRutinaHoy(usuarioId, filtro);
+      due = r.due;
+      fresh = r.fresh;
+      rutinaDia = r.dia;
+      metaSesion = due.length + fresh.length;
+    } else {
+      rutinaDia = null;
+      const sal = nuevaSemilla();
+      const excluir = await leerSinContestar(usuarioId);
+      const armada = await armarSesion({
+        size: meta,
+        nuevasPorDia: soloNuevas ? meta : nuevasPorDia,
+        yaHoy: soloNuevas ? 0 : await getNuevasHoy(usuarioId),
+        traerNuevas: (n) => getNewCards(usuarioId, filtro, n, sal),
+        traerVencidas: soloNuevas ? async () => [] : (n) => getDueCards(usuarioId, filtro, n),
+        excluir,
+        idDe: (c) => c.entry.id,
+      });
+      due = armada.due;
+      fresh = armada.fresh;
+    }
 
     if (due.length + fresh.length === 0) {
       set({ phase: 'empty', card: null, remaining: 0, ...(await datosDeCierre(usuarioId, filtro)) });
@@ -180,13 +178,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
     }
 
     const all = [...due, ...fresh];
-    // Los distractores y los señuelos se precargan de golpe (ver precargarOpcionesSesion).
     const { distractorMap, wordMap } = await precargarOpcionesSesion(all);
 
     engine = new StudySession({
       due,
       fresh,
-      meta,
+      meta: metaSesion,
       maxReinserciones: MAX_REINSERCIONES,
       intercalar: true,
       distractorsFor: (e) => distractorMap.get(e.id) ?? [],
@@ -227,24 +224,23 @@ export const useSessionStore = create<SessionState>((set, get) => {
   proximoRepaso: null,
   nuevasCatalogo: 0,
   soloNuevas: false,
+  enRutina: false,
 
   refreshCounts: async (usuarioId, filter) => {
     const n = await countDue(usuarioId, filter);
     set({ dueCount: n });
   },
 
-  // `nuevas` se conserva en la firma para no tocar a los cuatro
-  // llamadores, pero ya no se usa: sin plan diario no hay reparto entre
-  // repaso y contenido nuevo.
   start: async (usuarioId, filter, meta, nuevasPorDia, opciones) => {
     const soloNuevas = Boolean(opciones?.soloNuevas);
-    set({ phase: 'loading', feedback: null, summary: null, pendientes: 0, soloNuevas });
+    const rutina = Boolean(opciones?.rutina);
+    set({ phase: 'loading', feedback: null, summary: null, pendientes: 0, soloNuevas, enRutina: rutina });
     try {
-      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, soloNuevas);
+      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, soloNuevas, rutina);
     } catch (err) {
-      // Sin esto una consulta que falla dejaba la pantalla en «Armando tu sesión» para siempre.
       if (__DEV__) console.warn('[estudio] no se pudo armar la sesión', err);
       engine = null;
+      rutinaDia = null;
       set({ phase: 'error', card: null, remaining: 0 });
     }
   },
@@ -350,10 +346,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
         });
       }
 
-      // Las nuevas que se vieron y no se contestaron: la próxima sesión las evita (ver armarSesion).
       await guardarSinContestar(usuarioId, engine.nuevasSinContestar());
 
-      // Solo si la sesión se terminó de verdad: al salir a medias no se ofrece seguir.
+      if (get().enRutina && completa && rutinaDia) {
+        await marcarRutinaHecha(usuarioId, rutinaDia);
+      }
+
       const pendientes =
         completa && filtroSesion ? await countDue(usuarioId, filtroSesion) : 0;
       const cierre = completa && filtroSesion ? await datosDeCierre(usuarioId, filtroSesion) : {};
@@ -361,6 +359,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
       set({ phase: 'finished', summary, card: null, feedback: null, pendientes, ...cierre });
       engine = null;
       sesionId = null;
+      rutinaDia = null;
     } finally {
       terminandoSesion = false;
     }
@@ -369,6 +368,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
   reset: () => {
     engine = null;
     sesionId = null;
+    rutinaDia = null;
     limpiarAvanzarTimer();
     audio.stop();
     audio.reiniciaRacha();
@@ -388,6 +388,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
       proximoRepaso: null,
       nuevasCatalogo: 0,
       soloNuevas: false,
+      enRutina: false,
     });
   },
   };

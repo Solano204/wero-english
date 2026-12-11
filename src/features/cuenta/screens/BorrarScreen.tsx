@@ -2,28 +2,42 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CommonActions, useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Card, Header, Screen } from '@/shared/ui';
+import { Button, Card, Header, Icon, Screen } from '@/shared/ui';
 import { BotonMantener } from '@/features/cuenta/components/BotonMantener';
 import { useAuthStore } from '@/estado/useAuthStore';
-import { color, font, radius, space } from '@/theme';
+import { acento, color, font, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 type Ruta = RouteProp<RootStackParams, 'Borrar'>;
 
-function Lista({ titulo, renglones }: { titulo: string; renglones: string[] }) {
+function Lista({
+  titulo,
+  renglones,
+  destructivo = false,
+}: {
+  titulo: string;
+  renglones: string[];
+  destructivo?: boolean;
+}) {
   return (
-    <View style={styles.lista}>
-      <Text style={styles.subtitulo} accessibilityRole="header">
+    <Card compacta style={styles.card}>
+      <Text style={styles.seccionLabel} accessibilityRole="header">
         {titulo}
       </Text>
-      {renglones.map((r) => (
-        <View key={r} style={styles.renglon}>
-          <View style={styles.punto} />
-          <Text style={styles.cuerpo}>{r}</Text>
-        </View>
-      ))}
-    </View>
+      <View style={styles.lista}>
+        {renglones.map((r) => (
+          <View key={r} style={styles.renglon}>
+            <Icon
+              name={destructivo ? 'warning' : 'check'}
+              size="sm"
+              color={destructivo ? acento.terracota : color.text}
+            />
+            <Text style={styles.cuerpo}>{r}</Text>
+          </View>
+        ))}
+      </View>
+    </Card>
   );
 }
 
@@ -99,10 +113,8 @@ export function BorrarScreen() {
       <View style={styles.bloques}>
         <Text style={styles.cuerpo}>{intro}</Text>
 
-        <Card style={styles.card}>
-          <Lista titulo="Se borra" renglones={seBorra} />
-          {seQueda ? <Lista titulo="Se queda" renglones={seQueda} /> : null}
-        </Card>
+        <Lista titulo="Se borra" renglones={seBorra} destructivo />
+        {seQueda ? <Lista titulo="Se queda" renglones={seQueda} /> : null}
 
         <Text style={[styles.cuerpo, styles.fuerte]}>No se puede deshacer.</Text>
 
@@ -144,6 +156,7 @@ export function BorrarScreen() {
             boton: cuenta ? 'Borrar cuenta y datos' : 'Borrar mis datos',
           }}
         />
+        <Button label="Cancelar" variant="ghost" onPress={() => nav.goBack()} disabled={busy} full />
       </View>
     </Screen>
   );
@@ -151,25 +164,32 @@ export function BorrarScreen() {
 
 const styles = StyleSheet.create({
   bloques: { gap: space.lg },
-  card: { gap: space.lg },
+  card: { gap: space.md },
+  seccionLabel: {
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.xs,
+    color: color.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+  },
   lista: { gap: space.sm },
   subtitulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
   cuerpo: {
+    flex: 1,
     flexShrink: 1,
     fontFamily: font.family.body,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.5,
     color: color.text,
   },
-  fuerte: { fontFamily: font.family.bodyStrong, color: color.wrong },
-  renglon: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  punto: { width: 6, height: 6, borderRadius: radius.pill, backgroundColor: color.wrong, marginTop: space.sm },
+  fuerte: { fontFamily: font.family.bodyStrong, color: acento.terracota },
+  renglon: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   numero: { minWidth: 20, color: color.textMuted },
   error: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.5,
-    color: color.wrong,
+    color: acento.terracota,
     textAlign: 'center',
   },
 });

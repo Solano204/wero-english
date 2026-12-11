@@ -123,8 +123,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  fichaEn: { backgroundColor: color.surfaceAlt, borderColor: color.filo },
-  fichaEs: { backgroundColor: color.surface, borderColor: 'transparent' },
+  fichaEn: { backgroundColor: color.cardVidrio, borderColor: color.bordeVidrio },
+  fichaEs: { backgroundColor: color.surfaceAlt, borderColor: color.border },
   fichaFalla: { backgroundColor: color.wrongFondo, borderColor: color.wrong },
   idioma: {
     position: 'absolute',

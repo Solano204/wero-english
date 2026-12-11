@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     color: color.text,
   },
   bajada: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
-  previa: { gap: space.xs, backgroundColor: color.surfaceAlt },
+  previa: { gap: space.xs },
   previaApp: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
   previaTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   etiqueta: {
@@ -116,11 +116,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: space.lg,
     borderRadius: radius.pill,
-    backgroundColor: color.surfaceAlt,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
-  chipOn: { backgroundColor: color.accentSoft, borderColor: color.accent },
+  chipOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
   chipTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   chipTextoOn: { color: color.accent, fontFamily: font.family.bodyStrong },
 });

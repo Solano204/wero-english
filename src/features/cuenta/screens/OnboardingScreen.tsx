@@ -8,6 +8,7 @@ import { textoProgreso } from '@/domain/perfilInicial';
 import { usePrimerosPasos } from '@/features/cuenta/hooks/usePrimerosPasos';
 import { PasoCuantas } from '@/shared/ui/PasoCuantas';
 import { PreguntaPerfil } from '@/shared/ui/PreguntaPerfil';
+import { PasoMeta } from '@/features/cuenta/components/PasoMeta';
 import { PRESENTACION, Presentacion } from '@/features/cuenta/components/Presentacion';
 import { ProgresoPerfil } from '@/features/cuenta/components/ProgresoPerfil';
 import { ResumenPerfil } from '@/features/cuenta/components/ResumenPerfil';
@@ -45,8 +46,8 @@ export function OnboardingScreen() {
     if (paso === 'intro') {
       if (slide > 0) setSlide(slide - 1);
       else confirmarSalida();
-    } else if (paso === 'p1') confirmarSalida();
-    else p.atras();
+    } else if (p.puedeAtras) p.atras();
+    else confirmarSalida();
     return true;
   });
   useEffect(() => {
@@ -55,7 +56,11 @@ export function OnboardingScreen() {
   }, []);
 
   const anunciar = useEffectEvent(() => {
-    if (paso !== 'intro') AccessibilityInfo.announceForAccessibility(textoProgreso(paso));
+    if (paso === 'meta') {
+      AccessibilityInfo.announceForAccessibility('¿Cuántas frases quieres por sesión?');
+    } else if (paso !== 'intro') {
+      AccessibilityInfo.announceForAccessibility(textoProgreso(paso));
+    }
   });
   useEffect(() => {
     anunciar();
@@ -69,7 +74,7 @@ export function OnboardingScreen() {
     <Screen scroll>
       {paso !== 'intro' ? (
         <View style={styles.head}>
-          {paso !== 'p1' ? (
+          {p.puedeAtras ? (
             <Presionable
               onPress={p.atras}
               accessibilityRole="button"
@@ -81,7 +86,13 @@ export function OnboardingScreen() {
           ) : (
             <View style={styles.atras} />
           )}
-          <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
+          {paso !== 'meta' ? (
+            <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
+          ) : (
+            <View style={styles.metaProgreso}>
+              <Text style={styles.metaPasoTexto}>Meta diaria</Text>
+            </View>
+          )}
           <Presionable
             onPress={p.saltarTodo}
             hitSlop={12}
@@ -130,12 +141,23 @@ export function OnboardingScreen() {
           />
         ) : null}
 
+        {paso === 'meta' ? (
+          <PasoMeta
+            metaDiaria={p.metaDiaria}
+            onElegir={p.setMetaDiaria}
+            onSiguiente={p.continuarDesdeMeta}
+            onSaltar={() => void p.saltarTodo()}
+          />
+        ) : null}
+
         {paso === 'resumen' ? (
           <ResumenPerfil
             respuestas={p.respuestas}
+            metaDiaria={p.metaDiaria}
             notifEstado={p.notifEstado}
             permisoNegado={p.permisoNegado}
             onCambiar={p.cambiarDesdeResumen}
+            onCambiarMeta={p.cambiarMetaDesdeResumen}
             onListo={p.respuestas.porDia > 0 && p.notifEstado.ok && !p.permisoNegado ? p.pedirNotificaciones : p.terminar}
             onSinAvisos={p.terminar}
           />
@@ -155,4 +177,6 @@ const styles = StyleSheet.create({
   },
   atras: { width: layout.tapMin, height: layout.tapMin, alignItems: 'center', justifyContent: 'center' },
   saltar: { color: color.textMuted, fontFamily: font.family.body, fontSize: font.size.sm },
+  metaProgreso: { flex: 1, alignItems: 'center' },
+  metaPasoTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
 });

@@ -43,7 +43,7 @@ export function FilaMundo({ nombre, tinte, mundo, dominadas, total, fraccion, pr
         </View>
         <Text style={styles.cuenta}>{textoMundo({ dominadas, total })}</Text>
       </View>
-      <BarraFina fraccion={fraccion} tinte={tinte} activo={activo} retraso={escalon(indice)} />
+      <BarraFina fraccion={fraccion} tinte={color.primario} activo={activo} retraso={escalon(indice)} />
     </Presionable>
   );
 }

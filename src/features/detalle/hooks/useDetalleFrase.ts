@@ -10,6 +10,7 @@ import { isFavorite, toggleFavorite } from '@/data/repos/tarjetas';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { useAuthStore } from '@/estado/useAuthStore';
+import { useSettingsStore } from '@/estado/useSettingsStore';
 import { motionDuration, motionEasing } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { RootStackParams } from '@/types/rutas';
@@ -23,12 +24,14 @@ type Rt = RouteProp<RootStackParams, 'Detail'>;
 const ESCALA_LLEGADA = 0.96;
 
 /**
- * El detalle de una frase: la entrada, su estado SM-2, guardar y la voz.
+ * El detalle de una frase: la entrada, su estado SM-2, guardar, modo limpio y la voz.
  */
 export function useDetalleFrase() {
   const nav = useNavigation<Nav>();
   const { params } = useRoute<Rt>();
   const user = useAuthStore((s) => s.user);
+  const modoLimpio = useSettingsStore((s) => s.modoLimpio);
+  const setSetting = useSettingsStore((s) => s.set);
   const { top } = useSafeAreaInsets();
   useCortarAudioAlSalir();
   const scrollY = useSharedValue(0);
@@ -75,8 +78,26 @@ export function useDetalleFrase() {
     AccessibilityInfo.announceForAccessibility(guardada ? 'Guardada en Mi mazo' : 'Quitada de Mi mazo');
   };
 
+  const alternarModoLimpio = (valor: boolean) => {
+    if (!user) return;
+    sinEsperar(setSetting(user.id, 'modoLimpio', valor), 'detalle:modoLimpio');
+  };
+
   // Los mundos del catálogo se leen cuando la pantalla los pide (loadContent es perezoso por archivo).
   const mundosCatalogo = () => loadContent().packs.mundos;
 
-  return { nav, top, scrollY, carga, entry, fav, pulso, entradaAnim, alternar, mundosCatalogo };
+  return {
+    nav,
+    top,
+    scrollY,
+    carga,
+    entry,
+    fav,
+    pulso,
+    entradaAnim,
+    alternar,
+    modoLimpio,
+    alternarModoLimpio,
+    mundosCatalogo,
+  };
 }

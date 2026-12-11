@@ -13,17 +13,136 @@ import Animated, {
   useSharedValue,
   withSequence,
   withTiming } from 'react-native-reanimated';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { PracticeScreen } from '@/features/practicar/screens/PracticeScreen';
-import { color, filoLuz, font, radius, shadow, sol, space, motionDuration, motionEasing } from '@/theme';
+import { blur, color, filoLuz, font, radius, shadow, sol, space, motionDuration, motionEasing } from '@/theme';
 import { AdBar, Icon, Presionable, type IconName } from '@/shared/ui';
 import { PildoraLiquida } from '@/app/navegacion/PildoraLiquida';
 import * as haptics from '@/services/haptics';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { MainTabParams } from '@/types/rutas';
+import type {
+  ExploreStackParams,
+  MainTabParams,
+  PracticeStackParams,
+  ProgressStackParams,
+  SpeakStackParams,
+} from '@/types/rutas';
 import { limitePorPantalla } from './limitePantalla';
 
 const Tab = createBottomTabNavigator<MainTabParams>();
+const ExploreStack = createNativeStackNavigator<ExploreStackParams>();
+const PracticeStack = createNativeStackNavigator<PracticeStackParams>();
+const SpeakStack = createNativeStackNavigator<SpeakStackParams>();
+const ProgressStack = createNativeStackNavigator<ProgressStackParams>();
+
+const STACK_OPTIONS = {
+  headerShown: false,
+  contentStyle: { backgroundColor: color.bg },
+  animation: 'slide_from_right',
+} as const;
+
+function ExploreNavigator() {
+  return (
+    <ExploreStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
+      <ExploreStack.Screen
+        name="ExploreRoot"
+        getComponent={() => require('@/features/vocabulario/screens/ExploreScreen').ExploreScreen}
+      />
+    </ExploreStack.Navigator>
+  );
+}
+
+function PracticeNavigator() {
+  return (
+    <PracticeStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
+      <PracticeStack.Screen name="PracticeRoot" component={PracticeScreen} />
+      <PracticeStack.Screen
+        name="Niveles"
+        getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen}
+      />
+      <PracticeStack.Screen
+        name="Pronunciation"
+        getComponent={() => require('@/features/sonidos/screens/PronunciationScreen').PronunciationScreen}
+      />
+      <PracticeStack.Screen
+        name="Contractions"
+        getComponent={() => require('@/features/sonidos/screens/ContractionsScreen').ContractionsScreen}
+      />
+      <PracticeStack.Screen
+        name="Errors"
+        getComponent={() => require('@/features/errores/screens/ErrorsScreen').ErrorsScreen}
+      />
+      <PracticeStack.Screen
+        name="Lecturas"
+        getComponent={() => require('@/features/lecturas/screens/LecturasScreen').LecturasScreen}
+      />
+      <PracticeStack.Screen
+        name="Gramatica"
+        getComponent={() => require('@/features/gramatica/screens/GramaticaScreen').GramaticaScreen}
+      />
+      <PracticeStack.Screen
+        name="GramaticaTema"
+        getComponent={() => require('@/features/gramatica/screens/GramaticaTemaScreen').GramaticaTemaScreen}
+      />
+      <PracticeStack.Screen
+        name="Phrasal"
+        getComponent={() => require('@/features/phrasal/screens/PhrasalScreen').PhrasalScreen}
+      />
+      <PracticeStack.Screen
+        name="PhrasalVerbo"
+        getComponent={() => require('@/features/phrasal/screens/PhrasalVerboScreen').PhrasalVerboScreen}
+        options={{ animation: 'fade', animationDuration: motionDuration.lento }}
+      />
+      <PracticeStack.Screen
+        name="Stuck"
+        getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen}
+      />
+      <PracticeStack.Screen
+        name="Deck"
+        getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen}
+      />
+    </PracticeStack.Navigator>
+  );
+}
+
+function SpeakNavigator() {
+  return (
+    <SpeakStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
+      <SpeakStack.Screen
+        name="SpeakRoot"
+        getComponent={() => require('@/features/hablar/screens/HablarScreen').HablarScreen}
+      />
+    </SpeakStack.Navigator>
+  );
+}
+
+function ProgressNavigator() {
+  return (
+    <ProgressStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
+      <ProgressStack.Screen
+        name="ProgressRoot"
+        getComponent={() => require('@/features/progreso/screens/ProgressScreen').ProgressScreen}
+      />
+      <ProgressStack.Screen
+        name="Settings"
+        getComponent={() => require('@/features/ajustes/screens/SettingsScreen').SettingsScreen}
+      />
+      <ProgressStack.Screen
+        name="Niveles"
+        getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen}
+      />
+      <ProgressStack.Screen
+        name="Stuck"
+        getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen}
+      />
+      <ProgressStack.Screen
+        name="Deck"
+        getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen}
+      />
+    </ProgressStack.Navigator>
+  );
+}
 
 /**
  * Tres pestañas y ni una más.
@@ -36,8 +155,9 @@ const Tab = createBottomTabNavigator<MainTabParams>();
  * activa cambia de color (acento), no de ícono.
  */
 const ICONO: Record<keyof MainTabParams, IconName> = {
-  Explore: 'explore',
+  Explore: 'book',
   Practice: 'practice',
+  Speak: 'microphone',
   Progress: 'progress',
 };
 
@@ -125,7 +245,7 @@ function FondoBarra() {
       style={styles.filo}
     >
       <View style={styles.filoInterior} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
-        <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
+        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, styles.veloBarra]} />
         <PildoraLiquida indice={indice} total={Object.keys(ICONO).length} ancho={ancho} arriba={ARRIBA_PILDORA} />
       </View>
@@ -208,17 +328,22 @@ export function TabNavigator() {
           su código la primera vez que se tocan. Las pestañas ya se montan perezosas (lazy, el default). */}
       <Tab.Screen
         name="Explore"
-        getComponent={() => require('@/features/vocabulario/screens/ExploreScreen').ExploreScreen}
+        component={ExploreNavigator}
         options={{ title: 'Vocabulario' }}
       />
       <Tab.Screen
         name="Practice"
-        component={PracticeScreen}
+        component={PracticeNavigator}
         options={{ title: 'Practicar' }}
       />
       <Tab.Screen
+        name="Speak"
+        component={SpeakNavigator}
+        options={{ title: 'Hablar' }}
+      />
+      <Tab.Screen
         name="Progress"
-        getComponent={() => require('@/features/progreso/screens/ProgressScreen').ProgressScreen}
+        component={ProgressNavigator}
         options={{ title: 'Progreso' }}
       />
       </Tab.Navigator>

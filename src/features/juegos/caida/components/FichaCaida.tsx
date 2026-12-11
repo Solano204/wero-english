@@ -153,9 +153,9 @@ const styles = StyleSheet.create({
   ficha: {
     height: ALTO_FICHA,
     borderRadius: radius.lg,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
     borderBottomWidth: depth.sm,
     borderBottomColor: color.borderStrong,
     alignItems: 'center',

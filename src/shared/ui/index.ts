@@ -22,3 +22,6 @@ export { Presionable, usePresion } from './Presionable';
 export { Skeleton, SkeletonLista } from './Skeleton';
 export { Carga, ErrorCarga } from './Carga';
 export { EncabezadoComprimido, ALTO_ENCABEZADO } from './EncabezadoComprimido';
+export { AudioButton, hayAudio } from './AudioButton';
+export { OptionButton, type OptionState } from './OptionButton';
+export { MedidorMicrofono } from './MedidorMicrofono';

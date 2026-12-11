@@ -1,0 +1,1098 @@
+{
+  "id": "esc_03",
+  "titulo": "The Phone on the Table",
+  "nivel": "intermedio",
+  "tema": "preguntar directo, acusar, negar, pedir la verdad",
+  "gancho": "El celular de tu pareja se prende boca arriba en la mesa. Alcanzas a leer el mensaje. Y ella alcanza a ver que lo leiste.",
+  "personaje": {
+    "nombre": "Sofi",
+    "voz": "voz_femenina_03"
+  },
+  "actos": [
+    {
+      "id": "a1",
+      "titulo": "The Screen Lit Up",
+      "situacion": "Estan cenando en casa. Su celular esta boca arriba junto al plato. Se prende: 'Alex — can't stop thinking about saturday'. Los dos lo vieron. Los dos saben que el otro lo vio.",
+      "quien": "Sofi",
+      "voz": "voz_femenina_03",
+      "nodos": [
+        {
+          "id": "a1n1",
+          "audio": "esc03_a1n1.mp3",
+          "texto": "Why are you looking at my phone like that?",
+          "opciones": [
+            {
+              "texto": "Because it lit up and I read it. Who's Alex?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n1_a.mp3",
+              "respuesta_texto": "A guy from work. That's it."
+            },
+            {
+              "texto": "I wasn't looking at anything.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n1_b.mp3",
+              "respuesta_texto": "You were. I watched your face change."
+            },
+            {
+              "texto": "You tell me why I'm looking at it.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n1_c.mp3",
+              "respuesta_texto": "Don't do the thing where you make me guess."
+            }
+          ]
+        },
+        {
+          "id": "a1n2",
+          "audio": "esc03_a1n2.mp3",
+          "texto": "It's not what you think. Can I just say that first?",
+          "opciones": [
+            {
+              "texto": "You don't know what I think. Tell me what it is.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n2_a.mp3",
+              "respuesta_texto": "Fine. Ask me whatever you want."
+            },
+            {
+              "texto": "Okay. Say it then.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n2_b.mp3",
+              "respuesta_texto": "He's a coworker. We had a thing Saturday with the team."
+            },
+            {
+              "texto": "It's never what I think. Ever.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n2_c.mp3",
+              "respuesta_texto": "Wow. Okay. So we're doing this."
+            }
+          ]
+        },
+        {
+          "id": "a1n3",
+          "audio": "esc03_a1n3.mp3",
+          "texto": "I was gonna tell you about Saturday. I just didn't get to it.",
+          "opciones": [
+            {
+              "texto": "It's Wednesday. You had four days.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n3_a.mp3",
+              "respuesta_texto": "I know how many days it's been."
+            },
+            {
+              "texto": "What was Saturday?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n3_b.mp3",
+              "respuesta_texto": "A few of us went out after the launch thing."
+            },
+            {
+              "texto": "Sure you were.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n3_c.mp3",
+              "respuesta_texto": "You don't get to decide what I was gonna do."
+            }
+          ]
+        },
+        {
+          "id": "a1n4",
+          "audio": "esc03_a1n4.mp3",
+          "texto": "Do you want to read the whole thread? Here. Take it.",
+          "opciones": [
+            {
+              "texto": "No. I want you to tell me. Reading it doesn't fix anything.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n4_a.mp3",
+              "respuesta_texto": "...That's a worse answer for me than yes."
+            },
+            {
+              "texto": "Yeah, actually. Unlock it.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n4_b.mp3",
+              "respuesta_texto": "Here. Scroll as far back as you want."
+            },
+            {
+              "texto": "I don't need to. I already know.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n4_c.mp3",
+              "respuesta_texto": "You know nothing. You know nine words."
+            }
+          ]
+        },
+        {
+          "id": "a1n5",
+          "audio": "esc03_a1n5.mp3",
+          "texto": "Nothing happened. I need you to hear that part.",
+          "opciones": [
+            {
+              "texto": "Then why does he write to you like that?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n5_a.mp3",
+              "respuesta_texto": "Because he's like that. And I let him be like that."
+            },
+            {
+              "texto": "I hear you. I'm just trying to catch up.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n5_b.mp3",
+              "respuesta_texto": "Take your time. I'm not going anywhere."
+            },
+            {
+              "texto": "People always say that right before the part where it did.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n5_c.mp3",
+              "respuesta_texto": "Is that what you think I am?"
+            }
+          ]
+        },
+        {
+          "id": "a1n6",
+          "audio": "esc03_a1n6.mp3",
+          "texto": "Have I ever lied to you? In five years, once?",
+          "opciones": [
+            {
+              "texto": "Not that I know of. That's why tonight is so loud.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n6_a.mp3",
+              "respuesta_texto": "Loud. Yeah. That's the right word."
+            },
+            {
+              "texto": "No. Not that I know of.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n6_b.mp3",
+              "respuesta_texto": "Then give me that much."
+            },
+            {
+              "texto": "How would I know if you had?",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n6_c.mp3",
+              "respuesta_texto": "That's not a question, that's a trap."
+            }
+          ]
+        },
+        {
+          "id": "a1n7",
+          "audio": "esc03_a1n7.mp3",
+          "texto": "Ask me the real question. The one you're circling.",
+          "opciones": [
+            {
+              "texto": "Do you want something to happen with him?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n7_a.mp3",
+              "respuesta_texto": "...I don't know. And that's the honest answer."
+            },
+            {
+              "texto": "Is there something between you two?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n7_b.mp3",
+              "respuesta_texto": "There's something he wants. That's not the same thing."
+            },
+            {
+              "texto": "Are you sleeping with him?",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n7_c.mp3",
+              "respuesta_texto": "No. And now I'm the one who's insulted."
+            }
+          ]
+        },
+        {
+          "id": "a1n8",
+          "audio": "esc03_a1n8.mp3",
+          "texto": "So what now? Do you want me to go sleep somewhere else?",
+          "opciones": [
+            {
+              "texto": "No. I want you here and I want the rest of it tonight.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a1n8_a.mp3",
+              "respuesta_texto": "Okay. Then put your fork down and I'll start over."
+            },
+            {
+              "texto": "I don't know what I want right now.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a1n8_b.mp3",
+              "respuesta_texto": "Then I'll be in the other room when you figure it out."
+            },
+            {
+              "texto": "Do whatever you want. You already do.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a1n8_c.mp3",
+              "respuesta_texto": "That's the meanest thing you've said in five years."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a2a",
+        "si_menor": "a2b"
+      }
+    },
+    {
+      "id": "a2a",
+      "titulo": "Who Is Alex",
+      "situacion": "Levantaron los platos sin comer. Estan en la sala, uno en cada sillon, y ella empieza por el principio.",
+      "quien": "Sofi",
+      "voz": "voz_femenina_03",
+      "nodos": [
+        {
+          "id": "a2an1",
+          "audio": "esc03_a2an1.mp3",
+          "texto": "He started texting me in August. At first it was all work.",
+          "opciones": [
+            {
+              "texto": "And when did it stop being work?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an1_a.mp3",
+              "respuesta_texto": "October. There was a night I stayed late."
+            },
+            {
+              "texto": "Okay. Keep going.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an1_b.mp3",
+              "respuesta_texto": "Then it was work plus one personal thing. Then two."
+            },
+            {
+              "texto": "August. So four months.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an1_c.mp3",
+              "respuesta_texto": "Yes. Four months. Let me finish."
+            }
+          ]
+        },
+        {
+          "id": "a2an2",
+          "audio": "esc03_a2an2.mp3",
+          "texto": "I liked it. I'm not gonna sit here and tell you I didn't.",
+          "opciones": [
+            {
+              "texto": "Thank you for saying that. It helps more than a denial.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an2_a.mp3",
+              "respuesta_texto": "It doesn't feel like it helps."
+            },
+            {
+              "texto": "Liked what, exactly?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an2_b.mp3",
+              "respuesta_texto": "Being somebody's new thing. You stop being that after a while."
+            },
+            {
+              "texto": "You liked it. Great.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an2_c.mp3",
+              "respuesta_texto": "You asked for honest. This is what honest sounds like."
+            }
+          ]
+        },
+        {
+          "id": "a2an3",
+          "audio": "esc03_a2an3.mp3",
+          "texto": "Saturday he walked me to my car and he tried to kiss me.",
+          "opciones": [
+            {
+              "texto": "And what did you do?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an3_a.mp3",
+              "respuesta_texto": "I turned my head. And then I sat in my car for twenty minutes."
+            },
+            {
+              "texto": "Did you let him?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an3_b.mp3",
+              "respuesta_texto": "No. But I didn't leave either."
+            },
+            {
+              "texto": "I knew it. I knew it was Saturday.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an3_c.mp3",
+              "respuesta_texto": "Do you want to be right, or do you want to know what happened?"
+            }
+          ]
+        },
+        {
+          "id": "a2an4",
+          "audio": "esc03_a2an4.mp3",
+          "texto": "I've thought about telling you every day since.",
+          "opciones": [
+            {
+              "texto": "Every day you didn't is a day I was somewhere else in my head.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an4_a.mp3",
+              "respuesta_texto": "That's fair."
+            },
+            {
+              "texto": "So why didn't you?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an4_b.mp3",
+              "respuesta_texto": "Because the second I say it out loud, it's a real thing."
+            },
+            {
+              "texto": "But you didn't. So that's just a thing you say.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an4_c.mp3",
+              "respuesta_texto": "Okay, so nothing I say tonight counts."
+            }
+          ]
+        },
+        {
+          "id": "a2an5",
+          "audio": "esc03_a2an5.mp3",
+          "texto": "Do you want me to quit? Because I'll quit. Say the word.",
+          "opciones": [
+            {
+              "texto": "I don't want to be the reason you lose a job. I want you to block him.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an5_a.mp3",
+              "respuesta_texto": "Blocked. Watch me do it."
+            },
+            {
+              "texto": "Would quitting fix the part that's actually broken?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an5_b.mp3",
+              "respuesta_texto": "...No. Probably not."
+            },
+            {
+              "texto": "Yeah. Quit. Tomorrow.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an5_c.mp3",
+              "respuesta_texto": "You don't want a fix, you want a punishment."
+            }
+          ]
+        },
+        {
+          "id": "a2an6",
+          "audio": "esc03_a2an6.mp3",
+          "texto": "What I really need to know is if you can look at me the same way.",
+          "opciones": [
+            {
+              "texto": "Not tonight. But I'm not walking out of this room.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an6_a.mp3",
+              "respuesta_texto": "I'll take not walking out."
+            },
+            {
+              "texto": "I don't know yet. Ask me in a week.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an6_b.mp3",
+              "respuesta_texto": "A week. Okay. I can wait a week."
+            },
+            {
+              "texto": "Honestly? No.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an6_c.mp3",
+              "respuesta_texto": "Then tell me now so I can stop trying."
+            }
+          ]
+        },
+        {
+          "id": "a2an7",
+          "audio": "esc03_a2an7.mp3",
+          "texto": "I'm not asking you to forget it. I'm asking you not to use it.",
+          "opciones": [
+            {
+              "texto": "I won't throw it at you in a fight. That's a promise I can keep.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an7_a.mp3",
+              "respuesta_texto": "That's the one I was scared about."
+            },
+            {
+              "texto": "I'll try. I can't promise what I'll say when I'm angry.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an7_b.mp3",
+              "respuesta_texto": "At least that's honest."
+            },
+            {
+              "texto": "I'm gonna remember this forever and you know it.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an7_c.mp3",
+              "respuesta_texto": "Then we're already done, we're just sitting here."
+            }
+          ]
+        },
+        {
+          "id": "a2an8",
+          "audio": "esc03_a2an8.mp3",
+          "texto": "Come here. Or tell me to go. One or the other, but pick.",
+          "opciones": [
+            {
+              "texto": "Come here. We're not finished, but come here.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2an8_a.mp3",
+              "respuesta_texto": "Okay. Okay."
+            },
+            {
+              "texto": "Give me a minute and then come here.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2an8_b.mp3",
+              "respuesta_texto": "A minute. I'm counting."
+            },
+            {
+              "texto": "Go.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2an8_c.mp3",
+              "respuesta_texto": "Alright."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a2b",
+      "titulo": "The Long Silence",
+      "situacion": "No preguntaste nada. Ella se durmio y tu te quedaste con su celular en la mano a las dos de la manana. A las siete te descubre.",
+      "quien": "Sofi",
+      "voz": "voz_femenina_03",
+      "nodos": [
+        {
+          "id": "a2bn1",
+          "audio": "esc03_a2bn1.mp3",
+          "texto": "Were you on my phone last night? Don't lie, the app shows me.",
+          "opciones": [
+            {
+              "texto": "Yes. I read everything. I shouldn't have and I did.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn1_a.mp3",
+              "respuesta_texto": "At least you said it fast."
+            },
+            {
+              "texto": "I looked at it. I didn't go through everything.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn1_b.mp3",
+              "respuesta_texto": "You were in it for forty minutes."
+            },
+            {
+              "texto": "You left it out. That's on you.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn1_c.mp3",
+              "respuesta_texto": "That's your defense? Really?"
+            }
+          ]
+        },
+        {
+          "id": "a2bn2",
+          "audio": "esc03_a2bn2.mp3",
+          "texto": "So you know everything and you still said nothing at dinner.",
+          "opciones": [
+            {
+              "texto": "I was scared of the answer, so I took it instead of asking.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn2_a.mp3",
+              "respuesta_texto": "You were scared. I was asleep next to you."
+            },
+            {
+              "texto": "I didn't know how to bring it up.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn2_b.mp3",
+              "respuesta_texto": "You bring it up by opening your mouth."
+            },
+            {
+              "texto": "I wanted proof before you could lie to me.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn2_c.mp3",
+              "respuesta_texto": "Proof. Like I'm a case."
+            }
+          ]
+        },
+        {
+          "id": "a2bn3",
+          "audio": "esc03_a2bn3.mp3",
+          "texto": "What exactly do you think you found? Say it out loud.",
+          "opciones": [
+            {
+              "texto": "I found that he tried and you didn't tell me. That's enough.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn3_a.mp3",
+              "respuesta_texto": "Yes. That's what's there."
+            },
+            {
+              "texto": "I found four months of messages.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn3_b.mp3",
+              "respuesta_texto": "Four months of mostly nothing. But yes."
+            },
+            {
+              "texto": "I found enough.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn3_c.mp3",
+              "respuesta_texto": "No. Say it. You've been rehearsing since two a.m."
+            }
+          ]
+        },
+        {
+          "id": "a2bn4",
+          "audio": "esc03_a2bn4.mp3",
+          "texto": "Now I can't tell you anything, because you already decided.",
+          "opciones": [
+            {
+              "texto": "Then tell me the part I got wrong. I'll shut up and listen.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn4_a.mp3",
+              "respuesta_texto": "Sit down then. This takes a while."
+            },
+            {
+              "texto": "I haven't decided anything.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn4_b.mp3",
+              "respuesta_texto": "You read it at two in the morning. You decided at two-fifteen."
+            },
+            {
+              "texto": "There's nothing to get wrong. I read it.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn4_c.mp3",
+              "respuesta_texto": "Reading isn't knowing. You of all people."
+            }
+          ]
+        },
+        {
+          "id": "a2bn5",
+          "audio": "esc03_a2bn5.mp3",
+          "texto": "Five years and you went through my phone like a stranger.",
+          "opciones": [
+            {
+              "texto": "I know. That's mine to carry, separate from whatever you did.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn5_a.mp3",
+              "respuesta_texto": "Separate. Okay. I'll give you that."
+            },
+            {
+              "texto": "I was wrong to do it. You were wrong first.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn5_b.mp3",
+              "respuesta_texto": "So we're keeping score."
+            },
+            {
+              "texto": "Don't make this about the phone.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn5_c.mp3",
+              "respuesta_texto": "It became about the phone when you picked it up."
+            }
+          ]
+        },
+        {
+          "id": "a2bn6",
+          "audio": "esc03_a2bn6.mp3",
+          "texto": "Do you even want to be here? Because this doesn't look like wanting.",
+          "opciones": [
+            {
+              "texto": "I do. I handled it like someone who doesn't, but I do.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn6_a.mp3",
+              "respuesta_texto": "Then act like it starting now."
+            },
+            {
+              "texto": "I want to be here. I just don't trust it right now.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn6_b.mp3",
+              "respuesta_texto": "Neither do I. That's where we are."
+            },
+            {
+              "texto": "I wanted to be here before August.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn6_c.mp3",
+              "respuesta_texto": "Then go find August. I can't give it to you."
+            }
+          ]
+        },
+        {
+          "id": "a2bn7",
+          "audio": "esc03_a2bn7.mp3",
+          "texto": "I'm gonna ask one thing. Give me the phone back and never do it again.",
+          "opciones": [
+            {
+              "texto": "Here. And you have my word, and I know what that's worth today.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn7_a.mp3",
+              "respuesta_texto": "It's worth something. Not much, but something."
+            },
+            {
+              "texto": "Okay. I won't do it again.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn7_b.mp3",
+              "respuesta_texto": "Say it like a promise, not like a plea deal."
+            },
+            {
+              "texto": "I'll give it back when I'm done.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn7_c.mp3",
+              "respuesta_texto": "Then keep it. And keep the apartment too."
+            }
+          ]
+        },
+        {
+          "id": "a2bn8",
+          "audio": "esc03_a2bn8.mp3",
+          "texto": "Tell me what you want. Not what you're afraid of. What you want.",
+          "opciones": [
+            {
+              "texto": "I want to start over tonight, with you talking and me not looking.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a2bn8_a.mp3",
+              "respuesta_texto": "That I can do."
+            },
+            {
+              "texto": "I want to not feel like this.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a2bn8_b.mp3",
+              "respuesta_texto": "That's a feeling, not a want."
+            },
+            {
+              "texto": "I want to go back to Thursday.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a2bn8_c.mp3",
+              "respuesta_texto": "Nobody's getting Thursday."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a3a",
+      "titulo": "What We Do Now",
+      "situacion": "Es sabado, una semana despues. Salieron a caminar sin celulares. Es la primera conversacion que no empieza con Alex.",
+      "quien": "Sofi",
+      "voz": "voz_femenina_03",
+      "nodos": [
+        {
+          "id": "a3an1",
+          "audio": "esc03_a3an1.mp3",
+          "texto": "This is the first week in months I haven't checked my phone at dinner.",
+          "opciones": [
+            {
+              "texto": "I noticed. I didn't want to say it in case it jinxed it.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an1_a.mp3",
+              "respuesta_texto": "You can say it. It's allowed."
+            },
+            {
+              "texto": "Has it been hard?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an1_b.mp3",
+              "respuesta_texto": "The first two days. Then it was just quiet."
+            },
+            {
+              "texto": "Good. That's the minimum, honestly.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an1_c.mp3",
+              "respuesta_texto": "The minimum. Great."
+            }
+          ]
+        },
+        {
+          "id": "a3an2",
+          "audio": "esc03_a3an2.mp3",
+          "texto": "He messaged my work email. I forwarded it to HR and didn't answer.",
+          "opciones": [
+            {
+              "texto": "You told me before I found out. That's the whole thing, right there.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an2_a.mp3",
+              "respuesta_texto": "That's what I was going for."
+            },
+            {
+              "texto": "What did it say?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an2_b.mp3",
+              "respuesta_texto": "Three lines. I read one and stopped."
+            },
+            {
+              "texto": "And I'm supposed to be impressed?",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an2_c.mp3",
+              "respuesta_texto": "No. You're supposed to notice."
+            }
+          ]
+        },
+        {
+          "id": "a3an3",
+          "audio": "esc03_a3an3.mp3",
+          "texto": "Can I ask you something? Do you still check up on me?",
+          "opciones": [
+            {
+              "texto": "No. I decided I'd rather be surprised than be a detective.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an3_a.mp3",
+              "respuesta_texto": "That must be hard."
+            },
+            {
+              "texto": "Sometimes I want to. I haven't.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an3_b.mp3",
+              "respuesta_texto": "Wanting to and not doing it is the part that counts."
+            },
+            {
+              "texto": "Every day.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an3_c.mp3",
+              "respuesta_texto": "Then nothing changed. It just got quieter."
+            }
+          ]
+        },
+        {
+          "id": "a3an4",
+          "audio": "esc03_a3an4.mp3",
+          "texto": "What was the worst night? For you. I know mine.",
+          "opciones": [
+            {
+              "texto": "The second one. The first one I was angry. The second one I was sad.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an4_a.mp3",
+              "respuesta_texto": "Mine was the fourth. You were nice to me and I couldn't take it."
+            },
+            {
+              "texto": "Probably the first one.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an4_b.mp3",
+              "respuesta_texto": "The first one is the easy one, weirdly."
+            },
+            {
+              "texto": "They were all the same.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an4_c.mp3",
+              "respuesta_texto": "Don't flatten it. I'm trying to talk to you."
+            }
+          ]
+        },
+        {
+          "id": "a3an5",
+          "audio": "esc03_a3an5.mp3",
+          "texto": "I don't want to spend a year apologizing. I want to spend it doing better.",
+          "opciones": [
+            {
+              "texto": "Then let's stop doing the speech and start doing the Tuesdays.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an5_a.mp3",
+              "respuesta_texto": "The Tuesdays. Yeah."
+            },
+            {
+              "texto": "I'd rather have that too.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an5_b.mp3",
+              "respuesta_texto": "Okay. Deal."
+            },
+            {
+              "texto": "You don't get to decide when the apologizing stops.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an5_c.mp3",
+              "respuesta_texto": "Then tell me the date and I'll put it in the calendar."
+            }
+          ]
+        },
+        {
+          "id": "a3an6",
+          "audio": "esc03_a3an6.mp3",
+          "texto": "Are you still in this because you want to be, or because leaving is hard?",
+          "opciones": [
+            {
+              "texto": "Because I want to be. Leaving was actually the easy option.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an6_a.mp3",
+              "respuesta_texto": "I needed to hear that specific sentence."
+            },
+            {
+              "texto": "I think both, if I'm honest.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an6_b.mp3",
+              "respuesta_texto": "Both is okay for now. Not forever."
+            },
+            {
+              "texto": "Leaving is hard. Let's go with that.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an6_c.mp3",
+              "respuesta_texto": "Then don't make me the one who ends it."
+            }
+          ]
+        },
+        {
+          "id": "a3an7",
+          "audio": "esc03_a3an7.mp3",
+          "texto": "My sister asked why I looked tired. I didn't tell her anything.",
+          "opciones": [
+            {
+              "texto": "You can tell her. I'd rather you have somebody than carry it alone.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an7_a.mp3",
+              "respuesta_texto": "You'd really be okay with that?"
+            },
+            {
+              "texto": "That's up to you. It's your sister.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an7_b.mp3",
+              "respuesta_texto": "I know it's up to me. I'm asking what you'd want."
+            },
+            {
+              "texto": "Don't tell anybody. Please.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an7_c.mp3",
+              "respuesta_texto": "So I get to be alone in it."
+            }
+          ]
+        },
+        {
+          "id": "a3an8",
+          "audio": "esc03_a3an8.mp3",
+          "texto": "Say something good. One thing. We've had nine days of hard.",
+          "opciones": [
+            {
+              "texto": "You told me the truth when nothing was forcing you to. That's new.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3an8_a.mp3",
+              "respuesta_texto": "Okay. That's a good one."
+            },
+            {
+              "texto": "We're still walking next to each other.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3an8_b.mp3",
+              "respuesta_texto": "That'll do for today."
+            },
+            {
+              "texto": "Ask me in a month.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3an8_c.mp3",
+              "respuesta_texto": "I asked you now."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    },
+    {
+      "id": "a3b",
+      "titulo": "The Second Phone",
+      "situacion": "Buscando un cargador encuentras un celular que no conoces en el fondo de un cajon. Esta prendido. Ella llega y te ve con el.",
+      "quien": "Sofi",
+      "voz": "voz_femenina_03",
+      "nodos": [
+        {
+          "id": "a3bn1",
+          "audio": "esc03_a3bn1.mp3",
+          "texto": "Put that down. That's not what you think either.",
+          "opciones": [
+            {
+              "texto": "Then tell me whose it is, right now, in one sentence.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn1_a.mp3",
+              "respuesta_texto": "It's my old one. I kept the line because of him."
+            },
+            {
+              "texto": "Whose is it?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn1_b.mp3",
+              "respuesta_texto": "Mine. From before. Give it to me."
+            },
+            {
+              "texto": "You said that last week too.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn1_c.mp3",
+              "respuesta_texto": "And I was telling the truth last week."
+            }
+          ]
+        },
+        {
+          "id": "a3bn2",
+          "audio": "esc03_a3bn2.mp3",
+          "texto": "I kept it so he'd stop writing to the phone you can see.",
+          "opciones": [
+            {
+              "texto": "So you solved my problem instead of yours.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn2_a.mp3",
+              "respuesta_texto": "...Yes. That's exactly what I did."
+            },
+            {
+              "texto": "And did he stop?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn2_b.mp3",
+              "respuesta_texto": "No. He just moved."
+            },
+            {
+              "texto": "That is the worst sentence I've ever heard.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn2_c.mp3",
+              "respuesta_texto": "I know how it sounds."
+            }
+          ]
+        },
+        {
+          "id": "a3bn3",
+          "audio": "esc03_a3bn3.mp3",
+          "texto": "Nothing on there is what you're imagining. Read it.",
+          "opciones": [
+            {
+              "texto": "I don't want to read it. I want you to tell me why it exists.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn3_a.mp3",
+              "respuesta_texto": "Because I wasn't ready to lose either of you."
+            },
+            {
+              "texto": "Then unlock it and sit here with me.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn3_b.mp3",
+              "respuesta_texto": "Fine. Sit."
+            },
+            {
+              "texto": "I don't need to imagine. There's a second phone.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn3_c.mp3",
+              "respuesta_texto": "Right. The object is the crime."
+            }
+          ]
+        },
+        {
+          "id": "a3bn4",
+          "audio": "esc03_a3bn4.mp3",
+          "texto": "I know how this looks. I know exactly how this looks.",
+          "opciones": [
+            {
+              "texto": "It looks like last week was a performance. Was it?",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn4_a.mp3",
+              "respuesta_texto": "No. The week was real. The drawer was also real."
+            },
+            {
+              "texto": "Then why keep it in the house?",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn4_b.mp3",
+              "respuesta_texto": "Because throwing it away felt like a decision."
+            },
+            {
+              "texto": "It looks like what it is.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn4_c.mp3",
+              "respuesta_texto": "You don't get to skip to the verdict."
+            }
+          ]
+        },
+        {
+          "id": "a3bn5",
+          "audio": "esc03_a3bn5.mp3",
+          "texto": "You're gonna leave. I can see you leaving while you're standing there.",
+          "opciones": [
+            {
+              "texto": "I'm not leaving tonight. But I'm not pretending either.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn5_a.mp3",
+              "respuesta_texto": "Not tonight. Okay."
+            },
+            {
+              "texto": "I don't know what I'm doing yet.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn5_b.mp3",
+              "respuesta_texto": "Then stand there a while longer."
+            },
+            {
+              "texto": "Yeah. I am.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn5_c.mp3",
+              "respuesta_texto": "Then go. Don't narrate it."
+            }
+          ]
+        },
+        {
+          "id": "a3bn6",
+          "audio": "esc03_a3bn6.mp3",
+          "texto": "If I smash it right now, does that fix anything? Tell me honestly.",
+          "opciones": [
+            {
+              "texto": "No. The phone was never the problem, it was the drawer being a secret.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn6_a.mp3",
+              "respuesta_texto": "The drawer being a secret. Yeah."
+            },
+            {
+              "texto": "It'd be a start.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn6_b.mp3",
+              "respuesta_texto": "A start is something."
+            },
+            {
+              "texto": "Nothing fixes this.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn6_c.mp3",
+              "respuesta_texto": "Then why are we still talking?"
+            }
+          ]
+        },
+        {
+          "id": "a3bn7",
+          "audio": "esc03_a3bn7.mp3",
+          "texto": "I'm not a liar. I'm a coward. Those are different and it matters to me.",
+          "opciones": [
+            {
+              "texto": "They're different. And the cowardice is the part I can maybe live with.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn7_a.mp3",
+              "respuesta_texto": "Maybe. I'll work with maybe."
+            },
+            {
+              "texto": "Right now they feel the same from where I'm standing.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn7_b.mp3",
+              "respuesta_texto": "I know they do. Just remember I said it."
+            },
+            {
+              "texto": "From out here, there's no difference.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn7_c.mp3",
+              "respuesta_texto": "Then you've already decided who I am."
+            }
+          ]
+        },
+        {
+          "id": "a3bn8",
+          "audio": "esc03_a3bn8.mp3",
+          "texto": "Ask me for one thing. Anything. And I'll do it tonight.",
+          "opciones": [
+            {
+              "texto": "Cancel the line in front of me. Then sit down and tell me all of it.",
+              "puntos": 2,
+              "respuesta_audio": "esc03_a3bn8_a.mp3",
+              "respuesta_texto": "Give me the laptop."
+            },
+            {
+              "texto": "Just give me the phone and go to bed.",
+              "puntos": 0,
+              "respuesta_audio": "esc03_a3bn8_b.mp3",
+              "respuesta_texto": "That's not a thing, that's a postponement."
+            },
+            {
+              "texto": "There's nothing I want from you tonight.",
+              "puntos": -2,
+              "respuesta_audio": "esc03_a3bn8_c.mp3",
+              "respuesta_texto": "That's the answer I was most afraid of."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    }
+  ],
+  "finales": [
+    {
+      "cual": "bueno",
+      "min": 25,
+      "audio": "esc03_fin_bueno.mp3",
+      "texto": "We're still here. It's not the same and I don't think it goes back to the same. But she tells me things now before I find them, and that turned out to be the thing I actually wanted.",
+      "aprendizaje": "Preguntar directo da miedo y funciona. En ingles practicaste preguntar sin acusar, que es la diferencia entre una pelea y una conversacion."
+    },
+    {
+      "cual": "triste",
+      "min": 6,
+      "audio": "esc03_fin_triste.mp3",
+      "texto": "She moved out in May. We were kind to each other the whole time, which somehow made it worse. I still don't know if I asked too late or just too quietly.",
+      "aprendizaje": "A veces la verdad llega y no alcanza. Esquivar en el momento cuesta despues."
+    },
+    {
+      "cual": "malo",
+      "min": -40,
+      "audio": "esc03_fin_malo.mp3",
+      "texto": "I read everything and I was right about all of it, and it didn't help once. She left in March and told her sister I'd gone through her phone. That's the part people remember.",
+      "aprendizaje": "Tener razon no es lo mismo que resolver. Acusar y espiar te quitan el lugar desde donde podias reclamar."
+    }
+  ]
+}

@@ -33,12 +33,12 @@ import { Reticulo } from './Reticulo';
 export type EstadoRenglon = 'libre' | 'marcada' | 'cazada' | 'perdida' | 'noIba' | 'atenuada';
 
 const APARIENCIA: Record<EstadoRenglon, { fondo: string; borde: string }> = {
-  libre: { fondo: color.surface, borde: color.border },
+  libre: { fondo: color.cardVidrio, borde: color.bordeVidrio },
   marcada: { fondo: color.accentSoft, borde: color.accentBorde },
   cazada: { fondo: color.correctFondo, borde: color.correct },
   perdida: { fondo: 'transparent', borde: 'transparent' },
   noIba: { fondo: color.wrongFondo, borde: color.wrong },
-  atenuada: { fondo: color.surface, borde: color.border },
+  atenuada: { fondo: color.cardVidrio, borde: color.bordeVidrio },
 };
 
 const LADO_CASILLA = 24;
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  casillaMarcada: { backgroundColor: color.accent, borderColor: color.accent },
+  casillaMarcada: { backgroundColor: color.primario, borderColor: color.primario },
   casillaCazada: { backgroundColor: color.correct, borderColor: color.correct },
   casillaNoIba: { borderColor: color.wrong },
   casillaSola: { borderWidth: 0 },

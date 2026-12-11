@@ -21,7 +21,7 @@ interface Props {
  * y la tarjeta se reinserta, la meta crece pero lo hecho no se pierde.
  * Por eso el ancho se calcula sobre `done`, no sobre `remaining`.
  */
-export function ProgressBar({ value, total, tint = color.accent, height = 6 }: Props) {
+export function ProgressBar({ value, total, tint = color.primario, height = 6 }: Props) {
   const pct = total > 0 ? Math.min(1, value / total) : 0;
   const progreso = useSharedValue(pct);
   const reducido = useMovimientoReducido();

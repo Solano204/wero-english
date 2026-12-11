@@ -123,7 +123,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
     <View style={[styles.marco, caja, style]} accessible={false} importantForAccessibility="no-hide-descendants">
       <EstadoVacio tinte={tinte} mundo={mundo} visible={!conImagen} />
       {conImagen && !cargada ? (
-        <ProveedorEsqueleto etiqueta="Cargando la imagen" style={StyleSheet.absoluteFill}>
+        <ProveedorEsqueleto etiqueta="Cargando la imagen" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
           <Hueso radius={0} style={StyleSheet.absoluteFill} />
         </ProveedorEsqueleto>
       ) : null}
@@ -163,7 +163,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
       ) : null}
       {conImagen && desenfocada && !reducido ? (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, blurAnim]}>
-          <BlurView intensity={blur.fuerte} tint="dark" style={StyleSheet.absoluteFill} />
+          <BlurView intensity={blur.fuerte} tint="light" style={StyleSheet.absoluteFill} />
         </Animated.View>
       ) : null}
     </View>

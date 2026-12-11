@@ -19,7 +19,7 @@ export function SeccionRecordatorios({
 }: Pick<Ajustes, 's' | 'cambiar' | 'notifEstado' | 'pedirConsentimiento'>) {
   return (
     <>
-      <SectionTitle title="Recordatorios" />
+      <SectionTitle title="Recordatorios" variante="etiqueta" />
       <Card style={styles.card}>
         {!notifEstado.ok ? (
           <Text style={styles.hint}>{notifEstado.razon}</Text>

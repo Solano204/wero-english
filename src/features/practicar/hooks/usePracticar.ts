@@ -4,6 +4,7 @@ import { useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getResumenPracticar } from '@/data/repos/resumenPracticar';
+import { getEstadoRutinaHoy, type EstadoRutina } from '@/data/repos/rutina';
 import type { getStats } from '@/data/repos/estadisticas';
 import { filtroEstudio } from '@/domain/cola';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -35,6 +36,7 @@ interface Datos {
   vencidas: number;
   /** Frases nuevas que quedan en el catálogo (con el filtro): decide qué ofrece HOY sin repasos. */
   nuevas: number;
+  rutina: EstadoRutina | null;
 }
 
 const SIN_DATOS: Datos = {
@@ -47,6 +49,7 @@ const SIN_DATOS: Datos = {
   hoyFrases: 0,
   vencidas: 0,
   nuevas: 0,
+  rutina: null,
 };
 
 /**
@@ -64,13 +67,15 @@ export function usePracticar() {
   const carga = useCarga(
     async (): Promise<Datos> => {
       if (!user) return SIN_DATOS;
-      // Una sola consulta con todo lo de la pantalla (antes, 12 viajes a SQLite).
-      const { records, reto, habla, niveles, stats, uso, dias, vencidas, nuevas } = await getResumenPracticar(
-        user.id,
-        filtroEstudio(filter())
-      );
+      const filtro = filter();
+      // Una sola consulta para el resumen + la rutina del día (crea la de hoy si aún no existe).
+      const [{ records, reto, habla, niveles, stats, uso, dias, vencidas, nuevas }, rutina] =
+        await Promise.all([
+          getResumenPracticar(user.id, filtroEstudio(filtro)),
+          getEstadoRutinaHoy(user.id, filtro),
+        ]);
       const hoyFrases = dias[0]?.dia === dayKey() ? dias[0].respuestas : 0;
-      return { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas };
+      return { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, rutina };
     },
     [user, filter],
     { alEnfocar: true }
@@ -98,7 +103,7 @@ export function usePracticar() {
     await recargar();
     setRefrescos((n) => n + 1);
   };
-  const { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas } = carga.datos ?? SIN_DATOS;
+  const { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, rutina } = carga.datos ?? SIN_DATOS;
 
   const atoradas = stats?.atoradas ?? 0;
   const racha = stats?.racha ?? 0;
@@ -117,5 +122,5 @@ export function usePracticar() {
   /** El dato de un modo como línea de texto (la de una tarjeta destacada sin niveles). */
   const datoDe = (id: ModoId): string | null => textoMeta(metaDe(id, fuentesMeta));
 
-  return { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe };
+  return { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe };
 }

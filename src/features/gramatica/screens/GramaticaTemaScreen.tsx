@@ -1,19 +1,33 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, Card, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
-import { EjemploFrase } from '@/features/gramatica/components/EjemploFrase';
-import { ErrorQueSeCorrige } from '@/features/gramatica/components/ErrorQueSeCorrige';
+import { Card, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
+import { ListaEjercicios } from '@/features/gramatica/components/EjercicioHueco';
+import {
+  hayFormas,
+  ListaAlHablar,
+  ListaEjemplos,
+  ListaErrores,
+  ListaFormacion,
+  ListaFormas,
+  ListaSeConfunde,
+  ListaUsos,
+  RespuestasCortas,
+} from '@/features/gramatica/components/SeccionesV3';
+import { TextoNegrita } from '@/shared/ui/TextoNegrita';
 import { FormulaFichas } from '@/features/gramatica/components/FormulaFichas';
+import { MisNotas } from '@/features/gramatica/components/MisNotas';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
-import { segmentos } from '@/domain/gramatica';
+import { conDatos, esTemaV3 } from '@/domain/gramatica';
 import { color, font, space, text, aparecerSubiendo, escalon } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { GRATIS_POR_BLOQUE } from './GramaticaScreen';
 import { useTemaGramatica } from '@/features/gramatica/hooks/useTemaGramatica';
 
 /**
- * Un tema de gramática.
+ * Un tema de gramática. Los temas v3 (traen `formas`) suman usos, formas, respuestas cortas, formación, errores,
+ * notas al hablar, confusiones y ejercicios; los v2 siguen con «Cuándo se usa», la fórmula, «La diferencia» y «El error
+ * que se corrige». Cada sección aparece solo si su campo existe y no viene vacío. «Mis notas» siempre va al final.
  *
  * El orden de la pantalla es el orden en que se entiende algo: primero
  * qué es, luego cuándo se usa, luego cómo se arma, luego ejemplos, y al
@@ -24,7 +38,7 @@ import { useTemaGramatica } from '@/features/gramatica/hooks/useTemaGramatica';
  * Al final, ya tiene con qué contrastarla.
  */
 export function GramaticaTemaScreen() {
-  const { nav, gramatica, reducido, scrollY, scrollRef, animandoScroll, llevarAVista, tema, muro, ejemploActivo, reproduciendoTodos, escucharTodos, soltarSecuencia, detenerTodos, posicion } = useTemaGramatica();
+  const { nav, gramatica, reducido, scrollY, tema, muro, posicion } = useTemaGramatica();
 
   if (!tema) {
     return (
@@ -40,8 +54,12 @@ export function GramaticaTemaScreen() {
     );
   }
 
+  const v3 = esTemaV3(tema);
+  let orden = 0;
+  const paso = () => escalon(++orden);
+
   const cuerpo = (
-    <Screen scroll scrollY={scrollY} scrollRef={scrollRef} soltarScroll={animandoScroll}>
+    <Screen scroll scrollY={scrollY}>
       <Header
         onBack={() => nav.goBack()}
         title={gramatica.bloques[tema.bloque]?.nombre ?? 'Gramática'}
@@ -51,68 +69,106 @@ export function GramaticaTemaScreen() {
         <Text style={text.h1} accessibilityRole="header">
           {tema.titulo}
         </Text>
-        <Text style={styles.gancho}>{tema.gancho}</Text>
+        {tema.gancho ? <Text style={styles.gancho}>{tema.gancho}</Text> : null}
       </Animated.View>
 
-      <Bloque titulo="Qué es" retraso={escalon(1)}>
-        <Text style={styles.parrafo}>{tema.idea}</Text>
-      </Bloque>
+      {tema.idea ? (
+        <Bloque titulo="Qué es" retraso={paso()}>
+          <TextoNegrita texto={tema.idea} estilo={styles.parrafo} />
+        </Bloque>
+      ) : null}
 
-      <Bloque titulo="Cuándo se usa" retraso={escalon(2)}>
-        <Text style={styles.parrafo}>{tema.cuando}</Text>
-      </Bloque>
+      {!v3 && tema.cuando ? (
+        <Bloque titulo="Cuándo se usa" retraso={paso()}>
+          <Text style={styles.parrafo}>{tema.cuando}</Text>
+        </Bloque>
+      ) : null}
 
-      <Bloque titulo="Cómo se arma" retraso={escalon(3)}>
-        <FormulaFichas formula={tema.formula} scrollY={scrollY} />
-      </Bloque>
+      {!v3 && tema.formula ? (
+        <Bloque titulo="Cómo se arma" retraso={paso()}>
+          <FormulaFichas formula={tema.formula} scrollY={scrollY} />
+        </Bloque>
+      ) : null}
 
-      <Bloque titulo="Así se dice" retraso={escalon(4)}>
-        <Button
-          icon={reproduciendoTodos ? 'stop' : 'play'}
-          label={reproduciendoTodos ? 'Detener' : 'Escuchar todos los ejemplos'}
-          onPress={reproduciendoTodos ? detenerTodos : () => void escucharTodos()}
-          variant={reproduciendoTodos ? 'secondary' : 'primary'}
-          style={styles.escucharTodos}
-        />
-        <View style={styles.ejemplos}>
-          {tema.ejemplos.map((e, i) => (
-            <EjemploFrase
-              key={i}
-              ejemplo={e}
-              activo={i === ejemploActivo}
-              antes={soltarSecuencia}
-              alActivarse={llevarAVista}
-            />
-          ))}
-        </View>
-      </Bloque>
+      {conDatos(tema.usos) ? (
+        <Bloque titulo="Cuándo se usa" retraso={paso()}>
+          <ListaUsos usos={tema.usos} />
+        </Bloque>
+      ) : null}
 
-      {tema.contraste ? (
-        <Bloque titulo="La diferencia" retraso={escalon(5)}>
-          <Card style={styles.contraste}>
-            <Negrita texto={tema.contraste} estilo={styles.contrasteTxt} />
+      {tema.formas && hayFormas(tema.formas) ? (
+        <Bloque titulo="Cómo se arma" retraso={paso()}>
+          <ListaFormas formas={tema.formas} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.cortas) ? (
+        <Bloque titulo="Respuestas cortas" retraso={paso()}>
+          <RespuestasCortas cortas={tema.cortas} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.formacion) ? (
+        <Bloque titulo="Cómo se forma" retraso={paso()}>
+          <ListaFormacion formacion={tema.formacion} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.ejemplos) ? (
+        <Bloque titulo="Así se dice" retraso={paso()}>
+          <ListaEjemplos ejemplos={tema.ejemplos} />
+        </Bloque>
+      ) : null}
+
+      {!v3 && tema.contraste ? (
+        <Bloque titulo="La diferencia" retraso={paso()}>
+          <Card>
+            <TextoNegrita texto={tema.contraste} estilo={styles.parrafo} />
           </Card>
         </Bloque>
       ) : null}
 
-      <Bloque titulo="El error que se corrige" retraso={escalon(6)}>
-        <ErrorQueSeCorrige
-          mal={tema.error_tipico.mal}
-          bien={tema.error_tipico.bien}
-          porQue={tema.error_tipico.por_que}
-          audioBien={tema.error_tipico.audio_bien}
-          scrollY={scrollY}
-          antes={soltarSecuencia}
-        />
-      </Bloque>
+      {!v3 && tema.error_tipico ? (
+        <Bloque titulo="El error que se corrige" retraso={paso()}>
+          <ListaErrores errores={[tema.error_tipico]} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.errores) ? (
+        <Bloque titulo="Los errores de siempre" retraso={paso()}>
+          <ListaErrores errores={tema.errores} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.al_hablar) ? (
+        <Bloque titulo="Al hablar" retraso={paso()}>
+          <ListaAlHablar notas={tema.al_hablar} />
+        </Bloque>
+      ) : null}
+
+      {conDatos(tema.se_confunde) ? (
+        <Bloque titulo="Se confunde con" retraso={paso()}>
+          <ListaSeConfunde pares={tema.se_confunde} />
+        </Bloque>
+      ) : null}
 
       {tema.ojo ? (
-        <Bloque titulo="Ojo" retraso={escalon(7)}>
+        <Bloque titulo="Ojo" retraso={paso()}>
           <NotaInfo>
-            <Negrita texto={tema.ojo} estilo={styles.ojoTexto} />
+            <TextoNegrita texto={tema.ojo} estilo={styles.ojoTexto} />
           </NotaInfo>
         </Bloque>
       ) : null}
+
+      {conDatos(tema.ejercicios) ? (
+        <Bloque titulo="Practica" retraso={paso()}>
+          <ListaEjercicios ejercicios={tema.ejercicios} />
+        </Bloque>
+      ) : null}
+
+      <Bloque titulo="Mis notas" retraso={paso()}>
+        <MisNotas temaId={tema.id} />
+      </Bloque>
     </Screen>
   );
 
@@ -147,22 +203,6 @@ function Bloque({ titulo, retraso, children }: {
   );
 }
 
-/**
- * Pinta **negritas** sin traer un motor de markdown entero.
- * Son cuatro líneas y evita 40 KB de dependencia para un solo símbolo.
- */
-function Negrita({ texto, estilo }: { texto: string; estilo: object }) {
-  return (
-    <Text style={estilo}>
-      {segmentos(texto).map((s, i) => (
-        <Text key={i} style={s.fuerte ? styles.fuerte : undefined}>
-          {s.texto}
-        </Text>
-      ))}
-    </Text>
-  );
-}
-
 const styles = StyleSheet.create({
   gancho: {
     fontFamily: font.family.body,
@@ -186,20 +226,11 @@ const styles = StyleSheet.create({
     color: color.text,
     lineHeight: font.size.md * 1.6,
   },
-  escucharTodos: { alignSelf: 'flex-start', marginBottom: space.md },
-  ejemplos: { gap: space.md },
-  contraste: { backgroundColor: color.surfaceAlt },
-  contrasteTxt: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    color: color.text,
-    lineHeight: font.size.md * 1.6,
-  },
+  pila: { gap: space.md },
   ojoTexto: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
     color: color.text,
     lineHeight: font.size.md * 1.5,
   },
-  fuerte: { fontFamily: font.family.bodyStrong, color: color.text },
 });

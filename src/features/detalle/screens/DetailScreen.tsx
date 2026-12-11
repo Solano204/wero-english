@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Badge, Carga, EmptyState, Header, IconButton, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
+import { Badge, Card, Carga, EmptyState, Header, Icon, LevelBadge, Presionable, RiskBadge, Screen } from '@/shared/ui';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
+import { hayImagen } from '@/shared/ui/SceneImage';
 import { Hueso, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Aparece } from '@/features/detalle/components/Aparece';
 import { BotonGuardar } from '@/shared/ui/BotonGuardar';
@@ -14,14 +15,37 @@ import { color, font, layout, motionDuration, motionEntrada, radius, seccion, sp
 import { mismoTexto } from '@/domain/texto';
 import { useDetalleFrase } from '@/features/detalle/hooks/useDetalleFrase';
 
+/** Separa variantes de traducción en píldoras legibles cuando vienen listadas en `entry.spanish`. */
+function dividirVariantes(texto: string): string[] {
+  return texto
+    .split(/[·;/\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 /**
- * P-12, la ficha completa de una frase.
+ * P-12, la ficha completa de una frase (mockups 13 y 14).
  *
- * Aquí vive todo lo que no cabe en la tarjeta: las variantes de
- * traducción, la versión neutra, cuándo NO usarla y por qué.
+ * Tarjetas de vidrio escarchado sobre fondo claro `#F5F8FF`: tarjeta héroe arriba con audio
+ * y aviso ámbar si tiene lenguaje fuerte, escala de registro, advertencia «Cuándo NO decirla»,
+ * tarjetas agrupadas para nota, variantes de traducción, versión sin groserías con toggle
+ * «Esconder groserías» y dónde vive. Pantalla de pila: conserva `< Atrás` sin barra de pestañas.
  */
 export function DetailScreen() {
-  const { nav, top, scrollY, carga, entry, fav, pulso, entradaAnim, alternar, mundosCatalogo } = useDetalleFrase();
+  const {
+    nav,
+    top,
+    scrollY,
+    carga,
+    entry,
+    fav,
+    pulso,
+    entradaAnim,
+    alternar,
+    modoLimpio,
+    alternarModoLimpio,
+    mundosCatalogo,
+  } = useDetalleFrase();
 
   if (!entry) {
     return (
@@ -51,17 +75,15 @@ export function DetailScreen() {
     );
   }
 
-  // Una traducción que solo difiere de la principal en un punto o un acento no es «otra forma».
   const tieneVariantes = !mismoTexto(entry.spanish, entry.spanish_main);
+  const variantes = tieneVariantes ? dividirVariantes(entry.spanish) : [];
   const tieneNeutro =
     entry.vulgaridad > 0 && !mismoTexto(entry.es_neutro, entry.spanish_main);
   const mundo = mundosCatalogo().find((m) => m.id === entry.mundo);
   const tinteMundo = color.world[entry.mundo as WorldId] ?? color.accent;
+  const mostrarImagen = Boolean(entry.imagen) && hayImagen(entry.imagen);
 
   return (
-    // Al llegar (desde una lista o desde «Ver detalle») la ficha aparece con un fundido y una
-    // escala de 0.96 a 1. La transición compartida de Reanimated sigue siendo experimental y
-    // necesita build nativo, no Expo Go; esto funciona igual en todas partes.
     <Animated.View style={[styles.raiz, entradaAnim]}>
       <Screen
         scroll
@@ -69,31 +91,37 @@ export function DetailScreen() {
         edges={['bottom']}
         scrollY={scrollY}
         encabezado={
-          // Flota sobre la imagen (o sobre el fondo, sin ella) y no se va con el scroll.
           <View style={[styles.encabezado, { paddingTop: top + space.xs }]} pointerEvents="box-none">
-            <IconButton icono="back" etiqueta="Atrás" tamano="sm" onPress={() => nav.goBack()} />
+            <Presionable
+              onPress={() => nav.goBack()}
+              accessibilityRole="button"
+              accessibilityLabel="Atrás"
+              style={styles.atrasBtn}
+            >
+              <Icon name="back" size="md" color={color.accent} />
+              <Text style={styles.atrasTexto}>Atrás</Text>
+            </Presionable>
           </View>
         }
-        // Guardar es la acción principal y vive en la zona del pulgar, no arriba.
         footer={<BotonGuardar guardada={fav} pulso={pulso} onPress={alternar} />}
       >
-        {/* El encabezado flota: este hueco lo cubre entero (su margen + el botón de 48), y luego va `space.md` más. */}
         <View style={{ height: top + space.xs + layout.tapMin }} />
 
-        <View style={styles.marcoZona}>
-          <MarcoImagen
-            path={entry.imagen}
-            tinte={tinteMundo}
-            mundo={entry.mundo}
-            scrollY={scrollY}
-            zoomEntrada
-          />
-        </View>
+        {mostrarImagen ? (
+          <View style={styles.marcoZona}>
+            <MarcoImagen
+              path={entry.imagen}
+              tinte={tinteMundo}
+              mundo={entry.mundo}
+              scrollY={scrollY}
+              zoomEntrada
+            />
+          </View>
+        ) : null}
 
         <View style={styles.cuerpo}>
           <HeroeFrase entry={entry} />
 
-          {/* Entran escalonados: la escala de registro, «Cuándo NO decirla» y el contexto. */}
           <View style={styles.fila}>
             <Aparece scrollY={scrollY} retraso={motionEntrada.detalleRegistro}>
               <View style={styles.registro}>
@@ -107,7 +135,6 @@ export function DetailScreen() {
                   {entry.vigencia === 'efimera' ? (
                     <Badge label="Puede pasar de moda" tone="warn" small />
                   ) : null}
-                  {/* La vulgaridad 2 ya es el último paso de la escala; la 1 lleva su aviso aparte. */}
                   {entry.vulgaridad === 1 ? <RiskBadge vulgaridad={entry.vulgaridad} /> : null}
                 </View>
               </View>
@@ -115,7 +142,7 @@ export function DetailScreen() {
           </View>
 
           {entry.no_usar_cuando ? (
-            <View style={styles.warn}>
+            <View style={styles.bloque}>
               <Aparece scrollY={scrollY} retraso={motionEntrada.detalleAviso}>
                 <CuandoNoDecirla texto={entry.no_usar_cuando} />
               </Aparece>
@@ -123,25 +150,61 @@ export function DetailScreen() {
           ) : null}
 
           <Aparece scrollY={scrollY} retraso={motionEntrada.detalleContexto}>
+            {entry.note ? (
+              <Card compacta style={styles.bloque}>
+                <Text style={styles.cardTitulo}>Nota</Text>
+                <Text style={styles.cardCuerpo}>{entry.note}</Text>
+              </Card>
+            ) : null}
+
             {tieneVariantes ? (
-              <Block title="Otras formas de traducirla" body={entry.spanish} />
+              <Card compacta style={styles.bloque}>
+                <Text style={styles.cardTitulo}>Otras formas de traducirla</Text>
+                {variantes.length > 1 ? (
+                  <View style={styles.pildoras}>
+                    {variantes.map((v) => (
+                      <View key={v} style={styles.pildora}>
+                        <Text style={styles.pildoraTexto}>{v}</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : (
+                  <Text style={styles.cardCuerpo}>{entry.spanish}</Text>
+                )}
+              </Card>
             ) : null}
 
-            {tieneNeutro ? (
-              <Block title="Versión sin groserías" body={entry.es_neutro} />
+            {tieneNeutro || entry.vulgaridad > 0 ? (
+              <Card compacta style={styles.bloque}>
+                {tieneNeutro ? (
+                  <View style={styles.bloqueInterno}>
+                    <Text style={styles.cardTitulo}>Versión sin groserías</Text>
+                    <Text style={styles.neutroTexto}>{entry.es_neutro}</Text>
+                  </View>
+                ) : null}
+                {tieneNeutro ? <View style={styles.divisor} /> : null}
+                <View style={styles.toggleFila}>
+                  <Text style={styles.toggleLabel}>Esconder groserías</Text>
+                  <Switch
+                    value={modoLimpio}
+                    onValueChange={alternarModoLimpio}
+                    trackColor={{ false: color.surfaceHigh, true: color.primario }}
+                    thumbColor={color.onPrimario}
+                    accessibilityLabel="Esconder groserías"
+                  />
+                </View>
+              </Card>
             ) : null}
-
-            {entry.note ? <Block title="Nota" body={entry.note} /> : null}
 
             {entry.vulgar_marks.length > 0 ? (
-              <Block
-                title="Palabras fuertes"
-                body={entry.vulgar_marks.join(' · ')}
-              />
+              <Card compacta style={styles.bloque}>
+                <Text style={styles.cardTitulo}>Palabras fuertes</Text>
+                <Text style={styles.cardCuerpo}>{entry.vulgar_marks.join(' · ')}</Text>
+              </Card>
             ) : null}
 
-            <View style={styles.block}>
-              <Text style={styles.blockTitle}>Dónde vive</Text>
+            <View style={styles.bloque}>
+              <Text style={styles.seccionLabel}>Dónde vive</Text>
               <FilaDondeVive
                 nombre={mundo?.nombre ?? entry.mundo}
                 bloque={entry.block}
@@ -157,15 +220,6 @@ export function DetailScreen() {
   );
 }
 
-function Block({ title, body }: { title: string; body: string }) {
-  return (
-    <View style={styles.block}>
-      <Text style={styles.blockTitle}>{title}</Text>
-      <Text style={styles.blockBody}>{body}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   esqueletoRaiz: { flex: 1 },
   esqueletoCuerpo: { paddingHorizontal: layout.screenPad, paddingTop: space.lg, gap: space.md },
@@ -175,27 +229,81 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: space.md,
+    paddingHorizontal: layout.screenPad,
+  },
+  atrasBtn: {
+    minHeight: layout.tapMin,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    paddingRight: space.md,
+  },
+  atrasTexto: {
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.md,
+    color: color.accent,
   },
   raiz: { flex: 1 },
-  marcoZona: { paddingHorizontal: layout.screenPad, paddingTop: space.md },
-  cuerpo: { paddingHorizontal: layout.screenPad, paddingTop: seccion.entre },
+  marcoZona: { paddingHorizontal: layout.screenPad, paddingTop: space.sm, marginBottom: space.md },
+  cuerpo: { paddingHorizontal: layout.screenPad, paddingTop: space.xs },
   fila: { marginTop: seccion.entre },
   registro: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, marginBottom: seccion.escalaAbajo },
   chips: { alignItems: 'flex-end', gap: space.xs },
-  warn: { marginTop: seccion.entre },
-  block: { marginTop: seccion.entre, gap: seccion.tituloAbajo },
-  blockTitle: {
+  bloque: { marginTop: seccion.entre },
+  bloqueInterno: { gap: space.xs },
+  cardTitulo: {
     fontSize: font.size.xs,
     color: color.textFaint,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     fontFamily: font.family.bodyStrong,
   },
-  blockBody: {
+  cardCuerpo: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
     color: color.text,
     lineHeight: font.size.md * 1.5,
+  },
+  pildoras: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  pildora: {
+    backgroundColor: color.surfaceHigh,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
+  },
+  pildoraTexto: {
+    fontFamily: font.family.body,
+    fontSize: font.size.sm,
+    color: color.text,
+  },
+  neutroTexto: {
+    fontFamily: font.family.heading,
+    fontSize: font.size.lg,
+    color: color.text,
+  },
+  divisor: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: color.border,
+  },
+  toggleFila: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    minHeight: layout.tapMin,
+  },
+  toggleLabel: {
+    flex: 1,
+    fontFamily: font.family.body,
+    fontSize: font.size.md,
+    color: color.text,
+  },
+  seccionLabel: {
+    fontSize: font.size.xs,
+    color: color.textFaint,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+    fontFamily: font.family.bodyStrong,
+    marginBottom: seccion.tituloAbajo,
   },
 });

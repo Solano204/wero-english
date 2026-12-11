@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { getFallosMigracion } from '@/data/cliente';
 import { contentHealth } from '@/data/contenido';
 import { countEntries } from '@/data/semilla/sembrar';
 import { getDiagnosticoCola } from '@/data/repos/tarjetas';
@@ -20,6 +21,7 @@ export function useDiagnostico() {
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
   const health = contentHealth();
+  const fallosMigracion = getFallosMigracion();
 
   const carga = useCarga(
     async () => {
@@ -32,5 +34,5 @@ export function useDiagnostico() {
     [user, filter]
   );
 
-  return { nav, health, carga };
+  return { nav, health, fallosMigracion, carga };
 }

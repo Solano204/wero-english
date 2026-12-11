@@ -1,0 +1,1098 @@
+{
+  "id": "esc_05",
+  "titulo": "The 3 AM Call",
+  "nivel": "intermedio-alto",
+  "tema": "dar una mala noticia, dar el pesame, consolar, pedir ayuda",
+  "gancho": "Tu tia te llama a las tres de la manana. Murio el hermano de tu mama. Y le toca a alguien decirselo a tu mama. Ese alguien eres tu.",
+  "personaje": {
+    "nombre": "Tia Rosa",
+    "voz": "voz_femenina_05"
+  },
+  "actos": [
+    {
+      "id": "a1",
+      "titulo": "Rosa Calls",
+      "situacion": "Tres de la manana. Es tu tia Rosa, la hermana menor de tu mama. Esta en casa de tu tio Beto con los paramedicos. Beto murio de un infarto y lo encontraron hoy.",
+      "quien": "Tia Rosa",
+      "voz": "voz_femenina_05",
+      "nodos": [
+        {
+          "id": "a1n1",
+          "audio": "esc05_a1n1.mp3",
+          "texto": "Are you awake? Sit up. I need you awake for this.",
+          "opciones": [
+            {
+              "texto": "I'm up. I'm sitting up. Tell me.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n1_a.mp3",
+              "respuesta_texto": "It's Beto. He's gone. He's gone, mijo."
+            },
+            {
+              "texto": "What's wrong? What happened?",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n1_b.mp3",
+              "respuesta_texto": "I'm at your uncle's house. There's an ambulance outside."
+            },
+            {
+              "texto": "It's three in the morning, Rosa.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n1_c.mp3",
+              "respuesta_texto": "I know what time it is. That's why I'm calling."
+            }
+          ]
+        },
+        {
+          "id": "a1n2",
+          "audio": "esc05_a1n2.mp3",
+          "texto": "They think it was last night. Maybe the night before.",
+          "opciones": [
+            {
+              "texto": "Oh my God. Rosa, I'm so sorry. Are you alone there?",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n2_a.mp3",
+              "respuesta_texto": "The neighbor's here. He's the one who called me."
+            },
+            {
+              "texto": "The night before? Nobody checked on him?",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n2_b.mp3",
+              "respuesta_texto": "He didn't answer Sunday. We all thought he was being Beto."
+            },
+            {
+              "texto": "That can't be right.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n2_c.mp3",
+              "respuesta_texto": "I'm looking at him, mijo. It's right."
+            }
+          ]
+        },
+        {
+          "id": "a1n3",
+          "audio": "esc05_a1n3.mp3",
+          "texto": "Somebody has to tell your mother. I can't do it. I can't be the one.",
+          "opciones": [
+            {
+              "texto": "I'll do it. I'll go over there now, in person.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n3_a.mp3",
+              "respuesta_texto": "In person. Yes. Don't call her. Promise me."
+            },
+            {
+              "texto": "Shouldn't it come from you? You're her sister.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n3_b.mp3",
+              "respuesta_texto": "I know I am. And I can't say those words to her."
+            },
+            {
+              "texto": "Why me? She's your sister.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n3_c.mp3",
+              "respuesta_texto": "Because she'll survive hearing it from you."
+            }
+          ]
+        },
+        {
+          "id": "a1n4",
+          "audio": "esc05_a1n4.mp3",
+          "texto": "Don't say it on the phone. Whatever you do, not on the phone.",
+          "opciones": [
+            {
+              "texto": "I won't. I'll drive over and knock on the door.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n4_a.mp3",
+              "respuesta_texto": "Thank you. Thank you, mijo."
+            },
+            {
+              "texto": "Okay. In person. Should I take someone with me?",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n4_b.mp3",
+              "respuesta_texto": "Take your sister if she'll come. Don't go alone."
+            },
+            {
+              "texto": "It's a two hour drive. She'll hear before I get there.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n4_c.mp3",
+              "respuesta_texto": "Then drive fast and don't answer your phone."
+            }
+          ]
+        },
+        {
+          "id": "a1n5",
+          "audio": "esc05_a1n5.mp3",
+          "texto": "What do I do with all this? There's people here asking me things.",
+          "opciones": [
+            {
+              "texto": "Give the phone to the paramedic. Let me talk to him.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n5_a.mp3",
+              "respuesta_texto": "Okay. Okay, here, hold on."
+            },
+            {
+              "texto": "Just answer what you can. I'll handle the rest tomorrow.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n5_b.mp3",
+              "respuesta_texto": "Tomorrow. Is it tomorrow already?"
+            },
+            {
+              "texto": "Figure it out, I have to go.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n5_c.mp3",
+              "respuesta_texto": "Don't hang up on me. Not tonight."
+            }
+          ]
+        },
+        {
+          "id": "a1n6",
+          "audio": "esc05_a1n6.mp3",
+          "texto": "He was sixty-one. That's nothing. That's no age at all.",
+          "opciones": [
+            {
+              "texto": "It's no age at all. And he was good to me my whole life.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n6_a.mp3",
+              "respuesta_texto": "He loved you. He bragged about you at everything."
+            },
+            {
+              "texto": "I know. I can't take it in yet.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n6_b.mp3",
+              "respuesta_texto": "Neither can I. I keep standing up and sitting down."
+            },
+            {
+              "texto": "People die at sixty-one all the time.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n6_c.mp3",
+              "respuesta_texto": "Don't talk to me like a doctor right now."
+            }
+          ]
+        },
+        {
+          "id": "a1n7",
+          "audio": "esc05_a1n7.mp3",
+          "texto": "When your mother asks how, what are you going to tell her?",
+          "opciones": [
+            {
+              "texto": "The truth, but slowly. His heart, at home, probably fast.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n7_a.mp3",
+              "respuesta_texto": "Slowly. Yes. Not all of it in one breath."
+            },
+            {
+              "texto": "I'll tell her what the paramedics say.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n7_b.mp3",
+              "respuesta_texto": "Don't use their words. Use yours."
+            },
+            {
+              "texto": "I'll tell her everything you told me.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n7_c.mp3",
+              "respuesta_texto": "No. Not the part about two days. Not tonight."
+            }
+          ]
+        },
+        {
+          "id": "a1n8",
+          "audio": "esc05_a1n8.mp3",
+          "texto": "Call me when she knows. I'll be awake. I'm not going to sleep.",
+          "opciones": [
+            {
+              "texto": "I'll call you the second it's done. Go sit down, Rosa.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a1n8_a.mp3",
+              "respuesta_texto": "I'll sit when you call."
+            },
+            {
+              "texto": "I'll call you after.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a1n8_b.mp3",
+              "respuesta_texto": "After. Okay."
+            },
+            {
+              "texto": "I'll call you when I can.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a1n8_c.mp3",
+              "respuesta_texto": "That means I'm waiting all day."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a2a",
+        "si_menor": "a2b"
+      }
+    },
+    {
+      "id": "a2a",
+      "titulo": "Her Kitchen, Six A.M.",
+      "situacion": "Manejaste dos horas. Tu mama abre la puerta en bata. Ya sabe que algo pasa porque estas ahi a las seis de la manana.",
+      "quien": "Mama",
+      "voz": "voz_femenina_04",
+      "nodos": [
+        {
+          "id": "a2an1",
+          "audio": "esc05_a2an1.mp3",
+          "texto": "Why are you here? Why are you at my door at six in the morning?",
+          "opciones": [
+            {
+              "texto": "Can we sit down? I have something hard to tell you.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an1_a.mp3",
+              "respuesta_texto": "No. Tell me standing. Who is it?"
+            },
+            {
+              "texto": "Come inside with me. Let's go to the kitchen.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an1_b.mp3",
+              "respuesta_texto": "I'm already inside. This is my house. Say it."
+            },
+            {
+              "texto": "Everything's fine. I just wanted to see you.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an1_c.mp3",
+              "respuesta_texto": "Don't you dare start like that."
+            }
+          ]
+        },
+        {
+          "id": "a2an2",
+          "audio": "esc05_a2an2.mp3",
+          "texto": "Say the name. Just the name, I'll do the rest.",
+          "opciones": [
+            {
+              "texto": "It's Beto. Mom, Beto died last night.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an2_a.mp3",
+              "respuesta_texto": "...My brother. My little brother."
+            },
+            {
+              "texto": "It's your brother. It's Beto.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an2_b.mp3",
+              "respuesta_texto": "Beto. Beto, Beto. Okay."
+            },
+            {
+              "texto": "You should sit down first.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an2_c.mp3",
+              "respuesta_texto": "Stop managing me and say the name."
+            }
+          ]
+        },
+        {
+          "id": "a2an3",
+          "audio": "esc05_a2an3.mp3",
+          "texto": "How. I need the how. Don't make it nice for me.",
+          "opciones": [
+            {
+              "texto": "His heart. At home. Rosa says it would have been fast.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an3_a.mp3",
+              "respuesta_texto": "At home. Was somebody with him?"
+            },
+            {
+              "texto": "It was his heart.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an3_b.mp3",
+              "respuesta_texto": "His heart. He never went to a single doctor."
+            },
+            {
+              "texto": "I don't know all the details yet.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an3_c.mp3",
+              "respuesta_texto": "You drove two hours. You know something."
+            }
+          ]
+        },
+        {
+          "id": "a2an4",
+          "audio": "esc05_a2an4.mp3",
+          "texto": "Was he alone? Tell me he wasn't alone.",
+          "opciones": [
+            {
+              "texto": "He was alone, Mom. I'm not going to lie to you about that.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an4_a.mp3",
+              "respuesta_texto": "...Hold my arm. Hold my arm a second."
+            },
+            {
+              "texto": "The neighbor found him this morning.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an4_b.mp3",
+              "respuesta_texto": "The neighbor. Not us. The neighbor."
+            },
+            {
+              "texto": "Someone was there pretty quickly.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an4_c.mp3",
+              "respuesta_texto": "That's not what I asked you."
+            }
+          ]
+        },
+        {
+          "id": "a2an5",
+          "audio": "esc05_a2an5.mp3",
+          "texto": "I called him Sunday. He didn't pick up and I didn't call again.",
+          "opciones": [
+            {
+              "texto": "None of us called again. That one isn't yours alone.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an5_a.mp3",
+              "respuesta_texto": "It feels like it's mine alone."
+            },
+            {
+              "texto": "You called. That's more than I did.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an5_b.mp3",
+              "respuesta_texto": "Calling isn't the same as going."
+            },
+            {
+              "texto": "You couldn't have known.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an5_c.mp3",
+              "respuesta_texto": "Everybody's going to say that to me for a month."
+            }
+          ]
+        },
+        {
+          "id": "a2an6",
+          "audio": "esc05_a2an6.mp3",
+          "texto": "I'm going to have to call people. His ex-wife. His kids.",
+          "opciones": [
+            {
+              "texto": "I'll make those calls. Give me the list and sit here.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an6_a.mp3",
+              "respuesta_texto": "You'd do that? All of them?"
+            },
+            {
+              "texto": "We can do them together, later today.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an6_b.mp3",
+              "respuesta_texto": "Later today. Yes. Not now."
+            },
+            {
+              "texto": "You'll feel better if you keep busy.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an6_c.mp3",
+              "respuesta_texto": "Don't tell me what I'll feel."
+            }
+          ]
+        },
+        {
+          "id": "a2an7",
+          "audio": "esc05_a2an7.mp3",
+          "texto": "I don't want to be alone in this house tonight.",
+          "opciones": [
+            {
+              "texto": "You won't be. I'm staying, and I'll call work from here.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an7_a.mp3",
+              "respuesta_texto": "Stay. Just... stay."
+            },
+            {
+              "texto": "I'll figure out my work and come back tonight.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an7_b.mp3",
+              "respuesta_texto": "Tonight. Okay. Tonight."
+            },
+            {
+              "texto": "Maybe Carla can come over.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an7_c.mp3",
+              "respuesta_texto": "I asked you, not your sister."
+            }
+          ]
+        },
+        {
+          "id": "a2an8",
+          "audio": "esc05_a2an8.mp3",
+          "texto": "Thank you for coming here instead of calling me.",
+          "opciones": [
+            {
+              "texto": "Rosa told me not to call. She was right. Put the kettle on.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2an8_a.mp3",
+              "respuesta_texto": "Rosa. Oh, poor Rosa. She found him?"
+            },
+            {
+              "texto": "It wasn't something to say on the phone.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2an8_b.mp3",
+              "respuesta_texto": "No. It wasn't."
+            },
+            {
+              "texto": "I almost called, honestly.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2an8_c.mp3",
+              "respuesta_texto": "Don't tell me that part."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a2b",
+      "titulo": "She Already Heard",
+      "situacion": "En el camino tu prima subio algo a Facebook. Tu mama lo vio en el telefono a las cinco y media. Cuando llegas, ya lo sabe.",
+      "quien": "Mama",
+      "voz": "voz_femenina_04",
+      "nodos": [
+        {
+          "id": "a2bn1",
+          "audio": "esc05_a2bn1.mp3",
+          "texto": "I found out from a phone. A phone, with a candle emoji on it.",
+          "opciones": [
+            {
+              "texto": "I know. I was driving to tell you and I lost the race.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn1_a.mp3",
+              "respuesta_texto": "You were driving. Okay. That's something."
+            },
+            {
+              "texto": "I was coming to tell you in person.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn1_b.mp3",
+              "respuesta_texto": "Coming isn't telling."
+            },
+            {
+              "texto": "I didn't know she was going to post it.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn1_c.mp3",
+              "respuesta_texto": "Somebody should have known."
+            }
+          ]
+        },
+        {
+          "id": "a2bn2",
+          "audio": "esc05_a2bn2.mp3",
+          "texto": "Who knew before me? I want the order. Who knew first.",
+          "opciones": [
+            {
+              "texto": "Rosa, the neighbor, then me at three. Then I got in the car.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn2_a.mp3",
+              "respuesta_texto": "Three. So three hours, and a phone beat you."
+            },
+            {
+              "texto": "Rosa called me around three.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn2_b.mp3",
+              "respuesta_texto": "And between three and six?"
+            },
+            {
+              "texto": "Does that matter right now?",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn2_c.mp3",
+              "respuesta_texto": "It's the only thing I can hold onto right now."
+            }
+          ]
+        },
+        {
+          "id": "a2bn3",
+          "audio": "esc05_a2bn3.mp3",
+          "texto": "Twelve years older than him. I was supposed to go first.",
+          "opciones": [
+            {
+              "texto": "I know. Nobody gets to pick the order. Sit with me.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn3_a.mp3",
+              "respuesta_texto": "He was the baby. He was everybody's baby."
+            },
+            {
+              "texto": "That's not how it works, Mom.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn3_b.mp3",
+              "respuesta_texto": "I know how it works. I'm telling you how it feels."
+            },
+            {
+              "texto": "You can't think like that.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn3_c.mp3",
+              "respuesta_texto": "I'll think however I want today."
+            }
+          ]
+        },
+        {
+          "id": "a2bn4",
+          "audio": "esc05_a2bn4.mp3",
+          "texto": "Rosa won't answer me. Why won't my own sister answer me?",
+          "opciones": [
+            {
+              "texto": "She's still at his house. I'll get her on the phone for you now.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn4_a.mp3",
+              "respuesta_texto": "Now. Please, now."
+            },
+            {
+              "texto": "She's probably with the paramedics still.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn4_b.mp3",
+              "respuesta_texto": "Then she can hold the phone and say nothing. I just want her voice."
+            },
+            {
+              "texto": "Give her some space today.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn4_c.mp3",
+              "respuesta_texto": "Space. From me? I'm his sister too."
+            }
+          ]
+        },
+        {
+          "id": "a2bn5",
+          "audio": "esc05_a2bn5.mp3",
+          "texto": "The post said 'two days'. Is that true? Two days?",
+          "opciones": [
+            {
+              "texto": "They think so. I wasn't going to tell you that part today.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn5_a.mp3",
+              "respuesta_texto": "You were going to keep it from me."
+            },
+            {
+              "texto": "I don't know for sure yet.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn5_b.mp3",
+              "respuesta_texto": "You do. I can hear it."
+            },
+            {
+              "texto": "Don't read that stuff.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn5_c.mp3",
+              "respuesta_texto": "It's already read. It's in me now."
+            }
+          ]
+        },
+        {
+          "id": "a2bn6",
+          "audio": "esc05_a2bn6.mp3",
+          "texto": "I'm so angry and I don't know who it belongs to.",
+          "opciones": [
+            {
+              "texto": "Put it on me today. I can hold it until you want it back.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn6_a.mp3",
+              "respuesta_texto": "...That's a strange, kind thing to say."
+            },
+            {
+              "texto": "It's okay to be angry.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn6_b.mp3",
+              "respuesta_texto": "I don't need permission."
+            },
+            {
+              "texto": "Nobody did anything wrong, Mom.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn6_c.mp3",
+              "respuesta_texto": "Then why does it feel like this?"
+            }
+          ]
+        },
+        {
+          "id": "a2bn7",
+          "audio": "esc05_a2bn7.mp3",
+          "texto": "Don't let me see him. If there's a casket, I don't want it open.",
+          "opciones": [
+            {
+              "texto": "Closed. I'll tell them myself and nobody will ask you again.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn7_a.mp3",
+              "respuesta_texto": "Write it down so you don't forget."
+            },
+            {
+              "texto": "Okay. I'll let them know.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn7_b.mp3",
+              "respuesta_texto": "Make sure. People decide things for widows and sisters."
+            },
+            {
+              "texto": "You might change your mind later.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn7_c.mp3",
+              "respuesta_texto": "Then I'll change it. Today it's closed."
+            }
+          ]
+        },
+        {
+          "id": "a2bn8",
+          "audio": "esc05_a2bn8.mp3",
+          "texto": "Next time something like this happens, you call me. Even at three.",
+          "opciones": [
+            {
+              "texto": "I'll call you. Even at three, even if I'm driving. I promise.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a2bn8_a.mp3",
+              "respuesta_texto": "Good. Write that one down too."
+            },
+            {
+              "texto": "Rosa asked me not to call.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a2bn8_b.mp3",
+              "respuesta_texto": "Rosa isn't my son."
+            },
+            {
+              "texto": "Everyone says not to do it by phone.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a2bn8_c.mp3",
+              "respuesta_texto": "Everyone isn't the one sitting here alone at five-thirty."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a3a",
+      "titulo": "The Viewing",
+      "situacion": "Jueves, en la funeraria. Tu prima Mariela, la hija de Beto, lleva dos horas recibiendo gente y se sienta junto a ti.",
+      "quien": "Mariela",
+      "voz": "voz_femenina_06",
+      "nodos": [
+        {
+          "id": "a3an1",
+          "audio": "esc05_a3an1.mp3",
+          "texto": "I've said 'thank you for coming' ninety times. I can't feel my face.",
+          "opciones": [
+            {
+              "texto": "Then stop saying it. I'll stand at the door for an hour.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an1_a.mp3",
+              "respuesta_texto": "You'd do the door? Really?"
+            },
+            {
+              "texto": "You don't have to say it to me.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an1_b.mp3",
+              "respuesta_texto": "I almost said it anyway."
+            },
+            {
+              "texto": "It'll be over soon.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an1_c.mp3",
+              "respuesta_texto": "It's not going to be over, though."
+            }
+          ]
+        },
+        {
+          "id": "a3an2",
+          "audio": "esc05_a3an2.mp3",
+          "texto": "Everyone keeps telling me he's in a better place.",
+          "opciones": [
+            {
+              "texto": "I'm not going to say that. I'd rather he were in his kitchen.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an2_a.mp3",
+              "respuesta_texto": "His kitchen. God. Yes."
+            },
+            {
+              "texto": "People don't know what to say.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an2_b.mp3",
+              "respuesta_texto": "They could say nothing. Nothing's allowed."
+            },
+            {
+              "texto": "Well, he probably is.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an2_c.mp3",
+              "respuesta_texto": "Please not you too."
+            }
+          ]
+        },
+        {
+          "id": "a3an3",
+          "audio": "esc05_a3an3.mp3",
+          "texto": "I was mad at him when he died. We hadn't talked since August.",
+          "opciones": [
+            {
+              "texto": "Then you were his daughter. That's what that is. Not a crime.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an3_a.mp3",
+              "respuesta_texto": "I needed somebody to say it wasn't a crime."
+            },
+            {
+              "texto": "What happened in August?",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an3_b.mp3",
+              "respuesta_texto": "Money. It's always money with him. Was."
+            },
+            {
+              "texto": "You shouldn't have left it like that.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an3_c.mp3",
+              "respuesta_texto": "I know. You think I don't know?"
+            }
+          ]
+        },
+        {
+          "id": "a3an4",
+          "audio": "esc05_a3an4.mp3",
+          "texto": "Your mom hasn't looked at me once. Is she angry at me?",
+          "opciones": [
+            {
+              "texto": "She's not. She can't look at anyone with his face right now.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an4_a.mp3",
+              "respuesta_texto": "Oh. I have his face."
+            },
+            {
+              "texto": "I don't think it's about you.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an4_b.mp3",
+              "respuesta_texto": "It feels like it's about me."
+            },
+            {
+              "texto": "She's been strange with everybody.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an4_c.mp3",
+              "respuesta_texto": "That's not really an answer."
+            }
+          ]
+        },
+        {
+          "id": "a3an5",
+          "audio": "esc05_a3an5.mp3",
+          "texto": "Can you say something at the service? I can't get through it.",
+          "opciones": [
+            {
+              "texto": "I'll do it. Tell me one thing you want in it and I'll build around that.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an5_a.mp3",
+              "respuesta_texto": "Say he was funny. Nobody's said he was funny."
+            },
+            {
+              "texto": "Are you sure you want me and not your brother?",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an5_b.mp3",
+              "respuesta_texto": "My brother won't make it through the first line."
+            },
+            {
+              "texto": "I'm really not good at that kind of thing.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an5_c.mp3",
+              "respuesta_texto": "Neither am I. That's why I'm asking."
+            }
+          ]
+        },
+        {
+          "id": "a3an6",
+          "audio": "esc05_a3an6.mp3",
+          "texto": "What do I do about his house? I can't go in there.",
+          "opciones": [
+            {
+              "texto": "You don't go in yet. In a month I'll go with you, one room a day.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an6_a.mp3",
+              "respuesta_texto": "One room a day. Okay. That I can picture."
+            },
+            {
+              "texto": "We can deal with that later.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an6_b.mp3",
+              "respuesta_texto": "Later keeps getting closer."
+            },
+            {
+              "texto": "You should probably sell it fast.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an6_c.mp3",
+              "respuesta_texto": "He's in the next room. Please."
+            }
+          ]
+        },
+        {
+          "id": "a3an7",
+          "audio": "esc05_a3an7.mp3",
+          "texto": "Will you still come around? After all this is done?",
+          "opciones": [
+            {
+              "texto": "I'll come around. Not just for this. I'll be annoying about it.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an7_a.mp3",
+              "respuesta_texto": "Be annoying. Please be annoying."
+            },
+            {
+              "texto": "Of course I will.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an7_b.mp3",
+              "respuesta_texto": "People say that at funerals."
+            },
+            {
+              "texto": "You know how it is. Everybody's busy.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an7_c.mp3",
+              "respuesta_texto": "Right. That's what I figured."
+            }
+          ]
+        },
+        {
+          "id": "a3an8",
+          "audio": "esc05_a3an8.mp3",
+          "texto": "Thank you for telling my aunt in person. She told me you drove all night.",
+          "opciones": [
+            {
+              "texto": "She'd have done it for me. That's what that family is.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3an8_a.mp3",
+              "respuesta_texto": "It is. It still is, right?"
+            },
+            {
+              "texto": "It was the only way to do it.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3an8_b.mp3",
+              "respuesta_texto": "Not everybody thinks that."
+            },
+            {
+              "texto": "It wasn't a big deal.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3an8_c.mp3",
+              "respuesta_texto": "It was to her. Let it be a big deal."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    },
+    {
+      "id": "a3b",
+      "titulo": "My Sister's Version",
+      "situacion": "Tu hermana Carla te encuentra en el estacionamiento de la funeraria. No le avisaste nada en todo el dia de la noticia.",
+      "quien": "Carla",
+      "voz": "voz_femenina_07",
+      "nodos": [
+        {
+          "id": "a3bn1",
+          "audio": "esc05_a3bn1.mp3",
+          "texto": "You told Mom alone. At six in the morning. Without me.",
+          "opciones": [
+            {
+              "texto": "I did. Rosa said don't call, and I didn't think past driving.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn1_a.mp3",
+              "respuesta_texto": "You didn't think past driving. That's the most honest you've been."
+            },
+            {
+              "texto": "There wasn't time to organize anything.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn1_b.mp3",
+              "respuesta_texto": "There was a two hour drive. That's a lot of phone calls."
+            },
+            {
+              "texto": "Somebody had to do it.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn1_c.mp3",
+              "respuesta_texto": "Somebody. Meaning you get to be the good one."
+            }
+          ]
+        },
+        {
+          "id": "a3bn2",
+          "audio": "esc05_a3bn2.mp3",
+          "texto": "I found out from a Facebook post, like a neighbor.",
+          "opciones": [
+            {
+              "texto": "That's on me. You should have heard it from my voice.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn2_a.mp3",
+              "respuesta_texto": "Yes. I should have."
+            },
+            {
+              "texto": "Mom found out the same way, if it helps.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn2_b.mp3",
+              "respuesta_texto": "It doesn't help. It's worse."
+            },
+            {
+              "texto": "I was dealing with a lot that morning.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn2_c.mp3",
+              "respuesta_texto": "We all were. That's what a family is."
+            }
+          ]
+        },
+        {
+          "id": "a3bn3",
+          "audio": "esc05_a3bn3.mp3",
+          "texto": "You always do this. You handle it and then you tell us the headline.",
+          "opciones": [
+            {
+              "texto": "You're right, I do. I thought I was helping. I was deciding.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn3_a.mp3",
+              "respuesta_texto": "Deciding. That's the word. Thank you."
+            },
+            {
+              "texto": "I was trying to make it easier for everybody.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn3_b.mp3",
+              "respuesta_texto": "Easier for you to manage, you mean."
+            },
+            {
+              "texto": "Somebody has to make decisions.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn3_c.mp3",
+              "respuesta_texto": "And it's never a vote."
+            }
+          ]
+        },
+        {
+          "id": "a3bn4",
+          "audio": "esc05_a3bn4.mp3",
+          "texto": "Mom told me you're staying at the house. For how long?",
+          "opciones": [
+            {
+              "texto": "Until she tells me to go. And you should take some of the nights.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn4_a.mp3",
+              "respuesta_texto": "I'll take Thursdays and weekends. Put me on the list."
+            },
+            {
+              "texto": "As long as she needs me.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn4_b.mp3",
+              "respuesta_texto": "And where does that leave me, exactly?"
+            },
+            {
+              "texto": "However long it takes. I can handle it.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn4_c.mp3",
+              "respuesta_texto": "There it is again."
+            }
+          ]
+        },
+        {
+          "id": "a3bn5",
+          "audio": "esc05_a3bn5.mp3",
+          "texto": "I'm his niece too. I wanted to be there when she heard.",
+          "opciones": [
+            {
+              "texto": "I know. I took that from you and I can't give it back.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn5_a.mp3",
+              "respuesta_texto": "No. You can't. But saying it helps a little."
+            },
+            {
+              "texto": "You would have had to drive four hours.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn5_b.mp3",
+              "respuesta_texto": "I'd have driven ten."
+            },
+            {
+              "texto": "It wouldn't have changed anything.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn5_c.mp3",
+              "respuesta_texto": "It would have changed it for me."
+            }
+          ]
+        },
+        {
+          "id": "a3bn6",
+          "audio": "esc05_a3bn6.mp3",
+          "texto": "Are you even sad? You've been making calls all week like a secretary.",
+          "opciones": [
+            {
+              "texto": "I haven't gotten to sad yet. I'm scared of what happens when I do.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn6_a.mp3",
+              "respuesta_texto": "...Okay. That I understand."
+            },
+            {
+              "texto": "I'm sad. I just don't do it in front of people.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn6_b.mp3",
+              "respuesta_texto": "I'm not people."
+            },
+            {
+              "texto": "Of course I'm sad. What kind of question is that?",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn6_c.mp3",
+              "respuesta_texto": "A real one. You haven't stopped moving since Tuesday."
+            }
+          ]
+        },
+        {
+          "id": "a3bn7",
+          "audio": "esc05_a3bn7.mp3",
+          "texto": "Mariela asked you to speak. Not me. You see how that looks?",
+          "opciones": [
+            {
+              "texto": "Then speak with me. Two minutes each. I'll tell her tonight.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn7_a.mp3",
+              "respuesta_texto": "Both of us. Yeah. Okay."
+            },
+            {
+              "texto": "She asked me because I was there.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn7_b.mp3",
+              "respuesta_texto": "Exactly. Because you were there."
+            },
+            {
+              "texto": "I didn't ask for it.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn7_c.mp3",
+              "respuesta_texto": "You never ask. You just end up holding it."
+            }
+          ]
+        },
+        {
+          "id": "a3bn8",
+          "audio": "esc05_a3bn8.mp3",
+          "texto": "Next time, call me first. Before Mom, before anybody. Promise me.",
+          "opciones": [
+            {
+              "texto": "Before Mom, before anybody. I promise. Put it in my phone yourself.",
+              "puntos": 2,
+              "respuesta_audio": "esc05_a3bn8_a.mp3",
+              "respuesta_texto": "Give me the phone. I'm making myself the first name."
+            },
+            {
+              "texto": "I'll call you first next time.",
+              "puntos": 0,
+              "respuesta_audio": "esc05_a3bn8_b.mp3",
+              "respuesta_texto": "Say it like you'll remember it at three a.m."
+            },
+            {
+              "texto": "I'll do my best.",
+              "puntos": -2,
+              "respuesta_audio": "esc05_a3bn8_c.mp3",
+              "respuesta_texto": "That's what you said about Dad's surgery."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    }
+  ],
+  "finales": [
+    {
+      "cual": "bueno",
+      "min": 25,
+      "audio": "esc05_fin_bueno.mp3",
+      "texto": "I spoke at the service and I said he was funny, and the room laughed once, and Mariela grabbed my hand. My mother slept at my sister's that week. We take turns now. We didn't used to take turns.",
+      "aprendizaje": "Dar una mala noticia tiene forma: sentarse, decir el nombre, no adornar el como. En ingles practicaste el pesame y el consuelo real, no las frases hechas."
+    },
+    {
+      "cual": "triste",
+      "min": 6,
+      "audio": "esc05_fin_triste.mp3",
+      "texto": "Everybody got through it. Nobody said the wrong thing out loud. We don't talk about the two days, and we don't talk about the morning she found out from a phone.",
+      "aprendizaje": "Lo que no se dice no desaparece, se guarda. Evitar la conversacion deja la familia intacta y distante."
+    },
+    {
+      "cual": "malo",
+      "min": -40,
+      "audio": "esc05_fin_malo.mp3",
+      "texto": "My sister didn't speak at the service and she didn't speak to me for eight months. My mother still brings it up, gently, in the way that means she hasn't let it go.",
+      "aprendizaje": "Hacerse cargo solo no es lo mismo que cuidar a la familia. En ingles practicaste minimizar y defenderse, y lo que cuestan."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ import { anuncioDeError, duracionCorreccion, inicioDeCorreccion, type TiemposMal
 import * as audio from '@/services/audio';
 import { marcasDe } from '@/services/marcas';
 import {
+  acento,
   color,
   escalon,
   font,
@@ -364,7 +365,7 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   tachaCaja: { position: 'absolute', height: 2 },
-  tacha: { flex: 1, backgroundColor: color.text, transformOrigin: 'left' },
+  tacha: { flex: 1, backgroundColor: acento.terracota, transformOrigin: 'left' },
   ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textMuted, letterSpacing: 0.3 },
   otraVez: { alignItems: 'flex-start', marginTop: space.sm },
 });

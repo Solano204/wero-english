@@ -175,5 +175,5 @@ const styles = StyleSheet.create({
     borderRadius: HALO / 2,
     backgroundColor: color.accentSoft,
   },
-  punto: { width: PUNTO, height: PUNTO, borderRadius: PUNTO / 2, backgroundColor: color.accent100 },
+  punto: { width: PUNTO, height: PUNTO, borderRadius: PUNTO / 2, backgroundColor: color.primario },
 });

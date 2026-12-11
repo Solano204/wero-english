@@ -10,8 +10,8 @@ export type RootStackParams = {
   Onboarding: undefined;
   Main: NavigatorScreenParams<MainTabParams> | undefined;
 
-  /** `modo: 'nuevas'`: la sesión extra de «Aprender frases nuevas» (solo nuevas). */
-  Study: { packId?: string; modo?: 'nuevas' } | undefined;
+  /** `modo: 'nuevas'`: solo nuevas; `'rutina'`: rutina diaria de 10 frases. */
+  Study: { packId?: string; modo?: 'nuevas' | 'rutina' } | undefined;
 
   Detail: { entryId: number };
   PackDetail: { packId: string };
@@ -56,6 +56,10 @@ export type RootStackParams = {
   Downloads: undefined;
   Settings: undefined;
   MiPerfil: undefined;
+  AventuraMapa: undefined;
+  Aventura: { escenarioId?: string } | undefined;
+  PerfilRacha: undefined;
+  Logros: undefined;
   /** Un texto legal empaquetado; también existe fuera de la sesión (entrada y onboarding). */
   LegalDoc: { doc: DocLegal };
   /** Confirmación de «Borrar cuenta y datos» (`cuenta`) o «Borrar todos mis datos» (`datos`). */
@@ -69,10 +73,42 @@ export type RootStackParams = {
   ProbarVoz: undefined;
 };
 
+export type ExploreStackParams = {
+  ExploreRoot: undefined;
+};
+
+export type PracticeStackParams = {
+  PracticeRoot: undefined;
+  Niveles: { juego: JuegoId };
+  Pronunciation: { fonemaId?: string } | undefined;
+  Contractions: undefined;
+  Errors: undefined;
+  Lecturas: undefined;
+  Gramatica: undefined;
+  GramaticaTema: { temaId: string };
+  Phrasal: undefined;
+  PhrasalVerbo: { verbo: string; origen?: { x: number; y: number; width: number; height: number } | null };
+  Stuck: undefined;
+  Deck: undefined;
+};
+
+export type SpeakStackParams = {
+  SpeakRoot: undefined;
+};
+
+export type ProgressStackParams = {
+  ProgressRoot: undefined;
+  Settings: undefined;
+  Niveles: { juego: JuegoId };
+  Stuck: undefined;
+  Deck: undefined;
+};
+
 export type MainTabParams = {
-  Explore: undefined;
-  Practice: undefined;
-  Progress: undefined;
+  Explore: NavigatorScreenParams<ExploreStackParams> | undefined;
+  Practice: NavigatorScreenParams<PracticeStackParams> | undefined;
+  Speak: NavigatorScreenParams<SpeakStackParams> | undefined;
+  Progress: NavigatorScreenParams<ProgressStackParams> | undefined;
 };
 
 /** El destino que abre cada notificación, según el campo abre_en. */

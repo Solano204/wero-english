@@ -1,0 +1,70 @@
+export type ActoId = 'a1' | 'a2a' | 'a2b' | 'a3a' | 'a3b';
+
+export type FinalCual = 'bueno' | 'triste' | 'malo';
+
+export type EstadoEscenario = 'sin_empezar' | 'en_curso' | 'terminado';
+
+export interface EscenarioOpcion {
+  texto: string;
+  puntos: 2 | 0 | -2;
+  respuesta_audio: string;
+  respuesta_texto: string;
+}
+
+export interface EscenarioNodo {
+  id: string;
+  audio: string;
+  texto: string;
+  opciones: EscenarioOpcion[];
+}
+
+export interface EscenarioSiguiente {
+  umbral: number;
+  si_mayor: ActoId;
+  si_menor: ActoId;
+}
+
+export interface EscenarioActo {
+  id: ActoId;
+  titulo: string;
+  situacion: string;
+  quien: string;
+  voz: string;
+  nodos: EscenarioNodo[];
+  siguiente: EscenarioSiguiente | null;
+}
+
+export interface EscenarioFinal {
+  cual: FinalCual;
+  min: number;
+  audio: string;
+  texto: string;
+  aprendizaje: string;
+}
+
+export interface EscenarioPersonaje {
+  nombre: string;
+  voz: string;
+}
+
+export interface EscenarioHistoria {
+  id: string;
+  titulo: string;
+  nivel: string;
+  tema: string;
+  gancho: string;
+  personaje: EscenarioPersonaje;
+  actos: EscenarioActo[];
+  finales: EscenarioFinal[];
+}
+
+export interface AvanceEscenario {
+  escenarioId: string;
+  estado: EstadoEscenario;
+  actoId: ActoId;
+  nodoIdx: number;
+  puntos: number;
+  pasosHechos: number;
+  finalCual: FinalCual | null;
+  actualizadoEn: number;
+}

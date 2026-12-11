@@ -27,6 +27,8 @@ interface Props {
   /** Cuántas barras tiene el medidor (el nivel más alto que trae algún tema). */
   niveles: number;
   cerrado: boolean;
+  /** Tiene nota propia: un marcador chico junto al título. */
+  conNota: boolean;
   primero: boolean;
   /** Posición en el bloque y avance de su despliegue: entra con `escalon(indice)` desde 8 dp más abajo. */
   indice: number;
@@ -40,7 +42,7 @@ interface Props {
  * anuncio lo abre, el candado gira y se desvanece, «Anuncio» se apaga y el título toma su color: el renglón queda como
  * los demás. La animación espera a que termine la transición de volver a la lista, para que se vea.
  */
-export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, primero, indice, avance, onPress }: Props) {
+export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, conNota, primero, indice, avance, onPress }: Props) {
   const reducido = useMovimientoReducido();
   const retraso = escalon(indice);
   // Un tema que nunca estuvo cerrado no reserva el hueco del candado.
@@ -81,14 +83,17 @@ export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, p
 
   const etiqueta = `${tema.titulo}. ${tema.gancho}. Nivel ${tema.nivel} de ${niveles}.${
     cerrado ? ' Se abre con un anuncio.' : ''
-  }`;
+  }${conNota ? ' Tiene tu nota.' : ''}`;
 
   return (
     <Animated.View style={entrada}>
       <Presionable onPress={() => onPress(tema)} accessibilityRole="button" accessibilityLabel={etiqueta} style={styles.fila}>
         {primero ? null : <View style={styles.separador} />}
         <View style={styles.texto}>
-          <Animated.Text style={[styles.titulo, estiloTitulo]}>{tema.titulo}</Animated.Text>
+          <View style={styles.tituloFila}>
+            <Animated.Text style={[styles.titulo, estiloTitulo]}>{tema.titulo}</Animated.Text>
+            {conNota ? <Icon name="bookmark" size="sm" color={color.textFaint} /> : null}
+          </View>
           <Text style={styles.gancho} numberOfLines={2}>
             {tema.gancho}
           </Text>
@@ -118,6 +123,7 @@ function mismasProps(a: Props, b: Props): boolean {
     a.tema === b.tema &&
     a.niveles === b.niveles &&
     a.cerrado === b.cerrado &&
+    a.conNota === b.conNota &&
     a.primero === b.primero &&
     a.indice === b.indice &&
     a.onPress === b.onPress &&
@@ -137,7 +143,8 @@ const styles = StyleSheet.create({
   },
   separador: { position: 'absolute', top: 0, left: space.lg, right: 0, height: 1, backgroundColor: color.border },
   texto: { flex: 1, gap: space.xs },
-  titulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md },
+  tituloFila: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  titulo: { flexShrink: 1, fontFamily: font.family.bodyStrong, fontSize: font.size.md },
   gancho: {
     fontFamily: font.family.body,
     fontSize: font.size.sm,

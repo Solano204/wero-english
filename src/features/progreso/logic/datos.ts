@@ -156,7 +156,7 @@ export function textoMundo(f: ProgresoMundo): string {
 
 /* ── Por juego ───────────────────────────────────────────────────────── */
 
-export const JUEGOS_PROGRESO = ['colmena', 'pares', 'caida', 'cazala'] as const;
+export const JUEGOS_PROGRESO = ['colmena', 'pares', 'caida', 'cazala', 'dulces', 'pares_minimos'] as const;
 export type JuegoProgreso = (typeof JUEGOS_PROGRESO)[number];
 
 export type ResumenJuego =
@@ -166,14 +166,14 @@ export type ResumenJuego =
 
 /**
  * Colmena, Pares, Caída y Dulces tienen niveles: se muestra el más alto desbloqueado y las
- * estrellas. Cázala no los tiene: solo su dato real (partidas y mejor). Sin partidas, «Sin jugar».
+ * estrellas. Cázala y Di la palabra no los tienen: solo su dato real (partidas y mejor). Sin partidas, «Sin jugar».
  */
 export function resumenJuego(
   id: JuegoProgreso,
   niveles: Record<string, Niveles>,
   records: Record<string, { partidas: number; mejor: number }>
 ): ResumenJuego {
-  if (id === 'cazala') {
+  if (id === 'cazala' || id === 'pares_minimos') {
     const r = records[id];
     return r && r.partidas > 0 ? { tipo: 'partidas', partidas: r.partidas, mejor: r.mejor } : { tipo: 'sinJugar' };
   }

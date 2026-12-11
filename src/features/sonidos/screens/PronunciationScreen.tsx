@@ -71,7 +71,9 @@ export function PronunciationScreen() {
         <EmptyState
           icon="warning"
           title="Falta el contenido"
-          body="Pega fonemas.json en assets/data y recarga la app."
+          body="Esta sección requiere la descarga del paquete de contenido."
+          actionLabel="Descargar ahora"
+          onAction={() => nav.navigate('Downloads')}
         />
       </Screen>
     );

@@ -1,0 +1,1098 @@
+{
+  "id": "esc_15",
+  "titulo": "The Funeral",
+  "nivel": "avanzado",
+  "tema": "dar el pesame, reconciliar o no, hablar con quien te traiciono",
+  "gancho": "Murio tu mejor amigo de la infancia. En el velorio esta el otro amigo, el que no ves desde hace diez anos por lo que te hizo.",
+  "personaje": {
+    "nombre": "Dona Chelo",
+    "voz": "voz_femenina_21"
+  },
+  "actos": [
+    {
+      "id": "a1",
+      "titulo": "Giving Condolences",
+      "situacion": "Funeraria, siete de la noche. Dona Chelo, la mama de tu amigo Tavo, esta en la primera fila. Te ve llegar y se levanta.",
+      "quien": "Dona Chelo",
+      "voz": "voz_femenina_21",
+      "nodos": [
+        {
+          "id": "a1n1",
+          "audio": "esc15_a1n1.mp3",
+          "texto": "You came. Mijo, you came. Come here, let me look at you.",
+          "opciones": [
+            {
+              "texto": "I'm so sorry, Dona Chelo. He was my best friend for thirty years.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n1_a.mp3",
+              "respuesta_texto": "Thirty years. You two broke my kitchen window twice."
+            },
+            {
+              "texto": "Dona Chelo. I'm so sorry.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n1_b.mp3",
+              "respuesta_texto": "Thank you for being here. Sit with me a minute."
+            },
+            {
+              "texto": "I don't know what to say.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n1_c.mp3",
+              "respuesta_texto": "Nobody does. Say his name, that's all I want."
+            }
+          ]
+        },
+        {
+          "id": "a1n2",
+          "audio": "esc15_a1n2.mp3",
+          "texto": "Tell me something about him I don't know. Everybody's telling me things I know.",
+          "opciones": [
+            {
+              "texto": "He kept a photo of your kitchen on his phone. He showed me in October.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n2_a.mp3",
+              "respuesta_texto": "My kitchen? That ugly kitchen? ...Oh, mijo."
+            },
+            {
+              "texto": "He talked about you constantly. Every time.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n2_b.mp3",
+              "respuesta_texto": "That I knew. Tell me a story instead."
+            },
+            {
+              "texto": "I can't think of anything right now.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n2_c.mp3",
+              "respuesta_texto": "Then sit with me and think. I have all night."
+            }
+          ]
+        },
+        {
+          "id": "a1n3",
+          "audio": "esc15_a1n3.mp3",
+          "texto": "Were you with him at the end? Nobody will tell me who was there.",
+          "opciones": [
+            {
+              "texto": "I wasn't. I saw him three weeks ago and we talked for two hours.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n3_a.mp3",
+              "respuesta_texto": "Three weeks. What did you talk about? Tell me all of it."
+            },
+            {
+              "texto": "I wasn't there. I'm sorry.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n3_b.mp3",
+              "respuesta_texto": "When was the last time you saw him?"
+            },
+            {
+              "texto": "I thought you'd know that better than me.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n3_c.mp3",
+              "respuesta_texto": "I'm asking because nobody will say it to my face."
+            }
+          ]
+        },
+        {
+          "id": "a1n4",
+          "audio": "esc15_a1n4.mp3",
+          "texto": "I need to ask you for something and you can say no.",
+          "opciones": [
+            {
+              "texto": "Ask me. I'll say yes if I can and I'll tell you straight if I can't.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n4_a.mp3",
+              "respuesta_texto": "Speak tomorrow. At the church. Five minutes, nothing fancy."
+            },
+            {
+              "texto": "Of course. What do you need?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n4_b.mp3",
+              "respuesta_texto": "Would you say something tomorrow? His brother can't do it."
+            },
+            {
+              "texto": "Anything at all, just name it.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n4_c.mp3",
+              "respuesta_texto": "Don't say anything. People say anything and then they're busy."
+            }
+          ]
+        },
+        {
+          "id": "a1n5",
+          "audio": "esc15_a1n5.mp3",
+          "texto": "Nacho is here. He's been in the back since five o'clock.",
+          "opciones": [
+            {
+              "texto": "I saw him. Today isn't about him and me. I'll be fine.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n5_a.mp3",
+              "respuesta_texto": "Today isn't. Tomorrow might be. He asked about you."
+            },
+            {
+              "texto": "I know. I saw his car.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n5_b.mp3",
+              "respuesta_texto": "Are you going to be alright with that?"
+            },
+            {
+              "texto": "Then I'll stay on this side of the room.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n5_c.mp3",
+              "respuesta_texto": "You'll both do that. For my son's funeral."
+            }
+          ]
+        },
+        {
+          "id": "a1n6",
+          "audio": "esc15_a1n6.mp3",
+          "texto": "Tavo tried to get you two in the same room for ten years. You know that?",
+          "opciones": [
+            {
+              "texto": "He tried with me four times. The last time was October, three weeks ago.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n6_a.mp3",
+              "respuesta_texto": "October. So the last thing he asked you for was that."
+            },
+            {
+              "texto": "He mentioned it a few times, yes.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n6_b.mp3",
+              "respuesta_texto": "A few times. He talked to me about it every year."
+            },
+            {
+              "texto": "Tavo didn't understand what happened.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n6_c.mp3",
+              "respuesta_texto": "He understood. He just thought ten years was enough."
+            }
+          ]
+        },
+        {
+          "id": "a1n7",
+          "audio": "esc15_a1n7.mp3",
+          "texto": "I'm not going to tell you what to do. I'm seventy-eight and I'm tired.",
+          "opciones": [
+            {
+              "texto": "You don't have to. I'll talk to him before I leave tonight.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n7_a.mp3",
+              "respuesta_texto": "Tonight. Okay. I'll stop worrying about one thing, then."
+            },
+            {
+              "texto": "I appreciate that. I'll figure it out.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n7_b.mp3",
+              "respuesta_texto": "Figure it out before tomorrow. For me, not for him."
+            },
+            {
+              "texto": "Good. Because I'm not going to do it.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n7_c.mp3",
+              "respuesta_texto": "Alright, mijo. Alright."
+            }
+          ]
+        },
+        {
+          "id": "a1n8",
+          "audio": "esc15_a1n8.mp3",
+          "texto": "Sit with me until the priest comes. Just sit, you don't have to talk.",
+          "opciones": [
+            {
+              "texto": "I'll sit as long as you want. And I'll be here early tomorrow.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a1n8_a.mp3",
+              "respuesta_texto": "Early. Good. Hold my hand, it's cold in here."
+            },
+            {
+              "texto": "I'll sit with you.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a1n8_b.mp3",
+              "respuesta_texto": "Thank you. Don't let anybody else talk to me for a while."
+            },
+            {
+              "texto": "I should probably go greet people.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a1n8_c.mp3",
+              "respuesta_texto": "Everybody has somewhere to be tonight."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a2a",
+        "si_menor": "a2b"
+      }
+    },
+    {
+      "id": "a2a",
+      "titulo": "The Parking Lot",
+      "situacion": "Diez y media de la noche. Sales y Nacho esta junto a tu carro. Diez anos sin hablar. El habla primero.",
+      "quien": "Nacho",
+      "voz": "voz_masculina_12",
+      "nodos": [
+        {
+          "id": "a2an1",
+          "audio": "esc15_a2an1.mp3",
+          "texto": "I waited by your car. I figured you'd walk past me inside.",
+          "opciones": [
+            {
+              "texto": "I was going to. Dona Chelo asked me not to, so here I am.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an1_a.mp3",
+              "respuesta_texto": "She asked me too. She's been working on this all week."
+            },
+            {
+              "texto": "I wasn't sure what to do in there.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an1_b.mp3",
+              "respuesta_texto": "Neither was I. I sat in the back for five hours."
+            },
+            {
+              "texto": "You figured right.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an1_c.mp3",
+              "respuesta_texto": "Okay. Well. I'm standing here anyway."
+            }
+          ]
+        },
+        {
+          "id": "a2an2",
+          "audio": "esc15_a2an2.mp3",
+          "texto": "I'm not going to pretend tonight makes it okay. It doesn't.",
+          "opciones": [
+            {
+              "texto": "Good. Don't. Say what you came to say and I'll listen all the way through.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an2_a.mp3",
+              "respuesta_texto": "I took money from you and I let you think it was the bank's mistake for a year."
+            },
+            {
+              "texto": "Then what are we doing?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an2_b.mp3",
+              "respuesta_texto": "I want to say the thing I never said. That's all."
+            },
+            {
+              "texto": "Nothing makes it okay.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an2_c.mp3",
+              "respuesta_texto": "I know. I'm trying to say a sentence anyway."
+            }
+          ]
+        },
+        {
+          "id": "a2an3",
+          "audio": "esc15_a2an3.mp3",
+          "texto": "Eleven thousand dollars. I've never said the number out loud to you.",
+          "opciones": [
+            {
+              "texto": "Eleven thousand. In 2016. Say what you did with it, since we're here.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an3_a.mp3",
+              "respuesta_texto": "Rent, for eight months, and I never told my wife where it came from."
+            },
+            {
+              "texto": "I know the number.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an3_b.mp3",
+              "respuesta_texto": "I've never said it to your face. That's different."
+            },
+            {
+              "texto": "You remember the number. Congratulations.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an3_c.mp3",
+              "respuesta_texto": "I've remembered it every month for ten years."
+            }
+          ]
+        },
+        {
+          "id": "a2an4",
+          "audio": "esc15_a2an4.mp3",
+          "texto": "Tavo called me in October too. Same week he called you.",
+          "opciones": [
+            {
+              "texto": "What did he ask you for?",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an4_a.mp3",
+              "respuesta_texto": "To call you. He said 'he'll answer, I already asked him'."
+            },
+            {
+              "texto": "He called us both?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an4_b.mp3",
+              "respuesta_texto": "Same week. He was setting something up and he didn't tell us."
+            },
+            {
+              "texto": "He shouldn't have been working on this.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an4_c.mp3",
+              "respuesta_texto": "He was dying, man. He got to pick what he worked on."
+            }
+          ]
+        },
+        {
+          "id": "a2an5",
+          "audio": "esc15_a2an5.mp3",
+          "texto": "I didn't call. I had the phone in my hand and I didn't call.",
+          "opciones": [
+            {
+              "texto": "Neither did I. He asked me and I said I'd think about it and then he died.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an5_a.mp3",
+              "respuesta_texto": "...So we both did that. Okay. That's its own thing to carry."
+            },
+            {
+              "texto": "Why not?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an5_b.mp3",
+              "respuesta_texto": "Because then I'd have to hear what you sounded like."
+            },
+            {
+              "texto": "At least you had the chance.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an5_c.mp3",
+              "respuesta_texto": "You had the same call, the same week."
+            }
+          ]
+        },
+        {
+          "id": "a2an6",
+          "audio": "esc15_a2an6.mp3",
+          "texto": "Can I pay you back? Not all at once. But can I start?",
+          "opciones": [
+            {
+              "texto": "You can start. And this isn't the thing that fixes it, and I still want you to start.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an6_a.mp3",
+              "respuesta_texto": "Not the thing that fixes it. Yeah. I needed somebody to say that part."
+            },
+            {
+              "texto": "What would that look like?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an6_b.mp3",
+              "respuesta_texto": "Two hundred a month. That's what I can actually do, not what sounds good."
+            },
+            {
+              "texto": "I don't want your money.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an6_c.mp3",
+              "respuesta_texto": "Then what do I do with ten years of it?"
+            }
+          ]
+        },
+        {
+          "id": "a2an7",
+          "audio": "esc15_a2an7.mp3",
+          "texto": "Do you want to hear why I did it? Or does that make it worse?",
+          "opciones": [
+            {
+              "texto": "Tell me. But not as a reason. Just as the thing that happened.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an7_a.mp3",
+              "respuesta_texto": "I was four months from losing the house and I was too proud to ask you."
+            },
+            {
+              "texto": "Tell me.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an7_b.mp3",
+              "respuesta_texto": "I was about to lose the house. That's not an excuse, it's just the fact."
+            },
+            {
+              "texto": "There's no reason that works.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an7_c.mp3",
+              "respuesta_texto": "Okay. Then I'll keep it."
+            }
+          ]
+        },
+        {
+          "id": "a2an8",
+          "audio": "esc15_a2an8.mp3",
+          "texto": "I'm sitting on the left tomorrow. You can sit wherever you want.",
+          "opciones": [
+            {
+              "texto": "Sit next to me. Dona Chelo asked me to speak and I don't want to walk up alone.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2an8_a.mp3",
+              "respuesta_texto": "...You want me next to you? Tomorrow?"
+            },
+            {
+              "texto": "I'll see where there's room.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2an8_b.mp3",
+              "respuesta_texto": "I'll leave a space. Use it or don't."
+            },
+            {
+              "texto": "Then I'll sit on the right.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2an8_c.mp3",
+              "respuesta_texto": "Alright. I'll see you there."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a2b",
+      "titulo": "He Follows Me Out",
+      "situacion": "Lo esquivaste toda la noche. Te sigue al estacionamiento y te habla desde cuatro metros, sin acercarse.",
+      "quien": "Nacho",
+      "voz": "voz_masculina_12",
+      "nodos": [
+        {
+          "id": "a2bn1",
+          "audio": "esc15_a2bn1.mp3",
+          "texto": "You walked past me three times. I counted.",
+          "opciones": [
+            {
+              "texto": "I did. I didn't know how to do it in there, and that's on me.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn1_a.mp3",
+              "respuesta_texto": "Okay. That's more than I thought I'd get."
+            },
+            {
+              "texto": "It's a funeral. I wasn't thinking about you.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn1_b.mp3",
+              "respuesta_texto": "You walked a long way around to not think about me."
+            },
+            {
+              "texto": "I don't have anything to say to you.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn1_c.mp3",
+              "respuesta_texto": "Then I'll say mine from here and leave."
+            }
+          ]
+        },
+        {
+          "id": "a2bn2",
+          "audio": "esc15_a2bn2.mp3",
+          "texto": "Tavo asked me to call you in October. I'm guessing he asked you too.",
+          "opciones": [
+            {
+              "texto": "He did. And I said I'd think about it, which was a no with better manners.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn2_a.mp3",
+              "respuesta_texto": "A no with better manners. Yeah. Mine was the same."
+            },
+            {
+              "texto": "He did ask me.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn2_b.mp3",
+              "respuesta_texto": "Did you say yes?"
+            },
+            {
+              "texto": "What Tavo asked me is between him and me.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn2_c.mp3",
+              "respuesta_texto": "He's in there, so it's not between anybody anymore."
+            }
+          ]
+        },
+        {
+          "id": "a2bn3",
+          "audio": "esc15_a2bn3.mp3",
+          "texto": "Ten years. Was it worth ten years, what I did?",
+          "opciones": [
+            {
+              "texto": "It was worth something. I don't know if it was worth ten, and I can't get them back.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn3_a.mp3",
+              "respuesta_texto": "Neither of us can. That's the part I came to say."
+            },
+            {
+              "texto": "You tell me. You're the one who did it.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn3_b.mp3",
+              "respuesta_texto": "I think it was worth about two. The other eight were pride."
+            },
+            {
+              "texto": "Yes. Every one of them.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn3_c.mp3",
+              "respuesta_texto": "Okay. Then I'll stop asking."
+            }
+          ]
+        },
+        {
+          "id": "a2bn4",
+          "audio": "esc15_a2bn4.mp3",
+          "texto": "I'm going to say the apology. You don't have to take it.",
+          "opciones": [
+            {
+              "texto": "Say it. I'm not going to promise what I do with it.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn4_a.mp3",
+              "respuesta_texto": "I stole from my best friend and I let him think he'd made a mistake. I'm sorry."
+            },
+            {
+              "texto": "Go ahead.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn4_b.mp3",
+              "respuesta_texto": "I took eleven thousand dollars from you and I lied about it for a year. I'm sorry."
+            },
+            {
+              "texto": "Don't. Not tonight, not here.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn4_c.mp3",
+              "respuesta_texto": "Then there isn't going to be a place for it, ever."
+            }
+          ]
+        },
+        {
+          "id": "a2bn5",
+          "audio": "esc15_a2bn5.mp3",
+          "texto": "Dona Chelo asked me if we'd talked. I told her no.",
+          "opciones": [
+            {
+              "texto": "We're talking now. I'll tell her that myself tomorrow.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn5_a.mp3",
+              "respuesta_texto": "Tomorrow. Okay. She'll sleep better."
+            },
+            {
+              "texto": "What did she say?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn5_b.mp3",
+              "respuesta_texto": "She said 'my son had two sons and they hate each other'."
+            },
+            {
+              "texto": "Then that's the truth.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn5_c.mp3",
+              "respuesta_texto": "Yeah. She cried about it in a funeral home."
+            }
+          ]
+        },
+        {
+          "id": "a2bn6",
+          "audio": "esc15_a2bn6.mp3",
+          "texto": "Are you speaking tomorrow? She said she was going to ask you.",
+          "opciones": [
+            {
+              "texto": "I am. Five minutes at the church.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn6_a.mp3",
+              "respuesta_texto": "Then I'll be there. I'll sit in the back like tonight."
+            },
+            {
+              "texto": "She asked me, yes.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn6_b.mp3",
+              "respuesta_texto": "Say something about the window. The kitchen window."
+            },
+            {
+              "texto": "I don't know yet.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn6_c.mp3",
+              "respuesta_texto": "Say yes. For her, not for him."
+            }
+          ]
+        },
+        {
+          "id": "a2bn7",
+          "audio": "esc15_a2bn7.mp3",
+          "texto": "Will you ever talk to me again? One word is fine.",
+          "opciones": [
+            {
+              "texto": "Not yet. Not never. Ask me again in six months and I'll give you a real answer.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn7_a.mp3",
+              "respuesta_texto": "Six months. I'll put it in the calendar. I'm serious, I will."
+            },
+            {
+              "texto": "I don't know.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn7_b.mp3",
+              "respuesta_texto": "That's better than what I drove here expecting."
+            },
+            {
+              "texto": "No.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn7_c.mp3",
+              "respuesta_texto": "Okay. Then goodnight, and I'm still sorry."
+            }
+          ]
+        },
+        {
+          "id": "a2bn8",
+          "audio": "esc15_a2bn8.mp3",
+          "texto": "I'm going. Drive safe. That's all, I'm going.",
+          "opciones": [
+            {
+              "texto": "Nacho. Thank you for standing by my car for two hours. That counted.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a2bn8_a.mp3",
+              "respuesta_texto": "...Okay. Okay. Goodnight."
+            },
+            {
+              "texto": "Yeah. You too.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a2bn8_b.mp3",
+              "respuesta_texto": "Alright. Goodnight."
+            },
+            {
+              "texto": "Goodnight.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a2bn8_c.mp3",
+              "respuesta_texto": "Goodnight."
+            }
+          ]
+        }
+      ],
+      "siguiente": {
+        "umbral": 5,
+        "si_mayor": "a3a",
+        "si_menor": "a3b"
+      }
+    },
+    {
+      "id": "a3a",
+      "titulo": "The Church",
+      "situacion": "Manana siguiente. Acabas de hablar cinco minutos frente a la iglesia. Afuera, en los escalones, Dona Chelo te espera.",
+      "quien": "Dona Chelo",
+      "voz": "voz_femenina_21",
+      "nodos": [
+        {
+          "id": "a3an1",
+          "audio": "esc15_a3an1.mp3",
+          "texto": "You said the window. In front of everybody, you said the window.",
+          "opciones": [
+            {
+              "texto": "Twice. He broke it twice and you never told our parents either time.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an1_a.mp3",
+              "respuesta_texto": "I never told. Thirty years and I never told."
+            },
+            {
+              "texto": "I thought you'd want that one.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an1_b.mp3",
+              "respuesta_texto": "I didn't know I wanted it until you said it."
+            },
+            {
+              "texto": "I hope that was okay.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an1_c.mp3",
+              "respuesta_texto": "Don't ask me if it was okay. Let it be yours."
+            }
+          ]
+        },
+        {
+          "id": "a3an2",
+          "audio": "esc15_a3an2.mp3",
+          "texto": "Nacho was sitting next to you. I saw it from the front.",
+          "opciones": [
+            {
+              "texto": "He was. We talked in the parking lot last night, the whole thing.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an2_a.mp3",
+              "respuesta_texto": "The whole thing. Did he say the number?"
+            },
+            {
+              "texto": "We talked last night.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an2_b.mp3",
+              "respuesta_texto": "And? I'm old, don't make me ask twice."
+            },
+            {
+              "texto": "There was a space and he took it.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an2_c.mp3",
+              "respuesta_texto": "You left the space, mijo. Take the credit."
+            }
+          ]
+        },
+        {
+          "id": "a3an3",
+          "audio": "esc15_a3an3.mp3",
+          "texto": "Is it fixed? Between you two. I want to know before I go home.",
+          "opciones": [
+            {
+              "texto": "It's not fixed. It's started. He's paying me two hundred a month and we'll see.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an3_a.mp3",
+              "respuesta_texto": "Started is enough. Started is what I was praying for."
+            },
+            {
+              "texto": "It's better than it was yesterday.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an3_b.mp3",
+              "respuesta_texto": "Better how? Give an old woman a detail."
+            },
+            {
+              "texto": "I don't know yet.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an3_c.mp3",
+              "respuesta_texto": "Then tell me something you do know."
+            }
+          ]
+        },
+        {
+          "id": "a3an4",
+          "audio": "esc15_a3an4.mp3",
+          "texto": "Tavo would have made a joke right now. Something terrible.",
+          "opciones": [
+            {
+              "texto": "He'd have said it took a funeral to get us in one pew. And he'd be right.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an4_a.mp3",
+              "respuesta_texto": "...That's exactly what he'd say. Exactly."
+            },
+            {
+              "texto": "He would have, yeah.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an4_b.mp3",
+              "respuesta_texto": "Say what it would have been. I want to hear it."
+            },
+            {
+              "texto": "I miss him already.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an4_c.mp3",
+              "respuesta_texto": "Everybody says that. Give me the joke instead."
+            }
+          ]
+        },
+        {
+          "id": "a3an5",
+          "audio": "esc15_a3an5.mp3",
+          "texto": "I'm going to ask one more thing, and then I'll let you go.",
+          "opciones": [
+            {
+              "texto": "Ask it.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an5_a.mp3",
+              "respuesta_texto": "Come to the house on Sundays. Not every Sunday. Some Sundays."
+            },
+            {
+              "texto": "Of course. What is it?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an5_b.mp3",
+              "respuesta_texto": "Will you come by the house sometimes? It's going to be very quiet."
+            },
+            {
+              "texto": "Anything you need.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an5_c.mp3",
+              "respuesta_texto": "Stop saying anything. Say yes to the thing I ask."
+            }
+          ]
+        },
+        {
+          "id": "a3an6",
+          "audio": "esc15_a3an6.mp3",
+          "texto": "And bring Nacho. Not the first time. But bring him eventually.",
+          "opciones": [
+            {
+              "texto": "I'll come alone first. Then I'll ask him, and I'll tell you before I do.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an6_a.mp3",
+              "respuesta_texto": "Before you do. Yes. I don't want surprises at my age."
+            },
+            {
+              "texto": "I'll see if he'd come.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an6_b.mp3",
+              "respuesta_texto": "Ask him properly. Not in a parking lot."
+            },
+            {
+              "texto": "That might be a while.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an6_c.mp3",
+              "respuesta_texto": "Everything's a while. I'm seventy-eight."
+            }
+          ]
+        },
+        {
+          "id": "a3an7",
+          "audio": "esc15_a3an7.mp3",
+          "texto": "His brother didn't speak today. He couldn't. Will you check on him?",
+          "opciones": [
+            {
+              "texto": "I'll call him Wednesday. Not tonight, when everybody's gone. Wednesday.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an7_a.mp3",
+              "respuesta_texto": "Wednesday. Nobody calls on Wednesday. That's smart."
+            },
+            {
+              "texto": "I'll reach out to him this week.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an7_b.mp3",
+              "respuesta_texto": "Pick a day. 'This week' never comes."
+            },
+            {
+              "texto": "I will if he wants me to.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an7_c.mp3",
+              "respuesta_texto": "He won't want anything. Call him anyway."
+            }
+          ]
+        },
+        {
+          "id": "a3an8",
+          "audio": "esc15_a3an8.mp3",
+          "texto": "Okay. Go. And mijo, thank you for standing up there.",
+          "opciones": [
+            {
+              "texto": "Sunday after next. I'll bring something from the bakery on Hidalgo.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3an8_a.mp3",
+              "respuesta_texto": "The one he liked. Yes. Go, go."
+            },
+            {
+              "texto": "I'll see you Sunday.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3an8_b.mp3",
+              "respuesta_texto": "Which Sunday? Say a date."
+            },
+            {
+              "texto": "I'll call you.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3an8_c.mp3",
+              "respuesta_texto": "People call. Some of them."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    },
+    {
+      "id": "a3b",
+      "titulo": "A Year Later",
+      "situacion": "Un ano despues, el aniversario. En el panteon. Nacho ya esta ahi cuando llegas, y no has hablado con el en todo el ano.",
+      "quien": "Nacho",
+      "voz": "voz_masculina_12",
+      "nodos": [
+        {
+          "id": "a3bn1",
+          "audio": "esc15_a3bn1.mp3",
+          "texto": "You said six months. It's been twelve. I stopped waiting at nine.",
+          "opciones": [
+            {
+              "texto": "I know. I said six and I took twelve, and that's mine, not yours.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn1_a.mp3",
+              "respuesta_texto": "Twelve. Okay. At least you counted them too."
+            },
+            {
+              "texto": "I've been meaning to call.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn1_b.mp3",
+              "respuesta_texto": "Meaning to. For six extra months."
+            },
+            {
+              "texto": "I never promised anything.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn1_c.mp3",
+              "respuesta_texto": "You said six months. I wrote it in a calendar."
+            }
+          ]
+        },
+        {
+          "id": "a3bn2",
+          "audio": "esc15_a3bn2.mp3",
+          "texto": "I sent the money anyway. Every month. You never cashed it.",
+          "opciones": [
+            {
+              "texto": "I know. They're in a drawer. I didn't want to take it and not talk to you.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn2_a.mp3",
+              "respuesta_texto": "In a drawer. Twelve of them. God."
+            },
+            {
+              "texto": "I saw them come in.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn2_b.mp3",
+              "respuesta_texto": "Why didn't you cash them? Either take it or tell me to stop."
+            },
+            {
+              "texto": "I didn't want it.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn2_c.mp3",
+              "respuesta_texto": "Then say so. Twelve months of not saying so."
+            }
+          ]
+        },
+        {
+          "id": "a3bn3",
+          "audio": "esc15_a3bn3.mp3",
+          "texto": "Dona Chelo asks about you. She says you come on Sundays.",
+          "opciones": [
+            {
+              "texto": "I go twice a month. And every time she asks if I brought you.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn3_a.mp3",
+              "respuesta_texto": "She asks me the same thing. From the other direction."
+            },
+            {
+              "texto": "I go sometimes.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn3_b.mp3",
+              "respuesta_texto": "She says twice a month. She counts too."
+            },
+            {
+              "texto": "What I do on Sundays is my business.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn3_c.mp3",
+              "respuesta_texto": "Right. Everything's everybody's own business now."
+            }
+          ]
+        },
+        {
+          "id": "a3bn4",
+          "audio": "esc15_a3bn4.mp3",
+          "texto": "She's going to die too, you know. And then there's nobody left who asks.",
+          "opciones": [
+            {
+              "texto": "I know. That's actually why I came today instead of tomorrow.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn4_a.mp3",
+              "respuesta_texto": "You came today because of her. Not because of me."
+            },
+            {
+              "texto": "I've thought about that.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn4_b.mp3",
+              "respuesta_texto": "Thinking about it is what we both did in October."
+            },
+            {
+              "texto": "Don't use her like that.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn4_c.mp3",
+              "respuesta_texto": "I'm not using her. I'm telling you the schedule."
+            }
+          ]
+        },
+        {
+          "id": "a3bn5",
+          "audio": "esc15_a3bn5.mp3",
+          "texto": "Ask me the six-month question now. I'll answer it either way.",
+          "opciones": [
+            {
+              "texto": "Will you come to Dona Chelo's with me next Sunday?",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn5_a.mp3",
+              "respuesta_texto": "...Yes. Yes, I'll come. Tell her it was your idea."
+            },
+            {
+              "texto": "Are we going to be able to do this?",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn5_b.mp3",
+              "respuesta_texto": "Do what? Say the actual thing."
+            },
+            {
+              "texto": "I don't have a question.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn5_c.mp3",
+              "respuesta_texto": "Then I don't have an answer."
+            }
+          ]
+        },
+        {
+          "id": "a3bn6",
+          "audio": "esc15_a3bn6.mp3",
+          "texto": "What do I do with the drawer? The twelve checks.",
+          "opciones": [
+            {
+              "texto": "I'll cash them next week and tell you when I do. Keep sending them.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn6_a.mp3",
+              "respuesta_texto": "Tell me when. I want to know somebody took it."
+            },
+            {
+              "texto": "I'll figure out the drawer.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn6_b.mp3",
+              "respuesta_texto": "Don't figure it out. Decide it."
+            },
+            {
+              "texto": "Keep them. I don't need it.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn6_c.mp3",
+              "respuesta_texto": "Then I'm paying nothing back and I'm still the guy who took it."
+            }
+          ]
+        },
+        {
+          "id": "a3bn7",
+          "audio": "esc15_a3bn7.mp3",
+          "texto": "I'm never going to be who I was before 2016. You know that, right?",
+          "opciones": [
+            {
+              "texto": "Neither am I. He's gone and we both got older waiting. That's where we start.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn7_a.mp3",
+              "respuesta_texto": "That's where we start. Okay. I can work with that."
+            },
+            {
+              "texto": "I don't expect you to be.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn7_b.mp3",
+              "respuesta_texto": "Do you expect anything from me? Be specific."
+            },
+            {
+              "texto": "No, you're not.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn7_c.mp3",
+              "respuesta_texto": "Alright. Then I'll see you around, maybe."
+            }
+          ]
+        },
+        {
+          "id": "a3bn8",
+          "audio": "esc15_a3bn8.mp3",
+          "texto": "Put something on the grave. He'd hate flowers.",
+          "opciones": [
+            {
+              "texto": "I brought a piece of window glass. From her kitchen. She saved it.",
+              "puntos": 2,
+              "respuesta_audio": "esc15_a3bn8_a.mp3",
+              "respuesta_texto": "...She saved it? For ten years? Give me half."
+            },
+            {
+              "texto": "I brought something. Here.",
+              "puntos": 0,
+              "respuesta_audio": "esc15_a3bn8_b.mp3",
+              "respuesta_texto": "What is it? Show me before you put it down."
+            },
+            {
+              "texto": "I didn't bring anything.",
+              "puntos": -2,
+              "respuesta_audio": "esc15_a3bn8_c.mp3",
+              "respuesta_texto": "Then stand there with me, at least."
+            }
+          ]
+        }
+      ],
+      "siguiente": null
+    }
+  ],
+  "finales": [
+    {
+      "cual": "bueno",
+      "min": 25,
+      "audio": "esc15_fin_bueno.mp3",
+      "texto": "Nacho comes to Dona Chelo's with me now, about once a month. He finished paying in 2029 and I cashed every check. We don't talk about 2016. We talk about Tavo, which turns out to be the same conversation from a better angle.",
+      "aprendizaje": "El pesame real es un detalle concreto, no una frase hecha. En ingles practicaste consolar, escuchar una disculpa sin perdonar de inmediato, y poner un plazo honesto ('ask me in six months')."
+    },
+    {
+      "cual": "triste",
+      "min": 6,
+      "audio": "esc15_fin_triste.mp3",
+      "texto": "We got through the funeral in the same room. He sends the money and I cash it. We see each other at Dona Chelo's twice a year and we shake hands.",
+      "aprendizaje": "Aguantar a alguien no es reconciliarse, y a veces eso es todo lo que hay."
+    },
+    {
+      "cual": "malo",
+      "min": -40,
+      "audio": "esc15_fin_malo.mp3",
+      "texto": "I never talked to him. Dona Chelo died in the spring and the church was half full and we stood on opposite sides of it, two men in our fifties, and the only person who ever asked us to fix it was in a box in both rooms.",
+      "aprendizaje": "Esperar el momento correcto para hablar con alguien es como se acaba el tiempo. En ingles practicaste esquivar, cerrar y lo que cuesta exactamente."
+    }
+  ]
+}

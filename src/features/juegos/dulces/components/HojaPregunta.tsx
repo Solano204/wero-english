@@ -154,7 +154,7 @@ export function HojaPregunta({
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: space.lg, gap: space.sm, alignItems: 'stretch', backgroundColor: color.bg },
+  contenido: { padding: space.lg, gap: space.sm, alignItems: 'stretch', backgroundColor: color.surface },
   etiqueta: {
     fontSize: font.size.xs,
     color: color.textFaint,

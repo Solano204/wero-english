@@ -104,6 +104,6 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: color.border,
   },
-  puntoOn: { backgroundColor: color.accent, width: 22 },
+  puntoOn: { backgroundColor: color.primario, width: 22 },
 
 });

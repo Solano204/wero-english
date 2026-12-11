@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, type ReactNode } from 'react';
-import { StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   cancelAnimation,
@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { brilloEsqueleto, color, desaparecer, layout, motionCiclo, motionEasing, radius, space } from '@/theme';
+import { brilloEsqueleto, color, desaparecer, font, layout, motionCiclo, motionEasing, radius, space } from '@/theme';
 import { useSenalActiva } from '@/shared/ui/fx/useSenalActiva';
 
 /** Con «reducir movimiento» el hueso se queda fijo a esta opacidad, sin brillo. */
@@ -19,8 +19,10 @@ const OPACIDAD_REDUCIDA = 0.6;
 const EsqueletoContexto = createContext<SharedValue<number> | null>(null);
 
 interface ProveedorProps {
-  /** Lo que anuncia el lector de pantalla una sola vez. */
+  /** Lo que anuncia el lector de pantalla y, por defecto, se muestra debajo del esqueleto. */
   etiqueta?: string;
+  /** Permite ocultar el texto visible en esqueletos inline pequeños (por defecto visible si hay `etiqueta`). */
+  mostrarEtiqueta?: boolean;
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
   /**
@@ -37,11 +39,12 @@ interface ProveedorProps {
  * nunca anidado dentro de otro. Al quitarse sale con un fundido de `base`
  * (220 ms) mientras el contenido entra: el fundido cruzado, sin salto.
  */
-export function ProveedorEsqueleto({ etiqueta = 'Cargando', children, style, salida = true }: ProveedorProps) {
+export function ProveedorEsqueleto({ etiqueta, mostrarEtiqueta, children, style, salida = true }: ProveedorProps) {
   // `activo`: con foco y en primer plano (MOT-4). Sin foco o en segundo plano el brillo se detiene donde va; al
   // desmontarse se cancela, para que el bucle no siga corriendo en el hilo de UI.
   const { activo, reducido } = useSenalActiva();
   const brillo = useSharedValue(0);
+  const verTexto = (mostrarEtiqueta ?? Boolean(etiqueta)) && Boolean(etiqueta);
 
   useEffect(() => {
     if (!activo) return;
@@ -56,8 +59,14 @@ export function ProveedorEsqueleto({ etiqueta = 'Cargando', children, style, sal
 
   return (
     <EsqueletoContexto.Provider value={reducido ? null : brillo}>
-      <Animated.View exiting={salida ? desaparecer() : undefined} style={style} accessibilityLabel={etiqueta} accessibilityRole="progressbar">
+      <Animated.View
+        exiting={salida ? desaparecer() : undefined}
+        style={style}
+        accessibilityLabel={etiqueta ?? 'Cargando'}
+        accessibilityRole="progressbar"
+      >
         {children}
+        {verTexto ? <Text style={styles.etiqueta}>{etiqueta}</Text> : null}
       </Animated.View>
     </EsqueletoContexto.Provider>
   );
@@ -189,6 +198,13 @@ export function HuesoTarjeta({ imagen = false, lineas = 2, style }: HuesoTarjeta
 }
 
 const styles = StyleSheet.create({
+  etiqueta: {
+    fontFamily: font.family.body,
+    fontSize: font.size.sm,
+    color: color.textFaint,
+    textAlign: 'center',
+    marginTop: space.md,
+  },
   hueso: {
     backgroundColor: color.surfaceAlt,
     overflow: 'hidden',
