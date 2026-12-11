@@ -1,0 +1,36 @@
+import { getDb } from '@/data/cliente';
+
+/** La tabla `medio_descargado`: los medios bajados de R2 (la descarga vive en services/media.ts). Es del teléfono, no de un usuario. */
+
+export interface ResumenMedios {
+  archivos: number;
+  bytes: number;
+}
+
+export async function registrarMedio(ruta: string, bytes: number): Promise<void> {
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO medio_descargado (ruta, bytes, descargado_en) VALUES (?,?,?)
+     ON CONFLICT(ruta) DO UPDATE SET bytes = excluded.bytes, descargado_en = excluded.descargado_en;`,
+    [ruta, bytes, Date.now()]
+  );
+}
+
+export async function resumenMedios(): Promise<ResumenMedios> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ archivos: number; bytes: number | null }>(
+    'SELECT COUNT(*) AS archivos, SUM(bytes) AS bytes FROM medio_descargado;'
+  );
+  return { archivos: row?.archivos ?? 0, bytes: row?.bytes ?? 0 };
+}
+
+export async function rutasDescargadas(): Promise<string[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ ruta: string }>('SELECT ruta FROM medio_descargado;');
+  return rows.map((r) => r.ruta);
+}
+
+export async function olvidarMedios(): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('DELETE FROM medio_descargado;');
+}

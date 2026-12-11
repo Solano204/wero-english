@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
+import { precargar } from '@/services/media';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getPackEntries } from '@/data/repos/frases';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -25,6 +27,12 @@ export function useDetallePack() {
   });
 
   const pack = content.packs.packs.find((p) => p.id === params.packId);
+
+  // Al entrar al pack se van bajando en segundo plano los medios que falten de sus frases.
+  const frases = carga.datos;
+  useEffect(() => {
+    if (frases) precargar(frases.flatMap((e) => [e.audio_en, e.audio_es, e.imagen]));
+  }, [frases]);
 
   const abrir = (e: Entry) => nav.navigate('Detail', { entryId: e.id });
 

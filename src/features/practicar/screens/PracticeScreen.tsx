@@ -6,7 +6,7 @@ import { getFallosMigracion } from '@/data/cliente';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { FondoAurora } from '@/features/practicar/components/FondoAurora';
-import { PORTADA_JUEGO, acento, color, font, radius, space, tarjeta } from '@/theme';
+import { PORTADA_JUEGO, acento, font, radius, space, tarjeta } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { dayKey } from '@/domain/fechas';
 import { ConsolaHoy } from '@/features/practicar/components/ConsolaHoy';

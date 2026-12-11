@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, useWindowDimens
 import Animated from 'react-native-reanimated';
 import { Button, Card, Icon, Input, Presionable, Screen, type IconName } from '@/shared/ui';
 import { BotonGoogle } from '@/features/cuenta/components/BotonGoogle';
-import { acento, color, font, radius, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
+import { acento, color, font, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
 import * as googleAuth from '@modules/wero-google-auth';
 import { useEntrada } from '@/features/cuenta/hooks/useEntrada';
 

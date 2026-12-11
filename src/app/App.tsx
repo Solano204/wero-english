@@ -18,6 +18,7 @@ import * as audio from '@/services/audio';
 import { color, tema } from '@/theme';
 import { marcar } from '@/shared/utils/marcasArranque';
 import { vaciarConMemoriaBaja } from '@/services/memoria';
+import { setSoloWifi } from '@/services/media';
 import { instalarManejadoresDeFallas, setPantallaActual, sinEsperar } from '@/services/fallas';
 
 // Antes de cualquier render: un error sin atrapar o una promesa rechazada queda anotado en el teléfono.
@@ -30,6 +31,7 @@ export default function App() {
   const status = useAuthStore((s) => s.status);
   const user = useAuthStore((s) => s.user);
   const loadSettings = useSettingsStore((s) => s.load);
+  const soloWifi = useSettingsStore((s) => s.soloWifi);
   const rutaPrevia = useRef<string | undefined>(undefined);
   useBarraOculta();
 
@@ -44,6 +46,11 @@ export default function App() {
   useEffect(() => {
     if (user) sinEsperar(loadSettings(user.id), 'ajustes:cargar');
   }, [user, loadSettings]);
+
+  // «Solo con wifi» manda sobre cada descarga de R2.
+  useEffect(() => {
+    setSoloWifi(soloWifi);
+  }, [soloWifi]);
 
   // Al pasar a segundo plano se corta todo el audio. Al volver no se
   // reanuda nada solo: lo que tenga su propio "Reanudar" (Modo oído en

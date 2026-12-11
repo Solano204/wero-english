@@ -158,11 +158,21 @@ export function usePrimerosPasos() {
     });
   };
 
-  const terminar = () => aplicarYSalir(permisoNegado ? false : undefined);
+  /**
+   * La hoja de descargas va al salir del onboarding, por cualquier camino: sin ese sí no se baja audio ni imágenes.
+   * «Ahora no» no detiene nada: la app sigue con texto y se puede prender en Ajustes.
+   */
+  const pedirDescargas = () => pedirConsentimiento('descargas', { sinInsistir: true });
+
+  const terminar = async () => {
+    await pedirDescargas();
+    await aplicarYSalir(permisoNegado ? false : undefined);
+  };
 
   // Saltar guarda lo que ya contestó y deja lo demás como estaba. Nunca se atrapa a nadie en el onboarding.
   const saltarTodo = async () => {
     if (!user) return;
+    await pedirDescargas();
     await settings.setVarios(user.id, {
       ...valoresContestados(respuestas, alcanzado),
       onboardingBorrador: null,
@@ -172,6 +182,7 @@ export function usePrimerosPasos() {
 
   const pedirNotificaciones = async () => {
     if (!user) return;
+    await pedirDescargas();
     if (!notifEstado.ok) {
       await aplicarYSalir();
       return;

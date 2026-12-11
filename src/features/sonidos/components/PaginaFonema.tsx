@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { isBundled } from '@/services/media';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import Animated from 'react-native-reanimated';
 import { Badge, Button, Icon } from '@/shared/ui';
 import { SceneImage } from '@/shared/ui/SceneImage';
@@ -111,9 +111,12 @@ export function PaginaFonema({
   }, [alSimboloMedido, medir]);
 
   // audio_manual: true = todavía no hay sonido aislado (pendiente de grabación humana). Tampoco hay botón si el
-  // mp3 no está en el bundle: mejor ocultarlos que fingir uno que no suena.
-  const hayAislado = !fonema.audio_manual && isBundled(fonema.audio);
-  const hayLento = hayAislado && isBundled(fonema.audio_lento);
+  // mp3 no está en el teléfono: mejor ocultarlos que fingir uno que no suena.
+  // APK → disco → R2: el botón aparece cuando el archivo ya está en el teléfono, venga de donde venga.
+  const archivoAislado = useHayMedio(fonema.audio);
+  const archivoLento = useHayMedio(fonema.audio_lento);
+  const hayAislado = !fonema.audio_manual && archivoAislado;
+  const hayLento = hayAislado && archivoLento;
 
   // Solo la página que se ve escucha: las vecinas no gastan nada.
   const vozSolo = useVozEnVivo(esActual && hayAislado ? fonema.audio : null);

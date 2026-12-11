@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { CACHE_IMAGEN, hayArchivo, imageSource } from '@/services/media';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { color, radius, aparecer } from '@/theme';
 
 interface Props {
@@ -32,9 +33,10 @@ export function hayImagen(path: string | null): boolean {
  */
 export function SceneImage({ path, size = 200, round = true, style, ancha }: Props) {
   const [failed, setFailed] = useState(false);
+  const hay = useHayMedio(path);
   const source = imageSource(path);
 
-  if (!source || failed || !hayImagen(path)) return null;
+  if (!source || failed || !hay) return null;
 
   const box = {
     width: (ancha ? '100%' : size) as number | '100%',

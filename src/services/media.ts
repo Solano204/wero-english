@@ -1,8 +1,13 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Asset } from 'expo-asset';
+import { NetworkStateType, addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
 import type { ImageSourcePropType } from 'react-native';
-import { bundledModule, isBundled } from '@/assets/bundled';
+import { bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
+import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, urlDeMedio } from '@/config/medios';
+import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
+import { olvidarMedios, registrarMedio, rutasDescargadas } from '@/data/repos/medios';
+import { vigente } from '@/services/cuenta/consentimiento';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
@@ -13,15 +18,16 @@ export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
  *
  * El orden importa:
  *   1. Empaquetado en el APK  → instantáneo, siempre disponible
- *   2. Descargado a disco     → el resto de los packs
- *   3. No existe              → null, y la UI se degrada sin romperse
+ *   2. Ya bajado a disco      → media/<la misma ruta>
+ *   3. Se baja de R2          → con el consentimiento de descargas; si no se puede, null
+ *   4. Nada                   → null, y la UI se degrada sin romperse
  *
  * Sin el paso 1 los medios del pack gratis nunca se encontrarían: Metro
  * no puede hacer require() con una ruta variable, así que hace falta el
  * mapa generado en assets/bundled.ts.
  */
 
-/** La carpeta donde viven los packs descargados. */
+/** La carpeta donde viven los medios descargados, con la misma estructura de carpetas que las rutas. */
 export const MEDIA_DIR = new Directory(Paths.document, 'media');
 
 type Resolved =
@@ -35,20 +41,34 @@ type Resolved =
  */
 const TOPE_CACHE_RUTAS = 1500;
 
-/** Caché de resolución. Evita un stat al disco por cada toque. */
+const IGNORAR_EMPAQUETADO = __DEV__ && MEDIOS_IGNORAR_EMPAQUETADO;
+
+/** Caché de resolución. Evita un stat al disco por cada toque. Solo guarda aciertos: un faltante puede bajarse después. */
 const cache = new Lru<string, Resolved>(TOPE_CACHE_RUTAS);
+
+function empaquetado(relPath: string): number | null {
+  return IGNORAR_EMPAQUETADO ? null : bundledModule(relPath);
+}
 
 export function fileFor(relPath: string): File {
   return new File(MEDIA_DIR, relPath);
+}
+
+function enDisco(relPath: string): boolean {
+  try {
+    return fileFor(relPath).exists;
+  } catch {
+    return false;
+  }
 }
 
 export async function resolve(relPath: string | null): Promise<Resolved> {
   if (!relPath) return null;
 
   const hit = cache.get(relPath);
-  if (hit !== undefined) return hit;
+  if (hit) return hit;
 
-  const mod = bundledModule(relPath);
+  const mod = empaquetado(relPath);
   if (mod !== null) {
     // Nada de downloadAsync aquí: el reproductor recibe el módulo de
     // require() tal cual (ver audio.ts), así que bajar el asset a caché
@@ -64,17 +84,14 @@ export async function resolve(relPath: string | null): Promise<Resolved> {
   }
 
   try {
-    const f = fileFor(relPath);
-    if (f.exists) {
-      const out: Resolved = { kind: 'file', uri: f.uri };
+    if (enDisco(relPath) || (await descargar(relPath))) {
+      const out: Resolved = { kind: 'file', uri: fileFor(relPath).uri };
       cache.set(relPath, out);
       return out;
     }
   } catch {
-    // Un fallo de FS no debe tumbar la pantalla: se sigue sin el medio.
+    // Un fallo de FS o de red no debe tumbar la pantalla: se sigue sin el medio.
   }
-
-  cache.set(relPath, null);
   return null;
 }
 
@@ -102,7 +119,7 @@ export const CACHE_IMAGEN = 'memory' as const;
  */
 export function imageSource(relPath: string | null): ImageSourcePropType | null {
   if (!relPath) return null;
-  const mod = bundledModule(relPath);
+  const mod = empaquetado(relPath);
   if (mod !== null) return mod;
   try {
     return { uri: fileFor(relPath).uri };
@@ -114,31 +131,216 @@ export function imageSource(relPath: string | null): ImageSourcePropType | null 
 /** Caché de «¿existe este archivo?»: `File.exists` es síncrono y las imágenes lo preguntaban en cada render. */
 const existe = new Lru<string, boolean>(TOPE_CACHE_RUTAS);
 
-/** ¿Hay archivo en esta ruta (empaquetado o ya descargado)? Se pregunta al disco una vez por ruta. */
-export function hayArchivo(relPath: string | null): boolean {
+/** ¿Está en el teléfono (empaquetado o ya bajado)? No pide nada a la red. */
+export function estaLocal(relPath: string | null): boolean {
   if (!relPath) return false;
   const hit = existe.get(relPath);
   if (hit !== undefined) return hit;
-  let out = false;
-  if (isBundled(relPath)) out = true;
-  else {
-    try {
-      out = fileFor(relPath).exists;
-    } catch {
-      out = false;
-    }
-  }
+  const out = empaquetado(relPath) !== null || enDisco(relPath);
   existe.set(relPath, out);
   return out;
+}
+
+/**
+ * ¿Hay archivo en esta ruta (empaquetado o ya descargado)? Si no lo hay, lo pide a R2 en segundo plano, una vez por
+ * ruta: al llegar avisa a `suscribir` y quien pinte con `useHayMedio` se vuelve a dibujar.
+ */
+export function hayArchivo(relPath: string | null): boolean {
+  if (!relPath) return false;
+  const yaSabido = existe.has(relPath);
+  const out = estaLocal(relPath);
+  if (!out && !yaSabido) encolar([relPath], true);
+  return out;
+}
+
+/* ── Avisos: quien pinta un medio se entera cuando llega uno nuevo ── */
+
+let version = 0;
+const oyentes = new Set<() => void>();
+
+export function suscribir(oyente: () => void): () => void {
+  oyentes.add(oyente);
+  return () => {
+    oyentes.delete(oyente);
+  };
+}
+
+export function versionMedios(): number {
+  return version;
+}
+
+function avisar(): void {
+  version += 1;
+  oyentes.forEach((o) => o());
 }
 
 /** Limpia la caché. Se llama tras descargar o borrar un pack. */
 export function invalidate(): void {
   cache.clear();
   existe.clear();
+  avisar();
 }
 
 export function invalidateOne(relPath: string): void {
   cache.delete(relPath);
   existe.delete(relPath);
+  avisar();
+}
+
+/* ── Descarga de R2 ── */
+
+const enCurso = new Map<string, Promise<boolean>>();
+/** Ruta → cuándo falló. Sin internet, o con un archivo que no está en el bucket, no se reintenta en cada render. */
+const fallidos = new Map<string, number>();
+
+/** Baja una ruta de R2 a `media/<ruta>`. True si al final el archivo está en el teléfono. Nunca lanza. */
+export function descargar(relPath: string): Promise<boolean> {
+  if (empaquetado(relPath) !== null) return Promise.resolve(true);
+  const previa = enCurso.get(relPath);
+  if (previa) return previa;
+  const p = bajar(relPath).finally(() => enCurso.delete(relPath));
+  enCurso.set(relPath, p);
+  return p;
+}
+
+async function bajar(relPath: string): Promise<boolean> {
+  if (!esRutaDeMedio(relPath)) return false;
+  if (enDisco(relPath)) return true;
+  const fallo = fallidos.get(relPath);
+  if (fallo !== undefined && Date.now() - fallo < MEDIOS_REINTENTO_MS) return false;
+  // La hoja de «¿Descargar audio e imágenes?» dice que el servidor ve la IP: sin ese sí no se pide nada.
+  if (!(await vigente('descargas'))) return false;
+  // Con «Solo con wifi» y datos móviles no se baja nada: la tarjeta queda como si no hubiera archivo.
+  await escucharRed();
+  if (!redPermite()) return false;
+
+  const destino = fileFor(relPath);
+  // Se escribe a un `.parte` y se mueve al final: una descarga cortada nunca deja un archivo a medias que pase por bueno.
+  const parte = new File(`${destino.uri}.parte`);
+  const fin = await bajarConReintentos(urlDeMedio(relPath), parte);
+  if (fin === 'ok') {
+    try {
+      await parte.move(destino);
+    } catch (err) {
+      if (__DEV__) console.warn('[medios] no se pudo mover', relPath, err);
+      return soltar(relPath, parte, 'red');
+    }
+  } else {
+    return soltar(relPath, parte, fin);
+  }
+
+  fallidos.delete(relPath);
+  invalidateOne(relPath);
+  try {
+    await registrarMedio(relPath, fileFor(relPath).size ?? 0);
+  } catch (err) {
+    // El archivo ya sirve; solo falta en la cuenta de Ajustes.
+    if (__DEV__) console.warn('[medios] no se pudo registrar', relPath, err);
+  }
+  return true;
+}
+
+/**
+ * Se rinde con una ruta. 404/403 y red caída quedan en `fallidos` (sin internet, cada render la volvería a pedir).
+ * Un 429 agotado no: el archivo existe, se puede pedir otra vez en cuanto alguien lo necesite.
+ */
+function soltar(relPath: string, parte: File, fin: Exclude<Fin, 'ok'>): false {
+  if (fin !== 'lento') fallidos.set(relPath, Date.now());
+  try {
+    if (parte.exists) parte.delete();
+  } catch {
+    // Si no se pudo borrar, el siguiente intento lo pisa.
+  }
+  if (__DEV__) console.warn('[medios] no se pudo bajar', relPath, fin);
+  return false;
+}
+
+/* ── Red: «Solo con wifi» ── */
+
+/** Hasta que llegan los ajustes del usuario se asume lo seguro: solo wifi. */
+let soloWifi = true;
+let tipoRed: NetworkStateType | undefined;
+let escuchando: Promise<void> | null = null;
+
+function redPermite(): boolean {
+  return !soloWifi || tipoRed === NetworkStateType.WIFI || tipoRed === NetworkStateType.ETHERNET;
+}
+
+/** Al abrirse la puerta (llega el wifi, o se apaga el ajuste), lo que faltaba se vuelve a pedir en el siguiente render. */
+function alCambiarRed(antes: boolean): void {
+  if (!antes && redPermite()) invalidate();
+}
+
+function escucharRed(): Promise<void> {
+  escuchando ??= (async () => {
+    try {
+      addNetworkStateListener((e) => {
+        const antes = redPermite();
+        tipoRed = e.type;
+        alCambiarRed(antes);
+      });
+      tipoRed = (await getNetworkStateAsync()).type;
+    } catch {
+      // Sin módulo de red (Expo Go) no se sabe qué red es: con solo wifi, no se baja nada.
+      tipoRed = undefined;
+    }
+  })();
+  return escuchando;
+}
+
+export function setSoloWifi(valor: boolean): void {
+  const antes = redPermite();
+  soloWifi = valor;
+  alCambiarRed(antes);
+}
+
+/* ── Cola: precarga en segundo plano, pocas descargas a la vez ── */
+
+const cola: string[] = [];
+const enCola = new Set<string>();
+let activos = 0;
+
+function encolar(rutas: readonly (string | null | undefined)[], primero: boolean): void {
+  for (const r of rutas) {
+    if (!r || enCola.has(r) || enCurso.has(r) || estaLocal(r)) continue;
+    enCola.add(r);
+    if (primero) cola.unshift(r);
+    else cola.push(r);
+  }
+  bombear();
+}
+
+function bombear(): void {
+  while (activos < concurrenciaPermitida()) {
+    const r = cola.shift();
+    if (r === undefined) return;
+    enCola.delete(r);
+    activos += 1;
+    void descargar(r).finally(() => {
+      activos -= 1;
+      bombear();
+    });
+  }
+}
+
+/** Pide en segundo plano los medios que faltan de un paquete o una lección. No bloquea ni lanza. */
+export function precargar(rutas: readonly (string | null | undefined)[]): void {
+  encolar(rutas, false);
+}
+
+/** Borra todo lo bajado de R2 (lo que lleva la tabla), y la cola pendiente. Lo empaquetado no se toca. */
+export async function borrarDescargados(): Promise<void> {
+  cola.length = 0;
+  enCola.clear();
+  for (const ruta of await rutasDescargadas()) {
+    try {
+      const f = fileFor(ruta);
+      if (f.exists) f.delete();
+    } catch {
+      // Uno que no se pudo borrar no detiene a los demás.
+    }
+  }
+  await olvidarMedios();
+  fallidos.clear();
+  invalidate();
 }

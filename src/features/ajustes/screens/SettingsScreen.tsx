@@ -14,6 +14,7 @@ import { Toggle } from '@/features/ajustes/components/ControlesAjustes';
 import { Identidad } from '@/features/ajustes/components/Identidad';
 import { SeccionRecordatorios } from '@/features/ajustes/components/SeccionRecordatorios';
 import { SeccionSesion } from '@/features/ajustes/components/SeccionSesion';
+import { SeccionMedios } from '@/features/ajustes/components/SeccionMedios';
 
 /** P-11, ajustes. */
 export function SettingsScreen() {
@@ -86,16 +87,12 @@ export function SettingsScreen() {
         <Button label="Cambiar mis respuestas" variant="secondary" onPress={() => nav.navigate('MiPerfil')} full />
       </Card>
 
+      <SeccionMedios s={s} cambiar={cambiar} pedirConsentimiento={pedirConsentimiento} />
+
       {todoIncluido() ? null : (
         <>
           <SectionTitle title="Descargas" variante="etiqueta" />
           <Card style={styles.card}>
-            <Toggle
-              label="Solo con wifi"
-              hint="No usar datos móviles para bajar audio e imágenes"
-              value={s.soloWifi}
-              onChange={(v) => void cambiar('soloWifi', v as never)}
-            />
             <Button
               label="Administrar packs"
               variant="secondary"

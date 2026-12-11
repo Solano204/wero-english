@@ -41,9 +41,10 @@ export const CONSENTIMIENTOS: Record<TipoConsentimiento, TextoConsentimiento> = 
   },
   descargas: {
     titulo: '¿Descargar audio e imágenes?',
-    toma: ['Nada tuyo: solo se piden los archivos del paquete'],
+    toma: ['Nada tuyo: solo se piden los archivos de audio e imagen'],
     paraQue:
-      'Para oír las frases y ver sus imágenes. Como en cualquier descarga, el servidor de archivos ve tu dirección de internet (IP) y qué paquete pides.',
-    donde: 'Los archivos se guardan en este teléfono.',
+      'Wero descarga el audio y las imágenes conforme los usas. Como en cualquier descarga, el servidor de archivos ve tu dirección de internet (IP) y qué archivo pides.',
+    donde: 'Los archivos se guardan en este teléfono. Con «Solo con wifi» (viene prendido) no se usan tus datos móviles.',
+    despues: 'Si dices «Ahora no», la app sigue funcionando con texto. Lo puedes prender después en Ajustes.',
   },
 };

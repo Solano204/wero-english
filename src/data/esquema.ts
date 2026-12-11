@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -366,6 +366,18 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       editada_en INTEGER NOT NULL,
       PRIMARY KEY (usuario_id, tema_id),
       FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    `,
+  },
+
+  /* v13 · medios bajados de R2 al teléfono, uno por ruta: qué hay, cuánto pesa y cuándo llegó (ms epoch). */
+  {
+    version: 13,
+    sql: `
+    CREATE TABLE IF NOT EXISTS medio_descargado (
+      ruta          TEXT    PRIMARY KEY,
+      bytes         INTEGER NOT NULL,
+      descargado_en INTEGER NOT NULL
     );
     `,
   },

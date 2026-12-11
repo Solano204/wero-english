@@ -23,6 +23,7 @@ import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { CardState, Entry } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 import { sinEsperar } from '@/services/fallas';
+import { precargar } from '@/services/media';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 
@@ -78,6 +79,14 @@ export function useLectura() {
     },
     [user, lectura]
   );
+  // Al entrar a la lectura se van bajando en segundo plano los audios de sus capítulos y de sus frases.
+  const entradasCargadas = carga.datos?.entradas;
+  useEffect(() => {
+    if (!lectura) return;
+    const frases = entradasCargadas ? [...entradasCargadas.values()].map((e) => e.audio_en) : [];
+    precargar([...lectura.capitulos.map((c) => c.audio), ...frases]);
+  }, [lectura, entradasCargadas]);
+
   const entradas = carga.datos?.entradas ?? SIN_ENTRADAS;
   const estados = carga.datos?.estados ?? SIN_ESTADOS;
 

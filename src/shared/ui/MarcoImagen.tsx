@@ -14,7 +14,7 @@ import Animated, {
 import { Icon } from '@/shared/ui/Icon';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
-import { hayImagen } from './SceneImage';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
 import { blur, color, motionDuration, radius } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -75,8 +75,9 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
   const revelo = useSharedValue(desenfocada && !reducido ? 0 : 1);
   const zoom = useSharedValue(zoomEntrada && !reducido ? ZOOM_INICIAL : 1);
 
+  const hay = useHayMedio(path);
   const source = imageSource(path);
-  const conImagen = Boolean(source) && !fallo && hayImagen(path);
+  const conImagen = Boolean(source) && !fallo && hay;
   const medidas = typeof source === 'number' ? Asset.fromModule(source) : null;
   const razon = razonCargada ?? (medidas?.width && medidas.height ? medidas.width / medidas.height : null);
   // Una imagen 16:9 llena el marco (si hay que recortar, desde arriba: nunca se cortan cabezas). Cualquier otra

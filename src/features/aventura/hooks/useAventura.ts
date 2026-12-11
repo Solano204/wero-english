@@ -94,9 +94,11 @@ export function useAventura(escenarioId: string) {
     return () => {
       vivoRef.current = false;
       sub.remove();
-      cicloRef.current++;
-      limpiarShadow();
-      audio.stop();
+      // detener() hace cicloRef.current++ con el valor actual, que es lo que
+      // invalida la reproduccion viva al desmontar. cicloRef es un contador de
+      // invalidacion, no una ref a un nodo: copiarlo al montar reintroduciria
+      // ciclos viejos.
+      detener();
     };
   }, [detener, limpiarShadow]);
 

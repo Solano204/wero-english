@@ -1,6 +1,6 @@
 import React from 'react';
 import { conteo } from '@/domain/texto';
-import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
+import { FlatList, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { EntryRow } from '@/features/vocabulario/components/EntryRow';
