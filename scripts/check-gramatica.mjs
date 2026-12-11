@@ -1,13 +1,15 @@
 /**
- * Prueba lo puro de Gramática sobre los 80 temas reales:
+ * Prueba Gramática sobre los temas reales:
  *
  *   npm run check:gramatica
  *
+ *  - los datos: versión 3, ids únicos, cada tema en un bloque que existe, todos v3, cada bloque ordenado por nivel,
+ *    ningún dato con audio (gramática es solo de lectura) y el campo `gratis` (los 3 más fáciles de cada bloque);
  *  - el parser de fórmulas (renglones por «·», fichas por «+», negritas de los datos);
- *  - el diff de «En qué te vas a equivocar» (por palabra y por letra) y cuántos errores se transforman y cuántos
- *    van con un fundido;
- *  - que cada tema traiga lo que las pantallas dibujan (niveles, tres ejemplos con audio, el error con su audio);
- *  - el botón «Detener»: su ícono existe y el botón se monta de nuevo al cambiar de variante.
+ *  - el diff de los errores (por palabra y por letra), cuántos se transforman y cuántos van con un fundido;
+ *  - los ejercicios: huecos contra respuestas y la calificación (sin mayúsculas ni espacios de más, hueco por hueco);
+ *  - la pantalla: orden de secciones, «Mis notas» al final, negritas con el helper compartido, sin audio, y el muro
+ *    lee `gratis` en vez de contar posiciones.
  *
  * diff.ts y gramatica.ts no importan nada: se transpilan en memoria con typescript, sin jest.
  */
@@ -29,8 +31,11 @@ const cargar = async (rel) => {
 };
 
 const { diffFrase, numerarCambios, MIN_COMPARTIDAS, MAX_TRAMOS } = await cargar('src/domain/diffFrase.ts');
-const { partirFormula, segmentos, nivelMaximo } = await cargar('src/domain/gramatica.ts');
-const temas = JSON.parse(leer('assets/data/gramatica.json')).temas;
+const G = await cargar('src/domain/gramatica.ts');
+const { partirFormula, segmentos, nivelMaximo } = G;
+const datos = JSON.parse(leer('assets/data/gramatica.json'));
+const temas = datos.temas;
+const errores = temas.flatMap((t) => t.errores.map((e) => ({ id: t.id, ...e })));
 
 let total = 0;
 const prueba = (nombre, fn) => {
@@ -77,7 +82,7 @@ prueba('fórmulas: renglones por «·», fichas por «+», y un «+» dentro de 
   ]);
 });
 
-prueba('fórmulas: las 80 se parten sin perder nada y las que no tienen «·» ni «+» quedan como texto', () => {
+prueba('fórmulas: todas se parten sin perder nada y las que no tienen «·» ni «+» quedan como texto', () => {
   let conPunto = 0;
   let conMas = 0;
   let texto = 0;
@@ -104,7 +109,6 @@ prueba('fórmulas: las 80 se parten sin perder nada y las que no tienen «·» n
     assert.equal(fuertes, pares, `${t.id}: negritas`);
     if (fuertes > 0) resaltadas++;
   }
-  assert.equal(temas.length, 80);
   assert.equal(texto, temas.filter((t) => !t.formula.includes('·') && !t.formula.includes('+')).length);
   console.log(`      ${conPunto} con «·», ${conMas} con «+», ${texto} como texto, ${resaltadas} con partes resaltadas`);
 });
@@ -158,13 +162,13 @@ prueba('diff: si se parecen poco, no es claro (van con un fundido); iguales no c
   assert.deepEqual(diffFrase('', '').piezas, []);
 });
 
-prueba('diff: en los 80 errores reales la incorrecta y la correcta se reconstruyen palabra por palabra', () => {
+prueba('diff: en los errores reales de todos los temas la incorrecta y la correcta se reconstruyen palabra por palabra', () => {
   let claros = 0;
   let conLetras = 0;
   let conPalabras = 0;
   let fundidos = 0;
-  for (const t of temas) {
-    const { mal, bien } = t.error_tipico;
+  for (const t of errores) {
+    const { mal, bien } = t;
     const d = diffFrase(mal, bien);
     assert.deepEqual(reconstruye(d, 'entra').split(' ').map(clave), palabras(mal).map(clave), `${t.id}: la incorrecta no se reconstruye`);
     assert.deepEqual(reconstruye(d, 'sale').split(' ').map(clave), palabras(bien).map(clave), `${t.id}: la correcta no se reconstruye`);
@@ -177,8 +181,8 @@ prueba('diff: en los 80 errores reales la incorrecta y la correcta se reconstruy
     } else fundidos++;
   }
   console.log(`      ${claros} se transforman (${conLetras} con letras que cambian, ${conPalabras} con palabras que salen o entran) y ${fundidos} van con fundido`);
-  assert.equal(claros + fundidos, 80);
-  assert.ok(claros >= 40, 'se esperaba que la mayoría se transforme');
+  assert.equal(claros + fundidos, errores.length);
+  assert.ok(claros >= errores.length / 2, 'se esperaba que la mayoría se transforme');
 });
 
 prueba('diff: los índices de tacha y de entrada van de izquierda a derecha, sin huecos, y la transformación cabe en 1.5 s', () => {
@@ -197,8 +201,8 @@ prueba('diff: los índices de tacha y de entrada van de izquierda a derecha, sin
   const escalon = (i) => Math.min(i, TOPE - 1) * PASO;
 
   let peor = 0;
-  for (const t of temas) {
-    const d = diffFrase(t.error_tipico.mal, t.error_tipico.bien);
+  for (const t of errores) {
+    const d = diffFrase(t.mal, t.bien);
     const { plan, tachas, entradas } = numerarCambios(d.piezas);
     assert.equal(plan.length, d.piezas.length);
     assert.equal(tachas, d.piezas.filter((p) => p.tipo === 'sale' || p.tipo === 'letras').length, `${t.id}: tachas`);
@@ -224,41 +228,88 @@ prueba('diff: los índices de tacha y de entrada van de izquierda a derecha, sin
   assert.ok(peor <= 1500, `la transformación más larga tarda ${peor} ms`);
 });
 
-/* ---------- lo que las pantallas dibujan ---------- */
+/* ---------- datos ---------- */
 
-prueba('cada tema trae tres ejemplos con audio y su error con audio', () => {
+prueba('el archivo es versión 3, con ids únicos y cada tema en un bloque que existe', () => {
+  assert.equal(datos.version, 3);
+  assert.ok(Object.keys(datos.bloques).length > 0 && temas.length > 0);
+  assert.equal(new Set(temas.map((t) => t.id)).size, temas.length, 'ids repetidos');
+  for (const t of temas) assert.ok(datos.bloques[t.bloque], `${t.id} en bloque ${t.bloque}`);
+  for (const b of Object.keys(datos.bloques)) assert.ok(temas.some((t) => t.bloque === b), `bloque ${b} vacío`);
+});
+
+prueba('todos los temas son v3 y traen lo que la pantalla dibuja', () => {
   for (const t of temas) {
-    assert.equal(t.ejemplos.length, 3, `${t.id}: ejemplos`);
-    for (const e of t.ejemplos) assert.ok(e.en && e.es && e.audio && e.audio_lento, `${t.id}: ejemplo incompleto`);
-    assert.ok(t.error_tipico.mal && t.error_tipico.bien && t.error_tipico.audio_bien, `${t.id}: error incompleto`);
+    assert.ok(G.esTemaV3(t), `${t.id}: no es v3`);
+    assert.ok(t.titulo && t.idea && G.conDatos(t.ejemplos) && G.conDatos(t.errores) && G.conDatos(t.ejercicios), `${t.id}: incompleto`);
+    for (const e of t.ejemplos) assert.ok(e.en && e.es, `${t.id}: ejemplo incompleto`);
   }
 });
 
-prueba('«Detener»: el ícono stop existe y el botón se monta de nuevo al cambiar de variante', () => {
-  assert.match(leer('src/shared/ui/Icon.tsx'), /\bstop:\s*\{ Componente: StopIcon \}/);
-  assert.match(leer('src/shared/ui/Button.tsx'), /key=\{variant\}/);
-  assert.match(leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx'), /'Detener'/);
-});
-
-prueba('la regla de temas abiertos no cambió: 3 por bloque, y un tema con clave desbloqueada ya no es cerrado', () => {
-  const lista = leer('src/features/gramatica/screens/GramaticaScreen.tsx');
-  assert.match(lista, /export const GRATIS_POR_BLOQUE = 3;/);
-  assert.match(lista, /n >= GRATIS_POR_BLOQUE && !clavesVistas\.has\(`gramatica:\$\{tema\.id\}`\)/);
-  assert.match(leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx'), /GRATIS_POR_BLOQUE/);
-  const porBloque = new Map();
-  for (const t of temas) porBloque.set(t.bloque, [...(porBloque.get(t.bloque) ?? []), t]);
-  assert.equal(porBloque.size, 9);
-  for (const lista of porBloque.values()) assert.ok(lista.length > 3, 'cada bloque tiene temas cerrados y abiertos');
-});
-
-prueba('el error que se corrige: se anuncia completo, se puede repetir y la pantalla ya no trae la sección vieja', () => {
-  const heroe = leer('src/features/gramatica/components/ErrorQueSeCorrige.tsx');
-  assert.match(heroe, /`Incorrecta: \$\{mal\}\. Correcta: \$\{bien\}\.`/);
-  assert.match(heroe, /label="Ver otra vez"/);
-  assert.match(heroe, /modo === 'estatico' \? null/);
+prueba('gramática es solo de lectura: ningún dato trae audio y la pantalla no reproduce nada', () => {
+  assert.ok(!/"audio/.test(leer('assets/data/gramatica.json')));
   const pantalla = leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx');
-  assert.match(pantalla, /titulo="El error que se corrige"/);
-  assert.ok(!pantalla.includes('En qué te vas a equivocar'));
+  assert.ok(!/AudioButton|services\/audio|EjemploFrase|ErrorQueSeCorrige|'Detener'/.test(pantalla));
 });
 
-console.log(`\ncheck:gramatica ${total} pruebas ok\n`);
+prueba('dentro de cada bloque los temas van de nivel 1 a 5', () => {
+  for (const b of Object.keys(datos.bloques)) {
+    const niveles = temas.filter((t) => t.bloque === b).map((t) => t.nivel);
+    assert.deepEqual(niveles, [...niveles].sort((x, y) => x - y), b);
+  }
+});
+
+prueba('gratis es un campo del tema: los 3 más fáciles de cada bloque, y el muro lo lee a él y no a la posición', () => {
+  for (const t of temas) assert.equal(typeof t.gratis, 'boolean', `${t.id}: sin gratis`);
+  for (const b of Object.keys(datos.bloques)) {
+    const lista = temas.filter((t) => t.bloque === b);
+    const abiertos = lista.filter((t) => t.gratis);
+    assert.equal(abiertos.length, 3, `${b}: ${abiertos.length} gratis`);
+    const nivelMasAltoAbierto = Math.max(...abiertos.map((t) => t.nivel));
+    for (const t of lista.filter((x) => !x.gratis)) assert.ok(t.nivel >= nivelMasAltoAbierto, `${b}: ${t.id} es más fácil que uno gratis`);
+  }
+  const lista = leer('src/features/gramatica/screens/GramaticaScreen.tsx');
+  assert.match(lista, /!tema\.gratis && !clavesVistas\.has\(`gramatica:\$\{tema\.id\}`\)/);
+  const pantalla = leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx');
+  assert.match(pantalla, /if \(tema\.gratis\) return cuerpo;/);
+  assert.match(pantalla, /<MuroDesbloqueo/);
+  for (const src of [lista, pantalla]) assert.ok(!/GRATIS_POR_BLOQUE|posicion/.test(src), 'el muro no cuenta posiciones');
+  assert.match(leer('src/config/monetizacion.ts'), /export const ANUNCIOS_ACTIVOS = false;/);
+});
+
+/* ---------- ejercicios ---------- */
+
+prueba('cada ejercicio trae tantos huecos como respuestas, y su respuesta se califica bien a sí misma', () => {
+  for (const t of temas) {
+    for (const e of t.ejercicios) {
+      assert.equal(G.partirHueco(e.hueco).huecos, G.respuestasEsperadas(e.respuesta).length, `${t.id}: ${e.hueco}`);
+      assert.ok(G.calificarEjercicio(e.respuesta, G.respuestasEsperadas(e.respuesta)).every(Boolean), `${t.id}: ${e.respuesta}`);
+    }
+  }
+});
+
+prueba('calificar: ignora mayúsculas, espacios de más y el apóstrofo curvo; « / » son huecos que se califican aparte', () => {
+  assert.deepEqual(G.calificarEjercicio("don't", ['  DON’T ']), [true]);
+  assert.deepEqual(G.calificarEjercicio('used to', ['used    to']), [true]);
+  assert.deepEqual(G.calificarEjercicio('used', ['use']), [false]);
+  assert.deepEqual(G.calificarEjercicio('used / to / working', ['Used', 'to', 'work']), [true, true, false]);
+  assert.deepEqual(G.calificarEjercicio('do / live', ['', 'live']), [false, true]);
+  assert.deepEqual(G.calificarEjercicio('do / live', ['do']), [false], 'una cuenta de huecos distinta nunca se marca bien a medias');
+  assert.equal(G.conDatos([]), false);
+  assert.equal(G.conDatos(undefined), false);
+});
+
+/* ---------- la pantalla ---------- */
+
+prueba('la pantalla sigue el orden de secciones, deja «Mis notas» al final y usa el helper de negritas', () => {
+  const src = leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx');
+  const orden = ['"Qué es"', 'ListaUsos', 'ListaFormas', 'RespuestasCortas', 'ListaFormacion', '"Así se dice"', 'ListaErrores', 'ListaAlHablar', 'ListaSeConfunde', '"Ojo"', 'ListaEjercicios', '"Mis notas"'];
+  const desde = src.indexOf('const cuerpo');
+  const pos = orden.map((x) => src.indexOf(x, desde));
+  pos.forEach((p, i) => assert.ok(p > 0, `falta ${orden[i]}`));
+  for (let i = 1; i < pos.length; i++) assert.ok(pos[i] > pos[i - 1], `${orden[i]} va después de ${orden[i - 1]}`);
+  assert.ok(src.includes('TextoNegrita'));
+  assert.ok(!/function Negrita/.test(src));
+});
+
+console.log(`\ncheck:gramatica ${total} pruebas ok (${temas.length} temas, ${errores.length} errores)\n`);

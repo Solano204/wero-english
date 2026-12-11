@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Card, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
+import { EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
 import { ListaEjercicios } from '@/features/gramatica/components/EjercicioHueco';
 import {
   hayFormas,
@@ -15,30 +15,29 @@ import {
   RespuestasCortas,
 } from '@/features/gramatica/components/SeccionesV3';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
-import { FormulaFichas } from '@/features/gramatica/components/FormulaFichas';
 import { MisNotas } from '@/features/gramatica/components/MisNotas';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
-import { conDatos, esTemaV3 } from '@/domain/gramatica';
+import { conDatos } from '@/domain/gramatica';
 import { color, font, space, text, aparecerSubiendo, escalon } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
-import { GRATIS_POR_BLOQUE } from './GramaticaScreen';
 import { useTemaGramatica } from '@/features/gramatica/hooks/useTemaGramatica';
 
 /**
- * Un tema de gramática. Los temas v3 (traen `formas`) suman usos, formas, respuestas cortas, formación, errores,
- * notas al hablar, confusiones y ejercicios; los v2 siguen con «Cuándo se usa», la fórmula, «La diferencia» y «El error
- * que se corrige». Cada sección aparece solo si su campo existe y no viene vacío. «Mis notas» siempre va al final.
+ * Un tema de gramática, en el formato v3: gancho, idea, usos, formas, respuestas cortas, formación, ejemplos,
+ * errores, al hablar, se confunde, ojo y ejercicios. Cada sección aparece solo si su campo existe y no viene vacío.
+ * «Mis notas» siempre va al final. Los campos viejos `cuando` y `formula` siguen en los datos por compatibilidad,
+ * pero no se muestran: lo mismo se ve mejor en «Cuándo se usa» (usos) y «Cómo se arma» (formas).
  *
  * El orden de la pantalla es el orden en que se entiende algo: primero
- * qué es, luego cuándo se usa, luego cómo se arma, luego ejemplos, y al
- * final el error típico.
+ * qué es, luego cuándo se usa, luego cómo se arma, luego ejemplos, y
+ * después los errores.
  *
- * El error va al final a propósito. Puesto arriba, la gente lo lee, se
+ * Los errores van después de los ejemplos a propósito. Puesto arriba, la gente lo lee, se
  * queda con la frase mal escrita y la recuerda mejor que la correcta.
  * Al final, ya tiene con qué contrastarla.
  */
 export function GramaticaTemaScreen() {
-  const { nav, gramatica, reducido, scrollY, tema, muro, posicion } = useTemaGramatica();
+  const { nav, gramatica, reducido, scrollY, tema, muro } = useTemaGramatica();
 
   if (!tema) {
     return (
@@ -54,7 +53,6 @@ export function GramaticaTemaScreen() {
     );
   }
 
-  const v3 = esTemaV3(tema);
   let orden = 0;
   const paso = () => escalon(++orden);
 
@@ -75,18 +73,6 @@ export function GramaticaTemaScreen() {
       {tema.idea ? (
         <Bloque titulo="Qué es" retraso={paso()}>
           <TextoNegrita texto={tema.idea} estilo={styles.parrafo} />
-        </Bloque>
-      ) : null}
-
-      {!v3 && tema.cuando ? (
-        <Bloque titulo="Cuándo se usa" retraso={paso()}>
-          <Text style={styles.parrafo}>{tema.cuando}</Text>
-        </Bloque>
-      ) : null}
-
-      {!v3 && tema.formula ? (
-        <Bloque titulo="Cómo se arma" retraso={paso()}>
-          <FormulaFichas formula={tema.formula} scrollY={scrollY} />
         </Bloque>
       ) : null}
 
@@ -117,20 +103,6 @@ export function GramaticaTemaScreen() {
       {conDatos(tema.ejemplos) ? (
         <Bloque titulo="Así se dice" retraso={paso()}>
           <ListaEjemplos ejemplos={tema.ejemplos} />
-        </Bloque>
-      ) : null}
-
-      {!v3 && tema.contraste ? (
-        <Bloque titulo="La diferencia" retraso={paso()}>
-          <Card>
-            <TextoNegrita texto={tema.contraste} estilo={styles.parrafo} />
-          </Card>
-        </Bloque>
-      ) : null}
-
-      {!v3 && tema.error_tipico ? (
-        <Bloque titulo="El error que se corrige" retraso={paso()}>
-          <ListaErrores errores={[tema.error_tipico]} />
         </Bloque>
       ) : null}
 
@@ -172,10 +144,9 @@ export function GramaticaTemaScreen() {
     </Screen>
   );
 
-  // Los primeros de cada bloque van abiertos: quien llega aquí trae una
-  // duda concreta y tiene que poder resolver algo antes de que se le
-  // pida nada.
-  if (posicion < GRATIS_POR_BLOQUE) return cuerpo;
+  // Los temas gratis van abiertos: quien llega aquí trae una duda concreta
+  // y tiene que poder resolver algo antes de que se le pida nada.
+  if (tema.gratis) return cuerpo;
 
   return (
     <MuroDesbloqueo
@@ -226,7 +197,6 @@ const styles = StyleSheet.create({
     color: color.text,
     lineHeight: font.size.md * 1.6,
   },
-  pila: { gap: space.md },
   ojoTexto: {
     fontFamily: font.family.body,
     fontSize: font.size.md,

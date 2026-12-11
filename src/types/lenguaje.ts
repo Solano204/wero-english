@@ -71,6 +71,8 @@ export interface GramaticaTema {
   gancho: string;
   /** 1 a 5. */
   nivel: number;
+  /** Abierto sin anuncio. Es del tema, no de su posición en el bloque. */
+  gratis: boolean;
   /** Qué es, en dos o tres frases. */
   idea: string;
   /** Cuándo se usa. */

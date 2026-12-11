@@ -12,19 +12,15 @@ import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
 /**
  * Gramática, el índice.
  *
- * Nueve bloques, ochenta temas. Se entra por bloque y no por lista plana:
- * ochenta filas seguidas no se leen, se abandonan. Cada bloque es una
+ * Diez bloques, ciento veintiún temas. Se entra por bloque y no por lista
+ * plana: tantas filas seguidas no se leen, se abandonan. Cada bloque es una
  * tarjeta como las de Practicar y sus temas son renglones dentro de ella.
  *
- * Los tres primeros temas de cada bloque están abiertos. El resto pide
- * un anuncio, una vez, y queda abierto para siempre. La razón de que
- * sean los tres primeros y no los tres últimos: quien llega a gramática
- * viene con una duda concreta, y tiene que poder resolver algo antes de
- * que se le pida nada.
+ * Cada tema dice en su campo `gratis` si está abierto. El resto pide un
+ * anuncio, una vez, y queda abierto para siempre (solo con
+ * ANUNCIOS_ACTIVOS). El campo es del tema, no de su posición: reordenar
+ * un bloque no cambia qué es gratis.
  */
-
-/** Cuántos temas de cada bloque están abiertos sin anuncio. */
-export const GRATIS_POR_BLOQUE = 3;
 
 export function GramaticaScreen() {
   const { nav, reducido, gramatica, clavesVistas, conNota, abierto, setAbierto, porBloque, niveles, bloques, abrirTema } = useGramatica();
@@ -60,7 +56,7 @@ export function GramaticaScreen() {
                       key={tema.id}
                       tema={tema}
                       niveles={niveles}
-                      cerrado={ANUNCIOS_ACTIVOS && n >= GRATIS_POR_BLOQUE && !clavesVistas.has(`gramatica:${tema.id}`)}
+                      cerrado={ANUNCIOS_ACTIVOS && !tema.gratis && !clavesVistas.has(`gramatica:${tema.id}`)}
                       conNota={conNota.has(tema.id)}
                       primero={n === 0}
                       indice={n}

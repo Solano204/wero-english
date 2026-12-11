@@ -27,11 +27,5 @@ export function useTemaGramatica() {
   );
   const muro = useDesbloqueo('gramatica', params.temaId);
 
-  /** Posición dentro de su bloque: decide si necesita anuncio. */
-  const posicion = useMemo(() => {
-    if (!tema) return 0;
-    return gramatica.temas.filter((t) => t.bloque === tema.bloque).findIndex((t) => t.id === tema.id);
-  }, [gramatica, tema]);
-
-  return { nav, gramatica, reducido, scrollY, tema, muro, posicion };
+  return { nav, gramatica, reducido, scrollY, tema, muro };
 }
