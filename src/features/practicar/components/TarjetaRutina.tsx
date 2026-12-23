@@ -13,7 +13,7 @@ interface Props {
 }
 
 /**
- * «Tu rutina de hoy» como camino secundario, debajo de HOY: 10 frases al azar que cambian cada día. HOY es la única
+ * «Tu rutina de hoy» como camino secundario, debajo de HOY: 10 frases al azar, otras en cada sesión. HOY es la única
  * tarjeta con botón primario; la rutina es otra forma de practicar, no otro «lo que te toca».
  */
 export function TarjetaRutina({ rutina, cargando, onEmpezar }: Props) {
@@ -25,7 +25,7 @@ export function TarjetaRutina({ rutina, cargando, onEmpezar }: Props) {
     );
   }
 
-  if (!rutina || rutina.total === 0) return null;
+  if (!rutina) return null;
 
   const hecha = rutina.hecha;
 
@@ -35,11 +35,11 @@ export function TarjetaRutina({ rutina, cargando, onEmpezar }: Props) {
         <Text style={styles.titulo}>{hecha ? 'Rutina de hoy hecha' : 'O prueba tu rutina al azar'}</Text>
         <Text style={styles.descripcion}>
           {hecha
-            ? 'Puedes repetirla si quieres.'
+            ? 'Puedes hacer otra con frases distintas.'
             : `${TOTAL_RUTINA} frases: ${RUTINA_NO_DOMINADAS} por dominar y ${RUTINA_REPASO} de repaso.`}
         </Text>
       </View>
-      <Button label={hecha ? 'Repetir' : 'Hacer rutina'} icon={hecha ? 'repeat' : 'play'} variant="ghost" onPress={onEmpezar} />
+      <Button label={hecha ? 'Hacer otra' : 'Hacer rutina'} icon={hecha ? 'repeat' : 'play'} variant="ghost" onPress={onEmpezar} />
     </View>
   );
 }

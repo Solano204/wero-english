@@ -75,6 +75,7 @@ export function useSesionEstudio() {
     summary,
     proximoRepaso,
     nuevasCatalogo,
+    apagadas,
   } = useSessionStore(
     useShallow((s) => ({
       phase: s.phase,
@@ -96,6 +97,7 @@ export function useSesionEstudio() {
       summary: s.summary,
       proximoRepaso: s.proximoRepaso,
       nuevasCatalogo: s.nuevasCatalogo,
+      apagadas: s.apagadas,
     }))
   );
 
@@ -265,5 +267,5 @@ export function useSesionEstudio() {
     next();
   };
 
-  return { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
+  return { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
 }

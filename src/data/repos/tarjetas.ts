@@ -1,8 +1,9 @@
 import { getDb } from '@/data/cliente';
 import { correr, type Parte } from './lote';
-import { consultaContarVencidas, consultaDiagnosticoCola, consultaNuevas, consultaContarNuevas, consultaProximoRepaso, semillaDeSesion, consultaVencidas, paramsUpsertTarjeta, SQL_UPSERT_TARJETA } from './cola';
+import { consultaContarVencidas, consultaDiagnosticoCola, consultaNuevas, consultaContarNuevas, consultaProximoRepaso, semillaDeSesion, consultaVencidas, consultaVencidasPorNivel, paramsUpsertTarjeta, SQL_UPSERT_TARJETA } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
 import { semillaDe } from '@/data/semilla/semillaAleatoria';
+import type { RepasosApagados } from '@/domain/cola';
 import type { CardState, ContentFilter, Entry } from '@/types';
 
 /**
@@ -103,6 +104,21 @@ export function parteContarNuevas(usuarioId: number, filter: ContentFilter): Par
 
 export function countDue(usuarioId: number, filter: ContentFilter, now = Date.now()): Promise<number> {
   return correr(parteContarVencidas(usuarioId, filter, now));
+}
+
+/** Las vencidas de los niveles apagados en Ajustes: la sesión no las trae, así que la pantalla las dice. */
+export function parteVencidasApagadas(usuarioId: number, filter: ContentFilter, now = Date.now()): Parte<RepasosApagados[]> {
+  const q = consultaVencidasPorNivel(usuarioId, filter, now);
+  return {
+    sql: q.sql,
+    params: q.params,
+    columnas: ['nivel', 'n'],
+    leer: (filas) => (filas as unknown as RepasosApagados[]).filter((a) => !filter.niveles.includes(a.nivel)),
+  };
+}
+
+export function getVencidasApagadas(usuarioId: number, filter: ContentFilter): Promise<RepasosApagados[]> {
+  return correr(parteVencidasApagadas(usuarioId, filter));
 }
 
 /** Vencidas, de aprendizaje y fantasma, para la pantalla de Diagnóstico. */

@@ -64,6 +64,11 @@ export function rutaLenta(ruta: string): string {
   return ruta.replace(/\.mp3$/, '_lento.mp3');
 }
 
+/** Todo lo que suena o se ve en una frase: inglés, su lento, español e imagen. Un pack es la suma de sus frases. */
+export function mediosDeFrase(e: { audio_en: string | null; audio_es: string | null; imagen: string | null }): string[] {
+  return [e.audio_en, e.audio_en && rutaLenta(e.audio_en), e.audio_es, e.imagen].filter((r): r is string => Boolean(r));
+}
+
 /** El audio de un escenario de Aventura: en sus JSON va suelto (`esc01_a1n1.mp3`); en la app, en `aud/esc/`.
  * Sin versión, como toda ruta de la app: rutaRemota() le pone MEDIOS_VERSION.aud en el bucket (`aud/v2/esc/`).
  */

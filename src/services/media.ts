@@ -2,7 +2,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { Asset } from 'expo-asset';
 import { NetworkStateType, addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
 import type { ImageSourcePropType } from 'react-native';
-import { bundledModule } from '@/assets/bundled';
+import { PACKS_INCLUIDOS, bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
 import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRemota, urlDeMedio } from '@/config/medios';
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
@@ -11,6 +11,11 @@ import { vigente } from '@/services/cuenta/consentimiento';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
+
+/** ¿El pack viene completo en el APK? Sale del mapa de assets, no de un campo de packs.json. */
+export function packIncluido(packId: string): boolean {
+  return PACKS_INCLUIDOS.includes(packId);
+}
 
 /**
  * Resuelve una ruta relativa del JSON ("aud/18.mp3", "img/err/err_001.webp")

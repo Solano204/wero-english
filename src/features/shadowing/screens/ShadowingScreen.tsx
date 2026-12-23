@@ -74,6 +74,7 @@ export function ShadowingScreen() {
 
         <Button label="Siguiente" icon="arrow-right" iconAlFinal variant="ghost" onPress={() => void s.siguiente()} full />
       </View>
+      {s.hoja}
     </Screen>
   );
 }

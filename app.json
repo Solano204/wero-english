@@ -17,13 +17,13 @@
       "supportsTablet": false,
       "bundleIdentifier": "app.wero.mobile",
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "Wero usa el micrófono para oír la palabra que dices y decirte cuál entendió. Wero no graba ni guarda el audio.",
-        "NSSpeechRecognitionUsageDescription": "El servicio de voz del teléfono entiende la palabra que dijiste para compararla con la que se pidió; puede procesarla en sus servidores. Wero no guarda el audio."
+        "NSMicrophoneUsageDescription": "Wero usa el micrófono para oír la palabra que dices y decirte cuál entendió. Tu última grabación se guarda solo en este teléfono.",
+        "NSSpeechRecognitionUsageDescription": "El servicio de voz del teléfono entiende la palabra que dijiste para compararla con la que se pidió; puede procesarla en sus servidores."
       }
     },
     "android": {
       "package": "app.wero.mobile",
-      "versionCode": 7,
+      "versionCode": 8,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1F5BFF"
@@ -113,7 +113,7 @@
         "expo-speech-recognition",
         {
           "microphonePermission": "Wero necesita el micrófono para oírte decir la palabra.",
-          "speechRecognitionPermission": "El servicio de voz del teléfono entiende lo que dices y puede procesarlo en sus servidores. Wero no guarda el audio.",
+          "speechRecognitionPermission": "El servicio de voz del teléfono entiende lo que dices y puede procesarlo en sus servidores.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox"
           ]
@@ -121,11 +121,13 @@
       ],
       ["expo-audio", { "enableBackgroundPlayback": false }],
       "./plugins/withFirmaRelease.js",
+      "./plugins/withCmakeNativo.js",
+      "./plugins/withRespaldo.js",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/adaptive-icon.png",
-          "backgroundColor": "#07080B",
+          "image": "./assets/splash-wero.png",
+          "backgroundColor": "#1F5BFF",
           "imageWidth": 200,
           "resizeMode": "contain"
         }

@@ -1,6 +1,7 @@
 {
-  "_nota": "Presupuestos de tamaño (docs/RENDIMIENTO.md, «Presupuestos y candados»): lo logrado al cerrar la serie + 10 %. Se revisan con npm run presupuesto. aabBytes queda en null hasta medir el AAB release en tu máquina; entonces se pone el tamaño + 10 %.",
-  "hermesBytes": 8017722,
-  "assetsBytes": 2892492,
-  "aabBytes": null
+  "_nota": "Topes de tamaño (docs/RENDIMIENTO.md, «Presupuestos y candados»). El ancla es Google Play: arriba de 200 MB de descarga avisa a quien instala con datos móviles (el rechazo es a los 500). Con los tres primeros llenos, la descarga queda abajo de su tope de 150 MB.",
+  "hermesBytes": 15728640,
+  "assetsBytes": 15728640,
+  "mediosBytes": 83886080,
+  "descargaBytes": 157286400
 }

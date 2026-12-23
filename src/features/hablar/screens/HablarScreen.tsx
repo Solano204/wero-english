@@ -4,6 +4,7 @@ import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AudioButton, Button, Card, Carga, EmptyState, Icon, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
+import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
 import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
@@ -45,6 +46,7 @@ export function HablarScreen() {
   const [intentos, setIntentos] = useState<IntentoHablar[]>([]);
   const [avisoMic, setAvisoMic] = useState<string | null>(null);
 
+  const { pedir, hoja } = useConsentimiento();
   const micEstado = voz.isAvailable();
 
   // El historial guardado (últimos 200). Si falla la lectura, el chat arranca vacío y la práctica sigue.
@@ -76,6 +78,8 @@ export function HablarScreen() {
       setAvisoMic(micEstado.razon);
       return;
     }
+    // Antes de tocar el micrófono, la hoja que dice adónde va la voz.
+    if (!(await pedir('microfono'))) return;
     const permiso = await voz.requestPermission();
     if (!permiso) {
       setAvisoMic('Activa el permiso de micrófono para practicar hablando.');
@@ -153,6 +157,15 @@ export function HablarScreen() {
           >
             <Icon name="microphone" size="sm" color={color.accent} />
             <Text style={styles.aventuraTexto}>Con Wero</Text>
+          </Presionable>
+          <Presionable
+            onPress={() => nav.navigate('Clips')}
+            accessibilityRole="button"
+            accessibilityLabel="Abrir Clips"
+            style={styles.aventuraBtn}
+          >
+            <Icon name="play" size="sm" color={color.accent} />
+            <Text style={styles.aventuraTexto}>Clips</Text>
           </Presionable>
         </View>
 
@@ -276,12 +289,13 @@ export function HablarScreen() {
           );
         }}
       </Carga>
+      {hoja}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  accesos: { flexDirection: 'row', gap: space.sm },
+  accesos: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   flex: { flex: 1 },
   cabecera: {
     paddingHorizontal: layout.screenPad,

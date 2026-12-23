@@ -6,6 +6,7 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Button, Card, Header, Screen } from '@/shared/ui';
+import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import * as audio from '@/services/audio';
 import * as speech from '@/services/voz';
@@ -31,6 +32,7 @@ export function DiagnosticoAudioScreen() {
   // audio se corta, y la prueba mediría eso en vez de la falla.
   useKeepAwake();
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
+  const { pedir, hoja } = useConsentimiento();
   const [n, setN] = useState(audio.contadoresAudio());
   const [estado, setEstado] = useState<Estado>('idle');
   const [progreso, setProgreso] = useState({ hecho: 0, total: 0 });
@@ -79,7 +81,8 @@ export function DiagnosticoAudioScreen() {
       )
     );
 
-  const microfono = () =>
+  const microfono = async () => {
+    if (!(await pedir('microfono'))) return;
     void correr('microfono', () =>
       audio.pruebaConMicrofono(
         async () => {
@@ -91,6 +94,7 @@ export function DiagnosticoAudioScreen() {
         () => corriendo.current
       )
     );
+  };
 
   const copiar = async () => {
     const cabeza = `Wero ${Constants.expoConfig?.version ?? '?'} · ${Platform.OS} ${String(
@@ -170,7 +174,7 @@ export function DiagnosticoAudioScreen() {
           label={
             estado === 'microfono' ? `Detener (${progreso.hecho}/${progreso.total})` : 'Prueba con micrófono'
           }
-          onPress={microfono}
+          onPress={() => void microfono()}
           variant={estado === 'microfono' ? 'secondary' : 'primary'}
           disabled={ocupado && estado !== 'microfono'}
           full
@@ -229,6 +233,7 @@ export function DiagnosticoAudioScreen() {
             </Text>
           ))}
       </Card>
+      {hoja}
     </Screen>
   );
 }

@@ -1,5 +1,6 @@
 import type { ContentFilter } from '@/types';
 import type { Nivel } from '@/types';
+import { conteo } from '@/domain/texto';
 
 /**
  * Cómo se arma una sesión de Study. Todo puro: la base solo entrega
@@ -33,9 +34,29 @@ export const MAX_REINSERCIONES = 1;
 export const REINSERCION_MIN = 3;
 export const REINSERCION_MAX = 5;
 
-/** Study ignora el filtro de nivel a propósito (ver useSessionStore); el modo limpio sí cuenta. */
+/** Lo que cuenta en Estudiar, HOY y los avisos: modo limpio y Dificultad de Ajustes, nunca un pack ni un mundo. */
 export function filtroEstudio(f: ContentFilter): ContentFilter {
-  return { modoLimpio: f.modoLimpio, niveles: [1, 2, 3] as Nivel[] };
+  return { modoLimpio: f.modoLimpio, niveles: f.niveles };
+}
+
+/** La Dificultad de Ajustes, por nivel. */
+export const NOMBRE_NIVEL: Readonly<Record<Nivel, string>> = { 1: 'Fácil', 2: 'Media', 3: 'Difícil' };
+
+/** Repasos vencidos de un nivel que la persona apagó: no entran a la sesión, pero se dicen. */
+export interface RepasosApagados {
+  nivel: Nivel;
+  n: number;
+}
+
+/** «23 repasos en Difícil (apagado)» o «4 repasos en Media y 23 en Difícil (apagados)». Null si no hay. */
+export function textoApagados(apagados: readonly RepasosApagados[]): string | null {
+  const [primero, ...resto] = apagados;
+  if (!primero) return null;
+  const partes = [
+    `${conteo(primero.n, 'repaso')} en ${NOMBRE_NIVEL[primero.nivel]}`,
+    ...resto.map((a) => `${a.n} en ${NOMBRE_NIVEL[a.nivel]}`),
+  ];
+  return `${partes.join(' y ')} (${resto.length > 0 ? 'apagados' : 'apagado'})`;
 }
 
 /** Nuevas que todavía caben hoy. */

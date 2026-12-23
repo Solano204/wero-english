@@ -1,7 +1,7 @@
 /**
  * El paso obligatorio antes de cada build (docs/CHECKLIST_RELEASE.md): corre en orden typecheck, lint, todos los
- * `check:*` (incluido check:perf), la verificación de dominio y la auditoría de diseño. Se detiene en el primero que
- * falla y dice cuál.
+ * `check:*` (incluido check:perf), la verificación de dominio, la auditoría de diseño y el presupuesto de tamaño (al
+ * final: exporta el bundle y tarda minutos). Se detiene en el primero que falla y dice cuál.
  *
  *   npm run verificar
  */
@@ -24,7 +24,7 @@ const checks = Object.keys(scripts)
   .filter((s) => s.startsWith('check:'))
   // check:perf al final de los checks: sus avisos se leen mejor después de los de cada pantalla.
   .sort((a, b) => (a === 'check:perf') - (b === 'check:perf') || a.localeCompare(b));
-const pasos = ['typecheck', 'lint', ...checks, 'verify', 'audit:diseno'];
+const pasos = ['typecheck', 'lint', ...checks, 'verify', 'audit:diseno', 'presupuesto'];
 
 const inicio = Date.now();
 for (const [i, paso] of pasos.entries()) {

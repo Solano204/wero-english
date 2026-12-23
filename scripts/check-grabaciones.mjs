@@ -67,7 +67,14 @@ await prueba('borrar los datos del usuario se lleva sus grabaciones', () => {
 await prueba('el aviso de privacidad dice que se guardan y su versión subió', () => {
   const md = leer('docs/PRIVACIDAD.md');
   assert.doesNotMatch(md, /no la graba ni la guarda/);
-  assert.match(md, /Wero guarda en tu teléfono la grabación de cada intento/);
+  // Cable trampa a propósito: la frase está fija para que reescribir el aviso truene aquí y obligue a revisar
+  // que siga describiendo cómo se guardan las grabaciones. No es fragilidad, es el punto.
+  // Antes: "Wero guarda en tu teléfono la grabación de cada intento"; cambió con la grabación única (check-grabacion-unica.mjs).
+  assert.match(
+    md,
+    /De cada ejercicio se conserva una sola: al guardarse la nueva se borra la anterior\./,
+    'el aviso de privacidad tiene que describir el guardado de grabaciones (una sola por ejercicio); si cambiaste el texto a propósito, actualiza esta línea',
+  );
   const { VERSION_AVISO } = Object.fromEntries([...leer('src/config/legal.ts').matchAll(/export const (VERSION_AVISO) = (\d+);/g)].map((m) => [m[1], Number(m[2])]));
   assert.ok(VERSION_AVISO >= 2);
   assert.doesNotMatch(leer('src/features/cuenta/legal/textos.ts'), /no la graba ni la guarda/, 'el texto de la app está regenerado');

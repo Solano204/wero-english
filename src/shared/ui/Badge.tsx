@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { NOMBRE_NIVEL } from '@/domain/cola';
 import { acento, color, font, radius, space } from '@/theme';
 import type { Registro, Vulgaridad } from '@/types';
 import { Icon, type IconName } from './Icon';
@@ -63,8 +64,7 @@ export function RegistroBadge({ registro }: { registro: Registro }) {
 }
 
 export function LevelBadge({ nivel }: { nivel: 1 | 2 | 3 }) {
-  const labels = ['Fácil', 'Media', 'Difícil'] as const;
-  return <Badge label={labels[nivel - 1] ?? 'Media'} tone="neutral" small />;
+  return <Badge label={NOMBRE_NIVEL[nivel]} tone="neutral" small />;
 }
 
 const tones: Record<Tone, { wrap: object; text: object }> = {

@@ -4,13 +4,13 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "bloques": [
       {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero es una app para aprender inglés. La hicimos para que funcione sin mandar tu información a ningún servidor nuestro: no tenemos servidor ni base de datos en internet. Todo lo que la app guarda sobre ti vive en tu teléfono."
+            "texto": "Wero es una app para aprender inglés. La hicimos para que funcione sin mandar tu información a ningún servidor nuestro: no tenemos servidor ni base de datos en internet. Todo lo que la app guarda sobre ti vive en tu teléfono; Android puede respaldar tu avance en tu propia cuenta de Google, pero nunca tus grabaciones."
           }
         ]
       },
@@ -34,10 +34,10 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "[COMPLETAR: nombre completo o razón social], con domicilio en [COMPLETAR: domicilio], [COMPLETAR: ciudad], México. Contacto para todo lo de este aviso: "
+            "texto": "Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Fracc. El Cedro, C.P. 30010, Comitán de Domínguez, Chiapas, México. Contacto para todo lo de este aviso: "
           },
           {
-            "texto": "[COMPLETAR: correo de contacto]",
+            "texto": "darenow76iforja@gmail.com",
             "negrita": true
           },
           {
@@ -124,7 +124,11 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu voz. En «Di la palabra» y en Hablar, Wero guarda en tu teléfono la grabación de cada intento, junto con el texto de lo que se entendió (las opciones que propone el reconocedor) y si acertaste. En Shadowing tu grabación solo sirve para compararla con el original y no se guarda."
+            "texto": "Tu voz.",
+            "negrita": true
+          },
+          {
+            "texto": " En «Di la palabra» y en Hablar, Wero sí graba lo que dices. La grabación se guarda solo en tu teléfono, en el espacio privado de la app. De cada ejercicio se conserva una sola: al guardarse la nueva se borra la anterior. También se guarda el texto que se entendió y si acertaste."
           }
         ]
       },
@@ -132,7 +136,15 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Wero no manda tus grabaciones a ningún servidor nuestro. Se borran con «Borrar mis datos», al borrar tu cuenta o al desinstalar la app."
+            "texto": "Wero no manda la grabación a ningún servidor. Tu avance sí entra en el respaldo de Android; tus grabaciones no, ni al cambiar de teléfono. Se borran con «Borrar todos mis datos», al borrar tu cuenta o al desinstalar la app."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "En Shadowing, tu grabación es un archivo temporal para compararte con el original."
           }
         ]
       },
@@ -156,14 +168,19 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Todo se guarda "
-          },
+            "texto": "Todo se guarda en tu teléfono, dentro de la app. Wero no lo manda a ningún servidor nuestro. Si desinstalas la app, se borra del teléfono."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
           {
-            "texto": "solo en tu teléfono",
+            "texto": "El respaldo de Android.",
             "negrita": true
           },
           {
-            "texto": ", dentro de la app. Wero no lo manda a ningún servidor nuestro. Si desinstalas la app, todo se borra con ella."
+            "texto": " Si tienes activada la copia de seguridad de tu teléfono, Android guarda una copia de tu cuenta en Wero, tu avance, el texto de tus intentos y tus ajustes en tu cuenta de Google, para que no los pierdas al cambiar de teléfono. Nosotros no la recibimos ni podemos verla. Tus grabaciones de voz y los archivos descargados no entran en esa copia. La puedes apagar o borrar en los ajustes de tu teléfono y de tu cuenta de Google."
           }
         ]
       },
@@ -243,7 +260,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Hay cuatro momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
+            "texto": "Hay cinco momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
           }
         ]
       },
@@ -267,7 +284,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Si tu teléfono puede reconocer inglés sin conexión (Android 13 o más nuevo, con el paquete de inglés instalado), tu voz se procesa en el teléfono y no sale de él. Si no, la procesa el servicio de voz de tu teléfono (normalmente el de Google), que puede mandarla a sus servidores para entenderla, bajo la política de privacidad de Google. En los dos casos, Wero no graba ni guarda el audio."
+            "texto": " Para entender lo que dices se usa el reconocimiento de voz de tu teléfono. Si puede hacerlo sin conexión (Android 13 o más nuevo, con el paquete de inglés instalado), tu voz no sale de él. Si no, el servicio de voz (normalmente el de Google) puede procesarla en sus servidores, bajo su propia política de privacidad. En los dos casos, el archivo de tu grabación se queda en tu teléfono."
           }
         ]
       },
@@ -279,7 +296,33 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Los archivos se piden a nuestro servicio de archivos (media.wero.app). Como en cualquier descarga, ese servicio ve tu dirección de internet (IP) y qué paquete pides. No le mandamos ningún dato tuyo ni de tu avance."
+            "texto": " Los archivos se piden a nuestro servicio de archivos (wero-medios.carlosjosuelopezsolano98.workers.dev, alojado en Cloudflare). Como en cualquier descarga, ese servicio ve tu dirección de internet (IP) y qué archivos pides. No le mandamos ningún dato tuyo ni de tu avance."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Ver un clip.",
+            "negrita": true
+          },
+          {
+            "texto": " Los clips son videos de YouTube que se ven dentro de Wero con el reproductor de YouTube. Al abrir uno se carga contenido de YouTube, y Google recibe datos tuyos: tu dirección de internet (IP), datos de tu teléfono, qué video ves y cómo usas el reproductor. YouTube puede usar cookies o tecnologías parecidas y mostrar anuncios. Wero no le manda tu nombre, tu correo ni tu avance, y no recibe lo que Google junta. Aplican los "
+          },
+          {
+            "texto": "Términos de YouTube",
+            "url": "https://www.youtube.com/t/terms"
+          },
+          {
+            "texto": " y la "
+          },
+          {
+            "texto": "Política de privacidad de Google",
+            "url": "https://policies.google.com/privacy"
+          },
+          {
+            "texto": ". Si no abres ningún clip, nada de esto pasa."
           }
         ]
       },
@@ -315,7 +358,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no transfiere tus datos a nadie. Google procesa lo que se describe arriba (la entrada con tu cuenta y, si lo usas, el reconocimiento de voz) como parte de sus propios servicios y bajo su propio aviso de privacidad."
+            "texto": "Wero no transfiere tus datos a nadie. Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad."
           }
         ]
       },
@@ -402,7 +445,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. No queda copia en ningún lado."
+            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },
@@ -425,11 +468,11 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "Si prefieres escribirnos, manda un correo a "
           },
           {
-            "texto": "[COMPLETAR: correo de contacto]",
+            "texto": "darenow76iforja@gmail.com",
             "negrita": true
           },
           {
-            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como no guardamos tus datos fuera de tu teléfono, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
+            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como no recibimos ni guardamos tus datos en ningún servidor nuestro, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
           }
         ]
       },
@@ -484,7 +527,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no usa cookies, anuncios, analítica ni herramientas de rastreo."
+            "texto": "Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube."
           }
         ]
       },
@@ -524,13 +567,13 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-23",
     "bloques": [
       {
         "t": "p",
         "partes": [
           {
-            "texto": "Estos términos son el acuerdo entre tú y [COMPLETAR: nombre completo o razón social] («nosotros») para usar Wero. Al continuar en la app los aceptas. Si no estás de acuerdo, no la uses."
+            "texto": "Estos términos son el acuerdo entre tú y Carlos Josué López Solano («nosotros») para usar Wero. Al continuar en la app los aceptas. Si no estás de acuerdo, no la uses."
           }
         ]
       },
@@ -570,14 +613,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu cuenta y tu avance viven "
-          },
-          {
-            "texto": "solo en este teléfono",
-            "negrita": true
-          },
-          {
-            "texto": ". No hay copia en internet: si pierdes el teléfono, lo borras o desinstalas la app, tu avance se pierde, aunque hayas entrado con Google."
+            "texto": "Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google."
           }
         ]
       },
@@ -664,7 +700,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "La entrada con Google, el reconocimiento de voz de «Di la palabra» y las descargas dependen de servicios de terceros (Google y nuestro servicio de archivos). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos."
+            "texto": "La entrada con Google, el reconocimiento de voz, los clips y las descargas dependen de servicios de terceros (Google, YouTube y nuestro servicio de archivos). Los clips se ven con el reproductor de YouTube: al verlos aceptas los "
+          },
+          {
+            "texto": "Términos de YouTube",
+            "url": "https://www.youtube.com/t/terms"
+          },
+          {
+            "texto": ". Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos."
           }
         ]
       },
@@ -696,7 +739,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "[REVISAR CON ABOGADO] Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
+            "texto": "Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
           }
         ]
       },
@@ -728,7 +771,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "[REVISAR CON ABOGADO] Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de [COMPLETAR: ciudad], México, sin perjuicio de tu derecho a acudir a la Procuraduría Federal del Consumidor (Profeco)."
+            "texto": "Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de Comitán de Domínguez, Chiapas, México, sin perjuicio de tu derecho a acudir a la Procuraduría Federal del Consumidor (Profeco)."
           }
         ]
       },
@@ -744,7 +787,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "[COMPLETAR: correo de contacto]",
+            "texto": "darenow76iforja@gmail.com",
             "negrita": true
           }
         ]
@@ -753,20 +796,13 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "eliminar": {
     "titulo": "Cómo eliminar tu cuenta de Wero",
-    "fecha": "2026-09-30",
+    "fecha": "2026-12-23",
     "bloques": [
       {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero guarda todo tu avance "
-          },
-          {
-            "texto": "solo en tu teléfono",
-            "negrita": true
-          },
-          {
-            "texto": ". No tenemos servidor ni base de datos en internet, así que tu cuenta y tu avance existen en un solo lugar: la app instalada en tu teléfono."
+            "texto": "Wero guarda todo tu avance en tu teléfono. No tenemos servidor ni base de datos en internet. La única otra copia posible es la de seguridad de Android, si la tienes activada: vive en tu cuenta de Google y nosotros no podemos verla."
           }
         ]
       },
@@ -846,7 +882,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Al confirmar se borra de tu teléfono, al momento y sin copia:"
+            "texto": "Al confirmar se borra de tu teléfono, al momento:"
           }
         ]
       },
@@ -870,6 +906,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
+            "texto": "tus grabaciones de voz y el texto de tus intentos;"
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
             "texto": "tus respuestas a las hojas de consentimiento y el registro de los paquetes que descargaste."
           }
         ]
@@ -879,6 +923,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "También se cierra la sesión de Google dentro de Wero, para que la app no vuelva a entrar sola con esa cuenta. Los archivos de audio e imágenes descargados se borran si ninguna otra cuenta del teléfono los usa."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo. También puedes borrarla tú en tu cuenta de Google."
           }
         ]
       },
@@ -909,7 +961,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. Como no hay copia en ningún servidor, no queda nada que tengamos que borrar de nuestro lado."
+            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. No queda nada que tengamos que borrar de nuestro lado. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
           }
         ]
       },
@@ -1029,7 +1081,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "Escríbenos a "
           },
           {
-            "texto": "[COMPLETAR: correo de contacto]",
+            "texto": "darenow76iforja@gmail.com",
             "negrita": true
           },
           {

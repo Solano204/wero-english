@@ -8,6 +8,8 @@ Play define **recopilar** como *transmitir datos fuera del dispositivo* desde tu
 
 Dos cosas salen del teléfono sin que Wero guarde ni reciba datos: la foto de perfil se carga desde los servidores de Google (una imagen de internet), y los paquetes de audio e imágenes se descargan del servicio de archivos (una descarga sin datos del usuario).
 
+**Cambios del 23 dic 2026, por contestar antes de publicar esa versión:** los clips cargan el reproductor de YouTube, que manda datos a Google (IP, video visto, uso), y el respaldo de Android copia el avance (no las grabaciones) a la cuenta de Google del usuario. Hay que revisar en el formulario si los datos del reproductor se declaran como recopilados.
+
 ## Seguridad de los datos
 
 | Pregunta | Respuesta |
@@ -19,7 +21,7 @@ Dos cosas salen del teléfono sin que Wero guarde ni reciba datos: la foto de pe
 
 ### Micrófono: se declara (el reconocimiento va en el teléfono solo cuando se puede)
 
-`src/services/speech.ts` usa el reconocedor del dispositivo (sin conexión) cuando el teléfono tiene Android 13+ y el paquete de inglés en-US instalado; si no, usa el servicio de voz del sistema, que (normalmente Google) puede mandar el audio a sus servidores. Como en muchos teléfonos será el segundo caso, la app sí puede entregar el audio a un servicio que lo saca del teléfono (Wero no lo recibe ni lo guarda), así que se declara:
+`src/services/speech.ts` usa el reconocedor del dispositivo (sin conexión) cuando el teléfono tiene Android 13+ y el paquete de inglés en-US instalado; si no, usa el servicio de voz del sistema, que (normalmente Google) puede mandar el audio a sus servidores. Como en muchos teléfonos será el segundo caso, la app sí puede entregar el audio a un servicio que lo saca del teléfono (Wero guarda solo la última grabación, en el teléfono), así que se declara:
 
 - **Audio → Grabaciones de voz o sonido**: *Recopilados*: **Sí**. *Compartidos*: **No** (Google actúa como proveedor de servicios). *Procesamiento efímero*: **Sí**. *Obligatorio u opcional*: **Opcional** (solo «Di la palabra», con su hoja de consentimiento). *Finalidad*: **Funcionalidad de la app**.
 - Con eso, a «¿Tu app recopila o comparte alguno de los tipos de datos?» la respuesta es **Sí** (solo por el audio), y a «¿Están encriptados en tránsito?» **Sí** (el servicio de voz de Google usa conexiones cifradas).

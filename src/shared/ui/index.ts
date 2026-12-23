@@ -5,6 +5,7 @@ export { Badge, RiskBadge, RegistroBadge, LevelBadge } from './Badge';
 export { ProgressBar } from './ProgressBar';
 export { Input } from './Input';
 export { NotaInfo } from './NotaInfo';
+export { AvisoApagados } from './AvisoApagados';
 export { EmptyState } from './EmptyState';
 export { Header } from './Header';
 export { ErrorBoundary } from './ErrorBoundary';

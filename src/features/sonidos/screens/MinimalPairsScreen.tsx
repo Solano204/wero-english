@@ -172,8 +172,8 @@ export function MinimalPairsScreen() {
 
         <Text style={styles.privacidad}>
           {enDispositivo
-            ? 'Tu voz se reconoce en este teléfono. No se graba nada.'
-            : 'El servicio de voz del teléfono puede procesar tu voz en sus servidores. Wero no graba nada.'}
+            ? 'Tu voz se reconoce en este teléfono, y tu última grabación se guarda solo aquí.'
+            : 'El servicio de voz del teléfono puede procesar tu voz en sus servidores. Tu última grabación se guarda solo en este teléfono.'}
         </Text>
       </ScrollView>
 

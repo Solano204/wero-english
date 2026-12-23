@@ -18,7 +18,6 @@ export interface Pack {
   descripcion: string;
   orden: number;
   gratis: boolean;
-  empaquetado: boolean;
   pack_ids_origen: string[];
   total_entradas: number;
   nivel_1: number;
@@ -30,7 +29,6 @@ export interface Pack {
   archivos_audio: number;
   archivos_imagen: number;
   peso_mb: number;
-  url: string | null;
 }
 
 export interface PacksFile {

@@ -7,6 +7,7 @@ import { useCarga } from '@/shared/hooks/useCarga';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
+import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 
 /** Pausa entre el original y la toma propia al compararlas seguidas. */
 const PAUSA_COMPARAR_MS = 600;
@@ -22,6 +23,7 @@ export function useShadowing() {
   const [comparando, setComparando] = useState(false);
   const [sinMicrofono, setSinMicrofono] = useState(false);
   const vigente = useRef(true);
+  const { pedir, hoja } = useConsentimiento();
 
   const cortar = useCallback(() => {
     vigente.current = false;
@@ -40,7 +42,7 @@ export function useShadowing() {
     if (actual) void audio.play(actual.audioLento);
   }, [actual]);
 
-  const alternarGrabacion = useCallback(async () => {
+  const alternarGrabacion = async () => {
     haptics.tapLight();
     if (fase === 'grabando') {
       const uri = await audio.terminarGrabacion();
@@ -48,11 +50,12 @@ export function useShadowing() {
       setFase(faseTrasGrabar('grabando', uri));
       return;
     }
+    if (!(await pedir('microfono'))) return;
     audio.stop();
     const ok = await audio.empezarGrabacion();
     setSinMicrofono(!ok);
     if (ok) setFase(faseTrasGrabar(fase, null));
-  }, [fase]);
+  };
 
   const compararSeguidos = useCallback(async () => {
     if (!actual || !toma) return;
@@ -78,5 +81,5 @@ export function useShadowing() {
     setIndice((i) => siguienteIndice(i, frases.length));
   }, [frases.length]);
 
-  return { carga, actual, indice, total: frases.length, fase, comparando, sinMicrofono, oir, oirLento, alternarGrabacion, compararSeguidos, siguiente };
+  return { carga, actual, indice, total: frases.length, fase, comparando, sinMicrofono, hoja, oir, oirLento, alternarGrabacion, compararSeguidos, siguiente };
 }

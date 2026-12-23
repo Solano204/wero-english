@@ -6,7 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getResumenPracticar } from '@/data/repos/resumenPracticar';
 import { getEstadoRutinaHoy, type EstadoRutina } from '@/data/repos/rutina';
 import type { getStats } from '@/data/repos/estadisticas';
-import { filtroEstudio } from '@/domain/cola';
+import { filtroEstudio, type RepasosApagados } from '@/domain/cola';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useEntradaPantalla } from '@/shared/hooks/useEntradaPantalla';
 import { useAuthStore } from '@/estado/useAuthStore';
@@ -36,6 +36,8 @@ interface Datos {
   vencidas: number;
   /** Frases nuevas que quedan en el catálogo (con el filtro): decide qué ofrece HOY sin repasos. */
   nuevas: number;
+  /** Repasos vencidos de niveles apagados en Ajustes: no entran a HOY, pero se dicen. */
+  apagadas: RepasosApagados[];
   rutina: EstadoRutina | null;
 }
 
@@ -49,6 +51,7 @@ const SIN_DATOS: Datos = {
   hoyFrases: 0,
   vencidas: 0,
   nuevas: 0,
+  apagadas: [],
   rutina: null,
 };
 
@@ -68,14 +71,14 @@ export function usePracticar() {
     async (): Promise<Datos> => {
       if (!user) return SIN_DATOS;
       const filtro = filter();
-      // Una sola consulta para el resumen + la rutina del día (crea la de hoy si aún no existe).
-      const [{ records, reto, habla, niveles, stats, uso, dias, vencidas, nuevas }, rutina] =
+      // Una sola consulta para el resumen + si la rutina de hoy ya se hizo.
+      const [{ records, reto, habla, niveles, stats, uso, dias, vencidas, nuevas, apagadas }, rutina] =
         await Promise.all([
           getResumenPracticar(user.id, filtroEstudio(filtro)),
-          getEstadoRutinaHoy(user.id, filtro),
+          getEstadoRutinaHoy(user.id),
         ]);
       const hoyFrases = dias[0]?.dia === dayKey() ? dias[0].respuestas : 0;
-      return { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, rutina };
+      return { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, apagadas, rutina };
     },
     [user, filter],
     { alEnfocar: true }
@@ -103,7 +106,7 @@ export function usePracticar() {
     await recargar();
     setRefrescos((n) => n + 1);
   };
-  const { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, rutina } = carga.datos ?? SIN_DATOS;
+  const { records, reto, habla, niveles, stats, uso, hoyFrases, vencidas, nuevas, apagadas, rutina } = carga.datos ?? SIN_DATOS;
 
   const atoradas = stats?.atoradas ?? 0;
   const racha = stats?.racha ?? 0;
@@ -122,5 +125,5 @@ export function usePracticar() {
   /** El dato de un modo como línea de texto (la de una tarjeta destacada sin niveles). */
   const datoDe = (id: ModoId): string | null => textoMeta(metaDe(id, fuentesMeta));
 
-  return { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe };
+  return { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, apagadas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe };
 }

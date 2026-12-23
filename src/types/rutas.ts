@@ -58,6 +58,9 @@ export type RootStackParams = {
   MiPerfil: undefined;
   AventuraMapa: undefined;
   Shadowing: undefined;
+  /** Escenas de YouTube con subtítulo bilingüe: la lista y un clip. */
+  Clips: undefined;
+  Clip: { clipId: string };
   ConversacionVoz: undefined;
   Aventura: { escenarioId?: string } | undefined;
   PerfilRacha: undefined;

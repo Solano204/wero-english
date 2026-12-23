@@ -219,6 +219,20 @@ export function consultaContarVencidas(usuarioId: number, filter: ContentFilter,
   return { sql: sqlContarVencidas(f.sql), params: [usuarioId, ...f.args, now, startOfDay(now)] };
 }
 
+/** Cuántas vencidas hay en cada nivel, prendido o apagado (el modo limpio sí cuenta). */
+export function consultaVencidasPorNivel(usuarioId: number, filter: ContentFilter, now: number): Consulta {
+  const f = buildFilter({ ...filter, niveles: [] });
+  return {
+    sql: `SELECT e.nivel AS nivel, COUNT(*) AS n
+            FROM entrada e
+            JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+           WHERE ${f.sql} AND ${SQL_VENCIDA} AND ${SIN_REGLAS}
+           GROUP BY e.nivel
+           ORDER BY e.nivel;`,
+    params: [usuarioId, ...f.args, now, startOfDay(now)],
+  };
+}
+
 /**
  * Frases y dominadas por mundo, contadas sobre el MISMO filtro de contenido (Modo Limpio,
  * niveles, packs): así el «N de M» de un mundo nunca tiene más dominadas que frases.

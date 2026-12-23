@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { importarTs } from './lib/importarTs.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'src/assets/bundled.ts');
@@ -55,6 +56,22 @@ function rangosDePacks() {
   return [...porPack.values()].sort((a, b) => a[0] - b[0]);
 }
 const RANGOS = rangosDePacks();
+
+// Un pack está incluido si y solo si TODOS los medios de sus frases están entre los archivos de este mapa. Se deriva
+// aquí, junto con el mapa: no es un campo que alguien escriba (check:packs-incluidos lo vuelve a calcular).
+async function packsIncluidos() {
+  const f = path.join(ROOT, 'assets/data/catalogo.json');
+  if (!fs.existsSync(f)) return [];
+  const { mediosDeFrase } = await importarTs('src/config/medios.ts');
+  const enMapa = new Set(files);
+  const completo = new Map();
+  for (const e of JSON.parse(fs.readFileSync(f, 'utf8')).entries ?? []) {
+    if (!e.is_canonical || e.revisar) continue;
+    completo.set(e.pack_final, (completo.get(e.pack_final) ?? true) && mediosDeFrase(e).every((r) => enMapa.has(r)));
+  }
+  return [...completo].filter(([, si]) => si).map(([id]) => id).sort();
+}
+const INCLUIDOS = await packsIncluidos();
 
 /*
  * La regla ruta → paquete. Se escribe UNA vez aquí como texto: el generador la evalúa para repartir los archivos
@@ -164,6 +181,9 @@ function mediosDe(ruta: string): Medios | null {
 /** Cuántos medios trae el binario. Lo muestra la pantalla de diagnóstico. */
 export const BUNDLED_COUNT = ${files.length};
 
+/** Los packs con TODOS sus medios en este mapa. Los demás se bajan de R2. */
+export const PACKS_INCLUIDOS: readonly string[] = ${JSON.stringify(INCLUIDOS)};
+
 export function isBundled(relPath: string | null | undefined): boolean {
   if (!relPath) return false;
   const m = mediosDe(relPath);
@@ -189,7 +209,8 @@ const porTipo = files.reduce((acc, f) => {
 console.log(`\nsrc/assets/bundled.ts y src/assets/medios/ (${claves.length} paquetes) generados`);
 console.log(`  audio:   ${porTipo.audio ?? 0}`);
 console.log(`  imagen:  ${porTipo.imagen ?? 0}`);
-console.log(`  total:   ${files.length}\n`);
+console.log(`  total:   ${files.length}`);
+console.log(`  packs completos en el APK: ${INCLUIDOS.length}\n`);
 
 if (files.length === 0) {
   console.log('  (assets/aud y assets/img están vacíos: es normal si');

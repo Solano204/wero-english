@@ -1,7 +1,7 @@
 import React from 'react';
 import { conteo } from '@/domain/texto';
 import { StyleSheet, Text, View } from 'react-native';
-import { Button, Card, EmptyState, Header, Icon, ProgressBar, Screen } from '@/shared/ui';
+import { Button, Card, Carga, EmptyState, Header, Icon, ProgressBar, Screen } from '@/shared/ui';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space } from '@/theme';
 import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescargas';
@@ -13,10 +13,10 @@ import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescarga
  * espacio ocupan en el teléfono, no si se pagan.
  */
 export function DownloadsScreen() {
-  const { nav, progress, errors, cancelar, hoja, descargar, packs } = useDescargas();
+  const { nav, progress, errors, cancelar, hoja, descargar, packs, enTelefono, carga } = useDescargas();
   const incluido = todoIncluido();
   const totalMb = packs.reduce((sum, p) => sum + p.peso_mb, 0);
-  const empaquetadosMb = packs.filter((p) => p.empaquetado).reduce((sum, p) => sum + p.peso_mb, 0);
+  const enTelefonoMb = packs.filter((p) => enTelefono(p.id)).reduce((sum, p) => sum + p.peso_mb, 0);
 
   return (
     <Screen scroll>
@@ -26,72 +26,78 @@ export function DownloadsScreen() {
         subtitle="Audio e imágenes de cada pack"
       />
 
-      {packs.length > 0 ? (
-        <Card compacta style={styles.resumenCard}>
-          <View style={styles.resumenFila}>
-            <Text style={styles.resumenValor}>{empaquetadosMb.toFixed(1)} MB</Text>
-            <Text style={styles.resumenTotal}>de {totalMb.toFixed(1)} MB incluidos</Text>
-          </View>
-          <ProgressBar value={empaquetadosMb} total={Math.max(totalMb, 1)} height={6} />
-        </Card>
-      ) : null}
-
-      <Text style={styles.intro}>
-        {incluido
-          ? 'Todo el audio y todas las imágenes ya vienen incluidos en la app. No hay nada que descargar: funciona sin internet.'
-          : 'Todos los packs son gratis. Lo único que decides aquí es cuáles guardas en el teléfono para usarlos sin internet.'}
-      </Text>
-
-      {packs.length === 0 ? (
-        <EmptyState icon="arrow-down" title="Nada para descargar todavía" />
-      ) : (
-        <View style={styles.list}>
-          {packs.map((p) => {
-            const prog = progress[p.id];
-            const err = errors[p.id];
-            const bajando = Boolean(prog);
-
-            return (
-              <Card key={p.id} compacta style={styles.item}>
-                <View style={styles.head}>
-                  <View style={styles.headText}>
-                    <Text style={styles.name}>{p.nombre}</Text>
-                    <Text style={styles.meta}>
-                      {conteo(p.total_entradas, 'frase')} · {p.peso_mb} MB
-                    </Text>
-                  </View>
-                  {p.empaquetado ? (
-                    <Icon name="check" size="md" color={color.accent} accessibilityLabel="Ya incluido" />
-                  ) : bajando ? (
-                    <Button
-                      label="Cancelar"
-                      variant="ghost"
-                      onPress={() => cancelar(p.id)}
-                    />
-                  ) : (
-                    <Button
-                      label={ANUNCIOS_ACTIVOS ? 'Ver anuncio y descargar' : 'Descargar'}
-                      variant="secondary"
-                      onPress={() => void descargar(p.id)}
-                    />
-                  )}
+      <Carga carga={carga}>
+        {() => (
+          <>
+            {packs.length > 0 ? (
+              <Card compacta style={styles.resumenCard}>
+                <View style={styles.resumenFila}>
+                  <Text style={styles.resumenValor}>{enTelefonoMb.toFixed(1)} MB</Text>
+                  <Text style={styles.resumenTotal}>de {totalMb.toFixed(1)} MB en tu teléfono</Text>
                 </View>
-
-                {prog ? (
-                  <View style={styles.progress}>
-                    <ProgressBar value={prog.done} total={prog.total} height={4} />
-                    <Text style={styles.progressText}>
-                      {prog.done} de {prog.total} archivos
-                    </Text>
-                  </View>
-                ) : null}
-
-                {err ? <Text style={styles.error}>{err}</Text> : null}
+                <ProgressBar value={enTelefonoMb} total={Math.max(totalMb, 1)} height={6} />
               </Card>
-            );
-          })}
-        </View>
-      )}
+            ) : null}
+
+            <Text style={styles.intro}>
+              {incluido
+                ? 'Todo el audio y todas las imágenes ya vienen incluidos en la app. No hay nada que descargar: funciona sin internet.'
+                : 'Todos los packs son gratis. Lo único que decides aquí es cuáles guardas en el teléfono para usarlos sin internet.'}
+            </Text>
+
+            {packs.length === 0 ? (
+              <EmptyState icon="arrow-down" title="Nada para descargar todavía" />
+            ) : (
+              <View style={styles.list}>
+                {packs.map((p) => {
+                  const prog = progress[p.id];
+                  const err = errors[p.id];
+                  const bajando = Boolean(prog);
+
+                  return (
+                    <Card key={p.id} compacta style={styles.item}>
+                      <View style={styles.head}>
+                        <View style={styles.headText}>
+                          <Text style={styles.name}>{p.nombre}</Text>
+                          <Text style={styles.meta}>
+                            {conteo(p.total_entradas, 'frase')} · {p.peso_mb} MB
+                          </Text>
+                        </View>
+                        {enTelefono(p.id) ? (
+                          <Icon name="check" size="md" color={color.accent} accessibilityLabel="Ya está en tu teléfono" />
+                        ) : bajando ? (
+                          <Button
+                            label="Cancelar"
+                            variant="ghost"
+                            onPress={() => cancelar(p.id)}
+                          />
+                        ) : (
+                          <Button
+                            label={ANUNCIOS_ACTIVOS ? 'Ver anuncio y descargar' : 'Descargar'}
+                            variant="secondary"
+                            onPress={() => void descargar(p.id)}
+                          />
+                        )}
+                      </View>
+
+                      {prog ? (
+                        <View style={styles.progress}>
+                          <ProgressBar value={prog.done} total={prog.total} height={4} />
+                          <Text style={styles.progressText}>
+                            {prog.done} de {prog.total} archivos
+                          </Text>
+                        </View>
+                      ) : null}
+
+                      {err ? <Text style={styles.error}>{err}</Text> : null}
+                    </Card>
+                  );
+                })}
+              </View>
+            )}
+          </>
+        )}
+      </Carga>
       {hoja}
     </Screen>
   );

@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button } from '@/shared/ui';
+import { AvisoApagados, Button } from '@/shared/ui';
+import type { RepasosApagados } from '@/domain/cola';
 import { etiquetaProximoRepaso } from '@/domain/session';
 import { aparecerSubiendo, color, font, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -16,6 +17,9 @@ interface Props {
   proximoRepaso: number | null;
   /** Frases nuevas que quedan en el catálogo con los filtros actuales. */
   nuevasCatalogo: number;
+  /** Repasos vencidos de niveles apagados en Ajustes. */
+  apagadas: readonly RepasosApagados[];
+  onAjustes: () => void;
   onSeguirRepasando: () => void;
   onAprenderNuevas: () => void;
   onJugar: () => void;
@@ -36,6 +40,8 @@ export function FinDelDia({
   pendientes,
   proximoRepaso,
   nuevasCatalogo,
+  apagadas,
+  onAjustes,
   onSeguirRepasando,
   onAprenderNuevas,
   onJugar,
@@ -72,6 +78,7 @@ export function FinDelDia({
             juego.
           </Text>
         ) : null}
+        <AvisoApagados apagados={apagadas} onAjustes={onAjustes} />
       </View>
 
       <View style={styles.acciones}>

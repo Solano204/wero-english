@@ -6,13 +6,15 @@ import { useAuthStore } from '@/estado/useAuthStore';
 import { loadContent } from '@/data/contenido';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import * as downloads from '@/services/descargas';
+import { packIncluido } from '@/services/media';
+import { useCarga } from '@/shared/hooks/useCarga';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 
-/** Todos los packs vienen dentro del APK: no queda nada por descargar. */
+/** Todos los packs vienen completos en el APK: no queda nada por descargar. */
 export function todoIncluido(): boolean {
-  return loadContent().packs.packs.every((p) => p.empaquetado);
+  return loadContent().packs.packs.every((p) => packIncluido(p.id));
 }
 
 /**
@@ -27,6 +29,7 @@ export function useDescargas() {
     Record<string, downloads.DownloadProgress>
   >({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const carga = useCarga(downloads.packsEnTelefono, []);
   const cancel = useRef<Record<string, boolean>>({});
   const { pedir: pedirConsentimiento, hoja } = useConsentimiento();
 
@@ -65,7 +68,7 @@ export function useDescargas() {
 
     const res = await downloads.downloadPack(
       user.id,
-      pack,
+      packId,
       (p) => setProgress((s) => ({ ...s, [packId]: p })),
       () => !cancel.current[packId]
     );
@@ -78,6 +81,7 @@ export function useDescargas() {
       delete next[packId];
       return next;
     });
+    await carga.refrescar();
   };
 
   const packs = [...content.packs.packs].sort(
@@ -89,5 +93,8 @@ export function useDescargas() {
     cancel.current[packId] = true;
   };
 
-  return { nav, progress, errors, cancelar, hoja, descargar, packs };
+  /** Completo en el teléfono, venga del APK o de una descarga. */
+  const enTelefono = (packId: string) => packIncluido(packId) || Boolean(carga.datos?.has(packId));
+
+  return { nav, progress, errors, cancelar, hoja, descargar, packs, enTelefono, carga };
 }

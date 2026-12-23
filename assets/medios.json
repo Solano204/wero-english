@@ -20192,7 +20192,7 @@
   "tipo": "audio",
   "grupo": "Catálogo ES",
   "recurso": "973",
-  "texto": "Recencia Y caducidad"
+  "texto": "Uso reciente y caducidad"
  },
  {
   "archivo": "img/973.webp",
@@ -41142,7 +41142,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_156",
-  "texto": "soap /soʊp/",
+  "texto": "soap",
   "texto_audio": "soap"
  },
  {
@@ -41164,7 +41164,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_157",
-  "texto": "bitch /bɪtʃ/",
+  "texto": "bitch",
   "texto_audio": "bitch"
  },
  {
@@ -41186,7 +41186,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_158",
-  "texto": "shit /ʃɪt/",
+  "texto": "shit",
   "texto_audio": "shit"
  },
  {
@@ -41208,7 +41208,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_159",
-  "texto": "piss /pɪs/",
+  "texto": "piss",
   "texto_audio": "piss"
  },
  {
@@ -41230,7 +41230,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_160",
-  "texto": "ship /ʃɪp/",
+  "texto": "ship",
   "texto_audio": "ship"
  },
  {
@@ -41252,7 +41252,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_161",
-  "texto": "live /lɪv/",
+  "texto": "live",
   "texto_audio": "live"
  },
  {
@@ -41274,7 +41274,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_162",
-  "texto": "fool /fuːl/",
+  "texto": "fool",
   "texto_audio": "fool"
  },
  {
@@ -41296,7 +41296,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_163",
-  "texto": "pool /puːl/",
+  "texto": "pool",
   "texto_audio": "pool"
  },
  {
@@ -41318,7 +41318,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_164",
-  "texto": "boat /boʊt/",
+  "texto": "boat",
   "texto_audio": "boat"
  },
  {
@@ -41340,7 +41340,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_165",
-  "texto": "best /bɛst/",
+  "texto": "best",
   "texto_audio": "best"
  },
  {
@@ -41362,7 +41362,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_166",
-  "texto": "estate /ɪsˈteɪt/",
+  "texto": "estate",
   "texto_audio": "estate"
  },
  {
@@ -41384,7 +41384,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_167",
-  "texto": "ham /hæm/",
+  "texto": "ham",
   "texto_audio": "ham"
  },
  {
@@ -41406,7 +41406,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_168",
-  "texto": "Jews /dʒuːz/",
+  "texto": "Jews",
   "texto_audio": "Jews"
  },
  {
@@ -41428,7 +41428,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_169",
-  "texto": "peas /piːz/",
+  "texto": "peas",
   "texto_audio": "peas"
  },
  {
@@ -41450,7 +41450,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_170",
-  "texto": "eyes /aɪz/",
+  "texto": "eyes",
   "texto_audio": "eyes"
  },
  {
@@ -41472,7 +41472,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_171",
-  "texto": "desert /ˈdɛzərt/",
+  "texto": "desert",
   "texto_audio": "desert"
  },
  {
@@ -41494,7 +41494,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_172",
-  "texto": "work-ed /ˈwɜrkɪd/"
+  "texto": "work-ed"
  },
  {
   "archivo": "img/err/err_172.webp",
@@ -41515,7 +41515,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_173",
-  "texto": "com-for-ta-ble /ˌkɑmfərˈteɪbəl/"
+  "texto": "com-for-ta-ble"
  },
  {
   "archivo": "img/err/err_173.webp",
@@ -41536,7 +41536,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_174",
-  "texto": "clo-thes /ˈkloʊðɪz/"
+  "texto": "clo-thes"
  },
  {
   "archivo": "img/err/err_174.webp",
@@ -41557,7 +41557,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_175",
-  "texto": "Wed-nes-day /ˈwɛdnəsdeɪ/"
+  "texto": "Wed-nes-day"
  },
  {
   "archivo": "img/err/err_175.webp",
@@ -41578,7 +41578,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_176",
-  "texto": "i-ron /ˈaɪrɑn/"
+  "texto": "i-ron"
  },
  {
   "archivo": "img/err/err_176.webp",
@@ -41599,7 +41599,7 @@
   "tipo": "audio",
   "grupo": "Tarjetas de error · contraste",
   "recurso": "err_177",
-  "texto": "co-lo-nel /koʊloˈnɛl/"
+  "texto": "co-lo-nel"
  },
  {
   "archivo": "img/err/err_177.webp",

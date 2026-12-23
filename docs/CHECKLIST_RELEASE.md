@@ -36,6 +36,7 @@ En `app.json`:
 
 ```bash
 npx expo prebuild --platform android   # si cambió app.json o una dependencia nativa
+node scripts/check-cmake.mjs --despues-de-prebuild   # CMake 4.1.2 quedó en android/build.gradle
 cd android
 ./gradlew bundleRelease                # AAB para Play
 ./gradlew assembleRelease              # APK para probar en el teléfono
@@ -43,8 +44,8 @@ cd android
 
 - [ ] Firmado con la llave de subida (`wero-upload.jks`, ver `docs/GOOGLE_LOGIN.md`). La carpeta `keys/` y los
       `.jks` **nunca** entran a Git ni al APK.
-- [ ] `npm run presupuesto -- --aab android/app/build/outputs/bundle/release/app-release.aab`: bundle de JS, assets y
-      AAB dentro del presupuesto (`scripts/presupuestos.json`).
+- [ ] `npm run presupuesto -- --aab android/app/build/outputs/bundle/release/app-release.aab`: código, contenido,
+      medios y descarga de Play dentro del presupuesto (`scripts/presupuestos.json`).
 
 ## 5. Probar el APK release en el Xiaomi
 

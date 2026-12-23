@@ -4,7 +4,7 @@ import { parteHabla, parteRecords, parteReto, parteUso } from './partidas';
 import { parteResumenNiveles } from './niveles';
 import { parteStats } from './estadisticas';
 import { parteDiasRecientes } from './progreso';
-import { parteContarNuevas, parteContarVencidas } from './tarjetas';
+import { parteContarNuevas, parteContarVencidas, parteVencidasApagadas } from './tarjetas';
 
 /**
  * Todo lo que Practicar pinta al abrir, en UNA consulta: récords, reto, habla, niveles, estadísticas, uso de cada
@@ -22,5 +22,6 @@ export function getResumenPracticar(usuarioId: number, filtro: ContentFilter) {
     dias: parteDiasRecientes(usuarioId, 1),
     vencidas: parteContarVencidas(usuarioId, filtro),
     nuevas: parteContarNuevas(usuarioId, filtro),
+    apagadas: parteVencidasApagadas(usuarioId, filtro),
   });
 }

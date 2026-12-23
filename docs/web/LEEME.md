@@ -2,7 +2,7 @@
 
 Esta carpeta la genera `npm run legal:generar` a partir de `docs/PRIVACIDAD.md`, `docs/TERMINOS.md` y `docs/ELIMINAR_CUENTA.md`. No edites los `.html` a mano: edita el `.md`, regenera y vuelve a publicar.
 
-Antes de publicar, llena todo lo que dice **[COMPLETAR]** en los `.md` y revisa con un abogado lo que dice **[REVISAR CON ABOGADO]**. `npm run check:legal` te dice cuántos [COMPLETAR] quedan.
+Los datos de contacto ya están llenos en los `.md`.
 
 Son cuatro páginas estáticas (`index.html`, `privacidad.html`, `terminos.html`, `eliminar-cuenta.html`), sin JavaScript ni servidor.
 
@@ -24,7 +24,7 @@ GitHub Pages gratis solo publica repositorios **públicos** (y solo desde la ra�
 
 ## Opción C: tu dominio
 
-Si `wero.app` es tuyo (ya se usa `media.wero.app` para los paquetes), puedes subir la carpeta a `wero.app/legal/` en el mismo servicio de archivos o apuntar un subdominio a Netlify (Netlify → **Domain management → Add a domain**).
+Si `wero.app` es tuyo, puedes subir la carpeta a `wero.app/legal/` en el mismo servicio de archivos o apuntar un subdominio a Netlify (Netlify → **Domain management → Add a domain**).
 
 ## Después de publicar
 

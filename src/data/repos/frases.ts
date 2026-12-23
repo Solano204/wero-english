@@ -1,3 +1,4 @@
+import { mediosDeFrase } from '@/config/medios';
 import { getDb } from '@/data/cliente';
 import { buildFilter } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
@@ -47,6 +48,19 @@ export async function getPackEntries(
     f.args
   );
   return rows.map(toEntry);
+}
+
+/** Los medios de cada pack (pack → rutas), con las mismas frases que muestra el pack. */
+export async function getMediosPorPack(): Promise<Map<string, string[]>> {
+  const db = await getDb();
+  const f = buildFilter({ modoLimpio: false, niveles: [] });
+  const rows = await db.getAllAsync<Pick<EntryRow, 'pack_final' | 'audio_en' | 'audio_es' | 'imagen'>>(
+    `SELECT e.pack_final, e.audio_en, e.audio_es, e.imagen FROM entrada e WHERE ${f.sql};`,
+    f.args
+  );
+  const out = new Map<string, string[]>();
+  for (const r of rows) out.set(r.pack_final, [...(out.get(r.pack_final) ?? []), ...mediosDeFrase(r)]);
+  return out;
 }
 
 export async function searchEntries(

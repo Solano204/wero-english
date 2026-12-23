@@ -124,7 +124,6 @@
       "descripcion": "Qué contestar sin pensarlo",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v04_modismos_arranque",
         "v05_vocabulario_suelto",
@@ -143,8 +142,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 73,
       "archivos_imagen": 73,
-      "peso_mb": 5.7,
-      "url": null
+      "peso_mb": 5.7
     },
     {
       "id": "dia_a_dia_casa",
@@ -153,7 +151,6 @@
       "descripcion": "La rutina, el taller y los papeles",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_conversacion_casual_viaje",
         "v02_rutina_comida_convivencia",
@@ -176,8 +173,7 @@
       "vulgaridad_2": 2,
       "archivos_audio": 108,
       "archivos_imagen": 108,
-      "peso_mb": 8.4,
-      "url": "https://media.wero.app/v1/dia_a_dia_casa/"
+      "peso_mb": 8.4
     },
     {
       "id": "dia_a_dia_conectores",
@@ -186,7 +182,6 @@
       "descripcion": "Hilar ideas sin traducir palabra por palabra",
       "orden": 3,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v02_seguir_a_alguien_sospecha",
         "v05_cierre_excusas_sesgo",
@@ -204,8 +199,7 @@
       "vulgaridad_2": 3,
       "archivos_audio": 81,
       "archivos_imagen": 81,
-      "peso_mb": 6.3,
-      "url": "https://media.wero.app/v1/dia_a_dia_conectores/"
+      "peso_mb": 6.3
     },
     {
       "id": "calle_internet",
@@ -214,7 +208,6 @@
       "descripcion": "Lo que se dice en streams, comentarios y letras",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_brainrot_memes_jerga",
         "v01_misterio_hype_ejecucion",
@@ -230,8 +223,7 @@
       "vulgaridad_2": 4,
       "archivos_audio": 75,
       "archivos_imagen": 75,
-      "peso_mb": 5.9,
-      "url": "https://media.wero.app/v1/calle_internet/"
+      "peso_mb": 5.9
     },
     {
       "id": "calle_barrio",
@@ -240,7 +232,6 @@
       "descripcion": "Territorio, lealtad y cómo se habla entre carnales",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_aave_habla_calle",
         "v03_barrio_caos_filosofia",
@@ -258,8 +249,7 @@
       "vulgaridad_2": 6,
       "archivos_audio": 79,
       "archivos_imagen": 79,
-      "peso_mb": 6.2,
-      "url": "https://media.wero.app/v1/calle_barrio/"
+      "peso_mb": 6.2
     },
     {
       "id": "calle_pleito",
@@ -268,7 +258,6 @@
       "descripcion": "Cuando la cosa se pone fea",
       "orden": 3,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v02_familia_droga_secretos",
         "v04_desaparecido_cautiverio",
@@ -287,8 +276,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 96,
       "archivos_imagen": 96,
-      "peso_mb": 7.5,
-      "url": "https://media.wero.app/v1/calle_pleito/"
+      "peso_mb": 7.5
     },
     {
       "id": "dinero_billetes",
@@ -297,7 +285,6 @@
       "descripcion": "Presumir lo que tienes y sobrevivir a lo que debes",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_hellcat_deuda_cultura",
         "v01_pelea_dinero_sospecha",
@@ -317,8 +304,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 104,
       "archivos_imagen": 104,
-      "peso_mb": 8.1,
-      "url": "https://media.wero.app/v1/dinero_billetes/"
+      "peso_mb": 8.1
     },
     {
       "id": "dinero_oficina",
@@ -327,7 +313,6 @@
       "descripcion": "Corporativo, reclutadores y política interna",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_corporate_america",
         "v01_reclutadores_staffing",
@@ -345,8 +330,7 @@
       "vulgaridad_2": 2,
       "archivos_audio": 96,
       "archivos_imagen": 96,
-      "peso_mb": 7.5,
-      "url": "https://media.wero.app/v1/dinero_oficina/"
+      "peso_mb": 7.5
     },
     {
       "id": "dinero_emprender",
@@ -355,7 +339,6 @@
       "descripcion": "Montar algo propio y aguantar la carrera",
       "orden": 3,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_carrera_esfuerzo",
         "v03_trabajo_duro_imagen",
@@ -374,8 +357,7 @@
       "vulgaridad_2": 5,
       "archivos_audio": 89,
       "archivos_imagen": 89,
-      "peso_mb": 7.0,
-      "url": "https://media.wero.app/v1/dinero_emprender/"
+      "peso_mb": 7.0
     },
     {
       "id": "gente_pareja",
@@ -384,7 +366,6 @@
       "descripcion": "Noviazgo, matrimonio y quién manda en la casa",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v03_casa_decisiones_autoridad",
         "v03_encuentro_centro",
@@ -404,8 +385,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 89,
       "archivos_imagen": 89,
-      "peso_mb": 7.0,
-      "url": "https://media.wero.app/v1/gente_pareja/"
+      "peso_mb": 7.0
     },
     {
       "id": "gente_animo",
@@ -414,7 +394,6 @@
       "descripcion": "Cómo te sientes y cuándo truena todo",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v03_autoestima_actitud_cierre",
         "v05_salud_contagio_riesgo",
@@ -432,8 +411,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 87,
       "archivos_imagen": 87,
-      "peso_mb": 6.8,
-      "url": "https://media.wero.app/v1/gente_animo/"
+      "peso_mb": 6.8
     },
     {
       "id": "cultura_discutir",
@@ -442,7 +420,6 @@
       "descripcion": "Armar un argumento y defenderlo",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_exito_riesgo_colapso",
         "v04_dialogo_crudo_humor_negro",
@@ -461,8 +438,7 @@
       "vulgaridad_2": 3,
       "archivos_audio": 75,
       "archivos_imagen": 75,
-      "peso_mb": 5.9,
-      "url": "https://media.wero.app/v1/cultura_discutir/"
+      "peso_mb": 5.9
     },
     {
       "id": "cultura_escuela",
@@ -471,7 +447,6 @@
       "descripcion": "Estudiar y quién quieres llegar a ser",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_caracter_valores",
         "v04_tareas_resaca_aguantar",
@@ -490,8 +465,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 94,
       "archivos_imagen": 94,
-      "peso_mb": 7.3,
-      "url": "https://media.wero.app/v1/cultura_escuela/"
+      "peso_mb": 7.3
     },
     {
       "id": "tech_ia",
@@ -500,7 +474,6 @@
       "descripcion": "Entrenar, medir y desplegar sin romper nada",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v06_datos_entrenamiento",
         "v06_fundamentos_ia_sesgo",
@@ -517,8 +490,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 79,
       "archivos_imagen": 79,
-      "peso_mb": 6.2,
-      "url": "https://media.wero.app/v1/tech_ia/"
+      "peso_mb": 6.2
     },
     {
       "id": "tech_servidores",
@@ -527,7 +499,6 @@
       "descripcion": "Infraestructura, versiones y trabajo en equipo",
       "orden": 2,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v07_infraestructura",
         "v08_desastre_clasico_git",
@@ -546,8 +517,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 103,
       "archivos_imagen": 103,
-      "peso_mb": 8.0,
-      "url": "https://media.wero.app/v1/tech_servidores/"
+      "peso_mb": 8.0
     },
     {
       "id": "legal_corte",
@@ -556,7 +526,6 @@
       "descripcion": "Detención, fianza, testigos y accidentes",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v01_poder_abogados_prensa",
         "v02_nervios_tribunal",
@@ -576,8 +545,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 121,
       "archivos_imagen": 121,
-      "peso_mb": 9.5,
-      "url": "https://media.wero.app/v1/legal_corte/"
+      "peso_mb": 9.5
     },
     {
       "id": "fonetica_sonido",
@@ -586,7 +554,6 @@
       "descripcion": "Las reducciones que te impiden entender al oír",
       "orden": 1,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v11_contracciones_que_no_se",
         "v11_flap_t_clave_que_casi",
@@ -604,8 +571,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 75,
       "archivos_imagen": 0,
-      "peso_mb": 2.9,
-      "url": "https://media.wero.app/v1/fonetica_sonido/"
+      "peso_mb": 2.9
     },
     {
       "id": "cultura_modismos",
@@ -614,7 +580,6 @@
       "descripcion": "Lo que no se traduce literal",
       "orden": 3,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v17_modismos"
       ],
@@ -627,8 +592,7 @@
       "vulgaridad_2": 4,
       "archivos_audio": 1492,
       "archivos_imagen": 746,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "dia_a_dia_phrasal",
@@ -637,7 +601,6 @@
       "descripcion": "El verbo y su preposición",
       "orden": 4,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v18_phrasal"
       ],
@@ -650,8 +613,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 404,
       "archivos_imagen": 202,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "cultura_pantalla",
@@ -660,7 +622,6 @@
       "descripcion": "Lo que oyes en pantalla",
       "orden": 4,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v19_pantalla"
       ],
@@ -673,8 +634,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 110,
       "archivos_imagen": 55,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "cultura_gramatica",
@@ -683,7 +643,6 @@
       "descripcion": "Las que siempre se cambian",
       "orden": 5,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v20_gramatica"
       ],
@@ -696,8 +655,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 188,
       "archivos_imagen": 94,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "dinero_cortesia",
@@ -706,7 +664,6 @@
       "descripcion": "Cómo pedir y cómo contestar",
       "orden": 4,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v21_cortesia"
       ],
@@ -719,8 +676,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 254,
       "archivos_imagen": 127,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "dia_a_dia_frases",
@@ -729,7 +685,6 @@
       "descripcion": "Lo que se dice a diario",
       "orden": 5,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v22_frases_diario"
       ],
@@ -742,8 +697,7 @@
       "vulgaridad_2": 1,
       "archivos_audio": 1094,
       "archivos_imagen": 547,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     },
     {
       "id": "gente_trato",
@@ -752,7 +706,6 @@
       "descripcion": "Con la gente de tu vida",
       "orden": 3,
       "gratis": true,
-      "empaquetado": true,
       "pack_ids_origen": [
         "v23_gente_trato"
       ],
@@ -765,8 +718,7 @@
       "vulgaridad_2": 14,
       "archivos_audio": 938,
       "archivos_imagen": 469,
-      "peso_mb": 0,
-      "url": null
+      "peso_mb": 0
     }
   ]
 }

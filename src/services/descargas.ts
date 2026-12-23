@@ -1,50 +1,43 @@
-import { Directory, File, Paths } from 'expo-file-system';
+import { Directory, File } from 'expo-file-system';
+import { mediosDeFrase } from '@/config/medios';
+import { loadContent } from '@/data/contenido';
+import { getMediosPorPack, getPackEntries } from '@/data/repos/frases';
+import { rutasDescargadas } from '@/data/repos/medios';
 import { estaDescargado, marcarDescargado, marcarNoDescargado } from '@/data/repos/packs';
 import * as media from './media';
-import type { Pack } from '@/types';
 
 /**
- * Descarga de packs de medios desde R2.
- *
- * Diseño clave: se descarga archivo por archivo con el manifest como
- * guía, no un zip. Un zip de 8 MB que se corta al 90% se pierde entero;
- * archivo por archivo se reanuda donde iba comparando tamaños.
+ * Descarga de los medios de un pack: las rutas salen del catálogo y cada archivo baja por `media.descargar`, el mismo
+ * camino que usa toda la app (APK → disco → R2, con sus reintentos, «Solo con wifi» y consentimiento). Lo que ya está
+ * en el teléfono no se vuelve a pedir, así que volver a llamar después de un corte reanuda.
  */
-
-interface ManifestFile {
-  ruta: string;
-  bytes: number;
-  sha256: string;
-}
-
-interface Manifest {
-  pack_id: string;
-  version: number;
-  generado: string;
-  archivos: ManifestFile[];
-  total_bytes: number;
-}
 
 export interface DownloadProgress {
   packId: string;
   done: number;
   total: number;
-  bytes: number;
-  totalBytes: number;
 }
 
 export type DownloadState =
-  | { kind: 'idle' }
-  | { kind: 'running'; progress: DownloadProgress }
   | { kind: 'done'; bytes: number }
   | { kind: 'error'; message: string };
 
 const running = new Set<string>();
 
-export function ensureMediaDir(): void {
-  if (!media.MEDIA_DIR.exists) {
-    media.MEDIA_DIR.create({ intermediates: true });
-  }
+async function rutasDePack(packId: string): Promise<string[]> {
+  const frases = await getPackEntries(packId, { modoLimpio: false, niveles: [1, 2, 3] });
+  return [...new Set(frases.flatMap(mediosDeFrase))];
+}
+
+/**
+ * Los packs que hoy se pueden usar sin internet: todos sus archivos vienen en el APK o ya se bajaron. Sale de los
+ * archivos, no de `pack_estado`: «Borrar lo descargado» en Ajustes los quita y aquí se nota.
+ */
+export async function packsEnTelefono(): Promise<Set<string>> {
+  const [porPack, bajadas] = await Promise.all([getMediosPorPack(), rutasDescargadas()]);
+  const enDisco = new Set(bajadas);
+  const completos = [...porPack].filter(([, rutas]) => rutas.every((r) => media.isBundled(r) || enDisco.has(r)));
+  return new Set(completos.map(([id]) => id));
 }
 
 export async function isDownloaded(
@@ -54,71 +47,39 @@ export async function isDownloaded(
   return estaDescargado(usuarioId, packId);
 }
 
-/**
- * Descarga los medios de un pack.
- * Salta los archivos que ya existen con el tamaño correcto, así que
- * volver a llamar después de un corte reanuda en vez de reempezar.
- */
 export async function downloadPack(
   usuarioId: number,
-  pack: Pack,
+  packId: string,
   onProgress: (p: DownloadProgress) => void,
   shouldContinue: () => boolean
 ): Promise<DownloadState> {
-  if (!pack.url) {
-    return { kind: 'error', message: 'Este pack ya viene en la app.' };
-  }
-  if (running.has(pack.id)) {
+  if (running.has(packId)) {
     return { kind: 'error', message: 'Ya se está descargando.' };
   }
 
-  running.add(pack.id);
+  running.add(packId);
   try {
-    ensureMediaDir();
-
-    const manifest = await fetchManifest(pack.url);
-    if (!manifest) {
-      return { kind: 'error', message: 'No se pudo leer la lista de archivos del pack. Revisa tu conexión y vuelve a intentar.' };
-    }
-
-    let done = 0;
+    const rutas = await rutasDePack(packId);
     let bytes = 0;
-
-    for (const item of manifest.archivos) {
-      if (!shouldContinue()) {
-        return { kind: 'error', message: 'Descarga cancelada.' };
+    // ponytail: de uno en uno; si un pack tarda de más, bajar varios a la vez con concurrenciaPermitida().
+    for (const [i, ruta] of rutas.entries()) {
+      if (!shouldContinue()) return { kind: 'error', message: 'Descarga cancelada.' };
+      if (!(await media.descargar(ruta))) {
+        return {
+          kind: 'error',
+          message: 'No se pudo bajar todo el pack. Revisa tu conexión y «Solo con wifi» en Ajustes, y vuelve a intentar.',
+        };
       }
-
-      const dest = media.fileFor(item.ruta);
-
-      if (dest.exists && dest.size === item.bytes) {
-        done++;
-        bytes += item.bytes;
-        onProgress(makeProgress(pack.id, done, manifest, bytes));
-        continue;
-      }
-
-      ensureParent(dest);
-
-      try {
-        if (dest.exists) dest.delete();
-        await File.downloadFileAsync(`${pack.url}${item.ruta}`, dest);
-      } catch {
-        return { kind: 'error', message: `No se pudo bajar ${item.ruta}. Revisa tu conexión y vuelve a intentar.` };
-      }
-
-      done++;
-      bytes += item.bytes;
-      onProgress(makeProgress(pack.id, done, manifest, bytes));
+      const archivo = media.fileFor(ruta);
+      if (archivo.exists) bytes += archivo.size ?? 0;
+      onProgress({ packId, done: i + 1, total: rutas.length });
     }
-
-    media.invalidate();
-    await markDownloaded(usuarioId, pack.id, bytes, manifest.version);
+    await marcarDescargado(usuarioId, packId, bytes, loadContent().packs.version);
     return { kind: 'done', bytes };
   } catch {
     return { kind: 'error', message: 'No se pudo descargar el pack. Revisa tu conexión y vuelve a intentar.' };
   } finally {
-    running.delete(pack.id);
+    running.delete(packId);
   }
 }
 
@@ -154,43 +115,4 @@ function sizeOf(dir: Directory): number {
     else total += sizeOf(item);
   }
   return total;
-}
-
-function makeProgress(
-  packId: string,
-  done: number,
-  manifest: Manifest,
-  bytes: number
-): DownloadProgress {
-  return {
-    packId,
-    done,
-    total: manifest.archivos.length,
-    bytes,
-    totalBytes: manifest.total_bytes,
-  };
-}
-
-async function fetchManifest(baseUrl: string): Promise<Manifest | null> {
-  try {
-    const res = await fetch(`${baseUrl}manifest.json`);
-    if (!res.ok) return null;
-    return (await res.json()) as Manifest;
-  } catch {
-    return null;
-  }
-}
-
-function ensureParent(file: File): void {
-  const parent = new Directory(Paths.dirname(file.uri));
-  if (!parent.exists) parent.create({ intermediates: true });
-}
-
-async function markDownloaded(
-  usuarioId: number,
-  packId: string,
-  bytes: number,
-  version: number
-): Promise<void> {
-  await marcarDescargado(usuarioId, packId, bytes, version);
 }

@@ -27,7 +27,7 @@ const lineaFinal = (c: Cierre) => `${c.aciertos} de ${c.total} ${plural(c.total,
  * apaga a media tarjeta.
  */
 export function StudyScreen() {
-  const { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue } = useSesionEstudio();
+  const { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue } = useSesionEstudio();
 
   if (phase === 'loading' || phase === 'idle' || demoraSesion) {
     return (
@@ -72,6 +72,8 @@ export function StudyScreen() {
           pendientes={phase === 'finished' ? pendientes : 0}
           proximoRepaso={proximoRepaso}
           nuevasCatalogo={nuevasCatalogo}
+          apagadas={apagadas}
+          onAjustes={() => nav.popTo('Main', { screen: 'Progress', params: { screen: 'Settings', initial: false } })}
           onSeguirRepasando={seguirRepasando}
           onAprenderNuevas={aprenderNuevas}
           onJugar={() => nav.popTo('Main', { screen: 'Practice' })}

@@ -162,26 +162,13 @@ done
 
 ## Qué se empaqueta y qué se descarga
 
-**En el APK** va solo el pack marcado `empaquetado: true` en packs.json
-(`dia_a_dia_reacciones`, 73 entradas) más lo que no pertenece a ningún
-pack: fonemas, errores, situaciones, cázala y mascota.
+**En el APK** va lo que haya en `assets/aud` y `assets/img` al correr `npm run build:assets`. Ese script también
+calcula qué packs vienen completos (`PACKS_INCLUIDOS` en `src/assets/bundled.ts`): un pack está incluido si y solo si
+**todos** los medios de sus frases están en el mapa. No es un campo de packs.json; `check:packs-incluidos` lo revisa.
 
-Eso son unos 12 MB y hace que la app funcione completa desde el primer
-minuto sin internet.
-
-**Se descarga** el resto de los packs: los otros 16, unos 104 MB. Van a
-R2 con esta estructura:
-
-```
-r2://wero-media/v1/{pack_id}/
-    manifest.json
-    aud/{id}.mp3
-    img/{id}.webp
-```
-
-El `manifest.json` de cada pack lleva la lista de archivos con su tamaño
-y su sha256. Eso es lo que permite reanudar una descarga cortada sin
-volver a bajar todo.
+**Se descarga** todo lo demás, archivo por archivo, por un solo camino: `src/services/media.ts` contra
+`MEDIOS_URL_BASE` (`src/config/medios.ts`). La app lo pide al abrir cada frase; el botón «Descargar» de un pack pide
+los de todas sus frases por ese mismo camino. No hay manifests ni URLs por pack.
 
 ---
 

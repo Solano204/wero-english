@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinContestar';
-import { cargarTarjetasRutinaHoy, marcarRutinaHecha } from '@/data/repos/rutina';
-import { countDue, countNew, getProximoRepaso, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
+import { marcarRutinaHecha, nuevaRutina } from '@/data/repos/rutina';
+import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
 import { endSession, getNuevasHoy, startSession, touchStreak } from '@/data/repos/progreso';
 import { nuevaSemilla } from '@/data/semilla/semillaAleatoria';
-import { MAX_REINSERCIONES, armarSesion, filtroEstudio } from '@/domain/cola';
+import { MAX_REINSERCIONES, armarSesion, filtroEstudio, type RepasosApagados } from '@/domain/cola';
 import { StudySession, etiquetaRepaso, gradeFrom } from '@/domain/session';
 import type { ContentFilter, SessionSummary, StudyCard } from '@/types';
 import * as audio from '@/services/audio';
@@ -55,6 +55,8 @@ interface SessionState {
   proximoRepaso: number | null;
   /** Para el estado final: frases nuevas que quedan en el catálogo con el filtro. */
   nuevasCatalogo: number;
+  /** Para el estado final: repasos vencidos de niveles apagados en Ajustes. */
+  apagadas: RepasosApagados[];
   /** La sesión en curso es la extra de «Aprender frases nuevas» (solo nuevas). */
   soloNuevas: boolean;
   enRutina: boolean;
@@ -78,6 +80,9 @@ interface SessionState {
   finish: (usuarioId: number) => Promise<void>;
   reset: () => void;
 }
+
+type Cierre = Pick<SessionState, 'proximoRepaso' | 'nuevasCatalogo' | 'apagadas'>;
+const SIN_CIERRE: Cierre = { proximoRepaso: null, nuevasCatalogo: 0, apagadas: [] };
 
 let engine: StudySession | null = null;
 let sesionId: number | null = null;
@@ -119,17 +124,18 @@ export const useSessionStore = create<SessionState>((set, get) => {
   async function datosDeCierre(
     usuarioId: number,
     filtro: ContentFilter
-  ): Promise<{ proximoRepaso: number | null; nuevasCatalogo: number }> {
+  ): Promise<Cierre> {
     try {
-      const [proximoRepaso, nuevasCatalogo] = await Promise.all([
+      const [proximoRepaso, nuevasCatalogo, apagadas] = await Promise.all([
         getProximoRepaso(usuarioId, filtro),
         countNew(usuarioId, filtro),
+        getVencidasApagadas(usuarioId, filtro),
       ]);
-      return { proximoRepaso, nuevasCatalogo };
+      return { proximoRepaso, nuevasCatalogo, apagadas };
     } catch (e) {
       // El cierre se muestra igual, sin «próximo repaso» ni conteo; el fallo queda anotado.
       void registrarFalla(e, 'estudio:cierre');
-      return { proximoRepaso: null, nuevasCatalogo: 0 };
+      return SIN_CIERRE;
     }
   }
 
@@ -150,7 +156,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     let metaSesion = meta;
 
     if (rutina) {
-      const r = await cargarTarjetasRutinaHoy(usuarioId, filtro);
+      const r = await nuevaRutina(usuarioId, filter);
       due = r.due;
       fresh = r.fresh;
       rutinaDia = r.dia;
@@ -221,8 +227,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
   seguidas: 0,
   aciertos: 0,
   avanzando: false,
-  proximoRepaso: null,
-  nuevasCatalogo: 0,
+  ...SIN_CIERRE,
   soloNuevas: false,
   enRutina: false,
 
@@ -385,8 +390,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
       seguidas: 0,
       aciertos: 0,
       avanzando: false,
-      proximoRepaso: null,
-      nuevasCatalogo: 0,
+      ...SIN_CIERRE,
       soloNuevas: false,
       enRutina: false,
     });

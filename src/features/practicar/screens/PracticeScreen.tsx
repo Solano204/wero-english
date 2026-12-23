@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ErrorCarga, Icon, Presionable, Screen, Card } from '@/shared/ui';
+import { AvisoApagados, ErrorCarga, Icon, Presionable, Screen, Card } from '@/shared/ui';
 import { getFallosMigracion } from '@/data/cliente';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
@@ -60,7 +60,7 @@ function etiquetaHoy(
  * el último modo usado o, sin historial, Estudiar.
  */
 export function PracticeScreen() {
-  const { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe } = usePracticar();
+  const { nav, top, scrollY, primeraEntrada, estiloFundido, user, metaDiaria, carga, listo, refrescos, refrescar, reto, niveles, hoyFrases, vencidas, nuevas, apagadas, rutina, atoradas, racha, hoy, destacados, modoHoy, fuentesMeta, datoDe } = usePracticar();
   const fallosMigracion = getFallosMigracion();
   const primerFallo = fallosMigracion[0];
 
@@ -116,6 +116,7 @@ export function PracticeScreen() {
               }
             />
           )}
+          <AvisoApagados apagados={apagadas} onAjustes={() => nav.navigate('Main', { screen: 'Progress', params: { screen: 'Settings', initial: false } })} />
           <TarjetaRutina
             rutina={rutina}
             cargando={carga.estado === 'cargando' && carga.demora}

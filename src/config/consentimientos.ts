@@ -18,7 +18,7 @@ export const CONSENTIMIENTOS: Record<TipoConsentimiento, TextoConsentimiento> = 
   },
   microfono: {
     titulo: '¿Usar el micrófono?',
-    texto: 'Te escuchamos solo mientras dices la palabra, para saber si la dijiste bien. Wero no graba tu voz.',
+    texto: 'Te escuchamos mientras hablas para saber si lo dijiste bien. Tu última grabación se guarda solo en este teléfono.',
     boton: 'Activar micrófono',
   },
   notificaciones: {
@@ -30,5 +30,10 @@ export const CONSENTIMIENTOS: Record<TipoConsentimiento, TextoConsentimiento> = 
     titulo: '¿Descargar audio e imágenes?',
     texto: 'Wero baja el audio y las imágenes conforme los usas. Solo con wifi, para no gastar tus datos.',
     boton: 'Descargar',
+  },
+  youtube: {
+    titulo: '¿Ver clips de YouTube?',
+    texto: 'Los videos se cargan de YouTube, y Google recibe datos como tu dirección de internet y qué video ves.',
+    boton: 'Ver clips',
   },
 };

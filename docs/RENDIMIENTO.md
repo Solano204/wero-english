@@ -158,14 +158,16 @@ Pendiente: necesita el teléfono. Ver «Profiler».
 
 ## Presupuestos y candados
 
-Los topes: lo logrado al cerrar la serie **+ 10 %** (en FPS, −10 %). Los que dependen del teléfono se fijan con la
+Los de tamaño salen de Google Play: arriba de **200 MB** de descarga avisa a quien instala con datos móviles (el rechazo
+es a los 500 MB). Los demás topes: lo logrado al cerrar la serie **+ 10 %** (en FPS, −10 %). Los que dependen del teléfono se fijan con la
 primera medición en el Xiaomi (release) y se anotan aquí y, los de tamaño, en `scripts/presupuestos.json`.
 
 | Qué | Logrado | Presupuesto | Cómo se revisa |
 |---|---|---|---|
-| Bundle de JS (Hermes `.hbc`) | 7,288,838 B | **8,017,722 B (7.65 MB)** | `npm run presupuesto` (falla si se pasa) |
-| Assets empaquetados (sin aud/img) | 2,629,538 B | **2,892,492 B (2.76 MB)** | `npm run presupuesto` |
-| AAB release | pendiente | medido + 10 % (anotar `aabBytes`) | `npm run presupuesto -- --aab <ruta>` |
+| Bundle de JS (Hermes `.hbc`) | 9.56 MB (23 dic) | **15 MB** | `npm run presupuesto` (falla si se pasa) |
+| Contenido (base, fuentes, efectos; sin aud/img) | 5.01 MB (23 dic) | **15 MB** | `npm run presupuesto` |
+| Audio e imágenes empaquetados | 20.32 MB (23 dic) | **80 MB** | `npm run presupuesto` |
+| Descarga de Play por teléfono | 51 a 52 MB (AAB del 22 dic) | **150 MB** | `npm run presupuesto -- --aab <ruta>` |
 | Arranque en frío (TotalTime, mediana de 5) | pendiente | medido + 10 %; meta de la serie < 2.0 s | `scripts/medir-arranque.sh 5` |
 | Bloqueo más largo del hilo de JS al arrancar | pendiente | < 100 ms | marca `[medir]` (mismo script) |
 | FPS de scroll (Errores, Mi mazo, Phrasal, Niveles) | pendiente | ≥ 55 (y ≥ medido − 10 %) | Flashlight, recorrido de abajo |
@@ -188,7 +190,7 @@ primera medición en el Xiaomi (release) y se anotan aquí y, los de tamaño, en
 
   Las excepciones van en el propio script, con su motivo.
 - ESLint rechaza los `Touchable*` y el `Button` nativo; los hooks y el React Compiler, como siempre.
-- `npm run presupuesto` compara el tamaño del bundle y del AAB contra `scripts/presupuestos.json`.
+- `npm run presupuesto` compara código, contenido, audio e imágenes y descarga contra `scripts/presupuestos.json`.
 
 ## Cómo medir en el teléfono
 

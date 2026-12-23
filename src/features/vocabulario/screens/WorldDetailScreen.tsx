@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Card, Carga, Header, Icon, ProgressBar, Screen } from '@/shared/ui';
 import { Hueso, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { color, font, radius, space } from '@/theme';
+import { packIncluido } from '@/services/media';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
 import { useDetalleMundo } from '@/features/vocabulario/hooks/useDetalleMundo';
 
@@ -50,7 +51,7 @@ export function WorldDetailScreen() {
                     <PuntoMundo tinte={tint} mundo={params.worldId} />
                     <Text style={styles.name}>{p.nombre}</Text>
                   </View>
-                    {p.empaquetado ? (
+                    {packIncluido(p.id) ? (
                       <Icon name="check" size="sm" color={color.accent} accessibilityLabel="Ya incluido" />
                     ) : null}
                     <Icon name="chevron-right" size="md" color={color.textFaint} />

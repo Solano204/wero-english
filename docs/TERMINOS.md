@@ -1,15 +1,14 @@
 <!--
 Fuente de los términos y condiciones. De aquí salen el texto de la app (src/legal/textos.ts)
 y la página web (docs/web/terminos.html): después de editarlo, corre `npm run legal:generar`.
-Llena todo lo que dice [COMPLETAR] y revisa con un abogado lo que dice [REVISAR CON ABOGADO]
-antes de publicar. No incluimos cláusula de arbitraje: en contratos con consumidores en
+No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-12-22 -->
+<!-- fecha: 2026-12-23 -->
 
 # Términos y condiciones
 
-Estos términos son el acuerdo entre tú y [COMPLETAR: nombre completo o razón social] («nosotros») para usar Wero. Al continuar en la app los aceptas. Si no estás de acuerdo, no la uses.
+Estos términos son el acuerdo entre tú y Carlos Josué López Solano («nosotros») para usar Wero. Al continuar en la app los aceptas. Si no estás de acuerdo, no la uses.
 
 ## Qué es Wero
 
@@ -18,7 +17,7 @@ Wero es una app para aprender inglés de la calle: frases, audio, repasos y jueg
 ## Tu cuenta
 
 - Para usar la app entras con tu cuenta de Google.
-- Tu cuenta y tu avance viven **solo en este teléfono**. No hay copia en internet: si pierdes el teléfono, lo borras o desinstalas la app, tu avance se pierde, aunque hayas entrado con Google.
+- Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
 - Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal.
 
@@ -34,7 +33,7 @@ Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No 
 
 ## Funciones que dependen de otros
 
-La entrada con Google, el reconocimiento de voz de «Di la palabra» y las descargas dependen de servicios de terceros (Google y nuestro servicio de archivos). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos.
+La entrada con Google, el reconocimiento de voz, los clips y las descargas dependen de servicios de terceros (Google, YouTube y nuestro servicio de archivos). Los clips se ven con el reproductor de YouTube: al verlos aceptas los [Términos de YouTube](https://www.youtube.com/t/terms). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos.
 
 ## Privacidad
 
@@ -42,7 +41,7 @@ Cómo tratamos tus datos está en el Aviso de privacidad, que forma parte de est
 
 ## Garantías y responsabilidad
 
-[REVISAR CON ABOGADO] Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor.
+Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor.
 
 ## Cambios a la app y a estos términos
 
@@ -50,8 +49,8 @@ Podemos cambiar, mejorar o dejar de ofrecer funciones. Si cambian estos término
 
 ## Ley y tribunales
 
-[REVISAR CON ABOGADO] Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de [COMPLETAR: ciudad], México, sin perjuicio de tu derecho a acudir a la Procuraduría Federal del Consumidor (Profeco).
+Estos términos se rigen por las leyes de México. Para cualquier controversia, las partes se someten a los tribunales competentes de Comitán de Domínguez, Chiapas, México, sin perjuicio de tu derecho a acudir a la Procuraduría Federal del Consumidor (Profeco).
 
 ## Contacto
 
-**[COMPLETAR: correo de contacto]**
+**darenow76iforja@gmail.com**

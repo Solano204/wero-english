@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { NOMBRE_NIVEL } from '@/domain/cola';
 import Constants from 'expo-constants';
 import { Button, Card, Header, Presionable, Screen } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
@@ -43,7 +44,7 @@ export function SettingsScreen() {
           {([1, 2, 3] as Nivel[]).map((n) => (
             <Button
               key={n}
-              label={['Fácil', 'Media', 'Difícil'][n - 1] ?? ''}
+              label={NOMBRE_NIVEL[n]}
               variant="secondary"
               onPress={() => alternarNivel(n)}
               style={s.niveles.includes(n) ? styles.levelOn : styles.level}
