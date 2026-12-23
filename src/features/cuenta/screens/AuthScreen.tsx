@@ -38,15 +38,13 @@ export function AuthScreen() {
   let cuerpo: React.ReactNode;
   if (vinculoPendiente) {
     const { candidato, perfil } = vinculoPendiente;
-    const deQuien = candidato.username.startsWith('invitado_')
-      ? 'En este teléfono ya tienes avance sin cuenta.'
-      : `En este teléfono ya hay avance de «${candidato.username}».`;
     cuerpo = (
       <Animated.View entering={aparecer()} style={styles.form}>
         <Card style={styles.vinculo}>
           <Text style={styles.vinculoTitulo}>Vincular tu avance a esta cuenta</Text>
           <Text style={styles.vinculoTexto}>
-            {deQuien} Si lo vinculas, lo vas a encontrar cada vez que entres con{' '}
+            En este teléfono ya hay avance de «{candidato.username}». Si lo vinculas, lo vas a encontrar cada vez que
+            entres con{' '}
             <Text style={styles.vinculoCorreo}>{perfil.email ?? 'tu cuenta de Google'}</Text>. No se sube nada
             a internet.
           </Text>

@@ -46,22 +46,18 @@ function Lista({
  *
  *  - `cuenta`: la cuenta y todos los datos. Termina en la entrada, sin atrás posible (la pila
  *    entera cambia a la de entrada), con «Tu cuenta y tus datos se borraron de este teléfono.».
- *  - `datos`: todo el avance, sin cerrar la sesión (sin cuenta, el perfil completo). Termina en
- *    Practicar, como usuario nuevo.
+ *  - `datos`: todo el avance, sin cerrar la sesión. Termina en Practicar, como usuario nuevo.
  *
  * Dice exactamente qué se borra y qué se queda, y pide la confirmación fuerte (mantener presionado).
  */
 export function BorrarScreen() {
   const nav = useNavigation<Nav>();
   const { params } = useRoute<Ruta>();
-  const user = useAuthStore((s) => s.user);
   const busy = useAuthStore((s) => s.busy);
   const error = useAuthStore((s) => s.error);
   const eliminarCuenta = useAuthStore((s) => s.eliminarCuenta);
   const borrarMisDatos = useAuthStore((s) => s.borrarMisDatos);
 
-  const conGoogle = Boolean(user?.google_sub);
-  const sinCuenta = !conGoogle && Boolean(user?.username.startsWith('invitado_'));
   const cuenta = params.modo === 'cuenta';
 
   const confirmar = async () => {
@@ -92,19 +88,15 @@ export function BorrarScreen() {
     intro =
       'Se borra de este teléfono tu cuenta en Wero y todo lo tuyo. Como Wero no tiene servidor, no queda copia en ningún lado.';
     seBorra = [
-      conGoogle ? 'Tu cuenta en la app (se desvincula tu cuenta de Google)' : 'Tu cuenta en la app',
+      'Tu cuenta en la app (se desvincula tu cuenta de Google)',
       ...avance,
       'Los paquetes de audio e imágenes que solo tú descargaste',
     ];
     seQueda = null;
-  } else if (sinCuenta) {
-    intro = 'Como usas la app sin cuenta, se borra tu perfil completo y empiezas uno nuevo, desde cero.';
-    seBorra = ['Tu perfil sin cuenta', ...avance];
-    seQueda = ['La app, lista para empezar de nuevo sin cuenta'];
   } else {
     intro = 'Tu avance vuelve a cero, pero sigues dentro con tu sesión.';
     seBorra = avance;
-    seQueda = [conGoogle ? 'Tu sesión con Google (tu nombre, correo y foto)' : 'Tu sesión en este teléfono'];
+    seQueda = ['Tu sesión con Google (tu nombre, correo y foto)'];
   }
 
   return (
@@ -118,7 +110,7 @@ export function BorrarScreen() {
 
         <Text style={[styles.cuerpo, styles.fuerte]}>No se puede deshacer.</Text>
 
-        {cuenta && conGoogle ? (
+        {cuenta ? (
           <View style={styles.lista}>
             <Text style={styles.subtitulo} accessibilityRole="header">
               Quitarle a Wero el acceso a tu cuenta de Google

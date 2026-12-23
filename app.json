@@ -23,7 +23,7 @@
     },
     "android": {
       "package": "app.wero.mobile",
-      "versionCode": 8,
+      "versionCode": 9,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1F5BFF"

@@ -1,11 +1,26 @@
-# Entra sin cuenta y salta la bienvenida si hace falta; termina con Practicar a la vista.
+# Entra con Google (la cuenta CORREO, que ya tiene que estar en el teléfono) y salta la bienvenida si hace falta;
+# termina con Practicar a la vista. Si ya hay sesión, sigue de largo.
 appId: app.wero.mobile
 ---
+- extendedWaitUntil:
+    visible: "Continuar con Google|Siguiente|Empezar|Saltar|Juegos"
+    timeout: 30000
 - runFlow:
     when:
-      visible: "Entrar sin cuenta"
+      visible: "Continuar con Google"
     commands:
-      - tapOn: "Entrar sin cuenta"
+      - tapOn: "Continuar con Google"
+      # La hoja de cuentas es de Google, no de Wero: se elige por correo y a veces pide confirmar.
+      - extendedWaitUntil:
+          visible: ${CORREO}
+          timeout: 20000
+      - tapOn: ${CORREO}
+      - tapOn:
+          text: "Continuar|Aceptar y continuar|Continue|Agree and continue"
+          optional: true
+      - extendedWaitUntil:
+          visible: "Siguiente|Empezar|Saltar|Juegos"
+          timeout: 30000
 - repeat:
     while:
       visible: "Siguiente"

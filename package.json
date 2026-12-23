@@ -63,6 +63,8 @@
     "check:conversacion": "node scripts/check-conversacion.mjs",
     "check:versiones": "node scripts/check-versiones.mjs",
     "check:login": "node scripts/check-login.mjs",
+    "check:sesion-google": "node scripts/check-sesion-google.mjs",
+    "check:rescate": "node scripts/check-rescate.mjs",
     "check:ejercicios": "node scripts/check-ejercicios.mjs",
     "check:rutina": "node scripts/check-rutina.mjs",
     "check:rutina-distinta": "node scripts/check-rutina-distinta.mjs",

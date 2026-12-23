@@ -1,4 +1,4 @@
-# Abrir la app desde cero y entrar sin cuenta.
+# Abrir la app desde cero y entrar con Google.
 appId: app.wero.mobile
 ---
 - launchApp:

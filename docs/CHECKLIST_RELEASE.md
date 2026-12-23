@@ -49,7 +49,7 @@ cd android
 
 ## 5. Probar el APK release en el Xiaomi
 
-- [ ] **Maestro:** `maestro test e2e` (cómo, en `e2e/LEEME.md`). Las 5 en verde.
+- [ ] **Maestro:** `maestro test -e CORREO=<cuenta de prueba> e2e` (cómo, en `e2e/LEEME.md`). Las 5 en verde.
 - [ ] **Flashlight, los 3 flujos clave** (`docs/RENDIMIENTO.md` → «Flashlight»), en release, con los presupuestos de
       `RENDIMIENTO.md` → «Presupuestos y candados»:
   1. Arranque → Practicar (y scroll de Practicar con la consola a la vista).

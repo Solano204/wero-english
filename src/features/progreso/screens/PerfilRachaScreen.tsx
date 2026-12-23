@@ -125,7 +125,7 @@ export function PerfilRachaScreen() {
     { alEnfocar: true }
   );
 
-  const nombre = user?.nombre ?? (user?.username.startsWith('invitado_') ? 'Sin cuenta' : user?.username ?? 'Wero');
+  const nombre = user?.nombre ?? 'Tu cuenta de Google';
   const irLogros = useCallback(() => nav.navigate('Logros'), [nav]);
 
   const renderBloque: ListRenderItem<{ id: string; stats: Stats | null; semana: DiaActividad[] }> =

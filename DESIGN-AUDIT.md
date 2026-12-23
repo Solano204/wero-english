@@ -165,7 +165,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 Se quedan en 12–13 px, revisados a mano (15):
 - `src/features/ajustes/components/ControlesAjustes.tsx:128` — horaTexto: fontSize sm = 13 — etiqueta de una línea (metadato o chip)
 - `src/features/cuenta/components/Presentacion.tsx:103` — nota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
-- `src/features/cuenta/screens/AuthScreen.tsx:175` — legalTexto: fontSize xs = 12 — nota al pie o leyenda: «Al continuar aceptas los Términos y el Aviso de privacidad», una línea bajo los botones
+- `src/features/cuenta/screens/AuthScreen.tsx:173` — legalTexto: fontSize xs = 12 — nota al pie o leyenda: «Al continuar aceptas los Términos y el Aviso de privacidad», una línea bajo los botones
 - `src/features/gramatica/components/BloqueGramatica.tsx:135` — resumen: fontSize sm = 13 — una línea de lo que reúne el bloque, como `FilaModo.corta` de Practicar: apoya al título, no es lo que se estudia
 - `src/features/gramatica/components/RenglonTema.tsx:150` — gancho: fontSize sm = 13 — una o dos líneas que apoyan al título del renglón, como `FilaModo.corta` de Practicar; el gancho del tema se lee en 16 px en su pantalla
 - `src/features/juegos/caida/components/FinCaida.tsx:192` — nota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia

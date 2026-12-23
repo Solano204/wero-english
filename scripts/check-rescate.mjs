@@ -1,323 +1,177 @@
 /**
- * Prueba el rescate del invitado heredado (src/data/repos/rescateInvitado.ts) contra el esquema real:
+ * El rescate del invitado heredado (src/data/repos/rescateInvitado.ts), corrido de verdad: SQLite (sql.js) con las
+ * migraciones reales. Solo mira cómo queda la base, nunca cómo están escritas las consultas.
  *
- *   node scripts/check-rescate.mjs
+ *   npm run check:rescate
  *
- *  - mueve las filas de TODAS las tablas con columna usuario_id, también de una tabla que el esquema todavía no
- *    tiene (así se ve que las descubre y no las saca de una lista escrita a mano);
- *  - initProgress después del rescate no pisa la racha rescatada;
- *  - con 0 invitados, con más de 1 o con la marca ya puesta no toca ninguna fila de datos.
- *
- * Node 20 no trae SQLite: las tablas salen de MIGRATIONS (src/data/esquema.ts) y una base en memoria responde solo
- * las sentencias que usan el rescate e initProgress, con las reglas de SQLite que importan aquí (OR IGNORE contra
- * PRIMARY KEY/UNIQUE, OR REPLACE, ON DELETE CASCADE, transacción que se deshace si algo falla). Cualquier
- * sentencia que no conozca truena: si el rescate cambia su SQL, este check lo dice en vez de pasar a ciegas.
+ *  - un invitado sin google_sub se rescata; uno que ya lo tiene es de otra cuenta y no se toca nunca;
+ *  - se mueven las filas de TODAS las tablas con usuario_id, también de una que el esquema todavía no tiene;
+ *  - si falla cualquiera de las escrituras, la base queda como estaba;
+ *  - con 0 invitados, con más de 1 o con el rescate ya hecho no se mueve nada;
+ *  - initProgress después del rescate no pisa la racha rescatada.
  */
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import ts from 'typescript';
+import { baseConMigraciones, consulta, importarTs } from './lib/importarTs.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const leer = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-
-/** Transpila a CommonJS y resuelve sus imports con `deps` (lo que no esté ahí, vacío). */
-function cargar(rel, deps = {}) {
-  const { outputText } = ts.transpileModule(leer(rel), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  });
-  const modulo = { exports: {} };
-  new Function('module', 'exports', 'require', outputText)(modulo, modulo.exports, (id) => deps[id] ?? {});
-  return modulo.exports;
-}
+const g = (globalThis.__rescate = { db: null, escrituras: 0, fallaEn: 0 });
+g.todas = (sql, p = []) => consulta(g.db, sql, p);
+g.escribir = (sql, p) => {
+  if (++g.escrituras === g.fallaEn) throw new Error('falla simulada');
+  if (p) g.db.run(sql, p);
+  else g.db.exec(sql);
+  return { changes: g.db.getRowsModified(), lastInsertRowId: 0 };
+};
+g.transaccion = async (fn) => {
+  g.db.run('BEGIN');
+  try {
+    await fn();
+    g.db.run('COMMIT');
+  } catch (e) {
+    g.db.run('ROLLBACK');
+    throw e;
+  }
+};
+const REEMPLAZOS = {
+  'src/data/cliente.ts': `const g = globalThis.__rescate; const db = {
+    getAllAsync: async (q, p) => g.todas(q, p), getFirstAsync: async (q, p) => g.todas(q, p)[0] ?? null,
+    runAsync: async (q, p = []) => g.escribir(q, p), execAsync: async (q) => { g.escribir(q); },
+    withTransactionAsync: g.transaccion, withExclusiveTransactionAsync: (f) => g.transaccion(() => f(db)) };
+    export const getDb = async () => db;`,
+};
+const { rescatarInvitadoSiAplica } = await importarTs('src/data/repos/rescateInvitado.ts', REEMPLAZOS);
+const { initProgress } = await importarTs('src/data/repos/progreso.ts', REEMPLAZOS);
 
 let total = 0;
-const prueba = async (nombre, fn) => {
+async function prueba(nombre, fn) {
   await fn();
   total++;
   console.log(`  ok  ${nombre}`);
-};
+}
 
-/* ---------- el esquema, leído de las migraciones ---------- */
+const NUEVO = 99;
+const FUTURA = 'tabla_que_aun_no_existe';
+const tablas = () => g.todas("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map((t) => t.name);
+const columnas = (t) => g.todas(`PRAGMA table_info("${t}")`);
+const conUsuario = () => tablas().filter((t) => columnas(t).some((c) => c.name === 'usuario_id'));
+const filasDe = (t, id) => g.todas(`SELECT * FROM "${t}" WHERE usuario_id = ?`, [id]);
+const foto = (menos = []) => JSON.stringify(tablas().filter((t) => !menos.includes(t)).map((t) => [t, g.todas(`SELECT * FROM "${t}"`)]));
+/** Todo menos app_meta, donde el rescate anota que ya corrió. */
+const datos = () => foto(['app_meta']);
 
-function partirNivelCero(cuerpo) {
-  const partes = [];
-  let nivel = 0;
-  let actual = '';
-  for (const ch of cuerpo) {
-    if (ch === '(') nivel++;
-    if (ch === ')') nivel--;
-    if (ch === ',' && nivel === 0) {
-      partes.push(actual.trim());
-      actual = '';
-    } else actual += ch;
+/** Una fila de `id` en cada tabla con usuario_id, con cualquier valor que la tabla acepte. */
+function llenar(id) {
+  for (const t of conUsuario()) {
+    const cols = columnas(t).filter((c) => c.name !== 'usuario_id' && !(c.pk && c.name === 'id'));
+    const valor = (c) => (/INT|REAL/i.test(c.type) ? id * 10 : `v${id}`);
+    const nombres = ['usuario_id', ...cols.map((c) => c.name)];
+    g.db.run(`INSERT INTO "${t}" (${nombres.join(', ')}) VALUES (${nombres.map(() => '?').join(', ')})`, [id, ...cols.map(valor)]);
   }
-  if (actual.trim()) partes.push(actual.trim());
-  return partes;
 }
 
-const columnasDe = (lista) => lista.split(',').map((c) => c.trim().split(/\s+/)[0]);
-
-function leerEsquema(migraciones) {
-  const tablas = new Map();
-  for (const { sql } of migraciones) {
-    const limpio = sql.replace(/\/\*[\s\S]*?\*\//g, '').replace(/--.*$/gm, '');
-    for (const m of limpio.matchAll(/CREATE TABLE IF NOT EXISTS (\w+)\s*\(([\s\S]*?)\);/g)) {
-      const t = { columnas: [], defaults: {}, claves: [] };
-      for (const parte of partirNivelCero(m[2])) {
-        const pk = parte.match(/^PRIMARY KEY\s*\(([^)]*)\)/i);
-        const uq = parte.match(/^UNIQUE\s*\(([^)]*)\)/i);
-        if (pk) t.claves.push(columnasDe(pk[1]));
-        else if (uq) t.claves.push(columnasDe(uq[1]));
-        else if (/^(FOREIGN KEY|CHECK|CONSTRAINT)/i.test(parte)) continue;
-        else {
-          const nombre = parte.split(/\s+/)[0];
-          t.columnas.push(nombre);
-          if (/PRIMARY KEY/i.test(parte) || /\bUNIQUE\b/i.test(parte)) t.claves.push([nombre]);
-          const d = parte.match(/DEFAULT\s+('?)([^'\s,]*)\1/i);
-          if (d) t.defaults[nombre] = d[1] ? d[2] : Number(d[2]);
-        }
-      }
-      tablas.set(m[1], t);
-    }
-    for (const m of limpio.matchAll(/ALTER TABLE (\w+) ADD COLUMN (\w+)/g)) tablas.get(m[1]).columnas.push(m[2]);
-    for (const m of limpio.matchAll(/CREATE UNIQUE INDEX IF NOT EXISTS \w+ ON (\w+)\s*\(([^)]*)\)/g)) {
-      tablas.get(m[1]).claves.push(columnasDe(m[2]));
-    }
+/** Usuarios { id: [username, google_sub] } con datos en todas las tablas, y la cuenta de Google recién creada, vacía. */
+async function preparar(usuarios) {
+  g.db = await baseConMigraciones();
+  // El relleno no son datos de verdad: apunta a frases que no existen (se siembra sin llaves foráneas y luego se prenden,
+  // como en la app) y no cumple los CHECK de cada columna.
+  g.db.exec(`PRAGMA ignore_check_constraints = ON; PRAGMA foreign_keys = OFF; DELETE FROM usuario; CREATE TABLE ${FUTURA} (usuario_id INTEGER NOT NULL, dato TEXT, PRIMARY KEY (usuario_id, dato));`);
+  for (const [id, [nombre, sub]] of Object.entries({ ...usuarios, [NUEVO]: ['google:nueva', 'nueva'] })) {
+    g.db.run("INSERT INTO usuario (id, username, pass_hash, pass_salt, google_sub, created_at) VALUES (?, ?, '', '', ?, 0)", [Number(id), nombre, sub]);
+    if (Number(id) !== NUEVO) llenar(Number(id));
   }
-  return tablas;
+  g.db.exec('PRAGMA foreign_keys = ON;');
+  Object.assign(g, { escrituras: 0, fallaEn: 0 });
 }
+const existe = (id) => g.todas('SELECT 1 FROM usuario WHERE id = ?', [id]).length === 1;
+const sinId = (filas) => JSON.stringify(filas.map((f) => ({ ...f, usuario_id: null })));
 
-const { MIGRATIONS } = cargar('src/data/esquema.ts');
-const ESQUEMA = leerEsquema(MIGRATIONS);
-const CON_USUARIO = [...ESQUEMA].filter(([n, t]) => n !== 'usuario' && t.columnas.includes('usuario_id')).map(([n]) => n);
-
-/* ---------- una base en memoria que entiende solo lo que se usa ---------- */
-
-function crearDb() {
-  const tablas = new Map();
-  for (const [nombre, t] of ESQUEMA) tablas.set(nombre, { ...t, filas: [] });
-  tablas.set('sqlite_sequence', { columnas: ['name', 'seq'], defaults: {}, claves: [], filas: [] });
-
-  const tabla = (n) => {
-    const t = tablas.get(n);
-    if (!t) throw new Error(`no such table: ${n}`);
-    return t;
-  };
-  const choca = (t, fila, ignorar) =>
-    t.claves.some((cols) =>
-      t.filas.some((otra) => otra !== ignorar && cols.every((c) => fila[c] != null && otra[c] === fila[c]))
-    );
-  const insertar = (n, valores, modo) => {
-    const t = tabla(n);
-    const fila = Object.fromEntries(t.columnas.map((c) => [c, t.defaults[c] ?? null]));
-    Object.assign(fila, valores);
-    if (choca(t, fila, null)) {
-      if (modo === 'IGNORE') return 0;
-      if (modo !== 'REPLACE') throw new Error(`UNIQUE constraint failed: ${n}`);
-      t.filas = t.filas.filter((o) => !t.claves.some((cols) => cols.every((c) => o[c] === fila[c])));
-    }
-    t.filas.push(fila);
-    return 1;
-  };
-
-  const ejecutar = (sqlCrudo, p = []) => {
-    const sql = sqlCrudo.replace(/\s+/g, ' ').trim();
-    let m;
-    if (sql === 'SELECT valor FROM app_meta WHERE clave = ?;') {
-      return tabla('app_meta').filas.filter((f) => f.clave === p[0]).map(({ valor }) => ({ valor }));
-    }
-    if (sql === "SELECT id FROM usuario WHERE substr(username, 1, 9) = 'invitado_' AND id != ?;") {
-      return tabla('usuario').filas.filter((f) => String(f.username).slice(0, 9) === 'invitado_' && f.id !== p[0]).map(({ id }) => ({ id }));
-    }
-    if (sql === "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';") {
-      return [...tablas.keys()].filter((n) => !n.startsWith('sqlite_')).map((name) => ({ name }));
-    }
-    if ((m = sql.match(/^PRAGMA table_info\("(\w+)"\);$/))) return tabla(m[1]).columnas.map((name, cid) => ({ cid, name }));
-    if ((m = sql.match(/^UPDATE OR IGNORE "(\w+)" SET usuario_id = \? WHERE usuario_id = \?;$/))) {
-      const t = tabla(m[1]);
-      let n = 0;
-      for (const fila of t.filas.filter((f) => f.usuario_id === p[1])) {
-        if (choca(t, { ...fila, usuario_id: p[0] }, fila)) continue;
-        fila.usuario_id = p[0];
-        n++;
-      }
-      return n;
-    }
-    if ((m = sql.match(/^DELETE FROM "(\w+)" WHERE usuario_id = \?;$/))) {
-      const t = tabla(m[1]);
-      const antes = t.filas.length;
-      t.filas = t.filas.filter((f) => f.usuario_id !== p[0]);
-      return antes - t.filas.length;
-    }
-    if (sql === 'DELETE FROM usuario WHERE id = ?;') {
-      const t = tabla('usuario');
-      t.filas = t.filas.filter((f) => f.id !== p[0]);
-      // ON DELETE CASCADE (la app abre la base con foreign_keys = ON).
-      for (const [n, o] of tablas) {
-        if (n !== 'usuario' && o.columnas.includes('usuario_id')) o.filas = o.filas.filter((f) => f.usuario_id !== p[0]);
-      }
-      return 1;
-    }
-    if (sql === "INSERT OR REPLACE INTO app_meta (clave, valor) VALUES (?, '1');") {
-      return insertar('app_meta', { clave: p[0], valor: '1' }, 'REPLACE');
-    }
-    if ((m = sql.match(/^INSERT OR IGNORE INTO (\w+) \(([^)]*)\) VALUES \(([?, ]*)\);$/))) {
-      return insertar(m[1], Object.fromEntries(columnasDe(m[2]).map((c, i) => [c, p[i]])), 'IGNORE');
-    }
-    throw new Error(`SQL no simulado (¿cambió el rescate?): ${sql}`);
-  };
-
-  return {
-    tablas,
-    insertar: (n, v) => insertar(n, v, null),
-    crearTabla: (n, columnas, claves = []) => tablas.set(n, { columnas, defaults: {}, claves, filas: [] }),
-    foto: () => JSON.stringify([...tablas].map(([n, t]) => [n, t.filas])),
-    getAllAsync: async (sql, p) => ejecutar(sql, p),
-    getFirstAsync: async (sql, p) => ejecutar(sql, p)[0] ?? null,
-    runAsync: async (sql, p) => ({ changes: ejecutar(sql, p), lastInsertRowId: 0 }),
-    withTransactionAsync: async (fn) => {
-      const respaldo = [...tablas].map(([n, t]) => [n, { ...t, filas: t.filas.map((f) => ({ ...f })) }]);
-      try {
-        await fn();
-      } catch (e) {
-        tablas.clear();
-        for (const [n, t] of respaldo) tablas.set(n, t);
-        throw e;
-      }
-    },
-  };
-}
-
-let dbActual = null;
-const deps = { '@/data/cliente': { getDb: async () => dbActual } };
-const { rescatarInvitadoSiAplica } = cargar('src/data/repos/rescateInvitado.ts', deps);
-const { initProgress } = cargar('src/data/repos/progreso.ts', deps);
-
-const INVITADO = 1;
-const NUEVO = 2;
-const TABLA_FUTURA = 'tabla_que_aun_no_existe';
-const DATOS = [...CON_USUARIO, TABLA_FUTURA];
-
-function dbConUsuarios(nInvitados) {
-  const db = crearDb();
-  for (let i = 0; i < nInvitados; i++) db.insertar('usuario', { id: INVITADO + i * 10, username: `invitado_prueba${i}` });
-  db.insertar('usuario', { id: NUEVO, username: 'google:prueba' });
-  return db;
-}
-
-/** Invitados con una fila en cada tabla con usuario_id (más una tabla futura) y la cuenta de Google recién creada. */
-function dbConInvitados(nInvitados = 1) {
-  const db = dbConUsuarios(nInvitados);
-  db.crearTabla(TABLA_FUTURA, ['usuario_id', 'dato'], [['usuario_id', 'dato']]);
-  let k = 1;
-  for (const n of DATOS) {
-    const t = db.tablas.get(n);
-    const fila = Object.fromEntries(t.columnas.map((c) => [c, t.defaults[c] ?? `v${k++}`]));
-    if (t.columnas.includes('id')) fila.id = 1000 + k++;
-    fila.usuario_id = INVITADO;
-    if (n === 'progreso') Object.assign(fila, { racha: 7, racha_max: 9, ultimo_dia: '2026-12-08' });
-    db.insertar(n, fila);
-  }
-  return db;
-}
-
-const filasDe = (db, n, usuario) => db.tablas.get(n).filas.filter((f) => f.usuario_id === usuario);
-const marca = (db) => db.tablas.get('app_meta').filas.find((f) => f.clave === 'invitado_rescatado');
-/** Todo menos app_meta, donde el rescate deja su marca para no repetirse. */
-const datos = (db) => JSON.stringify([...db.tablas].filter(([n]) => n !== 'app_meta').map(([n, t]) => [n, t.filas]));
-
-/* ---------- pruebas ---------- */
-
-await prueba('el esquema tiene las tablas con usuario_id esperadas, incluidas las de v10 y v11', () => {
-  assert.ok(CON_USUARIO.length >= 14, `solo ${CON_USUARIO.length}: ${CON_USUARIO}`);
-  for (const n of ['tarjeta', 'progreso', 'ajuste', 'aventura_progreso', 'rutina_diaria']) assert.ok(CON_USUARIO.includes(n), n);
-});
-
-await prueba('el rescate no trae una lista de tablas: ninguna tabla de datos aparece por nombre', () => {
-  const fuente = leer('src/data/repos/rescateInvitado.ts');
-  assert.deepEqual(CON_USUARIO.filter((n) => new RegExp(`\\b${n}\\b`).test(fuente)), []);
-  assert.match(fuente, /sqlite_master/);
-  assert.match(fuente, /PRAGMA table_info/);
-});
-
-await prueba(`1 invitado: mueve las filas de las ${CON_USUARIO.length} tablas con usuario_id y de una tabla futura`, async () => {
-  const db = (dbActual = dbConInvitados(1));
+await prueba('un invitado sin Google: TODAS sus filas pasan completas a la cuenta nueva, también en una tabla futura', async () => {
+  await preparar({ 1: ['invitado_a', null] });
+  const lista = conUsuario();
+  assert.ok(lista.length >= 15 && lista.includes(FUTURA) && lista.includes('tarjeta'), `tablas con usuario_id: ${lista}`);
+  const antes = Object.fromEntries(lista.map((t) => [t, sinId(filasDe(t, 1))]));
   assert.equal(await rescatarInvitadoSiAplica(NUEVO), true);
-  for (const n of DATOS) {
-    assert.equal(filasDe(db, n, INVITADO).length, 0, `${n}: quedó algo del invitado`);
-    assert.equal(filasDe(db, n, NUEVO).length, 1, `${n}: no llegó a la cuenta nueva`);
+  for (const t of lista) {
+    assert.equal(filasDe(t, 1).length, 0, `${t}: quedó algo del invitado`);
+    assert.equal(filasDe(t, NUEVO).length, 1, `${t}: no llegó a la cuenta nueva`);
+    assert.equal(sinId(filasDe(t, NUEVO)), antes[t], `${t}: llegó cambiado`);
   }
-  assert.equal(db.tablas.get('usuario').filas.some((f) => f.id === INVITADO), false, 'el invitado sigue en usuario');
-  assert.ok(db.tablas.get('usuario').filas.some((f) => f.id === NUEVO));
-  assert.equal(marca(db)?.valor, '1');
+  assert.equal(existe(1), false, 'el invitado sigue en usuario');
+  assert.equal(existe(NUEVO), true);
 });
 
-await prueba('con la marca ya puesta no hace nada', async () => {
-  const db = (dbActual = dbConInvitados(1));
-  db.insertar('app_meta', { clave: 'invitado_rescatado', valor: '1' });
-  const antes = db.foto();
+await prueba('un invitado_ que ya tiene google_sub no se rescata nunca: es de otra cuenta', async () => {
+  await preparar({ 1: ['invitado_a', '111'] });
+  const antes = datos();
   assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
-  assert.equal(db.foto(), antes);
+  assert.equal(datos(), antes);
 });
 
-await prueba('initProgress después del rescate no pisa la racha rescatada', async () => {
-  const db = (dbActual = dbConInvitados(1));
+await prueba('uno vinculado y uno suelto: se rescata el suelto y el vinculado queda intacto', async () => {
+  for (const [vinculado, suelto] of [[1, 2], [2, 1]]) {
+    await preparar({ [vinculado]: ['invitado_v', '111'], [suelto]: ['invitado_s', null] });
+    const delVinculado = () => JSON.stringify(conUsuario().map((t) => filasDe(t, vinculado)));
+    const antes = delVinculado();
+    assert.equal(await rescatarInvitadoSiAplica(NUEVO), true);
+    assert.equal(delVinculado(), antes);
+    assert.deepEqual([existe(vinculado), existe(suelto)], [true, false]);
+    assert.equal(filasDe('progreso', NUEVO)[0].racha, suelto * 10);
+  }
+});
+
+await prueba('sin invitados, con dos sueltos o con otra clase de cuenta no se mueve nada', async () => {
+  for (const usuarios of [{}, { 1: ['invitado_a', null], 2: ['invitado_b', null] }, { 1: ['javier', null] }, { 1: ['invitadoX', null] }]) {
+    await preparar(usuarios);
+    const antes = datos();
+    assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
+    assert.equal(datos(), antes, JSON.stringify(usuarios));
+  }
+});
+
+await prueba('la cuenta nueva no se rescata a sí misma aunque se llame invitado_', async () => {
+  await preparar({});
+  g.db.run("UPDATE usuario SET username = 'invitado_yo', google_sub = NULL WHERE id = ?", [NUEVO]);
+  const antes = datos();
+  assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
+  assert.equal(datos(), antes);
+});
+
+await prueba('corre una sola vez: un invitado que aparezca después ya no se toca', async () => {
+  for (const primero of [{ 1: ['invitado_a', null] }, {}]) {
+    await preparar(primero);
+    await rescatarInvitadoSiAplica(NUEVO);
+    g.db.run("INSERT INTO usuario (id, username, pass_hash, pass_salt, created_at) VALUES (5, 'invitado_tarde', '', '', 0)");
+    const antes = foto();
+    assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
+    assert.equal(foto(), antes);
+  }
+});
+
+await prueba('si falla cualquiera de las escrituras, la base queda como estaba y el siguiente intento sí rescata', async () => {
+  await preparar({ 1: ['invitado_a', null] });
+  await rescatarInvitadoSiAplica(NUEVO);
+  const escrituras = g.escrituras;
+  assert.ok(escrituras >= 1);
+  for (let n = 1; n <= escrituras; n++) {
+    await preparar({ 1: ['invitado_a', null] });
+    const antes = foto();
+    g.fallaEn = n;
+    await assert.rejects(() => rescatarInvitadoSiAplica(NUEVO), /falla simulada/, `escritura ${n}`);
+    assert.equal(foto(), antes, `la falla en la escritura ${n} de ${escrituras} dejó la base a medias`);
+    g.fallaEn = 0;
+    assert.equal(await rescatarInvitadoSiAplica(NUEVO), true, `tras la falla ${n} ya no se rescata`);
+  }
+});
+
+await prueba('initProgress después del rescate no pisa la racha rescatada; sin rescate, empieza en cero', async () => {
+  const rachas = () => filasDe('progreso', NUEVO).map((p) => [p.racha, p.racha_max]);
+  await preparar({ 1: ['invitado_a', null] });
   await rescatarInvitadoSiAplica(NUEVO);
   await initProgress(NUEVO);
-  const filas = filasDe(db, 'progreso', NUEVO);
-  assert.equal(filas.length, 1);
-  assert.deepEqual([filas[0].racha, filas[0].racha_max, filas[0].ultimo_dia], [7, 9, '2026-12-08']);
-  // Sin nada que rescatar, initProgress sí crea la fila en cero.
-  const vacia = (dbActual = dbConUsuarios(0));
+  assert.deepEqual(rachas(), [[10, 10]]);
+  await preparar({});
+  await rescatarInvitadoSiAplica(NUEVO);
   await initProgress(NUEVO);
-  const [p] = filasDe(vacia, 'progreso', NUEVO);
-  assert.deepEqual([p.racha, p.racha_max], [0, 0]);
+  assert.deepEqual(rachas(), [[0, 0]]);
 });
 
-await prueba('crearCuentaGoogle rescata antes de initProgress (al revés, la fila en cero ganaría)', () => {
-  const auth = leer('src/services/cuenta/auth.ts');
-  const cuerpo = auth.slice(auth.indexOf('export async function crearCuentaGoogle'));
-  const rescate = cuerpo.indexOf('rescatarInvitadoSiAplica(');
-  const init = cuerpo.indexOf('initProgress(');
-  assert.ok(rescate > 0 && init > rescate, 'el orden en crearCuentaGoogle cambió');
-});
-
-await prueba('0 invitados: no toca ninguna fila de datos', async () => {
-  const db = (dbActual = dbConUsuarios(0));
-  db.insertar('progreso', { usuario_id: NUEVO, racha: 3 });
-  const antes = datos(db);
-  assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
-  assert.equal(datos(db), antes);
-});
-
-await prueba('más de 1 invitado: no toca ninguna fila de datos', async () => {
-  const db = (dbActual = dbConInvitados(2));
-  const antes = datos(db);
-  assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
-  assert.equal(datos(db), antes);
-  assert.equal(filasDe(db, 'progreso', INVITADO)[0].racha, 7);
-});
-
-await prueba('la cuenta nueva no cuenta como invitado aunque su nombre empiece igual', async () => {
-  const db = (dbActual = crearDb());
-  db.insertar('usuario', { id: NUEVO, username: 'invitado_yo' });
-  const antes = datos(db);
-  assert.equal(await rescatarInvitadoSiAplica(NUEVO), false);
-  assert.equal(datos(db), antes);
-});
-
-await prueba('si algo falla a medias, la transacción deja todo como estaba', async () => {
-  const db = (dbActual = dbConInvitados(1));
-  const antes = db.foto();
-  const correr = db.runAsync;
-  let updates = 0;
-  db.runAsync = async (sql, p) => {
-    if (/^\s*UPDATE OR IGNORE/.test(sql) && ++updates === 3) throw new Error('falla simulada');
-    return correr(sql, p);
-  };
-  await assert.rejects(() => rescatarInvitadoSiAplica(NUEVO), /falla simulada/);
-  assert.equal(db.foto(), antes);
-});
-
-console.log(`\ncheck:rescate ${total} pruebas ok\n`);
+console.log(`\ncheck:rescate ${total} pruebas ok`);

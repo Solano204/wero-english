@@ -20,7 +20,8 @@ async function tablasConUsuario(): Promise<string[]> {
  * Rescate único de cuenta invitado heredada al entrar por primera vez con Google.
  *
  * Si nunca ha corrido (marca `invitado_rescatado` en `app_meta`) y existe
- * exactamente un usuario `invitado_*` distinto de `nuevoUsuarioId`, reasigna
+ * exactamente un usuario `invitado_*` sin Google (uno ya vinculado conserva ese
+ * nombre y es de otra cuenta) distinto de `nuevoUsuarioId`, reasigna
  * sus filas en todas las tablas con `usuario_id` en una sola transacción y
  * borra el registro del invitado. Si hay cero o más de uno, no toca filas y
  * deja la marca para no repetir en logins futuros.
@@ -36,7 +37,7 @@ export async function rescatarInvitadoSiAplica(nuevoUsuarioId: number): Promise<
 
   const invitados = await db.getAllAsync<{ id: number }>(
     `SELECT id FROM usuario
-      WHERE substr(username, 1, 9) = 'invitado_' AND id != ?;`,
+      WHERE substr(username, 1, 9) = 'invitado_' AND google_sub IS NULL AND id != ?;`,
     [nuevoUsuarioId]
   );
 
