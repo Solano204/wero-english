@@ -42,6 +42,13 @@ function want(ruta, origen) {
   if (ruta) esperado.set(ruta, origen);
 }
 
+/** Every non-empty string under a key that starts with `audio`, at any depth. */
+function audiosDe(nodo) {
+  if (Array.isArray(nodo)) return nodo.flatMap(audiosDe);
+  if (!nodo || typeof nodo !== 'object') return [];
+  return Object.entries(nodo).flatMap(([k, v]) => (typeof v === 'string' ? (k.startsWith('audio') && v ? [v] : []) : audiosDe(v)));
+}
+
 const cat = read('catalogo.json');
 if (cat?.entries) {
   for (const e of cat.entries) {
@@ -115,6 +122,14 @@ if (!ids.length) {
     for (const e of [...(t.usos ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.ejemplos ?? [])]) {
       want(e.audio, `gramática ${t.id}`);
     }
+  }
+  // Derived from the topics, not from the want() calls above: every audio* field anywhere in a topic must be declared.
+  // Deleting a want() fails here; deleting the content itself (a use, a form, a topic) does not.
+  const sinDeclarar = (gram?.temas ?? []).flatMap((t) => audiosDe(t).filter((r) => !esperado.has(r)).map((r) => `${t.id}: ${r}`));
+  if (sinDeclarar.length) {
+    console.log(`\nAUDIO DE GRAMÁTICA SIN DECLARAR (${sinDeclarar.length}; falta su want()):`);
+    for (const r of sinDeclarar.slice(0, 10)) console.log(`    ${r}`);
+    process.exitCode = 1;
   }
 
   const phr = read('phrasal_verbs.json');
