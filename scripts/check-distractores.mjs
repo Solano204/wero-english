@@ -293,18 +293,58 @@ prueba('b) si ya se usaron todas, se permite repetir (no se queda sin opciones)'
   assert.equal(d.length, 3);
 });
 
+/* ---------- lista corta (build:derivados) ---------- */
+
+const porId = new Map(pool.map((c) => [c.id, c]));
+const cortaDe = (e, n) => D.listaCorta(e, pool, D.TAM_LISTA_CORTA, semilla(n)).map((id) => porId.get(id));
+
+prueba('lista corta: cuando se agota, la ruta rápida y el catálogo completo eligen exactamente lo mismo', () => {
+  let probadas = 0;
+  for (const [i, e] of entradas.slice(0, 300).entries()) {
+    const corta = cortaDe(e, i);
+    const usados = new Set(corta.slice(0, corta.length - 2).map((c) => c.spanish));
+    const rapido = D.elegirDistractoresRapido(e, corta, pool, 3, usados, semilla(1000 + i));
+    const completo = D.elegirDistractores(e, pool, 3, usados, semilla(1000 + i));
+    assert.deepEqual(rapido, completo, `frase ${e.id}`);
+    probadas++;
+  }
+  assert.equal(probadas, 300);
+});
+
+prueba('lista corta: la ruta rápida nunca elige peor firma, ni una usada, que el catálogo completo', () => {
+  const usados = new Set();
+  let completas = 0;
+  for (const [i, e] of entradas.entries()) {
+    const corta = cortaDe(e, i);
+    const rapido = D.elegirDistractoresRapido(e, corta, pool, 3, usados, semilla(i));
+    const completo = D.elegirDistractores(e, pool, 3, usados, semilla(i));
+    assert.equal(rapido.length, completo.length, `frase ${e.id}`);
+    const firma = D.firmaDe(e.spanish);
+    const buenas = (l) => l.filter((x) => D.mismaFirma(D.firmaDe(x), firma) && !usados.has(x)).length;
+    assert.ok(buenas(rapido) >= buenas(completo), `frase ${e.id}: ${rapido} contra ${completo}`);
+    if (rapido.length === 3) completas++;
+    for (const x of rapido) usados.add(x);
+    if (usados.size > 180) usados.clear();
+  }
+  console.log(`      ${completas} de ${entradas.length} frases con sus 3 distractores, sesiones de 60 tarjetas encadenadas`);
+});
+
 prueba('rendimiento: elegir los distractores de una tarjeta es barato (la sesión precarga 60 al arrancar)', () => {
-  const muestra = (lista) => {
-    for (const e of lista) D.elegirDistractores(e, pool, 3, new Set()); // calentamiento del motor
+  const muestra = (lista, elegir) => {
+    for (const e of lista) elegir(e); // calentamiento del motor
     const t = performance.now();
-    for (const e of lista) D.elegirDistractores(e, pool, 3, new Set());
+    for (const e of lista) elegir(e);
     return (performance.now() - t) / lista.length;
   };
   const cog = conCognado.slice(0, 100).map(({ e }) => e);
   const sin = entradas.filter((e) => !D.tieneCognado(e.phrase, e.spanish)).slice(0, 100);
-  const msCog = muestra(cog);
-  const msSin = muestra(sin);
-  console.log(`      ${msCog.toFixed(2)} ms por tarjeta con cognado y ${msSin.toFixed(2)} ms sin él (en esta computadora)`);
+  const cortas = new Map([...cog, ...sin].map((e) => [e.id, cortaDe(e, e.id)]));
+  const rapido = (e) => D.elegirDistractoresRapido(e, cortas.get(e.id), pool, 3, new Set());
+  const completo = (e) => D.elegirDistractores(e, pool, 3, new Set());
+  const msCog = muestra(cog, rapido);
+  const msSin = muestra(sin, rapido);
+  console.log(`      lista corta: ${msCog.toFixed(2)} ms por tarjeta con cognado y ${msSin.toFixed(2)} ms sin él (en esta computadora)`);
+  console.log(`      catálogo completo (dato, la vuelta cuando se agota): ${muestra(cog, completo).toFixed(2)} ms con cognado y ${muestra(sin, completo).toFixed(2)} ms sin él`);
   assert.ok(msCog < 8 && msSin < 5, 'demasiado lento para precargar 60 tarjetas en un teléfono de gama media');
 });
 

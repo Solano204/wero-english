@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
     paddingBottom: space.sm,
     paddingTop: space.sm,
   },
-  filo: { flex: 1, borderRadius: radius.lg, padding: 1 },
+  filo: { flex: 1, borderRadius: radius.lg, padding: space.filo },
   filoInterior: {
     flex: 1,
     borderRadius: radius.lg - 1,

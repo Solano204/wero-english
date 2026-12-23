@@ -1,5 +1,5 @@
 import { getDb } from '@/data/cliente';
-import { elegirDistractores, prepararPool, type Candidato } from '@/domain/distractores';
+import { elegirDistractoresRapido, prepararPool, type Candidato } from '@/domain/distractores';
 import type { Entry } from '@/types';
 
 /* ============================================================
@@ -10,14 +10,20 @@ import type { Entry } from '@/types';
    correcta es larga y las tres falsas cortas, se acierta sin leer), que
    un número, un nombre propio o un cognado no delate la correcta, que
    ninguna falsa sea la misma traducción y que no se repitan en la
-   sesión. Aquí solo se lee el catálogo, una vez por arranque de la app:
-   son ~1,500 filas de texto y elegir sobre ellas en memoria es más
-   barato que una consulta con ORDER BY RANDOM() por tarjeta.
+   sesión. Aquí se lee el catálogo una vez por arranque de la app, y por
+   tarjeta su lista corta (64 candidatos precalculados en build:derivados):
+   se elige sobre esa lista y solo se recorre el catálogo entero cuando
+   la lista ya no alcanza.
    ============================================================ */
 
-let poolDistractores: Promise<Candidato[]> | null = null;
+interface PoolDistractores {
+  todos: Candidato[];
+  porId: Map<number, Candidato>;
+}
 
-function cargarPoolDistractores(): Promise<Candidato[]> {
+let poolDistractores: Promise<PoolDistractores> | null = null;
+
+function cargarPoolDistractores(): Promise<PoolDistractores> {
   if (!poolDistractores) {
     poolDistractores = (async () => {
       const db = await getDb();
@@ -32,7 +38,7 @@ function cargarPoolDistractores(): Promise<Candidato[]> {
         `SELECT id, phrase, spanish_main, word_count, pack_final, mundo FROM entrada
           WHERE is_canonical = 1 AND revisar = 0;`
       );
-      return prepararPool(
+      const todos = prepararPool(
         filas.map((f) => ({
           id: f.id,
           phrase: f.phrase,
@@ -42,6 +48,7 @@ function cargarPoolDistractores(): Promise<Candidato[]> {
           mundo: f.mundo,
         }))
       );
+      return { todos, porId: new Map(todos.map((c) => [c.id, c])) };
     })().catch((err) => {
       // Si la lectura falla, la próxima tarjeta vuelve a intentarlo en vez de quedarse con el fallo.
       poolDistractores = null;
@@ -74,8 +81,17 @@ export async function getDistractors(
   count = 3,
   usados: ReadonlySet<string> = new Set()
 ): Promise<string[]> {
-  const pool = await cargarPoolDistractores();
-  return elegirDistractores(
+  const { todos, porId } = await cargarPoolDistractores();
+  const db = await getDb();
+  const fila = await db.getFirstAsync<{ distractores: string | null }>(
+    'SELECT distractores FROM entrada WHERE id = ?;',
+    [entry.id]
+  );
+  const corta = (fila?.distractores ?? '')
+    .split(',')
+    .map((id) => porId.get(Number(id)))
+    .filter((c): c is Candidato => c !== undefined);
+  return elegirDistractoresRapido(
     {
       id: entry.id,
       phrase: entry.phrase,
@@ -84,7 +100,8 @@ export async function getDistractors(
       pack: entry.pack_final,
       mundo: entry.mundo,
     },
-    pool,
+    corta,
+    todos,
     count,
     usados
   );

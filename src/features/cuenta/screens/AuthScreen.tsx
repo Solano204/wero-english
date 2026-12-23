@@ -1,31 +1,27 @@
 import React from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image } from 'expo-image';
 import Animated from 'react-native-reanimated';
-import { Button, Card, Icon, Input, Presionable, Screen, type IconName } from '@/shared/ui';
+import { Button, Card, Presionable, Screen } from '@/shared/ui';
 import { BotonGoogle } from '@/features/cuenta/components/BotonGoogle';
-import { acento, color, font, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
+import { acento, color, font, radius, space, aparecer, aparecerSubiendo, desaparecer, escalon, motionDuration } from '@/theme';
 import * as googleAuth from '@modules/wero-google-auth';
 import { useEntrada } from '@/features/cuenta/hooks/useEntrada';
 
-/** Cuánto de la pantalla queda en blanco arriba del título. */
-const ESPACIO_SUPERIOR = 0.18;
-/** Tamaño del título «Tu cuenta». */
-const TITULO = 46;
+/** Cuánto de la pantalla queda en blanco arriba del logo. */
+const ESPACIO_SUPERIOR = 0.16;
+/** Lado del ícono de la app. */
+const LOGO = 96;
 /** Alto mínimo del área táctil de un enlace. */
 const ALTO_ENLACE = 44;
 
 /**
- * La entrada a Wero: «Tu cuenta».
- *
- * El camino principal es «Continuar con Google» (la hoja nativa de cuentas de Android, sin
- * navegador) y, debajo, «Entrar sin cuenta». Las cuentas locales de usuario y contraseña que ya
- * existen siguen entrando por «Ya tengo usuario y contraseña», pero aquí ya no se crean nuevas.
- *
- * Con o sin Google, todo el avance vive solo en el teléfono: Google solo dice quién eres. Por eso
- * la tarjeta «Qué guardamos» lo dice de frente.
+ * La entrada a Wero: el ícono, para qué es la cuenta y «Continuar con Google» (la hoja nativa de
+ * cuentas de Android, sin navegador). Qué se toma y dónde se guarda vive en el Aviso de privacidad.
+ * Si en el teléfono ya hay avance sin vincular, la misma pantalla ofrece vincularlo.
  */
 export function AuthScreen() {
-  const { nav, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, conUsuario } = useEntrada();
+  const { nav, accion, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, conGoogle } = useEntrada();
   const { height } = useWindowDimensions();
 
   const aviso = error ? (
@@ -77,11 +73,10 @@ export function AuthScreen() {
       </Animated.View>
     );
   } else {
-    const listo = username.trim().length >= 3 && password.length >= 6;
     cuerpo = (
       <View style={styles.form}>
-        <Animated.Text entering={aparecerSubiendo(escalon(1))} style={styles.subtitulo}>
-          Con Google no escribes tu nombre ni tu correo: quedan listos solos.
+        <Animated.Text entering={aparecerSubiendo(escalon(1))} style={styles.lema} accessibilityRole="header">
+          Tu cuenta guarda tu avance en este teléfono.
         </Animated.Text>
 
         {avisoEntrada ? (
@@ -92,62 +87,16 @@ export function AuthScreen() {
           </Card>
         ) : null}
 
-        <Animated.View entering={aparecerSubiendo(escalon(2))}>
-          <Card compacta style={styles.tarjeta}>
-            <Text style={styles.tarjetaTitulo} accessibilityRole="header">
-              Qué guardamos
-            </Text>
-            <Renglon icono="lock" texto="Tu nombre y tu correo, solo en este teléfono." />
-            <Renglon icono="list" texto="Tu avance: frases, repasos, racha, juegos y lecturas." />
-            <Renglon icono="phone" texto="Todo vive en este teléfono. Si desinstalas la app, se borra." />
-          </Card>
-        </Animated.View>
-
-        <Animated.View entering={aparecerSubiendo(escalon(3))} style={styles.botones}>
+        <Animated.View entering={aparecerSubiendo(escalon(2))} style={styles.botones}>
           {googleAuth.disponible ? (
             <BotonGoogle onPress={() => void conGoogle()} cargando={busy && accion === 'google'} disabled={busy} />
           ) : (
             <Text style={styles.nota}>Entrar con Google está disponible en la app instalada.</Text>
           )}
-        </Animated.View>
-
-        <Animated.View entering={aparecerSubiendo(escalon(4))} style={styles.botones}>
-          <Input
-            label="Correo o usuario"
-            value={username}
-            onChangeText={setUsername}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="email-address"
-            placeholder="tu@correo.com o carlos_92"
-            textContentType="emailAddress"
-            autoComplete="email"
-          />
-          <Input
-            label="Contraseña"
-            value={password}
-            onChangeText={setPassword}
-            secureToggle
-            placeholder="Mínimo 6 caracteres"
-            textContentType="password"
-            onSubmitEditing={() => {
-              if (listo) void conUsuario();
-            }}
-            returnKeyType="go"
-          />
           {aviso}
-          <Button
-            label="Entrar"
-            onPress={() => void conUsuario()}
-            disabled={!listo || busy}
-            loading={busy && accion === 'usuario'}
-            size="lg"
-            full
-          />
         </Animated.View>
 
-        <Animated.View entering={aparecerSubiendo(escalon(5))} style={styles.pie}>
-          <Text style={styles.notaSm}>Puedes cerrar o borrar tu cuenta cuando quieras, desde Ajustes.</Text>
+        <Animated.View entering={aparecerSubiendo(escalon(3))} style={styles.pie}>
           <View style={styles.legalFila}>
             <Text style={styles.legalTexto}>Al continuar aceptas los</Text>
             <EnlaceLegal texto="Términos" onPress={() => nav.navigate('LegalDoc', { doc: 'terminos' })} />
@@ -165,25 +114,17 @@ export function AuthScreen() {
 
   return (
     <Screen scroll edges={['top', 'bottom']}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={{ height: height * ESPACIO_SUPERIOR }} />
-        <Animated.Text entering={aparecerSubiendo(escalon(0))} style={styles.titulo} accessibilityRole="header">
-          Tu cuenta
-        </Animated.Text>
-        {cuerpo}
-      </KeyboardAvoidingView>
-      {hoja}
+      <View style={{ height: height * ESPACIO_SUPERIOR }} />
+      <Animated.View entering={aparecerSubiendo(escalon(0))} style={styles.logoCaja}>
+        <Image
+          source={require('../../../../assets/icon.png')}
+          style={styles.logo}
+          contentFit="cover"
+          accessible={false}
+        />
+      </Animated.View>
+      {cuerpo}
     </Screen>
-  );
-}
-
-/** Un renglón de «Qué guardamos»: ícono de línea a la izquierda, texto a la derecha. */
-function Renglon({ icono, texto }: { icono: IconName; texto: string }) {
-  return (
-    <View style={styles.renglon}>
-      <Icon name={icono} size="md" color={color.textMuted} />
-      <Text style={styles.renglonTexto}>{texto}</Text>
-    </View>
   );
 }
 
@@ -197,33 +138,16 @@ function EnlaceLegal({ texto, onPress }: { texto: string; onPress: () => void })
 }
 
 const styles = StyleSheet.create({
-  titulo: {
-    fontFamily: font.family.display,
-    fontSize: TITULO,
-    lineHeight: TITULO * 1.1,
-    letterSpacing: TITULO * -0.015,
+  logoCaja: { alignItems: 'center', marginBottom: space.lg },
+  logo: { width: LOGO, height: LOGO, borderRadius: radius.lg },
+  lema: {
+    fontFamily: font.family.heading,
+    fontSize: font.size.lg,
+    lineHeight: font.size.lg * 1.4,
     color: color.text,
-    marginBottom: space.sm,
-  },
-  subtitulo: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
-    color: color.textMuted,
+    textAlign: 'center',
   },
   form: { gap: space.lg },
-  tarjeta: {
-    gap: space.md,
-  },
-  tarjetaTitulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  renglon: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
-  renglonTexto: {
-    flex: 1,
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
-    color: color.text,
-  },
   botones: { gap: space.md },
   error: {
     fontFamily: font.family.body,
@@ -237,12 +161,6 @@ const styles = StyleSheet.create({
     color: color.textMuted,
     lineHeight: font.size.md * 1.5,
   },
-  notaSm: {
-    fontFamily: font.family.body,
-    fontSize: font.size.sm,
-    color: color.textMuted,
-    lineHeight: font.size.sm * 1.45,
-  },
   pie: { gap: space.xs },
   avisoEntrada: { paddingVertical: space.md },
   avisoEntradaTexto: {
@@ -251,8 +169,6 @@ const styles = StyleSheet.create({
     lineHeight: font.size.md * 1.5,
     color: color.text,
   },
-  enlaceToque: { minHeight: ALTO_ENLACE, justifyContent: 'center', alignSelf: 'flex-start' },
-  enlace: { fontSize: font.size.sm, color: color.accent, fontFamily: font.family.bodyStrong },
   legalFila: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.xs },
   legalTexto: {
     fontFamily: font.family.body,

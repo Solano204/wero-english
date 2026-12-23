@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     padding: space.md,
     borderRadius: radius.md,
     borderWidth: 1,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     overflow: 'hidden',
   },
   sinAudio: { opacity: 0.4 },

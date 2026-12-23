@@ -57,7 +57,7 @@ export function PhrasalScreen() {
   );
 
   return (
-    <Screen style={styles.pantalla}>
+    <Screen>
       <Header onBack={() => nav.goBack()} title="Phrasal verbs" />
       <Input
         value={consulta}
@@ -89,7 +89,6 @@ export function PhrasalScreen() {
 
 const styles = StyleSheet.create({
   // La lista llega hasta el borde de abajo: su propio relleno reserva el hueco.
-  pantalla: { paddingBottom: 0 },
   lista: { flex: 1 },
   contenido: { paddingTop: space.md, paddingBottom: space.xxxl },
   intro: {

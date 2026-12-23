@@ -3,7 +3,7 @@
  *
  * El bucket es público de lectura: la app no lleva llaves ni tokens. Cuando haya dominio propio, solo cambia la base.
  */
-export const MEDIOS_URL_BASE = 'https://pub-8f3d540ff3b04ed695a071b903c9d4b3.r2.dev';
+export const MEDIOS_URL_BASE = 'https://wero-medios.carlosjosuelopezsolano98.workers.dev';
 
 /**
  * Solo pruebas, y solo cuenta en `__DEV__`: hace como si nada viniera en el APK, para ver la descarga de R2 en acción.
@@ -38,11 +38,37 @@ export function esRutaDeMedio(ruta: string): boolean {
 }
 
 /**
- * La ruta en el bucket. Es la misma de la app salvo el audio de las frases del catálogo, que en la app va suelto
- * (`aud/12_en.mp3`) y en el bucket vive en `aud/frases/12_en.mp3`.
+ * Versión de cada carpeta en el bucket. Un medio regenerado nunca se sube con el nombre viejo (el Worker lo sirve con
+ * caché `immutable` de un año): se sube a la carpeta de la versión nueva y aquí cambia la versión. Vacío = sin versión.
+ * Las rutas de la app y de medios.json no llevan versión; los archivos viejos se quedan en el bucket donde estaban.
+ */
+export const MEDIOS_VERSION: Readonly<Record<'aud' | 'img', string>> = { aud: 'v2', img: '' };
+
+/**
+ * La ruta en el bucket. Es la misma de la app salvo dos cosas: el audio de las frases del catálogo, que en la app va
+ * suelto (`aud/12_en.mp3`) y en el bucket vive en `aud/frases/12_en.mp3`, y la versión de la carpeta
+ * (`aud/v2/frases/12_en.mp3`).
  */
 export function rutaRemota(ruta: string): string {
-  return /^aud\/[^/]+$/.test(ruta) ? `aud/frases/${ruta.slice(4)}` : ruta;
+  const enBucket = /^aud\/[^/]+$/.test(ruta) ? `aud/frases/${ruta.slice(4)}` : ruta;
+  const corte = enBucket.indexOf('/');
+  const version = MEDIOS_VERSION[enBucket.slice(0, corte) as keyof typeof MEDIOS_VERSION];
+  return version ? `${enBucket.slice(0, corte)}/${version}${enBucket.slice(corte)}` : enBucket;
+}
+
+/**
+ * El audio lento (atempo 0.72) de una frase: `aud/12_en.mp3` → `aud/12_en_lento.mp3`. Es regla fija, como rutaRemota:
+ * los lentos del catálogo no llevan fila en medios.json. Solo existen para `audio_en`.
+ */
+export function rutaLenta(ruta: string): string {
+  return ruta.replace(/\.mp3$/, '_lento.mp3');
+}
+
+/** El audio de un escenario de Aventura: en sus JSON va suelto (`esc01_a1n1.mp3`); en la app, en `aud/esc/`.
+ * Sin versión, como toda ruta de la app: rutaRemota() le pone MEDIOS_VERSION.aud en el bucket (`aud/v2/esc/`).
+ */
+export function rutaEscenario(nombre: string): string {
+  return `aud/esc/${nombre}`;
 }
 
 export function urlDeMedio(ruta: string): string {

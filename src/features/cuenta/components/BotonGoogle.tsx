@@ -1,5 +1,6 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Girando } from '@/shared/ui/Girando';
 import Svg, { Path } from 'react-native-svg';
 import { Presionable } from '@/shared/ui/Presionable';
 import * as haptics from '@/services/haptics';
@@ -61,7 +62,7 @@ export function BotonGoogle({ onPress, cargando = false, disabled = false }: Pro
       style={[styles.boton, disabled && !cargando && styles.apagado]}
     >
       <View style={styles.logo}>
-        {cargando ? <ActivityIndicator size="small" color={color.text} /> : <LogoG />}
+        {cargando ? <Girando tinte={color.text} /> : <LogoG />}
       </View>
       <Text style={styles.texto} numberOfLines={1}>
         Continuar con Google
@@ -80,8 +81,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: color.border,
-    backgroundColor: color.surface,
+    borderColor: color.bordeVidrio,
+    backgroundColor: color.cardVidrio,
     ...shadow.soft,
   },
   apagado: { opacity: 0.5 },

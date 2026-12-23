@@ -57,6 +57,8 @@ export type RootStackParams = {
   Settings: undefined;
   MiPerfil: undefined;
   AventuraMapa: undefined;
+  Shadowing: undefined;
+  ConversacionVoz: undefined;
   Aventura: { escenarioId?: string } | undefined;
   PerfilRacha: undefined;
   Logros: undefined;

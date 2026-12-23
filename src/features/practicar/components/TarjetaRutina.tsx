@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Button, Card, Icon } from '@/shared/ui';
+import { Button } from '@/shared/ui';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import type { EstadoRutina } from '@/data/repos/rutina';
 import { RUTINA_NO_DOMINADAS, RUTINA_REPASO, TOTAL_RUTINA } from '@/domain/rutina';
@@ -13,14 +13,14 @@ interface Props {
 }
 
 /**
- * Tarjeta principal de «Tu rutina de hoy»: 10 frases mezcladas que cambian
- * cada día y se pueden repetir después de completarse.
+ * «Tu rutina de hoy» como camino secundario, debajo de HOY: 10 frases al azar que cambian cada día. HOY es la única
+ * tarjeta con botón primario; la rutina es otra forma de practicar, no otro «lo que te toca».
  */
 export function TarjetaRutina({ rutina, cargando, onEmpezar }: Props) {
   if (cargando) {
     return (
       <ProveedorEsqueleto etiqueta="Cargando tu rutina de hoy" mostrarEtiqueta={false}>
-        <Hueso height={132} radius={radius.lg} />
+        <Hueso height={44} radius={radius.md} />
       </ProveedorEsqueleto>
     );
   }
@@ -30,58 +30,23 @@ export function TarjetaRutina({ rutina, cargando, onEmpezar }: Props) {
   const hecha = rutina.hecha;
 
   return (
-    <Card elevated style={styles.card}>
-      <View style={styles.cabecera}>
-        <Text style={styles.titulo} accessibilityRole="header">
-          Tu rutina de hoy
+    <View style={styles.fila}>
+      <View style={styles.textos}>
+        <Text style={styles.titulo}>{hecha ? 'Rutina de hoy hecha' : 'O prueba tu rutina al azar'}</Text>
+        <Text style={styles.descripcion}>
+          {hecha
+            ? 'Puedes repetirla si quieres.'
+            : `${TOTAL_RUTINA} frases: ${RUTINA_NO_DOMINADAS} por dominar y ${RUTINA_REPASO} de repaso.`}
         </Text>
-        <View style={[styles.badge, hecha ? styles.badgeHecha : styles.badgePendiente]}>
-          {hecha ? <Icon name="check" size="sm" color={color.correct} /> : null}
-          <Text style={[styles.badgeTexto, hecha ? styles.badgeTextoHecha : styles.badgeTextoPendiente]}>
-            {hecha ? 'Hecha hoy' : `${rutina.total} frases`}
-          </Text>
-        </View>
       </View>
-
-      <Text style={styles.descripcion}>
-        {hecha
-          ? `Ya completaste tu rutina de hoy (${rutina.total} frases). Puedes repetirla si quieres.`
-          : `${TOTAL_RUTINA} frases al azar: ${RUTINA_NO_DOMINADAS} por dominar y ${RUTINA_REPASO} de repaso.`}
-      </Text>
-
-      <Button
-        label={hecha ? 'Repetir rutina' : 'Empezar rutina'}
-        icon={hecha ? 'repeat' : 'play'}
-        variant={hecha ? 'secondary' : 'primary'}
-        onPress={onEmpezar}
-        full
-      />
-    </Card>
+      <Button label={hecha ? 'Repetir' : 'Hacer rutina'} icon={hecha ? 'repeat' : 'play'} variant="ghost" onPress={onEmpezar} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.md },
-  cabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  titulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    paddingHorizontal: space.md,
-    paddingVertical: space.xs,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-  },
-  badgePendiente: { backgroundColor: color.accentSoft, borderColor: color.accentBorde },
-  badgeHecha: { backgroundColor: color.correctSoft, borderColor: color.correct },
-  badgeTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs },
-  badgeTextoPendiente: { color: color.accent },
-  badgeTextoHecha: { color: color.correct },
-  descripcion: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    color: color.textMuted,
-    lineHeight: font.size.md * 1.45,
-  },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.xs },
+  textos: { flex: 1, gap: space.xs },
+  titulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.text },
+  descripcion: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
 });

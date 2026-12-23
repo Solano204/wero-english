@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   },
   imagen: { aspectRatio: 16 / 9 },
   tarjeta: {
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.lg,
     padding: space.lg,
     gap: space.sm,

@@ -30,8 +30,8 @@ interface Props {
 }
 
 /**
- * La hoja que sube antes de que la app tome un dato o pida un permiso: qué se toma, para qué y
- * dónde se guarda, con «Aceptar y continuar» y «Ahora no». «Ahora no» (o tocar fuera, o el botón
+ * La hoja que sube antes de que la app tome un dato o pida un permiso: una pregunta, una frase, el verbo
+ * («Descargar», «Activar»…) y «Ahora no»; el detalle vive en el Aviso de privacidad. «Ahora no» (o tocar fuera, o el botón
  * atrás) nunca bloquea: se sigue sin esa función. Para el lector de pantalla es un diálogo
  * modal que pone el foco en el título al abrir.
  */
@@ -85,49 +85,22 @@ export function HojaConsentimiento({ tipo, onAceptar, onAhoraNo, onLeerAviso }: 
                 {texto.titulo}
               </Text>
 
-              <Bloque etiqueta="Qué se toma">
-                {texto.toma.map((t) => (
-                  <View key={t} style={styles.renglon}>
-                    <View style={styles.punto} />
-                    <Text style={styles.cuerpo}>{t}</Text>
-                  </View>
-                ))}
-              </Bloque>
-              <Bloque etiqueta="Para qué">
-                <Text style={styles.cuerpo}>{texto.paraQue}</Text>
-              </Bloque>
-              <Bloque etiqueta="Dónde se guarda">
-                <Text style={styles.cuerpo}>{texto.donde}</Text>
-              </Bloque>
+              <Text style={styles.cuerpo}>{texto.texto}</Text>
+            </ScrollView>
 
-              {texto.despues ? <Text style={styles.despues}>{texto.despues}</Text> : null}
-
+            <View style={styles.botones}>
+              <Button label={texto.boton} onPress={onAceptar} size="lg" full />
+              <Button label="Ahora no" variant="ghost" onPress={onAhoraNo} full />
               {onLeerAviso ? (
                 <Presionable onPress={onLeerAviso} accessibilityRole="link" style={styles.enlace}>
                   <Text style={styles.enlaceTexto}>Leer el aviso de privacidad</Text>
                 </Presionable>
               ) : null}
-            </ScrollView>
-
-            <View style={styles.botones}>
-              <Button label="Aceptar y continuar" onPress={onAceptar} size="lg" full />
-              <Button label="Ahora no" variant="ghost" onPress={onAhoraNo} full />
             </View>
           </View>
         ) : null}
       </View>
     </Modal>
-  );
-}
-
-function Bloque({ etiqueta, children }: { etiqueta: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.bloque}>
-      <Text style={styles.etiqueta} accessibilityRole="header">
-        {etiqueta}
-      </Text>
-      {children}
-    </View>
   );
 }
 
@@ -140,8 +113,8 @@ interface OpcionesPedir {
 }
 
 /**
- * `pedir(tipo)` resuelve true si ya hay consentimiento vigente o si la persona toca «Aceptar y
- * continuar»; false con «Ahora no». La respuesta se guarda (tipo, fecha y versión del aviso).
+ * `pedir(tipo)` resuelve true si ya hay consentimiento vigente o si la persona toca el botón
+ * principal; false con «Ahora no». La respuesta se guarda (tipo, fecha y versión del aviso).
  * La pantalla pinta `hoja` en cualquier lugar de su árbol.
  *
  * «Leer el aviso de privacidad» esconde la hoja sin contestarla, abre el aviso y, al volver a
@@ -219,34 +192,13 @@ const styles = StyleSheet.create({
   },
   contenido: { gap: space.lg, paddingBottom: space.lg },
   titulo: { fontFamily: font.family.heading, fontSize: font.size.xl, color: color.text },
-  bloque: { gap: space.xs },
-  etiqueta: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.sm,
-    color: color.textMuted,
-  },
   cuerpo: {
-    flexShrink: 1,
     fontFamily: font.family.body,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.5,
     color: color.text,
   },
-  renglon: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
-  punto: {
-    width: 6,
-    height: 6,
-    borderRadius: radius.pill,
-    backgroundColor: color.accent,
-    marginTop: space.sm,
-  },
-  despues: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
-    color: color.textMuted,
-  },
-  enlace: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' },
+  enlace: { minHeight: 48, justifyContent: 'center', alignSelf: 'center' },
   enlaceTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.accent },
   botones: { gap: space.sm },
 });

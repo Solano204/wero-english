@@ -173,10 +173,10 @@ const styles = StyleSheet.create({
   recordNuevoTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.star },
   tarjeta: {
     alignSelf: 'stretch',
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
     padding: space.lg,
     gap: space.sm,
     marginTop: space.md,

@@ -279,3 +279,65 @@ export function elegirDistractores(
   }
   return elegidas.map((c) => c.spanish);
 }
+
+/** Candidates per phrase precomputed by build:derivados (catalogo.db, column `distractores`). */
+export const TAM_LISTA_CORTA = 64;
+
+/**
+ * The fixed part of the ranking in `elegirDistractores` (firma, then cognado, then cercanía), without `usados`, which
+ * only exists at runtime. Returns up to `tam` candidate ids, best first; ties are broken by `azar`.
+ */
+export function listaCorta(
+  entrada: EntradaDistractor,
+  pool: readonly Candidato[],
+  tam: number = TAM_LISTA_CORTA,
+  azar: () => number = Math.random
+): number[] {
+  const codigo = codigoFirma(firmaDe(entrada.spanish));
+  const palabrasEn = palabrasLargas(entrada.phrase);
+  const conCognado = hayCognado(palabrasEn, palabrasLargas(entrada.spanish));
+  const claveEntrada = limpiar(entrada.spanish);
+  const grupos: Candidato[][] = Array.from({ length: 2 * 2 * 3 }, () => []);
+  for (const c of pool) {
+    if (c.id === entrada.id || casiIgualLimpios(entrada.spanish, claveEntrada, c.spanish, c.clave)) continue;
+    const rango = (c.codigo === codigo ? 6 : 0) + (conCognado && hayCognado(palabrasEn, c.palabras) ? 3 : 0) + cercania(entrada, c);
+    grupos[rango]?.push(c);
+  }
+  const ids: number[] = [];
+  for (let g = grupos.length - 1; g >= 0 && ids.length < tam; g--) {
+    const lista = grupos[g] ?? [];
+    while (lista.length > 0 && ids.length < tam) {
+      const j = Math.floor(azar() * lista.length);
+      ids.push((lista[j] as Candidato).id);
+      lista[j] = lista[lista.length - 1] as Candidato;
+      lista.pop();
+    }
+  }
+  return ids;
+}
+
+/**
+ * `elegirDistractores` over the precomputed short list. Never chooses worse than the full scan: if fewer than
+ * `cuantos` unused candidates with the best available firma remain in the list (or near-duplicates knock one out),
+ * it falls back to the whole catalog, exactly as before.
+ */
+export function elegirDistractoresRapido(
+  entrada: EntradaDistractor,
+  corta: readonly Candidato[],
+  pool: readonly Candidato[],
+  cuantos: number,
+  usados: ReadonlySet<string> = new Set(),
+  azar: () => number = Math.random
+): string[] {
+  const codigo = codigoFirma(firmaDe(entrada.spanish));
+  const mejor = corta.length > 0 && (corta[0] as Candidato).codigo === codigo;
+  const sirve = (c: Candidato) => (c.codigo === codigo) === mejor && !usados.has(c.spanish);
+  if (corta.filter(sirve).length < cuantos) return elegirDistractores(entrada, pool, cuantos, usados, azar);
+  const elegidas = elegirDistractores(entrada, corta, cuantos, usados, azar);
+  const porTexto = new Map(corta.map((c) => [c.spanish, c]));
+  const todasSirven = elegidas.every((s) => {
+    const c = porTexto.get(s);
+    return c !== undefined && sirve(c);
+  });
+  return elegidas.length === cuantos && todasSirven ? elegidas : elegirDistractores(entrada, pool, cuantos, usados, azar);
+}

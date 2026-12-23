@@ -185,29 +185,30 @@ export function AventuraScreen() {
                   elegidaIndice={eleccion?.indice ?? null}
                   habilitadas={fase === 'eligiendo'}
                   onElegir={(indice, op) => void elegirOpcion(indice, op)}
+                  bajoElegida={
+                    (fase === 'respuesta' || fase === 'shadowing') && eleccion ? (
+                      <Card compacta style={styles.respuestaCard}>
+                        <View style={styles.dialogoCabecera}>
+                          <Text style={styles.quien}>{acto.quien} responde</Text>
+                          <AudioButton
+                            path={eleccion.opcion.respuesta_audio}
+                            size="sm"
+                            descripcion="Escuchar respuesta"
+                          />
+                        </View>
+                        <Text style={styles.respuestaTexto}>{eleccion.opcion.respuesta_texto}</Text>
+                        {fase === 'respuesta' ? (
+                          <Button
+                            label="Repetir mi frase"
+                            variant="secondary"
+                            onPress={saltarARepetir}
+                            full
+                          />
+                        ) : null}
+                      </Card>
+                    ) : null
+                  }
                 />
-              ) : null}
-
-              {(fase === 'respuesta' || fase === 'shadowing') && eleccion ? (
-                <Card compacta style={styles.respuestaCard}>
-                  <View style={styles.dialogoCabecera}>
-                    <Text style={styles.quien}>{acto.quien} responde</Text>
-                    <AudioButton
-                      path={eleccion.opcion.respuesta_audio}
-                      size="sm"
-                      descripcion="Escuchar respuesta"
-                    />
-                  </View>
-                  <Text style={styles.respuestaTexto}>{eleccion.opcion.respuesta_texto}</Text>
-                  {fase === 'respuesta' ? (
-                    <Button
-                      label="Repetir mi frase"
-                      variant="secondary"
-                      onPress={saltarARepetir}
-                      full
-                    />
-                  ) : null}
-                </Card>
               ) : null}
 
               {fase === 'shadowing' && eleccion ? (

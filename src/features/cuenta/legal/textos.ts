@@ -4,7 +4,7 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-09-30",
+    "fecha": "2026-12-22",
     "bloques": [
       {
         "t": "p",
@@ -82,7 +82,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si usas la app (con o sin cuenta):",
+            "texto": "Si usas la app:",
             "negrita": true
           }
         ]
@@ -115,7 +115,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si usas el micrófono en «Di la palabra»:",
+            "texto": "Si usas el micrófono en «Di la palabra», en Hablar o en Shadowing:",
             "negrita": true
           }
         ]
@@ -124,16 +124,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu voz, solo mientras dices la palabra. Wero no la graba ni la guarda: solo recibe el texto de lo que se entendió (las opciones que propone el reconocedor) y guarda ese texto y si acertaste."
-          }
-        ]
-      },
-      {
-        "t": "p",
-        "partes": [
-          {
-            "texto": "Si usas una cuenta con usuario y contraseña (versiones anteriores de la app):",
-            "negrita": true
+            "texto": "Tu voz. En «Di la palabra» y en Hablar, Wero guarda en tu teléfono la grabación de cada intento, junto con el texto de lo que se entendió (las opciones que propone el reconocedor) y si acertaste. En Shadowing tu grabación solo sirve para compararla con el original y no se guarda."
           }
         ]
       },
@@ -141,7 +132,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu usuario y tu contraseña cifrada."
+            "texto": "Wero no manda tus grabaciones a ningún servidor nuestro. Se borran con «Borrar mis datos», al borrar tu cuenta o al desinstalar la app."
           }
         ]
       },
@@ -220,7 +211,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Saber qué palabra dijiste en «Di la palabra» y compararla con la que se pidió."
+            "texto": "Saber qué palabra dijiste en «Di la palabra» y compararla con la que se pidió, y guardar tus grabaciones de práctica en tu teléfono."
           }
         ]
       },
@@ -308,7 +299,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Los recordatorios se programan en tu teléfono; no pasan por ningún servidor."
+            "texto": "Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son hasta 4 al día (tú eliges de 0 a 12), dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada."
           }
         ]
       },
@@ -462,21 +453,6 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Usa la app "
-          },
-          {
-            "texto": "sin cuenta",
-            "negrita": true
-          },
-          {
-            "texto": ": todo funciona igual."
-          }
-        ]
-      },
-      {
-        "t": "li",
-        "partes": [
-          {
             "texto": "Toca "
           },
           {
@@ -548,7 +524,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-09-30",
+    "fecha": "2026-12-22",
     "bloques": [
       {
         "t": "p",
@@ -570,7 +546,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Funciona sin cuenta, o con tu cuenta de Google solo para identificarte."
+            "texto": "Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Entras con tu cuenta de Google, que se usa solo para identificarte."
           }
         ]
       },
@@ -586,7 +562,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Puedes usar la app sin cuenta, entrar con Google o seguir usando una cuenta con usuario y contraseña de versiones anteriores."
+            "texto": "Para usar la app entras con tu cuenta de Google."
           }
         ]
       },

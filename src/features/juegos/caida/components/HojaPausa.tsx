@@ -44,10 +44,10 @@ interface Props {
 }
 
 /**
- * La pausa de fin de ronda, en la zona del pulgar: una hoja compacta que sube desde abajo (como la de
- * Estudio, sin velo negro) con la frase en inglés en karaoke sincronizado con el audio y, debajo, la
- * traducción, que se enciende cuando suena el español. «Siguiente» va abajo con su texto y conserva su
- * comportamiento (corta la voz y avanza; el mismo candado contra doble toque).
+ * La pausa de fin de ronda: una tarjeta al centro de la pantalla, con el fondo atenuado (velo que bloquea), igual al
+ * acertar y al fallar (solo cambian el filo, el fondo y el ícono). Lleva la frase en inglés en karaoke sincronizado con
+ * el audio y, debajo, la traducción, que se enciende cuando suena el español. «Siguiente» va dentro de la tarjeta y
+ * conserva su comportamiento (corta la voz y avanza; el mismo candado contra doble toque).
  *
  * Escucha la voz desde que hay frase, aunque la hoja aún no haya subido: el audio arranca al contestar y
  * no espera a la animación. La reproducción, sus topes y el paso a la ronda siguiente viven en la pantalla.
@@ -73,7 +73,13 @@ export function HojaPausa({ entry, correct, visible, avanzando, onContinuar }: P
 
   const ok = c.correct;
   return (
-    <Hoja visible={visible} filo={ok ? filoOk : filoWrong} estiloCuerpo={[styles.contenido, ok ? styles.ok : styles.mal]}>
+    <Hoja
+      visible={visible}
+      posicion="centro"
+      velo="bloquea"
+      filo={ok ? filoOk : filoWrong}
+      estiloCuerpo={[styles.contenido, ok ? styles.ok : styles.mal]}
+    >
       <Icon name={ok ? 'check' : 'close'} size="md" color={ok ? color.correct : color.wrong} />
       <FraseKaraoke palabras={en.palabras} voz={vozEn} tamano="md" />
       <Animated.Text style={[styles.traduccion, traduccion]}>{c.entry.spanish_main}</Animated.Text>

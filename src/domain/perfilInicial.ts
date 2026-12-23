@@ -7,8 +7,16 @@
 export type PasoPerfil = 'p1' | 'p2' | 'resumen';
 
 export const PASOS_PERFIL: readonly PasoPerfil[] = ['p1', 'p2', 'resumen'];
-/** Cuántas preguntas hay (el resumen no cuenta). */
-export const TOTAL_PREGUNTAS = 2;
+/** Las preguntas (el resumen no cuenta). El texto «Pregunta X de N» y los segmentos de la barra salen de esta lista. */
+export const PREGUNTAS_PERFIL: readonly PasoPerfil[] = PASOS_PERFIL.filter((p) => p !== 'resumen');
+export const TOTAL_PREGUNTAS = PREGUNTAS_PERFIL.length;
+
+/** «Cuántas al día» en el onboarding: una sola decisión, con «normal» ya elegida. Los valores finos y el horario, en Ajustes. */
+export const AVISOS_INICIO: readonly { label: string; porDia: number }[] = [
+  { label: 'Pocas', porDia: 2 },
+  { label: 'Normal', porDia: 4 },
+  { label: 'Muchas', porDia: 8 },
+];
 
 export interface RespuestasPerfil {
   /** null = todavía no contesta «¿Te enseñamos las groserías?». true = quiere el catálogo limpio. */

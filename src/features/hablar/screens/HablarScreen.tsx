@@ -1,49 +1,29 @@
-import React, { memo, useCallback, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AudioButton, Button, Card, Carga, EmptyState, Icon, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
+import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
+import { MAX_INTENTOS_HABLAR } from '@/data/repos/hablarSql';
+import { ChatHablar } from '@/features/hablar/components/ChatHablar';
+import { registrarFalla, sinEsperar } from '@/services/fallas';
 import { isCloseEnough } from '@/domain/texto';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import * as voz from '@/services/voz';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
-import { acento, blur, color, font, layout, radius, shadow, space, text } from '@/theme';
+import { blur, color, font, layout, radius, shadow, space, text } from '@/theme';
 import { BlurView } from 'expo-blur';
+import { reemplazarGrabacion } from '@/services/audio/grabaciones';
 import type { Entry } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 type Vista = 'voz' | 'transcripcion';
-
-interface Turno {
-  id: string;
-  entry: Entry;
-  oido: string | null;
-  acerto: boolean;
-}
-
-const FilaTurno = memo(function FilaTurno({ turno }: { turno: Turno }) {
-  return (
-    <View style={styles.turnoBloque}>
-      <View style={styles.burbujaUsuario}>
-        <Text style={styles.burbujaUsuarioTexto}>
-          {turno.oido ?? 'Sin respuesta registrada'}
-        </Text>
-      </View>
-      {turno.oido && !turno.acerto ? (
-        <View style={styles.correccionFila}>
-          <Text style={styles.tachado}>{turno.oido}</Text>
-          <Text style={styles.corregido}>{turno.entry.phrase}</Text>
-        </View>
-      ) : null}
-    </View>
-  );
-});
 
 /**
  * Pestaña Hablar (mockups 43 y 44 en tema claro de vidrio escarchado).
@@ -62,10 +42,25 @@ export function HablarScreen() {
   const [fase, setFase] = useState<'reposo' | 'preparando' | 'escuchando' | 'procesando'>('reposo');
   const nivel = useSharedValue(0);
   const [parcial, setParcial] = useState('');
-  const [historial, setHistorial] = useState<Turno[]>([]);
+  const [intentos, setIntentos] = useState<IntentoHablar[]>([]);
   const [avisoMic, setAvisoMic] = useState<string | null>(null);
 
   const micEstado = voz.isAvailable();
+
+  // El historial guardado (últimos 200). Si falla la lectura, el chat arranca vacío y la práctica sigue.
+  useEffect(() => {
+    if (!user) return;
+    let vigente = true;
+    listarIntentos(user.id).then(
+      (lista) => {
+        if (vigente) setIntentos(lista);
+      },
+      (e: unknown) => registrarFalla(e, 'hablar:listarIntentos')
+    );
+    return () => {
+      vigente = false;
+    };
+  }, [user]);
 
   const carga = useCarga(
     async (): Promise<Entry[]> => {
@@ -100,6 +95,7 @@ export function HablarScreen() {
         nivel.value = Math.max(0, Math.min(1, (v + 2) / 12));
       },
       onParcial: (t) => setParcial(t),
+      grabar: true,
     });
 
     setFase('reposo');
@@ -107,10 +103,11 @@ export function HablarScreen() {
     const mejor = res.alternativas[0]?.texto ?? (parcial || null);
     const acerto = mejor ? isCloseEnough(mejor, actual.phrase) : false;
 
-    setHistorial((prev) => [
-      ...prev,
-      { id: `${actual.id}-${prev.length}`, entry: actual, oido: mejor, acerto },
-    ]);
+    const fecha = Date.now();
+    const grabacion = user ? reemplazarGrabacion(user.id, 'hablar', res.grabacion, fecha) : null;
+    const intento = { frase: actual.phrase, oido: mejor, acerto, fecha, grabacion };
+    setIntentos((prev) => [...prev, { id: (prev[prev.length - 1]?.id ?? 0) + 1, ...intento }].slice(-MAX_INTENTOS_HABLAR));
+    if (user) sinEsperar(guardarIntento(user.id, intento), 'hablar:guardarIntento');
   };
 
   const siguiente = (total: number) => {
@@ -119,10 +116,6 @@ export function HablarScreen() {
     setIndice((i) => (i + 1) % Math.max(1, total));
   };
 
-  const renderTurno: ListRenderItem<Turno> = useCallback(
-    ({ item }) => <FilaTurno turno={item} />,
-    []
-  );
 
   return (
     <Screen padded={false}>
@@ -139,6 +132,27 @@ export function HablarScreen() {
           >
             <Icon name="explore" size="sm" color={color.accent} />
             <Text style={styles.aventuraTexto}>Aventura</Text>
+          </Presionable>
+        </View>
+
+        <View style={styles.accesos}>
+          <Presionable
+            onPress={() => nav.navigate('Shadowing')}
+            accessibilityRole="button"
+            accessibilityLabel="Abrir Shadowing"
+            style={styles.aventuraBtn}
+          >
+            <Icon name="repeat" size="sm" color={color.accent} />
+            <Text style={styles.aventuraTexto}>Shadowing</Text>
+          </Presionable>
+          <Presionable
+            onPress={() => nav.navigate('ConversacionVoz')}
+            accessibilityRole="button"
+            accessibilityLabel="Hablar con Wero por voz"
+            style={styles.aventuraBtn}
+          >
+            <Icon name="microphone" size="sm" color={color.accent} />
+            <Text style={styles.aventuraTexto}>Con Wero</Text>
           </Presionable>
         </View>
 
@@ -183,7 +197,7 @@ export function HablarScreen() {
         {(entries) => {
           const actual = entries[indice % entries.length];
           if (!actual) return null;
-          const ultimo = historial[historial.length - 1];
+          const ultimo = intentos[intentos.length - 1];
 
           return vista === 'voz' ? (
             <ScrollView contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
@@ -204,7 +218,7 @@ export function HablarScreen() {
                   <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
                 </View>
                 {parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
-                {ultimo && ultimo.entry.id === actual.id && ultimo.oido ? (
+                {ultimo && ultimo.frase === actual.phrase && ultimo.oido ? (
                   <Card compacta style={styles.resultadoCard}>
                     <Text style={[styles.resultadoEstado, ultimo.acerto ? styles.ok : styles.revisar]}>
                       {ultimo.acerto ? 'Sonó claro' : 'Inténtalo otra vez'}
@@ -242,22 +256,7 @@ export function HablarScreen() {
             </ScrollView>
           ) : (
             <View style={styles.flex}>
-              <FlatList
-                data={historial}
-                keyExtractor={(item) => item.id}
-                renderItem={renderTurno}
-                ListHeaderComponent={
-                  <Card compacta style={styles.burbujaWero}>
-                    <Text style={styles.burbujaEtiqueta}>Wero</Text>
-                    <Text style={styles.burbujaTexto}>{actual.phrase}</Text>
-                    <Text style={styles.burbujaSub}>{actual.spanish_main}</Text>
-                    <AudioButton path={actual.audio_en} size="sm" label="Escuchar" />
-                  </Card>
-                }
-                ListFooterComponent={avisoMic ? <Text style={styles.aviso}>{avisoMic}</Text> : null}
-                contentContainerStyle={styles.chatContenido}
-                showsVerticalScrollIndicator={false}
-              />
+              <ChatHablar intentos={intentos} actual={actual} aviso={avisoMic} />
 
               <View style={styles.chatPie}>
                 <Button
@@ -282,6 +281,7 @@ export function HablarScreen() {
 }
 
 const styles = StyleSheet.create({
+  accesos: { flexDirection: 'row', gap: space.sm },
   flex: { flex: 1 },
   cabecera: {
     paddingHorizontal: layout.screenPad,
@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
   orbeExterior: {
     width: 148,
     height: 148,
-    borderRadius: 74,
+    borderRadius: radius.pill,
     backgroundColor: color.cardVidrio,
     borderWidth: 1,
     borderColor: color.bordeVidrio,
@@ -357,37 +357,6 @@ const styles = StyleSheet.create({
   oidoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text, textAlign: 'center' },
   aviso: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },
   accionesVoz: { gap: space.sm },
-  chatContenido: { paddingHorizontal: layout.screenPad, paddingTop: space.md, paddingBottom: space.xl, gap: space.md },
-  burbujaWero: { alignSelf: 'flex-start', maxWidth: '88%', gap: space.xs },
-  burbujaEtiqueta: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  burbujaTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  burbujaSub: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
-  turnoBloque: { alignItems: 'flex-end', gap: space.xs },
-  burbujaUsuario: {
-    alignSelf: 'flex-end',
-    maxWidth: '85%',
-    backgroundColor: color.accentSoft,
-    borderWidth: 1,
-    borderColor: color.accentBorde,
-    borderRadius: radius.md,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
-  },
-  burbujaUsuarioTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
-  correccionFila: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, justifyContent: 'flex-end' },
-  tachado: {
-    fontFamily: font.family.body,
-    fontSize: font.size.sm,
-    color: acento.terracota,
-    textDecorationLine: 'line-through',
-  },
-  corregido: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.accent },
   chatPie: {
     flexDirection: 'row',
     gap: space.sm,

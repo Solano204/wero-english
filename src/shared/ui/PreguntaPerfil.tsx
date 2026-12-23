@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   radio: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     borderWidth: 1.5,
     borderColor: color.borderStrong,
     alignItems: 'center',

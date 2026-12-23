@@ -2,27 +2,21 @@ import { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParams } from '@/types/rutas';
-import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
+import * as consentimiento from '@/services/cuenta/consentimiento';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { conFinalAsync } from '@/shared/utils/conFinal';
 import { useShallow } from 'zustand/react/shallow';
 
-type Vista = 'inicio' | 'usuario';
-
-type Accion = 'google' | 'usuario' | 'vincular' | 'nueva' | null;
+type Accion = 'google' | 'vincular' | 'nueva' | null;
 
 /**
- * La entrada: Google, usuario y contraseña y vincular el avance.
+ * La entrada: Google y vincular el avance.
  */
 export function useEntrada() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
-  const [vista, setVista] = useState<Vista>('inicio');
   const [accion, setAccion] = useState<Accion>(null);
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
 
   const {
-    signIn,
     entrarConGoogle,
     resolverVinculo,
     cancelarVinculo,
@@ -34,7 +28,6 @@ export function useEntrada() {
     clearError,
   } = useAuthStore(
     useShallow((st) => ({
-      signIn: st.signIn,
       entrarConGoogle: st.entrarConGoogle,
       resolverVinculo: st.resolverVinculo,
       cancelarVinculo: st.cancelarVinculo,
@@ -49,7 +42,7 @@ export function useEntrada() {
 
   useEffect(() => {
     clearError();
-  }, [vista, clearError]);
+  }, [clearError]);
 
   // Cada botón muestra su propia carga: el resto solo se bloquea.
   const correr = async (quien: Accion, fn: () => Promise<unknown>) => {
@@ -62,14 +55,13 @@ export function useEntrada() {
     });
   };
 
-  const { pedir: pedirConsentimiento, hoja } = useConsentimiento();
+  // Tocar «Continuar con Google» bajo «Al continuar aceptas…» es el consentimiento: se guarda antes
+  // de abrir la hoja de cuentas porque restore() lo exige para la entrada automática al reabrir la app.
+  const conGoogle = () =>
+    correr('google', async () => {
+      await consentimiento.guardar('google', true);
+      await entrarConGoogle();
+    });
 
-  // Primero la hoja que dice qué se toma de Google; «Ahora no» deja la entrada como estaba.
-  const conGoogle = async () => {
-    if (!(await pedirConsentimiento('google'))) return;
-    await correr('google', entrarConGoogle);
-  };
-  const conUsuario = () => correr('usuario', () => signIn(username, password));
-
-  return { nav, vista, setVista, accion, username, setUsername, password, setPassword, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, hoja, conGoogle, conUsuario };
+  return { nav, accion, resolverVinculo, cancelarVinculo, vinculoPendiente, avisoEntrada, busy, error, correr, conGoogle };
 }

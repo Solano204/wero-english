@@ -31,8 +31,6 @@ import { DesbloqueoCelda } from './DesbloqueoCelda';
 import { EstrellasCelda } from './EstrellasCelda';
 import type { Logro } from '@/features/juegos/niveles/hooks/useRecompensaNiveles';
 
-/** La celda actual es un 12 % más grande que sus vecinas: escala, sin mover la cuadrícula. */
-export const ESCALA_ACTUAL = 1.12;
 /** Un logro espera a que termine la entrada de la pantalla. */
 export const RETRASO_LOGRO = motionDuration.escena;
 /** De qué tamaño llega la celda actual nueva antes de asentarse con el resorte. */
@@ -90,7 +88,9 @@ interface Props {
  *  - perfecto: `surface` con un filo dorado y tres estrellas llenas;
  *  - hecho: `surface` con las estrellas que tiene;
  *  - abierto sin jugar: `surfaceAlt` con tres estrellas vacías;
- *  - actual: el degradado `senal`, más grande, con el número en `onAccent` y su anillo;
+ *  - actual: el degradado `senal`, con el número en `onAccent` y su anillo. Mide lo MISMO que las demás: el anillo y
+ *    las estrellas van dentro de su lado (antes crecía un 12 % y su anillo fijo otro 20 %, y se encimaba con el
+ *    encabezado o con la fila de abajo);
  *  - con anuncio: borde punteado, `play` y «Anuncio»;
  *  - bloqueado: el fondo, el número apagado y un candado.
  * El verde (`correct`) no se usa aquí: es del estado de un juego, no de esta cuadrícula.
@@ -124,7 +124,6 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
         estado === 'abierto' && styles.abierto,
         anuncio && styles.anuncio,
         bloqueado && styles.bloqueado,
-        actual && styles.actual,
       ]}
     >
       {actual ? <LinearGradient colors={senal} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
@@ -171,7 +170,7 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
       accessibilityLabel={etiquetaNivel(n, estado, estrellas)}
       accessibilityHint={anuncio ? 'Ver anuncio y abrir' : undefined}
       accessibilityState={{ disabled: bloqueado }}
-      // La actual va por encima de sus vecinas: su anillo y su onda se apoyan en el hueco.
+      // La actual va por encima de sus vecinas: su onda (que se desvanece) se asoma al hueco sin mover nada.
       style={{ width: lado, height: lado, zIndex: actual ? 1 : 0 }}
     >
       {actual ? <AnilloActual lado={lado} /> : null}
@@ -205,7 +204,6 @@ const styles = StyleSheet.create({
   abierto: { backgroundColor: color.cardVidrio, borderColor: color.bordeVidrio },
   anuncio: { backgroundColor: color.surfaceAlt, borderWidth: 1, borderColor: color.accentSoft },
   bloqueado: { backgroundColor: color.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
-  actual: { transform: [{ scale: ESCALA_ACTUAL }] },
   numero: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
   numeroActual: { color: color.onPrimario },
   numeroApagado: { color: color.textFaint },

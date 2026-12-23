@@ -5,6 +5,7 @@ import { rowToState, type QueueRow } from './tarjetas';
 import { filtroEstudio } from '@/domain/cola';
 import { dayKey } from '@/domain/fechas';
 import { TOTAL_RUTINA, armarRutina } from '@/domain/rutina';
+import { ORDEN_NO_RECIENTES, SQL_RECIENTES, paramsRecientes } from './rutinaSql';
 import type { CardState, ContentFilter, Entry } from '@/types';
 
 export interface EstadoRutina {
@@ -38,10 +39,14 @@ function parseIds(raw: string): number[] {
 
 async function consultarCandidatas(
   usuarioId: number,
-  filter: ContentFilter
+  filter: ContentFilter,
+  now: number
 ): Promise<{ entry: Entry; state: CardState }[]> {
   const db = await getDb();
   const f = buildFilter(filtroEstudio(filter));
+  const filasRecientes = await db.getAllAsync<{ id: number }>(SQL_RECIENTES, paramsRecientes(usuarioId, now));
+  const recientes = new Set(filasRecientes.map((r) => r.id));
+  const recientesJson = JSON.stringify([...recientes]);
 
   const [noDominadasRows, vistasRows] = await Promise.all([
     db.getAllAsync<QueueRow>(
@@ -53,9 +58,9 @@ async function consultarCandidatas(
         WHERE ${f.sql}
           AND e.tipo != 'regla_fonetica'
           AND (t.dominada IS NULL OR t.dominada = 0)
-        ORDER BY RANDOM()
+        ORDER BY ${ORDEN_NO_RECIENTES}
         LIMIT ?;`,
-      [usuarioId, ...f.args, TOTAL_RUTINA]
+      [usuarioId, ...f.args, recientesJson, TOTAL_RUTINA]
     ),
     db.getAllAsync<QueueRow>(
       `SELECT e.*, t.repeticiones, t.intervalo, t.facilidad,
@@ -66,17 +71,18 @@ async function consultarCandidatas(
         WHERE ${f.sql}
           AND e.tipo != 'regla_fonetica'
           AND t.ultimo_repaso IS NOT NULL
-        ORDER BY RANDOM()
+        ORDER BY ${ORDEN_NO_RECIENTES}
         LIMIT ?;`,
-      [usuarioId, ...f.args, TOTAL_RUTINA]
+      [usuarioId, ...f.args, recientesJson, TOTAL_RUTINA]
     ),
   ]);
 
   const noDominadas = noDominadasRows.map((r) => ({ entry: toEntry(r), state: rowToState(r) }));
   const vistas = vistasRows.map((r) => ({ entry: toEntry(r), state: rowToState(r) }));
 
+  const distintas = new Set([...noDominadas, ...vistas].map((c) => c.entry.id).filter((id) => !recientes.has(id)));
   let relleno: { entry: Entry; state: CardState }[] = [];
-  if (noDominadas.length + vistas.length < TOTAL_RUTINA) {
+  if (distintas.size < TOTAL_RUTINA) {
     const extraRows = await db.getAllAsync<QueueRow>(
       `SELECT e.*, t.repeticiones, t.intervalo, t.facilidad,
               t.vence_en, t.ultimo_repaso, t.fallos, t.aciertos,
@@ -85,14 +91,14 @@ async function consultarCandidatas(
          LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
         WHERE ${f.sql}
           AND e.tipo != 'regla_fonetica'
-        ORDER BY RANDOM()
+        ORDER BY ${ORDEN_NO_RECIENTES}
         LIMIT ?;`,
-      [usuarioId, ...f.args, TOTAL_RUTINA]
+      [usuarioId, ...f.args, recientesJson, TOTAL_RUTINA * 3]
     );
     relleno = extraRows.map((r) => ({ entry: toEntry(r), state: rowToState(r) }));
   }
 
-  return armarRutina(noDominadas, vistas, relleno);
+  return armarRutina(noDominadas, vistas, relleno, TOTAL_RUTINA, undefined, recientes);
 }
 
 /**
@@ -127,7 +133,7 @@ export async function getEstadoRutinaHoy(
       }
     }
 
-    const elegidas = await consultarCandidatas(usuarioId, filter);
+    const elegidas = await consultarCandidatas(usuarioId, filter, now);
     const entryIds = elegidas.map((c) => c.entry.id);
 
     if (entryIds.length > 0) {

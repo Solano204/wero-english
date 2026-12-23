@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   /** Envoltura de 1px: aquí vive el filo de luz y la sombra. */
   filo: {
     borderRadius: radius.lg,
-    padding: 1,
+    padding: space.filo,
   },
   apoyada: shadow.card,
   elevated: shadow.raised,

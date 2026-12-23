@@ -2,15 +2,15 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import Animated from 'react-native-reanimated';
-import { Badge, Button, Icon } from '@/shared/ui';
-import { SceneImage } from '@/shared/ui/SceneImage';
+import { Badge, Button, Card, Icon } from '@/shared/ui';
 import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
 import { type Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { analizar } from '@/domain/marcas';
 import { posicionVocal, sinBarras } from '@/domain/vocales';
 import * as audio from '@/services/audio';
-import { color, entraSube, font, layout, motionDuration, radius, space } from '@/theme';
+import { aparecer, color, entraSube, font, layout, motionDuration, radius, space } from '@/theme';
+import { Hueso, HuesoBoton, HuesoTexto, HuesoTitulo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { Fonema } from '@/types';
 import { DueloPar } from './DueloPar';
@@ -22,6 +22,8 @@ import { useTemporizador } from '@/shared/hooks/useTemporizador';
 /** Cuántos cuadros se espera a que la página termine de acomodarse antes de dar por perdido el símbolo. */
 const INTENTOS_MEDIR = 10;
 const ALTO_ONDA = 32;
+/** Si la página llega antes, el esqueleto ni se alcanza a ver: entra con este retraso en el hilo de UI. */
+const RETRASO_ESQUELETO = 150;
 
 /**
  * El modo de articulación de una consonante: sale de `tipo`, que sí está en los datos. El punto de articulación
@@ -47,16 +49,16 @@ interface BloqueProps {
 function Bloque({ titulo, cuerpo, tono, retraso }: BloqueProps) {
   const reducido = useMovimientoReducido();
   const aviso = tono === 'aviso';
+  // La tarjeta es la normal de la app; lo que distingue «Qué sale mal» va en el encabezado, no en el marco.
   return (
-    <Animated.View
-      entering={reducido ? undefined : entraSube(retraso)}
-      style={[styles.bloque, aviso ? styles.bloqueAviso : styles.bloqueAccent]}
-    >
-      <View style={styles.bloqueTitulo}>
-        {aviso ? <Icon name="warning" size="sm" color={color.riskWarn} /> : null}
-        <Text style={styles.subtitulo}>{titulo}</Text>
-      </View>
-      <Text style={styles.cuerpo}>{cuerpo}</Text>
+    <Animated.View entering={reducido ? undefined : entraSube(retraso)}>
+      <Card style={styles.bloque}>
+        <View style={styles.bloqueTitulo}>
+          {aviso ? <Icon name="warning" size="sm" color={color.riskWarn} /> : null}
+          <Text style={[styles.subtitulo, { color: aviso ? color.riskWarn : color.accent }]}>{titulo}</Text>
+        </View>
+        <Text style={styles.cuerpo}>{cuerpo}</Text>
+      </Card>
     </Animated.View>
   );
 }
@@ -190,9 +192,6 @@ export function PaginaFonema({
         </View>
       ) : null}
 
-      {/* Sin imagen no se reserva lugar. */}
-      {fonema.imagen ? <SceneImage path={fonema.imagen} size={160} ancha /> : null}
-
       {fonema.como_producirlo ? (
         <Bloque titulo="Cómo se hace" cuerpo={fonema.como_producirlo} tono="accent" retraso={motionDuration.rapido} />
       ) : null}
@@ -230,8 +229,35 @@ export function PaginaFonema({
   );
 }
 
+/** La forma de la página mientras se monta: símbolo, nombre, botones, «Cómo se hace» y palabras, en su lugar. */
+export function EsqueletoFonema() {
+  const reducido = useMovimientoReducido();
+  return (
+    <Animated.View entering={reducido ? undefined : aparecer(RETRASO_ESQUELETO)} style={styles.contenido}>
+      <ProveedorEsqueleto etiqueta="Cargando el sonido" mostrarEtiqueta={false} salida={false} style={styles.esqueleto}>
+        <View style={styles.cabeza}>
+          <Hueso width={SIMBOLO_GRANDE} height={SIMBOLO_GRANDE} radius={radius.md} />
+          <View style={styles.textos}>
+            <HuesoTitulo width="60%" />
+            <Hueso width="40%" height={16} />
+            <Hueso width={120} height={22} radius={radius.pill} />
+          </View>
+        </View>
+        <View style={styles.botones}>
+          <HuesoBoton style={styles.boton} />
+          <HuesoBoton style={styles.boton} />
+        </View>
+        <HuesoTexto lineas={3} />
+        <HuesoTitulo width="35%" />
+        <HuesoTexto lineas={3} anchos={['100%']} alto={48} />
+      </ProveedorEsqueleto>
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
   contenido: { padding: layout.screenPad, paddingBottom: space.xxxl, gap: space.lg },
+  esqueleto: { gap: space.lg },
   cabeza: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
   oculto: { opacity: 0 },
   // Charis SIL solo trae Regular: se compensa con tamaño, no con peso.
@@ -249,9 +275,7 @@ const styles = StyleSheet.create({
   botones: { flexDirection: 'row', gap: space.sm },
   boton: { flex: 1 },
   enPreparacion: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textFaint },
-  bloque: { gap: space.xs, padding: space.md, borderLeftWidth: 3, borderRadius: radius.sm },
-  bloqueAccent: { backgroundColor: color.surface, borderLeftColor: color.accent },
-  bloqueAviso: { backgroundColor: color.riskWarnSoft, borderLeftColor: color.riskWarn },
+  bloque: { gap: space.xs },
   bloqueTitulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   subtitulo: {
     flexShrink: 1,

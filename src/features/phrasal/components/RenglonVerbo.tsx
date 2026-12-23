@@ -92,10 +92,10 @@ const styles = StyleSheet.create({
     gap: space.sm,
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
   cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   // Un verbo largo cede ante la insignia «N formas» en vez de empujarla fuera de la tarjeta.

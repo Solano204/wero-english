@@ -2,7 +2,7 @@ import { buildCard } from './exercise';
 import { REINSERCION_MAX, REINSERCION_MIN, intercalar } from './cola';
 import { review, gradeFrom, newCardState } from './sm2';
 import { conteo } from '@/domain/texto';
-import { addDays, startOfDay } from '@/domain/fechas';
+import { MESES, addDays, startOfDay } from '@/domain/fechas';
 import type {
   AnswerResult,
   CardState,
@@ -315,8 +315,6 @@ export function etiquetaRepaso(intervalo: number, reinsertada: boolean): string 
   if (intervalo < 30) return `La vuelves a ver en ${conteo(Math.round(intervalo / 7), 'semana')}`;
   return `La vuelves a ver en ${conteo(Math.round(intervalo / 30), 'mes', 'meses')}`;
 }
-
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /**
  * Cuándo vuelven los próximos repasos, para el estado final de Estudiar: «mañana», «en 3 días» o

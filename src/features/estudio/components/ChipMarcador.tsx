@@ -48,9 +48,9 @@ const styles = StyleSheet.create({
     height: 28,
     paddingHorizontal: space.sm,
     borderRadius: radius.pill,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
   },
   sufijo: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
 });

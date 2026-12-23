@@ -40,7 +40,7 @@ export function Identidad({ user }: { user: User }) {
       <Text style={styles.hint}>
         {sinCuenta
           ? 'Para ligar tu avance a Google, cierra sesión y entra con Google: te lo vamos a ofrecer.'
-          : 'Cuenta con usuario y contraseña, solo en este teléfono.'}
+          : 'Cuenta local, solo en este teléfono.'}
       </Text>
     </View>
   );

@@ -1,4 +1,13 @@
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import {
+  AudioModule,
+  RecordingPresets,
+  createAudioPlayer,
+  requestRecordingPermissionsAsync,
+  setAudioModeAsync,
+  type AudioPlayer,
+  type AudioRecorder,
+} from 'expo-audio';
+import { createRecordingOptions } from 'expo-audio/build/utils/options';
 import { fallaGrave, modoAplicado } from './registro';
 import { usar } from './pool';
 import type { EstadoNativo, FabricaPlayers, FuenteAudio, PlayerNativo } from './tipos';
@@ -105,4 +114,46 @@ export async function aplicarModoAudio(motivo: string): Promise<void> {
     interruptionMode: 'doNotMix',
   });
   modoAplicado(motivo);
+}
+
+/** Una grabación del micrófono: se arranca, se detiene (da la ruta `file://` del archivo) y se libera. */
+export interface GrabadoraNativa {
+  empezar: () => Promise<void>;
+  terminar: () => Promise<string | null>;
+  liberar: () => void;
+}
+
+/** Pide (o confirma) el permiso del micrófono. */
+export async function permisoMicrofono(): Promise<boolean> {
+  return (await requestRecordingPermissionsAsync()).granted;
+}
+
+/**
+ * Una grabadora para una sola toma. Mientras graba, el modo de audio permite el micrófono; quien la usa va dentro
+ * de `conMicrofono()`, que al salir vuelve a aplicar el modo de reproducción de la app.
+ */
+export function crearGrabadora(): GrabadoraNativa {
+  const r = new AudioModule.AudioRecorder(createRecordingOptions(RecordingPresets.HIGH_QUALITY)) as AudioRecorder & {
+    release?: () => void;
+  };
+  return {
+    empezar: async () => {
+      await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: true, shouldPlayInBackground: false, interruptionMode: 'doNotMix' });
+      await r.prepareToRecordAsync();
+      r.record();
+    },
+    terminar: async () => {
+      await r.stop();
+      const uri = r.uri;
+      if (!uri) return null;
+      return uri.startsWith('file://') ? uri : `file://${uri}`;
+    },
+    liberar: () => {
+      try {
+        r.release?.();
+      } catch {
+        /* sin consecuencia */
+      }
+    },
+  };
 }

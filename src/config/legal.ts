@@ -6,8 +6,8 @@
  * Subir VERSION_AVISO cuando el aviso de privacidad cambie en algo de fondo: cada
  * consentimiento guardado con una versión anterior se vuelve a pedir en su siguiente uso.
  */
-export const VERSION_AVISO = 1;
-export const FECHA_AVISO = '2026-09-30';
+export const VERSION_AVISO = 2;
+export const FECHA_AVISO = '2026-12-22';
 
 // Las páginas públicas (GitHub Pages, ver docs/web/LEEME.md). Con URLs reales, cada texto legal de
 // la app ofrece «Ver en la web».

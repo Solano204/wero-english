@@ -2,6 +2,8 @@ import { conteo } from '@/domain/texto';
 
 const MS_DAY = 86_400_000;
 
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
 /** Clave de día en hora local, formato YYYY-MM-DD. */
 export function dayKey(ts: number = Date.now()): string {
   const d = new Date(ts);

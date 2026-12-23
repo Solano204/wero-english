@@ -22,7 +22,7 @@ import {
   posicionVocal,
   sinBarras,
 } from '@/domain/vocales';
-import { color, font, layout, motionDuration, motionSpring } from '@/theme';
+import { color, font, layout, motionDuration, motionSpring, radius } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const MARGEN_IZQ = 20;
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     top: 0,
     width: 10,
     height: 10,
-    borderRadius: 5,
+    borderRadius: radius.pill,
     backgroundColor: color.accent,
   },
   punto: {

@@ -72,11 +72,11 @@ export function StudyCardView({
   const startedAt = useRef(Date.now());
   const ventana = useWindowDimensions();
   const compacto = ventana.height < ALTURA_COMPACTA;
-  // 16:9 al ancho del contenido, sin pasar del 22 % de la pantalla: si el tope manda,
-  // se angosta (centrada) en vez de recortar la proporción.
+  // Cuadrado como el arte (1024x1024), sin pasar del 22 % de la pantalla: un marco 16:9
+  // dejaba franjas a los lados de la imagen.
   const anchoContenido = ventana.width - layout.screenPad * 2;
-  const altoImagen = Math.min(anchoContenido * (9 / 16), ventana.height * TOPE_ALTO_IMAGEN);
-  const anchoImagen = altoImagen * (16 / 9);
+  const altoImagen = Math.min(anchoContenido, ventana.height * TOPE_ALTO_IMAGEN);
+  const anchoImagen = altoImagen;
   const [typed, setTyped] = useState('');
   // Bloquea el paso mientras suena el audio. En Escuchar y Dictado el
   // audio ES el ejercicio: dejar avanzar a media reproducción es dejar

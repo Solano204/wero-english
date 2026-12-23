@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image } from 'expo-image';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -13,7 +12,6 @@ import Animated, {
 import { Icon, Presionable, type IconName } from '@/shared/ui';
 import { color, escalon, font, layout, motionDuration, motionEasing, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
-import { CACHE_IMAGEN, imageSource } from '@/services/media';
 import type { Avance } from './GrupoPlegable';
 import { MetaModo } from './MetaModo';
 import { textoMeta, type Meta } from '@/features/practicar/logic/metadatos';
@@ -39,20 +37,17 @@ interface Props {
   /** Posición en el grupo y avance de su despliegue: entra con `escalon(indice)` desde 8 dp más abajo. */
   indice?: number;
   avance?: Avance;
-  /** Ruta de la portada (PORTADA_JUEGO). Sin ella, o si falla al cargar, el renglón queda como siempre. */
-  imagen?: string | null;
 }
 
 /**
  * Renglón de un grupo: ficha con el ícono del modo, nombre, una línea de
- * descripción, el dato como `Badge` y el chevron. Al presionar: escala 0.97
+ * descripción, el dato como `Badge` DEBAJO de la descripción (en el flujo: nunca encima del texto ni del chevron) y el
+ * chevron. Sin foto de fondo: el texto oscuro sobre una foto no tenía contraste garantizado. Al presionar: escala 0.97
  * (`Presionable`), un barrido de luz `accentSoft` de izquierda a derecha y el
  * chevron avanza 4 dp y regresa. Alto mínimo 56.
  */
-export function FilaModo({ titulo, corta, icono, meta, primera, onPress, indice = 0, avance, imagen }: Props) {
+export function FilaModo({ titulo, corta, icono, meta, primera, onPress, indice = 0, avance }: Props) {
   const reducido = useMovimientoReducido();
-  const [imagenFallo, setImagenFallo] = React.useState(false);
-  const fuente = imagen && !imagenFallo ? imageSource(imagen) : null;
   const retraso = escalon(indice);
   const ancho = useSharedValue(0);
   const barrido = useSharedValue(0);
@@ -94,20 +89,6 @@ export function FilaModo({ titulo, corta, icono, meta, primera, onPress, indice 
         accessibilityLabel={dato ? `${titulo}. ${corta}. ${dato}` : `${titulo}. ${corta}`}
         style={styles.fila}
       >
-        {fuente ? (
-          <>
-            <Image
-              source={fuente}
-              style={StyleSheet.absoluteFill}
-              contentFit="cover"
-              contentPosition="right"
-              cachePolicy={CACHE_IMAGEN}
-              recyclingKey={imagen}
-              onError={() => setImagenFallo(true)}
-            />
-            <View style={styles.velo} pointerEvents="none" />
-          </>
-        ) : null}
         <Animated.View style={[styles.barrido, estiloBarrido]} pointerEvents="none">
           <LinearGradient
             colors={['transparent', color.accentSoft, 'transparent']}
@@ -123,13 +104,12 @@ export function FilaModo({ titulo, corta, icono, meta, primera, onPress, indice 
         <View style={styles.texto}>
           <Text style={styles.nombre}>{titulo}</Text>
           <Text style={styles.corta}>{corta}</Text>
+          {meta ? (
+            <View style={styles.meta}>
+              <MetaModo meta={meta} avance={avance} />
+            </View>
+          ) : null}
         </View>
-        {meta ? (
-          // `Badge` se alinea arriba por sí mismo: aquí va centrado con el resto del renglón.
-          <View style={styles.meta}>
-            <MetaModo meta={meta} avance={avance} />
-          </View>
-        ) : null}
         <Animated.View style={estiloChevron}>
           <Icon name="chevron-right" size="md" color={color.textFaint} />
         </Animated.View>
@@ -148,7 +128,6 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm,
     overflow: 'hidden',
   },
-  velo: { ...StyleSheet.absoluteFill, backgroundColor: color.veloPortada },
   barrido: { position: 'absolute', top: 0, bottom: 0, left: 0, width: `${ANCHO_BARRIDO * 100}%` },
   separador: { position: 'absolute', top: 0, left: SANGRIA, right: 0, height: 1, backgroundColor: color.border },
   ficha: {
@@ -160,7 +139,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   texto: { flex: 1 },
-  meta: { alignSelf: 'center' },
+  meta: { alignSelf: 'flex-start', marginTop: space.xs },
   nombre: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
   corta: {
     fontFamily: font.family.body,

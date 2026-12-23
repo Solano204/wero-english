@@ -124,12 +124,17 @@ export async function logHabla(
   objetivo: string,
   veredicto: 'acierto' | 'confusa' | 'no_entendi',
   oido: string | null,
-  alternativas: AlternativaVoz[]
+  alternativas: AlternativaVoz[],
+  grabacion: string | null = null
 ): Promise<void> {
   const db = await getDb();
+  // Only the latest recording is kept on disk (reemplazarGrabacion): older rows must not point at a deleted file.
+  if (grabacion) {
+    await db.runAsync('UPDATE habla_log SET grabacion = NULL WHERE usuario_id = ? AND grabacion IS NOT NULL;', [usuarioId]);
+  }
   await db.runAsync(
-    `INSERT INTO habla_log (usuario_id, par_id, objetivo, oido, acierto, creado_en, alternativas, veredicto)
-     VALUES (?,?,?,?,?,?,?,?);`,
+    `INSERT INTO habla_log (usuario_id, par_id, objetivo, oido, acierto, creado_en, alternativas, veredicto, grabacion)
+     VALUES (?,?,?,?,?,?,?,?,?);`,
     [
       usuarioId,
       parId,
@@ -139,6 +144,7 @@ export async function logHabla(
       Date.now(),
       JSON.stringify(alternativas),
       veredicto,
+      grabacion,
     ]
   );
 }

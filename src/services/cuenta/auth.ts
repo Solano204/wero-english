@@ -5,21 +5,14 @@ import { rescatarInvitadoSiAplica } from '@/data/repos/rescateInvitado';
 import * as usuarios from '@/data/repos/usuarios';
 import * as consentimiento from './consentimiento';
 import { filaAUsuario } from '@/data/repos/usuarios';
-import type { AuthError, Credentials, PerfilGoogle, User } from '@/types';
+import type { AuthError, PerfilGoogle, User } from '@/types';
 
 /**
- * Cuentas locales con usuario y contraseña, sin Google y sin servidor.
- *
- * Sobre la seguridad, con honestidad: la contraseña se guarda como
- * SHA-256 con sal por usuario. Eso protege de que alguien abra la base
- * y lea las contraseñas en claro, y nada más. No es PBKDF2 ni Argon2,
- * así que si algún día hay servidor y sincronización, esto se cambia.
- * Para una app local sin datos sensibles es proporcionado.
+ * Cuentas locales, sin servidor: la entrada es con Google. Los perfiles «invitado_*» heredados
+ * siguen existiendo para rescatarlos al vincular; su contraseña aleatoria nunca se usa para entrar.
  */
 
 const SESSION_KEY = 'wero.session.userId';
-const USER_RE = /^[a-zA-Z0-9._]{3,24}$/;
-const PASS_MIN = 6;
 
 export class AuthFailure extends Error {
   constructor(public readonly code: AuthError) {
@@ -38,65 +31,6 @@ async function hash(password: string, salt: string): Promise<string> {
 function makeSalt(): string {
   const bytes = Crypto.getRandomBytes(16);
   return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function validate(c: Credentials): void {
-  const u = c.username.trim();
-  if (u.length < 3) throw new AuthFailure('usuario_corto');
-  if (!USER_RE.test(u)) throw new AuthFailure('usuario_invalido');
-  if (c.password.length < PASS_MIN) throw new AuthFailure('password_corto');
-}
-
-export async function signUp(c: Credentials): Promise<User> {
-  validate(c);
-  const username = c.username.trim();
-
-  if (await usuarios.existeNombre(username)) throw new AuthFailure('usuario_ocupado');
-
-  const salt = makeSalt();
-  const pass = await hash(c.password, salt);
-  const now = Date.now();
-
-  const id = await usuarios.insertarUsuarioLocal(username, pass, salt, now);
-  await initProgress(id);
-  await persistSession(id);
-
-  return { id, username, created_at: now, last_login: now, google_sub: null, email: null, nombre: null, foto: null };
-}
-
-export async function signIn(c: Credentials): Promise<User> {
-  const username = c.username.trim();
-
-  const row = await usuarios.usuarioConCredencial(username);
-
-  if (!row) throw new AuthFailure('credenciales_malas');
-
-  const attempt = await hash(c.password, row.pass_salt);
-  if (attempt !== row.pass_hash) throw new AuthFailure('credenciales_malas');
-
-  const now = Date.now();
-  await usuarios.marcarEntrada(row.id, now);
-  await persistSession(row.id);
-
-  return filaAUsuario({ ...row, last_login: now });
-}
-
-export async function changePassword(
-  userId: number,
-  oldPass: string,
-  newPass: string
-): Promise<void> {
-  if (newPass.length < PASS_MIN) throw new AuthFailure('password_corto');
-
-  const row = await usuarios.credencialDe(userId);
-  if (!row) throw new AuthFailure('desconocido');
-
-  const attempt = await hash(oldPass, row.pass_salt);
-  if (attempt !== row.pass_hash) throw new AuthFailure('credenciales_malas');
-
-  const salt = makeSalt();
-  const pass = await hash(newPass, salt);
-  await usuarios.guardarCredencial(userId, pass, salt);
 }
 
 /** Recupera la sesión guardada. Se llama en el arranque. */
@@ -136,37 +70,6 @@ export async function signOut(): Promise<void> {
 
 export async function listUsers(): Promise<string[]> {
   return usuarios.nombresDeUsuario();
-}
-
-/**
- * "Entrar sin cuenta": crea una cuenta local igual que signUp, pero sin
- * pedir usuario ni contraseña (se generan y nunca se usan para entrar).
- * Guarda en el teléfono exactamente igual que hoy.
- *
- * Si en este teléfono ya hubo alguien "sin cuenta" (y no se vinculó a
- * Google), vuelve a ese mismo usuario: cerrar sesión y entrar otra vez sin
- * cuenta no debe dejar su avance huérfano en la base.
- */
-export async function continuarSinCuenta({ nuevo = false }: { nuevo?: boolean } = {}): Promise<User> {
-  // `nuevo`: tras «Borrar todos mis datos» sin cuenta, un perfil en blanco aunque quede otro sin cuenta viejo.
-  const previo = nuevo ? null : await usuarios.invitadoMasReciente();
-  if (previo) {
-    const now = Date.now();
-    await usuarios.marcarEntrada(previo.id, now);
-    await persistSession(previo.id);
-    return filaAUsuario({ ...previo, last_login: now });
-  }
-
-  const username = `invitado_${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`;
-  const salt = makeSalt();
-  const pass = await hash(makeSalt(), salt);
-  const now = Date.now();
-
-  const id = await usuarios.insertarUsuarioLocal(username, pass, salt, now);
-  await initProgress(id);
-  await persistSession(id);
-
-  return { id, username, created_at: now, last_login: now, google_sub: null, email: null, nombre: null, foto: null };
 }
 
 /** El usuario local (sin Google) que se usó más recientemente en este teléfono, si hay alguno. */

@@ -1,0 +1,59 @@
+import { MESES, dayKey, daysBetween } from '@/domain/fechas';
+
+/** Un intento guardado de Hablar: lo que se oyó, la frase que tocaba, si acertó y cuándo (ms epoch). */
+export interface IntentoChat {
+  id: number;
+  frase: string;
+  oido: string | null;
+  acerto: boolean;
+  fecha: number;
+}
+
+export type ItemChat =
+  | { tipo: 'fecha'; clave: string; etiqueta: string }
+  | { tipo: 'wero'; clave: string; frase: string; pendiente: boolean }
+  | { tipo: 'usuario'; clave: string; frase: string; oido: string | null; acerto: boolean };
+
+/** «Hoy», «Ayer», «15 de diciembre» y, si es de otro año, «15 de diciembre de 2025». */
+export function etiquetaDia(ts: number, ahora: number): string {
+  const dias = daysBetween(dayKey(ts), dayKey(ahora));
+  if (dias === 0) return 'Hoy';
+  if (dias === 1) return 'Ayer';
+  const d = new Date(ts);
+  const base = `${d.getDate()} de ${MESES[d.getMonth()]}`;
+  return d.getFullYear() === new Date(ahora).getFullYear() ? base : `${base} de ${d.getFullYear()}`;
+}
+
+/**
+ * La conversación de Hablar en orden de chat, del más viejo al más nuevo: un separador por día, la frase de Wero a
+ * la izquierda cada vez que cambia (y otra vez al empezar un día, para que nunca quede una respuesta sin su pregunta)
+ * y cada intento del usuario a la derecha. `pendiente` es la frase que toca ahora: si todavía no tiene intento
+ * debajo, va al final para que se vea a qué se va a contestar.
+ */
+export function armarChat(intentos: readonly IntentoChat[], ahora: number, pendiente: string | null): ItemChat[] {
+  const items: ItemChat[] = [];
+  let dia: string | null = null;
+  let frase: string | null = null;
+  for (const i of intentos) {
+    const clave = dayKey(i.fecha);
+    if (clave !== dia) {
+      items.push({ tipo: 'fecha', clave: `fecha-${clave}`, etiqueta: etiquetaDia(i.fecha, ahora) });
+      dia = clave;
+      frase = null;
+    }
+    if (i.frase !== frase) {
+      items.push({ tipo: 'wero', clave: `wero-${i.id}`, frase: i.frase, pendiente: false });
+      frase = i.frase;
+    }
+    items.push({ tipo: 'usuario', clave: `usuario-${i.id}`, frase: i.frase, oido: i.oido, acerto: i.acerto });
+  }
+  if (pendiente !== null) {
+    const hoy = dayKey(ahora);
+    if (dia !== hoy) {
+      items.push({ tipo: 'fecha', clave: `fecha-${hoy}`, etiqueta: 'Hoy' });
+      frase = null;
+    }
+    if (pendiente !== frase) items.push({ tipo: 'wero', clave: 'wero-pendiente', frase: pendiente, pendiente: true });
+  }
+  return items;
+}

@@ -1,0 +1,14 @@
+{
+ "porDefecto": "r2",
+ "apk": {
+  "carpetas": [
+   "img/wero/",
+   "img/juegos/",
+   "img/mundos/",
+   "img/reg/",
+   "img/sit/",
+   "aud/fon/"
+  ],
+  "frases": { "desde": 1, "hasta": 150 }
+ }
+}

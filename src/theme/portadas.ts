@@ -9,6 +9,12 @@
  * bien igual. Se pueden ir metiendo de una en una.
  */
 
+/**
+ * Superficie del marco de imagen: el beige liso que traen de fondo todas las ilustraciones (1024×1024), para que el
+ * dibujo se funda con la tarjeta. Es del arte, no de la identidad azul: por eso no vive en paleta.ts.
+ */
+export const FONDO_TARJETA_IMAGEN = '#D6BA95';
+
 export const PORTADA_MUNDO: Record<string, string> = {
   calle: 'img/mundos/calle.webp',
   dinero: 'img/mundos/dinero.webp',
@@ -25,7 +31,6 @@ export const PORTADA_JUEGO: Record<string, string> = {
   pares: 'img/juegos/pares.webp',
   caida: 'img/juegos/caida.webp',
   dulces: 'img/juegos/dulces.webp',
-  judge: 'img/juegos/judge.webp',
   cazala: 'img/juegos/cazala.webp',
   pares_minimos: 'img/juegos/habla.webp',
   gramatica: 'img/juegos/gramatica.webp',

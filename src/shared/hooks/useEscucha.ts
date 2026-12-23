@@ -42,7 +42,7 @@ export function useEscucha() {
     []
   );
 
-  const escuchar = async (candidatos: string[]): Promise<ResultadoEscucha | null> => {
+  const escuchar = async (candidatos: string[], { grabar = false }: { grabar?: boolean } = {}): Promise<ResultadoEscucha | null> => {
     if (enCurso.current) return null;
     enCurso.current = true;
     volumenMax.current = -2;
@@ -52,6 +52,7 @@ export function useEscucha() {
     return await conFinalAsync(async () => {
       return await speech.listenOnce({
         candidatos,
+        grabar,
         onEstado: (e) => {
           if (!vivo.current) return;
           setFase(e);

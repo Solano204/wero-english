@@ -10,6 +10,7 @@ import * as borrado from '@/services/cuenta/borrado';
 import { useSettingsStore } from './useSettingsStore';
 import { AUTH_MESSAGES, type AuthError, type PerfilGoogle, type User } from '@/types';
 import { registrarFalla } from '@/services/fallas';
+import { sesionValida } from '@/domain/sesion';
 
 type Status = 'booting' | 'anon' | 'signed';
 
@@ -30,8 +31,6 @@ interface AuthState {
   aviso: string | null;
 
   restore: () => Promise<void>;
-  signUp: (username: string, password: string) => Promise<boolean>;
-  signIn: (username: string, password: string) => Promise<boolean>;
   /** Sube la hoja de Google. Si hay una cuenta local para vincular, deja `vinculoPendiente` puesto y no entra todavía. */
   entrarConGoogle: () => Promise<boolean>;
   /** Resuelve `vinculoPendiente`: true vincula con la cuenta local, false empieza una cuenta nueva. */
@@ -72,8 +71,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const { sesion, googleVigente } = await authService.leerArranque();
       const user = await authService.restoreSession(sesion);
       if (user) {
-        // Sin cuenta (invitados heredados): ahora el inicio de sesión es obligatorio.
-        if (user.google_sub === null && user.username.startsWith('invitado_')) {
+        // Sin Google no se entra, venga de donde venga la sesión guardada (ver domain/sesion.ts).
+        if (!sesionValida(user)) {
           await authService.signOut();
         } else {
           set({ user, status: 'signed' });
@@ -111,32 +110,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  signUp: async (username, password) => {
-    set({ busy: true, error: null });
-    try {
-      const user = await authService.signUp({ username, password });
-      set({ user, status: 'signed', busy: false });
-      void alEntrar(user);
-      return true;
-    } catch (err) {
-      set({ error: messageFor(err), busy: false });
-      return false;
-    }
-  },
-
-  signIn: async (username, password) => {
-    set({ busy: true, error: null });
-    try {
-      const user = await authService.signIn({ username, password });
-      set({ user, status: 'signed', busy: false });
-      void alEntrar(user);
-      return true;
-    } catch (err) {
-      set({ error: messageFor(err), busy: false });
-      return false;
-    }
-  },
-
   entrarConGoogle: async () => {
     set({ busy: true, error: null });
     try {
@@ -150,7 +123,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ busy: false, vinculoPendiente: { perfil, candidato: resultado.candidato } });
       return false;
     } catch (err) {
-      set({ error: messageFor(mapearErrorGoogle(err)), busy: false });
+      set({ error: mensajeErrorGoogle(err), busy: false });
       if (__DEV__) console.warn('[auth] Google', err);
       return false;
     }
@@ -236,16 +209,31 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 }));
 
 /** Los códigos ERR_* que da el módulo nativo (en `.code`, como cualquier error de un módulo de Expo), al vocabulario de errores de la app. */
-function mapearErrorGoogle(err: unknown): AuthFailure {
-  const conCodigo = err as { code?: unknown; message?: unknown } | null;
-  const codigo = String(conCodigo?.code ?? conCodigo?.message ?? err);
-  const mapa: Record<string, AuthError> = {
-    ERR_CANCELADO: 'google_cancelado',
-    ERR_SIN_CUENTAS: 'google_sin_cuentas',
-    ERR_SIN_INTERNET: 'google_sin_internet',
-    ERR_CONFIGURACION: 'google_configuracion',
-    ERR_NO_DISPONIBLE: 'google_configuracion',
-    ERR_DESCONOCIDO: 'desconocido',
-  };
-  return new AuthFailure(mapa[codigo] ?? 'desconocido');
+const ERRORES_GOOGLE: Record<string, AuthError> = {
+  ERR_CANCELADO: 'google_cancelado',
+  ERR_RECHAZADO: 'google_rechazado',
+  ERR_SIN_CUENTAS: 'google_sin_cuentas',
+  ERR_SIN_INTERNET: 'google_sin_internet',
+  ERR_CONFIGURACION: 'google_configuracion',
+  ERR_NO_DISPONIBLE: 'google_configuracion',
+  ERR_DESCONOCIDO: 'desconocido',
+};
+
+/**
+ * Solo la cancelación de la persona lleva el mensaje sin código. Cualquier otra falla agrega el
+ * código tal como lo dio Credential Manager (la última causa del error de Expo, sin el prefijo de
+ * clase), para poder diagnosticar sin conectar el teléfono.
+ */
+function mensajeErrorGoogle(err: unknown): string {
+  if (err instanceof AuthFailure) return messageFor(err);
+  const { code, message } = (err ?? {}) as { code?: unknown; message?: unknown };
+  const clave = ERRORES_GOOGLE[String(code)] ?? 'desconocido';
+  if (clave === 'google_cancelado') return AUTH_MESSAGES.google_cancelado;
+  return `${AUTH_MESSAGES[clave]} (Código: ${codigoGoogle(message, code)})`;
+}
+
+function codigoGoogle(message: unknown, code: unknown): string {
+  const causa = typeof message === 'string' ? (message.split('Caused by:').pop() ?? '').trim() : '';
+  const limpio = causa.replace(/^android\.credentials\.GetCredentialException\./, '');
+  return limpio || String(code ?? 'sin código');
 }

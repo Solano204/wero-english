@@ -1,13 +1,15 @@
 import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BlurView } from 'expo-blur';
 import { Button, EmptyState, ErrorCarga, Header, IconButton, Screen } from '@/shared/ui';
 import { Hueso, HuesoBoton, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { AnilloRadio } from '@/features/oido/components/AnilloRadio';
 import { BarraSesion } from '@/shared/ui/fx/BarraSesion';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
-import { color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, space } from '@/theme';
+import { blur, color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useModoOido } from '@/features/oido/hooks/useModoOido';
 
@@ -60,6 +62,7 @@ function Traduccion({ texto, luz }: { texto: string; luz: boolean }) {
  */
 export function EarModeScreen() {
   const { nav, altoVentana, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar } = useModoOido();
+  const { bottom: insetAbajo } = useSafeAreaInsets();
 
   if (carga.estado === 'error') {
     return (
@@ -112,7 +115,7 @@ export function EarModeScreen() {
   const envolvente = (sonandoEs ? analisisEs : analisisEn)?.envolvente ?? [];
 
   return (
-    <Screen padded={false} transicionCarga={carga.huboEsqueleto ? 'contenido' : undefined}>
+    <Screen padded={false} edges={['top']} transicionCarga={carga.huboEsqueleto ? 'contenido' : undefined}>
       {/* Cualquier toque despierta la pantalla, sin quitárselo a quien lo recibe (devuelve false). */}
       <View
         style={styles.flex}
@@ -163,7 +166,10 @@ export function EarModeScreen() {
         </Text>
       ) : null}
 
-      <Animated.View style={[styles.controles, estiloBrillo]}>
+      {/* Vidrio hasta la orilla: el área segura de abajo es parte de la barra, no una franja de otro tono. */}
+      <Animated.View style={[styles.controles, { paddingBottom: space.lg + insetAbajo }, estiloBrillo]}>
+        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
+        <View style={[StyleSheet.absoluteFill, styles.veloControles]} />
         <IconButton icono="previous" etiqueta="Anterior" tamano="lg" onPress={() => saltar(-1)} disabled={idx === 0} />
         <Button
           label={playing ? 'Pausar' : pausadoPorSistema ? 'Seguir escuchando' : empezo ? 'Reanudar' : 'Empezar'}
@@ -235,8 +241,9 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.border,
-    backgroundColor: color.cardVidrio,
+    borderTopColor: color.bordeVidrio,
+    overflow: 'hidden',
   },
+  veloControles: { backgroundColor: color.veloBarra },
   principal: { flex: 1 },
 });

@@ -107,11 +107,14 @@ const OTRO = 8;
 
 /* ---------- pruebas ---------- */
 
-await prueba('migración v12: la última, con nota_tema (usuario_id, tema_id, texto, editada_en) y llave por los dos', () => {
-  const ultima = MIGRATIONS[MIGRATIONS.length - 1];
-  assert.equal(ultima.version, 12);
-  assert.equal(SCHEMA_VERSION, 12);
-  const sql = ultima.sql.replace(/\s+/g, ' ');
+await prueba('migración v12: crea nota_tema (usuario_id, tema_id, texto, editada_en) con llave por los dos, y está aplicada', () => {
+  // Se busca la migración que crea la tabla, no la última: las versiones nuevas se agregan al final.
+  const crean = MIGRATIONS.filter((m) => /CREATE TABLE IF NOT EXISTS nota_tema\b/.test(m.sql));
+  assert.equal(crean.length, 1, 'una sola migración crea nota_tema');
+  const [v12] = crean;
+  assert.equal(v12.version, 12);
+  assert.ok(SCHEMA_VERSION >= v12.version, 'la versión del esquema la incluye');
+  const sql = v12.sql.replace(/\s+/g, ' ');
   assert.match(sql, /CREATE TABLE IF NOT EXISTS nota_tema \(/);
   for (const c of ['usuario_id INTEGER NOT NULL', 'tema_id TEXT NOT NULL', 'texto TEXT NOT NULL', 'editada_en INTEGER NOT NULL']) {
     assert.ok(sql.includes(c), c);

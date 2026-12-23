@@ -56,7 +56,7 @@ export function DetailScreen() {
           vacio={<EmptyState icon="warning" title="No se encontró la frase." />}
           esqueleto={
             <ProveedorEsqueleto etiqueta="Cargando la frase" style={styles.esqueletoRaiz}>
-              <HuesoImagen />
+              <HuesoImagen style={styles.esqueletoImagen} />
               <View style={styles.esqueletoCuerpo}>
                 <Hueso width="85%" height={26} />
                 <Hueso width="60%" height={18} />
@@ -221,6 +221,8 @@ export function DetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  // Cuadrado, como `MarcoImagen` sin medidas fijas.
+  esqueletoImagen: { aspectRatio: 1 },
   esqueletoRaiz: { flex: 1 },
   esqueletoCuerpo: { paddingHorizontal: layout.screenPad, paddingTop: space.lg, gap: space.md },
   esqueletoChips: { flexDirection: 'row', gap: space.sm },

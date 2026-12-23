@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Presionable } from '@/shared/ui';
-import { PASOS_PERFIL, indicePaso, puedeSaltarA, textoProgreso, type PasoPerfil } from '@/domain/perfilInicial';
+import { PREGUNTAS_PERFIL, indicePaso, puedeSaltarA, textoProgreso, type PasoPerfil } from '@/domain/perfilInicial';
 import { color, font, layout, radius, space } from '@/theme';
 
 /** Alto de la barra de cada segmento. */
@@ -12,7 +12,7 @@ function etiquetaSegmento(paso: PasoPerfil): string {
 }
 
 /**
- * «Pregunta 2 de 2» y un segmento por paso. Los segmentos de los pasos que ya se alcanzaron se pueden tocar
+ * «Pregunta 2 de 2» y un segmento por pregunta, de la misma lista (PREGUNTAS_PERFIL); en el resumen van todos llenos. Los segmentos de los pasos que ya se alcanzaron se pueden tocar
  * para saltar directo; el actual y los que todavía no se alcanzan no responden.
  */
 export function ProgresoPerfil({
@@ -29,7 +29,7 @@ export function ProgresoPerfil({
     <View style={styles.raiz}>
       <Text style={styles.texto}>{textoProgreso(paso)}</Text>
       <View style={styles.segmentos}>
-        {PASOS_PERFIL.map((p, i) => {
+        {PREGUNTAS_PERFIL.map((p, i) => {
           const saltable = i !== actual && puedeSaltarA(alcanzado, p);
           return (
             <Presionable

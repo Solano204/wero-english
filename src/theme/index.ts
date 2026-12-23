@@ -73,4 +73,4 @@ export {
   reacomodar,
 } from './motion';
 export { text } from './typography';
-export { PORTADA_MUNDO, PORTADA_JUEGO } from './portadas';
+export { FONDO_TARJETA_IMAGEN, PORTADA_MUNDO, PORTADA_JUEGO } from './portadas';

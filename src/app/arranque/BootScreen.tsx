@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Button, ProgressBar, Screen, Icon } from '@/shared/ui';
+import { StyleSheet, Text, View } from 'react-native';
+import { Button, Girando, ProgressBar, Screen, Icon } from '@/shared/ui';
 import { seedCatalog } from '@/data/semilla/sembrar';
 import { getDb, getFallosMigracion } from '@/data/cliente';
 import { registrarFalla } from '@/services/fallas';
@@ -108,7 +108,7 @@ export function BootScreen() {
               </View>
             ) : (
               <>
-                <ActivityIndicator color={color.primario} />
+                <Girando />
                 <Text style={styles.step}>{step}</Text>
               </>
             )}
@@ -127,10 +127,10 @@ const styles = StyleSheet.create({
     gap: space.lg,
   },
   logo: {
-    fontSize: 44,
+    fontSize: font.size.marca,
     fontFamily: font.family.display,
     color: color.text,
-    letterSpacing: 44 * -0.015,
+    letterSpacing: font.size.marca * -0.015,
   },
   step: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
   bar: { width: 220, gap: space.sm, alignItems: 'center' },

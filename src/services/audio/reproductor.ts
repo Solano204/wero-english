@@ -104,7 +104,8 @@ function reproducir(relPath: string | null, rate: number): Promise<boolean> {
     try {
       if (!vigente()) return;
 
-      const resolved = await media.resolve(relPath);
+      // Una grabación propia (Shadowing) ya es un archivo del teléfono: no pasa por el mapa de medios.
+      const resolved = relPath.startsWith('file://') ? { kind: 'file' as const, uri: relPath } : await media.resolve(relPath);
       if (!vigente()) return;
       if (!resolved) {
         fallo(relPath, 'media.resolve() no encontró el archivo');

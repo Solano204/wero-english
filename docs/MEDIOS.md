@@ -3,6 +3,76 @@
 Los nombres NO los inventas: ya están escritos dentro de tus JSON. Lo
 único que tienes que hacer es generar el archivo con ese nombre exacto.
 
+> **Regla (desde la fase 2 de R2): un archivo de medios NUNCA cambia de
+> contenido conservando su nombre.** Un teléfono que ya bajó un archivo no
+> lo vuelve a pedir (`media.ts` revisa el disco antes que R2) y el Worker lo
+> sirve con caché `immutable` de un año. Para corregir un audio o una imagen
+> después del lanzamiento: súbelo con **nombre nuevo** y cambia la ruta en el
+> JSON. Antes de la fase 2 no aplica porque todo viaja en el APK.
+
+## APK o R2: quién declara, quién separa, quién verifica
+
+- **Declara:** `scripts/empaquetado.json`, por reglas (carpeta y rango de ids de
+  frase): qué vive en el APK; lo demás vive solo en R2.
+- **Separa:** un script mueve físicamente los archivos según esas reglas. Lo que
+  vive solo en R2 no está en el repo. *(Fase 2: todavía no existe ni se corre.)*
+- **Verifica:** `check:media` falla si un medio referenciado no está ni en disco
+  ni en R2, o si uno declarado para el APK no está en disco.
+
+`build:assets` **no lee** `empaquetado.json`: empaqueta lo que haya en disco. Si
+lo usara como filtro, cualquier cambio futuro podría volver a meter todo al APK
+sin que nadie lo note.
+
+R2 se verifica sin red contra `scripts/r2-inventario.txt`, una foto del bucket.
+Sácala de nuevo cada vez que subas algo (WSL, como root):
+
+```
+rclone copy <carpeta> r2:wero-medios/<ruta> --checksum --s3-no-check-bucket --transfers 16
+rclone check <carpeta> r2:wero-medios/<ruta> --one-way --checksum --s3-no-check-bucket
+rclone lsf -R --files-only --s3-no-check-bucket r2:wero-medios > scripts/r2-inventario.txt
+```
+
+`--s3-no-check-bucket` va siempre: el token solo tiene permiso sobre objetos, no
+sobre el bucket, así que sin esa bandera rclone falla al revisarlo (subir un solo
+archivo dio `AccessDenied` el 19 dic; con la bandera subió al primer intento).
+
+El 501 `NotImplemented` del primer intento **no** lo causa la revisión del bucket:
+el 20 dic salió igual con la bandera puesta. Tampoco depende de sobrescribir: el
+20 dic salió en 32 archivos que ya estaban en R2 (prueba controlada, `--retries 1`,
+`rclone check` dio 32 iguales), y el 22 dic salió en los 18,105 archivos **nuevos**
+de la subida a `aud/v2/` (carpeta vacía); `rclone check` dio 0 diferencias y
+18,105 iguales. Cuenta con el 501 en cualquier subida. **El contenido sí se
+escribe; el 501 llega después.** Es ruido, no fallo: lo que manda es el `check`.
+Qué operación exacta devuelve el 501, sin confirmar.
+
+### Excepción conocida hasta la fase 2: 588 y 1806 (21 dic)
+
+Las frases 588 y 1806 se reescribieron el 21 dic (588: "I'd like some orange
+juice" / "Quiero jugo de naranja"; 1806: "You done messed up this time" / "La
+regaste esta vez"). En R2 (`aud/frases/`) ya están los audios nuevos con la voz
+clonada. **En el repo, `assets/aud/588_en.mp3`, `588_es.mp3`, `1806_en.mp3` y
+`1806_es.mp3` siguen siendo Polly con el texto VIEJO**: 4 clips mal en el APK.
+No se corrigen en el repo a propósito: la fase 2 decide qué audio se queda en
+el APK y lo copia desde la corrida de voz clonada (`voz-ia/salida_regen206_mp3`).
+`check:media` no lo detecta porque solo revisa que el archivo exista.
+
+### Pendiente antes de la fase 2: `img/568.webp` (21 dic)
+
+`assets/img/568.webp` ("Your entrance exam") es la única imagen de frase que no
+es cuadrada: 1408×768. Se va a regenerar a 1024×1024 y **reemplazar con el
+mismo nombre**. Hoy es seguro porque todo sale del APK y nadie la tiene en
+caché. Si la fase 2 llega antes de reemplazarla, ya no se puede: la nueva
+lleva nombre nuevo (versionado) y se cambia la referencia en el JSON.
+
+### Pendiente: campos `imagen` muertos en fonemas y errores (22 dic)
+
+Desde el fix 17 ninguna pantalla muestra imagen en Pronunciación ni en el
+detalle de un error. `img/fon/` (44) e `img/err/` (194) salieron de
+`scripts/empaquetado.json` y viven solo en R2, pero los campos `imagen` de
+`fonemas.json` y `errores.json` siguen apuntando a ellas y nadie los lee. Sin
+arreglar todavía: decidir si se borran los campos (y `check:media` deja de
+exigirlos) o si las imágenes vuelven a alguna pantalla.
+
 ---
 
 ## La estructura completa

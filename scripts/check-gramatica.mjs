@@ -4,11 +4,11 @@
  *   npm run check:gramatica
  *
  *  - los datos: versión 3, ids únicos, cada tema en un bloque que existe, todos v3, cada bloque ordenado por nivel,
- *    ningún dato con audio (gramática es solo de lectura) y el campo `gratis` (los 3 más fáciles de cada bloque);
+ *    el audio como ruta guardada de su propio tema y el campo `gratis` (los 3 más fáciles de cada bloque);
  *  - el parser de fórmulas (renglones por «·», fichas por «+», negritas de los datos);
  *  - el diff de los errores (por palabra y por letra), cuántos se transforman y cuántos van con un fundido;
  *  - los ejercicios: huecos contra respuestas y la calificación (sin mayúsculas ni espacios de más, hueco por hueco);
- *  - la pantalla: orden de secciones, «Mis notas» al final, negritas con el helper compartido, sin audio, y el muro
+ *  - la pantalla: orden de secciones, «Mis notas» al final, negritas con el helper compartido, audio en usos y ejemplos (siguiendo sus componentes), y el muro
  *    lee `gratis` en vez de contar posiciones.
  *
  * diff.ts y gramatica.ts no importan nada: se transpilan en memoria con typescript, sin jest.
@@ -246,10 +246,75 @@ prueba('todos los temas son v3 y traen lo que la pantalla dibuja', () => {
   }
 });
 
-prueba('gramática es solo de lectura: ningún dato trae audio y la pantalla no reproduce nada', () => {
-  assert.ok(!/"audio/.test(leer('assets/data/gramatica.json')));
-  const pantalla = leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx');
-  assert.ok(!/AudioButton|services\/audio|EjemploFrase|ErrorQueSeCorrige|'Detener'/.test(pantalla));
+/**
+ * La pantalla y todo lo de la feature gramática que importa, siguiendo imports (componentes incluidos): ruta → texto.
+ * Leer solo el archivo de la pantalla dejó ciego al check cuando el audio se fue a un componente hijo.
+ */
+function arbolDePantalla(rel) {
+  const feature = path.join(ROOT, 'src', 'features', 'gramatica') + path.sep;
+  const resolver = (spec, desde) => {
+    const base = spec.startsWith('@/') ? path.join(ROOT, 'src', spec.slice(2)) : spec.startsWith('.') ? path.resolve(path.dirname(desde), spec) : null;
+    if (!base) return null;
+    for (const e of ['', '.ts', '.tsx', '/index.ts', '/index.tsx']) {
+      if (fs.existsSync(base + e) && fs.statSync(base + e).isFile()) return base + e;
+    }
+    return null;
+  };
+  const archivos = new Map();
+  const pendientes = [path.join(ROOT, rel)];
+  while (pendientes.length > 0) {
+    const f = pendientes.shift();
+    if (archivos.has(f)) continue;
+    const src = fs.readFileSync(f, 'utf8');
+    archivos.set(f, src);
+    for (const m of src.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
+      const destino = resolver(m[1], f);
+      if (destino && destino.startsWith(feature)) pendientes.push(destino);
+    }
+  }
+  return archivos;
+}
+
+/** Los componentes de un archivo que dibujan audio: los que renderizan <AudioButton> o a otro de ellos. */
+function componentesConAudio(src) {
+  const cuerpos = new Map();
+  const cortes = [...src.matchAll(/^(?:export )?function (\w+)\(/gm)];
+  cortes.forEach((m, i) => cuerpos.set(m[1], src.slice(m.index, cortes[i + 1]?.index ?? src.indexOf('const styles'))));
+  const conAudio = new Set();
+  let crecio = true;
+  while (crecio) {
+    crecio = false;
+    for (const [nombre, cuerpo] of cuerpos) {
+      if (conAudio.has(nombre)) continue;
+      if (/<AudioButton\b/.test(cuerpo) || [...conAudio].some((c) => new RegExp(`<${c}\\b`).test(cuerpo))) {
+        conAudio.add(nombre);
+        crecio = true;
+      }
+    }
+  }
+  return conAudio;
+}
+
+prueba('el audio de cada ejemplo, uso y forma es una ruta guardada de su propio tema, y la pantalla lo reproduce en usos, ejemplos y ejemplos de formas', () => {
+  for (const t of temas) {
+    const conAudio = [...t.ejemplos, ...(t.usos ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.ejemplos ?? [])];
+    for (const e of conAudio.filter((x) => 'audio' in x)) {
+      assert.match(e.audio, new RegExp(`^aud/gram/${t.id}_(ej|uso|afi|neg|int)\\d+\\.mp3$`), `${t.id}: ${e.audio}`);
+    }
+  }
+  const arbol = arbolDePantalla('src/features/gramatica/screens/GramaticaTemaScreen.tsx');
+  const secciones = path.join(ROOT, 'src', 'features', 'gramatica', 'components', 'SeccionesV3.tsx');
+  assert.ok(arbol.has(secciones), 'la pantalla dibuja sus secciones con SeccionesV3.tsx');
+  const src = arbol.get(secciones);
+  assert.match(src, /import\s*\{[^}]*\bAudioButton\b[^}]*\}\s*from\s*'@\/shared\/ui'/, 'SeccionesV3 importa AudioButton');
+  const conAudio = componentesConAudio(src);
+  for (const c of ['ListaUsos', 'ListaEjemplos', 'FormaTema']) {
+    assert.ok(conAudio.has(c), `${c} dibuja el botón de audio (usos, ejemplos y ejemplos de formas)`);
+  }
+  // Las piezas de la gramática vieja (v2) no vuelven, en ningún archivo del árbol de la pantalla.
+  for (const [f, texto] of arbol) {
+    assert.ok(!/EjemploFrase|ErrorQueSeCorrige/.test(texto), `${path.relative(ROOT, f)}: pieza de la gramática vieja`);
+  }
 });
 
 prueba('dentro de cada bloque los temas van de nivel 1 a 5', () => {

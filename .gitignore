@@ -11,6 +11,7 @@ assets/aud/*
 assets/img/*
 !assets/aud/.gitkeep
 !assets/img/.gitkeep
+assets/_fuera_del_apk/
 
 # generado por build:assets
 src/assets/bundled.ts

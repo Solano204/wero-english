@@ -39,11 +39,15 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { importarTs } from "./lib/importarTs.mjs";
+import { vozPolly } from "./lib/vocesEscenario.mjs";
 
 const ejecuta = promisify(execFile);
 const RAIZ = path.resolve(import.meta.dirname, "..");
 const MANIFIESTO = path.join(RAIZ, "assets", "medios.json");
 const REGISTRO = path.join(RAIZ, ".polly-log.json");
+// POLLY_SALIDA: carpeta que hace de assets/ para los mp3 (no toca assets/aud).
+const DIR_AUDIO = process.env.POLLY_SALIDA ? path.resolve(process.env.POLLY_SALIDA) : path.join(RAIZ, "assets");
 const DIR_MARCAS = path.join(RAIZ, "assets", "data", "marcas");
 const INDICE_MARCAS = path.join(RAIZ, "assets", "data", "marcas.json");
 // Estudio solo usa el audio en inglés del catálogo: el resto no necesita marcas.
@@ -102,10 +106,15 @@ function precioPorCaracter(fila) {
   return (PRECIO_POR_MOTOR[motor] ?? 30) / 1e6;
 }
 
-async function yaEsta(destino) {
+/**
+ * El umbral de bytes solo cuenta para textos de más de 12 caracteres, igual que al generar. Medido el 22 dic 2026: 447
+ * audios válidos de una sola palabra («gimme», «outta», ~0.5 s) pesan menos de 3 KB; con el umbral para todos se
+ * tomaban por no generados, se volvían a cobrar en cada repetición y su lento no se derivaba («falta el original»).
+ */
+async function yaEsta(destino, texto) {
   if (!existsSync(destino)) return false;
   const s = await stat(destino);
-  return s.size >= MIN_BYTES;
+  return s.size >= MIN_BYTES || texto.length <= 12;
 }
 
 /** Parte un texto largo por oraciones sin pasar de MAX_CHARS. */
@@ -153,13 +162,13 @@ async function sintetiza(texto, voz, esSsml, extra = {}) {
 }
 
 async function genera(fila) {
-  const destino = path.join(RAIZ, "assets", fila.archivo);
+  const destino = path.join(DIR_AUDIO, fila.archivo);
   await mkdir(path.dirname(destino), { recursive: true });
 
   // El lento se deriva del normal: no se paga dos veces.
   if (fila.derivado_de) {
-    const origen = path.join(RAIZ, "assets", fila.derivado_de);
-    if (!(await yaEsta(origen))) {
+    const origen = path.join(DIR_AUDIO, fila.derivado_de);
+    if (!(await yaEsta(origen, fila.texto))) {
       throw new Error(`falta el original ${fila.derivado_de}`);
     }
     await ejecuta("ffmpeg", ["-y", "-i", origen,
@@ -183,6 +192,33 @@ async function genera(fila) {
   }
   await writeFile(destino, audio);
   return { chars: fila.texto.length, trozos: trozos.length };
+}
+
+// ── filas que no viven en medios.json ────────────────────────────────────
+// Las rutas salen de las MISMAS funciones que usa la app (src/config/medios.ts, src/data/escenariosRutas.ts).
+const { rutaLenta } = await importarTs("src/config/medios.ts");
+const { filasAudioEscenario } = await importarTs("src/data/escenariosRutas.ts");
+const DIR_ESCENARIOS = path.join(RAIZ, "assets", "data", "escenarios");
+
+/** El lento de cada audio en inglés del catálogo (regla rutaLenta): se deriva del original, no se paga. */
+function lentosDelCatalogo(manifiesto) {
+  return manifiesto
+    .filter((f) => f.tipo === "audio" && f.grupo === "Catálogo EN")
+    .map((f) => ({ archivo: rutaLenta(f.archivo), tipo: "audio", grupo: "Catálogo EN · lento", recurso: f.recurso, texto: f.texto, derivado_de: f.archivo }));
+}
+
+/** Los audios de los escenarios: `texto_audio` cuando la frase trae anotaciones, `texto` cuando no. */
+async function filasEscenarios() {
+  const filas = [];
+  for (const nombre of (await readdir(DIR_ESCENARIOS)).filter((n) => n.endsWith(".json")).sort()) {
+    const esc = JSON.parse(await readFile(path.join(DIR_ESCENARIOS, nombre), "utf8"));
+    for (const f of filasAudioEscenario(esc)) {
+      const clave = `esc_${f.voz}`;
+      VOCES[clave] ??= vozPolly(f.voz);
+      filas.push({ archivo: f.archivo, tipo: "audio", grupo: "Escenarios", recurso: path.basename(f.archivo, ".mp3"), texto: f.texto, voz: clave });
+    }
+  }
+  return filas;
 }
 
 // ── marcas de palabra ────────────────────────────────────────────────────
@@ -364,7 +400,7 @@ if (bandera("--marcas-oraciones")) {
 }
 
 const manifiesto = JSON.parse(await readFile(MANIFIESTO, "utf8"));
-let filas = manifiesto.filter((f) => f.tipo === "audio");
+let filas = [...manifiesto.filter((f) => f.tipo === "audio"), ...lentosDelCatalogo(manifiesto), ...(await filasEscenarios())];
 
 const grupo = valor("--grupo");
 if (grupo) filas = filas.filter((f) => f.grupo === grupo);
@@ -420,7 +456,7 @@ if (bandera("--marcas")) {
 }
 
 const pendientes = [];
-for (const f of filas) if (!(await yaEsta(path.join(RAIZ, "assets", f.archivo)))) pendientes.push(f);
+for (const f of filas) if (!(await yaEsta(path.join(DIR_AUDIO, f.archivo), f.texto))) pendientes.push(f);
 
 if (bandera("--plan") || (!bandera("--todo") && !grupo && iSolo < 0 && !bandera("--revisa"))) {
   const porGrupo = {};
@@ -448,7 +484,7 @@ if (bandera("--plan") || (!bandera("--todo") && !grupo && iSolo < 0 && !bandera(
 if (bandera("--revisa")) {
   let ok = 0, chicos = [], sin = [];
   for (const f of filas) {
-    const d = path.join(RAIZ, "assets", f.archivo);
+    const d = path.join(DIR_AUDIO, f.archivo);
     if (!existsSync(d)) { sin.push(f.archivo); continue; }
     const s = await stat(d);
     if (s.size < MIN_BYTES && f.texto.length > 12) chicos.push(`${f.archivo} (${s.size} B)`);

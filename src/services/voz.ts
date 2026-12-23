@@ -13,7 +13,7 @@ import type { AlternativaVoz } from '@/types';
  * reconocimiento sin conexión y el paquete de inglés (en-US) ya instalado, se usa ese (`requiresOnDeviceRecognition`,
  * que en expo-speech-recognition crea el reconocedor del dispositivo) y el audio no sale del teléfono. Si no, se usa
  * el reconocedor normal del sistema, que puede mandar el audio a los servidores de Google para entenderlo. Wero no
- * graba ni guarda el audio en ninguno de los dos casos: solo recibe el texto.
+ * guarda el audio salvo que la pantalla lo pida (`grabar`): entonces el archivo se queda en el teléfono.
  *
  * Tres cosas que hay que tener claras antes de tocar este archivo:
  *
@@ -26,8 +26,8 @@ import type { AlternativaVoz } from '@/types';
  *    envuelto: si el módulo no está, la app sigue funcionando completa
  *    y el laboratorio de habla se muestra apagado con su explicación.
  *
- * 3. El audio nunca se guarda (no se pide `recordingOptions.persist`). Lo que se escribe en habla_log es la
- *    transcripción, no el sonido.
+ * 3. El audio solo se guarda con `grabar` («Di la palabra» y Hablar): `recordingOptions.persist` lo deja en un
+ *    archivo temporal y services/audio/grabaciones.ts lo mueve a su carpeta. Nunca sale del teléfono.
  */
 
 export type SpeechState =
@@ -132,36 +132,7 @@ import type { EstadoEscucha, ListenOptions, ResultadoEscucha } from './voz/tipos
 
 export type { EstadoEscucha, ListenOptions, ResultadoEscucha };
 
-/** Tras cortar el audio de la app, cuánto esperar antes de abrir el micrófono (que no se cuele la cola del sonido). */
-const ESPERA_TRAS_CORTE_MS = 250;
-/** Si llega `end` sin resultado, cuánto esperar por un `result` tardío antes de cerrar. */
-const MARGEN_TRAS_END_MS = 400;
-/** Al llegar al tope se pide el resultado (`stop`); cuánto esperarlo. */
-const MARGEN_TRAS_STOP_MS = 700;
-/** Tope de escucha desde `start`. */
-const TOPE_MS = 8000;
-/** Si el reconocedor nunca avisa que ya escucha, se deja de esperar. */
-const TOPE_ARRANQUE_MS = 4000;
-/** Cada cuánto manda el volumen el reconocedor. */
-const INTERVALO_VOLUMEN_MS = 80;
-/** Alternativas que se piden. */
-const ALTERNATIVAS = 5;
-
-/**
- * Silencios del reconocedor de Android (RecognizerIntent). Por omisión corta muy rápido una palabra de una sílaba o
- * si tardas un instante en empezar. Con esto: no termina antes de 2 s (da tiempo a tomar aire y decir «ship»), y tras
- * dejar de oír voz espera 1.2–1.5 s antes de dar por terminado. La documentación de Android advierte que, según el
- * reconocedor, «estos valores pueden no tener efecto»: el de Google en algunas versiones los ignora. Por eso además
- * hay margen tras `end` y respaldo con el último parcial.
- */
-const SILENCIOS_ANDROID = {
-  EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS: 2000,
-  EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: 1500,
-  EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: 1200,
-};
-
-/** Errores con los que el reconocedor del teléfono dice «así no puedo»: se vuelve a intentar con el del sistema. */
-const ERRORES_SIN_DISPOSITIVO = new Set(['language-not-supported', 'service-not-allowed', 'not-allowed']);
+import { ESPERA_TRAS_CORTE_MS, MARGEN_TRAS_END_MS, MARGEN_TRAS_STOP_MS, MARGEN_AUDIOEND_MS, TOPE_MS, TOPE_ARRANQUE_MS, INTERVALO_VOLUMEN_MS, ALTERNATIVAS, SILENCIOS_ANDROID, ERRORES_SIN_DISPOSITIVO } from './voz/constantes';
 
 let dispositivo: Promise<boolean> | null = null;
 
@@ -228,6 +199,7 @@ export async function listenOnce(opts: ListenOptions): Promise<ResultadoEscucha>
     enDispositivo,
     error,
     volumenMax: -2,
+    grabacion: null,
   });
   if (!m || !m.addListener) return vacio('no_disponible');
 
@@ -280,8 +252,22 @@ function escucharCon(m: RecognitionModule, opts: ListenOptions, enDispositivo: b
       if (s) subs.push(s);
     };
     const programar = (fn: () => void, ms: number) => relojes.push(setTimeout(fn, ms));
+    let grabacion: string | null = null;
+    let audioTermino = !opts.grabar;
+    let esperandoAudio = false;
 
+    // Con `grabar`, el archivo llega en `audioend`, que puede venir después del resultado: se le da un margen.
     const cerrar = () => {
+      if (terminado || esperandoAudio) return;
+      if (!audioTermino) {
+        esperandoAudio = true;
+        programar(cerrarYa, MARGEN_AUDIOEND_MS);
+        return;
+      }
+      cerrarYa();
+    };
+
+    const cerrarYa = () => {
       if (terminado) return;
       terminado = true;
       for (const r of relojes) clearTimeout(r);
@@ -305,6 +291,7 @@ function escucharCon(m: RecognitionModule, opts: ListenOptions, enDispositivo: b
         enDispositivo,
         error,
         volumenMax,
+        grabacion,
       });
     };
 
@@ -322,7 +309,7 @@ function escucharCon(m: RecognitionModule, opts: ListenOptions, enDispositivo: b
 
     let arranco = false;
     programar(() => {
-      if (!arranco) cerrar();
+      if (!arranco) cerrarYa();
     }, TOPE_ARRANQUE_MS);
 
     try {
@@ -333,6 +320,12 @@ function escucharCon(m: RecognitionModule, opts: ListenOptions, enDispositivo: b
         programar(alTope, tope);
       });
       escuchar('speechend', () => opts.onEstado?.('procesando'));
+      escuchar('audioend', (payload) => {
+        const uri = (payload as { uri?: unknown } | null)?.uri;
+        if (typeof uri === 'string' && uri) grabacion = uri;
+        audioTermino = true;
+        if (esperandoAudio) cerrarYa();
+      });
       escuchar('volumechange', (payload) => {
         const v = (payload as { value?: unknown } | null)?.value;
         if (typeof v !== 'number') return;
@@ -369,11 +362,12 @@ function escucharCon(m: RecognitionModule, opts: ListenOptions, enDispositivo: b
         addsPunctuation: false,
         contextualStrings: opts.candidatos,
         volumeChangeEventOptions: { enabled: true, intervalMillis: INTERVALO_VOLUMEN_MS },
+        ...(opts.grabar ? { recordingOptions: { persist: true } } : null),
         ...(Platform.OS === 'android' ? { androidIntentOptions: SILENCIOS_ANDROID } : null),
       });
     } catch {
       error = 'no_arranco';
-      cerrar();
+      cerrarYa();
     }
   });
 }

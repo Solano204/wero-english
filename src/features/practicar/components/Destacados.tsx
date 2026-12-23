@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   heroe: { alignSelf: 'stretch' },
   compacta: { flex: 1 },
   llena: { flex: 1 },
-  filo: { flex: 1, borderRadius: radius.lg, padding: 1, ...shadow.card },
+  filo: { flex: 1, borderRadius: radius.lg, padding: space.filo, ...shadow.card },
   cuerpo: { flex: 1, borderRadius: radius.lg - 1, backgroundColor: color.cardVidrio, overflow: 'hidden' },
   texto: { padding: space.md, gap: space.xs },
   titulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },

@@ -9,12 +9,16 @@ export interface EscenarioOpcion {
   puntos: 2 | 0 | -2;
   respuesta_audio: string;
   respuesta_texto: string;
+  /** Lo que dice el audio cuando `respuesta_texto` trae anotaciones que no se leen en voz alta. */
+  respuesta_texto_audio?: string;
 }
 
 export interface EscenarioNodo {
   id: string;
   audio: string;
   texto: string;
+  /** Lo que dice el audio cuando `texto` trae anotaciones que no se leen en voz alta. */
+  texto_audio?: string;
   opciones: EscenarioOpcion[];
 }
 
@@ -39,6 +43,7 @@ export interface EscenarioFinal {
   min: number;
   audio: string;
   texto: string;
+  texto_audio?: string;
   aprendizaje: string;
 }
 

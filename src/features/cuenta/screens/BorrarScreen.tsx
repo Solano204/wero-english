@@ -104,7 +104,7 @@ export function BorrarScreen() {
   } else {
     intro = 'Tu avance vuelve a cero, pero sigues dentro con tu sesión.';
     seBorra = avance;
-    seQueda = [conGoogle ? 'Tu sesión con Google (tu nombre, correo y foto)' : 'Tu usuario y tu contraseña'];
+    seQueda = [conGoogle ? 'Tu sesión con Google (tu nombre, correo y foto)' : 'Tu sesión en este teléfono'];
   }
 
   return (

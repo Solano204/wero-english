@@ -144,7 +144,11 @@ class WeroGoogleAuthModule : Module() {
   private fun traducir(e: GetCredentialException): CodedException {
     val detalle = "${e.type}: ${e.message}"
     val codigo = when (e) {
-      is GetCredentialCancellationException -> "ERR_CANCELADO"
+      // Play Services también manda TYPE_USER_CANCELED cuando Google rechaza la petición
+      // (p. ej. "[16] Account reauth failed" con el SHA-1 sin registrar): solo es cancelación
+      // de la persona si el mensaje lo dice.
+      is GetCredentialCancellationException ->
+        if (e.message.orEmpty().lowercase().let { it.isEmpty() || "cancel" in it }) "ERR_CANCELADO" else "ERR_RECHAZADO"
       // Con GetSignInWithGoogleOption, "sin credenciales" es que el teléfono no tiene cuentas de Google.
       is NoCredentialException -> "ERR_SIN_CUENTAS"
       // Sin Google Play Services o sin proveedor de credenciales: esta instalación no puede.

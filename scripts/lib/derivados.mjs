@@ -56,8 +56,40 @@ export const COLUMNAS = [
   'pack_id', 'mundo', 'pack_final',
   'duplicate_of', 'is_canonical', 'revisar',
   'escena_imagen', 'completar_palabra', 'completar_distractores',
-  'regla_grupo', 'palabras_practica', 'audio_en', 'audio_es', 'imagen',
+  'regla_grupo', 'palabras_practica', 'audio_en', 'audio_es', 'imagen', 'distractores',
 ];
+
+/** Seeded PRNG (mulberry32): one fresh seed per build, recorded in meta. */
+const generador = (n) => () => {
+  n = (n + 0x6d2b79f5) | 0;
+  let t = Math.imul(n ^ (n >>> 15), 1 | n);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+/** src/domain/distractores.ts transpiled in memory, the same way check:distractores loads it. */
+async function dominioDistractores(root) {
+  const ts = (await import('typescript')).default;
+  const cargar = (rel, sustituir = (s) => s) => {
+    const js = ts.transpileModule(sustituir(fs.readFileSync(path.join(root, rel), 'utf8')), {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    }).outputText;
+    return import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+  };
+  globalThis.__texto = await cargar('src/domain/texto.ts');
+  return cargar('src/domain/distractores.ts', (s) =>
+    s.replace(/import \{ levenshtein, mismoTexto \} from '@\/domain\/texto';/, 'const { levenshtein, mismoTexto } = globalThis.__texto;'),
+  );
+}
+
+/** Short list of distractor candidates per entry (ids joined by commas), over the same pool the app builds. */
+async function listasCortas(root, entries, semilla) {
+  const D = await dominioDistractores(root);
+  const comoEntrada = (e) => ({ id: e.id, phrase: e.phrase, spanish: e.spanish_main, wordCount: e.word_count, pack: e.pack_final, mundo: e.mundo });
+  const pool = D.prepararPool(entries.filter((e) => e.is_canonical && !e.revisar).map(comoEntrada));
+  const azar = generador(semilla);
+  return new Map(entries.map((e) => [e.id, D.listaCorta(comoEntrada(e), pool, D.TAM_LISTA_CORTA, azar).join(',')]));
+}
 
 /** Una entrada del JSON como fila de `entrada` (mismos valores que sembraba la app). */
 export function fila(e) {
@@ -130,10 +162,19 @@ export function textoCazala(root = process.cwd()) {
   return JSON.stringify({ generado_de: 'catalogo.json + contracciones.json', entries: entradas }) + '\n';
 }
 
+/** La semilla de las listas cortas: versionada en catalogo.db.json y cambiada a mano, una por release, no por build. */
+function semillaGuardada(root) {
+  const f = path.join(root, RUTA_META_DB);
+  const semilla = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).semilla_distractores : undefined;
+  if (!Number.isInteger(semilla)) throw new Error(`${RUTA_META_DB} no trae semilla_distractores (un entero): ponla a mano.`);
+  return semilla;
+}
+
 /** Arma catalogo.db (necesita node:sqlite, Node 22.13 o más nuevo). */
 export async function construirDb(root = process.cwd()) {
   const DatabaseSync = await sqlite();
   if (!DatabaseSync) {
+    // Unreachable from build:derivados since it exits on Node < 22.13; kept for any other caller of construirDb.
     // Node 20: no se puede armar la base, pero si catalogo.json no cambió, la de Git ya es la correcta.
     const meta = leerMetaJson(root);
     if (meta && meta.sha256 === hashCatalogo(root)) return { entradas: meta.entradas, reusada: true };
@@ -142,22 +183,25 @@ export async function construirDb(root = process.cwd()) {
         'Instala Node 22 LTS y vuelve a correr npm run build:derivados.',
     );
   }
+  const semilla = semillaGuardada(root);
   const destino = path.join(root, RUTA_DB);
   fs.rmSync(destino, { force: true });
   const db = new DatabaseSync(destino);
   db.exec(`CREATE TABLE entrada (${COLUMNAS.join(', ')});`);
   db.exec('CREATE TABLE meta (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);');
   const catalogo = catalogoDe(root);
+  const cortas = await listasCortas(root, catalogo.entries, semilla);
   const insertar = db.prepare(`INSERT INTO entrada VALUES (${COLUMNAS.map(() => '?').join(', ')});`);
   db.exec('BEGIN;');
-  for (const e of catalogo.entries) insertar.run(...fila(e));
+  for (const e of catalogo.entries) insertar.run(...fila(e), cortas.get(e.id) ?? null);
   const meta = db.prepare('INSERT INTO meta VALUES (?, ?);');
   meta.run('huella', huellaCatalogo(catalogo));
   meta.run('sha256', hashCatalogo(root));
+  meta.run('semilla_distractores', String(semilla));
   db.exec('COMMIT;');
   db.exec('VACUUM;');
   db.close();
-  const resumen = { sha256: hashCatalogo(root), huella: huellaCatalogo(catalogo), entradas: catalogo.entries.length };
+  const resumen = { sha256: hashCatalogo(root), huella: huellaCatalogo(catalogo), entradas: catalogo.entries.length, semilla_distractores: semilla };
   fs.writeFileSync(path.join(root, RUTA_META_DB), JSON.stringify(resumen, null, 2) + '\n', 'utf8');
   return { entradas: catalogo.entries.length, reusada: false };
 }

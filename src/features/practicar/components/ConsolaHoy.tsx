@@ -274,7 +274,7 @@ export function ConsolaHoy({
 }
 
 const styles = StyleSheet.create({
-  sombra: { borderRadius: radius.lg, padding: 1, ...shadow.card },
+  sombra: { borderRadius: radius.lg, padding: space.filo, ...shadow.card },
   hoy: {
     backgroundColor: color.cardVidrio,
     borderRadius: radius.lg - 1,

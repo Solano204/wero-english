@@ -9,6 +9,7 @@ import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { useEscucha } from '@/shared/hooks/useEscucha';
+import { reemplazarGrabacion } from '@/services/audio/grabaciones';
 import * as speech from '@/services/voz';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
@@ -95,7 +96,7 @@ export function useParesMinimos() {
 
     setVeredicto(null);
 
-    const oido = await escucharVoz([round.objetivo, round.confusa]);
+    const oido = await escucharVoz([round.objetivo, round.confusa], { grabar: true });
     // Ya había una escucha en curso (doble toque): esta no cuenta.
     if (!oido) return;
 
@@ -120,7 +121,7 @@ export function useParesMinimos() {
     // Todo intento queda con sus alternativas (para ver después qué palabras fallan más). Los «no te entendí» no
     // cuentan en los resúmenes (ver HABLA_CUENTA en db/economy.ts).
     if (user && v.tipo !== 'no_disponible') {
-      await logHabla(user.id, round.id, round.objetivo, v.tipo, v.oido, v.alternativas);
+      await logHabla(user.id, round.id, round.objetivo, v.tipo, v.oido, v.alternativas, reemplazarGrabacion(user.id, 'pares_minimos', oido.grabacion));
     }
   };
 

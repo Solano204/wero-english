@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Icon } from '@/shared/ui';
+import { AudioButton, Card, Icon } from '@/shared/ui';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
 import { conDatos } from '@/domain/gramatica';
 import { color, font, space } from '@/theme';
@@ -15,6 +15,16 @@ const NOMBRE_FORMA: Record<TipoForma, string> = {
 const ORDEN_FORMAS: readonly TipoForma[] = ['afirmativa', 'negativa', 'interrogativa'];
 
 type Formas = NonNullable<GramaticaTema['formas']>;
+
+/** La frase en inglés con su botón de audio chico a la derecha; sin archivo, el botón no se dibuja y el texto ocupa todo. */
+function ConAudio({ audio, children }: { audio?: string; children: React.ReactNode }) {
+  return (
+    <View style={styles.conAudio}>
+      <View style={styles.flexible}>{children}</View>
+      <AudioButton path={audio ?? null} size="sm" descripcion="Escuchar el ejemplo" />
+    </View>
+  );
+}
 
 export const hayFormas = (formas: Formas): boolean => ORDEN_FORMAS.some((t) => formas[t]);
 
@@ -38,7 +48,9 @@ export function ListaUsos({ usos }: { usos: Lista<'usos'> }) {
       {usos.map((u, i) => (
         <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
           <Text style={styles.etiqueta}>{u.nombre}</Text>
-          <TextoNegrita texto={u.ejemplo} estilo={styles.ingles} />
+          <ConAudio audio={u.audio}>
+            <TextoNegrita texto={u.ejemplo} estilo={styles.ingles} />
+          </ConAudio>
         </View>
       ))}
     </Card>
@@ -63,10 +75,10 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
       {conDatos(forma.ejemplos) ? (
         <View style={styles.ejemplos}>
           {forma.ejemplos.map((e, i) => (
-            <View key={i}>
+            <ConAudio key={i} audio={e.audio}>
               <Text style={styles.ingles}>{e.en}</Text>
               <Text style={styles.espanol}>{e.es}</Text>
-            </View>
+            </ConAudio>
           ))}
         </View>
       ) : null}
@@ -75,14 +87,16 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
   );
 }
 
-/** Los ejemplos del tema: frase y traducción. Gramática es solo de lectura, sin audio. */
+/** Los ejemplos del tema: frase, traducción y el audio en inglés. */
 export function ListaEjemplos({ ejemplos }: { ejemplos: readonly GramaticaEjemplo[] }) {
   return (
     <View style={styles.pila}>
       {ejemplos.map((e, i) => (
         <Card key={i}>
-          <Text style={styles.ingles}>{e.en}</Text>
-          <Text style={styles.espanol}>{e.es}</Text>
+          <ConAudio audio={e.audio}>
+            <Text style={styles.ingles}>{e.en}</Text>
+            <Text style={styles.espanol}>{e.es}</Text>
+          </ConAudio>
         </Card>
       ))}
     </View>
@@ -190,4 +204,5 @@ const styles = StyleSheet.create({
   vinetaFila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   vineta: { ...cuerpo, color: color.accent },
   flexible: { flex: 1 },
+  conAudio: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

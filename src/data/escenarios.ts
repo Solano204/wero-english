@@ -1,4 +1,5 @@
 import type { EscenarioHistoria } from '@/types/aventura';
+import { conRutasDeAudio } from './escenariosRutas';
 
 /* eslint-disable @typescript-eslint/no-var-requires */
 
@@ -37,8 +38,9 @@ function cargarUno(id: string): EscenarioHistoria | null {
       cache.set(id, null);
       return null;
     }
-    cache.set(id, esc);
-    return esc;
+    const conRutas = conRutasDeAudio(esc);
+    cache.set(id, conRutas);
+    return conRutas;
   } catch {
     cache.set(id, null);
     return null;

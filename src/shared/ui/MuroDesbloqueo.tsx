@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   raiz: { flex: 1 },
   velo: { backgroundColor: color.veloMuro },
   centro: { flex: 1, justifyContent: 'center', padding: space.lg },
-  filo: { borderRadius: radius.xl, padding: 1, ...shadow.raised },
+  filo: { borderRadius: radius.xl, padding: space.filo, ...shadow.raised },
   caja: {
     borderRadius: radius.xl - 1,
     backgroundColor: color.surface,
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   candado: {
     width: 56,
     height: 56,
-    borderRadius: 28,
+    borderRadius: radius.pill,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',

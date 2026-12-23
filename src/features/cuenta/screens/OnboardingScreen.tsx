@@ -138,6 +138,7 @@ export function OnboardingScreen() {
             hasta={p.respuestas.hasta}
             onVentana={p.cambiarVentana}
             onSiguiente={p.siguiente}
+            sencillo
           />
         ) : null}
 
@@ -146,7 +147,6 @@ export function OnboardingScreen() {
             metaDiaria={p.metaDiaria}
             onElegir={p.setMetaDiaria}
             onSiguiente={p.continuarDesdeMeta}
-            onSaltar={() => void p.saltarTodo()}
           />
         ) : null}
 

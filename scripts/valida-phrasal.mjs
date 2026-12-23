@@ -110,6 +110,21 @@ function ejemploContieneFrase(ejemplo, verbo, particula) {
 
 const errores = [];
 
+// Formas y tiempos con su código de audio, en el orden fijo del LEEME.
+const FORMAS = [
+  ['afirmativa', 'afi'],
+  ['negativa', 'neg'],
+  ['interrogativa', 'int'],
+];
+const TIEMPOS = [
+  ['Presente continuo', 'presc'],
+  ['Pasado continuo', 'pasc'],
+  ['Presente perfecto', 'perf'],
+  ['Futuro con will', 'will'],
+  ['Futuro con going to', 'going'],
+  ['Condicional', 'would'],
+];
+
 // ---- esquema de grupos/verbos ----
 const porId = new Map(data.verbos.map((v) => [v.id, v]));
 
@@ -172,6 +187,56 @@ for (const v of data.verbos) {
   if (palabrasEjemplo > 12) {
     errores.push(`id ${v.id}: ejemplo muy largo (${palabrasEjemplo} palabras): "${v.ejemplo}"`);
   }
+
+  validaContenidoNuevo(v);
+}
+
+/**
+ * Bloques nuevos (ver WERO_PHRASAL/00-LEEME.md): 2 ejemplos por forma, 6 tiempos en orden fijo,
+ * 3 errores con mal != bien, se_confunde, y cada audio en aud/phrasal/{id}_{codigo}_en.mp3.
+ */
+function validaContenidoNuevo(v) {
+  const ejemplo = (e, donde, codigo) => {
+    if (!String(e?.en ?? '').trim() || !String(e?.es ?? '').trim()) errores.push(`id ${v.id}: ${donde} sin en/es`);
+    if (e?.poco_comun !== undefined && typeof e.poco_comun !== 'boolean') {
+      errores.push(`id ${v.id}: ${donde}.poco_comun debe ser boolean`);
+    }
+    const ruta = `aud/phrasal/${v.id}_${codigo}_en.mp3`;
+    if (e?.audio !== ruta) errores.push(`id ${v.id}: ${donde}.audio es "${e?.audio}", se esperaba "${ruta}"`);
+  };
+
+  for (const [forma, codigo] of FORMAS) {
+    const lista = v.formas?.[forma];
+    if (!Array.isArray(lista) || lista.length !== 2) {
+      errores.push(`id ${v.id}: formas.${forma} debe tener 2 ejemplos`);
+      continue;
+    }
+    lista.forEach((e, i) => ejemplo(e, `formas.${forma}[${i}]`, `${codigo}${i + 1}`));
+  }
+
+  if (!Array.isArray(v.tiempos) || v.tiempos.length !== TIEMPOS.length) {
+    errores.push(`id ${v.id}: tiempos debe tener ${TIEMPOS.length}`);
+  } else {
+    v.tiempos.forEach((t, i) => {
+      if (t?.nombre !== TIEMPOS[i][0]) errores.push(`id ${v.id}: tiempos[${i}] es "${t?.nombre}", va "${TIEMPOS[i][0]}"`);
+      ejemplo(t, `tiempos[${i}]`, TIEMPOS[i][1]);
+    });
+  }
+
+  if (!Array.isArray(v.errores) || v.errores.length !== 3) {
+    errores.push(`id ${v.id}: errores debe tener 3`);
+  } else {
+    v.errores.forEach((e, i) => {
+      if (['mal', 'bien', 'porque'].some((c) => !String(e?.[c] ?? '').trim())) {
+        errores.push(`id ${v.id}: errores[${i}] con campos vacíos`);
+      }
+      if (normaliza(String(e?.mal ?? '')) === normaliza(String(e?.bien ?? ''))) {
+        errores.push(`id ${v.id}: errores[${i}] tiene mal == bien`);
+      }
+    });
+  }
+
+  if (typeof v.se_confunde !== 'string' || !v.se_confunde.trim()) errores.push(`id ${v.id}: se_confunde vacío`);
 }
 
 console.log(`\nPHRASAL VERBS: ${data.verbos.length} entradas, ${data.grupos.length} verbos\n`);

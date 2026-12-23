@@ -237,8 +237,8 @@ const styles = StyleSheet.create({
     padding: space.xl,
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: color.border,
-    backgroundColor: color.surface,
+    borderColor: color.bordeVidrio,
+    backgroundColor: color.cardVidrio,
     ...shadow.card,
   },
   traduccion: {

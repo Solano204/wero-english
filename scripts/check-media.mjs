@@ -8,6 +8,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+import { importarTs } from './lib/importarTs.mjs';
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'assets/data');
@@ -23,9 +25,18 @@ function read(f) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; }
 }
 
+// The bucket path and the slow-audio name come from the app itself: rutaRemota(), rutaLenta() and MEDIOS_VERSION in
+// src/config/medios.ts (aud/frases/, aud/vN/, X_lento.mp3).
+const ts = createRequire(path.join(ROOT, 'package.json'))('typescript');
+const configMedios = ts.transpileModule(fs.readFileSync(path.join(ROOT, 'src/config/medios.ts'), 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const { rutaRemota, rutaLenta } = await import(`data:text/javascript;base64,${Buffer.from(configMedios).toString('base64')}`);
+
 /* ---------- lo que los JSON esperan ---------- */
 
 const esperado = new Map(); // ruta -> de dónde viene
+const ORIGEN_PHRASAL_NUEVO = 'phrasal formas/tiempos';
 
 function want(ruta, origen) {
   if (ruta) esperado.set(ruta, origen);
@@ -36,6 +47,8 @@ if (cat?.entries) {
   for (const e of cat.entries) {
     if (ids.length && !ids.includes(e.id)) continue;
     want(e.audio_en, `entrada ${e.id}`);
+    // Only English gets a slow version (shadowing); the name is the app's rule, not a row in medios.json.
+    if (e.audio_en) want(rutaLenta(e.audio_en), `lento ${e.id}`);
     want(e.audio_es, `entrada ${e.id}`);
     want(e.imagen, `entrada ${e.id}`);
     for (const p of e.palabras_practica ?? []) want(p.audio, `práctica ${e.id}`);
@@ -99,7 +112,9 @@ if (!ids.length) {
       want(e.audio_es, `gramática ${t.id}`);
       want(e.audio_lento, `gramática ${t.id}`);
     }
-    want(t.error_tipico?.audio_bien, `gramática ${t.id}`);
+    for (const e of [...(t.usos ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.ejemplos ?? [])]) {
+      want(e.audio, `gramática ${t.id}`);
+    }
   }
 
   const phr = read('phrasal_verbs.json');
@@ -110,6 +125,18 @@ if (!ids.length) {
     want(v.audio_ejemplo, `phrasal ${v.id}`);
     want(v.audio_ejemplo_lento, `phrasal ${v.id}`);
     want(v.audio_traduccion, `phrasal ${v.id}`);
+    for (const e of [...Object.values(v.formas ?? {}).flat(), ...(v.tiempos ?? [])]) {
+      want(e?.audio, `${ORIGEN_PHRASAL_NUEVO} ${v.id}`);
+    }
+  }
+
+  // Scenario audio comes from the scenario JSONs through the app's own rule (rutaEscenario), not from medios.json.
+  const { filasAudioEscenario } = await importarTs('src/data/escenariosRutas.ts');
+  const dirEscenarios = path.join(DATA, 'escenarios');
+  const archivosEscenario = fs.existsSync(dirEscenarios) ? fs.readdirSync(dirEscenarios).filter((n) => n.endsWith('.json')).sort() : [];
+  for (const nombre of archivosEscenario) {
+    const esc = JSON.parse(fs.readFileSync(path.join(dirEscenarios, nombre), 'utf8'));
+    for (const f of filasAudioEscenario(esc)) want(f.archivo, `escenario ${esc.id ?? nombre}`);
   }
 }
 
@@ -135,9 +162,26 @@ const tengo = new Map([
   ...walk(path.join(ASSETS, 'img'), ASSETS),
 ]);
 
+/* ---------- dónde debe vivir cada medio: scripts/empaquetado.json + la foto del bucket ---------- */
+
+// Declares, never filters: build:assets does not read this file (see docs/MEDIOS.md).
+const reglas = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/empaquetado.json'), 'utf8'));
+const rutaFoto = path.join(ROOT, 'scripts/r2-inventario.txt');
+const enBucket = new Set(fs.existsSync(rutaFoto) ? fs.readFileSync(rutaFoto, 'utf8').split(/\r?\n/).filter(Boolean) : []);
+
+function lado(ruta) {
+  if (reglas.apk.carpetas.some((c) => ruta.startsWith(c))) return 'apk';
+  const frase = ruta.match(/^(?:img|aud)\/(\d+)(?:_[a-z]+)*\.\w+$/);
+  const { desde, hasta } = reglas.apk.frases;
+  if (frase && Number(frase[1]) >= desde && Number(frase[1]) <= hasta) return 'apk';
+  return reglas.porDefecto;
+}
+
+const enNube = (ruta) => enBucket.has(rutaRemota(ruta));
+
 /* ---------- comparación ---------- */
 
-const faltan = [...esperado.keys()].filter((r) => !tengo.has(r));
+const faltan = [...esperado.keys()].filter((r) => !tengo.has(r) && !enNube(r));
 const sobran = [...tengo.keys()].filter((r) => !esperado.has(r));
 const listos = [...esperado.keys()].filter((r) => tengo.has(r));
 
@@ -164,12 +208,38 @@ if (fs.existsSync(dirMedios)) {
     for (const m of fs.readFileSync(path.join(dirMedios, f), 'utf8').matchAll(/^\s*'((?:img|aud)\/[^']+)':/gm)) empaquetadas.add(m[1]);
   }
 }
-const sinEmpaquetar = [...esperado.keys()].filter((r) => /^(img|aud)\//.test(r) && !empaquetadas.has(r));
-console.log(`en el mapa empaquetado : ${esperado.size - sinEmpaquetar.length} de ${esperado.size}`);
+const sinEmpaquetar = [...esperado.keys()].filter((r) => /^(img|aud)\//.test(r) && tengo.has(r) && !empaquetadas.has(r));
+console.log(`en el mapa empaquetado : ${listos.length - sinEmpaquetar.length} de ${listos.length} en disco`);
 if (sinEmpaquetar.length) {
   console.log(`\nNO EMPAQUETADAS (imageSource/audioSource no las encuentran; corre npm run build:assets):`);
   for (const r of sinEmpaquetar.slice(0, 10)) console.log(`    ${r}`);
   if (sinEmpaquetar.length > 10) console.log(`    … y ${sinEmpaquetar.length - 10} más`);
+  process.exitCode = 1;
+}
+
+const medios = [...esperado.keys()].filter((r) => /^(img|aud)\//.test(r));
+const apkSinArchivo = medios.filter((r) => lado(r) === 'apk' && !tengo.has(r));
+const r2SinSubir = medios.filter((r) => lado(r) === 'r2' && !enNube(r));
+const r2EnDisco = medios.filter((r) => lado(r) === 'r2' && tengo.has(r));
+const mb = (lista) => (lista.reduce((s, r) => s + (tengo.get(r) ?? 0), 0) / 1048576).toFixed(1);
+console.log(`\nDÓNDE VIVE (scripts/empaquetado.json; foto de R2: ${enBucket.size} archivos)`);
+console.log(`  en ningún lado          : ${faltan.length}`);
+console.log(`  APK declarado, sin disco: ${apkSinArchivo.length}`);
+console.log(`  R2 declarado, sin subir : ${r2SinSubir.length}   (aviso: sube y vuelve a sacar la foto)`);
+console.log(`  R2 declarado, en disco  : ${r2EnDisco.length}, ${mb(r2EnDisco)} MB   (aviso: fase 2, siguen en el APK)`);
+for (const r of apkSinArchivo.slice(0, 5)) console.log(`    APK sin disco: ${r}`);
+for (const r of r2SinSubir.slice(0, 5)) console.log(`    sin subir: ${r}`);
+if (faltan.length || apkSinArchivo.length) process.exitCode = 1;
+
+// Prueba de aceptación de las corridas de audio de phrasal: en verde = los ejemplos de formas/tiempos están completos.
+const phrasalNuevos = [...esperado].filter(([, origen]) => origen.startsWith(ORIGEN_PHRASAL_NUEVO));
+// Same question as DÓNDE VIVE: each audio must exist on one side, disk or the R2 snapshot.
+const faltanPhrasalNuevos = phrasalNuevos.filter(([r]) => !tengo.has(r) && !enNube(r));
+if (faltanPhrasalNuevos.length) {
+  console.log(
+    `\nPHRASAL FORMAS/TIEMPOS: faltan ${faltanPhrasalNuevos.length} de ${phrasalNuevos.length} audios (ni en disco ni en R2)`
+  );
+  for (const [r] of faltanPhrasalNuevos.slice(0, 5)) console.log(`    ${r}`);
   process.exitCode = 1;
 }
 

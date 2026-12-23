@@ -20,5 +20,10 @@ dependencies {
   // Expo 57 usa 24.
   implementation "androidx.credentials:credentials:1.6.0"
   implementation "androidx.credentials:credentials-play-services-auth:1.6.0"
-  implementation "com.google.android.libraries.identity.googleid:googleid:1.2.1"
+  // googleid se queda en 1.1.1 a proposito. La 1.2.1 viene compilada con
+  // Kotlin 2.4 y este proyecto compila con Kotlin 2.1, que solo lee hasta
+  // 2.2: subirla truena el build nativo con "incompatible version of
+  // Kotlin". Ya paso en 9bf47 y se arreglo en 4e402. No la subas sin
+  // subir primero la version de Kotlin del proyecto.
+  implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Alert, StyleSheet, Text, View } from 'react-native';
+import { Girando } from '@/shared/ui/Girando';
 import Animated, { cancelAnimation, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Presionable } from '@/shared/ui/Presionable';
 import * as haptics from '@/services/haptics';
@@ -75,7 +76,7 @@ export function BotonMantener({ etiqueta, onConfirmar, cargando = false, dialogo
     >
       <Animated.View style={[styles.relleno, relleno]} onLayout={alMedir} pointerEvents="none" />
       <View style={styles.contenido} pointerEvents="none">
-        {cargando ? <ActivityIndicator color={acento.terracota} size="small" /> : null}
+        {cargando ? <Girando tinte={acento.terracota} /> : null}
         <Text style={styles.texto}>{cargando ? 'Borrando…' : etiqueta}</Text>
       </View>
     </Presionable>

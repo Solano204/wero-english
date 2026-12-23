@@ -4,7 +4,7 @@ import { Button } from './Button';
 import { Card } from './Card';
 import { Presionable } from './Presionable';
 import { NOTIF_MAX_POR_DIA } from '@/config/notificaciones';
-import { VENTANAS_AVISO } from '@/domain/perfilInicial';
+import { AVISOS_INICIO, VENTANAS_AVISO } from '@/domain/perfilInicial';
 import { color, font, layout, radius, space } from '@/theme';
 
 /**
@@ -15,6 +15,9 @@ import { color, font, layout, radius, space } from '@/theme';
  * rápida de matar la retención del día siete. Diez, como la
  * competencia, ya se siente encima. Cuatro es el punto donde hace
  * hábito sin molestar.
+ *
+ * `sencillo` (onboarding): una sola decisión, pocas / normal / muchas, sin horario. Quien acaba de instalar todavía no
+ * sabe si quiere 6 o 12; los valores finos y el horario se quedan en Ajustes (Mi perfil y Recordatorios).
  */
 export function PasoCuantas({
   valor,
@@ -24,6 +27,7 @@ export function PasoCuantas({
   onVentana,
   onSiguiente,
   textoBoton = 'Siguiente',
+  sencillo = false,
 }: {
   valor: number;
   onChange: (n: number) => void;
@@ -32,8 +36,13 @@ export function PasoCuantas({
   onVentana: (desde: string, hasta: string) => void;
   onSiguiente: () => void;
   textoBoton?: string;
+  sencillo?: boolean;
 }) {
-  const opciones = [0, 2, 4, 6, 8, 12].filter((n) => n <= NOTIF_MAX_POR_DIA);
+  const opciones = sencillo
+    ? AVISOS_INICIO.map((o) => ({ n: o.porDia, texto: `${o.label} (${o.porDia})`, a11y: `${o.label}: ${o.porDia} al día` }))
+    : [0, 2, 4, 6, 8, 12]
+        .filter((n) => n <= NOTIF_MAX_POR_DIA)
+        .map((n) => ({ n, texto: n === 0 ? 'ninguna' : String(n), a11y: n === 0 ? 'Ninguna al día' : `${n} al día` }));
 
   return (
     <View style={styles.paso}>
@@ -49,21 +58,23 @@ export function PasoCuantas({
 
       <Text style={styles.etiqueta}>Cuántas al día</Text>
       <View style={styles.chips} accessibilityRole="radiogroup">
-        {opciones.map((n) => (
+        {opciones.map(({ n, texto, a11y }) => (
           <Presionable
             key={n}
             onPress={() => onChange(n)}
             accessibilityRole="radio"
-            accessibilityLabel={n === 0 ? 'Ninguna al día' : `${n} al día`}
+            accessibilityLabel={a11y}
             accessibilityState={{ selected: valor === n, checked: valor === n }}
             style={[styles.chip, valor === n && styles.chipOn]}
           >
-            <Text style={[styles.chipTexto, valor === n && styles.chipTextoOn]}>{n === 0 ? 'ninguna' : n}</Text>
+            <Text style={[styles.chipTexto, valor === n && styles.chipTextoOn]}>{texto}</Text>
           </Presionable>
         ))}
       </View>
 
-      {valor > 0 ? (
+      {sencillo ? <Text style={styles.bajada}>El horario y los números exactos los cambias en Ajustes.</Text> : null}
+
+      {!sencillo && valor > 0 ? (
         <>
           <Text style={styles.etiqueta}>A qué horas</Text>
           <View style={styles.chips} accessibilityRole="radiogroup">

@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 13;
+export const SCHEMA_VERSION = 18;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -379,6 +379,76 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       bytes         INTEGER NOT NULL,
       descargado_en INTEGER NOT NULL
     );
+    `,
+  },
+
+  /* v14 · lista corta de distractores por frase (ids separados por coma), precalculada en build:derivados. */
+  {
+    version: 14,
+    sql: `
+    ALTER TABLE entrada ADD COLUMN distractores TEXT;
+    `,
+  },
+
+  /* v15 · historial de Hablar: lo que dijo, la frase que tocaba, si acertó y cuándo (ms epoch). Se guardan los últimos 200. */
+  {
+    version: 15,
+    sql: `
+    CREATE TABLE IF NOT EXISTS intento_hablar (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      usuario_id INTEGER NOT NULL,
+      frase      TEXT    NOT NULL,
+      oido       TEXT,
+      acerto     INTEGER NOT NULL,
+      fecha      INTEGER NOT NULL,
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS ix_intento_hablar_usuario ON intento_hablar(usuario_id, id);
+    `,
+  },
+
+  /* v16 · minutos de la conversación de voz: los usados, los disponibles y cuándo se reinicia el mes (ms epoch).
+     Es el espejo local del saldo que lleva el Worker de voz; la prueba gratis no tiene reinicio (reinicio_en NULL). */
+  {
+    version: 16,
+    sql: `
+    CREATE TABLE IF NOT EXISTS minutos_voz (
+      usuario_id      INTEGER PRIMARY KEY,
+      plan            TEXT    NOT NULL DEFAULT 'prueba' CHECK (plan IN ('prueba', 'suscrito')),
+      usados_seg      INTEGER NOT NULL DEFAULT 0 CHECK (usados_seg >= 0),
+      disponibles_seg INTEGER NOT NULL DEFAULT 0 CHECK (disponibles_seg >= 0),
+      reinicio_en     INTEGER,
+      actualizado_en  INTEGER NOT NULL,
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    `,
+  },
+
+  /* v17 · ejercicios de gramática: el último resultado de cada ejercicio (por tema e índice) y cuántas veces se
+     comprobó. Uno resuelto se queda resuelto aunque después se equivoque. */
+  {
+    version: 17,
+    sql: `
+    CREATE TABLE IF NOT EXISTS ejercicio_gramatica (
+      usuario_id    INTEGER NOT NULL,
+      tema_id       TEXT    NOT NULL,
+      indice        INTEGER NOT NULL CHECK (indice >= 0),
+      resuelto      INTEGER NOT NULL CHECK (resuelto IN (0, 1)),
+      intentos      INTEGER NOT NULL DEFAULT 1 CHECK (intentos >= 1),
+      respondido_en INTEGER NOT NULL,
+      PRIMARY KEY (usuario_id, tema_id, indice),
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    `,
+  },
+
+  /* v18 · la grabación de cada intento de «Di la palabra» (habla_log) y de Hablar (intento_hablar): la ruta del archivo
+     en el teléfono (services/audio/grabaciones.ts). NULL si no se pudo guardar. Nunca sale del teléfono. */
+  {
+    version: 18,
+    sql: `
+    ALTER TABLE habla_log ADD COLUMN grabacion TEXT;
+    ALTER TABLE intento_hablar ADD COLUMN grabacion TEXT;
     `,
   },
 ];

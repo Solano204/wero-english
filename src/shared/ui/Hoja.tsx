@@ -10,7 +10,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
-import { color, motionDuration, motionEasing, motionSpring, radius, sol } from '@/theme';
+import { color, motionDuration, motionEasing, motionSpring, radius, sol, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 /** El velo nunca pasa de esto: lo de atrás sigue leyéndose. */
@@ -29,6 +29,11 @@ interface Props {
    * `bloquea` (se ve y no deja tocar lo de atrás).
    */
   velo?: 'no' | 'pasa' | 'bloquea';
+  /**
+   * `abajo` (la zona del pulgar, pegada al borde) o `centro`: una tarjeta al medio de la pantalla, con las cuatro
+   * esquinas redondeadas, para un resultado que se lee como un momento aparte (la pausa de Caída).
+   */
+  posicion?: 'abajo' | 'centro';
   /** Espera (ms) antes de que suban el velo y la hoja, también con movimiento reducido. */
   retraso?: number;
   /** Espera (ms) solo del resorte: con movimiento reducido la hoja aparece sin ella. */
@@ -51,7 +56,7 @@ interface Props {
  * Oculta, no recibe toques ni la ve el lector de pantalla. Conservar el contenido mientras baja es de quien la usa
  * (`useUltimo`): así no se vacía a media salida.
  *
- * La usan el veredicto de Estudio, la pregunta de Dulces y la pausa de Caída. La hoja de consentimiento sigue en un
+ * La usan el veredicto de Estudio y la pregunta de Dulces (abajo) y la pausa de Caída (al centro). La hoja de consentimiento sigue en un
  * `Modal` porque tiene que cubrir también el encabezado y responder al botón atrás.
  */
 export function Hoja({
@@ -59,6 +64,7 @@ export function Hoja({
   filo,
   estiloCuerpo,
   velo = 'no',
+  posicion = 'abajo',
   retraso = 0,
   retrasoSubida = 0,
   arrastre,
@@ -99,9 +105,14 @@ export function Hoja({
   }));
   const veloAnim = useAnimatedStyle(() => ({ opacity: veloValor.get() * VELO_MAX }));
 
+  const centro = posicion === 'centro';
   const lamina = (
-    <LinearGradient colors={filo} start={sol.start} end={sol.end} style={styles.filo}>
-      <View style={[styles.cuerpo, estiloCuerpo]} accessibilityLiveRegion="polite" accessibilityLabel={accessibilityLabel}>
+    <LinearGradient colors={filo} start={sol.start} end={sol.end} style={[styles.filo, centro && styles.filoCentro]}>
+      <View
+        style={[styles.cuerpo, centro && styles.cuerpoCentro, estiloCuerpo]}
+        accessibilityLiveRegion="polite"
+        accessibilityLabel={accessibilityLabel}
+      >
         {children}
       </View>
     </LinearGradient>
@@ -120,7 +131,11 @@ export function Hoja({
           style={[StyleSheet.absoluteFill, styles.velo, veloAnim]}
         />
       )}
-      <Animated.View style={[styles.hoja, hojaAnim]} onLayout={onLayout}>
+      <Animated.View
+        style={[centro ? styles.hojaCentro : styles.hoja, hojaAnim]}
+        onLayout={onLayout}
+        pointerEvents={centro ? 'box-none' : 'auto'}
+      >
         {gesto ? (
           <GestureDetector gesture={gesto}>
             <Animated.View>{lamina}</Animated.View>
@@ -147,4 +162,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.xl - FILO_HOJA,
     overflow: 'hidden',
   },
+  hojaCentro: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', paddingHorizontal: space.lg },
+  filoCentro: { paddingBottom: FILO_HOJA, borderRadius: radius.xl },
+  cuerpoCentro: { borderRadius: radius.xl - FILO_HOJA },
 });

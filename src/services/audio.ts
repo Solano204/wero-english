@@ -216,6 +216,7 @@ export {
   tocarEfecto,
 } from '@/services/audio/efectos';
 export { asegurarAudioListo, audioListo, conMicrofono } from '@/services/audio/sesion';
+export { empezarGrabacion, grabando, terminarGrabacion } from '@/services/audio/grabacion';
 export {
   alReproducir,
   cancelar,

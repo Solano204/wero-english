@@ -4,7 +4,7 @@ import { NetworkStateType, addNetworkStateListener, getNetworkStateAsync } from 
 import type { ImageSourcePropType } from 'react-native';
 import { bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
-import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, urlDeMedio } from '@/config/medios';
+import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRemota, urlDeMedio } from '@/config/medios';
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
 import { olvidarMedios, registrarMedio, rutasDescargadas } from '@/data/repos/medios';
 import { vigente } from '@/services/cuenta/consentimiento';
@@ -27,7 +27,7 @@ export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
  * mapa generado en assets/bundled.ts.
  */
 
-/** La carpeta donde viven los medios descargados, con la misma estructura de carpetas que las rutas. */
+/** La carpeta donde viven los medios descargados, con la misma estructura de carpetas que el bucket (versión incluida). */
 export const MEDIA_DIR = new Directory(Paths.document, 'media');
 
 type Resolved =
@@ -50,8 +50,9 @@ function empaquetado(relPath: string): number | null {
   return IGNORAR_EMPAQUETADO ? null : bundledModule(relPath);
 }
 
+/** En disco va con la ruta del bucket: un archivo de una versión vieja nunca pasa por el de la nueva, se vuelve a bajar. */
 export function fileFor(relPath: string): File {
-  return new File(MEDIA_DIR, relPath);
+  return new File(MEDIA_DIR, rutaRemota(relPath));
 }
 
 function enDisco(relPath: string): boolean {
@@ -334,8 +335,8 @@ export async function borrarDescargados(): Promise<void> {
   enCola.clear();
   for (const ruta of await rutasDescargadas()) {
     try {
-      const f = fileFor(ruta);
-      if (f.exists) f.delete();
+      // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
+      for (const f of [fileFor(ruta), new File(MEDIA_DIR, ruta)]) if (f.exists) f.delete();
     } catch {
       // Uno que no se pudo borrar no detiene a los demás.
     }

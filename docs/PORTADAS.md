@@ -15,8 +15,8 @@ Las dieciocho tienen que verse como una familia, no como dieciocho
 imágenes bonitas sueltas. Lo que las une son cuatro reglas, y van en
 **todos** los prompts sin excepción:
 
-1. **Formato apaisado, 3:1.** Son fondos de una fila de lista, no
-   cuadros. Una imagen cuadrada recortada a 3:1 pierde justo lo que
+1. **Formato apaisado, 16:9 (1376 x 768).** Son fondos de una fila de
+   lista, no cuadros. Una imagen cuadrada recortada pierde justo lo que
    estaba en el centro.
 
 2. **Composición a la derecha, izquierda vacía.** Encima va texto blanco
@@ -42,7 +42,7 @@ imágenes bonitas sueltas. Lo que las une son cuatro reglas, y van en
 > cinematográfica lateral, fondo muy oscuro, sombras profundas, paleta
 > reducida a negro, blanco frío y azul cobalto (#1F5BFF), sujeto desplazado a la derecha del
 > encuadre con el tercio izquierdo casi vacío, sin texto ni letras, sin
-> logotipos, relación de aspecto 3:1.
+> logotipos, relación de aspecto 16:9.
 
 ---
 
@@ -110,7 +110,7 @@ imágenes bonitas sueltas. Lo que las une son cuatro reglas, y van en
 > Piezas redondeadas de vidrio de colores apiladas en cuadrícula, una de
 > ellas rompiéndose en destellos. Dominante azul cobalto sobre negro.
 
-**judge.webp** — ¿Lo digo o no?
+**judge.webp** — ¿Lo digo o no? (el juego no existe: la imagen se queda en disco y nada la apunta)
 > Un bocadillo de diálogo tridimensional partido a la mitad, una mitad
 > azul y la otra blanca, flotando sobre fondo negro. Sin texto adentro.
 
@@ -136,10 +136,56 @@ imágenes bonitas sueltas. Lo que las une son cuatro reglas, y van en
 
 ---
 
+## Los siete juegos que se agregaron después
+
+Estas siete se hicieron el 2 de octubre sin dejar prompt. Los de abajo
+se escribieron mirando cada imagen, para poder rehacerlas. Ojo: no
+siguen la regla del color: el acento es un **brillo ámbar cálido**, no
+azul cobalto. Para rehacerlas igual, pide el ámbar; para alinearlas con
+la familia, cámbialo por azul cobalto.
+
+**gramatica.webp** — Gramática
+> Una escalera de bloques rectangulares de piedra gris mate apilados como
+> muro escalonado, con un bloque a medio camino, ladeado, encajando en su
+> hueco; el hueco despide un brillo ámbar por las juntas. Fondo negro,
+> piso oscuro.
+
+**oido.webp** — Modo oído
+> Unos audífonos de diadema apoyados en el asiento acolchado de un camión
+> vacío, en penumbra azul marino; una de las copas brilla en ámbar y de
+> ella salen anillos de sonido concéntricos tenues. Sin personas.
+
+**sonidos.webp** — Laboratorio de sonidos
+> Un diapasón metálico de pie, de frente, sobre fondo negro verdoso, con
+> ondas circulares concéntricas a su alrededor y un arco de luz ámbar
+> brillante entre sus brazos. Sin letras.
+
+**suena.webp** — Cómo suena de verdad
+> Un casete viejo y gastado, verde oscuro, tirado en diagonal sobre una
+> superficie oscura, con la cinta salida formando curvas en el piso; un
+> tramo de la cinta brilla en ámbar.
+
+**errores.webp** — Errores que te delatan
+> Una fila de fichas de dominó oscuras, mate, en perspectiva hacia el
+> fondo; una de ellas empieza a caer y su canto brilla en ámbar. Fondo
+> negro, sombras largas en el piso.
+
+**atoran.webp** — Se me atoran
+> Una cuerda gruesa trenzada, verde oscuro, enredada en un nudo
+> apelmazado sobre el piso; el tramo que sale del nudo brilla en ámbar
+> desde adentro. Fondo negro verdoso.
+
+**mazo.webp** — Mi mazo
+> Un mazo de tarjetas gris pizarra, de esquinas redondeadas, abierto en
+> abanico sobre una superficie oscura; la tarjeta de arriba tiene una
+> estrella calada que brilla en ámbar. Sin texto.
+
+---
+
 ## Después de generarlas
 
 1. Guárdalas con el nombre exacto de esta lista, en `.webp`, ancho de
-   1200 px y alto de 400.
+   1376 px y alto de 768.
 2. Ponlas en `assets/img/mundos/` y `assets/img/juegos/`.
 3. Corre `npm run build:assets`. Ese script arma el mapa que Metro
    necesita, porque Metro solo entiende `require()` con ruta literal.

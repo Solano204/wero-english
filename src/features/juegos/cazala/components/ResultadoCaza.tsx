@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   raiz: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   // El filo de luz de 1 px, solo arriba: la hoja se apoya en el pie fijo.
   filo: {
-    padding: 1,
+    padding: space.filo,
     paddingBottom: 0,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,

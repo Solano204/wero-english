@@ -19,6 +19,8 @@ export interface ListenOptions {
   onVolumen?: (valor: number) => void;
   /** Lo que va entendiendo mientras hablas. */
   onParcial?: (texto: string) => void;
+  /** Guardar también el audio de la escucha (`recordingOptions.persist`); la ruta llega en `grabacion`. */
+  grabar?: boolean;
 }
 
 export interface ResultadoEscucha {
@@ -34,4 +36,6 @@ export interface ResultadoEscucha {
   error: string | null;
   /** El volumen más alto que se oyó (-2 a 10). */
   volumenMax: number;
+  /** El archivo temporal con el audio, si se pidió `grabar` y el reconocedor lo entregó (evento `audioend`). */
+  grabacion: string | null;
 }

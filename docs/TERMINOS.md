@@ -5,7 +5,7 @@ Llena todo lo que dice [COMPLETAR] y revisa con un abogado lo que dice [REVISAR 
 antes de publicar. No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-09-30 -->
+<!-- fecha: 2026-12-22 -->
 
 # Términos y condiciones
 
@@ -13,11 +13,11 @@ Estos términos son el acuerdo entre tú y [COMPLETAR: nombre completo o razón 
 
 ## Qué es Wero
 
-Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Funciona sin cuenta, o con tu cuenta de Google solo para identificarte.
+Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Entras con tu cuenta de Google, que se usa solo para identificarte.
 
 ## Tu cuenta
 
-- Puedes usar la app sin cuenta, entrar con Google o seguir usando una cuenta con usuario y contraseña de versiones anteriores.
+- Para usar la app entras con tu cuenta de Google.
 - Tu cuenta y tu avance viven **solo en este teléfono**. No hay copia en internet: si pierdes el teléfono, lo borras o desinstalas la app, tu avance se pierde, aunque hayas entrado con Google.
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
 - Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal.

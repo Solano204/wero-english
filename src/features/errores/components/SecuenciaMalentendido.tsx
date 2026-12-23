@@ -17,7 +17,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { Button, Card } from '@/shared/ui';
+import { Button, Card, Icon } from '@/shared/ui';
 import { GrupoAudio, type ControlAudio } from '@/shared/ui/GrupoAudio';
 import { CableTrazo } from '@/shared/ui/fx/CableTrazo';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
@@ -48,8 +48,6 @@ const RETRASO_ENTRADA = motionDuration.base;
 const MARGEN_FINAL = 60;
 /** Lo que baja cada tarjeta al entrar, en dp. */
 const SUBE = 8;
-/** Ancho del filo lateral de una tarjeta, en dp. */
-const FILO = 3;
 
 /** Los tiempos que pone `motion.ts` para calcular cuándo arranca el paso c y cuánto dura (`domain/errores.ts`). */
 const TIEMPOS: TiemposMalentendido = {
@@ -112,7 +110,8 @@ export function SecuenciaMalentendido({ error: e }: Props) {
   const { jugar: jugarCorreccion, detener: detenerCorreccion } = correccion;
 
   const [glitch, setGlitch] = useState(0);
-  const [final, setFinal] = useState(false);
+  // La frase correcta es el reposo: la corrección animada solo se dibuja mientras corre, y si algo la corta vuelve a la correcta.
+  const [final, setFinal] = useState(true);
   const [lineas, setLineas] = useState<TextLayoutLine[]>([]);
   const ancho = useRef(0);
   const c1 = useRef({ y: 0, alto: 0 });
@@ -147,6 +146,7 @@ export function SecuenciaMalentendido({ error: e }: Props) {
     temporizadores.current.forEach(clearTimeout);
     temporizadores.current = [];
     detenerCorreccion();
+    setFinal(true);
     [v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, ambar, pulso, vibra].forEach((v) => cancelAnimation(v));
   }, [detenerCorreccion, v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, ambar, pulso, vibra]);
 
@@ -182,7 +182,6 @@ export function SecuenciaMalentendido({ error: e }: Props) {
 
   const arrancar = useCallback(() => {
     limpiar();
-    setFinal(false);
     const aparece = { duration: motionDuration.base, easing: motionEasing.entrar };
     if (reducido) {
       v1.set(withTiming(1, aparece));
@@ -213,6 +212,7 @@ export function SecuenciaMalentendido({ error: e }: Props) {
     });
     // c) «Lo que dices» se tacha y «Lo correcto» transforma la frase incorrecta en la correcta.
     programar(inicioC, () => {
+      setFinal(false);
       tachaDices.set(withTiming(1, { duration: motionError.tacha, easing: motionEasing.lineal }));
       v3.set(withTiming(1, aparece));
       jugarCorreccion();
@@ -267,8 +267,10 @@ export function SecuenciaMalentendido({ error: e }: Props) {
             }}
           >
             <Card>
-              <View style={[styles.filo, styles.filoMal]} />
-              <Text style={styles.rotulo}>Lo que dices</Text>
+              <View style={styles.rotuloFila}>
+                <Icon name="close" size="sm" color={color.wrong} />
+                <Text style={[styles.rotulo, styles.rotuloMal]}>Lo que dices</Text>
+              </View>
               <View>
                 <Animated.Text style={[styles.dices, estiloDices]} onTextLayout={alTexto}>
                   {e.lo_que_dices}
@@ -287,8 +289,10 @@ export function SecuenciaMalentendido({ error: e }: Props) {
             }}
           >
             <Card>
-              <View style={[StyleSheet.absoluteFill, styles.velo]} pointerEvents="none" />
-              <Text style={styles.rotulo}>Lo que entienden</Text>
+              <View style={styles.rotuloFila}>
+                <Icon name="warning" size="sm" color={color.riskWarn} />
+                <Text style={[styles.rotulo, styles.rotuloAviso]}>Lo que entienden</Text>
+              </View>
               <SenalRota texto={e.lo_que_entienden} estilo={styles.textoEntienden} disparo={glitch} />
             </Card>
           </Animated.View>
@@ -310,9 +314,11 @@ export function SecuenciaMalentendido({ error: e }: Props) {
 
       <Animated.View style={[styles.correcto, estilo3]}>
         <Card>
-          <View style={[styles.filo, styles.filoBien]} />
           <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.textos}>
-            <Text style={styles.rotulo}>Lo correcto</Text>
+            <View style={styles.rotuloFila}>
+              <Icon name="check" size="sm" color={color.correct} />
+              <Text style={[styles.rotulo, styles.rotuloBien]}>Lo correcto</Text>
+            </View>
             {final ? (
               <FraseKaraoke palabras={palabras} voz={voz} tamano="h3" alinear="inicio" />
             ) : (
@@ -340,10 +346,10 @@ const styles = StyleSheet.create({
   entienden: { marginTop: space.xxxl },
   correcto: { marginTop: space.md },
   textos: { gap: space.sm },
-  filo: { position: 'absolute', top: 0, bottom: 0, left: 0, width: FILO },
-  filoMal: { backgroundColor: color.wrong },
-  filoBien: { backgroundColor: color.correct },
-  velo: { backgroundColor: color.wrongSoft },
+  rotuloFila: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  rotuloMal: { color: color.wrong },
+  rotuloAviso: { color: color.riskWarn },
+  rotuloBien: { color: color.correct },
   rotulo: {
     fontSize: font.size.xs,
     color: color.textFaint,

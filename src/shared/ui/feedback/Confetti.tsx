@@ -5,7 +5,7 @@ import Animated, {
   useSharedValue,
   withDelay,
   withTiming } from 'react-native-reanimated';
-import { color, motionEasing, motionEfecto } from '@/theme';
+import { color, motionEasing, motionEfecto, radius } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const PIECES = 18;
@@ -83,6 +83,6 @@ const styles = StyleSheet.create({
     top: 0,
     width: 8,
     height: 12,
-    borderRadius: 2,
+    borderRadius: radius.mota,
   },
 });

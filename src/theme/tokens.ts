@@ -1,5 +1,5 @@
 /**
- * Tokens de diseño derivados de la paleta (`paleta.ts`): luz, vidrio, espacios (rejilla de 8pt),
+ * Tokens de diseño derivados de la paleta (`paleta.ts`): luz, vidrio, espacios (rejilla de 4pt),
  * radios, sombras azuladas suaves, tipografía y medidas. Ningún componente define colores ni medidas propias.
  */
 import { color } from './paleta';
@@ -103,7 +103,7 @@ export const gradiente: Record<string, [string, string]> = {
   neutro: [color.portadaInicio, color.portadaFin],
 };
 
-/** Rejilla estricta de 8pt. */
+/** Rejilla estricta de 4pt. */
 export const space = {
   xs: 4,
   sm: 8,
@@ -112,6 +112,8 @@ export const space = {
   xl: 24,
   xxl: 32,
   xxxl: 48,
+  /** La línea de luz de 1 px del vidrio (el filo de la tarjeta), no un espaciado: queda fuera de la rejilla de 4. */
+  filo: 1,
 } as const;
 
 export const seccion = {
@@ -126,6 +128,8 @@ export const radius = {
   lg: 24,
   xl: 32,
   pill: 999,
+  /** Solo partículas (confeti, trozos de un acierto): de 8 a 12 dp, un `sm` las volvería bolitas. */
+  mota: 2,
 } as const;
 
 /** Área táctil mínima de un botón circular de icono: nunca menos de 48 dp. */
@@ -198,6 +202,10 @@ export const font = {
     xl: 22,
     xxl: 28,
     display: 34,
+    /** El nombre de la app en el arranque. */
+    marca: 44,
+    /** La cifra grande del final de un juego. */
+    marcador: 68,
   },
   /**
    * Dos pesos visuales principales: bold/semibold para títulos (`display`, `heading`),
@@ -230,7 +238,7 @@ export const marcaGoogle = {
 export const layout = {
   tapMin: 48,
   cardMaxWidth: 520,
-  /** Margen lateral generoso sobre rejilla de 8pt (24 dp). */
+  /** Margen lateral generoso sobre rejilla de 4pt (24 dp). */
   screenPad: space.xl,
   adBar: 56,
   filaModo: 56,

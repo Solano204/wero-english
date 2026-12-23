@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xs,
   },
-  punto: { width: 8, height: 8, borderRadius: 4 },
+  punto: { width: 8, height: 8, borderRadius: radius.pill },
   small: { paddingHorizontal: space.sm, paddingVertical: space.xs },
   text: {
     fontSize: font.size.sm,

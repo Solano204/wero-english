@@ -42,7 +42,7 @@ export function PhrasalVerboScreen() {
 
   return (
     <>
-      <Screen style={styles.pantalla}>
+      <Screen>
         <Header
           onBack={() => nav.goBack()}
           right={n > 1 ? <Text style={styles.contador}>{`${cambio.indice + 1} de ${n}`}</Text> : undefined}
@@ -86,7 +86,6 @@ export function PhrasalVerboScreen() {
 
 const styles = StyleSheet.create({
   // Lo de abajo hace scroll hasta el borde: su propio relleno reserva el hueco.
-  pantalla: { paddingBottom: 0 },
   contador: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   heroe: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   oculto: { opacity: 0 },

@@ -8,10 +8,12 @@ interface Props extends TextInputProps {
   error?: string | null;
   hint?: string;
   secureToggle?: boolean;
+  /** Ya calificado: el borde del campo dice si quedó bien o mal (Dictado y Escribir). */
+  tono?: 'correcto' | 'incorrecto' | null;
 }
 
 export const Input = forwardRef<TextInput, Props>(function Input(
-  { label, error, hint, secureToggle, style, ...rest },
+  { label, error, hint, secureToggle, tono = null, style, ...rest },
   ref
 ) {
   const [focused, setFocused] = useState(false);
@@ -25,6 +27,8 @@ export const Input = forwardRef<TextInput, Props>(function Input(
           styles.field,
           focused && styles.focused,
           Boolean(error) && styles.errored,
+          tono === 'correcto' && styles.correcto,
+          tono === 'incorrecto' && styles.errored,
         ]}
       >
         <TextInput
@@ -87,6 +91,7 @@ const styles = StyleSheet.create({
   },
   focused: { borderColor: color.accent },
   errored: { borderColor: color.wrong },
+  correcto: { borderColor: color.correct },
   input: {
     flex: 1,
     color: color.text,

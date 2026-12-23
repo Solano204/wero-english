@@ -5,7 +5,7 @@ corre `npm run legal:generar`. Si cambia algo de fondo, sube VERSION_AVISO y FEC
 en src/config/legal.ts (la fecha de abajo tiene que ser la misma).
 Llena todo lo que dice [COMPLETAR] antes de publicar.
 -->
-<!-- fecha: 2026-09-30 -->
+<!-- fecha: 2026-12-22 -->
 
 # Aviso de privacidad
 
@@ -24,19 +24,16 @@ Este aviso cumple con la Ley Federal de Protección de Datos Personales en Poses
 - Tu nombre, tu correo y la dirección de tu foto de perfil.
 - Un identificador de tu cuenta de Google, para reconocerte cuando vuelvas a entrar.
 
-**Si usas la app (con o sin cuenta):**
+**Si usas la app:**
 
 - Tu avance: repasos de tarjetas, rachas, metas, sesiones, partidas y niveles de los juegos, lecturas, práctica de pronunciación, frases guardadas en Mi mazo y frases que se te atoran.
 - Tus ajustes: modo limpio, dificultad, recordatorios y demás opciones.
 - Tus respuestas en estas hojas de consentimiento (qué aceptaste, cuándo y con qué versión de este aviso).
 
-**Si usas el micrófono en «Di la palabra»:**
+**Si usas el micrófono en «Di la palabra», en Hablar o en Shadowing:**
 
-- Tu voz, solo mientras dices la palabra. Wero no la graba ni la guarda: solo recibe el texto de lo que se entendió (las opciones que propone el reconocedor) y guarda ese texto y si acertaste.
-
-**Si usas una cuenta con usuario y contraseña (versiones anteriores de la app):**
-
-- Tu usuario y tu contraseña cifrada.
+- Tu voz. En «Di la palabra» y en Hablar, Wero guarda en tu teléfono la grabación de cada intento, junto con el texto de lo que se entendió (las opciones que propone el reconocedor) y si acertaste. En Shadowing tu grabación solo sirve para compararla con el original y no se guarda.
+- Wero no manda tus grabaciones a ningún servidor nuestro. Se borran con «Borrar mis datos», al borrar tu cuenta o al desinstalar la app.
 
 Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué palabra dijiste, nunca para identificarte.
 
@@ -51,7 +48,7 @@ Estas finalidades son necesarias para que la app funcione:
 - Identificarte cuando entras con Google y guardar tu avance con tu cuenta.
 - Recordar lo que ya estudiaste y programarte los repasos.
 - Aplicar tus ajustes.
-- Saber qué palabra dijiste en «Di la palabra» y compararla con la que se pidió.
+- Saber qué palabra dijiste en «Di la palabra» y compararla con la que se pidió, y guardar tus grabaciones de práctica en tu teléfono.
 - Mandarte los recordatorios que actives.
 
 Wero no usa tus datos para publicidad, perfiles, analítica ni para entrenar modelos, y no los vende.
@@ -65,7 +62,7 @@ Hay cuatro momentos, y antes de cada uno la app te lo explica y te pide que acep
 - **Descargar audio e imágenes.** Los archivos se piden a nuestro servicio de archivos (media.wero.app). Como en cualquier descarga, ese servicio ve tu dirección de internet (IP) y qué paquete pides. No le mandamos ningún dato tuyo ni de tu avance.
 - **Compartir un error.** Si tocas «Compartir», el texto del error se manda a la app que tú elijas.
 
-Los recordatorios se programan en tu teléfono; no pasan por ningún servidor.
+Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son hasta 4 al día (tú eliges de 0 a 12), dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada.
 
 ## Transferencias
 
@@ -86,7 +83,6 @@ Si crees que tus derechos no se respetaron, puedes acudir a la Secretaría Antic
 
 ## Cómo limitar el uso de tus datos
 
-- Usa la app **sin cuenta**: todo funciona igual.
 - Toca **«Ahora no»** en cualquier hoja de consentimiento: se sigue sin esa función.
 - Apaga los recordatorios o quita permisos desde Ajustes o desde los ajustes de Android.
 

@@ -1,9 +1,9 @@
 import React from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button } from '@/shared/ui';
+import { Button, Input } from '@/shared/ui';
 import type { useEfectoResultado } from '@/shared/hooks/useEfectoResultado';
-import { color, font, radius, space } from '@/theme';
+import { font, space } from '@/theme';
 
 interface Props {
   typed: string;
@@ -23,21 +23,17 @@ interface Props {
 export function ZonaEscribir({ typed, setTyped, locked, acierto, dictado, usedHint, estiloBloque, onPista, onRevisar }: Props) {
   return (
     <Animated.View style={[styles.zona, styles.typeArea, estiloBloque]}>
-      <TextInput
-        style={[
-          styles.input,
-          locked && (acierto ? styles.inputOk : styles.inputMiss),
-        ]}
+      <Input
+        style={styles.input}
+        tono={locked ? (acierto ? 'correcto' : 'incorrecto') : null}
         value={typed}
         onChangeText={setTyped}
         editable={!locked}
         placeholder={
           dictado ? 'Escribe lo que oíste' : 'Escríbelo aquí'
         }
-        placeholderTextColor={color.textFaint}
         autoCapitalize="none"
         autoCorrect={false}
-        selectionColor={color.accent}
         onSubmitEditing={onRevisar}
         returnKeyType="done"
         accessibilityLabel="Tu respuesta en inglés"
@@ -65,19 +61,7 @@ export function ZonaEscribir({ typed, setTyped, locked, acierto, dictado, usedHi
 const styles = StyleSheet.create({
   zona: { flexGrow: 0, flexShrink: 1, minHeight: 120 },
   typeArea: { gap: space.md, flexShrink: 0 },
-  input: {
-    minHeight: 58,
-    backgroundColor: color.surface,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
-    borderColor: color.border,
-    paddingHorizontal: space.lg,
-    color: color.text,
-    fontFamily: font.family.body,
-    fontSize: font.size.lg,
-  },
-  inputOk: { borderColor: color.correct },
-  inputMiss: { borderColor: color.wrong },
+  input: { minHeight: 58, fontSize: font.size.lg },
   typeActions: { flexDirection: 'row', gap: space.sm },
   grow: { flex: 1 },
 });

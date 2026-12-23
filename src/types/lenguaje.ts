@@ -21,6 +21,41 @@ export interface PhrasalVerb {
   audio_ejemplo: string;
   audio_ejemplo_lento: string;
   audio_traduccion: string;
+  /** Dos ejemplos por forma: [0] presente simple, [1] pasado simple. */
+  formas: Record<TipoForma, [PhrasalEjemplo, PhrasalEjemplo]>;
+  /** Seis, uno por tiempo, siempre en el orden de TiempoPhrasal. */
+  tiempos: PhrasalTiempo[];
+  errores: PhrasalError[];
+  /** Con qué se confunde, en una línea. */
+  se_confunde: string;
+}
+
+export interface PhrasalEjemplo {
+  en: string;
+  /** Texto en pantalla, sin audio. */
+  es: string;
+  /** aud/phrasal/{id}_{codigo}_en.mp3 */
+  audio: string;
+  /** Correcto pero casi nadie lo dice: la app puede bajarlo de prioridad. */
+  poco_comun?: boolean;
+}
+
+export type TiempoPhrasal =
+  | 'Presente continuo'
+  | 'Pasado continuo'
+  | 'Presente perfecto'
+  | 'Futuro con will'
+  | 'Futuro con going to'
+  | 'Condicional';
+
+export interface PhrasalTiempo extends PhrasalEjemplo {
+  nombre: TiempoPhrasal;
+}
+
+export interface PhrasalError {
+  mal: string;
+  bien: string;
+  porque: string;
 }
 
 export interface PhrasalGrupo {
@@ -58,7 +93,7 @@ export interface PhrasalFile {
  * propósito: cada tema tiene que responder cuatro preguntas en orden —
  * qué es, cuándo se usa, cómo se arma y en qué te vas a equivocar.
  *
- * `error_tipico` no es un adorno. Está en todos los temas porque el
+ * `errores` no es un adorno. Está en todos los temas porque el
  * error del hispanohablante es el contenido más útil que hay: nadie
  * busca "present perfect", la gente busca por qué le corrigieron.
  */
@@ -79,16 +114,14 @@ export interface GramaticaTema {
   cuando: string;
   /** Cómo se arma. Admite **negritas** con dobles asteriscos. */
   formula: string;
-  /** En v3 son 8–12 y casi ninguno trae audio todavía. */
+  /** En v3 son 8–12. */
   ejemplos: GramaticaEjemplo[];
-  /** El error único de v2. Los temas v3 traen `errores` y uno nuevo puede no tenerlo. */
-  error_tipico?: { mal: string; bien: string; por_que: string };
   /** Nota extra. Puede faltar. */
   ojo?: string | null;
   /** Comparación entre dos formas parecidas. Puede faltar. */
   contraste?: string | null;
   /* ---- v3: un tema es v3 si trae `formas`; cada campo puede faltar y la pantalla lo salta ---- */
-  usos?: { nombre: string; ejemplo: string }[];
+  usos?: { nombre: string; ejemplo: string; audio?: string }[];
   formas?: Partial<Record<TipoForma, GramaticaForma>>;
   cortas?: { pregunta: string; si: string; no: string }[];
   formacion?: { regla: string; ejemplo: string }[];
@@ -98,10 +131,11 @@ export interface GramaticaTema {
   ejercicios?: GramaticaEjercicio[];
 }
 
-/** Gramática es solo de lectura: sus ejemplos no llevan audio. */
+/** `audio` is the stored path (aud/gram/...), never derived from position. */
 export interface GramaticaEjemplo {
   en: string;
   es: string;
+  audio?: string;
 }
 
 export type TipoForma = 'afirmativa' | 'negativa' | 'interrogativa';

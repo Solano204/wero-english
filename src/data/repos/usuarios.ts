@@ -4,7 +4,7 @@ import type { PerfilGoogle, User } from '@/types';
 
 /**
  * La tabla `usuario`: cuentas locales, invitados y cuentas de Google. Solo SQL; las reglas de la cuenta
- * (validar, sal y hash, sesión) viven en services/cuenta/auth.ts.
+ * (sal y hash, sesión) viven en services/cuenta/auth.ts.
  */
 
 export interface UsuarioRow {
@@ -16,11 +16,6 @@ export interface UsuarioRow {
   email: string | null;
   nombre: string | null;
   foto: string | null;
-}
-
-export interface Credencial {
-  pass_hash: string;
-  pass_salt: string;
 }
 
 const COLUMNAS_USUARIO =
@@ -39,27 +34,6 @@ export function filaAUsuario(row: UsuarioRow): User {
   };
 }
 
-/** ¿Ya hay alguien con ese nombre de usuario (sin distinguir mayúsculas)? */
-export async function existeNombre(username: string): Promise<boolean> {
-  const db = await getDb();
-  const dupe = await db.getFirstAsync<{ id: number }>(
-    'SELECT id FROM usuario WHERE username = ? COLLATE NOCASE;',
-    [username]
-  );
-  return dupe != null;
-}
-
-/** Inserta una cuenta local (o de invitado) y devuelve su id. */
-export async function insertarUsuarioLocal(username: string, passHash: string, passSalt: string, ahora: number): Promise<number> {
-  const db = await getDb();
-  const res = await db.runAsync(
-    `INSERT INTO usuario (username, pass_hash, pass_salt, created_at, last_login, semilla)
-     VALUES (?,?,?,?,?,?);`,
-    [username, passHash, passSalt, ahora, ahora, nuevaSemilla()]
-  );
-  return res.lastInsertRowId;
-}
-
 /** Inserta una cuenta de Google y devuelve su id. */
 export async function insertarUsuarioGoogle(perfil: PerfilGoogle, passHash: string, passSalt: string, ahora: number): Promise<number> {
   const db = await getDb();
@@ -69,28 +43,6 @@ export async function insertarUsuarioGoogle(perfil: PerfilGoogle, passHash: stri
     [`google:${perfil.sub}`, passHash, passSalt, perfil.sub, perfil.email, perfil.nombre, perfil.foto, ahora, ahora, nuevaSemilla()]
   );
   return res.lastInsertRowId;
-}
-
-/** El usuario y su credencial, por nombre o correo (sin distinguir mayúsculas). */
-export async function usuarioConCredencial(username: string): Promise<(UsuarioRow & Credencial) | null> {
-  const db = await getDb();
-  return db.getFirstAsync<UsuarioRow & Credencial>(
-    `SELECT ${COLUMNAS_USUARIO}, pass_hash, pass_salt FROM usuario WHERE (username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE);`,
-    [username, username]
-  );
-}
-
-export async function credencialDe(usuarioId: number): Promise<Credencial | null> {
-  const db = await getDb();
-  return db.getFirstAsync<Credencial>('SELECT pass_hash, pass_salt FROM usuario WHERE id = ?;', [usuarioId]);
-}
-
-export async function guardarCredencial(usuarioId: number, passHash: string, passSalt: string): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    'UPDATE usuario SET pass_hash = ?, pass_salt = ? WHERE id = ?;',
-    [passHash, passSalt, usuarioId]
-  );
 }
 
 export async function marcarEntrada(usuarioId: number, ahora: number): Promise<void> {
@@ -110,16 +62,6 @@ export async function nombresDeUsuario(): Promise<string[]> {
     'SELECT username FROM usuario ORDER BY last_login DESC;'
   );
   return rows.map((r) => r.username);
-}
-
-/** El invitado (sin Google) que entró más recientemente, si hay alguno. */
-export async function invitadoMasReciente(): Promise<UsuarioRow | null> {
-  const db = await getDb();
-  return db.getFirstAsync<UsuarioRow>(
-    `SELECT ${COLUMNAS_USUARIO} FROM usuario
-     WHERE substr(username, 1, 9) = 'invitado_' AND google_sub IS NULL
-     ORDER BY last_login DESC LIMIT 1;`
-  );
 }
 
 /** El usuario local con credenciales (sin Google ni invitado_) más reciente en este teléfono. */

@@ -6,7 +6,8 @@ import { borrarUsuario, renovarSemilla } from '@/data/repos/usuarios';
 import { olvidarSemilla } from '@/data/semilla/semillaAleatoria';
 import * as downloads from '@/services/descargas';
 import * as consentimiento from './consentimiento';
-import { continuarSinCuenta, signOut } from './auth';
+import { signOut } from './auth';
+import { borrarGrabaciones } from '@/services/audio/grabaciones';
 import type { User } from '@/types';
 
 /**
@@ -29,6 +30,7 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
     await downloads.deletePackMedia(usuarioId, packId);
   }
   await vaciarTablasDelUsuario(usuarioId);
+  borrarGrabaciones(usuarioId);
   await AsyncStorage.multiRemove([
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).
@@ -56,20 +58,10 @@ export async function borrarCuenta(usuarioId: number): Promise<void> {
 }
 
 /**
- * Todo el avance, conservando la sesión. Con Google o con usuario y contraseña, es el mismo
- * usuario con el avance en ceros. Sin cuenta, el perfil local completo se borra y se crea uno
- * nuevo (devuelve ese usuario nuevo).
+ * Todo el avance, conservando la sesión: el mismo usuario (siempre con Google, ver domain/sesion.ts) con el avance en
+ * ceros.
  */
 export async function borrarMisDatos(usuario: User): Promise<User> {
-  const sinCuenta = usuario.google_sub === null && usuario.username.startsWith('invitado_');
-  if (sinCuenta) {
-    await vaciarUsuario(usuario.id);
-    await borrarUsuario(usuario.id);
-    olvidarSemilla(usuario.id);
-    const nuevo = await continuarSinCuenta({ nuevo: true });
-    await empezarLimpio(nuevo.id);
-    return nuevo;
-  }
   await vaciarUsuario(usuario.id);
   // Semilla nueva: empieza como usuario nuevo, con otro orden de frases nuevas.
   await renovarSemilla(usuario.id);

@@ -158,7 +158,6 @@ const NOMBRE: Record<string, string> = {
   dulces: 'Dulces',
   colmena: 'Colmena',
   pares: 'Pares',
-  judge: '¿Lo digo o no?',
   cazala: 'Cázala',
   pares_minimos: 'Di la palabra',
 };
@@ -167,8 +166,8 @@ const styles = StyleSheet.create({
   headWrap: { marginBottom: space.lg },
   head: { alignItems: 'center', gap: space.xs },
   marcador: {
-    fontSize: 68,
-    letterSpacing: 68 * -0.015,
+    fontSize: font.size.marcador,
+    letterSpacing: font.size.marcador * -0.015,
     lineHeight: 74,
     fontFamily: font.family.display,
     color: color.text,

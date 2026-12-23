@@ -6,7 +6,7 @@ import Animated, {
   withDelay,
   withTiming } from 'react-native-reanimated';
 import { useDesfaseVentana } from '@/shared/ui/fx/useDesfaseVentana';
-import { color, motionEasing, motionEfecto } from '@/theme';
+import { color, motionEasing, motionEfecto, radius } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const N = 12;
@@ -114,5 +114,5 @@ const styles = StyleSheet.create({
   // 1x1 y no 0x0: en Android una vista sin area puede no dibujar sus
   // hijos absolutos, y un pixel no se ve.
   origen: { position: 'absolute', width: 1, height: 1 },
-  cubo: { position: 'absolute', borderRadius: 2 },
+  cubo: { position: 'absolute', borderRadius: radius.mota },
 });

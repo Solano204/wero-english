@@ -134,7 +134,7 @@ export function GramaticaTemaScreen() {
 
       {conDatos(tema.ejercicios) ? (
         <Bloque titulo="Practica" retraso={paso()}>
-          <ListaEjercicios ejercicios={tema.ejercicios} />
+          <ListaEjercicios temaId={tema.id} ejercicios={tema.ejercicios} />
         </Bloque>
       ) : null}
 

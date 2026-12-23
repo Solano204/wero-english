@@ -38,6 +38,8 @@ const MAP_EN_SCROLL = {
   'src/features/ajustes/screens/DownloadsScreen.tsx': [1, 'packs descargables (≤ 20)'],
   'src/features/ajustes/screens/PerfilScreen.tsx': [1, 'las respuestas del perfil (2)'],
   'src/features/ajustes/screens/SettingsScreen.tsx': [1, 'las respuestas del perfil (2)'],
+  // Medido, no supuesto: el máximo de píldoras sobre las 3,762 frases de catalogo.json el 22 dic 2026 es 5 (la 2466).
+  'src/features/detalle/screens/DetailScreen.tsx': [1, 'variantes de traducción de una frase (≤ 5, medido sobre las 3,762 del catálogo el 22 dic 2026)'],
   'src/features/ajustes/screens/ProbarVozScreen.tsx': [3, 'solo __DEV__: pruebas de voz'],
   'src/features/ajustes/screens/SfxSamplerScreen.tsx': [2, 'solo __DEV__: 4 paquetes y sus efectos'],
   'src/features/cuenta/screens/BorrarScreen.tsx': [1, 'lo que se borra (≤ 6 renglones)'],
@@ -74,6 +76,9 @@ const ARRANQUE = [
 const LARGOS = {
   'src/features/cuenta/legal/textos.ts': 'generado por scripts/legal.mjs desde docs/legal/',
   'src/features/juegos/dulces/components/TableroDulces.tsx': 'el tablero fuera del React Compiler con sus memos a mano (433)',
+  // Un archivo de migraciones crece de forma acumulativa: cada versión agrega una al final y ninguna se va (no se
+  // edita una migración publicada). Su número de líneas no mide su complejidad, así que el tope no aplica.
+  'src/data/esquema.ts': 'migraciones: crece con cada versión y nunca se recorta; el conteo de líneas no mide su complejidad',
 };
 const MAX_LINEAS = 400;
 

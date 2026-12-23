@@ -264,10 +264,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     borderRadius: radius.sm,
     borderWidth: 1,
-    borderColor: color.border,
+    borderColor: color.bordeVidrio,
     borderBottomWidth: depth.md,
     borderBottomColor: color.borderStrong,
-    backgroundColor: color.surface,
+    backgroundColor: color.cardVidrio,
     ...shadow.soft,
   },
   fichaPuesta: {

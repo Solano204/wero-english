@@ -16,7 +16,7 @@ export const TIPOS_CONSENTIMIENTO: TipoConsentimiento[] = ['google', 'microfono'
 
 export interface Consentimiento {
   tipo: TipoConsentimiento;
-  /** true: «Aceptar y continuar»; false: «Ahora no». */
+  /** true: el botón principal; false: «Ahora no». */
   aceptado: boolean;
   version: number;
   /** ISO 8601. */

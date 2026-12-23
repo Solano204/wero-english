@@ -2,24 +2,23 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Presionable } from '@/shared/ui';
 import { METAS_ONBOARDING } from '@/features/cuenta/hooks/usePrimerosPasos';
-import { color, font, layout, radius, shadow, space } from '@/theme';
+import { color, font, radius, shadow, space } from '@/theme';
 
 interface Props {
   metaDiaria: number;
   onElegir: (valor: number) => void;
   onSiguiente: () => void;
-  onSaltar: () => void;
 }
 
 /**
- * Paso de meta diaria en Onboarding (mockup 87): 5 / 15 (Recomendado) / 30 frases por sesión,
- * antes del resumen final.
+ * Paso de meta diaria en Onboarding (mockup 87): 5 / 15 (Recomendado) / 30 frases al día, antes del resumen final.
+ * Para saltar está el «Saltar» del encabezado, el mismo de todos los pasos.
  */
-export function PasoMeta({ metaDiaria, onElegir, onSiguiente, onSaltar }: Props) {
+export function PasoMeta({ metaDiaria, onElegir, onSiguiente }: Props) {
   return (
     <View style={styles.paso}>
       <Text style={styles.titulo} accessibilityRole="header">
-        ¿Cuántas frases quieres por sesión?
+        ¿Cuántas frases quieres al día?
       </Text>
       <View style={styles.opciones} accessibilityRole="radiogroup">
         {METAS_ONBOARDING.map((op) => {
@@ -44,14 +43,6 @@ export function PasoMeta({ metaDiaria, onElegir, onSiguiente, onSaltar }: Props)
       </View>
       <View style={styles.pie}>
         <Button label="Siguiente" onPress={onSiguiente} full size="lg" />
-        <Presionable
-          onPress={onSaltar}
-          accessibilityRole="button"
-          accessibilityLabel="Saltar la configuración"
-          style={styles.saltar}
-        >
-          <Text style={styles.saltarTexto}>Saltar la configuración</Text>
-        </Presionable>
       </View>
     </View>
   );
@@ -89,6 +80,4 @@ const styles = StyleSheet.create({
   etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
   etiquetaOn: { color: color.accent },
   pie: { gap: space.sm, marginTop: space.md },
-  saltar: { minHeight: layout.tapMin, alignItems: 'center', justifyContent: 'center' },
-  saltarTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.accent },
 });

@@ -21,7 +21,6 @@ const NOMBRE_JUEGO: Record<JuegoProgreso, string> = {
   pares: MODOS.pares.titulo,
   caida: MODOS.caida.titulo,
   cazala: MODOS.cazala.titulo,
-  dulces: 'Dulces',
   pares_minimos: MODOS.pares_minimos.titulo,
 };
 
@@ -30,7 +29,6 @@ const ICONO_JUEGO: Record<JuegoProgreso, IconName> = {
   pares: ICONO_MODO.pares,
   caida: ICONO_MODO.caida,
   cazala: ICONO_MODO.cazala,
-  dulces: 'game',
   pares_minimos: ICONO_MODO.pares_minimos,
 };
 

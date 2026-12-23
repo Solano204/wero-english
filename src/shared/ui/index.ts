@@ -21,6 +21,7 @@ export { Icon, ICON_NAMES, ICON_SIZE, type IconName, type IconSize } from './Ico
 export { Presionable, usePresion } from './Presionable';
 export { Skeleton, SkeletonLista } from './Skeleton';
 export { Carga, ErrorCarga } from './Carga';
+export { Girando } from './Girando';
 export { EncabezadoComprimido, ALTO_ENCABEZADO } from './EncabezadoComprimido';
 export { AudioButton, hayAudio } from './AudioButton';
 export { OptionButton, type OptionState } from './OptionButton';

@@ -1,14 +1,15 @@
-import React, { useRef, useState, useLayoutEffect } from 'react';
+import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { EmptyState, Header, IconButton, Screen } from '@/shared/ui';
 import { IndiceFonemas } from '@/features/sonidos/components/IndiceFonemas';
-import { PaginaFonema } from '@/features/sonidos/components/PaginaFonema';
+import { EsqueletoFonema, PaginaFonema } from '@/features/sonidos/components/PaginaFonema';
 import { ViajeSimbolo } from '@/features/sonidos/components/ViajeSimbolo';
 import { sinBarras } from '@/domain/vocales';
 import { color, font, layout, space } from '@/theme';
 import type { Fonema } from '@/types';
 import { usePronunciacion } from '@/features/sonidos/hooks/usePronunciacion';
+import { useTemporizador } from '@/shared/hooks/useTemporizador';
 
 interface PagerProps {
   fonemas: Fonema[];
@@ -22,6 +23,9 @@ interface PagerProps {
  * Las páginas de fonemas, una junto a otra: se pasa deslizando a los lados. Solo se montan la página actual y sus
  * vecinas; las demás son un hueco del mismo ancho. El índice se actualiza al cruzar la mitad, así la vecina que
  * viene ya está montada cuando se llega a ella.
+ *
+ * Al abrir se monta por etapas, un cuadro cada una: primero el esqueleto, luego la página actual y al final las
+ * vecinas. Montar las tres de golpe bloqueaba el hilo de JS y la pantalla se quedaba en blanco mientras tanto.
  */
 function Pager({ fonemas, pagina, ancho, onCambia, renderPagina }: PagerProps) {
   // Solo el lugar inicial: si `contentOffset` siguiera a la página, pelearía con el dedo.
@@ -31,6 +35,11 @@ function Pager({ fonemas, pagina, ancho, onCambia, renderPagina }: PagerProps) {
     actual.current = pagina;
   }, [pagina]);
   const [alto, setAlto] = useState(0);
+  const [etapa, setEtapa] = useState(0);
+  const tiempo = useTemporizador();
+  useEffect(() => {
+    if (alto > 0 && etapa < 2) tiempo.cuadro(() => setEtapa((e) => e + 1));
+  }, [alto, etapa, tiempo]);
 
   return (
     <View style={styles.flex} onLayout={(e) => setAlto(e.nativeEvent.layout.height)}>
@@ -47,7 +56,11 @@ function Pager({ fonemas, pagina, ancho, onCambia, renderPagina }: PagerProps) {
       >
         {fonemas.map((f, i) => (
           <View key={f.id} style={{ width: ancho, height: alto }}>
-            {alto > 0 && Math.abs(i - pagina) <= 1 ? renderPagina(f, i) : null}
+            {alto > 0 && Math.abs(i - pagina) <= Math.min(etapa - 1, 1) ? (
+              renderPagina(f, i)
+            ) : i === pagina ? (
+              <EsqueletoFonema />
+            ) : null}
           </View>
         ))}
       </ScrollView>

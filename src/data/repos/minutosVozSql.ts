@@ -1,0 +1,50 @@
+/**
+ * Los minutos de la voz como SQL puro, sin nada de Expo, para que la misma consulta que corre en el teléfono se pruebe
+ * en Node contra SQLite (scripts/check-minutos.mjs). Lo ejecuta repos/minutosVoz.ts.
+ */
+import type { PlanVoz, SaldoVoz } from '@/domain/minutosVoz';
+
+export const SQL_LEER_MINUTOS =
+  'SELECT plan, usados_seg, disponibles_seg, reinicio_en FROM minutos_voz WHERE usuario_id = ?;';
+
+/** El saldo completo (del Worker o el del reinicio del mes) reemplaza al que hubiera. */
+export const SQL_GUARDAR_MINUTOS = `INSERT INTO minutos_voz (usuario_id, plan, usados_seg, disponibles_seg, reinicio_en, actualizado_en)
+  VALUES (?, ?, ?, ?, ?, ?)
+  ON CONFLICT (usuario_id) DO UPDATE SET
+    plan = excluded.plan, usados_seg = excluded.usados_seg, disponibles_seg = excluded.disponibles_seg,
+    reinicio_en = excluded.reinicio_en, actualizado_en = excluded.actualizado_en;`;
+
+/** Descuenta lo hablado sin pasar de lo disponible (SQLite evalúa cada SET con los valores de antes). */
+export const SQL_DESCONTAR_MINUTOS = `UPDATE minutos_voz
+  SET usados_seg = usados_seg + MIN(?, disponibles_seg),
+      disponibles_seg = MAX(0, disponibles_seg - ?),
+      actualizado_en = ?
+  WHERE usuario_id = ?;`;
+
+export interface FilaMinutos {
+  plan: string;
+  usados_seg: number;
+  disponibles_seg: number;
+  reinicio_en: number | null;
+}
+
+export const saldoDeFila = (f: FilaMinutos): SaldoVoz => ({
+  plan: (f.plan === 'suscrito' ? 'suscrito' : 'prueba') as PlanVoz,
+  usadosSeg: f.usados_seg,
+  disponiblesSeg: f.disponibles_seg,
+  reinicioEn: f.reinicio_en,
+});
+
+export const paramsGuardarMinutos = (usuarioId: number, s: SaldoVoz, ahora: number): (string | number | null)[] => [
+  usuarioId,
+  s.plan,
+  Math.max(0, Math.round(s.usadosSeg)),
+  Math.max(0, Math.round(s.disponiblesSeg)),
+  s.reinicioEn,
+  ahora,
+];
+
+export const paramsDescontar = (usuarioId: number, segundos: number, ahora: number): number[] => {
+  const seg = Math.max(0, Math.ceil(segundos));
+  return [seg, seg, ahora, usuarioId];
+};

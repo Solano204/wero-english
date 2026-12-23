@@ -16,14 +16,13 @@ import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
-import { blur, color, motionDuration, radius } from '@/theme';
+import { FONDO_TARJETA_IMAGEN, blur, color, motionDuration, radius } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
-const RAZON = 16 / 9;
-/** Cuánto puede alejarse una imagen de 16:9 (en proporción) para seguir llenando el marco sin recortarla de más. */
+/** Las ilustraciones son cuadradas: sin medidas fijas, el marco también. */
+const RAZON = 1;
+/** Cuánto puede alejarse la imagen (en proporción) de la del marco para seguir llenándolo sin recortarla de más. */
 const TOLERANCIA_RAZON = 0.02;
-/** Desenfoque del fondo con que se rellena el marco cuando la imagen no es 16:9. */
-const BLUR_FONDO = 30;
 const FADE_MS = motionDuration.base;
 const REVELA_MS = 320;
 /** Al entrar en Detalle, la imagen se aleja un poco: de 1.06 a 1. */
@@ -41,7 +40,7 @@ interface Props {
   mundo?: string;
   /** Ancho fijo (p. ej. el de la carta del mazo o el tope de alto de Estudio, ya convertido a ancho). */
   ancho?: number;
-  /** Alto fijo. Solo tiene efecto junto con `ancho`; sin él, se estira al contenedor con 16:9. */
+  /** Alto fijo. Solo tiene efecto junto con `ancho`; sin él, se estira al contenedor y queda cuadrado. */
   alto?: number;
   /** Antes de responder, en los ejercicios donde la imagen regala el significado (Estudio). */
   desenfocada?: boolean;
@@ -59,7 +58,7 @@ interface Props {
  *
  * Sin archivo: fondo sobrio (degradado + patrón diagonal al 4 %) y un ícono chico, nunca
  * iniciales. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
- * `surfaceAlt` que el fondo del marco, así que no hay salto de color) y luego un fundido
+ * `surfaceAlt` que el fondo del marco, así que no hay salto de color) y luego un fundido sobre el beige del arte
  * de 220 ms; si falla, el estado vacío. `desenfocada` la muestra con blur fuerte
  * y la imagen a mitad de opacidad; al quitarse, sube a opacidad completa en 320 ms.
  * `scrollY`/`zoomEntrada` son solo de Detalle. Con reducir movimiento no hay fundido,
@@ -80,9 +79,10 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
   const conImagen = Boolean(source) && !fallo && hay;
   const medidas = typeof source === 'number' ? Asset.fromModule(source) : null;
   const razon = razonCargada ?? (medidas?.width && medidas.height ? medidas.width / medidas.height : null);
-  // Una imagen 16:9 llena el marco (si hay que recortar, desde arriba: nunca se cortan cabezas). Cualquier otra
-  // proporción se muestra completa sobre su propio fondo desenfocado.
-  const llena = razon === null || Math.abs(razon - RAZON) / RAZON <= TOLERANCIA_RAZON;
+  // Si la imagen tiene la proporción del marco, lo llena (si hay que recortar, desde arriba: nunca se cortan
+  // cabezas). Si no, se muestra completa sobre `FONDO_TARJETA_IMAGEN`, el mismo beige liso del arte: no se ve la costura.
+  const razonMarco = ancho && alto ? ancho / alto : RAZON;
+  const llena = razon === null || Math.abs(razon - razonMarco) / razonMarco <= TOLERANCIA_RAZON;
 
   // Cambió la frase (o su imagen): se olvida el fallo/carga anterior en el mismo render (sin un cuadro con el
   // estado viejo) y la opacidad vuelve a cero para fundir otra vez.
@@ -133,19 +133,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
         // createAnimatedComponent lleva onLoad/onError al hilo de UI y revienta con
         // "Tried to synchronously call a Remote Function".
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, imagenAnim]}>
-          {llena ? null : (
-            <>
-              <Image
-                source={source ?? undefined}
-                contentFit="cover"
-                blurRadius={BLUR_FONDO}
-                cachePolicy={CACHE_IMAGEN}
-                recyclingKey={`${path}:fondo`}
-                style={StyleSheet.absoluteFill}
-              />
-              <View style={styles.velo} />
-            </>
-          )}
+          <View style={styles.fondoImagen} />
           <Image
             source={source ?? undefined}
             contentFit={llena ? 'cover' : 'contain'}
@@ -204,7 +192,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: color.surfaceAlt,
   },
-  velo: { ...StyleSheet.absoluteFill, backgroundColor: color.veloPortada },
+  fondoImagen: { ...StyleSheet.absoluteFill, backgroundColor: FONDO_TARJETA_IMAGEN },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   puntoWrap: { position: 'absolute', left: 10, bottom: 10 },
 });

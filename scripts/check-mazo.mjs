@@ -5,7 +5,7 @@
  *
  *  - cuándo un deslizamiento cuenta como «Siguiente» o «Guardar» (distancia, velocidad, eje, lo que no cuenta);
  *  - el giro, la resistencia y cómo se asoman las cartas de atrás;
- *  - el tamaño de la frase y la densidad de la carta contra las 1,524 frases reales (que toda quepa en un teléfono
+ *  - el tamaño de la frase y la densidad de la carta contra todas las frases reales (que toda quepa en un teléfono
  *    de 640 dp de alto y a cuántas les sobra lugar para la imagen);
  *  - lo que se puede revisar sin teléfono de la pantalla y de las cartas.
  *
@@ -141,8 +141,7 @@ prueba('la frase: lg hasta 40 caracteres, md hasta 80 y h3 el resto; en la densi
   assert.ok(cuenta.lg / entradas.length > 0.7, 'la mayoría va en el tamaño grande');
 });
 
-prueba('las 1,524 frases con el marco de imagen obligatorio (16:9): a 640 dp todas necesitan scroll, a ~800 dp ninguna', () => {
-  assert.equal(entradas.length, 1524);
+prueba('todas las frases con el marco de imagen obligatorio (16:9): a 640 dp todas necesitan scroll, a ~800 dp ninguna', () => {
   const ANCHO = 294;
   const casos = [
     { alto: 380, etiqueta: '640 dp (chico)' },

@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { color, motionDuration, motionEasing, space } from '@/theme';
+import { color, motionDuration, motionEasing, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const LADO = 10;
@@ -44,5 +44,5 @@ export function FichasJugadas({ total, restantes }: Props) {
 
 const styles = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1, flexWrap: 'wrap' },
-  ficha: { width: LADO, height: LADO, borderRadius: 3, backgroundColor: color.textMuted },
+  ficha: { width: LADO, height: LADO, borderRadius: radius.pill, backgroundColor: color.textMuted },
 });

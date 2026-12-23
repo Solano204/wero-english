@@ -16,7 +16,8 @@ npm run verificar
 ```
 
 Corre typecheck, lint, todos los `check:*` (incluido `check:perf`), la verificación de dominio y la auditoría de
-diseño. Tiene que terminar en «verde». No se arma un build con algo en rojo.
+diseño. Tiene que terminar en «verde». No se arma un build con algo en rojo. Si un check truena solo porque
+el proyecto creció, se arregla según [CHECKS.md](CHECKS.md), no cambiando el número.
 
 ## 2. Medios
 

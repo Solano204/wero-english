@@ -5,7 +5,7 @@
 export const PHRASAL_VERBOS: number = 207;
 
 /** Cuántas entradas trae el catálogo (assets/data/catalogo.db). */
-export const ENTRADAS_CATALOGO: number = 1524;
+export const ENTRADAS_CATALOGO: number = 3751;
 
 /** La huella del catálogo: si la base guardó otra, Boot vuelve a sembrar desde catalogo.db. */
-export const HUELLA_CATALOGO: string = "9:1524:43506";
+export const HUELLA_CATALOGO: string = "9:3751:110342";

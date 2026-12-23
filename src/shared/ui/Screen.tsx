@@ -4,8 +4,9 @@ import Animated, { useAnimatedScrollHandler, type AnimatedRef, type SharedValue 
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { LinearGradient } from 'expo-linear-gradient';
+import { BlurView } from 'expo-blur';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
-import { FONDO, aparecer, color, desaparecer, layout, resplandorSol, space } from '@/theme';
+import { FONDO, aparecer, blur, color, desaparecer, layout, radius, resplandorSol, space } from '@/theme';
 import { conFinalAsync } from '@/shared/utils/conFinal';
 
 interface Props {
@@ -143,6 +144,9 @@ export function Screen({
     : altoPestanas > 0
       ? altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.xl
       : space.xxxl;
+  // Dentro de las pestañas el hueco va al final y ninguna pantalla lo puede pisar con su `style` (Phrasal lo ponía en 0
+  // y su lista acababa debajo de la barra). Fuera de las pestañas, un juego sí puede quitarlo (`paddingBottom: 0`).
+  const reservaPestanas = altoPestanas > 0 && !footer ? { paddingBottom: huecoAbajo } : null;
 
   return (
     <SafeAreaView
@@ -185,7 +189,7 @@ export function Screen({
             refScroll={scrollRef}
             soltar={soltarScroll}
             style={styles.flex}
-            contentContainerStyle={[inner, { paddingBottom: huecoAbajo }, style]}
+            contentContainerStyle={[inner, { paddingBottom: huecoAbajo }, style, reservaPestanas]}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
             refreshControl={refreshControl}
@@ -195,7 +199,7 @@ export function Screen({
         ) : (
           <ScrollView
             style={styles.flex}
-            contentContainerStyle={[inner, { paddingBottom: huecoAbajo }, style]}
+            contentContainerStyle={[inner, { paddingBottom: huecoAbajo }, style, reservaPestanas]}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
             refreshControl={refreshControl}
@@ -210,12 +214,12 @@ export function Screen({
           key={transicionCarga}
           entering={transicionCarga === 'contenido' ? aparecer() : undefined}
           exiting={transicionCarga === 'esqueleto' ? desaparecer() : undefined}
-          style={[styles.flex, inner, { paddingBottom: huecoAbajo }, style]}
+          style={[styles.flex, inner, { paddingBottom: huecoAbajo }, style, reservaPestanas]}
         >
           {children}
         </Animated.View>
       ) : (
-        <View style={[styles.flex, inner, { paddingBottom: huecoAbajo }, style]}>
+        <View style={[styles.flex, inner, { paddingBottom: huecoAbajo }, style, reservaPestanas]}>
           {children}
         </View>
       )}
@@ -230,10 +234,15 @@ export function Screen({
             styles.footer,
             altoPestanas > 0
               ? { paddingBottom: altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.md }
-              : null,
+              : edges.includes('bottom')
+                ? // El vidrio baja hasta la orilla: sin esto el área segura quedaba como una franja de otro tono.
+                  { marginBottom: -insetAbajo, paddingBottom: space.lg + insetAbajo }
+                : null,
           ]}
           onLayout={flotante !== undefined ? (e) => setInicioFooter(e.nativeEvent.layout.y) : undefined}
         >
+          <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
+          <View style={[StyleSheet.absoluteFill, styles.veloFooter]} />
           {footer}
         </View>
       ) : null}
@@ -257,7 +266,7 @@ const styles = StyleSheet.create({
     left: -90,
     width: 360,
     height: 360,
-    borderRadius: 180,
+    borderRadius: radius.pill,
   },
   flex: { flex: 1 },
   encabezado: { position: 'absolute', top: 0, left: 0, right: 0 },
@@ -267,7 +276,8 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.border,
-    backgroundColor: color.surface,
+    borderTopColor: color.bordeVidrio,
+    overflow: 'hidden',
   },
+  veloFooter: { backgroundColor: color.veloBarra },
 });

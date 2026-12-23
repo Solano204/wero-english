@@ -1,8 +1,21 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { loadContent } from '@/data/contenido';
+import { ENTRADAS_CATALOGO } from '@/data/resumenContenido';
+import { miles } from '@/domain/texto';
 import { Button } from '@/shared/ui';
 import { aparecer, color, font, radius, space } from '@/theme';
+
+function pieMundos(): string {
+  const mundos = loadContent()
+    .packs.mundos.filter((m) => !m.es_modo_aparte)
+    .sort((a, b) => a.orden - b.orden);
+  const primero = mundos[0];
+  const ultimo = mundos[mundos.length - 1];
+  if (!primero || !ultimo) return '';
+  return `${mundos.length} mundos, de ${primero.nombre} a ${ultimo.nombre}.`;
+}
 
 /**
  * Las tres pantallas de bienvenida.
@@ -20,8 +33,10 @@ export const PRESENTACION: {
   {
     titulo: 'Inglés del que de verdad se oye',
     cuerpo:
-      'Nada de "the cat is on the table". Aquí está lo que dicen en los streams, en el trabajo y en la calle: 1,524 frases con audio, imagen y su pronunciación.',
-    pie: 'Ocho mundos, de Día a día a Calle y jerga.',
+      `Nada de "the cat is on the table". Aquí está lo que dicen en los streams, en el trabajo y en la calle: ${miles(ENTRADAS_CATALOGO)} frases con audio, imagen y su pronunciación.`,
+    get pie() {
+      return pieMundos();
+    },
     tinte: color.world.calle,
   },
   {
@@ -101,7 +116,7 @@ const styles = StyleSheet.create({
   punto: {
     width: 8,
     height: 8,
-    borderRadius: 4,
+    borderRadius: radius.pill,
     backgroundColor: color.border,
   },
   puntoOn: { backgroundColor: color.primario, width: 22 },
