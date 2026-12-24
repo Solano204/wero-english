@@ -79,6 +79,7 @@
     "check:perf": "node scripts/check-perf.mjs",
     "check:worklets": "node scripts/check-worklets.mjs",
     "check:arbol-por-tag": "node scripts/check-arbol-por-tag.mjs",
+    "check:aventura": "node scripts/check-aventura.mjs",
     "check:medio-vivo": "node scripts/check-medio-vivo.mjs",
     "check:phrasal-usos": "node scripts/check-phrasal-usos.mjs",
     "presupuesto": "node scripts/presupuesto.mjs",
