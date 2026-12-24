@@ -12,6 +12,7 @@ import { ZonaEscribir } from './ZonaEscribir';
 import { RiskBadge } from '@/shared/ui';
 import { answerMode, imagenRevelaSignificado, instructionFor, promptFor } from '@/domain/exercise';
 import { isCloseEnough } from '@/domain/texto';
+import { useMarcoQueCabe } from '@/features/estudio/hooks/useMarcoQueCabe';
 import { color, font, layout, motionDuration, space, aparecer, desaparecer, tarjetaEntra, tarjetaSale, type WorldId } from '@/theme';
 import type { RellenoHueco } from './FraseHueco';
 import * as audio from '@/services/audio';
@@ -75,7 +76,9 @@ export function StudyCardView({
   // Cuadrado como el arte (1024x1024), sin pasar del 22 % de la pantalla: un marco 16:9
   // dejaba franjas a los lados de la imagen.
   const anchoContenido = ventana.width - layout.screenPad * 2;
-  const altoImagen = Math.min(anchoContenido, ventana.height * TOPE_ALTO_IMAGEN);
+  const altoBase = Math.min(anchoContenido, ventana.height * TOPE_ALTO_IMAGEN);
+  const huecos = (compacto ? space.sm : space.md) * 2 + (compacto ? space.xs : space.lg);
+  const { alto: altoImagen, anotar } = useMarcoQueCabe(altoBase, huecos, answerMode(card.kind) === 'choice');
   const anchoImagen = altoImagen;
   const [typed, setTyped] = useState('');
   // Bloquea el paso mientras suena el audio. En Escuchar y Dictado el
@@ -217,15 +220,22 @@ export function StudyCardView({
       entering={reducido ? tarjetaAparece : tarjetaEntraAnim}
       exiting={reducido ? tarjetaSeVa : tarjetaSaleAnim}
       style={[styles.wrap, compacto && styles.wrapCompacto]}
+      onLayout={(e) => anotar('tarjeta', e.nativeEvent.layout.height)}
     >
+      <View style={styles.topMedida} onLayout={(e) => anotar('instruccion', e.nativeEvent.layout.height)}>
       <View style={styles.top}>
         <Text style={styles.instruction} accessibilityRole="header">
           {instructionFor(card.kind)}
         </Text>
         <RiskBadge vulgaridad={card.entry.vulgaridad} />
       </View>
+      </View>
 
       <View style={[styles.stage, compacto && styles.stageCompacto]}>
+        <View
+          style={styles.bloqueFrase}
+          onLayout={(e) => anotar('frase', e.nativeEvent.layout.height)}
+        >
         <MarcoImagen
           path={card.entry.imagen}
           tinte={color.world[card.entry.mundo as WorldId]}
@@ -251,6 +261,7 @@ export function StudyCardView({
             <BloqueVoz entry={card.entry} variante="frase" compacto={compacto} />
           </View>
         )}
+        </View>
       </View>
 
       {modo === 'tiles' ? (
@@ -283,6 +294,7 @@ export function StudyCardView({
         <ScrollView
           style={styles.zona}
           contentContainerStyle={[styles.options, compacto && styles.optionsCompacto]}
+          onContentSizeChange={(_ancho, alto) => anotar('opciones', alto)}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
@@ -339,6 +351,8 @@ const styles = StyleSheet.create({
     zIndex: 1,
     gap: space.sm,
   },
+  // Only measures the instruction row; it keeps the row above the phrase, as `top` did on its own.
+  topMedida: { flexShrink: 0, zIndex: 1 },
   // `flexShrink`: con una frase vulgar la insignia comparte la fila y la instrucción empujaba fuera a la insignia.
   instruction: {
     flexShrink: 1,
@@ -357,6 +371,8 @@ const styles = StyleSheet.create({
     paddingTop: space.lg,
   },
   stageCompacto: { paddingTop: space.xs },
+  // The image and the phrase together, at their natural height: this is what gets measured.
+  bloqueFrase: { alignSelf: 'stretch', alignItems: 'center' },
   marco: { marginBottom: space.md },
   // Lo que se toca: no crece, y si no cabe es lo único que se acorta (y scrollea).
   zona: { flexGrow: 0, flexShrink: 1, minHeight: 120 },
