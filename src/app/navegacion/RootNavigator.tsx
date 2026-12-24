@@ -29,7 +29,7 @@ export function RootNavigator() {
   useEffect(() => {
     return notifications.onNotificationTap((abreEn) => {
       const target = NOTIF_TARGETS[abreEn] ?? 'Main';
-      if (target === 'Errors' || target === 'Lecturas') {
+      if (target === 'Errors') {
         navigate('Main', { screen: 'Practice', params: { screen: target } });
         return;
       }
@@ -121,7 +121,6 @@ export function RootNavigator() {
       <Stack.Screen name="Logros" getComponent={() => require('@/features/progreso/screens/LogrosScreen').LogrosScreen} />
       <Stack.Screen name="Borrar" getComponent={() => require('@/features/cuenta/screens/BorrarScreen').BorrarScreen} />
       <Stack.Screen name="Azar" getComponent={() => require('@/features/frases-sueltas/screens/AzarScreen').AzarScreen} />
-      <Stack.Screen name="Lectura" getComponent={() => require('@/features/lecturas/screens/LecturaScreen').LecturaScreen} />
       <Stack.Screen name="Diagnostics" getComponent={() => require('@/features/ajustes/screens/DiagnosticsScreen').DiagnosticsScreen} />
       {/* Oculta, pero NO solo en __DEV__: los testers corren release y es ahí donde hay que medir el audio. */}
       <Stack.Screen

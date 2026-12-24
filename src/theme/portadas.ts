@@ -40,7 +40,6 @@ export const PORTADA_JUEGO: Record<string, string> = {
   errores: 'img/juegos/errores.webp',
   atoran: 'img/juegos/atoran.webp',
   mazo: 'img/juegos/mazo.webp',
-  lecturas: 'img/juegos/lecturas.webp',
   phrasal: 'img/juegos/phrasal.webp',
   azar: 'img/juegos/azar.webp',
 };

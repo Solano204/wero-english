@@ -92,7 +92,7 @@ export function condicionCumple(
   if (racha) return data.racha >= Number(racha[1]);
 
   // Los módulos v1.1 y v1.2 aún no existen: sus plantillas no aplican.
-  if (cond.includes('modulo_') || cond.includes('lectura_')) return false;
+  if (cond.includes('modulo_')) return false;
 
   return false;
 }

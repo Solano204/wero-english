@@ -130,11 +130,6 @@
   "grupo": "Portadas de juego"
  },
  {
-  "n": 27,
-  "archivo": "img/juegos/lecturas.webp",
-  "grupo": "Portadas de juego"
- },
- {
   "n": 28,
   "archivo": "img/juegos/pares.webp",
   "grupo": "Portadas de juego"
@@ -302,21 +297,6 @@
  {
   "n": 61,
   "archivo": "img/fon/fon_017.webp",
-  "grupo": "Fonemas"
- },
- {
-  "n": 62,
-  "archivo": "img/fon/fon_018.webp",
-  "grupo": "Fonemas"
- },
- {
-  "n": 63,
-  "archivo": "img/fon/fon_019.webp",
-  "grupo": "Fonemas"
- },
- {
-  "n": 64,
-  "archivo": "img/fon/fon_020.webp",
   "grupo": "Fonemas"
  },
  {

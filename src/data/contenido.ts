@@ -5,7 +5,6 @@ import type {
   ErroresFile,
   FonemasFile,
   GramaticaFile,
-  LecturasFile,
   JuegoNiveles,
   NivelesFile,
   NotificacionesFile,
@@ -32,7 +31,6 @@ export interface ContentBundle {
   errores: ErroresFile;
   fonemas: FonemasFile;
   notificaciones: NotificacionesFile;
-  lecturas: LecturasFile;
   niveles: NivelesFile;
   phrasal: PhrasalFile;
   gramatica: GramaticaFile;
@@ -89,13 +87,6 @@ const EMPTY: ContentBundle = {
     vuelta: [],
     prohibido: [],
   },
-  lecturas: {
-    version: 0,
-    total: 0,
-    nota_frases: '',
-    nota_audio: '',
-    lecturas: [],
-  },
   niveles: { version: 0, nivelesPorJuego: 0, nota: '', juegos: {} },
   phrasal: { version: 0, total: 0, nota: '', grupos: [], verbos: [] },
   gramatica: { version: 0, bloques: {}, temas: [] },
@@ -131,7 +122,6 @@ const CARGADORES: { [K in keyof ContentBundle]: [() => unknown, string] } = {
   errores: [() => require('@data/errores.json'), 'errores.json'],
   fonemas: [() => require('@data/fonemas.json'), 'fonemas.json'],
   notificaciones: [() => require('@data/notificaciones.json'), 'notificaciones.json'],
-  lecturas: [() => require('@data/lecturas.json'), 'lecturas.json'],
   niveles: [() => require('@data/niveles.json'), 'niveles.json'],
   phrasal: [() => require('@data/phrasal_verbs.json'), 'phrasal_verbs.json'],
   gramatica: [() => require('@data/gramatica.json'), 'gramatica.json'],
@@ -181,7 +171,6 @@ export function contentHealth(): { name: string; ok: boolean; count: number }[] 
     { name: 'errores.json', ok: c.errores.errores.length > 0, count: c.errores.errores.length },
     { name: 'fonemas.json', ok: c.fonemas.fonemas.length > 0, count: c.fonemas.fonemas.length },
     { name: 'notificaciones.json', ok: c.notificaciones.plantillas.length > 0, count: c.notificaciones.plantillas.length },
-    { name: 'lecturas.json', ok: c.lecturas.lecturas.length > 0, count: c.lecturas.lecturas.length },
     {
       name: 'niveles.json',
       ok: Object.keys(c.niveles.juegos).length > 0,

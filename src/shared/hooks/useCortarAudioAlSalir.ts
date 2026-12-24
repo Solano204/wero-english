@@ -3,7 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import * as audio from '@/services/audio';
 
 /**
- * Corta TODO el audio (frase, SFX, secuencias, capítulo de Lecturas) al
+ * Corta TODO el audio (frase, SFX, secuencias) al
  * perder el foco de la pantalla: cambiar de pestaña, abrir algo encima o
  * volver atrás. Úsala en cualquier pantalla que reproduzca sonido.
  *

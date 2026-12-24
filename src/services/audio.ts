@@ -111,7 +111,7 @@ export async function playRoundResultBilingue(
 }
 
 /**
- * Reproductores que viven fuera de este archivo (hoy, el capítulo de Lecturas y el reconocedor de voz) y
+ * Reproductores que viven fuera de este archivo (hoy, el reconocedor de voz) y
  * necesitan enterarse de un corte total. Cada uno se registra con su propia función de corte al montar y
  * se quita al desmontar; detenerTodo() las llama todas.
  */

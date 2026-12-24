@@ -84,7 +84,7 @@ export async function getWorldCounts(
 
 /**
  * Frases y dominadas por mundo bajo el mismo filtro de contenido. Para «Por mundo» en
- * Progreso; `getWorldCounts` cuenta las vistas y `getDominadasPorMundo` no aplica el filtro.
+ * Progreso; `getWorldCounts` cuenta las vistas.
  */
 export async function getProgresoPorMundo(
   usuarioId: number,
@@ -134,20 +134,3 @@ export async function getPackCounts(
   return out;
 }
 
-/** Cuántas frases domina el usuario en cada mundo. Abre las lecturas. */
-export async function getDominadasPorMundo(
-  usuarioId: number
-): Promise<Record<string, number>> {
-  const db = await getDb();
-  const rows = await db.getAllAsync<{ mundo: string; n: number }>(
-    `SELECT e.mundo, COUNT(*) AS n
-       FROM entrada e
-       JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
-      WHERE t.dominada = 1
-      GROUP BY e.mundo;`,
-    [usuarioId]
-  );
-  const out: Record<string, number> = {};
-  for (const r of rows) out[r.mundo] = r.n;
-  return out;
-}

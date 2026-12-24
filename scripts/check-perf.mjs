@@ -45,7 +45,6 @@ const MAP_EN_SCROLL = {
   'src/features/cuenta/screens/BorrarScreen.tsx': [1, 'lo que se borra (≤ 6 renglones)'],
   'src/features/gramatica/screens/GramaticaScreen.tsx': [1, '9 bloques; los temas solo del bloque abierto'],
   'src/features/gramatica/screens/GramaticaTemaScreen.tsx': [2, 'secciones y ejemplos de un tema (≤ 10)'],
-  'src/features/lecturas/screens/LecturasScreen.tsx': [1, '24 lecturas, sin imágenes'],
   'src/features/practicar/screens/PracticeScreen.tsx': [1, 'grupos plegables de modos (≤ 6)'],
   'src/features/progreso/screens/ProgressScreen.tsx': [5, 'leyendas y filas de estadísticas (≤ 8 cada una)'],
   'src/features/vocabulario/screens/ExploreScreen.tsx': [1, '8 mundos'],
@@ -187,7 +186,7 @@ for (const abs of archivos(SRC)) {
   }
   // 8 · en cualquier módulo, un JSON de contenido grande importado arriba (no perezoso)
   codigo.forEach((l, i) => {
-    if (/^import\b.*from\s*'@data\/(catalogo|errores|fonemas|gramatica|niveles|phrasal_verbs|lecturas|cazala_entradas)\.json'/.test(l)) {
+    if (/^import\b.*from\s*'@data\/(catalogo|errores|fonemas|gramatica|niveles|phrasal_verbs|cazala_entradas)\.json'/.test(l)) {
       falla(r, i + 1, 'JSON grande importado arriba del módulo: pásalo por loadContent (perezoso)');
     }
   });

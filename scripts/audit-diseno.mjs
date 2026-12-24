@@ -36,7 +36,6 @@ const CONTENIDO = /(phrase|spanish|frase|traduc|titulo|title|nombre|palabra|ganc
  * `primary`, pero nunca conviven en pantalla (vistas o estados excluyentes).
  */
 const ACC1_NO_CONVIVEN = {
-  'src/features/lecturas/screens/LecturaScreen.tsx': 'la vista de preguntas y la de lectura son excluyentes (`enPreguntas`)',
   'src/features/juegos/cazala/components/PieCaza.tsx': '`revisada ? Siguiente : Revisar`: el pie muestra uno u otro, nunca los dos',
   'src/features/juegos/fin/screens/GameEndScreen.tsx': '`nivel ? Nivel siguiente (primary) + Recoger (secondary) : Recoger (primary)`: nunca hay dos',
   'src/features/ajustes/screens/DownloadsScreen.tsx': 'lista de 16 packs con la misma acción "descargar": ninguna es la principal y 16 `primary` romperían "una sola acción sólida"; se queda `secondary`',
@@ -70,8 +69,6 @@ const TIPO2_SE_QUEDAN = {
   'src/features/juegos/fin/screens/GameEndScreen.tsx:estrellasNota': 'nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia',
   'src/features/juegos/fin/screens/GameEndScreen.tsx:repasoNota': 'nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia',
   'src/features/juegos/dulces/components/PieDulces.tsx:nota': 'nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia',
-  'src/features/lecturas/screens/LecturaScreen.tsx:leyendaTexto': 'nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia',
-  'src/features/lecturas/screens/LecturasScreen.tsx:difTexto': 'etiqueta de una línea (metadato o chip)',
   'src/features/ajustes/components/ControlesAjustes.tsx:horaTexto': 'etiqueta de una línea (metadato o chip)',
   'src/features/juegos/pares/screens/ParesScreen.tsx:saltarTexto': 'etiqueta de un botón de texto: lo que se toca es el contenedor',
   'src/features/vocabulario/components/EntryRow.tsx:verTexto': 'etiqueta de un botón de texto: lo que se toca es el contenedor',
@@ -91,7 +88,7 @@ const TIPO4_NO_ES_TITULO = {
 /** Colecciones grandes pintadas con `.map` dentro de un ScrollView, sin virtualizar. Revisado a mano. */
 const LISTAS_SIN_VIRTUALIZAR = [
   { archivo: 'src/features/errores/screens/ErrorsScreen.tsx', patron: /lista\.map\(/, motivo: 'hasta 194 `Card` a la vez con el filtro "todos"; el arreglo se filtra y se ordena en cada render' },
-  { archivo: 'src/features/sonidos/screens/PronunciationScreen.tsx', patron: /fonemas\.map\(\(f\)/, motivo: 'hasta 53 tarjetas de fonema (con imagen y botones de audio) a la vez' },
+  { archivo: 'src/features/sonidos/screens/PronunciationScreen.tsx', patron: /fonemas\.map\(\(f\)/, motivo: 'hasta 50 tarjetas de fonema (con imagen y botones de audio) a la vez' },
 ];
 
 /** COLOR-1: usos de un color de mundo como relleno que sí se aceptan, con su motivo. */
@@ -452,7 +449,7 @@ const ESTUDIO_SENAL = new Set([
 const ALCANCE_SENAL = (r) =>
   esFx(r) || r === 'src/shared/ui/BarraFina.tsx' || r === 'src/shared/ui/BotonGuardar.tsx' || r === 'src/shared/ui/CorreccionFrase.tsx' ||
   r === 'src/domain/resumenNiveles.ts' || r === 'src/data/local/celebracion.ts' ||
-  /^src\/features\/(progreso|detalle|oido|gramatica|phrasal|lecturas|frases-sueltas|errores|atoradas|practicar)\//.test(r) ||
+  /^src\/features\/(progreso|detalle|oido|gramatica|phrasal|frases-sueltas|errores|atoradas|practicar)\//.test(r) ||
   /^src\/features\/juegos\/(niveles|pares|caida|dulces|colmena|cazala)\//.test(r) ||
   r.startsWith('src/features/sonidos/components/') || r === 'src/features/sonidos/screens/PronunciationScreen.tsx' ||
   r.startsWith('src/features/mazo/components/') || r === 'src/features/mazo/screens/DeckScreen.tsx' ||
@@ -468,7 +465,7 @@ const ALCANCE_SENAL = (r) =>
   r.startsWith('src/components/sonidos/') || r === 'src/features/sonidos/screens/PronunciationScreen.tsx' ||
   r.startsWith('src/components/gramatica/') || r === 'src/features/gramatica/screens/GramaticaScreen.tsx' || r === 'src/features/gramatica/screens/GramaticaTemaScreen.tsx' ||
   r.startsWith('src/components/phrasal/') || r === 'src/features/phrasal/screens/PhrasalScreen.tsx' || r === 'src/features/phrasal/screens/PhrasalVerboScreen.tsx' ||
-  r.startsWith('src/components/lectura/') || r === 'src/features/lecturas/screens/LecturasScreen.tsx' || r === 'src/features/lecturas/screens/LecturaScreen.tsx' ||
+  r.startsWith('src/components/lectura/') ||
   r.startsWith('src/components/mazo/') || r === 'src/features/frases-sueltas/screens/AzarScreen.tsx' ||
   r.startsWith('src/components/errores/') || r === 'src/features/errores/screens/ErrorsScreen.tsx' || r === 'src/features/errores/screens/ErrorDetailScreen.tsx' ||
   r.startsWith('src/components/atoradas/') || r === 'src/features/mazo/screens/DeckScreen.tsx' || r === 'src/features/atoradas/screens/StuckScreen.tsx' ||
@@ -506,8 +503,6 @@ const LOOPS_POR_PANTALLA = {
   Gramatica: [],
   // Phrasal: el héroe es la ruleta de partículas (una rueda de textos movida por un gesto y un resorte en el hilo de UI); vistas, ningún canvas de Skia ni bucle.
   Phrasal: [],
-  // Lectura: el héroe es la lectura acompañada (un resaltado que se desliza a la oración que suena y un scroll que la sigue, movidos por la posición del audio); vistas, y la onda mini del pie solo dibuja mientras suena la voz; ningún bucle de Skia.
-  Lectura: [],
   // Azar: el héroe es el mazo de cartas (transformaciones movidas por un gesto y resortes en el hilo de UI); vistas, ningún canvas de Skia ni bucle.
   Azar: [],
   // Errores: el héroe del detalle es la señal que se rompe (un cable y un glitch de una sola vez, sin bucles); vistas y un lienzo de Skia que solo dibuja mientras corre la secuencia.

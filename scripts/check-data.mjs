@@ -16,7 +16,6 @@ const SPEC = [
   { file: 'errores.json', key: 'errores', label: 'tarjetas', min: 1 },
   { file: 'fonemas.json', key: 'fonemas', label: 'fonemas', min: 1 },
   { file: 'notificaciones.json', key: 'plantillas', label: 'plantillas', min: 1 },
-  { file: 'lecturas.json', key: 'lecturas', label: 'historias', min: 1 },
   { file: 'niveles.json', key: 'juegos', label: 'juegos con niveles', min: 1 },
   { file: 'phrasal_verbs.json', key: 'verbos', label: 'phrasal verbs', min: 1 },
 ];

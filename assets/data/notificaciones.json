@@ -50,14 +50,6 @@
       "abre_en": "P-22"
     },
     {
-      "id": "not_desbloqueo",
-      "texto": "Te faltan {faltan} frases para abrir \"{titulo}\"",
-      "condicion": "lectura_casi_desbloqueada",
-      "peso": 8,
-      "fuente": "lecturas",
-      "abre_en": "P-21"
-    },
-    {
       "id": "not_juego",
       "texto": "Nada pendiente hoy. ¿Juegas dos minutos?",
       "condicion": "tarjetas_vencidas==0",

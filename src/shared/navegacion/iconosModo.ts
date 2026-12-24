@@ -16,7 +16,6 @@ export const ICONO_MODO: Record<ModoId, IconName> = {
   suena: 'ear',
   phrasal: 'puzzle',
   azar: 'shuffle',
-  lecturas: 'books',
   errores: 'warning',
   atoran: 'anchor',
   mazo: 'bookmark',

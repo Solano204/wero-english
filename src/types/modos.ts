@@ -12,7 +12,6 @@ export type ModoId =
   | 'suena'
   | 'phrasal'
   | 'azar'
-  | 'lecturas'
   | 'errores'
   | 'atoran'
   | 'mazo';

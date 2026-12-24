@@ -50,8 +50,6 @@ export type RootStackParams = {
   /** `origen`: dónde estaba el verbo en la lista (coordenadas de la ventana), para que viaje hasta su título. */
   PhrasalVerbo: { verbo: string; origen?: { x: number; y: number; width: number; height: number } | null };
   Azar: undefined;
-  Lecturas: undefined;
-  Lectura: { lecturaId: string };
 
   Downloads: undefined;
   Settings: undefined;
@@ -88,7 +86,6 @@ export type PracticeStackParams = {
   Pronunciation: { fonemaId?: string } | undefined;
   Contractions: undefined;
   Errors: undefined;
-  Lecturas: undefined;
   Gramatica: undefined;
   GramaticaTema: { temaId: string };
   Phrasal: undefined;
@@ -122,7 +119,6 @@ export const NOTIF_TARGETS: Record<string, keyof RootStackParams> = {
   'P-05': 'Study',
   'P-12': 'Main',
   'P-13': 'Main',
-  'P-21': 'Lecturas',
   'P-22': 'Errors',
   'P-23': 'Main',
   'P-24': 'Colmena',

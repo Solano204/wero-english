@@ -1,7 +1,6 @@
 export * from './catalog';
 export * from './packs';
 export * from './content';
-export * from './lecturas';
 export * from './niveles';
 export * from './lenguaje';
 export * from './study';

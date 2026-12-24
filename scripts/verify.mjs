@@ -312,7 +312,7 @@ check('el medidor da vuelta al tercero',
 
 
 /* ==================================================================
-   v3.1: tres en línea, caída y lecturas
+   v3.1: tres en línea y caída
    ================================================================== */
 
 console.log('\nTres en línea');
@@ -472,63 +472,6 @@ check('la primera dura cinco segundos', duracionPara(0) === 5000);
 check('la décima ya es más rápida', duracionPara(10) < duracionPara(0));
 check('nunca baja del piso', duracionPara(500) === CAIDA_MINIMA);
 check('el piso no es imposible', CAIDA_MINIMA >= 2000);
-
-console.log('\nLecturas');
-function partirUno(texto, f) {
-  const at = texto.toLowerCase().indexOf(f.phrase.toLowerCase());
-  if (at < 0) return [{ texto, entryId: null }];
-  return [
-    { texto: texto.slice(0, at), entryId: null },
-    { texto: texto.slice(at, at + f.phrase.length), entryId: f.id },
-    ...partirUno(texto.slice(at + f.phrase.length), f),
-  ];
-}
-function partir(texto, frases) {
-  let trozos = [{ texto, entryId: null }];
-  for (const f of [...frases].sort((a, b) => b.phrase.length - a.phrase.length)) {
-    const sig = [];
-    for (const t of trozos) {
-      if (t.entryId !== null) { sig.push(t); continue; }
-      sig.push(...partirUno(t.texto, f));
-    }
-    trozos = sig;
-  }
-  return trozos.filter((t) => t.texto.length > 0);
-}
-
-const p1 = partir('I have to draw a line here', [{ id: 305, phrase: 'I have to draw a line' }]);
-check('subraya la frase', p1.some((t) => t.entryId === 305));
-check('conserva el texto completo', p1.map((t) => t.texto).join('') === 'I have to draw a line here');
-
-const p2 = partir('we could pawn the TV again', [{ id: 271, phrase: 'We could pawn the TV' }]);
-check('no le importan las mayúsculas', p2.some((t) => t.entryId === 271));
-
-const p3 = partir('Hello. Hello again.', [{ id: 1, phrase: 'Hello' }]);
-check('marca las dos apariciones', p3.filter((t) => t.entryId === 1).length === 2);
-
-const p4 = partir('I have to draw a line', [
-  { id: 305, phrase: 'I have to draw a line' },
-  { id: 999, phrase: 'a line' },
-]);
-check('la frase larga gana sobre la corta',
-  p4.some((t) => t.entryId === 305) && !p4.some((t) => t.entryId === 999));
-
-function dificultad(frases) {
-  let peso = 0, max = 0;
-  for (const f of frases) {
-    max += f.nivel;
-    if (f.dominada) continue;
-    peso += f.vista ? 1 : f.nivel;
-  }
-  return max === 0 ? 0 : Math.round((peso / max) * 100);
-}
-check('todo dominado da cero',
-  dificultad([{ nivel: 2, dominada: true }, { nivel: 3, dominada: true }]) === 0);
-check('nada visto da cien',
-  dificultad([{ nivel: 2, dominada: false, vista: false }, { nivel: 3, dominada: false, vista: false }]) === 100);
-check('lo visto pesa menos que lo nuevo',
-  dificultad([{ nivel: 3, dominada: false, vista: true }]) <
-  dificultad([{ nivel: 3, dominada: false, vista: false }]));
 
 console.log('\nHora del recordatorio');
 function toMin2(h) { const m = /^(\d{1,2}):(\d{2})$/.exec(h); return m ? +m[1] * 60 + +m[2] : 0; }

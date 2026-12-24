@@ -98,10 +98,6 @@ if (!ids.length) {
     want(c.audio_es, `cázala ${c.id}`);
   }
 
-  const lec = read('lecturas.json');
-  for (const l of lec?.lecturas ?? []) {
-    for (const c of l.capitulos ?? []) want(c.audio, `lectura ${l.id}`);
-  }
 
   const portadas = path.join(ROOT, 'src/theme/portadas.ts');
   if (fs.existsSync(portadas)) {

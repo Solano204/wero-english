@@ -39,8 +39,6 @@ export interface Settings {
   /** Grupos de Practicar que el usuario dejó desplegados (ids de `GRUPOS`). */
   practicarGruposAbiertos: string[];
 
-  /** El lector ya mostró la leyenda de las frases subrayadas: desde entonces arranca plegada. */
-  leyendaLecturaVista: boolean;
 
   /** Cómo se ordena la lista de Errores que te delatan: los más graves primero, o en el orden del contenido. */
   ordenErrores: OrdenErrores;
@@ -71,7 +69,6 @@ export const DEFAULT_SETTINGS: Settings = {
   onboardingHecho: false,
   onboardingBorrador: null,
   practicarGruposAbiertos: [],
-  leyendaLecturaVista: false,
   ordenErrores: 'graves',
   atoradasVistas: [],
 };

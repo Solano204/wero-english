@@ -125,14 +125,6 @@ export const MODOS: Record<ModoId, Modo> = {
     grupo: 'leer',
     ir: (nav) => nav.navigate('Azar'),
   },
-  lecturas: {
-    titulo: 'Lecturas',
-    cuerpo: 'Historias hechas con frases que ya viste. Hay para niños.',
-    corta: 'Historias con frases que ya viste',
-    arte: 'lecturas',
-    grupo: 'leer',
-    ir: (nav) => nav.navigate('Lecturas'),
-  },
   errores: {
     titulo: 'Errores que te delatan',
     cuerpo: 'Lo que llevas años diciendo mal sin que nadie te corrija',

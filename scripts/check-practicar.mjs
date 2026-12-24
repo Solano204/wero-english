@@ -59,7 +59,7 @@ assert.deepEqual(elegirDestacados(uso({ caida: [5, 1], colmena: [2, 1] }), 'stud
 // El de HOY nunca se repite, aunque sea el más usado.
 assert.deepEqual(elegirDestacados(uso({ caida: [9, 1] }), 'caida'), ['study', 'gramatica', 'colmena']);
 
-assert.equal(new Set(ORDEN).size, 16, 'ORDEN debe tener los 16 destinos sin repetir');
+assert.equal(new Set(ORDEN).size, 15, 'ORDEN debe tener los 15 destinos sin repetir');
 assert.equal(NUM_DESTACADOS, 3);
 // Consola de HOY: la onda, el anillo de meta y el marcador.
 assert.equal(energiaOnda(0), ENERGIA_MIN, '0 pendientes: onda casi plana');

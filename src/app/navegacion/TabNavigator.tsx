@@ -74,10 +74,6 @@ function PracticeNavigator() {
         getComponent={() => require('@/features/errores/screens/ErrorsScreen').ErrorsScreen}
       />
       <PracticeStack.Screen
-        name="Lecturas"
-        getComponent={() => require('@/features/lecturas/screens/LecturasScreen').LecturasScreen}
-      />
-      <PracticeStack.Screen
         name="Gramatica"
         getComponent={() => require('@/features/gramatica/screens/GramaticaScreen').GramaticaScreen}
       />

@@ -16,8 +16,8 @@ const ROOT = process.cwd();
 const SALIDA = path.resolve(process.argv[2] ?? 'muestras-audio');
 export const PERFIL_VOZ = ['-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k'];
 
-// Una de cada tipo: frase en inglés, frase en español, fonema, lectura y phrasal (la primera que exista).
-const BUSCAR = [/^aud\/\d+_en\.mp3$/, /^aud\/\d+_es\.mp3$/, /^aud\/fon\//, /^aud\/lec\//, /^aud\/phrasal\//];
+// Una de cada tipo: frase en inglés, frase en español, fonema y phrasal (la primera que exista).
+const BUSCAR = [/^aud\/\d+_en\.mp3$/, /^aud\/\d+_es\.mp3$/, /^aud\/fon\//, /^aud\/phrasal\//];
 const todos = [];
 (function walk(dir) {
   if (!fs.existsSync(dir)) return;
