@@ -261,6 +261,36 @@ previa en `C:\Users\GAMER\Downloads\wero-v7\respaldo_worker_voz_24dic\`): `src/a
 **Pendiente:** conversación de voz real (la hace Javier); decidir si se corrige el cobro de más del Worker; tarea 7
 (captura); tarea 2 (oídos); textos legales; tag cuando Javier lo vea todo.
 
+### Tanda de la noche (24 dic 2026, ~17:25)
+
+**Worker de voz, sin desplegar** (`..\wero-voz-worker`, no es repo git; copia anterior a todo en
+`respaldo_worker_voz_24dic\`). 28 pruebas en verde, typecheck limpio; 9 roturas truenan, 2 reescrituras pasan.
+- Cobro justo: `cobrar` ya no redondea hacia arriba (cobraba 11 s por cada 10).
+- El reloj empieza cuando el modelo avisa `setupComplete` (`modeloListo`, `src/reloj.ts`): un intento fallido no
+  cuesta. Si el modelo no avisa en `esperaListoSegundos` (20 s) la conexión se cierra con motivo `error`.
+- Ruta de administración (`src/admin.ts`): `GET /voz/admin/cuentas`, `POST /voz/admin/reponer {"sub"}`, con
+  `Authorization: Bearer <ADMIN_TOKEN>`; sin secreto (o de menos de 32 caracteres) responden 404.
+
+**Comandos del deploy (los corre Javier, en este orden, dentro de `wero-voz-worker`):**
+1. `npm test` y `npm run typecheck`
+2. `npx wrangler secret put ADMIN_TOKEN` (pegar un secreto de 32+ caracteres; p. ej. el que da `openssl rand -hex 32`)
+3. `npx wrangler deploy`
+4. Probar: `curl -s https://wero-voz.carlosjosuelopezsolano98.workers.dev/voz/admin/cuentas -H "Authorization: Bearer $ADMIN"`
+5. Reponer: `curl -s -X POST https://wero-voz.carlosjosuelopezsolano98.workers.dev/voz/admin/reponer -H "Authorization: Bearer $ADMIN" -H "content-type: application/json" -d '{"sub":"<el sub de la lista>"}'`
+
+**Prueba 18:** repuesta por conducta la cobertura que se había quitado: en los 50 fonemas, «Cómo se hace» y «Qué sale
+mal» van en tarjetas normales, sin fondo de aviso ni barra (3 roturas truenan, 1 reescritura pasa).
+
+**Privacidad:** el aviso publicado (fecha 2026-12-23) NO cubre la conversación de voz con IA ni lo que guarda el
+Worker (identificador de la cuenta, segundos usados y, nuevo, las últimas 100 cuentas con su hora). Además dice
+"No le mandamos ningún dato tuyo" y "Wero no transfiere tus datos a nadie". Lo cambia Javier a mano.
+
+**Ficha de fonema:** más contraste en el mapa de la boca (`MapaBoca.tsx`). Capturas antes y después en
+`C:\Users\GAMER\Downloads\wero-v7\capturas_24dic\`.
+
+**Estado:** `verificar` 73 de 73; build 4 (2 min 29 s) instalado; tag `v-24dic-tarde` en el último commit.
+Sigue sin probarse una conversación de voz real (la hace Javier, después del deploy del Worker).
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
