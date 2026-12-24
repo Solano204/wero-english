@@ -95,7 +95,7 @@ export function StudyScreen() {
   }
 
   return (
-    <Screen padded={false} transicionCarga={huboEsqueleto ? 'contenido' : undefined}>
+    <Screen padded={false} style={styles.pantalla} transicionCarga={huboEsqueleto ? 'contenido' : undefined}>
       <Trozos disparo={reaccion.trozos} tinte={color.accent} y="46%" origen={origenTrozos ?? undefined} />
       <Confetti active={terminada && Boolean(fin?.merece)} />
       <View style={styles.top}>
@@ -222,6 +222,8 @@ const styles = StyleSheet.create({
   filaSuperior: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: layout.tapMin },
   chips: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   barRow: { marginBottom: space.xs },
+  // Study has no tab bar and no footer: the band Screen keeps free at the bottom was empty and cut the fourth option.
+  pantalla: { paddingBottom: space.sm },
   body: { flex: 1, paddingHorizontal: space.lg, paddingBottom: space.md },
   esqueletoRaiz: { flex: 1, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.xl },
   esqueletoImagen: { marginTop: space.md },
