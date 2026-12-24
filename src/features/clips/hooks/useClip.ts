@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
-import { clipsVisibles, indiceLinea } from '@/domain/clips';
+import { clipsVisibles, lineaDelClip } from '@/domain/clips';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import type { MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
@@ -23,7 +23,7 @@ export function useClip(clipId: string) {
     if (!clip) return;
     switch (m.tipo) {
       case 'tiempo':
-        setLinea(indiceLinea(clip.lineas, m.t));
+        setLinea(lineaDelClip(clip, m.t));
         return;
       case 'reproduce':
         sinEsperar(quitarClipCaido(clip.video), 'clips:quitarCaido');

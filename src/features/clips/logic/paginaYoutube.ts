@@ -27,8 +27,9 @@ export const PAUSAR = 'window.pausar && window.pausar(); true;';
 
 /**
  * La página con el reproductor oficial de YouTube y nada más: sin capas encima ni nada que toque los anuncios.
- * Manda el segundo del video cada 250 ms. Al llegar a `fin` pausa (el parámetro `end` deja de valer si el usuario
- * adelanta), y darle play de nuevo regresa al inicio del clip.
+ * Manda el segundo del video cada 250 ms. El reproductor manda: arranca en `inicio` y se pausa una vez cuando la
+ * reproducción cruza `fin` por sí sola, pero si la persona mueve la barra o le da play, se queda donde ella lo puso.
+ * Nunca se le regresa a la fuerza.
  */
 export function paginaYoutube({ video, inicio, fin }: Pick<Clip, 'video' | 'inicio' | 'fin'>): string {
   const datos = JSON.stringify({ video, inicio, fin, origen: ORIGEN_APP });
@@ -43,22 +44,20 @@ export function paginaYoutube({ video, inicio, fin }: Pick<Clip, 'video' | 'inic
 <div id="jugador"></div>
 <script>
 var clip = ${datos};
-var jugador = null, listo = false, terminado = false, ultimo = -1;
+var jugador = null, listo = false, pausoEnFin = false, ultimo = -1;
+var SALTO = 2;
 function avisar(m) { window.ReactNativeWebView.postMessage(JSON.stringify(m)); }
 function sinRed() { if (!listo) avisar({ tipo: 'sin_red' }); }
 function pausar() { if (listo) jugador.pauseVideo(); }
 function onYouTubeIframeAPIReady() {
   jugador = new YT.Player('jugador', {
     width: '100%', height: '100%', videoId: clip.video,
-    playerVars: { start: clip.inicio, end: clip.fin, playsinline: 1, rel: 0, fs: 0, hl: 'es', origin: clip.origen },
+    playerVars: { start: clip.inicio, playsinline: 1, rel: 0, fs: 0, hl: 'es', origin: clip.origen },
     events: {
       onReady: function () { listo = true; },
       onError: function (e) { listo = true; avisar({ tipo: 'error', codigo: e.data }); },
       onStateChange: function (e) {
-        if (e.data === 0) terminado = true;
-        if (e.data !== 1) return;
-        avisar({ tipo: 'reproduce' });
-        if (terminado) { terminado = false; jugador.seekTo(clip.inicio, true); }
+        if (e.data === 1) avisar({ tipo: 'reproduce' });
       }
     }
   });
@@ -67,9 +66,12 @@ setInterval(function () {
   if (!listo || !jugador.getCurrentTime) return;
   var t = jugador.getCurrentTime();
   if (typeof t !== 'number' || t === ultimo) return;
+  var antes = ultimo;
   ultimo = t;
   avisar({ tipo: 'tiempo', t: t });
-  if (t >= clip.fin && !terminado && jugador.getPlayerState() === 1) { terminado = true; jugador.pauseVideo(); }
+  if (t < clip.fin) pausoEnFin = false;
+  var cruzo = antes >= clip.inicio && antes < clip.fin && t >= clip.fin && t - antes < SALTO;
+  if (cruzo && !pausoEnFin && jugador.getPlayerState() === 1) { pausoEnFin = true; jugador.pauseVideo(); }
 }, 250);
 setTimeout(sinRed, 15000);
 </script>

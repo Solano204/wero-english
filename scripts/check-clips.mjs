@@ -106,24 +106,82 @@ function correrPagina(clip) {
 }
 const CLIP = { video: 'KeOdkD6BySo', inicio: 100, fin: 130 };
 
-prueba('la página pide el fragmento, manda el tiempo, pausa en fin y repite desde el inicio', () => {
+/** A page already playing inside the clip, at second 110. */
+function reproduciendo() {
+  const p = correrPagina(CLIP);
+  p.opciones.events.onReady();
+  p.estado(1);
+  p.segundo(110);
+  return p;
+}
+const tiempos = (p) => p.mensajes.filter((m) => m.tipo === 'tiempo').map((m) => m.t);
+
+prueba('la página arranca en el fragmento, manda el tiempo y se pausa una vez cuando la reproducción cruza fin', () => {
   const p = correrPagina(CLIP);
   assert.equal(p.opciones.videoId, CLIP.video);
   assert.equal(p.opciones.playerVars.start, 100);
-  assert.equal(p.opciones.playerVars.end, 130);
+  assert.equal('end' in p.opciones.playerVars, false, 'el corte en fin es de la página: con `end`, YouTube da el video por terminado y la barra deja de ser de la persona');
   assert.equal(p.opciones.playerVars.origin, ORIGEN_APP);
   p.opciones.events.onReady();
   p.estado(1);
   p.segundo(110);
   assert.deepEqual(p.mensajes, [{ tipo: 'reproduce' }, { tipo: 'tiempo', t: 110 }]);
+  p.segundo(129.9);
+  assert.deepEqual(p.llamadas, []);
   p.segundo(130.1);
   assert.deepEqual(p.llamadas, ['pausa']);
+  // Play again: it goes on from where it is. No jump back, and it is not paused a second time.
   p.estado(1);
-  assert.deepEqual(p.llamadas, ['pausa', 'ir a 100']);
-  p.segundo(105);
-  assert.equal(p.llamadas.length, 2, 'la repetición sigue sin volver a pausar');
+  p.segundo(130.4);
+  p.segundo(131);
+  assert.deepEqual(p.llamadas, ['pausa']);
   vm.runInContext(PAUSAR, p.contexto);
   assert.equal(p.llamadas.at(-1), 'pausa');
+});
+
+prueba('el reproductor manda: mover la barra nunca regresa el video ni lo pausa, esté donde esté', () => {
+  const saltos = [
+    ['adelante dentro del clip', 125],
+    ['atrás dentro del clip', 101],
+    ['antes del clip', 5],
+    ['pasado el fin', 131],
+    ['al minuto 30 del video', 1800],
+  ];
+  for (const [nombre, destino] of saltos) {
+    for (const pausado of [false, true]) {
+      const p = reproduciendo();
+      if (pausado) p.estado(2);
+      p.segundo(destino);
+      p.estado(1);
+      p.segundo(destino + 0.25);
+      assert.deepEqual(p.llamadas, [], `${nombre}${pausado ? ' (en pausa)' : ''}: la página movió o pausó el video`);
+      assert.deepEqual(tiempos(p).slice(-2), [destino, destino + 0.25], `${nombre}: el tiempo que se avisa no es el del reproductor`);
+    }
+  }
+});
+
+prueba('después de pausar en fin, regresar la barra al clip sigue desde ahí y el fin vuelve a valer', () => {
+  const p = reproduciendo();
+  p.segundo(129.9);
+  p.segundo(130.1);
+  assert.deepEqual(p.llamadas, ['pausa']);
+  p.segundo(112);
+  p.estado(1);
+  p.segundo(112.25);
+  assert.deepEqual(p.llamadas, ['pausa'], 'regresó al inicio o volvió a pausar al mover la barra');
+  p.segundo(129.9);
+  p.segundo(130.1);
+  assert.deepEqual(p.llamadas, ['pausa', 'pausa'], 'el fin del clip dejó de pausar después de regresar');
+  // The video's own end (state 0) and a new play: still nothing forced.
+  p.estado(0);
+  p.estado(1);
+  assert.equal(p.llamadas.filter((l) => l.startsWith('ir a')).length, 0);
+});
+
+prueba('fuera del clip no se resalta ninguna línea; dentro, la que va en ese segundo', () => {
+  const clip = { inicio: 100, fin: 130, lineas: [{ t: 100 }, { t: 110 }, { t: 120 }] };
+  const esperado = [[5, -1], [99.9, -1], [100, 0], [109.9, 0], [110, 1], [129.9, 2], [130, -1], [1800, -1], [115, 1]];
+  for (const [t, i] of esperado) assert.equal(dom.lineaDelClip(clip, t), i, `segundo ${t}`);
 });
 
 prueba('la página avisa si YouTube no deja ver el video y si nunca cargó, sin confundirlos', () => {

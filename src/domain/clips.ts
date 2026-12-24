@@ -57,6 +57,14 @@ export function agruparClips(clips: readonly Clip[]): GrupoClips[] {
 /** La línea que va en el segundo `t` del video: la última que ya empezó, o -1 si todavía ninguna. */
 export const indiceLinea = (lineas: readonly LineaClip[], t: number): number => lineas.findLastIndex((l) => l.t <= t);
 
+/**
+ * The line to highlight at second `t` of the video. The player is free to go anywhere in the video; outside the clip
+ * there is no subtitle to show, so nothing is highlighted (-1) instead of leaving the last line lit.
+ */
+export function lineaDelClip(clip: Pick<Clip, 'inicio' | 'fin' | 'lineas'>, t: number): number {
+  return t < clip.inicio || t >= clip.fin ? -1 : indiceLinea(clip.lineas, t);
+}
+
 export function duracionClip({ inicio, fin }: Pick<Clip, 'inicio' | 'fin'>): string {
   const total = Math.round(fin - inicio);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
