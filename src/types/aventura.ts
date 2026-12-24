@@ -6,6 +6,8 @@ export type EstadoEscenario = 'sin_empezar' | 'en_curso' | 'terminado';
 
 export interface EscenarioOpcion {
   texto: string;
+  /** Cómo suena lo que el usuario va a decir, con la voz de Wero (Matthew), no la del personaje. */
+  audio: string;
   puntos: 2 | 0 | -2;
   respuesta_audio: string;
   respuesta_texto: string;

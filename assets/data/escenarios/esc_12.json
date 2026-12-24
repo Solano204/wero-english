@@ -23,18 +23,21 @@
           "opciones": [
             {
               "texto": "I appreciate that. Tell me what happened, start to finish.",
+              "audio": "esc12_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n1_a.mp3",
               "respuesta_texto": "Diego posted a video of another student. It's been shared about four hundred times."
             },
             {
               "texto": "What did he do?",
+              "audio": "esc12_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n1_b.mp3",
               "respuesta_texto": "There's a video. Diego recorded it and put it online."
             },
             {
               "texto": "Is he hurt? Is somebody hurt?",
+              "audio": "esc12_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n1_c.mp3",
               "respuesta_texto": "Nobody's physically hurt. This is a different kind of serious."
@@ -48,18 +51,21 @@
           "opciones": [
             {
               "texto": "That's much worse than what I was braced for. Does the other boy's family know?",
+              "audio": "esc12_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n2_a.mp3",
               "respuesta_texto": "They found out last night. From the video."
             },
             {
               "texto": "Did Diego do anything to him, or did he only film it?",
+              "audio": "esc12_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n2_b.mp3",
               "respuesta_texto": "He filmed it and he laughed. Those are both on the recording."
             },
             {
               "texto": "Was Diego the one who made him cry?",
+              "audio": "esc12_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n2_c.mp3",
               "respuesta_texto": "Does that change what you think about the filming?"
@@ -73,18 +79,21 @@
           "opciones": [
             {
               "texto": "Whatever the school needs, plus whatever the other family needs. I'm not here to negotiate it down.",
+              "audio": "esc12_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n3_a.mp3",
               "respuesta_texto": "That's not the answer I usually get. Thank you."
             },
             {
               "texto": "What are the school's options?",
+              "audio": "esc12_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n3_b.mp3",
               "respuesta_texto": "Suspension at minimum. Expulsion is on the table."
             },
             {
               "texto": "I'd like to understand both sides first.",
+              "audio": "esc12_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n3_c.mp3",
               "respuesta_texto": "There's a video. There aren't really two sides to the filming."
@@ -98,18 +107,21 @@
           "opciones": [
             {
               "texto": "No. And I'm going to have to look at how I missed it, separately from today.",
+              "audio": "esc12_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n4_a.mp3",
               "respuesta_texto": "That's a healthy separation. Most parents merge the two."
             },
             {
               "texto": "Nothing. He's been normal.",
+              "audio": "esc12_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n4_b.mp3",
               "respuesta_texto": "Normal is what they're good at at fourteen."
             },
             {
               "texto": "He's a good kid. This isn't him.",
+              "audio": "esc12_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n4_c.mp3",
               "respuesta_texto": "It is him. It's him on a bad day, but it's him."
@@ -123,18 +135,21 @@
           "opciones": [
             {
               "texto": "No. A dare explains why he did it. It doesn't change what he did.",
+              "audio": "esc12_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n5_a.mp3",
               "respuesta_texto": "I'm going to quote you to him, if that's all right."
             },
             {
               "texto": "Is that true? Were other kids involved?",
+              "audio": "esc12_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n5_b.mp3",
               "respuesta_texto": "Two others. They're in separate rooms right now."
             },
             {
               "texto": "Then the other boys should be in here too.",
+              "audio": "esc12_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n5_c.mp3",
               "respuesta_texto": "They will be. With their own parents. One family at a time."
@@ -148,18 +163,21 @@
           "opciones": [
             {
               "texto": "He takes it down in front of us, today, and he writes to the boy's family himself.",
+              "audio": "esc12_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n6_a.mp3",
               "respuesta_texto": "Today, in front of us. Good. I'll get him in here."
             },
             {
               "texto": "He'll take it down. What else do you need?",
+              "audio": "esc12_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n6_b.mp3",
               "respuesta_texto": "An apology that isn't written by you."
             },
             {
               "texto": "I'll take care of the video tonight.",
+              "audio": "esc12_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n6_c.mp3",
               "respuesta_texto": "Tonight is nine more hours of it being up."
@@ -173,18 +191,21 @@
           "opciones": [
             {
               "texto": "Yes. Any day, their house or here, and Diego comes and he speaks.",
+              "audio": "esc12_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n7_a.mp3",
               "respuesta_texto": "He speaks. I'll pass that on exactly."
             },
             {
               "texto": "I'd be willing. I'd want to prepare him for it.",
+              "audio": "esc12_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n7_b.mp3",
               "respuesta_texto": "Prepare him to listen, mostly."
             },
             {
               "texto": "I'd want a lawyer there.",
+              "audio": "esc12_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n7_c.mp3",
               "respuesta_texto": "Then it won't be a meeting, it'll be a proceeding."
@@ -198,18 +219,21 @@
           "opciones": [
             {
               "texto": "I won't. I'll sit here and let him answer you himself.",
+              "audio": "esc12_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a1n8_a.mp3",
               "respuesta_texto": "Then you'll be doing more for him than you think. Bring him in."
             },
             {
               "texto": "I'll try. He's my son.",
+              "audio": "esc12_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a1n8_b.mp3",
               "respuesta_texto": "I know. Try hard for the next ten minutes."
             },
             {
               "texto": "I'm not going to let him be attacked.",
+              "audio": "esc12_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a1n8_c.mp3",
               "respuesta_texto": "Nobody's attacking him. That's exactly the reflex I'm warning you about."
@@ -237,18 +261,21 @@
           "opciones": [
             {
               "texto": "I'm not going to yell. I'm going to ask you questions and you're going to answer them.",
+              "audio": "esc12_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an1_a.mp3",
               "respuesta_texto": "...Okay. That's worse, actually."
             },
             {
               "texto": "I don't know yet. Talk to me first.",
+              "audio": "esc12_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an1_b.mp3",
               "respuesta_texto": "I don't know what to say first."
             },
             {
               "texto": "I should yell. You know that, right?",
+              "audio": "esc12_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an1_c.mp3",
               "respuesta_texto": "Then do it and get it over with."
@@ -262,18 +289,21 @@
           "opciones": [
             {
               "texto": "Everybody was laughing. You were the one holding the camera. Say that part.",
+              "audio": "esc12_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an2_a.mp3",
               "respuesta_texto": "I was holding the camera."
             },
             {
               "texto": "Who else was there?",
+              "audio": "esc12_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an2_b.mp3",
               "respuesta_texto": "Luis and Fer. And like six other people watching."
             },
             {
               "texto": "I don't care what everybody did.",
+              "audio": "esc12_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an2_c.mp3",
               "respuesta_texto": "Then you don't want to know what happened."
@@ -287,18 +317,21 @@
           "opciones": [
             {
               "texto": "That's the worst defense you have. You did it to someone you don't know, for strangers.",
+              "audio": "esc12_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an3_a.mp3",
               "respuesta_texto": "...When you say it like that it sounds really bad."
             },
             {
               "texto": "Does that make it better or worse?",
+              "audio": "esc12_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an3_b.mp3",
               "respuesta_texto": "Worse. I know it's worse. I was going to say better."
             },
             {
               "texto": "Then why'd you film him?",
+              "audio": "esc12_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an3_c.mp3",
               "respuesta_texto": "I don't know! That's the answer, I don't know."
@@ -312,18 +345,21 @@
           "opciones": [
             {
               "texto": "I don't know yet. We'll find out Thursday and you'll be in that room too.",
+              "audio": "esc12_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an4_a.mp3",
               "respuesta_texto": "I have to go back in there?"
             },
             {
               "texto": "That's up to the school.",
+              "audio": "esc12_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an4_b.mp3",
               "respuesta_texto": "So you're not going to fight it?"
             },
             {
               "texto": "You should be more worried about him than about you.",
+              "audio": "esc12_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an4_c.mp3",
               "respuesta_texto": "I am worried about him. I'm also fourteen."
@@ -337,18 +373,21 @@
           "opciones": [
             {
               "texto": "No. I think you did a cruel thing and now you find out what you do about it.",
+              "audio": "esc12_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an5_a.mp3",
               "respuesta_texto": "What do I do about it?"
             },
             {
               "texto": "I think you did something bad. Those are different.",
+              "audio": "esc12_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an5_b.mp3",
               "respuesta_texto": "Everybody online says they're the same."
             },
             {
               "texto": "Right now? A little bit, yeah.",
+              "audio": "esc12_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an5_c.mp3",
               "respuesta_texto": "Okay. Cool. Thanks."
@@ -362,18 +401,21 @@
           "opciones": [
             {
               "texto": "Start with what you did, in one sentence, with no 'but' in it. Then stop.",
+              "audio": "esc12_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an6_a.mp3",
               "respuesta_texto": "No 'but'. That's going to be hard."
             },
             {
               "texto": "Write what you'd want to hear if it were you.",
+              "audio": "esc12_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an6_b.mp3",
               "respuesta_texto": "If it were me I'd want it deleted. It is deleted."
             },
             {
               "texto": "I'll help you write it tonight.",
+              "audio": "esc12_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an6_c.mp3",
               "respuesta_texto": "Ms. Pratt said it can't be from you."
@@ -387,18 +429,21 @@
           "opciones": [
             {
               "texto": "I'm telling her tonight, and you're going to be in the room when I do.",
+              "audio": "esc12_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an7_a.mp3",
               "respuesta_texto": "Can I tell her instead? If I have to be there anyway."
             },
             {
               "texto": "She has to know. I'm not going to hide it.",
+              "audio": "esc12_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an7_b.mp3",
               "respuesta_texto": "Can you tell her the part about the dare?"
             },
             {
               "texto": "I'll figure out what to tell her.",
+              "audio": "esc12_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an7_c.mp3",
               "respuesta_texto": "So you'll edit it for her but not for me."
@@ -412,18 +457,21 @@
           "opciones": [
             {
               "texto": "Yes. And you listen all the way through and you don't explain yourself once.",
+              "audio": "esc12_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2an8_a.mp3",
               "respuesta_texto": "Not once? Even if he says something wrong?"
             },
             {
               "texto": "You have to. That's part of fixing it.",
+              "audio": "esc12_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2an8_b.mp3",
               "respuesta_texto": "What if I cry?"
             },
             {
               "texto": "Only if you feel ready.",
+              "audio": "esc12_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2an8_c.mp3",
               "respuesta_texto": "Then I'm never going to feel ready."
@@ -451,18 +499,21 @@
           "opciones": [
             {
               "texto": "I am. I'm glad you called. Say whatever you came to say and I'll listen.",
+              "audio": "esc12_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn1_a.mp3",
               "respuesta_texto": "My son hasn't left his room since Monday."
             },
             {
               "texto": "Yes, I'm Diego's father.",
+              "audio": "esc12_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn1_b.mp3",
               "respuesta_texto": "Do you know what your son did?"
             },
             {
               "texto": "I'm not sure this call is appropriate.",
+              "audio": "esc12_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn1_c.mp3",
               "respuesta_texto": "Nothing about this week has been appropriate."
@@ -476,18 +527,21 @@
           "opciones": [
             {
               "texto": "I said that and it was the wrong thing to say. It is who he was on Monday.",
+              "audio": "esc12_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn2_a.mp3",
               "respuesta_texto": "...Okay. I came in ready to fight you."
             },
             {
               "texto": "I said something like that, yes.",
+              "audio": "esc12_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn2_b.mp3",
               "respuesta_texto": "My son is who he is on his worst day too, apparently."
             },
             {
               "texto": "It isn't who he is.",
+              "audio": "esc12_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn2_c.mp3",
               "respuesta_texto": "Four hundred people saw who he is."
@@ -501,18 +555,21 @@
           "opciones": [
             {
               "texto": "I didn't know that. I'm so sorry. That changes nothing legally and everything else.",
+              "audio": "esc12_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn3_a.mp3",
               "respuesta_texto": "Everything else. Yes. That's the part nobody says."
             },
             {
               "texto": "Oh God. Nobody told us that.",
+              "audio": "esc12_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn3_b.mp3",
               "respuesta_texto": "Nobody asked. Everybody asked what he was crying about online."
             },
             {
               "texto": "Diego couldn't have known that.",
+              "audio": "esc12_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn3_c.mp3",
               "respuesta_texto": "He knew a boy was crying. That was enough information."
@@ -526,18 +583,21 @@
           "opciones": [
             {
               "texto": "I haven't. I'll read all of them tonight, and so will Diego, with me.",
+              "audio": "esc12_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn4_a.mp3",
               "respuesta_texto": "With him. Make him read them with you."
             },
             {
               "texto": "I haven't read them yet.",
+              "audio": "esc12_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn4_b.mp3",
               "respuesta_texto": "Read them. Then call me back."
             },
             {
               "texto": "I don't think reading them helps anybody.",
+              "audio": "esc12_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn4_c.mp3",
               "respuesta_texto": "My son reads them. He doesn't get the choice."
@@ -551,18 +611,21 @@
           "opciones": [
             {
               "texto": "Phone goes away, he writes to your son himself, and he meets him if your son wants it.",
+              "audio": "esc12_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn5_a.mp3",
               "respuesta_texto": "If my son wants it. Thank you for putting it that way."
             },
             {
               "texto": "He's losing his phone and he's apologizing.",
+              "audio": "esc12_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn5_b.mp3",
               "respuesta_texto": "An apology I can hear from across the room is worth nothing."
             },
             {
               "texto": "Whatever the school decides.",
+              "audio": "esc12_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn5_c.mp3",
               "respuesta_texto": "The school isn't raising him. You are."
@@ -576,18 +639,21 @@
           "opciones": [
             {
               "texto": "Twelve. I'm going to carry that number for a long time. What would help him this week?",
+              "audio": "esc12_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn6_a.mp3",
               "respuesta_texto": "This week? Somebody telling him it wasn't his fault for crying."
             },
             {
               "texto": "I understand why. I'm sorry.",
+              "audio": "esc12_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn6_b.mp3",
               "respuesta_texto": "Sorry doesn't get him back in the cafeteria."
             },
             {
               "texto": "Kids forget these things fast.",
+              "audio": "esc12_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn6_c.mp3",
               "respuesta_texto": "They don't. You're a grown man, you know they don't."
@@ -601,18 +667,21 @@
           "opciones": [
             {
               "texto": "No. And that's exactly what he needs to understand about what he did.",
+              "audio": "esc12_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn7_a.mp3",
               "respuesta_texto": "Then make him say the opposite to my son's face."
             },
             {
               "texto": "I don't think he would.",
+              "audio": "esc12_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn7_b.mp3",
               "respuesta_texto": "Then why is it fine to say to a camera?"
             },
             {
               "texto": "He didn't say anything that bad.",
+              "audio": "esc12_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn7_c.mp3",
               "respuesta_texto": "You said you hadn't read the comments. You've read the video, though."
@@ -626,18 +695,21 @@
           "opciones": [
             {
               "texto": "Yes. Friday, after I've read the comments and talked to him. Even if you don't want to talk.",
+              "audio": "esc12_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a2bn8_a.mp3",
               "respuesta_texto": "Friday. I'll answer."
             },
             {
               "texto": "I'll call you when I know more.",
+              "audio": "esc12_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a2bn8_b.mp3",
               "respuesta_texto": "Give me a day. Parents like you never give a day."
             },
             {
               "texto": "I think the schools should handle it from here.",
+              "audio": "esc12_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a2bn8_c.mp3",
               "respuesta_texto": "Of course. That's what I told my husband you'd say."
@@ -665,18 +737,21 @@
           "opciones": [
             {
               "texto": "Agreed. We're here so my son can say something and then be quiet.",
+              "audio": "esc12_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an1_a.mp3",
               "respuesta_texto": "Thank you. Diego, you can go when you're ready."
             },
             {
               "texto": "Agreed.",
+              "audio": "esc12_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an1_b.mp3",
               "respuesta_texto": "Good. Diego, whenever you're ready."
             },
             {
               "texto": "We'd like a chance to explain the context.",
+              "audio": "esc12_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an1_c.mp3",
               "respuesta_texto": "We're not doing context today. That was the one condition."
@@ -690,18 +765,21 @@
           "opciones": [
             {
               "texto": "Not one word. I told him no 'but' in the first sentence and that's all I did.",
+              "audio": "esc12_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an2_a.mp3",
               "respuesta_texto": "It shows. That's why it's landing."
             },
             {
               "texto": "I helped him with the spelling.",
+              "audio": "esc12_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an2_b.mp3",
               "respuesta_texto": "Spelling is fine. Spelling isn't what I was asking."
             },
             {
               "texto": "I helped him organize it.",
+              "audio": "esc12_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an2_c.mp3",
               "respuesta_texto": "Then the family across the table is hearing you, not him."
@@ -715,18 +793,21 @@
           "opciones": [
             {
               "texto": "Yes. I'm not going to say anything, however long it takes him.",
+              "audio": "esc12_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an3_a.mp3",
               "respuesta_texto": "Good. This is the part parents can't do."
             },
             {
               "texto": "I'll let him answer.",
+              "audio": "esc12_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an3_b.mp3",
               "respuesta_texto": "Even if he answers it badly?"
             },
             {
               "texto": "Depends on the question.",
+              "audio": "esc12_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an3_c.mp3",
               "respuesta_texto": "It's her son. She gets the question."
@@ -740,18 +821,21 @@
           "opciones": [
             {
               "texto": "He's ready. And if he isn't, he takes it anyway. That's the deal we made.",
+              "audio": "esc12_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an4_a.mp3",
               "respuesta_texto": "Then I'll let the boy speak as long as he needs."
             },
             {
               "texto": "I think so. He knows it's coming.",
+              "audio": "esc12_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an4_b.mp3",
               "respuesta_texto": "Watch his hands. I'll stop it if he's going to argue."
             },
             {
               "texto": "Maybe keep it short for both of them.",
+              "audio": "esc12_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an4_c.mp3",
               "respuesta_texto": "The short version is the one the adults prefer."
@@ -765,18 +849,21 @@
           "opciones": [
             {
               "texto": "Phone gone for the semester, he reads the comments with me, and he comes here every Friday.",
+              "audio": "esc12_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an5_a.mp3",
               "respuesta_texto": "Every Friday? That's not a punishment I assigned."
             },
             {
               "texto": "We took his phone and he wrote the letter.",
+              "audio": "esc12_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an5_b.mp3",
               "respuesta_texto": "That's two things. Is there a third?"
             },
             {
               "texto": "We're still deciding.",
+              "audio": "esc12_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an5_c.mp3",
               "respuesta_texto": "It's Friday. They've been deciding since Monday too."
@@ -790,18 +877,21 @@
           "opciones": [
             {
               "texto": "Tell me what it is and the answer is probably yes.",
+              "audio": "esc12_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an6_a.mp3",
               "respuesta_texto": "They want Diego to say it out loud to his class. Not a letter. Out loud."
             },
             {
               "texto": "What are they asking for?",
+              "audio": "esc12_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an6_b.mp3",
               "respuesta_texto": "That he say it in front of his whole class."
             },
             {
               "texto": "We'd have to think about that.",
+              "audio": "esc12_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an6_c.mp3",
               "respuesta_texto": "I'll tell them you're thinking. They'll hear no."
@@ -815,18 +905,21 @@
           "opciones": [
             {
               "texto": "I understand. It's already following their son and he didn't choose it.",
+              "audio": "esc12_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an7_a.mp3",
               "respuesta_texto": "...Then I'll set it up for Monday."
             },
             {
               "texto": "I know. It's a lot for a fourteen year old.",
+              "audio": "esc12_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an7_b.mp3",
               "respuesta_texto": "So was the video for a twelve year old."
             },
             {
               "texto": "That's why I'm hesitant.",
+              "audio": "esc12_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an7_c.mp3",
               "respuesta_texto": "Hesitation is a privilege here. Theirs is gone."
@@ -840,18 +933,21 @@
           "opciones": [
             {
               "texto": "Nothing kind. Write what happened, and that we showed up to everything.",
+              "audio": "esc12_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3an8_a.mp3",
               "respuesta_texto": "I'll write that you showed up. That's the whole file, really."
             },
             {
               "texto": "Whatever's accurate.",
+              "audio": "esc12_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3an8_b.mp3",
               "respuesta_texto": "Accurate includes Monday, when you said it wasn't who he is."
             },
             {
               "texto": "Something that doesn't hurt his future.",
+              "audio": "esc12_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3an8_c.mp3",
               "respuesta_texto": "That's not what a file is for."
@@ -875,18 +971,21 @@
           "opciones": [
             {
               "texto": "Go ahead. I'll answer it the way I should have answered on Monday.",
+              "audio": "esc12_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn1_a.mp3",
               "respuesta_texto": "On Monday you told me this wasn't who your son is. Do you still say that?"
             },
             {
               "texto": "Okay, ask.",
+              "audio": "esc12_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn1_b.mp3",
               "respuesta_texto": "Has anything changed in your position since Monday?"
             },
             {
               "texto": "Is my son being treated fairly here?",
+              "audio": "esc12_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn1_c.mp3",
               "respuesta_texto": "You'll have a chance for that. This is my question."
@@ -900,18 +999,21 @@
           "opciones": [
             {
               "texto": "That's on me. I called Friday when I should have called Monday night.",
+              "audio": "esc12_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn2_a.mp3",
               "respuesta_texto": "Four days. I'll note that you own it."
             },
             {
               "texto": "I did reach out to them.",
+              "audio": "esc12_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn2_b.mp3",
               "respuesta_texto": "On Friday. After the mother called you first."
             },
             {
               "texto": "They wouldn't have met either way.",
+              "audio": "esc12_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn2_c.mp3",
               "respuesta_texto": "You don't know that. You didn't try early enough to know."
@@ -925,18 +1027,21 @@
           "opciones": [
             {
               "texto": "Not until Wednesday. I let him keep it two days and that was a mistake.",
+              "audio": "esc12_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn3_a.mp3",
               "respuesta_texto": "Thank you for the exact day. They'll ask for the exact day."
             },
             {
               "texto": "Yes, we took it.",
+              "audio": "esc12_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn3_b.mp3",
               "respuesta_texto": "When, exactly? They'll want the date."
             },
             {
               "texto": "We handled things at home.",
+              "audio": "esc12_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn3_c.mp3",
               "respuesta_texto": "'Handled' is the word that gets a family expelled."
@@ -950,18 +1055,21 @@
           "opciones": [
             {
               "texto": "Let him speak. I'm not going to add anything after.",
+              "audio": "esc12_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn4_a.mp3",
               "respuesta_texto": "Diego: I filmed a kid crying and I put it up and I'm the reason he won't come to school."
             },
             {
               "texto": "Go ahead, mijo.",
+              "audio": "esc12_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn4_b.mp3",
               "respuesta_texto": "Diego: it was a dare and I didn't think it would go that far."
             },
             {
               "texto": "He's written a letter, I can read it.",
+              "audio": "esc12_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn4_c.mp3",
               "respuesta_texto": "The committee needs his voice, not yours."
@@ -975,18 +1083,21 @@
           "opciones": [
             {
               "texto": "Then whatever they decide, he does it without me appealing it.",
+              "audio": "esc12_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn5_a.mp3",
               "respuesta_texto": "No appeal. That's unusual. I'll tell them you said it."
             },
             {
               "texto": "What's the difference for him long-term?",
+              "audio": "esc12_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn5_b.mp3",
               "respuesta_texto": "Expulsion follows him. Suspension mostly doesn't."
             },
             {
               "texto": "Expulsion is completely out of proportion.",
+              "audio": "esc12_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn5_c.mp3",
               "respuesta_texto": "Proportion to what? That's what they're deciding."
@@ -1000,18 +1111,21 @@
           "opciones": [
             {
               "texto": "Then I want a plan for how he behaves around that boy, written down, before January.",
+              "audio": "esc12_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn6_a.mp3",
               "respuesta_texto": "Nobody's ever asked me for that. I'll draft it."
             },
             {
               "texto": "How do we handle that?",
+              "audio": "esc12_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn6_b.mp3",
               "respuesta_texto": "You tell me. You're the one who has to raise him through it."
             },
             {
               "texto": "Maybe he should change schools.",
+              "audio": "esc12_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn6_c.mp3",
               "respuesta_texto": "The boy who was filmed already asked to change schools."
@@ -1025,18 +1139,21 @@
           "opciones": [
             {
               "texto": "He deleted it the same day, he wrote the letter himself, and he showed up today and spoke.",
+              "audio": "esc12_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn7_a.mp3",
               "respuesta_texto": "All three of those are true and I'll say all three."
             },
             {
               "texto": "He's a good student. No prior incidents.",
+              "audio": "esc12_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn7_b.mp3",
               "respuesta_texto": "That's in the file. I meant about this week."
             },
             {
               "texto": "He's a kid. Kids do stupid things.",
+              "audio": "esc12_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn7_c.mp3",
               "respuesta_texto": "That's a sentence that helps nobody in that room."
@@ -1050,18 +1167,21 @@
           "opciones": [
             {
               "texto": "That it's fair, that it's over, and that he's still my son. In that order.",
+              "audio": "esc12_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc12_a3bn8_a.mp3",
               "respuesta_texto": "In that order. Yes. Go sit down."
             },
             {
               "texto": "That we'll get through it.",
+              "audio": "esc12_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc12_a3bn8_b.mp3",
               "respuesta_texto": "Say the first part too. That it's fair."
             },
             {
               "texto": "That we'll fight it if we have to.",
+              "audio": "esc12_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc12_a3bn8_c.mp3",
               "respuesta_texto": "Then he learns the lesson is how to argue."

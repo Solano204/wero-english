@@ -14,7 +14,11 @@ export function conRutasDeAudio(esc: EscenarioHistoria): EscenarioHistoria {
       nodos: acto.nodos.map((nodo) => ({
         ...nodo,
         audio: rutaEscenario(nodo.audio),
-        opciones: nodo.opciones.map((op) => ({ ...op, respuesta_audio: rutaEscenario(op.respuesta_audio) })),
+        opciones: nodo.opciones.map((op) => ({
+          ...op,
+          audio: rutaEscenario(op.audio),
+          respuesta_audio: rutaEscenario(op.respuesta_audio),
+        })),
       })),
     })),
     finales: esc.finales.map((fin) => ({ ...fin, audio: rutaEscenario(fin.audio) })),
@@ -26,6 +30,13 @@ export interface FilaAudioEscenario {
   /** Lo que se dice: `texto_audio` si la frase trae anotaciones, si no lo mismo que se ve en pantalla. */
   texto: string;
   voz: string;
+}
+
+/** El audio de cada opción (JSON crudo): lo que el usuario va a decir, en la voz de Wero. Va aparte de los del personaje. */
+export function filasAudioOpciones(esc: EscenarioHistoria): { archivo: string; texto: string }[] {
+  return esc.actos.flatMap((acto) =>
+    acto.nodos.flatMap((nodo) => nodo.opciones.map((op) => ({ archivo: rutaEscenario(op.audio), texto: op.texto })))
+  );
 }
 
 /** Cada audio del escenario (JSON crudo) con su ruta, lo que se dice y la voz de quien habla. */

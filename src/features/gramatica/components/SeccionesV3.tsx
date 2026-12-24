@@ -16,12 +16,16 @@ const ORDEN_FORMAS: readonly TipoForma[] = ['afirmativa', 'negativa', 'interroga
 
 type Formas = NonNullable<GramaticaTema['formas']>;
 
-/** La frase en inglés con su botón de audio chico a la derecha; sin archivo, el botón no se dibuja y el texto ocupa todo. */
-function ConAudio({ audio, children }: { audio?: string; children: React.ReactNode }) {
+/**
+ * La frase en inglés con su botón de audio chico a la derecha y, si la traducción tiene audio, el suyo marcado «ES».
+ * Sin archivo, el botón no se dibuja y el texto ocupa todo.
+ */
+function ConAudio({ audio, audioEs, children }: { audio?: string; audioEs?: string; children: React.ReactNode }) {
   return (
     <View style={styles.conAudio}>
       <View style={styles.flexible}>{children}</View>
       <AudioButton path={audio ?? null} size="sm" descripcion="Escuchar el ejemplo" />
+      <AudioButton path={audioEs ?? null} size="sm" label="ES" descripcion="Escuchar la traducción" />
     </View>
   );
 }
@@ -75,7 +79,7 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
       {conDatos(forma.ejemplos) ? (
         <View style={styles.ejemplos}>
           {forma.ejemplos.map((e, i) => (
-            <ConAudio key={i} audio={e.audio}>
+            <ConAudio key={i} audio={e.audio} audioEs={e.audio_es}>
               <Text style={styles.ingles}>{e.en}</Text>
               <Text style={styles.espanol}>{e.es}</Text>
             </ConAudio>
@@ -93,7 +97,7 @@ export function ListaEjemplos({ ejemplos }: { ejemplos: readonly GramaticaEjempl
     <View style={styles.pila}>
       {ejemplos.map((e, i) => (
         <Card key={i}>
-          <ConAudio audio={e.audio}>
+          <ConAudio audio={e.audio} audioEs={e.audio_es}>
             <Text style={styles.ingles}>{e.en}</Text>
             <Text style={styles.espanol}>{e.es}</Text>
           </ConAudio>
@@ -108,12 +112,15 @@ export function RespuestasCortas({ cortas }: { cortas: Lista<'cortas'> }) {
     <Card>
       {cortas.map((c, i) => (
         <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
-          <Text style={styles.ingles}>{c.pregunta}</Text>
-          <Text style={styles.espanol}>
-            <Text style={styles.si}>{c.si}</Text>
-            {'   '}
-            <Text style={styles.no}>{c.no}</Text>
-          </Text>
+          <ConAudio audio={c.audio_pregunta}>
+            <Text style={styles.ingles}>{c.pregunta}</Text>
+          </ConAudio>
+          <ConAudio audio={c.audio_si}>
+            <Text style={[styles.espanol, styles.si]}>{c.si}</Text>
+          </ConAudio>
+          <ConAudio audio={c.audio_no}>
+            <Text style={[styles.espanol, styles.no]}>{c.no}</Text>
+          </ConAudio>
         </View>
       ))}
     </Card>
@@ -145,6 +152,7 @@ export function ListaErrores({ errores }: { errores: Lista<'errores'> }) {
           <View style={styles.conIcono}>
             <Icon name="check" size="sm" color={color.correct} />
             <Text style={[styles.ingles, styles.flexible]}>{e.bien}</Text>
+            <AudioButton path={e.audio_bien ?? null} size="sm" descripcion="Escuchar lo correcto" />
           </View>
           <TextoNegrita texto={e.por_que} estilo={styles.espanol} />
         </Card>

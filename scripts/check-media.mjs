@@ -121,7 +121,10 @@ if (!ids.length) {
     }
     for (const e of [...(t.usos ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.ejemplos ?? [])]) {
       want(e.audio, `gramática ${t.id}`);
+      want(e.audio_es, `gramática ${t.id}`);
     }
+    for (const e of t.errores ?? []) want(e.audio_bien, `gramática ${t.id}`);
+    for (const c of t.cortas ?? []) for (const r of [c.audio_pregunta, c.audio_si, c.audio_no]) want(r, `gramática ${t.id}`);
   }
   // Derived from the topics, not from the want() calls above: every audio* field anywhere in a topic must be declared.
   // Deleting a want() fails here; deleting the content itself (a use, a form, a topic) does not.
@@ -142,16 +145,18 @@ if (!ids.length) {
     want(v.audio_traduccion, `phrasal ${v.id}`);
     for (const e of [...Object.values(v.formas ?? {}).flat(), ...(v.tiempos ?? [])]) {
       want(e?.audio, `${ORIGEN_PHRASAL_NUEVO} ${v.id}`);
+      want(e?.audio_es, `${ORIGEN_PHRASAL_NUEVO} ${v.id}`);
     }
+    for (const e of v.errores ?? []) want(e.audio_bien, `phrasal ${v.id}`);
   }
 
   // Scenario audio comes from the scenario JSONs through the app's own rule (rutaEscenario), not from medios.json.
-  const { filasAudioEscenario } = await importarTs('src/data/escenariosRutas.ts');
+  const { filasAudioEscenario, filasAudioOpciones } = await importarTs('src/data/escenariosRutas.ts');
   const dirEscenarios = path.join(DATA, 'escenarios');
   const archivosEscenario = fs.existsSync(dirEscenarios) ? fs.readdirSync(dirEscenarios).filter((n) => n.endsWith('.json')).sort() : [];
   for (const nombre of archivosEscenario) {
     const esc = JSON.parse(fs.readFileSync(path.join(dirEscenarios, nombre), 'utf8'));
-    for (const f of filasAudioEscenario(esc)) want(f.archivo, `escenario ${esc.id ?? nombre}`);
+    for (const f of [...filasAudioEscenario(esc), ...filasAudioOpciones(esc)]) want(f.archivo, `escenario ${esc.id ?? nombre}`);
   }
 }
 

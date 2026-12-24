@@ -13,7 +13,7 @@ interface Props {
   bajoElegida?: ReactNode;
 }
 
-/** Las tres opciones de respuesta de un nodo de Aventura; la respuesta sale pegada a la que elegiste. */
+/** Las tres opciones de respuesta de un nodo de Aventura, cada una con su botón para oírla; la respuesta sale pegada a la que elegiste. */
 export function OpcionesNodo({ opciones, elegidaIndice, habilitadas, onElegir, bajoElegida }: Props) {
   const op0 = opciones[0];
   const op1 = opciones[1];
@@ -29,6 +29,7 @@ export function OpcionesNodo({ opciones, elegidaIndice, habilitadas, onElegir, b
       {op0 ? (
         <OptionButton
           label={op0.texto}
+          audio={op0.audio}
           index={0}
           state={estadoDe(0)}
           disabled={!habilitadas || elegidaIndice !== null}
@@ -39,6 +40,7 @@ export function OpcionesNodo({ opciones, elegidaIndice, habilitadas, onElegir, b
       {op1 ? (
         <OptionButton
           label={op1.texto}
+          audio={op1.audio}
           index={1}
           state={estadoDe(1)}
           disabled={!habilitadas || elegidaIndice !== null}
@@ -49,6 +51,7 @@ export function OpcionesNodo({ opciones, elegidaIndice, habilitadas, onElegir, b
       {op2 ? (
         <OptionButton
           label={op2.texto}
+          audio={op2.audio}
           index={2}
           state={estadoDe(2)}
           disabled={!habilitadas || elegidaIndice !== null}

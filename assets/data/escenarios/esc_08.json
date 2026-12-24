@@ -23,18 +23,21 @@
           "opciones": [
             {
               "texto": "Yes, I'm translating. Can you go in short pieces and pause for me?",
+              "audio": "esc08_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n1_a.mp3",
               "respuesta_texto": "Short pieces. Got it. Stop me whenever you need."
             },
             {
               "texto": "Yes, I'll translate for her.",
+              "audio": "esc08_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n1_b.mp3",
               "respuesta_texto": "Great. Let me pull up the imaging."
             },
             {
               "texto": "She understands some English, go ahead.",
+              "audio": "esc08_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n1_c.mp3",
               "respuesta_texto": "I'd rather not rely on some. Let's do it properly."
@@ -48,18 +51,21 @@
           "opciones": [
             {
               "texto": "Hold on. Before I translate that, is 'mass' the word I should use with her?",
+              "audio": "esc08_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n2_a.mp3",
               "respuesta_texto": "Use 'a growth' with her. Mass sounds worse than it is at this stage."
             },
             {
               "texto": "Can you repeat the size? Four centimeters?",
+              "audio": "esc08_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n2_b.mp3",
               "respuesta_texto": "Four point one. In the upper part of the right lung."
             },
             {
               "texto": "Okay, got it, keep going.",
+              "audio": "esc08_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n2_c.mp3",
               "respuesta_texto": "I'd rather you translated that one before I add anything."
@@ -73,18 +79,21 @@
           "opciones": [
             {
               "texto": "So right now there's no diagnosis. Is that correct?",
+              "audio": "esc08_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n3_a.mp3",
               "respuesta_texto": "Correct. Today is 'we found something'. Not 'it is something'."
             },
             {
               "texto": "When will the biopsy results come?",
+              "audio": "esc08_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n3_b.mp3",
               "respuesta_texto": "Seven to ten days. Sooner if I push it, and I will."
             },
             {
               "texto": "But you already know what it is, right?",
+              "audio": "esc08_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n3_c.mp3",
               "respuesta_texto": "I have a suspicion. I'm not going to put a suspicion in your mother's head."
@@ -98,18 +107,21 @@
           "opciones": [
             {
               "texto": "I'll tell her exactly that. Serious, and we move fast. Not more, not less.",
+              "audio": "esc08_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n4_a.mp3",
               "respuesta_texto": "That's the right translation. That's all today is."
             },
             {
               "texto": "Should I use the word 'serious' with her?",
+              "audio": "esc08_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n4_b.mp3",
               "respuesta_texto": "Yes. She'll know from your face anyway. Don't make her guess."
             },
             {
               "texto": "I'm not going to say 'serious' to her today.",
+              "audio": "esc08_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n4_c.mp3",
               "respuesta_texto": "Then she'll agree to a biopsy without knowing why we're rushing."
@@ -123,18 +135,21 @@
           "opciones": [
             {
               "texto": "Let me translate what you've said first, then she'll have questions.",
+              "audio": "esc08_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n5_a.mp3",
               "respuesta_texto": "Of course. Take your time, I'll wait."
             },
             {
               "texto": "I'll ask her.",
+              "audio": "esc08_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n5_b.mp3",
               "respuesta_texto": "Please. And ask her, not me."
             },
             {
               "texto": "She'll ask me later at home.",
+              "audio": "esc08_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n5_c.mp3",
               "respuesta_texto": "She should get to ask the person with the answers."
@@ -148,18 +163,21 @@
           "opciones": [
             {
               "texto": "She'll have me, and I'll bring my sister so she hears it too.",
+              "audio": "esc08_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n6_a.mp3",
               "respuesta_texto": "Two is better. Translation is a lot to carry alone."
             },
             {
               "texto": "I'll be at the next one.",
+              "audio": "esc08_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n6_b.mp3",
               "respuesta_texto": "Good. And consider a second family member."
             },
             {
               "texto": "I can handle it by myself.",
+              "audio": "esc08_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n6_c.mp3",
               "respuesta_texto": "I'm sure you can. I'm saying you shouldn't have to."
@@ -173,18 +191,21 @@
           "opciones": [
             {
               "texto": "Yes. 'Upper lobe' and 'biopsy'. Write them down for me so I say them right.",
+              "audio": "esc08_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n7_a.mp3",
               "respuesta_texto": "Here. I'll write both, plus the word for the test in Spanish."
             },
             {
               "texto": "I think I got most of it.",
+              "audio": "esc08_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n7_b.mp3",
               "respuesta_texto": "Most isn't great for this. Which part was fuzzy?"
             },
             {
               "texto": "No, I understood everything.",
+              "audio": "esc08_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n7_c.mp3",
               "respuesta_texto": "Then tell me back what I said about the biopsy."
@@ -198,18 +219,21 @@
           "opciones": [
             {
               "texto": "Understood. I'll say what you said, and I'll leave the comfort to me, later.",
+              "audio": "esc08_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a1n8_a.mp3",
               "respuesta_texto": "Exactly right. See you in ten days."
             },
             {
               "texto": "Okay. I'll keep it to what you said.",
+              "audio": "esc08_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a1n8_b.mp3",
               "respuesta_texto": "Good. That's harder than it sounds."
             },
             {
               "texto": "She needs to hear something good today.",
+              "audio": "esc08_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a1n8_c.mp3",
               "respuesta_texto": "She needs the truth today. Something good is for when we have one."
@@ -237,18 +261,21 @@
           "opciones": [
             {
               "texto": "They found a growth in your lung. Four centimeters. They don't know what it is yet.",
+              "audio": "esc08_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an1_a.mp3",
               "respuesta_texto": "Four centimeters. Is that big? Show me with your fingers."
             },
             {
               "texto": "They found something in your lung and they need a biopsy.",
+              "audio": "esc08_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an1_b.mp3",
               "respuesta_texto": "Something. Doctors don't say 'something'."
             },
             {
               "texto": "It's nothing confirmed. Don't worry yet.",
+              "audio": "esc08_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an1_c.mp3",
               "respuesta_texto": "Don't tell me not to worry. Tell me what he said."
@@ -262,18 +289,21 @@
           "opciones": [
             {
               "texto": "No. He didn't say it. He said serious, and that we move fast.",
+              "audio": "esc08_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an2_a.mp3",
               "respuesta_texto": "Okay. Then I'm not going to say it either until somebody does."
             },
             {
               "texto": "He didn't say it.",
+              "audio": "esc08_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an2_b.mp3",
               "respuesta_texto": "But he thought it. I saw him not say it."
             },
             {
               "texto": "He never said anything like that.",
+              "audio": "esc08_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an2_c.mp3",
               "respuesta_texto": "You're answering too fast. Slow down and be exact with me."
@@ -287,18 +317,21 @@
           "opciones": [
             {
               "texto": "At instructions, mostly. And once because I didn't understand and didn't say so.",
+              "audio": "esc08_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an3_a.mp3",
               "respuesta_texto": "Then next time say so. In front of me. I don't mind waiting."
             },
             {
               "texto": "At the parts about the next steps.",
+              "audio": "esc08_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an3_b.mp3",
               "respuesta_texto": "And the parts you didn't understand?"
             },
             {
               "texto": "I understood all of it.",
+              "audio": "esc08_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an3_c.mp3",
               "respuesta_texto": "Mijo. I've watched you nod since you were six."
@@ -312,18 +345,21 @@
           "opciones": [
             {
               "texto": "Upper lobe. Biopsy. He wrote them for me, here, take the paper.",
+              "audio": "esc08_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an4_a.mp3",
               "respuesta_texto": "Good. Now I have something to hand the next doctor."
             },
             {
               "texto": "I'll write them down for you at home.",
+              "audio": "esc08_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an4_b.mp3",
               "respuesta_texto": "Now. While you still remember how he said them."
             },
             {
               "texto": "You don't need the English ones.",
+              "audio": "esc08_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an4_c.mp3",
               "respuesta_texto": "I do. Every office in this city is in English."
@@ -337,18 +373,21 @@
           "opciones": [
             {
               "texto": "Tell Carla tonight. Ten days is too long for you to hold this alone.",
+              "audio": "esc08_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an5_a.mp3",
               "respuesta_texto": "Tonight. Will you be there when I tell her?"
             },
             {
               "texto": "What do you want to do?",
+              "audio": "esc08_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an5_b.mp3",
               "respuesta_texto": "I want somebody else to decide one thing today."
             },
             {
               "texto": "Let's wait. No point worrying everybody.",
+              "audio": "esc08_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an5_c.mp3",
               "respuesta_texto": "You mean no point worrying you with everybody."
@@ -362,18 +401,21 @@
           "opciones": [
             {
               "texto": "Straight, all at once, sitting down, with you holding the notebook. I promise.",
+              "audio": "esc08_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an6_a.mp3",
               "respuesta_texto": "With the notebook. Yes. Write that down too."
             },
             {
               "texto": "I'll tell you everything they tell me.",
+              "audio": "esc08_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an6_b.mp3",
               "respuesta_texto": "Everything. Even the numbers I won't like."
             },
             {
               "texto": "Let's cross that bridge when we get there.",
+              "audio": "esc08_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an6_c.mp3",
               "respuesta_texto": "I'm asking you now because later I might not."
@@ -387,18 +429,21 @@
           "opciones": [
             {
               "texto": "Yes. I'm very scared, and I'm still going to be at every appointment.",
+              "audio": "esc08_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an7_a.mp3",
               "respuesta_texto": "Okay. Then we're both scared and we both go. That's fine."
             },
             {
               "texto": "A little. Mostly I want more information.",
+              "audio": "esc08_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an7_b.mp3",
               "respuesta_texto": "That's a man's answer. Try again."
             },
             {
               "texto": "No, I'm fine.",
+              "audio": "esc08_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an7_c.mp3",
               "respuesta_texto": "Your hands are on the wheel and the car isn't on."
@@ -412,18 +457,21 @@
           "opciones": [
             {
               "texto": "Okay. Music or quiet?",
+              "audio": "esc08_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2an8_a.mp3",
               "respuesta_texto": "Music. Something old."
             },
             {
               "texto": "Alright. I won't bring it up.",
+              "audio": "esc08_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2an8_b.mp3",
               "respuesta_texto": "Thank you."
             },
             {
               "texto": "We should use the drive to make a plan.",
+              "audio": "esc08_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2an8_c.mp3",
               "respuesta_texto": "I just asked you for twenty minutes. Give me twenty minutes."
@@ -451,18 +499,21 @@
           "opciones": [
             {
               "texto": "I didn't know. And I'm guessing she told you more than I did.",
+              "audio": "esc08_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn1_a.mp3",
               "respuesta_texto": "She said 'urgent biopsy'. You said 'routine'."
             },
             {
               "texto": "What did she say?",
+              "audio": "esc08_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn1_b.mp3",
               "respuesta_texto": "She used the word urgent. Twice."
             },
             {
               "texto": "She shouldn't be giving you information.",
+              "audio": "esc08_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn1_c.mp3",
               "respuesta_texto": "She gave me my own information. In my own language."
@@ -476,18 +527,21 @@
           "opciones": [
             {
               "texto": "I did. I softened it because I was scared, and that was mine, not yours.",
+              "audio": "esc08_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn2_a.mp3",
               "respuesta_texto": "Yours. Yes. You took my news and made it about what you could stand."
             },
             {
               "texto": "I was trying to protect you.",
+              "audio": "esc08_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn2_b.mp3",
               "respuesta_texto": "From what? From my own lung?"
             },
             {
               "texto": "I translated the important parts.",
+              "audio": "esc08_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn2_c.mp3",
               "respuesta_texto": "You decided which parts were important. That's not translating."
@@ -501,18 +555,21 @@
           "opciones": [
             {
               "texto": "I know. I took eight days from you and I can't give them back.",
+              "audio": "esc08_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn3_a.mp3",
               "respuesta_texto": "No. But you can give me the next eight."
             },
             {
               "texto": "The biopsy is Thursday either way.",
+              "audio": "esc08_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn3_b.mp3",
               "respuesta_texto": "The date isn't what I lost."
             },
             {
               "texto": "Nothing would have been different.",
+              "audio": "esc08_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn3_c.mp3",
               "respuesta_texto": "I would have been different."
@@ -526,18 +583,21 @@
           "opciones": [
             {
               "texto": "A mass. Four point one centimeters. Upper lobe. Serious. Move quickly.",
+              "audio": "esc08_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn4_a.mp3",
               "respuesta_texto": "Thank you. That's the first time you've sounded like a translator."
             },
             {
               "texto": "He said it was serious and we need to move fast.",
+              "audio": "esc08_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn4_b.mp3",
               "respuesta_texto": "And the measurement? He gave a measurement, I saw him point."
             },
             {
               "texto": "I don't remember his exact words.",
+              "audio": "esc08_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn4_c.mp3",
               "respuesta_texto": "You remember. You've been carrying them for eight days."
@@ -551,18 +611,21 @@
           "opciones": [
             {
               "texto": "Yes. At the end. He said not to translate hope she didn't ask for.",
+              "audio": "esc08_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn5_a.mp3",
               "respuesta_texto": "A stranger protected me better than you did."
             },
             {
               "texto": "He said something like that.",
+              "audio": "esc08_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn5_b.mp3",
               "respuesta_texto": "Something like that. Or exactly that?"
             },
             {
               "texto": "He didn't say anything about that.",
+              "audio": "esc08_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn5_c.mp3",
               "respuesta_texto": "Now you're doing it again, in Spanish, in my kitchen."
@@ -576,18 +639,21 @@
           "opciones": [
             {
               "texto": "Take Carla. And let me come too, just not as the translator.",
+              "audio": "esc08_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn6_a.mp3",
               "respuesta_texto": "Not as the translator. As my son. Okay."
             },
             {
               "texto": "Whoever you want. I'll step back if you want.",
+              "audio": "esc08_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn6_b.mp3",
               "respuesta_texto": "I want you there. I just want somebody checking you."
             },
             {
               "texto": "I can do it properly now. I learned.",
+              "audio": "esc08_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn6_c.mp3",
               "respuesta_texto": "Learning on me is what we already tried."
@@ -601,18 +667,21 @@
           "opciones": [
             {
               "texto": "No. From now on you get it word for word, even when it's the worst sentence.",
+              "audio": "esc08_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn7_a.mp3",
               "respuesta_texto": "Word for word. I'm holding you to it in front of Carla."
             },
             {
               "texto": "I'll do better.",
+              "audio": "esc08_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn7_b.mp3",
               "respuesta_texto": "Better isn't a promise, it's a hope."
             },
             {
               "texto": "I'll tell you what you can handle.",
+              "audio": "esc08_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn7_c.mp3",
               "respuesta_texto": "Then you've learned nothing in eight days."
@@ -626,18 +695,21 @@
           "opciones": [
             {
               "texto": "I understand. I made you alone in a room where I was sitting right there.",
+              "audio": "esc08_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a2bn8_a.mp3",
               "respuesta_texto": "Yes. That's exactly it. Now come sit down and we'll start over."
             },
             {
               "texto": "I understand. I'm sorry.",
+              "audio": "esc08_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a2bn8_b.mp3",
               "respuesta_texto": "Sorry's fine. Don't do it again is better."
             },
             {
               "texto": "You're not alone, I've been with you the whole time.",
+              "audio": "esc08_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a2bn8_c.mp3",
               "respuesta_texto": "Being next to me isn't the same as being with me."
@@ -665,18 +737,21 @@
           "opciones": [
             {
               "texto": "Yes. I wrote four. First: is this treatable, in plain words, yes or no?",
+              "audio": "esc08_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an1_a.mp3",
               "respuesta_texto": "Yes. It's treatable. That's a true sentence and you can translate it."
             },
             {
               "texto": "I have some questions written down.",
+              "audio": "esc08_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an1_b.mp3",
               "respuesta_texto": "Good. Let's take them one at a time."
             },
             {
               "texto": "No, you go ahead, we'll follow.",
+              "audio": "esc08_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an1_c.mp3",
               "respuesta_texto": "Ask yours first. You'll listen better after you've been answered."
@@ -690,18 +765,21 @@
           "opciones": [
             {
               "texto": "Say it, and spell it. I'll write it before I say anything to her.",
+              "audio": "esc08_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an2_a.mp3",
               "respuesta_texto": "Carcinoma. C-A-R-C-I-N-O-M-A. Write it, then tell her."
             },
             {
               "texto": "Okay. Say the word.",
+              "audio": "esc08_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an2_b.mp3",
               "respuesta_texto": "It's a carcinoma. Say that word to her, not a softer one."
             },
             {
               "texto": "Maybe give me the simple version.",
+              "audio": "esc08_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an2_c.mp3",
               "respuesta_texto": "The simple version is the word. Simplifying is where families get lost."
@@ -715,18 +793,21 @@
           "opciones": [
             {
               "texto": "What stage is it, and what does that mean for the next year?",
+              "audio": "esc08_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an3_a.mp3",
               "respuesta_texto": "Stage two. The next year is treatment, scans, and a reasonable chance."
             },
             {
               "texto": "What happens next?",
+              "audio": "esc08_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an3_b.mp3",
               "respuesta_texto": "That's the safe question. Ask me the one you're avoiding."
             },
             {
               "texto": "We'd rather not get into that today.",
+              "audio": "esc08_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an3_c.mp3",
               "respuesta_texto": "You'll get into it in the car with less information than I have."
@@ -740,18 +821,21 @@
           "opciones": [
             {
               "texto": "She asked if she's going to die. Should I answer, or do you want to?",
+              "audio": "esc08_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an4_a.mp3",
               "respuesta_texto": "I'll answer. Tell her I'm answering her, not you."
             },
             {
               "texto": "She asked about dying.",
+              "audio": "esc08_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an4_b.mp3",
               "respuesta_texto": "Then let me answer that one carefully. Translate every word."
             },
             {
               "texto": "She was just thinking out loud.",
+              "audio": "esc08_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an4_c.mp3",
               "respuesta_texto": "She asked a direct question. Don't drop it."
@@ -765,18 +849,21 @@
           "opciones": [
             {
               "texto": "Then write them down and I'll read them to her off the paper.",
+              "audio": "esc08_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an5_a.mp3",
               "respuesta_texto": "Smart. Here. Read it exactly as written."
             },
             {
               "texto": "Go slow with the numbers and I'll repeat them back.",
+              "audio": "esc08_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an5_b.mp3",
               "respuesta_texto": "Good. Repeat them back to me before you say them to her."
             },
             {
               "texto": "I'm good with numbers, go ahead.",
+              "audio": "esc08_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an5_c.mp3",
               "respuesta_texto": "Everyone is, until they're in a room like this."
@@ -790,18 +877,21 @@
           "opciones": [
             {
               "texto": "Ask her. I'm not going to answer that one for her.",
+              "audio": "esc08_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an6_a.mp3",
               "respuesta_texto": "Good instinct. I'll ask her and wait for her own answer."
             },
             {
               "texto": "She'd want to decide with us.",
+              "audio": "esc08_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an6_b.mp3",
               "respuesta_texto": "Let's hear it from her."
             },
             {
               "texto": "We'll decide together as a family.",
+              "audio": "esc08_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an6_c.mp3",
               "respuesta_texto": "That's your answer. I need hers."
@@ -815,18 +905,21 @@
           "opciones": [
             {
               "texto": "From her. She's had it at every appointment for twenty years. I finally used it.",
+              "audio": "esc08_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an7_a.mp3",
               "respuesta_texto": "Keep using it. You just made my job half as risky."
             },
             {
               "texto": "I learned from the last appointment.",
+              "audio": "esc08_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an7_b.mp3",
               "respuesta_texto": "That's the right way to learn it, if an expensive one."
             },
             {
               "texto": "I always take notes.",
+              "audio": "esc08_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an7_c.mp3",
               "respuesta_texto": "You didn't last time. That's why I mentioned it."
@@ -840,18 +933,21 @@
           "opciones": [
             {
               "texto": "Yes: what should she watch for at home, and when do we call you instead of waiting?",
+              "audio": "esc08_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3an8_a.mp3",
               "respuesta_texto": "Best question of the day. I'll write both lists."
             },
             {
               "texto": "I think we're good for now.",
+              "audio": "esc08_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3an8_b.mp3",
               "respuesta_texto": "Ask me the home question. Everybody forgets the home question."
             },
             {
               "texto": "No, thank you, we'll call if anything comes up.",
+              "audio": "esc08_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3an8_c.mp3",
               "respuesta_texto": "'Anything' is what I'd like to define for you before you leave."
@@ -875,18 +971,21 @@
           "opciones": [
             {
               "texto": "Then you know the worst version of it, because that's the true one.",
+              "audio": "esc08_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn1_a.mp3",
               "respuesta_texto": "At least you're not opening with an excuse."
             },
             {
               "texto": "I know how it looks.",
+              "audio": "esc08_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn1_b.mp3",
               "respuesta_texto": "It looks like eight days, is how it looks."
             },
             {
               "texto": "I translated what mattered.",
+              "audio": "esc08_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn1_c.mp3",
               "respuesta_texto": "You edited. There's a word for it and it's editing."
@@ -900,18 +999,21 @@
           "opciones": [
             {
               "texto": "Because if I'd said it out loud to you, it would have been real.",
+              "audio": "esc08_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn2_a.mp3",
               "respuesta_texto": "...Okay. That I actually understand."
             },
             {
               "texto": "I was going to call you after the biopsy.",
+              "audio": "esc08_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn2_b.mp3",
               "respuesta_texto": "After. Everything with you is after."
             },
             {
               "texto": "There was nothing to tell you yet.",
+              "audio": "esc08_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn2_c.mp3",
               "respuesta_texto": "Four centimeters is something to tell me."
@@ -925,18 +1027,21 @@
           "opciones": [
             {
               "texto": "I know. That sentence is going to follow me for a long time.",
+              "audio": "esc08_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn3_a.mp3",
               "respuesta_texto": "Good. Let it."
             },
             {
               "texto": "I've apologized to her for that.",
+              "audio": "esc08_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn3_b.mp3",
               "respuesta_texto": "Apologizing is the easy part of this."
             },
             {
               "texto": "The receptionist shouldn't have called.",
+              "audio": "esc08_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn3_c.mp3",
               "respuesta_texto": "The receptionist did her job better than you did."
@@ -950,18 +1055,21 @@
           "opciones": [
             {
               "texto": "I agree. You translate, I take the notes, and we check each other.",
+              "audio": "esc08_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn4_a.mp3",
               "respuesta_texto": "Both of us in the room. Fine. That's actually better."
             },
             {
               "texto": "If that's what Mom wants, okay.",
+              "audio": "esc08_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn4_b.mp3",
               "respuesta_texto": "It's what I want. She'll go along with anything right now."
             },
             {
               "texto": "My English is better than yours.",
+              "audio": "esc08_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn4_c.mp3",
               "respuesta_texto": "Your English was never the problem."
@@ -975,18 +1083,21 @@
           "opciones": [
             {
               "texto": "Stage two. Carcinoma. Upper lobe. Four point one centimeters.",
+              "audio": "esc08_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn5_a.mp3",
               "respuesta_texto": "Okay. You learned the words. That's something."
             },
             {
               "texto": "Stage two. It's treatable.",
+              "audio": "esc08_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn5_b.mp3",
               "respuesta_texto": "Say the other word too. The one you skipped at home."
             },
             {
               "texto": "I don't want to say those words in a parking lot.",
+              "audio": "esc08_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn5_c.mp3",
               "respuesta_texto": "That's how we got here. Not saying words."
@@ -1000,18 +1111,21 @@
           "opciones": [
             {
               "texto": "Twice. Yeah. Once to the illness and once to not being told. I get it.",
+              "audio": "esc08_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn6_a.mp3",
               "respuesta_texto": "That's it. That's exactly it."
             },
             {
               "texto": "I know you're not.",
+              "audio": "esc08_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn6_b.mp3",
               "respuesta_texto": "Then stop defending and start planning with me."
             },
             {
               "texto": "It feels like you are.",
+              "audio": "esc08_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn6_c.mp3",
               "respuesta_texto": "This isn't about your feelings this month."
@@ -1025,18 +1139,21 @@
           "opciones": [
             {
               "texto": "You translate, I drive and take notes, we both go to her house after. No one alone.",
+              "audio": "esc08_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn7_a.mp3",
               "respuesta_texto": "No one alone. Send me that as a message so I have it."
             },
             {
               "texto": "We'll both be there, that's the plan.",
+              "audio": "esc08_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn7_b.mp3",
               "respuesta_texto": "That's attendance, not a plan."
             },
             {
               "texto": "We'll see how it goes.",
+              "audio": "esc08_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn7_c.mp3",
               "respuesta_texto": "No. Not with you, not anymore."
@@ -1050,18 +1167,21 @@
           "opciones": [
             {
               "texto": "We're going to be okay. You get to be angry and I'll still be at every appointment.",
+              "audio": "esc08_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc08_a3bn8_a.mp3",
               "respuesta_texto": "Then I'll be angry quietly. Deal."
             },
             {
               "texto": "I hope so. Give me time.",
+              "audio": "esc08_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc08_a3bn8_b.mp3",
               "respuesta_texto": "Time's the one thing we're short on."
             },
             {
               "texto": "Ask me after Thursday.",
+              "audio": "esc08_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc08_a3bn8_c.mp3",
               "respuesta_texto": "I'm asking now because Thursday I need you steady."

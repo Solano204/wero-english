@@ -197,7 +197,7 @@ async function genera(fila) {
 // ── filas que no viven en medios.json ────────────────────────────────────
 // Las rutas salen de las MISMAS funciones que usa la app (src/config/medios.ts, src/data/escenariosRutas.ts).
 const { rutaLenta } = await importarTs("src/config/medios.ts");
-const { filasAudioEscenario } = await importarTs("src/data/escenariosRutas.ts");
+const { filasAudioEscenario, filasAudioOpciones } = await importarTs("src/data/escenariosRutas.ts");
 const DIR_ESCENARIOS = path.join(RAIZ, "assets", "data", "escenarios");
 
 /** El lento de cada audio en inglés del catálogo (regla rutaLenta): se deriva del original, no se paga. */
@@ -216,6 +216,11 @@ async function filasEscenarios() {
       const clave = `esc_${f.voz}`;
       VOCES[clave] ??= vozPolly(f.voz);
       filas.push({ archivo: f.archivo, tipo: "audio", grupo: "Escenarios", recurso: path.basename(f.archivo, ".mp3"), texto: f.texto, voz: clave });
+    }
+    // Lo que dice el usuario va en grupo aparte y con la voz de Wero (Matthew): con --grupo se genera solo, sin
+    // tocar los 2,445 audios de personaje que ya existen.
+    for (const f of filasAudioOpciones(esc)) {
+      filas.push({ archivo: f.archivo, tipo: "audio", grupo: "Escenarios · opciones", recurso: path.basename(f.archivo, ".mp3"), texto: f.texto, voz: "en" });
     }
   }
   return filas;

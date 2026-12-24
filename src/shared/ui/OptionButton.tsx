@@ -23,6 +23,7 @@ import {
   space,
 } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
+import { AudioButton } from '@/shared/ui/AudioButton';
 import { Icon } from '@/shared/ui/Icon';
 import { Presionable } from '@/shared/ui/Presionable';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
@@ -41,6 +42,11 @@ interface Props {
   alMedir?: (rect: Rect) => void;
   /** La palabra ya salió de aquí (voló al hueco de la frase): el texto se va y queda el veredicto. */
   vaciada?: boolean;
+  /**
+   * Cómo suena la opción (Aventura: es la frase que el usuario va a decir). Con ruta, a su derecha va un botón para
+   * oírla antes de elegirla; tocarlo no la elige.
+   */
+  audio?: string | null;
 }
 
 /** Grosor del filo de luz del veredicto. */
@@ -66,6 +72,7 @@ export function OptionButton({
   compacta = false,
   alMedir,
   vaciada = false,
+  audio = null,
 }: Props) {
   const enter = useSharedValue(0);
   const veredicto = useSharedValue(0);
@@ -114,7 +121,7 @@ export function OptionButton({
   const etiqueta =
     state === 'correct' ? `${label}. Correcta` : state === 'wrong' ? `${label}. No era esta` : label;
 
-  return (
+  const boton = (
     <Presionable
       onPress={alTocar}
       disabled={disabled}
@@ -177,11 +184,20 @@ export function OptionButton({
       </Animated.View>
     </Presionable>
   );
+  if (!audio) return boton;
+  return (
+    <View style={[styles.conAudio, { zIndex: 10 - index }]}>
+      <View style={styles.flexible}>{boton}</View>
+      <AudioButton path={audio} size="sm" descripcion={`Escuchar cómo se dice: ${label}`} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   contenedor: { borderRadius: radius.md, ...shadow.soft },
   atenuada: { opacity: 0.45 },
+  conAudio: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  flexible: { flex: 1 },
   filo: { borderRadius: radius.md, overflow: 'hidden' },
   // Sin borde en reposo: la opción se separa del fondo por su superficie, no por un
   // contorno (con cuatro en pantalla los contornos se leían como una reja). El margen de

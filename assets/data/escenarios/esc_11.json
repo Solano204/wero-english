@@ -23,18 +23,21 @@
           "opciones": [
             {
               "texto": "Hold on. You two talked and then you came to tell me. Which one is it?",
+              "audio": "esc11_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n1_a.mp3",
               "respuesta_texto": "...Okay. That's fair. We talked first."
             },
             {
               "texto": "When did you two talk about this?",
+              "audio": "esc11_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n1_b.mp3",
               "respuesta_texto": "Tuesday. At his house."
             },
             {
               "texto": "If you both agree, then fine.",
+              "audio": "esc11_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n1_c.mp3",
               "respuesta_texto": "Don't do that. Don't give up in the first minute."
@@ -48,18 +51,21 @@
           "opciones": [
             {
               "texto": "It's not a vote, it's a third each. Save me the fight by including me, not counting me.",
+              "audio": "esc11_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n2_a.mp3",
               "respuesta_texto": "A third each. Yes. You're right about the legal part."
             },
             {
               "texto": "Is that how we're doing this? Counting?",
+              "audio": "esc11_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n2_b.mp3",
               "respuesta_texto": "I didn't want to count. Tono counts."
             },
             {
               "texto": "Then why are you even here?",
+              "audio": "esc11_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n2_c.mp3",
               "respuesta_texto": "Because I didn't want you to hear it from him."
@@ -73,18 +79,21 @@
           "opciones": [
             {
               "texto": "Maybe. Has anybody had it looked at, or is that Tono's number?",
+              "audio": "esc11_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n3_a.mp3",
               "respuesta_texto": "It's Tono's number. He talked to a guy."
             },
             {
               "texto": "How much does the roof actually cost?",
+              "audio": "esc11_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n3_b.mp3",
               "respuesta_texto": "He said two hundred thousand. He didn't show me a quote."
             },
             {
               "texto": "Then there's nothing to discuss.",
+              "audio": "esc11_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n3_c.mp3",
               "respuesta_texto": "I expected more of an argument from you."
@@ -98,18 +107,21 @@
           "opciones": [
             {
               "texto": "It does, and I'm not going to pretend it doesn't. I slept in that back room.",
+              "audio": "esc11_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n4_a.mp3",
               "respuesta_texto": "I know you did. Tono forgets that part on purpose."
             },
             {
               "texto": "Yes. It makes it harder.",
+              "audio": "esc11_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n4_b.mp3",
               "respuesta_texto": "Then say that in front of him, not just to me."
             },
             {
               "texto": "It doesn't change the math.",
+              "audio": "esc11_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n4_c.mp3",
               "respuesta_texto": "It changes something. Don't be noble about it."
@@ -123,18 +135,21 @@
           "opciones": [
             {
               "texto": "I want it. And I'd buy you both out over time, with a paper and a date.",
+              "audio": "esc11_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n5_a.mp3",
               "respuesta_texto": "With a paper. Okay. That he might listen to."
             },
             {
               "texto": "I think I do. I need to know what it would cost.",
+              "audio": "esc11_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n5_b.mp3",
               "respuesta_texto": "Then get a real number before Sunday."
             },
             {
               "texto": "I don't know what I want.",
+              "audio": "esc11_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n5_c.mp3",
               "respuesta_texto": "Then the two of us are going to decide it for you."
@@ -148,18 +163,21 @@
           "opciones": [
             {
               "texto": "Then that's the real reason, and we should be talking about that, not the roof.",
+              "audio": "esc11_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n6_a.mp3",
               "respuesta_texto": "...Yeah. The roof is the polite version."
             },
             {
               "texto": "How much does he need?",
+              "audio": "esc11_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n6_b.mp3",
               "respuesta_texto": "He won't say. That's how I know it's bad."
             },
             {
               "texto": "That's his problem, not the house's.",
+              "audio": "esc11_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n6_c.mp3",
               "respuesta_texto": "He's your brother. Try that sentence again."
@@ -173,18 +191,21 @@
           "opciones": [
             {
               "texto": "I'm not fighting. I'm asking for two weeks and one honest number from each of us.",
+              "audio": "esc11_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n7_a.mp3",
               "respuesta_texto": "Two weeks. I can hold him for two weeks."
             },
             {
               "texto": "Nobody said anything about lawyers.",
+              "audio": "esc11_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n7_b.mp3",
               "respuesta_texto": "He did. On Tuesday."
             },
             {
               "texto": "Then let it go to lawyers.",
+              "audio": "esc11_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n7_c.mp3",
               "respuesta_texto": "You don't mean that. Don't say it where I can repeat it."
@@ -198,18 +219,21 @@
           "opciones": [
             {
               "texto": "I'll be calm and I'll bring numbers. Ask him to bring the roof quote.",
+              "audio": "esc11_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n8_a.mp3",
               "respuesta_texto": "I'll ask. He won't have it, and that'll be useful."
             },
             {
               "texto": "I'll be there.",
+              "audio": "esc11_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n8_b.mp3",
               "respuesta_texto": "Be there with something in your hand. He will."
             },
             {
               "texto": "I'll be as calm as he is.",
+              "audio": "esc11_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n8_c.mp3",
               "respuesta_texto": "Then it'll be over in ten minutes."
@@ -237,18 +261,21 @@
           "opciones": [
             {
               "texto": "Then let's start there instead of the roof. How much and by when?",
+              "audio": "esc11_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an1_a.mp3",
               "respuesta_texto": "...Four hundred, by August. That's the whole thing."
             },
             {
               "texto": "Okay. How much do you need?",
+              "audio": "esc11_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an1_b.mp3",
               "respuesta_texto": "Enough that waiting five years doesn't work for me."
             },
             {
               "texto": "Everybody needs cash, Tono.",
+              "audio": "esc11_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an1_c.mp3",
               "respuesta_texto": "Not like this they don't. Don't do that."
@@ -262,18 +289,21 @@
           "opciones": [
             {
               "texto": "Here's the account. I paid the utilities, her medicine and the nurse. Read it.",
+              "audio": "esc11_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an2_a.mp3",
               "respuesta_texto": "...This is more than I thought. Okay."
             },
             {
               "texto": "I was taking care of her, not living for free.",
+              "audio": "esc11_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an2_b.mp3",
               "respuesta_texto": "Prove it. You keep saying it and never showing it."
             },
             {
               "texto": "That's a disgusting thing to say.",
+              "audio": "esc11_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an2_c.mp3",
               "respuesta_texto": "It's a question. You turned it into an insult."
@@ -287,18 +317,21 @@
           "opciones": [
             {
               "texto": "Mariana picked him. Call anybody you want and we'll average the two.",
+              "audio": "esc11_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an3_a.mp3",
               "respuesta_texto": "Average the two. Fine. That I can't argue with."
             },
             {
               "texto": "He's a licensed appraiser. Here's his number.",
+              "audio": "esc11_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an3_b.mp3",
               "respuesta_texto": "I'll call him myself."
             },
             {
               "texto": "You didn't bring one at all, so don't start.",
+              "audio": "esc11_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an3_c.mp3",
               "respuesta_texto": "Here we go. Ten minutes in."
@@ -312,18 +345,21 @@
           "opciones": [
             {
               "texto": "Then I'll take a loan against the house and pay you in August. You get your number.",
+              "audio": "esc11_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an4_a.mp3",
               "respuesta_texto": "You'd take a loan? On yourself?"
             },
             {
               "texto": "What timeline would work for you?",
+              "audio": "esc11_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an4_b.mp3",
               "respuesta_texto": "This year. It has to be this year."
             },
             {
               "texto": "It's not just yours, it's a third yours.",
+              "audio": "esc11_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an4_c.mp3",
               "respuesta_texto": "That's the most lawyer thing anybody's said today."
@@ -337,18 +373,21 @@
           "opciones": [
             {
               "texto": "She doesn't need a side. She needs us to put two real numbers next to each other.",
+              "audio": "esc11_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an5_a.mp3",
               "respuesta_texto": "Mariana: thank you. That's what I've been trying to say since Tuesday."
             },
             {
               "texto": "Let her say it herself.",
+              "audio": "esc11_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an5_b.mp3",
               "respuesta_texto": "Mariana: I want the house to stay in the family and Tono to get paid."
             },
             {
               "texto": "She already picked yours. On Tuesday.",
+              "audio": "esc11_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an5_c.mp3",
               "respuesta_texto": "Mariana: don't use me as a weapon, either of you."
@@ -362,18 +401,21 @@
           "opciones": [
             {
               "texto": "Everything stays until the three of us go through it together. One Saturday, all of us.",
+              "audio": "esc11_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an6_a.mp3",
               "respuesta_texto": "One Saturday. Yeah. I'd want to be there for that."
             },
             {
               "texto": "We'd split everything evenly.",
+              "audio": "esc11_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an6_b.mp3",
               "respuesta_texto": "I don't want it split. I want to be in the room."
             },
             {
               "texto": "I'd keep what's in the house.",
+              "audio": "esc11_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an6_c.mp3",
               "respuesta_texto": "That's exactly what I was afraid of."
@@ -387,18 +429,21 @@
           "opciones": [
             {
               "texto": "A deal. You get market value for your third, in cash, this year, on paper.",
+              "audio": "esc11_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an7_a.mp3",
               "respuesta_texto": "On paper, this year. Write it tonight and I'll sign Thursday."
             },
             {
               "texto": "I'm asking you to let me keep the house.",
+              "audio": "esc11_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an7_b.mp3",
               "respuesta_texto": "Asking is weaker. Make it a deal."
             },
             {
               "texto": "I'm asking as your brother.",
+              "audio": "esc11_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an7_c.mp3",
               "respuesta_texto": "That's the favor version. That's where families break."
@@ -412,18 +457,21 @@
           "opciones": [
             {
               "texto": "Agreed, in writing, before anything else gets signed. That's not even a condition, it's the point.",
+              "audio": "esc11_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an8_a.mp3",
               "respuesta_texto": "Then we're done. Shake my hand before Mariana cries."
             },
             {
               "texto": "Of course she stays. I'd never move Mom.",
+              "audio": "esc11_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an8_b.mp3",
               "respuesta_texto": "In writing, though. Not 'of course'."
             },
             {
               "texto": "She can stay as long as it works.",
+              "audio": "esc11_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an8_c.mp3",
               "respuesta_texto": "'As long as it works.' No. Her name goes on it."
@@ -451,18 +499,21 @@
           "opciones": [
             {
               "texto": "I didn't come. You listed a house I own a third of. Both things are true.",
+              "audio": "esc11_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn1_a.mp3",
               "respuesta_texto": "...We listed it. We didn't sell it. There's a difference."
             },
             {
               "texto": "You listed it without me? Legally?",
+              "audio": "esc11_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn1_b.mp3",
               "respuesta_texto": "We listed it. Nothing's signed with a buyer."
             },
             {
               "texto": "You went behind my back.",
+              "audio": "esc11_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn1_c.mp3",
               "respuesta_texto": "You went to the beach, is what you did."
@@ -476,18 +527,21 @@
           "opciones": [
             {
               "texto": "That's true. I was grieving and I was slow, and you were fast. Both cost something.",
+              "audio": "esc11_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn2_a.mp3",
               "respuesta_texto": "Grieving. We were all grieving, hermano."
             },
             {
               "texto": "I was going to bring one this week.",
+              "audio": "esc11_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn2_b.mp3",
               "respuesta_texto": "This week the sign went up. That's the race you lost."
             },
             {
               "texto": "I don't have to perform for you.",
+              "audio": "esc11_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn2_c.mp3",
               "respuesta_texto": "No. You just had to show up once."
@@ -501,18 +555,21 @@
           "opciones": [
             {
               "texto": "Then stop it with me today. Call them and pull the listing for two weeks.",
+              "audio": "esc11_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn3_a.mp3",
               "respuesta_texto": "Two weeks. I'd have to tell Mariana you asked properly."
             },
             {
               "texto": "Can we pause it? Just a pause.",
+              "audio": "esc11_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn3_b.mp3",
               "respuesta_texto": "A pause costs us the season, they say."
             },
             {
               "texto": "You let them do that.",
+              "audio": "esc11_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn3_c.mp3",
               "respuesta_texto": "I signed a form. I didn't know they'd move her blanket."
@@ -526,18 +583,21 @@
           "opciones": [
             {
               "texto": "Then I'll have a bank letter Monday and your number in cash by August.",
+              "audio": "esc11_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn4_a.mp3",
               "respuesta_texto": "Monday. Okay. Say that to Mariana so it's real."
             },
             {
               "texto": "How long until the first offer, realistically?",
+              "audio": "esc11_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn4_b.mp3",
               "respuesta_texto": "Three weeks in this neighborhood. Maybe less."
             },
             {
               "texto": "I need more time than that.",
+              "audio": "esc11_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn4_c.mp3",
               "respuesta_texto": "Time is what you've been spending."
@@ -551,18 +611,21 @@
           "opciones": [
             {
               "texto": "Then that's the first thing on the paper, before any of our thirds. Her name, her life.",
+              "audio": "esc11_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn5_a.mp3",
               "respuesta_texto": "Her name on it. I hadn't thought of writing it down."
             },
             {
               "texto": "What did you tell her?",
+              "audio": "esc11_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn5_b.mp3",
               "respuesta_texto": "That it depends. That's what I told my mother."
             },
             {
               "texto": "You should have thought about that first.",
+              "audio": "esc11_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn5_c.mp3",
               "respuesta_texto": "I did. Then I got a quote and stopped thinking."
@@ -576,18 +639,21 @@
           "opciones": [
             {
               "texto": "No. I'm going to bring a bank letter and a date, and that's the whole weapon.",
+              "audio": "esc11_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn6_a.mp3",
               "respuesta_texto": "That's a better weapon, honestly."
             },
             {
               "texto": "I don't want to. I want to be included.",
+              "audio": "esc11_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn6_b.mp3",
               "respuesta_texto": "Then be where the decisions are."
             },
             {
               "texto": "I'll do whatever I have to.",
+              "audio": "esc11_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn6_c.mp3",
               "respuesta_texto": "Then I'll tell her she was right about you."
@@ -601,18 +667,21 @@
           "opciones": [
             {
               "texto": "Then tell me now, and it stays with me, and we build the plan around the real thing.",
+              "audio": "esc11_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn7_a.mp3",
               "respuesta_texto": "...Okay. Sit down. It's not good."
             },
             {
               "texto": "Does it change the number or the date?",
+              "audio": "esc11_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn7_b.mp3",
               "respuesta_texto": "The date. It's the date that's killing me."
             },
             {
               "texto": "Then don't tell me, just take the sale.",
+              "audio": "esc11_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn7_c.mp3",
               "respuesta_texto": "Thanks. That's the answer I expected from you."
@@ -626,18 +695,21 @@
           "opciones": [
             {
               "texto": "Seven. I'll be there with the bank letter started and the roof quote in hand.",
+              "audio": "esc11_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn8_a.mp3",
               "respuesta_texto": "Then maybe we don't lose the house. Maybe."
             },
             {
               "texto": "Yeah, I'll be there.",
+              "audio": "esc11_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn8_b.mp3",
               "respuesta_texto": "Be there on time. That's the whole thing with you."
             },
             {
               "texto": "I'll try to make it.",
+              "audio": "esc11_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn8_c.mp3",
               "respuesta_texto": "That's what you said about Sunday."
@@ -665,18 +737,21 @@
           "opciones": [
             {
               "texto": "Then don't. Do the kitchen and I'll do this one and we trade if it gets bad.",
+              "audio": "esc11_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an1_a.mp3",
               "respuesta_texto": "Trade if it gets bad. Okay."
             },
             {
               "texto": "Take your time. There's no rush today.",
+              "audio": "esc11_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an1_b.mp3",
               "respuesta_texto": "There is a rush. The buyer's inspector comes Tuesday."
             },
             {
               "texto": "It's just coats.",
+              "audio": "esc11_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an1_c.mp3",
               "respuesta_texto": "Don't say that to me in here."
@@ -690,18 +765,21 @@
           "opciones": [
             {
               "texto": "Then he takes the table. I'm not trading a table for a grudge.",
+              "audio": "esc11_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an2_a.mp3",
               "respuesta_texto": "He'll cry in his truck. Don't tell him I said that."
             },
             {
               "texto": "Does he know I wanted it too?",
+              "audio": "esc11_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an2_b.mp3",
               "respuesta_texto": "He knows. That's partly why he asked."
             },
             {
               "texto": "I'm not giving him the table.",
+              "audio": "esc11_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an2_c.mp3",
               "respuesta_texto": "Then we're going to spend Saturday on furniture."
@@ -715,18 +793,21 @@
           "opciones": [
             {
               "texto": "Three ways, right now, before anybody has a day to think about it.",
+              "audio": "esc11_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an3_a.mp3",
               "respuesta_texto": "Right now. Yes. That's the smartest thing anybody's said all month."
             },
             {
               "texto": "What do we do with it?",
+              "audio": "esc11_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an3_b.mp3",
               "respuesta_texto": "I don't know. That's why I'm showing both of you instead of one."
             },
             {
               "texto": "Put it back and don't tell Tono.",
+              "audio": "esc11_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an3_c.mp3",
               "respuesta_texto": "I'm not starting the next ten years like that."
@@ -740,18 +821,21 @@
           "opciones": [
             {
               "texto": "I know you were. You came to my house with a signed paper. We both did something.",
+              "audio": "esc11_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an4_a.mp3",
               "respuesta_texto": "We both did. I've been waiting to hear you say the 'both'."
             },
             {
               "texto": "I was angry at you too.",
+              "audio": "esc11_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an4_b.mp3",
               "respuesta_texto": "Say what for. Specifically."
             },
             {
               "texto": "That's in the past.",
+              "audio": "esc11_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an4_c.mp3",
               "respuesta_texto": "It isn't. It's in this house with us."
@@ -765,18 +849,21 @@
           "opciones": [
             {
               "texto": "I'm sure. And Mom's name is on it, so it's two people and a guest room for you.",
+              "audio": "esc11_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an5_a.mp3",
               "respuesta_texto": "A guest room. You put that in the papers?"
             },
             {
               "texto": "I think so. I've run the numbers twice.",
+              "audio": "esc11_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an5_b.mp3",
               "respuesta_texto": "Run them again in December when the roof starts."
             },
             {
               "texto": "It's done. The papers are signed.",
+              "audio": "esc11_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an5_c.mp3",
               "respuesta_texto": "That's not what I asked. I asked if you're sure."
@@ -790,18 +877,21 @@
           "opciones": [
             {
               "texto": "No. And I told him the deal doesn't depend on it, so nobody has to lie later.",
+              "audio": "esc11_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an6_a.mp3",
               "respuesta_texto": "That's the kindest thing you could have done for him."
             },
             {
               "texto": "I don't know. I hope so.",
+              "audio": "esc11_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an6_b.mp3",
               "respuesta_texto": "Hope is how this family ends up in a lawyer's office."
             },
             {
               "texto": "He'd better.",
+              "audio": "esc11_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an6_c.mp3",
               "respuesta_texto": "Then write it down or let it go."
@@ -815,18 +905,21 @@
           "opciones": [
             {
               "texto": "Every year. Same table, same hour, and you two get keys.",
+              "audio": "esc11_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an7_a.mp3",
               "respuesta_texto": "Keys. Okay. Okay, now I'm going to do the coats."
             },
             {
               "texto": "I'd like to, yeah.",
+              "audio": "esc11_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an7_b.mp3",
               "respuesta_texto": "Say it like a plan and I'll put it in my phone."
             },
             {
               "texto": "We'll see how things go.",
+              "audio": "esc11_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an7_c.mp3",
               "respuesta_texto": "That's how families stop having Christmas."
@@ -840,18 +933,21 @@
           "opciones": [
             {
               "texto": "I won't touch the kitchen. The roof, yes. The kitchen stays.",
+              "audio": "esc11_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an8_a.mp3",
               "respuesta_texto": "Then I can leave today without crying in the car."
             },
             {
               "texto": "I wasn't planning to.",
+              "audio": "esc11_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an8_b.mp3",
               "respuesta_texto": "Promise me the tile, at least."
             },
             {
               "texto": "I can't promise that.",
+              "audio": "esc11_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an8_c.mp3",
               "respuesta_texto": "You could have just said yes about tile."
@@ -875,18 +971,21 @@
           "opciones": [
             {
               "texto": "Good. Say it, and I'll answer without looking at the lawyers.",
+              "audio": "esc11_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn1_a.mp3",
               "respuesta_texto": "Was there a week where this could have gone differently?"
             },
             {
               "texto": "Okay. Talk.",
+              "audio": "esc11_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn1_b.mp3",
               "respuesta_texto": "How did we end up paying two men by the hour?"
             },
             {
               "texto": "Maybe we shouldn't.",
+              "audio": "esc11_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn1_c.mp3",
               "respuesta_texto": "Of course. Now you follow instructions."
@@ -900,18 +999,21 @@
           "opciones": [
             {
               "texto": "I knew. We all lost money to prove a point, and I was in on the proving.",
+              "audio": "esc11_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn2_a.mp3",
               "respuesta_texto": "You were in on it. Thank you for not making me the only one."
             },
             {
               "texto": "I heard the number yesterday.",
+              "audio": "esc11_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn2_b.mp3",
               "respuesta_texto": "Forty thousand less. That's what the fight cost."
             },
             {
               "texto": "That's on Tono.",
+              "audio": "esc11_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn2_c.mp3",
               "respuesta_texto": "It's on all three signatures."
@@ -925,18 +1027,21 @@
           "opciones": [
             {
               "texto": "I know. That's the part I'm going to carry. Can I pay the difference for a better one?",
+              "audio": "esc11_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn3_a.mp3",
               "respuesta_texto": "You'd do that? Now?"
             },
             {
               "texto": "Is she okay there?",
+              "audio": "esc11_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn3_b.mp3",
               "respuesta_texto": "She says she is. She says that about everything."
             },
             {
               "texto": "Nobody asked me where she should go.",
+              "audio": "esc11_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn3_c.mp3",
               "respuesta_texto": "Nobody could reach you by then."
@@ -950,18 +1055,21 @@
           "opciones": [
             {
               "texto": "I didn't. So we spent four months and lost him too.",
+              "audio": "esc11_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn4_a.mp3",
               "respuesta_texto": "Yeah. That's the inventory."
             },
             {
               "texto": "Since when?",
+              "audio": "esc11_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn4_b.mp3",
               "respuesta_texto": "Since the second deposition."
             },
             {
               "texto": "That's his choice.",
+              "audio": "esc11_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn4_c.mp3",
               "respuesta_texto": "Everything's a choice. Look where the choices got us."
@@ -975,18 +1083,21 @@
           "opciones": [
             {
               "texto": "And I shouldn't have gone quiet for three weeks. Those two things are the whole case.",
+              "audio": "esc11_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn5_a.mp3",
               "respuesta_texto": "The whole case. Two hundred pages for that."
             },
             {
               "texto": "No, you shouldn't have.",
+              "audio": "esc11_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn5_b.mp3",
               "respuesta_texto": "I just admitted it. You could meet me."
             },
             {
               "texto": "You started it, yes.",
+              "audio": "esc11_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn5_c.mp3",
               "respuesta_texto": "Okay. Then I'll stop talking."
@@ -1000,18 +1111,21 @@
           "opciones": [
             {
               "texto": "No. Let's sign whatever ends it today and split what's left three ways.",
+              "audio": "esc11_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn6_a.mp3",
               "respuesta_texto": "Today. God. Yes."
             },
             {
               "texto": "I want it over. I don't know how.",
+              "audio": "esc11_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn6_b.mp3",
               "respuesta_texto": "You say 'we're done' and the men write it down."
             },
             {
               "texto": "I'm not signing anything today.",
+              "audio": "esc11_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn6_c.mp3",
               "respuesta_texto": "Then I'll see you in October."
@@ -1025,18 +1139,21 @@
           "opciones": [
             {
               "texto": "I'll be there. And I'll call Tono and invite myself to his place too.",
+              "audio": "esc11_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn7_a.mp3",
               "respuesta_texto": "Call him. He answers you faster than me."
             },
             {
               "texto": "I'd like to. Tell me the date.",
+              "audio": "esc11_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn7_b.mp3",
               "respuesta_texto": "The fourteenth. Same as always."
             },
             {
               "texto": "Let's get through today first.",
+              "audio": "esc11_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn7_c.mp3",
               "respuesta_texto": "She's seven. She doesn't know about today."
@@ -1050,18 +1167,21 @@
           "opciones": [
             {
               "texto": "Tell her all three of us are going to be at the same table before Christmas.",
+              "audio": "esc11_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn8_a.mp3",
               "respuesta_texto": "Before Christmas. I'm going to hold you to that one."
             },
             {
               "texto": "Tell her we're finishing it.",
+              "audio": "esc11_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn8_b.mp3",
               "respuesta_texto": "She doesn't care about finishing. She cares about us."
             },
             {
               "texto": "Tell her I did what I could.",
+              "audio": "esc11_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn8_c.mp3",
               "respuesta_texto": "She's heard that from all three of us."

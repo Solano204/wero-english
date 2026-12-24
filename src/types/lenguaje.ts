@@ -36,6 +36,8 @@ export interface PhrasalEjemplo {
   es: string;
   /** aud/phrasal/{id}_{codigo}_en.mp3 */
   audio: string;
+  /** La traducción hablada: aud/phrasal/{id}_{codigo}_es.mp3 */
+  audio_es: string;
   /** Correcto pero casi nadie lo dice: la app puede bajarlo de prioridad. */
   poco_comun?: boolean;
 }
@@ -56,6 +58,8 @@ export interface PhrasalError {
   mal: string;
   bien: string;
   porque: string;
+  /** Cómo suena lo correcto: aud/phrasal/{id}_err{n}_en.mp3 */
+  audio_bien: string;
 }
 
 export interface PhrasalGrupo {
@@ -123,9 +127,9 @@ export interface GramaticaTema {
   /* ---- v3: un tema es v3 si trae `formas`; cada campo puede faltar y la pantalla lo salta ---- */
   usos?: { nombre: string; ejemplo: string; audio?: string }[];
   formas?: Partial<Record<TipoForma, GramaticaForma>>;
-  cortas?: { pregunta: string; si: string; no: string }[];
+  cortas?: { pregunta: string; si: string; no: string; audio_pregunta?: string; audio_si?: string; audio_no?: string }[];
   formacion?: { regla: string; ejemplo: string }[];
-  errores?: { mal: string; bien: string; por_que: string }[];
+  errores?: { mal: string; bien: string; por_que: string; audio_bien?: string }[];
   al_hablar?: string[];
   se_confunde?: { con: string; como: string }[];
   ejercicios?: GramaticaEjercicio[];
@@ -136,6 +140,8 @@ export interface GramaticaEjemplo {
   en: string;
   es: string;
   audio?: string;
+  /** La traducción hablada. */
+  audio_es?: string;
 }
 
 export type TipoForma = 'afirmativa' | 'negativa' | 'interrogativa';
