@@ -12,11 +12,14 @@
  *  - 14: las filas de Juegos / Oír y hablar no llevan foto y su dato va dentro del flujo del texto;
  *  - 18: ninguna tarjeta lleva barra lateral de color ni fondo beige; el significado va en el encabezado;
  *  - 21: la respuesta de Aventura suena sola al elegir y sale justo debajo de la opción elegida.
+ *        Lo de OpcionesNodo se prueba por conducta (se monta y se toca), no leyendo el archivo: cada opción se
+ *        puede oír sin elegirla.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, importarTs, leer } from './lib/importarTs.mjs';
+import { crearMundo, cualquiera } from './lib/montar.mjs';
 
 let total = 0;
 async function prueba(nombre, fn) {
@@ -103,13 +106,68 @@ await prueba('18: ninguna tarjeta con barra lateral de color ni fondo beige', ()
 
 await prueba('21: la respuesta suena sola y sale debajo de la opción elegida', () => {
   assert.match(leer('src/features/aventura/hooks/useAventura.ts'), /await audio\.playAndWait\(opcion\.respuesta_audio\);/);
-  const op = leer('src/features/aventura/components/OpcionesNodo.tsx');
-  for (const i of [0, 1, 2]) {
-    assert.match(op, new RegExp(`onPress=\\{\\(\\) => onElegir\\(${i}, op${i}\\)\\}\\s*/>\\s*\\) : null\\}\\s*\\{op${i} && elegidaIndice === ${i} \\? bajoElegida : null\\}`));
-  }
   const pantalla = leer('src/features/aventura/screens/AventuraScreen.tsx');
   assert.match(pantalla, /bajoElegida=\{\s*\(fase === 'respuesta' \|\| fase === 'shadowing'\) && eleccion \?/);
   assert.match(pantalla, /<AudioButton\s+path=\{eleccion\.opcion\.respuesta_audio\}/);
+});
+
+/* ── 21, by behaviour: the real OpcionesNodo, OptionButton and AudioButton, mounted and pressed ── */
+
+function aventura() {
+  const g = { sonaron: [], elegidas: [] };
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    'src/services/audio.ts': { play: async (r) => (g.sonaron.push(r), true), playSlow: async (r) => (g.sonaron.push(r), true) },
+    'src/services/haptics.ts': cualquiera(),
+    'src/services/media.ts': { estaLocal: () => true },
+    'src/shared/hooks/useHayMedio.ts': { useHayMedio: (ruta) => Boolean(ruta) },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/shared/ui/Icon.tsx': { Icon: () => null },
+    'src/shared/ui/Presionable.tsx': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+    'src/shared/ui/index.ts': {
+      get AudioButton() { return mundo.cargar('src/shared/ui/AudioButton.tsx').AudioButton; },
+      get OptionButton() { return mundo.cargar('src/shared/ui/OptionButton.tsx').OptionButton; },
+    },
+  });
+  const { OpcionesNodo } = mundo.cargar('src/features/aventura/components/OpcionesNodo.tsx');
+  const opciones = ['a', 'b', 'c'].map((x) => ({ texto: `Frase ${x}`, audio: `aud/esc/${x}_op.mp3`, puntos: 0, respuesta_audio: `aud/esc/${x}.mp3`, respuesta_texto: `Respuesta ${x}` }));
+  const dibujar = (extra = {}) =>
+    mundo.aplanar(mundo.montar(mundo.jsx(OpcionesNodo, { opciones, elegidaIndice: null, habilitadas: true, onElegir: (i, o) => g.elegidas.push([i, o.texto]), ...extra })));
+  const tocables = (nodos) => nodos.filter((n) => n.props?.onPress && !n.props.disabled);
+  /** The pressables that are not one of the three options: whatever lets the user hear an option. */
+  const deEscuchar = (nodos) => tocables(nodos).filter((n) => !/^Frase [abc]/.test(n.props.accessibilityLabel ?? mundo.textoDe(n)) || /scuchar/i.test(n.props.accessibilityLabel ?? ''));
+  const deOpcion = (nodos, x) => tocables(nodos).find((n) => !deEscuchar(nodos).includes(n) && mundo.textoDe(n).includes(`Frase ${x}`));
+  return { g, opciones, dibujar, deEscuchar, deOpcion, mundo };
+}
+
+await prueba('21: oír una opción la hace sonar y NO la elige; tocar la opción sí la elige', async () => {
+  const { g, opciones, dibujar, deEscuchar, deOpcion } = aventura();
+  const arbol = dibujar();
+  const botones = deEscuchar(arbol);
+  assert.equal(botones.length, 3, 'cada opción debe traer su propio botón para oírla');
+  for (const [i, b] of botones.entries()) {
+    g.sonaron.length = 0;
+    await b.props.onPress();
+    assert.deepEqual(g.sonaron, [opciones[i].audio], `el botón de la opción ${i + 1} no hizo sonar su audio`);
+    assert.deepEqual(g.elegidas, [], `oír la opción ${i + 1} la eligió`);
+  }
+  g.sonaron.length = 0;
+  deOpcion(arbol, 'b').props.onPress();
+  assert.deepEqual(g.elegidas, [[1, 'Frase b']], 'tocar la opción no la eligió');
+  assert.deepEqual(g.sonaron, [], 'elegir una opción no debe sonar su propio audio: lo que suena es la respuesta del personaje');
+});
+
+await prueba('21: la respuesta del personaje sale justo debajo de la opción elegida', () => {
+  const { dibujar, mundo } = aventura();
+  for (const [elegida, letra] of [[0, 'a'], [1, 'b'], [2, 'c']]) {
+    const arbol = dibujar({ elegidaIndice: elegida, bajoElegida: mundo.jsx('Text', { children: 'LA RESPUESTA' }) });
+    const orden = arbol.filter((n) => n.texto).map((n) => n.texto).filter((t) => /^Frase [abc]$|^LA RESPUESTA$/.test(t));
+    const esperado = ['a', 'b', 'c'].flatMap((x) => (x === letra ? [`Frase ${x}`, 'LA RESPUESTA'] : [`Frase ${x}`]));
+    assert.deepEqual(orden, esperado, `con la opción ${elegida + 1} elegida`);
+  }
+  const sinElegir = dibujar({ bajoElegida: mundo.jsx('Text', { children: 'LA RESPUESTA' }) });
+  assert.ok(!sinElegir.some((n) => n.texto === 'LA RESPUESTA'), 'sin elegir nada no hay respuesta que mostrar');
 });
 
 console.log(`\ncheck:fixes-ui ${total} pruebas ok`);
