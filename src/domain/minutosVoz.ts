@@ -34,6 +34,16 @@ export function saldoAlDia(s: SaldoVoz, ahora: number, r: ReglasVoz): SaldoVoz {
   return { plan: 'suscrito', usadosSeg: 0, disponiblesSeg: r.minutosIncluidosMes * 60, reinicioEn: proximoReinicio(ahora, r) };
 }
 
+/** The Worker is who really charges: what it says is left replaces what the phone had written down. */
+export function conSaldoServidor(local: SaldoVoz, servidor: { plan: PlanVoz; disponibleSeg: number; reinicioMs: number | null }): SaldoVoz {
+  return {
+    plan: servidor.plan,
+    usadosSeg: local.usadosSeg,
+    disponiblesSeg: Math.max(0, Math.floor(servidor.disponibleSeg)),
+    reinicioEn: servidor.reinicioMs,
+  };
+}
+
 export const minutosRestantes = (s: SaldoVoz): number => Math.floor(s.disponiblesSeg / 60);
 export const sinMinutos = (s: SaldoVoz): boolean => s.disponiblesSeg <= 0;
 export const pocosMinutos = (s: SaldoVoz, r: ReglasVoz): boolean => s.disponiblesSeg > 0 && s.disponiblesSeg < r.avisoPocosSeg;

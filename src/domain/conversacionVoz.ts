@@ -1,5 +1,6 @@
 import { etiquetaDia } from './hablar';
 import { minutosRestantes, sinMinutos, type SaldoVoz } from './minutosVoz';
+import type { ErrorConexion, MotivoFin } from './vozEnVivo';
 
 /** La conversación de voz con Wero: en qué punto está la pantalla y qué se le dice a la persona. */
 
@@ -27,6 +28,28 @@ export function estadoInicial(saldo: SaldoVoz, servicioListo: boolean): EstadoCo
 /** Tras descontar lo hablado: si se acabó, la conversación se cierra. */
 export function trasDescontar(estado: EstadoConversacion, saldo: SaldoVoz): EstadoConversacion {
   return estado.tipo === 'hablando' && sinMinutos(saldo) ? { tipo: 'cerrada', motivo: 'sin_minutos' } : estado;
+}
+
+/** Where the screen goes when opening fails: out of minutes closes it, no service says so, anything else lets you retry. */
+export function trasFallar(error: ErrorConexion): EstadoConversacion {
+  if (error === 'sin_minutos' || error === 'tope_global') return { tipo: 'cerrada', motivo: error };
+  return error === 'no_disponible' ? { tipo: 'no_disponible' } : { tipo: 'lista' };
+}
+
+/** What to tell the person when it could not open and they can try again. Null: the state already says it. */
+export function avisoDeError(error: ErrorConexion): string | null {
+  if (error === 'sesion') return 'Vuelve a entrar con tu cuenta de Google para hablar con Wero.';
+  if (error === 'microfono') return 'Wero necesita el micrófono. Dale permiso en los ajustes del teléfono.';
+  if (error === 'ocupada') return 'Ya tienes una conversación abierta. Espera unos segundos y vuelve a intentar.';
+  if (error === 'red') return 'No se pudo conectar. Revisa tu internet y vuelve a intentar.';
+  return null;
+}
+
+/** What to tell the person when a conversation that was going ended on its own. Null: the closing card says it. */
+export function avisoDeFin(motivo: MotivoFin): string | null {
+  if (motivo === 'sin_minutos' || motivo === 'tope_global') return null;
+  if (motivo === 'sesion_max') return 'Llegaste al máximo de una conversación. Puedes empezar otra.';
+  return 'Se cortó la conversación. Puedes volver a empezar.';
 }
 
 export function textoMinutos(saldo: SaldoVoz): string {

@@ -7,7 +7,7 @@
  *  - sin minutos se cierra (aunque el servicio no esté); sin Worker la pantalla dice que no está disponible y no
  *    abre nada; con minutos y Worker queda lista;
  *  - mientras se habla, al acabarse los minutos se cierra; los textos del cierre dicen precio, minutos y reinicio;
- *  - sin transporte real, abrirConversacion nunca abre sesión (no gasta minutos).
+ *  - hay Worker configurado (por https) y, en un teléfono sin el módulo de audio, abrirConversacion no abre nada.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,7 +46,13 @@ process.env.TZ = 'America/Mexico_City';
 const { VOZ } = await importar('src/config/voz.ts');
 const conv = await importar('src/domain/conversacionVoz.ts');
 const min = await importar('src/domain/minutosVoz.ts');
-const servicio = await importar('src/services/conversacionVoz.ts');
+// The service now talks to native modules: they are swapped for inert ones (its behaviour is check:voz-en-vivo's job).
+const { importarTs } = await import('./lib/importarTs.mjs');
+const servicio = await importarTs('src/services/conversacionVoz.ts', {
+  '@modules/wero-google-auth': 'export const iniciarSesionAutomatica = async () => null;',
+  '@modules/wero-voz-audio': 'export const disponible = false;',
+  'src/services/audio/nativo.ts': 'export const permisoMicrofono = async () => false;',
+});
 
 const DIC = Date.UTC(2026, 11, 15, 18);
 const saldo = (plan, disponiblesSeg, reinicioEn = null) => ({ plan, usadosSeg: 0, disponiblesSeg, reinicioEn });
@@ -98,9 +104,9 @@ await prueba('el cierre: prueba gastada ofrece 99 pesos y 120 minutos; suscripto
   assert.match(conv.textoCierre('tope_global', saldo('prueba', 100), VOZ, DIC).cuerpo, /no se gastaron/);
 });
 
-await prueba('sin transporte real nunca abre sesión; sin workerUrl el servicio no está configurado', async () => {
-  assert.equal(VOZ.workerUrl, '');
-  assert.equal(servicio.servicioConfigurado(), false);
+await prueba('hay Worker de voz, por https; en un teléfono sin el módulo de audio no se abre sesión (no gasta minutos)', async () => {
+  assert.match(VOZ.workerUrl, /^https:\/\/[a-z0-9.-]+\.workers\.dev$/);
+  assert.equal(servicio.servicioConfigurado(), true);
   assert.deepEqual(await servicio.abrirConversacion(), { ok: false, error: 'no_disponible' });
 });
 

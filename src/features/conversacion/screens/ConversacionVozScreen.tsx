@@ -7,6 +7,7 @@ import { textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@
 import type { SaldoVoz } from '@/domain/minutosVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
 import { Button, Card, Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
+import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { color, font, layout, radius, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -21,7 +22,12 @@ const BOTON_HABLAR = 96;
  */
 export function ConversacionVozScreen() {
   const nav = useNavigation<Nav>();
-  const { carga, saldo, estado, hablar, terminar } = useConversacionVoz();
+  const { carga, saldo, estado, aviso, hablar, terminar } = useConversacionVoz();
+  const { pedir, hoja } = useConsentimiento();
+  // The microphone consent comes first: nothing is opened, and no minute is spent, without it.
+  const hablarConPermiso = async (): Promise<void> => {
+    if (await pedir('microfono')) await hablar();
+  };
 
   return (
     <Screen>
@@ -29,10 +35,11 @@ export function ConversacionVozScreen() {
       <Carga carga={carga} style={styles.relleno} vacio={<NotaInfo>Inicia sesión para hablar con Wero.</NotaInfo>}>
         {() =>
           saldo && estado ? (
-            <Contenido saldo={saldo} estado={estado} hablar={hablar} terminar={terminar} volver={() => nav.goBack()} />
+            <Contenido saldo={saldo} estado={estado} aviso={aviso} hablar={hablarConPermiso} terminar={terminar} volver={() => nav.goBack()} />
           ) : null
         }
       </Carga>
+      {hoja}
     </Screen>
   );
 }
@@ -40,12 +47,13 @@ export function ConversacionVozScreen() {
 interface ContenidoProps {
   saldo: SaldoVoz;
   estado: EstadoConversacion;
+  aviso: string | null;
   hablar: () => Promise<void>;
   terminar: () => Promise<void>;
   volver: () => void;
 }
 
-function Contenido({ saldo, estado, hablar, terminar, volver }: ContenidoProps) {
+function Contenido({ saldo, estado, aviso, hablar, terminar, volver }: ContenidoProps) {
   if (estado.tipo === 'cerrada') {
     const cierre = textoCierre(estado.motivo, saldo, VOZ, Date.now());
     return (
@@ -86,6 +94,7 @@ function Contenido({ saldo, estado, hablar, terminar, volver }: ContenidoProps) 
         <Text style={styles.botonEtiqueta}>{hablando ? 'Terminar' : 'Hablar'}</Text>
       </View>
 
+      {aviso && !hablando ? <NotaInfo>{aviso}</NotaInfo> : null}
       {estado.tipo === 'no_disponible' ? (
         <NotaInfo>La conversación con Wero llega pronto. Mientras tanto tus minutos no se gastan.</NotaInfo>
       ) : null}

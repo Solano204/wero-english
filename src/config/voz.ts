@@ -20,6 +20,11 @@ export const VOZ = {
   descuentoCadaSegundos: 10,
   /** Con menos de esto se avisa que se están acabando los minutos (segundos). */
   avisoPocosSeg: 60,
-  /** URL del Worker de voz. Vacía: la pantalla muestra que la voz aún no está disponible. */
-  workerUrl: '',
+  /** URL del Worker de voz. Vacía: la pantalla muestra que la voz aún no está disponible. La llave del modelo vive allá, nunca aquí. */
+  workerUrl: 'https://wero-voz.carlosjosuelopezsolano98.workers.dev' as string,
+  /** El micrófono sale a 16 kHz y la voz del modelo llega a 24 kHz: PCM de 16 bits, mono. */
+  tasaMicrofonoHz: 16000,
+  tasaVozHz: 24000,
+  /** Cuánto se espera a que el modelo diga que está listo antes de rendirse (segundos). */
+  esperaConexionSeg: 12,
 } as const;

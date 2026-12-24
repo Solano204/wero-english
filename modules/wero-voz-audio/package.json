@@ -1,0 +1,8 @@
+{
+  "name": "wero-voz-audio",
+  "version": "1.0.0",
+  "description": "Micrófono y altavoz en PCM crudo para la conversación de voz con Wero.",
+  "main": "index.ts",
+  "license": "UNLICENSED",
+  "private": true
+}
