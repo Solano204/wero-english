@@ -247,6 +247,53 @@ await prueba('18: la nota informativa es una tarjeta normal con su ícono, sin b
   // The error sequence (labels in words, no side bar) is proven on the 194 real errors in check:error-escena.
 });
 
+// Restores what two source-reading assertions used to guard (fix 18, phoneme page): "how it is made" and "what goes
+// wrong" are ordinary cards, not tinted warning boxes. Proven on every real phoneme.
+await prueba('18: en la ficha de fonema, «Cómo se hace» y «Qué sale mal» son tarjetas normales, sin fondo de aviso ni barra', async () => {
+  const { color } = await importarTs('src/theme/paleta.ts');
+  const { fonemas } = JSON.parse(leer('assets/data/fonemas.json'));
+  const tema = new Proxy({ color }, { get: (o, k) => (k in o ? o[k] : cualquiera()) });
+  const anfitrion = (nombre) => (props) => mundo.jsx(nombre, props);
+  const mundo = crearMundo({
+    'src/theme/index.ts': tema,
+    'src/services/audio.ts': cualquiera(),
+    'src/shared/hooks/useHayMedio.ts': { useHayMedio: (ruta) => Boolean(ruta) },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/shared/hooks/useTemporizador.ts': { useTemporizador: () => ({ cuadro() {}, esperar() {} }) },
+    'src/shared/ui/index.ts': { Badge: () => null, Icon: () => null, Button: anfitrion('Button'), Card: ({ children, style }) => mundo.jsx('Card', { style, children }) },
+    'src/shared/ui/esqueleto/index.ts': cualquiera(),
+    'src/shared/ui/fx/OndaVoz.tsx': { OndaVoz: () => null },
+    'src/shared/ui/fx/useVozEnVivo.ts': { useVozEnVivo: () => ({ sonando: false, duracion: 0 }) },
+    'src/features/sonidos/components/DueloPar.tsx': { DueloPar: anfitrion('DueloPar') },
+    'src/features/sonidos/components/MapaBoca.tsx': { MapaBoca: () => null },
+    'src/features/sonidos/components/RenglonPalabra.tsx': { RenglonPalabra: anfitrion('RenglonPalabra') },
+    'src/features/sonidos/components/ViajeSimbolo.tsx': { SIMBOLO_GRANDE: {} },
+  });
+  const { PaginaFonema } = mundo.cargar('src/features/sonidos/components/PaginaFonema.tsx');
+  const DE_AVISO = new Set(Object.entries(color).filter(([k]) => /warn|aviso|risk|wrongSoft|accentSoft/i.test(k)).map(([, v]) => v));
+  assert.ok(DE_AVISO.size >= 2, 'la paleta ya no trae tonos de aviso con qué comparar');
+  const estilo = (n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter((x) => x && typeof x === 'object'));
+  let bloques = 0;
+  for (const f of fonemas) {
+    const raiz = mundo.montar(mundo.jsx(PaginaFonema, { key: f.id, fonema: f, esActual: true, simboloOculto: false, repitiendo: false, alRepetir() {}, alPracticar() {} }));
+    const arbol = mundo.aplanar(raiz);
+    for (const cuerpo of [f.como_producirlo, f.el_error_tipico].filter(Boolean)) {
+      const cadena = arbol.filter((n) => n.hijos && mundo.aplanar(n.hijos).some((h) => h.texto === cuerpo));
+      assert.ok(cadena.length > 0, `${f.id}: no se dibuja «${cuerpo.slice(0, 30)}…»`);
+      assert.ok(cadena.some((n) => n.type === 'Card'), `${f.id}: ese texto no va dentro de una tarjeta`);
+      // From the card inwards: whatever wraps the text must not be tinted or marked with a side bar.
+      const desdeLaTarjeta = cadena.slice(cadena.findLastIndex((n) => n.type === 'Card'));
+      for (const n of desdeLaTarjeta) {
+        const e = estilo(n);
+        assert.ok(!DE_AVISO.has(e.backgroundColor), `${f.id}: el bloque volvió a tener un fondo de aviso (${e.backgroundColor})`);
+        assert.ok(!('borderLeftWidth' in e) && !('borderStartWidth' in e), `${f.id}: el bloque volvió a llevar barra lateral`);
+      }
+      bloques++;
+    }
+  }
+  assert.ok(bloques >= fonemas.length, `solo se revisaron ${bloques} bloques en ${fonemas.length} fonemas`);
+});
+
 // The one rule of this file that is still read from the source, on purpose: it is a rule about every file of the app
 // ("no component draws a coloured side bar"), not about how one component behaves.
 await prueba('18: ningún componente de la app dibuja una barra lateral de color', () => {
