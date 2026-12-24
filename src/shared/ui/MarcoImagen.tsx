@@ -42,6 +42,11 @@ interface Props {
   /** Alto fijo. Solo tiene efecto junto con `ancho`; sin él, se estira al contenedor y queda cuadrado. */
   alto?: number;
   /**
+   * Proporción del marco (ancho entre alto) cuando no lleva medidas fijas: se estira al ancho del contenedor. Por
+   * omisión, cuadrado. Un marco apaisado muestra la ilustración cuadrada entera sobre su propio fondo, sin recortarla.
+   */
+  razon?: number;
+  /**
    * Antes de responder, en los ejercicios donde la imagen regala el significado (Estudio): no se ve nada de ella, ni
    * la silueta, y aparece completa al contestar. El nombre viene de cuando se mostraba desenfocada.
    */
@@ -66,7 +71,7 @@ interface Props {
  * `scrollY`/`zoomEntrada` son solo de Detalle. Con reducir movimiento no hay fundido,
  * paralaje ni zoom, y la imagen aparece de golpe.
  */
-export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = false, scrollY, zoomEntrada = false, style }: Props) {
+export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedida = RAZON, desenfocada = false, scrollY, zoomEntrada = false, style }: Props) {
   const reducido = useMovimientoReducido();
   const [cargada, setCargada] = useState(false);
   const [fallo, setFallo] = useState(false);
@@ -83,7 +88,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
   const razon = razonCargada ?? (medidas?.width && medidas.height ? medidas.width / medidas.height : null);
   // Si la imagen tiene la proporción del marco, lo llena (si hay que recortar, desde arriba: nunca se cortan
   // cabezas). Si no, se muestra completa sobre `FONDO_TARJETA_IMAGEN`, el mismo beige liso del arte: no se ve la costura.
-  const razonMarco = ancho && alto ? ancho / alto : RAZON;
+  const razonMarco = ancho && alto ? ancho / alto : razonPedida;
   const llena = razon === null || Math.abs(razon - razonMarco) / razonMarco <= TOLERANCIA_RAZON;
 
   // Cambió la frase (o su imagen): se olvida el fallo/carga anterior en el mismo render (sin un cuadro con el
@@ -119,7 +124,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
     };
   });
 
-  const caja: ViewStyle = ancho && alto ? { width: ancho, height: alto } : { alignSelf: 'stretch', aspectRatio: RAZON };
+  const caja: ViewStyle = ancho && alto ? { width: ancho, height: alto } : { alignSelf: 'stretch', aspectRatio: razonPedida };
 
   return (
     <View style={[styles.marco, caja, style]} accessible={false} importantForAccessibility="no-hide-descendants">

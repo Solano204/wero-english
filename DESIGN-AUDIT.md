@@ -34,7 +34,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | COLOR-3 | colores de marca (acento, primario, neutro) sin escala 50–900 | 0 |
 | COLOR-4 | pares texto/superficie bajo AA | 20 |
 | TIPO-1 | familias: fuente del sistema, `CharisSIL` sin cargar, `monospace` | 0 |
-| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 26 |
+| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 25 |
 | TIPO-2b | line-height del cuerpo fuera de 1.4–1.6 | 1 |
 | TIPO-4 | títulos ≥ 28 px sin letterSpacing negativo | 2 |
 | ESP-1 | espaciado fuera de 4/8 | 2 |
@@ -48,7 +48,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | EST-vacio | pantallas que cargan datos sin estado vacío | 3 |
 | EST-error | pantallas que cargan datos sin estado de error | 0 |
 | TXT-1 | texto de contenido cortado con `numberOfLines={1}` | 1 |
-| TXT-2 | texto de contenido variable en una fila con ícono, botón o badge sin poder encogerse | 1 |
+| TXT-2 | texto de contenido variable en una fila con ícono, botón o badge sin poder encogerse | 0 |
 | RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 5 |
 | RND-2 | hooks con dependencias que cambian en cada render | 0 |
 | RND-3 | estado por intervalo, cuadro o scroll que repinta toda la pantalla | 1 |
@@ -99,7 +99,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/shared/ui/fx/CableTrazo.tsx:80`
 - `src/shared/ui/fx/OndaVoz.tsx:124`
 - `src/shared/ui/Hoja.tsx:110`
-- `src/shared/ui/MarcoImagen.tsx:167`
+- `src/shared/ui/MarcoImagen.tsx:172`
 - `src/shared/ui/MuroDesbloqueo.tsx:73`
 - `src/shared/ui/OptionButton.tsx:144`
 - `src/shared/ui/Screen.tsx:163`
@@ -136,13 +136,12 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 **TIPO-1 · Máximo 2 familias; prohibidas Inter, Roboto, Arial y Space Grotesk como default.** Familias de `font.family` (`tokens.ts`), incrustadas en el APK por el plugin de `expo-font` en `app.json`: Bricolage Grotesque (títulos), Instrument Sans (cuerpo) y Charis SIL (IPA). Un `fontFamily` que no salga de `font.family`, o un texto sin familia, cae a la fuente del sistema (en Android, **Roboto**). Ocurrencias fuera de `font.family`:
 - (ninguno)
 
-**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (26):
+**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (25):
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:253` — intro: fontSize sm = 13
 - `src/features/ajustes/screens/DownloadsScreen.tsx:110` — resumenTotal: fontSize sm = 13
 - `src/features/ajustes/screens/PerfilScreen.tsx:128` — cambiarTexto: fontSize sm = 13
 - `src/features/ajustes/screens/SettingsScreen.tsx:239` — versionTexto: fontSize sm = 13
 - `src/features/aventura/components/BloqueShadowing.tsx:78` — rondaTexto: fontSize sm = 13
-- `src/features/aventura/components/EscenaActo.tsx:38` — texto: fontSize xs = 12
 - `src/features/aventura/components/TarjetaEscenario.tsx:146` — estadoTexto: fontSize xs = 12
 - `src/features/aventura/components/TarjetaEscenario.tsx:150` — gancho: fontSize sm = 13
 - `src/features/aventura/components/VistaFinalAventura.tsx:91` — badgeTexto: fontSize xs = 12
@@ -298,7 +297,7 @@ Sin carga: 1 de 25 · sin vacío: 3 · sin error: 0.
 Otros 5 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 
 **TXT-2 · Un texto de contenido variable en una fila con un ícono, un botón o un badge tiene que poder encogerse** (`flex`, `flexShrink`, `flexGrow`, `width` o `maxWidth` en su estilo). En una fila de React Native el texto no se encoge por omisión: uno largo empuja a su hermano fuera de la tarjeta y su audio queda cortado (el bug de `PhraseBlock`). Hallazgos:
-- `src/features/sonidos/components/PaginaFonema.tsx:58` — `{titulo}` comparte fila con <Icon> y no puede encogerse
+- (ninguno)
 
 ## c) Rendimiento
 
@@ -326,7 +325,7 @@ Otros 5 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/cuenta/components/TextoLegal.tsx:34` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:41` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:54` — key por índice
-- `src/features/errores/components/SecuenciaMalentendido.tsx:279` — key por índice
+- `src/features/errores/components/SecuenciaMalentendido.tsx:283` — key por índice
 - `src/features/estudio/screens/StudyScreen.tsx:46` — key por índice
 - `src/features/gramatica/components/EjercicioHueco.tsx:23` — key por índice
 - `src/features/gramatica/components/EjercicioHueco.tsx:75` — key por índice
@@ -440,4 +439,4 @@ Archivos que pintan `<AudioButton>`: `features/vocabulario/components/EntryRow.t
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":20,"TIPO-1":0,"TIPO-2":26,"TIPO-2b":1,"TIPO-4":2,"ESP-1":2,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":2,"IA-3":0,"EST-carga":1,"EST-vacio":3,"EST-error":0,"TXT-1":1,"TXT-2":1,"RND-1":5,"RND-2":0,"RND-3":1,"AUD-1":20994,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":20,"TIPO-1":0,"TIPO-2":25,"TIPO-2b":1,"TIPO-4":2,"ESP-1":2,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":2,"IA-3":0,"EST-carga":1,"EST-vacio":3,"EST-error":0,"TXT-1":1,"TXT-2":0,"RND-1":5,"RND-2":0,"RND-3":1,"AUD-1":20994,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->

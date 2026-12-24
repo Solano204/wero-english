@@ -1,0 +1,92 @@
+/**
+ * check:error-escena — every error card illustration that exists is drawn, inside "Lo que entienden".
+ *
+ * 194 error scenes sat in R2 with no screen drawing them. Each one pictures what the other person understood
+ * ("I am constipated": Wero on the doctor's table), so it goes in that card of the error detail, under its text.
+ * By behaviour: the real SecuenciaMalentendido is mounted for each of the 194 real errors and its tree inspected.
+ *
+ *   npm run check:error-escena
+ */
+import assert from 'node:assert/strict';
+import { leer } from './lib/importarTs.mjs';
+import { crearMundo, cualquiera } from './lib/montar.mjs';
+
+const { errores } = JSON.parse(leer('assets/data/errores.json'));
+
+// The sequence schedules its animation with timers: nothing to wait for here.
+globalThis.setTimeout = () => 0;
+globalThis.clearTimeout = () => {};
+
+const anfitrion = (nombre) => (props) => mundo.jsx(nombre, props);
+const mundo = crearMundo({
+  'src/theme/index.ts': cualquiera(),
+  'src/services/audio.ts': cualquiera(),
+  'src/services/marcas.ts': { marcasDe: () => undefined },
+  'src/domain/marcas.ts': { analizar: () => ({ palabras: [], envolvente: [] }) },
+  'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+  'src/shared/ui/index.ts': { Icon: () => null, Button: anfitrion('Button'), Card: ({ children }) => mundo.jsx('Card', { children }) },
+  'src/shared/ui/GrupoAudio.tsx': { GrupoAudio: () => null },
+  'src/shared/ui/MarcoImagen.tsx': { MarcoImagen: anfitrion('MarcoImagen') },
+  'src/shared/ui/fx/CableTrazo.tsx': { CableTrazo: () => null },
+  'src/shared/ui/fx/FraseKaraoke.tsx': { FraseKaraoke: () => null },
+  'src/shared/ui/fx/useVozEnVivo.ts': { useVozEnVivo: () => ({ sonando: false, lenta: false, duracion: 0 }) },
+  'src/shared/ui/CorreccionFrase.tsx': { VistaCorreccion: ({ bien }) => mundo.jsx('Text', { children: bien }), useCorreccion: () => cualquiera() },
+  'src/features/errores/components/SenalRota.tsx': { SenalRota: ({ texto }) => mundo.jsx('Text', { children: texto }) },
+});
+const { SecuenciaMalentendido } = mundo.cargar('src/features/errores/components/SecuenciaMalentendido.tsx');
+
+function secuencia(error) {
+  const arbol = mundo.aplanar(mundo.montar(mundo.jsx(SecuenciaMalentendido, { key: error.id, error })));
+  const lugar = (texto) => arbol.findIndex((n) => n.texto === texto);
+  return {
+    marcos: arbol.filter((n) => n.type === 'MarcoImagen'),
+    iMarco: arbol.findIndex((n) => n.type === 'MarcoImagen'),
+    iRotuloEntienden: lugar('Lo que entienden'),
+    iEntienden: lugar(error.lo_que_entienden),
+    iRotuloCorrecto: lugar('Lo correcto'),
+  };
+}
+
+let total = 0;
+function prueba(nombre, fn) {
+  fn();
+  total++;
+  console.log(`  ok  ${nombre}`);
+}
+
+prueba('los datos traen las ilustraciones', () => {
+  assert.ok(errores.length >= 150 && errores.every((e) => e.imagen), 'ya no todos los errores traen imagen: revisa esta prueba');
+});
+
+prueba('ninguna ilustración se queda sin dibujar: cada error muestra la suya, una sola vez', () => {
+  for (const e of errores) {
+    const { marcos } = secuencia(e);
+    assert.equal(marcos.length, 1, `${e.id}: se dibujan ${marcos.length} ilustraciones`);
+    assert.equal(marcos[0].props.path, e.imagen, `${e.id}: dibuja la imagen de otro error`);
+  }
+});
+
+prueba('va dentro de «Lo que entienden»: bajo ese texto y antes de «Lo correcto»', () => {
+  for (const e of errores) {
+    const p = secuencia(e);
+    assert.ok(p.iRotuloEntienden >= 0 && p.iEntienden > p.iRotuloEntienden && p.iRotuloCorrecto > p.iEntienden, `${e.id}: la secuencia perdió sus tres partes`);
+    assert.ok(p.iMarco > p.iEntienden, `${e.id}: la ilustración va antes de lo que se entendió`);
+    assert.ok(p.iMarco < p.iRotuloCorrecto, `${e.id}: la ilustración quedó en «Lo correcto» o después`);
+  }
+});
+
+prueba('el marco es apaisado: la ilustración cuadrada no empuja «Lo correcto» fuera de la pantalla', () => {
+  for (const e of errores) {
+    const [marco] = secuencia(e).marcos;
+    const razon = marco.props.ancho && marco.props.alto ? marco.props.ancho / marco.props.alto : marco.props.razon;
+    assert.ok(Number(razon) >= 1.5, `${e.id}: el marco mide ${razon ?? 'cuadrado'} de ancho por 1 de alto`);
+  }
+});
+
+prueba('un error sin ilustración no deja hueco', () => {
+  const sin = { ...errores[0], id: 'sin_imagen', imagen: '' };
+  assert.equal(secuencia(sin).marcos.length, 0);
+});
+
+console.log(`\ncheck:error-escena ${total} pruebas ok (${errores.length} ilustraciones)`);
+process.exit(0);

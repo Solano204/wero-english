@@ -80,7 +80,9 @@
     "check:worklets": "node scripts/check-worklets.mjs",
     "check:arbol-por-tag": "node scripts/check-arbol-por-tag.mjs",
     "check:aventura": "node scripts/check-aventura.mjs",
+    "check:error-escena": "node scripts/check-error-escena.mjs",
     "check:medio-vivo": "node scripts/check-medio-vivo.mjs",
+    "check:onboarding": "node scripts/check-onboarding.mjs",
     "check:phrasal-usos": "node scripts/check-phrasal-usos.mjs",
     "presupuesto": "node scripts/presupuesto.mjs",
     "verificar": "node scripts/verificar.mjs"

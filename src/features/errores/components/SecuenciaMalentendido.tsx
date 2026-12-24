@@ -19,6 +19,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Button, Card, Icon } from '@/shared/ui';
 import { GrupoAudio, type ControlAudio } from '@/shared/ui/GrupoAudio';
+import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { CableTrazo } from '@/shared/ui/fx/CableTrazo';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
@@ -41,6 +42,9 @@ import {
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { ErrorCard } from '@/types';
 import { SenalRota } from './SenalRota';
+
+/** El marco de la escena: apaisado, para que la ilustración cuadrada no empuje «Lo correcto» fuera de la pantalla. */
+const RAZON_ESCENA = 16 / 9;
 
 /** Espera antes de arrancar, para que termine la transición de la pantalla. */
 const RETRASO_ENTRADA = motionDuration.base;
@@ -294,6 +298,8 @@ export function SecuenciaMalentendido({ error: e }: Props) {
                 <Text style={[styles.rotulo, styles.rotuloAviso]}>Lo que entienden</Text>
               </View>
               <SenalRota texto={e.lo_que_entienden} estilo={styles.textoEntienden} disparo={glitch} />
+              {/* La escena dibuja justo esto: lo que la otra persona entendió. */}
+              {e.imagen ? <MarcoImagen path={e.imagen} razon={RAZON_ESCENA} /> : null}
             </Card>
           </Animated.View>
 
