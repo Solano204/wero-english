@@ -151,16 +151,16 @@ await prueba('21: oír una opción la hace sonar y NO la elige; tocar la opción
   assert.deepEqual(g.sonaron, [], 'elegir una opción no debe sonar su propio audio: lo que suena es la respuesta del personaje');
 });
 
-await prueba('21: la respuesta del personaje sale justo debajo de la opción elegida', () => {
+// Spec changed on purpose (24 dec 2026, plan 02-ARREGLAR/3-A): the options that were not chosen used to stay, greyed out.
+await prueba('21: al elegir, las otras dos opciones se van; queda la elegida y, justo debajo, la respuesta del personaje', () => {
   const { dibujar, mundo } = aventura();
+  const frases = (arbol) => arbol.filter((n) => n.texto).map((n) => n.texto).filter((t) => /^Frase [abc]$|^LA RESPUESTA$/.test(t));
   for (const [elegida, letra] of [[0, 'a'], [1, 'b'], [2, 'c']]) {
     const arbol = dibujar({ elegidaIndice: elegida, bajoElegida: mundo.jsx('Text', { children: 'LA RESPUESTA' }) });
-    const orden = arbol.filter((n) => n.texto).map((n) => n.texto).filter((t) => /^Frase [abc]$|^LA RESPUESTA$/.test(t));
-    const esperado = ['a', 'b', 'c'].flatMap((x) => (x === letra ? [`Frase ${x}`, 'LA RESPUESTA'] : [`Frase ${x}`]));
-    assert.deepEqual(orden, esperado, `con la opción ${elegida + 1} elegida`);
+    assert.deepEqual(frases(arbol), [`Frase ${letra}`, 'LA RESPUESTA'], `con la opción ${elegida + 1} elegida`);
   }
   const sinElegir = dibujar({ bajoElegida: mundo.jsx('Text', { children: 'LA RESPUESTA' }) });
-  assert.ok(!sinElegir.some((n) => n.texto === 'LA RESPUESTA'), 'sin elegir nada no hay respuesta que mostrar');
+  assert.deepEqual(frases(sinElegir), ['Frase a', 'Frase b', 'Frase c'], 'sin elegir se ven las tres y ninguna respuesta');
 });
 
 /* ── 21, the whole screen: the real AventuraScreen and useAventura on the real first scenario ── */
@@ -169,7 +169,7 @@ async function pantallaAventura() {
   const { conRutasDeAudio } = await importarTs('src/data/escenariosRutas.ts');
   const { estadoInicial } = await importarTs('src/domain/aventura.ts');
   const escenario = conRutasDeAudio(JSON.parse(leer('assets/data/escenarios/esc_01.json')));
-  const g = { solas: [], tocadas: [], pendientes: [] };
+  const g = { solas: [], tocadas: [], pendientes: [], bloque: null };
   const datos = { escenario, avanceInicial: estadoInicial(escenario.id) };
   /** What plays by itself goes through playAndWait and only ends when the test says so; a tapped button uses play. */
   const audio = {
@@ -198,7 +198,7 @@ async function pantallaAventura() {
     'src/shared/ui/Presionable.tsx': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
     'src/shared/ui/esqueleto/index.ts': { Hueso: () => null, HuesoBoton: () => null, ProveedorEsqueleto: () => null },
     'src/features/aventura/components/EscenaActo.tsx': { EscenaActo: () => null },
-    'src/features/aventura/components/BloqueShadowing.tsx': { BloqueShadowing: () => null },
+    'src/features/aventura/components/BloqueShadowing.tsx': { BloqueShadowing: (p) => ((g.bloque = p), null) },
     'src/features/aventura/components/VistaFinalAventura.tsx': { VistaFinalAventura: () => null },
     'src/shared/ui/index.ts': {
       get AudioButton() { return mundo.cargar('src/shared/ui/AudioButton.tsx').AudioButton; },
@@ -246,8 +246,9 @@ await prueba('21: al elegir, la respuesta del personaje suena sola y queda bajo 
     const orden = textos(arbol);
     const iOpcion = orden.indexOf(elegida.texto);
     const iRespuesta = orden.indexOf(elegida.respuesta_texto);
-    const iSiguiente = orden.indexOf(nodo.opciones[i + 1].texto);
-    assert.ok(iRespuesta > iOpcion && iRespuesta < iSiguiente, 'la respuesta no quedó entre la opción elegida y la siguiente');
+    // Spec changed on purpose (24 dec 2026): the other two options leave the screen once one is chosen.
+    assert.ok(iOpcion >= 0 && iRespuesta > iOpcion, 'la respuesta no quedó debajo de la opción elegida');
+    for (const otra of nodo.opciones.filter((o) => o !== elegida)) assert.ok(!orden.includes(otra.texto), 'una opción que no se eligió sigue en pantalla');
     for (const otra of nodo.opciones.filter((o) => o !== elegida)) assert.ok(!orden.includes(otra.respuesta_texto), 'se ve la respuesta de una opción que no se eligió');
 
     const repetir = arbol.filter((n) => n.props?.onPress && !n.props.disabled);
@@ -259,6 +260,74 @@ await prueba('21: al elegir, la respuesta del personaje suena sola y queda bajo 
     }
     assert.ok(repitio, 'no hay un botón que vuelva a hacer sonar la respuesta del personaje');
   }
+});
+
+/* ── Aventura, "your turn": hear the line first, repeat after (plan 02-ARREGLAR/3-B, 24 dec 2026) ── */
+
+await prueba('aventura: en «tu turno» la frase suena sola antes de repetir, y las repeticiones esperan a que termine', async () => {
+  const { g, escenario, dibujar, terminarLoQueSuena, mundo } = await pantallaAventura();
+  const nodo = escenario.actos[0].nodos[0];
+  const elegida = nodo.opciones[0];
+  await dibujar();
+  terminarLoQueSuena();
+  const arbol = await dibujar();
+  const boton = arbol.find((n) => n.props?.onPress && !n.props.disabled && !/scuchar/i.test(n.props.accessibilityLabel ?? '') && mundo.textoDe(n).includes(elegida.texto));
+  g.solas.length = 0;
+  boton.props.onPress();
+  await dibujar();
+  assert.deepEqual(g.solas, [elegida.respuesta_audio]);
+  assert.equal(g.bloque, null, 'el turno de repetir salió antes de que el personaje terminara de contestar');
+
+  terminarLoQueSuena();
+  await dibujar();
+  assert.deepEqual(g.solas, [elegida.respuesta_audio, elegida.audio], 'la frase que hay que repetir no sonó sola al llegar el turno');
+  assert.ok(g.bloque, 'no salió el turno de repetir');
+  assert.equal(g.bloque.oyendo, true, 'mientras suena la frase, el bloque debe decir que se está oyendo');
+  assert.equal(g.bloque.audio, elegida.audio, 'el bloque no recibe el audio de la frase elegida');
+  assert.equal(g.bloque.ronda, 1);
+  assert.equal(g.bloque.completo, false);
+
+  terminarLoQueSuena();
+  await dibujar();
+  assert.equal(g.bloque.oyendo, false, 'la frase ya terminó y el bloque sigue «oyendo»: las repeticiones nunca arrancarían');
+  assert.deepEqual(g.tocadas, [], 'nada de esto es un botón tocado');
+});
+
+await prueba('aventura: el botón de oír la frase sale solo si su audio existe y está en el teléfono, y hace sonar ese audio', () => {
+  const g = { sonaron: [], hay: true };
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'src/shared/hooks/useHayMedio.ts': { useHayMedio: (ruta) => Boolean(ruta) && g.hay },
+    'src/shared/ui/fx/PuntosRepeticion.tsx': { PuntosRepeticion: () => null },
+    'src/shared/ui/index.ts': {
+      AudioButton: ({ path, label }) => mundo.jsx('Pressable', { accessibilityLabel: label, onPress: () => g.sonaron.push(path), children: mundo.jsx('Text', { children: label }) }),
+      Button: ({ label, onPress }) => mundo.jsx('Pressable', { onPress, accessibilityLabel: label, children: mundo.jsx('Text', { children: label }) }),
+      Card: ({ children }) => mundo.jsx('Card', { children }),
+    },
+  });
+  const { BloqueShadowing } = mundo.cargar('src/features/aventura/components/BloqueShadowing.tsx');
+  const base = { opcionTexto: 'Could I get a coffee?', ronda: 1, activo: true, completo: false, esUltimoPaso: false, onAlternar() {}, onSiguiente() {} };
+  const dibujar = (extra) => mundo.aplanar(mundo.montar(mundo.jsx(BloqueShadowing, { ...base, ...extra })));
+  const deOir = (arbol) => arbol.filter((n) => n.props?.onPress && /scuchar/i.test(n.props.accessibilityLabel ?? ''));
+  const textos = (arbol) => arbol.filter((n) => n.texto).map((n) => n.texto).join(' | ');
+
+  const con = dibujar({ audio: 'aud/esc/esc01_a1n1_a_op.mp3' });
+  assert.equal(deOir(con).length, 1, 'con audio debe haber un botón para oír la frase');
+  deOir(con)[0].props.onPress();
+  assert.deepEqual(g.sonaron, ['aud/esc/esc01_a1n1_a_op.mp3']);
+  assert.match(textos(con), /Could I get a coffee\?/);
+  assert.match(textos(con), /Repite en voz alta/);
+  assert.match(textos(con), /Repetición 1 de 3/);
+
+  assert.equal(deOir(dibujar({ audio: null })).length, 0, 'sin audio no debe salir un botón muerto');
+  assert.equal(deOir(dibujar({})).length, 0, 'sin audio no debe salir un botón muerto');
+  g.hay = false;
+  assert.equal(deOir(dibujar({ audio: 'aud/esc/esc01_a1n1_a_op.mp3' })).length, 0, 'si el audio no está en el teléfono, el botón no sale');
+  g.hay = true;
+
+  const oyendo = textos(dibujar({ audio: 'aud/esc/esc01_a1n1_a_op.mp3', oyendo: true }));
+  assert.match(oyendo, /Escucha primero/);
+  assert.doesNotMatch(oyendo, /Repetición 1 de 3/, 'mientras se oye la frase todavía no se cuenta ninguna repetición');
 });
 
 console.log(`\ncheck:fixes-ui ${total} pruebas ok`);

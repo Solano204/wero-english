@@ -1,11 +1,16 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Button, Card } from '@/shared/ui';
+import { AudioButton, Button, Card } from '@/shared/ui';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
 import { color, font, space } from '@/theme';
 
 interface Props {
   opcionTexto: string;
+  /** The audio of the line to repeat. Without it (or before it is on the phone) there is no listen button. */
+  audio?: string | null;
+  /** The line is playing right now: the repetitions have not started. */
+  oyendo?: boolean;
   ronda: 1 | 2 | 3;
   activo: boolean;
   completo: boolean;
@@ -20,6 +25,8 @@ interface Props {
  */
 export function BloqueShadowing({
   opcionTexto,
+  audio = null,
+  oyendo = false,
   ronda,
   activo,
   completo,
@@ -27,15 +34,18 @@ export function BloqueShadowing({
   onAlternar,
   onSiguiente,
 }: Props) {
+  const hayAudio = useHayMedio(audio);
+
   return (
     <Card elevated style={styles.card}>
-      <Text style={styles.etiqueta}>Tu turno · Repite en voz alta</Text>
+      <Text style={styles.etiqueta}>{oyendo ? 'Tu turno · Escucha primero' : 'Tu turno · Repite en voz alta'}</Text>
       <Text style={styles.frase}>{opcionTexto}</Text>
+      {audio && hayAudio ? <AudioButton path={audio} size="sm" label="Escuchar la frase" /> : null}
 
       <View style={styles.repeticionZona}>
         <PuntosRepeticion ronda={ronda} />
         <Text style={styles.rondaTexto}>
-          {completo ? 'Repetición completa' : `Repetición ${ronda} de 3`}
+          {oyendo ? 'Escucha cómo suena' : completo ? 'Repetición completa' : `Repetición ${ronda} de 3`}
         </Text>
       </View>
 

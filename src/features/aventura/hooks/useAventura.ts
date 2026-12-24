@@ -62,6 +62,8 @@ export function useAventura(escenarioId: string) {
   const [rondaShadow, setRondaShadow] = useState<1 | 2 | 3>(1);
   const [shadowActivo, setShadowActivo] = useState(true);
   const [shadowCompleto, setShadowCompleto] = useState(false);
+  // The line the person has to repeat is playing: the repetition count waits for it.
+  const [oyendo, setOyendo] = useState(false);
 
   const cicloRef = useRef(0);
   const vivoRef = useRef(true);
@@ -155,7 +157,7 @@ export function useAventura(escenarioId: string) {
   // Cadencia de repetición en voz alta de EarModeScreen (rondas 1, 2 y 3 con pausa).
   useEffect(() => {
     limpiarShadow();
-    if (fase !== 'shadowing' || !shadowActivo || shadowCompleto) return;
+    if (fase !== 'shadowing' || !shadowActivo || shadowCompleto || oyendo) return;
 
     const espera = PAUSA_RONDA_MS[rondaShadow - 1] ?? 1500;
     relojShadowRef.current = setTimeout(() => {
@@ -169,13 +171,21 @@ export function useAventura(escenarioId: string) {
     }, espera);
 
     return limpiarShadow;
-  }, [fase, rondaShadow, shadowActivo, shadowCompleto, limpiarShadow]);
+  }, [fase, rondaShadow, shadowActivo, shadowCompleto, oyendo, limpiarShadow]);
 
   const mostrarOpciones = () => {
     if (fase !== 'personaje') return;
     cicloRef.current++;
     audio.stop();
     setFase('eligiendo');
+  };
+
+  /** "Your turn": the line is heard first, and only then the three repetitions start. Without audio it starts at once. */
+  const oirYRepetir = async (opcion: EscenarioOpcion, vigente: () => boolean) => {
+    setOyendo(true);
+    setFase('shadowing');
+    await audio.playAndWait(opcion.audio ?? null);
+    if (vigente()) setOyendo(false);
   };
 
   const elegirOpcion = async (indice: number, opcion: EscenarioOpcion) => {
@@ -201,7 +211,7 @@ export function useAventura(escenarioId: string) {
 
     await audio.playAndWait(opcion.respuesta_audio);
     if (!vigente()) return;
-    setFase((actual) => (actual === 'respuesta' ? 'shadowing' : actual));
+    await oirYRepetir(opcion, vigente);
   };
 
   const alternarShadow = () => {
@@ -216,13 +226,13 @@ export function useAventura(escenarioId: string) {
   };
 
   const saltarARepetir = () => {
-    if (fase !== 'respuesta') return;
-    cicloRef.current++;
+    if (fase !== 'respuesta' || !eleccion) return;
+    const ciclo = ++cicloRef.current;
     audio.stop();
     setRondaShadow(1);
     setShadowCompleto(false);
     setShadowActivo(true);
-    setFase('shadowing');
+    void oirYRepetir(eleccion.opcion, () => vivoRef.current && cicloRef.current === ciclo);
   };
 
   const siguienteNodo = () => {
@@ -231,6 +241,7 @@ export function useAventura(escenarioId: string) {
     cicloRef.current++;
     limpiarShadow();
     audio.stop();
+    setOyendo(false);
 
     const sig = pendiente;
     setPendiente(null);
@@ -257,6 +268,7 @@ export function useAventura(escenarioId: string) {
     cicloRef.current++;
     limpiarShadow();
     audio.stop();
+    setOyendo(false);
     claveAudioNodoRef.current = null;
     if (user) {
       await reiniciarEscenario(user.id, escenario.id);
@@ -284,6 +296,7 @@ export function useAventura(escenarioId: string) {
     rondaShadow,
     shadowActivo,
     shadowCompleto,
+    oyendo,
     mostrarOpciones,
     elegirOpcion,
     alternarShadow,

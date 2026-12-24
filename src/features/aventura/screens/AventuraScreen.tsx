@@ -48,6 +48,7 @@ export function AventuraScreen() {
     rondaShadow,
     shadowActivo,
     shadowCompleto,
+    oyendo,
     mostrarOpciones,
     elegirOpcion,
     alternarShadow,
@@ -209,6 +210,8 @@ export function AventuraScreen() {
               {fase === 'shadowing' && eleccion ? (
                 <BloqueShadowing
                   opcionTexto={eleccion.opcion.texto}
+                  audio={eleccion.opcion.audio}
+                  oyendo={oyendo}
                   ronda={rondaShadow}
                   activo={shadowActivo}
                   completo={shadowCompleto}
