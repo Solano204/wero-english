@@ -87,3 +87,32 @@ export function etiquetasParticulas(particulas: readonly string[]): string[] {
 export function anunciarForma(forma: { frase: string; significado: string }, indice: number, total: number): string {
   return `${forma.frase}, ${forma.significado}, ${indice + 1} de ${total}`;
 }
+
+/* ── Los usos de una forma: pestañas de «Cómo se usa» y la lista plegada de «En otros tiempos» ── */
+
+/** Las tres pestañas, en el orden en que se enseñan. */
+export const TIPOS_FORMA = ['afirmativa', 'negativa', 'interrogativa'] as const;
+
+const ETIQUETA_TIPO: Record<(typeof TIPOS_FORMA)[number], string> = {
+  afirmativa: 'Afirmativa',
+  negativa: 'Negativa',
+  interrogativa: 'Pregunta',
+};
+
+export function etiquetaTipoForma(tipo: (typeof TIPOS_FORMA)[number]): string {
+  return ETIQUETA_TIPO[tipo];
+}
+
+/** Cada forma trae dos ejemplos: el primero en presente simple y el segundo en pasado simple. */
+export function tiempoDeForma(indice: number): string {
+  return indice === 0 ? 'Presente simple' : 'Pasado simple';
+}
+
+/** Cuántos tiempos se ven antes de tocar «Ver los 6»: con más, la pantalla se vuelve una lista interminable. */
+export const TIEMPOS_A_LA_VISTA = 2;
+
+/** Los tiempos que se dibujan: los primeros mientras la lista está plegada, todos al desplegarla. Los poco comunes van al final. */
+export function tiemposVisibles<T extends { poco_comun?: boolean }>(tiempos: readonly T[], todos: boolean): T[] {
+  const ordenados = [...tiempos.filter((t) => !t.poco_comun), ...tiempos.filter((t) => t.poco_comun)];
+  return todos ? ordenados : ordenados.slice(0, TIEMPOS_A_LA_VISTA);
+}

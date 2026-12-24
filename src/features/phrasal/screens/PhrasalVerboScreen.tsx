@@ -5,6 +5,7 @@ import { EmptyState, Header, Screen } from '@/shared/ui';
 import { ChipsFormas } from '@/features/phrasal/components/ChipsFormas';
 import { DetalleForma } from '@/features/phrasal/components/DetalleForma';
 import { RuletaParticulas } from '@/features/phrasal/components/RuletaParticulas';
+import { UsosForma } from '@/features/phrasal/components/UsosForma';
 import { ViajeVerbo } from '@/features/phrasal/components/ViajeVerbo';
 import { anunciarForma } from '@/domain/phrasal';
 import { color, font, space, text } from '@/theme';
@@ -76,6 +77,7 @@ export function PhrasalVerboScreen() {
               <DetalleForma forma={forma} direccion={cambio.direccion} eje={cambio.eje} />
             </View>
           </GestureDetector>
+          <UsosForma key={forma.id} forma={forma} />
           {conRuleta ? chips : null}
         </ScrollView>
       </Screen>
