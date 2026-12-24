@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useEffectEvent } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   Extrapolation,
@@ -206,7 +206,7 @@ export function ConsolaHoy({
           onTouchStart={interferir}
         >
           <Animated.View ref={refOnda} collapsable={false} onLayout={acomodarOnda} style={styles.recorte} pointerEvents="none">
-            <BlurView intensity={blur.suave} tint="light" style={StyleSheet.absoluteFill} />
+            <Desenfoque intensidad={blur.suave} />
             <OndaSenal
               energia={energiaOnda(pendientes)}
               encendido={encendido}
@@ -276,7 +276,7 @@ export function ConsolaHoy({
 const styles = StyleSheet.create({
   sombra: { borderRadius: radius.lg, padding: space.filo, ...shadow.card },
   hoy: {
-    backgroundColor: color.cardVidrio,
+    backgroundColor: FONDO_VIDRIO,
     borderRadius: radius.lg - 1,
     padding: space.xl,
     gap: space.lg,

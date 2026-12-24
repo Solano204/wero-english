@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated from 'react-native-reanimated';
 import { Button, Icon } from '@/shared/ui';
-import { blur, color, filoLuz, font, radius, shadow, sol, space, aparecer, aparecerSubiendo } from '@/theme';
+import { color, filoLuz, font, radius, shadow, sol, space, aparecer, aparecerSubiendo } from '@/theme';
 
 interface Props {
   /** Del estado (estado/useDesbloqueo): si ya está abierto, si hay usuario y cómo abrirlo. */
@@ -66,8 +66,7 @@ export function MuroDesbloqueo({
       </View>
 
       <Animated.View entering={aparecer()} style={StyleSheet.absoluteFill}>
-        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, styles.velo]} />
+        <Vidrio velo={color.veloMuro} solido={color.veloMuroOpaco} />
       </Animated.View>
 
       <Animated.View entering={aparecerSubiendo()} style={styles.centro}>
@@ -119,7 +118,6 @@ function Punto({ texto }: { texto: string }) {
 
 const styles = StyleSheet.create({
   raiz: { flex: 1 },
-  velo: { backgroundColor: color.veloMuro },
   centro: { flex: 1, justifyContent: 'center', padding: space.lg },
   filo: { borderRadius: radius.xl, padding: space.filo, ...shadow.raised },
   caja: {

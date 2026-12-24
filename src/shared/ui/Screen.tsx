@@ -4,9 +4,9 @@ import Animated, { useAnimatedScrollHandler, type AnimatedRef, type SharedValue 
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
-import { FONDO, aparecer, blur, color, desaparecer, layout, radius, resplandorSol, space } from '@/theme';
+import { FONDO, aparecer, color, desaparecer, layout, radius, resplandorSol, space } from '@/theme';
 import { conFinalAsync } from '@/shared/utils/conFinal';
 
 interface Props {
@@ -241,8 +241,7 @@ export function Screen({
           ]}
           onLayout={flotante !== undefined ? (e) => setInicioFooter(e.nativeEvent.layout.y) : undefined}
         >
-          <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-          <View style={[StyleSheet.absoluteFill, styles.veloFooter]} />
+          <Vidrio />
           {footer}
         </View>
       ) : null}
@@ -279,5 +278,4 @@ const styles = StyleSheet.create({
     borderTopColor: color.bordeVidrio,
     overflow: 'hidden',
   },
-  veloFooter: { backgroundColor: color.veloBarra },
 });

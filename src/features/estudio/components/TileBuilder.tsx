@@ -271,7 +271,8 @@ const styles = StyleSheet.create({
     ...shadow.soft,
   },
   fichaPuesta: {
-    backgroundColor: color.accentSoft,
+    // Sólido (el azul al 12 % ya mezclado): este elemento lleva sombra y un fondo translúcido la deja ver por dentro.
+    backgroundColor: color.surfaceHigh,
     borderColor: color.accent,
   },
   fichaGastada: {

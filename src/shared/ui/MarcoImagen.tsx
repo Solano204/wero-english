@@ -1,9 +1,8 @@
 import React, { useEffect, useState, useEffectEvent } from 'react';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import Svg, { Defs, Line, Pattern, Rect } from 'react-native-svg';
 import Animated, {
   useAnimatedStyle,
@@ -16,7 +15,7 @@ import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
-import { FONDO_TARJETA_IMAGEN, blur, color, motionDuration, radius } from '@/theme';
+import { FONDO_TARJETA_IMAGEN, color, font, motionDuration, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 /** Las ilustraciones son cuadradas: sin medidas fijas, el marco también. */
@@ -42,7 +41,10 @@ interface Props {
   ancho?: number;
   /** Alto fijo. Solo tiene efecto junto con `ancho`; sin él, se estira al contenedor y queda cuadrado. */
   alto?: number;
-  /** Antes de responder, en los ejercicios donde la imagen regala el significado (Estudio). */
+  /**
+   * Antes de responder, en los ejercicios donde la imagen regala el significado (Estudio): no se ve nada de ella, ni
+   * la silueta, y aparece completa al contestar. El nombre viene de cuando se mostraba desenfocada.
+   */
   desenfocada?: boolean;
   /** Con esto, la imagen se queda atrás al hacer scroll (Detalle). */
   scrollY?: SharedValue<number>;
@@ -59,10 +61,10 @@ interface Props {
  * Sin archivo: fondo sobrio (degradado + patrón diagonal al 4 %) y un ícono chico, nunca
  * iniciales. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
  * `surfaceAlt` que el fondo del marco, así que no hay salto de color) y luego un fundido sobre el beige del arte
- * de 220 ms; si falla, el estado vacío. `desenfocada` la muestra con blur fuerte
- * y la imagen a mitad de opacidad; al quitarse, sube a opacidad completa en 320 ms.
+ * de 220 ms; si falla, el estado vacío. `desenfocada` la esconde por completo tras un aviso
+ * («Responde para ver la imagen»); al quitarse, aparece entera en 320 ms.
  * `scrollY`/`zoomEntrada` son solo de Detalle. Con reducir movimiento no hay fundido,
- * paralaje ni zoom, y el desenfoque se quita de golpe.
+ * paralaje ni zoom, y la imagen aparece de golpe.
  */
 export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = false, scrollY, zoomEntrada = false, style }: Props) {
   const reducido = useMovimientoReducido();
@@ -111,12 +113,11 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
   const imagenAnim = useAnimatedStyle(() => {
     const desplazamiento = scrollY ? Math.min(Math.max(scrollY.get(), 0), TOPE_PARALAJE) * PARALAJE : 0;
     return {
-      // Antes de revelar queda a mitad de opacidad, no invisible: se ve que hay algo debajo del blur.
-      opacity: opacidadCarga.get() * (0.5 + 0.5 * revelo.get()),
+      // Antes de revelar no se ve nada: una silueta a media opacidad basta para adivinar la frase.
+      opacity: opacidadCarga.get() * revelo.get(),
       transform: [{ translateY: reducido ? 0 : desplazamiento }, { scale: zoom.get() }],
     };
   });
-  const blurAnim = useAnimatedStyle(() => ({ opacity: 1 - revelo.get() }));
 
   const caja: ViewStyle = ancho && alto ? { width: ancho, height: alto } : { alignSelf: 'stretch', aspectRatio: RAZON };
 
@@ -127,6 +128,11 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
         <ProveedorEsqueleto etiqueta="Cargando la imagen" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
           <Hueso radius={0} style={StyleSheet.absoluteFill} />
         </ProveedorEsqueleto>
+      ) : null}
+      {conImagen && cargada && desenfocada ? (
+        <View style={[StyleSheet.absoluteFill, styles.centro, styles.escondida]}>
+          <Text style={styles.pista}>Responde para ver la imagen</Text>
+        </View>
       ) : null}
       {conImagen ? (
         // Se anima la vista, no la imagen: el Image de expo-image envuelto con
@@ -148,11 +154,6 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, desenfocada = fal
             onError={() => setFallo(true)}
             style={StyleSheet.absoluteFill}
           />
-        </Animated.View>
-      ) : null}
-      {conImagen && desenfocada && !reducido ? (
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, blurAnim]}>
-          <BlurView intensity={blur.fuerte} tint="light" style={StyleSheet.absoluteFill} />
         </Animated.View>
       ) : null}
     </View>
@@ -194,5 +195,7 @@ const styles = StyleSheet.create({
   },
   fondoImagen: { ...StyleSheet.absoluteFill, backgroundColor: FONDO_TARJETA_IMAGEN },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  escondida: { padding: space.md },
+  pista: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textFaint, textAlign: 'center' },
   puntoWrap: { position: 'absolute', left: 10, bottom: 10 },
 });

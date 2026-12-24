@@ -1,6 +1,6 @@
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { StyleSheet, Text, View } from 'react-native';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -11,7 +11,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { IconButton } from '@/shared/ui/IconButton';
 import { Marcador } from '@/shared/ui/fx/Marcador';
 import { BarraFina } from '@/shared/ui/BarraFina';
-import { blur, color, font, layout, space, text } from '@/theme';
+import { color, font, layout, space, text } from '@/theme';
 import { miles } from '@/domain/texto';
 
 /** Scroll (dp) que tarda la banda en llegar a su opacidad completa. */
@@ -41,14 +41,7 @@ export function EncabezadoNiveles({ titulo, estrellas, maximo, scrollY, onBack }
   return (
     <View style={styles.wrap}>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, banda]}>
-        {Platform.OS === 'ios' ? (
-          <>
-            <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-            <View style={[StyleSheet.absoluteFill, styles.velo]} />
-          </>
-        ) : (
-          <View style={[StyleSheet.absoluteFill, styles.solida]} />
-        )}
+        <Vidrio />
         <View style={styles.borde} />
       </Animated.View>
 
@@ -77,8 +70,6 @@ export function EncabezadoNiveles({ titulo, estrellas, maximo, scrollY, onBack }
 
 const styles = StyleSheet.create({
   wrap: { paddingHorizontal: layout.screenPad, paddingTop: space.xs, paddingBottom: space.md, gap: space.sm },
-  velo: { backgroundColor: color.veloBarra },
-  solida: { backgroundColor: color.bgAlto },
   borde: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: color.border },
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   titulo: { flex: 1 },

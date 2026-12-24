@@ -2,13 +2,12 @@ import React, { useContext, useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
+import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Button } from '@/shared/ui';
 import {
   aparecerRapido,
   aparecerSubiendo,
-  blur,
   color,
   desaparecer,
   font,
@@ -56,7 +55,7 @@ export function AvisoDeshacer({ texto, onDeshacer }: Props) {
         altoPestanas > 0 ? { bottom: altoPestanas + insetAbajo + space.md } : null,
       ]}
     >
-      <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
+      <Desenfoque />
       <View style={styles.fila} accessibilityLiveRegion="polite">
         <Text style={styles.mensaje}>{texto}</Text>
         {onDeshacer ? <Button variant="secondary" label="Deshacer" onPress={onDeshacer} /> : null}
@@ -77,7 +76,7 @@ const styles = StyleSheet.create({
     right: space.lg,
     bottom: space.lg,
     borderRadius: radius.lg,
-    backgroundColor: color.cardVidrio,
+    backgroundColor: FONDO_VIDRIO,
     borderWidth: 1,
     borderColor: color.bordeVidrio,
     overflow: 'hidden',

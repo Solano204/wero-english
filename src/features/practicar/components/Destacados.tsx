@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { type SharedValue } from 'react-native-reanimated';
 import { Presionable, ProgressBar } from '@/shared/ui';
@@ -80,7 +80,7 @@ function TarjetaJuego({ id, heroe, indice, ancho, resumenNiveles, dato, scrollY,
             style={[styles.filo, { minHeight: heroe ? tarjeta.heroe : tarjeta.compacta }]}
           >
             <View style={styles.cuerpo}>
-              <BlurView intensity={blur.suave} tint="light" style={StyleSheet.absoluteFill} />
+              <Desenfoque intensidad={blur.suave} />
               <PortadaJuego
                 modo={id}
                 icono={ICONO_MODO[id]}
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   compacta: { flex: 1 },
   llena: { flex: 1 },
   filo: { flex: 1, borderRadius: radius.lg, padding: space.filo, ...shadow.card },
-  cuerpo: { flex: 1, borderRadius: radius.lg - 1, backgroundColor: color.cardVidrio, overflow: 'hidden' },
+  cuerpo: { flex: 1, borderRadius: radius.lg - 1, backgroundColor: FONDO_VIDRIO, overflow: 'hidden' },
   texto: { padding: space.md, gap: space.xs },
   titulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
   linea: {

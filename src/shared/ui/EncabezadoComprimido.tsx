@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { StyleSheet, View } from 'react-native';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -8,7 +8,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { aparecer, blur, color, font, layout, space, text } from '@/theme';
+import { aparecer, color, font, layout, space, text } from '@/theme';
 
 /** Alto del encabezado ya comprimido, debajo del safe area. */
 const ALTO_BANDA = layout.tapMin + space.sm;
@@ -51,14 +51,7 @@ export function EncabezadoComprimido({ titulo, scrollY, entrada = false, derecha
   return (
     <View pointerEvents="box-none">
       <Animated.View pointerEvents="none" style={[styles.banda, { height: top + ALTO_BANDA }, banda]}>
-        {Platform.OS === 'ios' ? (
-          <>
-            <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-            <View style={[StyleSheet.absoluteFill, styles.velo]} />
-          </>
-        ) : (
-          <View style={[StyleSheet.absoluteFill, styles.solida]} />
-        )}
+        <Vidrio />
         <View style={styles.borde} />
       </Animated.View>
       <Animated.View entering={entrada ? aparecer() : undefined} pointerEvents="box-none">
@@ -75,8 +68,6 @@ export function EncabezadoComprimido({ titulo, scrollY, entrada = false, derecha
 
 const styles = StyleSheet.create({
   banda: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
-  velo: { backgroundColor: color.veloBarra },
-  solida: { backgroundColor: color.bgAlto },
   borde: {
     position: 'absolute',
     left: 0,

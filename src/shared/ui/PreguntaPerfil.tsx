@@ -93,7 +93,8 @@ const styles = StyleSheet.create({
     borderColor: color.bordeVidrio,
     ...shadow.soft,
   },
-  opcionOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
+  // Sólido (el azul al 12 % ya mezclado): la opción lleva sombra y un fondo translúcido la deja ver por dentro.
+  opcionOn: { backgroundColor: color.surfaceHigh, borderColor: color.primario },
   opcionTexto: { flex: 1, fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   opcionTextoOn: { fontFamily: font.family.bodyStrong },
   radio: {

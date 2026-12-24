@@ -18,7 +18,7 @@ import * as voz from '@/services/voz';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { blur, color, font, layout, radius, shadow, space, text } from '@/theme';
-import { BlurView } from 'expo-blur';
+import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import { reemplazarGrabacion } from '@/services/audio/grabaciones';
 import type { Entry } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
@@ -227,7 +227,7 @@ export function HablarScreen() {
 
               <View style={styles.orbeZona}>
                 <View style={styles.orbeExterior}>
-                  <BlurView intensity={blur.suave} tint="light" style={StyleSheet.absoluteFill} />
+                  <Desenfoque intensidad={blur.suave} />
                   <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
                 </View>
                 {parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
     width: 148,
     height: 148,
     borderRadius: radius.pill,
-    backgroundColor: color.cardVidrio,
+    backgroundColor: FONDO_VIDRIO,
     borderWidth: 1,
     borderColor: color.bordeVidrio,
     alignItems: 'center',

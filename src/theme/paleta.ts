@@ -30,8 +30,13 @@ export const color = {
   surfaceSolida: '#FAFCFF',
   /** `surface` transparente para desvanecidos laterales. */
   surfaceSinAlfa: 'rgba(250, 252, 255, 0)',
-  /** Velo translúcido blanco sobre BlurView para tarjetas de vidrio escarchado. */
-  cardVidrio: 'rgba(255, 255, 255, 0.72)',
+  /**
+   * Superficie de tarjeta: el blanco al 72 % de antes, ya mezclado sobre `bg`. Opaca a propósito: en Android la sombra
+   * (`elevation`) no se pinta bajo el centro de la vista, y con fondo translúcido ese hueco se veía como una banda clara.
+   */
+  cardVidrio: '#FCFDFF',
+  /** La tarjeta translúcida original, solo para donde hay desenfoque real detrás (iOS): ver `FONDO_VIDRIO`. */
+  cardVidrioTranslucido: 'rgba(255, 255, 255, 0.72)',
 
   // Texto 30%: tinta profunda (#0B0F1A) y neutros fríos legibles sobre claro.
   text: '#0B0F1A',
@@ -145,6 +150,8 @@ export const color = {
   trackFondo: '#DCE5F7',
   /** Velo del muro de desbloqueo sobre BlurView. */
   veloMuro: 'rgba(245, 248, 255, 0.78)',
+  /** El muro sin desenfoque (Android): casi opaco, para que lo bloqueado no se lea a través. */
+  veloMuroOpaco: 'rgba(245, 248, 255, 0.96)',
   /** Velo de la barra de pestañas flotante sobre BlurView. */
   veloBarra: 'rgba(255, 255, 255, 0.78)',
   accentBorde: 'rgba(47, 107, 255, 0.28)',

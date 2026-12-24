@@ -2,14 +2,14 @@ import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import { Button, EmptyState, ErrorCarga, Header, IconButton, Screen } from '@/shared/ui';
 import { Hueso, HuesoBoton, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { AnilloRadio } from '@/features/oido/components/AnilloRadio';
 import { BarraSesion } from '@/shared/ui/fx/BarraSesion';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
-import { blur, color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, space } from '@/theme';
+import { color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useModoOido } from '@/features/oido/hooks/useModoOido';
 
@@ -168,8 +168,7 @@ export function EarModeScreen() {
 
       {/* Vidrio hasta la orilla: el área segura de abajo es parte de la barra, no una franja de otro tono. */}
       <Animated.View style={[styles.controles, { paddingBottom: space.lg + insetAbajo }, estiloBrillo]}>
-        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, styles.veloControles]} />
+        <Vidrio />
         <IconButton icono="previous" etiqueta="Anterior" tamano="lg" onPress={() => saltar(-1)} disabled={idx === 0} />
         <Button
           label={playing ? 'Pausar' : pausadoPorSistema ? 'Seguir escuchando' : empezo ? 'Reanudar' : 'Empezar'}
@@ -244,6 +243,5 @@ const styles = StyleSheet.create({
     borderTopColor: color.bordeVidrio,
     overflow: 'hidden',
   },
-  veloControles: { backgroundColor: color.veloBarra },
   principal: { flex: 1 },
 });

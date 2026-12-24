@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { Desenfoque, FONDO_VIDRIO } from './Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
@@ -135,11 +135,7 @@ export function Card({
           style={StyleSheet.absoluteFill}
         />
       ) : (
-        <BlurView
-          intensity={blur.suave}
-          tint="light"
-          style={StyleSheet.absoluteFill}
-        />
+        <Desenfoque intensidad={blur.suave} />
       )}
       {colores || fuente ? <View style={styles.velo} /> : null}
 
@@ -192,7 +188,7 @@ const styles = StyleSheet.create({
     // Un punto menos de radio que el filo, para que el canto quede
     // parejo por dentro y por fuera.
     borderRadius: radius.lg - 1,
-    backgroundColor: color.cardVidrio,
+    backgroundColor: FONDO_VIDRIO,
     overflow: 'hidden',
   },
   /**

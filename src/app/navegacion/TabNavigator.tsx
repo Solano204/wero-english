@@ -6,7 +6,7 @@ import {
   type BottomTabBarButtonProps,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
-import { BlurView } from 'expo-blur';
+import { Vidrio } from '@/shared/ui/Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   useAnimatedStyle,
@@ -15,7 +15,7 @@ import Animated, {
   withTiming } from 'react-native-reanimated';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { PracticeScreen } from '@/features/practicar/screens/PracticeScreen';
-import { blur, color, filoLuz, font, radius, shadow, sol, space, motionDuration, motionEasing } from '@/theme';
+import { color, filoLuz, font, radius, shadow, sol, space, motionDuration, motionEasing } from '@/theme';
 import { AdBar, Icon, Presionable, type IconName } from '@/shared/ui';
 import { PildoraLiquida } from '@/app/navegacion/PildoraLiquida';
 import * as haptics from '@/services/haptics';
@@ -245,8 +245,7 @@ function FondoBarra() {
       style={styles.filo}
     >
       <View style={styles.filoInterior} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
-        <BlurView intensity={blur.medio} tint="light" style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, styles.veloBarra]} />
+        <Vidrio />
         <PildoraLiquida indice={indice} total={Object.keys(ICONO).length} ancho={ancho} arriba={ARRIBA_PILDORA} />
       </View>
     </LinearGradient>
@@ -376,7 +375,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg - 1,
     overflow: 'hidden',
   },
-  veloBarra: { backgroundColor: color.veloBarra },
   label: {
     fontSize: font.size.xs,
     fontFamily: font.family.bodyStrong,

@@ -8,7 +8,8 @@
  *  - DIS-LETRA   fontSize literal fuera de la escala font.size
  *  - DIS-ESPACIO margin/padding/gap literal que no es múltiplo de la unidad base (space.xs)
  *  - DIS-RADIO   borderRadius literal (distinto de 0) en vez de un token radius.*
- *  - DIS-VIDRIO  superficie de tarjeta opaca (surface/surfaceSolida + radio + padding) en un archivo sin Card ni BlurView
+ *  - DIS-VIDRIO  superficie de tarjeta opaca (surface/surfaceSolida + radio + padding) en un archivo sin Card ni vidrio
+ *               (Vidrio/Desenfoque de @/shared/ui/Vidrio: desenfoque en iOS, superficie opaca en Android)
  *  - DIS-TOQUE   Pressable/Presionable/Touchable con width o height menor a 44 y sin hitSlop
  *  - DIS-REUSO   componente que reimplementa algo de src/shared/ui (mismo nombre, o la primitiva que ya envuelve)
  *
@@ -175,11 +176,11 @@ function toquesChicos(src, bloques, t) {
 const SUPERFICIE = /backgroundColor:\s*color\.(surface|surfaceSolida)\b/;
 
 function superficiesSinVidrio(src, bloques) {
-  if (/\bBlurView\b|<Card\b/.test(src)) return [];
+  if (/<(Vidrio|Desenfoque|Card)\b/.test(src)) return [];
   const out = [];
   for (const [nombre, b] of bloques) {
     if (SUPERFICIE.test(b.cuerpo) && /\bborderRadius:/.test(b.cuerpo) && /\bpadding\w*:/.test(b.cuerpo)) {
-      out.push([b.linea, 'DIS-VIDRIO', `styles.${nombre}: ${b.cuerpo.match(SUPERFICIE)[0]} sin vidrio`, '<Card> de @/shared/ui (BlurView + color.cardVidrio)']);
+      out.push([b.linea, 'DIS-VIDRIO', `styles.${nombre}: ${b.cuerpo.match(SUPERFICIE)[0]} sin vidrio`, '<Card> de @/shared/ui (o <Vidrio>/<Desenfoque> si arma su propia superficie)']);
     }
   }
   return out;

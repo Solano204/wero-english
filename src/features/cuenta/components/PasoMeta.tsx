@@ -70,7 +70,8 @@ const styles = StyleSheet.create({
     ...shadow.card,
   },
   cardOn: {
-    backgroundColor: color.accentSoft,
+    // Sólido (el azul al 12 % ya mezclado): este elemento lleva sombra y un fondo translúcido la deja ver por dentro.
+    backgroundColor: color.surfaceHigh,
     borderColor: color.primario,
   },
   izq: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },
