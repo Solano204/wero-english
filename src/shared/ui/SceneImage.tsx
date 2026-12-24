@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Image } from 'expo-image';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { CACHE_IMAGEN, hayArchivo, imageSource } from '@/services/media';
+import { CACHE_IMAGEN, imageSource } from '@/services/media';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { color, radius, aparecer } from '@/theme';
 
@@ -19,17 +19,12 @@ interface Props {
   ancha?: boolean;
 }
 
-/** ¿Hay archivo de esta imagen (empaquetado o ya descargado)? Sin él no se dibuja ni se reserva lugar. */
-export function hayImagen(path: string | null): boolean {
-  return hayArchivo(path);
-}
-
 /**
  * Imagen de escena.
  *
  * Si el archivo no está no dibuja nada y no reserva espacio: ni un marco con
  * las iniciales de la frase ni un hueco vacío. Quien la usa decide cómo se ve
- * la pantalla sin ella (`hayImagen` lo dice antes de armar el diseño).
+ * la pantalla sin ella (`useHayMedio` lo dice antes de armar el diseño).
  */
 export function SceneImage({ path, size = 200, round = true, style, ancha }: Props) {
   const [failed, setFailed] = useState(false);

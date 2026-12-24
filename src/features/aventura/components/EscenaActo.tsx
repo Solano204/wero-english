@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
-import { hayImagen } from '@/shared/ui/SceneImage';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { rutaImagenActo } from '@/domain/aventura';
 import type { ActoId } from '@/types/aventura';
 import { color, font, radius, space } from '@/theme';
@@ -17,7 +17,8 @@ interface Props {
  */
 export function EscenaActo({ escenarioId, actoId }: Props) {
   const ruta = rutaImagenActo(escenarioId, actoId);
-  if (hayImagen(ruta)) return <MarcoImagen path={ruta} />;
+  const hayImagen = useHayMedio(ruta);
+  if (hayImagen) return <MarcoImagen path={ruta} />;
   return (
     <View style={styles.marcador} accessible={false} importantForAccessibility="no-hide-descendants">
       <Text style={styles.texto}>Imagen de la escena pendiente</Text>

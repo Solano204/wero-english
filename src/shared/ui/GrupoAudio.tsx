@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon, Presionable, type IconName } from '@/shared/ui';
 import { color, font, layout, radius, space } from '@/theme';
-import { hayAudio } from './AudioButton';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 
 export interface ControlAudio {
   clave: string;
@@ -31,25 +31,29 @@ interface Props {
 export function GrupoAudio({ controles, alSonar, alinear = 'inicio' }: Props) {
   return (
     <View style={[styles.grupo, alinear === 'centro' && styles.centro]}>
-      {controles.map((c, i) => {
-        const sinAudio = !hayAudio(c.ruta);
-        return (
-          <Presionable
-            key={c.clave}
-            onPress={() => alSonar(c.ruta, c.lento)}
-            disabled={sinAudio}
-            accessibilityRole="button"
-            accessibilityLabel={c.descripcion}
-            accessibilityState={{ disabled: sinAudio, selected: c.suena }}
-            style={[styles.control, c.suena && styles.controlSuena, sinAudio && styles.sinAudio]}
-          >
-            {i === 0 ? null : <View style={styles.division} />}
-            <Icon name={c.icono} size="sm" color={sinAudio ? color.textFaint : color.accent} />
-            <Text style={styles.etiqueta}>{c.etiqueta}</Text>
-          </Presionable>
-        );
-      })}
+      {controles.map((c, i) => (
+        <Control key={c.clave} control={c} primero={i === 0} alSonar={alSonar} />
+      ))}
     </View>
+  );
+}
+
+/** Un segmento del grupo. Es componente aparte para suscribirse a su propio archivo: se enciende cuando termina de bajar. */
+function Control({ control: c, primero, alSonar }: { control: ControlAudio; primero: boolean; alSonar: Props['alSonar'] }) {
+  const sinAudio = !useHayMedio(c.ruta);
+  return (
+    <Presionable
+      onPress={() => alSonar(c.ruta, c.lento)}
+      disabled={sinAudio}
+      accessibilityRole="button"
+      accessibilityLabel={c.descripcion}
+      accessibilityState={{ disabled: sinAudio, selected: c.suena }}
+      style={[styles.control, c.suena && styles.controlSuena, sinAudio && styles.sinAudio]}
+    >
+      {primero ? null : <View style={styles.division} />}
+      <Icon name={c.icono} size="sm" color={sinAudio ? color.textFaint : color.accent} />
+      <Text style={styles.etiqueta}>{c.etiqueta}</Text>
+    </Presionable>
   );
 }
 

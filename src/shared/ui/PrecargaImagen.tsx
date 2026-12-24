@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
-import { CACHE_IMAGEN, hayArchivo, imageSource } from '@/services/media';
+import { CACHE_IMAGEN, imageSource } from '@/services/media';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 
 interface Props {
   /** La imagen que viene después (ruta relativa del catálogo), o null. */
@@ -19,7 +20,8 @@ interface Props {
  * `MarcoImagen` que la va a mostrar: cuando llega su turno ya está en memoria y no hay decodificación en ese cuadro.
  */
 export function PrecargaImagen({ path, ancho, alto }: Props) {
-  if (!path || !hayArchivo(path)) return null;
+  const hay = useHayMedio(path);
+  if (!path || !hay) return null;
   const source = imageSource(path);
   if (!source) return null;
   return (

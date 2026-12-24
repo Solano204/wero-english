@@ -10,8 +10,8 @@ import {
   Header,
   ProgressBar,
   Screen,
-  hayAudio,
 } from '@/shared/ui';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { Hueso, HuesoBoton, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { BloqueShadowing } from '@/features/aventura/components/BloqueShadowing';
 import { EscenaActo } from '@/features/aventura/components/EscenaActo';
@@ -125,7 +125,6 @@ export function AventuraScreen() {
           const { acto, nodo } = turno;
           const actoNum = numeroActo(acto.id);
           const pasoActual = Math.min(TOTAL_PASOS_ESCENARIO, avance.pasosHechos + 1);
-          const faltaAudioNodo = !hayAudio(nodo.audio);
           const mostrarOpcionesEnPantalla =
             fase === 'eligiendo' || fase === 'respuesta' || fase === 'shadowing';
 
@@ -160,11 +159,7 @@ export function AventuraScreen() {
                   />
                 </View>
                 <Text style={styles.dialogoTexto}>{nodo.texto}</Text>
-                {faltaAudioNodo ? (
-                  <Text style={styles.avisoAudio}>
-                    Audio pendiente de descarga · lee la línea y elige tu respuesta
-                  </Text>
-                ) : null}
+                <AvisoSinAudio ruta={nodo.audio} />
               </Card>
 
               {fase === 'personaje' ? (
@@ -228,6 +223,13 @@ export function AventuraScreen() {
       </Carga>
     </Screen>
   );
+}
+
+/** El aviso bajo la línea del personaje mientras su audio no está en el teléfono; se quita solo cuando termina de bajar. */
+function AvisoSinAudio({ ruta }: { ruta: string | null }) {
+  const hay = useHayMedio(ruta);
+  if (hay) return null;
+  return <Text style={styles.avisoAudio}>Audio pendiente de descarga · lee la línea y elige tu respuesta</Text>;
 }
 
 const styles = StyleSheet.create({

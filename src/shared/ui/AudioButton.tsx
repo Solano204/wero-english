@@ -5,7 +5,7 @@ import { Icon } from '@/shared/ui/Icon';
 import { Presionable } from '@/shared/ui/Presionable';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
-import { estaLocal, hayArchivo } from '@/services/media';
+import { estaLocal } from '@/services/media';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 
 interface Props {
@@ -17,11 +17,6 @@ interface Props {
   descripcion?: string;
   /** Corre justo antes de pedir el audio, sin detener nada por su cuenta. */
   onBeforePlay?: () => void;
-}
-
-/** Empaquetado o ya descargado a disco: lo mismo que acepta media.resolve(). */
-export function hayAudio(path: string | null): boolean {
-  return hayArchivo(path);
 }
 
 /**

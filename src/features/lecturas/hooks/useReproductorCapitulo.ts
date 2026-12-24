@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useSharedValue, type SharedValue } from 'react-native-reanimated';
-import { hayAudio } from '@/shared/ui/AudioButton';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import * as audio from '@/services/audio';
 
 export type EstadoCapitulo = 'idle' | 'cargando' | 'sonando' | 'pausado';
@@ -47,6 +47,7 @@ export interface ReproductorCapitulo {
  * Además publica la posición como valor compartido para que el texto resalte la oración que suena sin pasar por React.
  */
 export function useReproductorCapitulo(path: string | null): ReproductorCapitulo {
+  const hayAudioCapitulo = useHayMedio(path);
   // La pantalla no se apaga mientras se está en el capítulo: si se apaga, la app pasa a segundo
   // plano y el audio se corta (no hay reproducción en segundo plano, a propósito).
   useKeepAwake();
@@ -180,7 +181,7 @@ export function useReproductorCapitulo(path: string | null): ReproductorCapitulo
   return {
     estado,
     progreso,
-    apagado: !hayAudio(path),
+    apagado: !hayAudioCapitulo,
     terminado,
     escuchar,
     pausar,

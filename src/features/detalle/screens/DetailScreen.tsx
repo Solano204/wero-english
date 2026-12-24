@@ -3,7 +3,7 @@ import { StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Badge, Card, Carga, EmptyState, Header, Icon, LevelBadge, Presionable, RiskBadge, Screen } from '@/shared/ui';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
-import { hayImagen } from '@/shared/ui/SceneImage';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { Hueso, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Aparece } from '@/features/detalle/components/Aparece';
 import { BotonGuardar } from '@/shared/ui/BotonGuardar';
@@ -46,6 +46,7 @@ export function DetailScreen() {
     alternarModoLimpio,
     mundosCatalogo,
   } = useDetalleFrase();
+  const hayImagen = useHayMedio(entry?.imagen ?? null);
 
   if (!entry) {
     return (
@@ -81,7 +82,7 @@ export function DetailScreen() {
     entry.vulgaridad > 0 && !mismoTexto(entry.es_neutro, entry.spanish_main);
   const mundo = mundosCatalogo().find((m) => m.id === entry.mundo);
   const tinteMundo = color.world[entry.mundo as WorldId] ?? color.accent;
-  const mostrarImagen = Boolean(entry.imagen) && hayImagen(entry.imagen);
+  const mostrarImagen = Boolean(entry.imagen) && hayImagen;
 
   return (
     <Animated.View style={[styles.raiz, entradaAnim]}>

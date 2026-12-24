@@ -36,8 +36,13 @@ function cargar(archivo, cache) {
 
 const aUrl = (js) => `data:text/javascript;base64,${Buffer.from(js).toString('base64')}`;
 const cacheComun = new Map();
+/** Con `reemplazos` como Map ya armado (`cacheDe`), varias importaciones comparten los mismos módulos. */
+export const cacheDe = (reemplazos) =>
+  new Map(Object.entries(reemplazos).map(([r, js]) => [r.startsWith('src/') ? path.join(ROOT, r) : r, aUrl(js)]));
 export function importarTs(rel, reemplazos) {
-  const cache = reemplazos
+  const cache = reemplazos instanceof Map
+    ? reemplazos
+    : reemplazos
     ? new Map(Object.entries(reemplazos).map(([r, js]) => [r.startsWith('src/') ? path.join(ROOT, r) : r, aUrl(js)]))
     : cacheComun;
   return import(cargar(path.join(ROOT, rel), cache));

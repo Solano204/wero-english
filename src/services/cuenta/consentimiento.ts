@@ -61,10 +61,21 @@ export async function rechazadoVigente(tipo: TipoConsentimiento): Promise<boolea
   return c !== null && !c.aceptado && c.version === VERSION_AVISO;
 }
 
+const alGuardarOyentes = new Set<(tipo: TipoConsentimiento, aceptado: boolean) => void>();
+
+/** Avisa cada vez que una respuesta queda guardada: quien esperaba ese permiso (las descargas) se entera sin preguntar de nuevo. */
+export function alGuardar(oyente: (tipo: TipoConsentimiento, aceptado: boolean) => void): () => void {
+  alGuardarOyentes.add(oyente);
+  return () => {
+    alGuardarOyentes.delete(oyente);
+  };
+}
+
 export async function guardar(tipo: TipoConsentimiento, aceptado: boolean): Promise<void> {
   const c: Consentimiento = { tipo, aceptado, version: VERSION_AVISO, fecha: new Date().toISOString() };
   try {
     await AsyncStorage.setItem(clave(tipo), JSON.stringify(c));
+    alGuardarOyentes.forEach((o) => o(tipo, aceptado));
   } catch (err) {
     // Si no se pudo guardar, la hoja se vuelve a mostrar la próxima vez: nunca se asume un sí.
     if (__DEV__) console.warn('[consentimiento] no se pudo guardar', tipo, err);

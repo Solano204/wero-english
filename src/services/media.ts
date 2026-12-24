@@ -7,7 +7,7 @@ import { Lru } from '@/domain/lru';
 import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRemota, urlDeMedio } from '@/config/medios';
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
 import { olvidarMedios, registrarMedio, rutasDescargadas } from '@/data/repos/medios';
-import { vigente } from '@/services/cuenta/consentimiento';
+import { alGuardar, vigente } from '@/services/cuenta/consentimiento';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
@@ -148,15 +148,43 @@ export function estaLocal(relPath: string | null): boolean {
 }
 
 /**
- * ¿Hay archivo en esta ruta (empaquetado o ya descargado)? Si no lo hay, lo pide a R2 en segundo plano, una vez por
- * ruta: al llegar avisa a `suscribir` y quien pinte con `useHayMedio` se vuelve a dibujar.
+ * ¿Hay archivo en esta ruta (empaquetado o ya descargado)? Si no lo hay, lo pide a R2 en segundo plano: al llegar avisa
+ * a `suscribir` y quien pinte con `useHayMedio` se vuelve a dibujar. Un «no hay» nunca es para toda la sesión: lo que
+ * falló se vuelve a pedir al pasar MEDIOS_REINTENTO_MS, y lo que esperaba el permiso o el wifi, en cuanto llegan.
  */
 export function hayArchivo(relPath: string | null): boolean {
   if (!relPath) return false;
-  const yaSabido = existe.has(relPath);
   const out = estaLocal(relPath);
-  if (!out && !yaSabido) encolar([relPath], true);
+  if (!out && !enEspera.has(relPath) && !enfriando.has(relPath)) encolar([relPath], true);
   return out;
+}
+
+/* ── Lo que no se pudo bajar: por qué, y cuándo se vuelve a intentar ── */
+
+/** Rutas que no se pidieron por falta de permiso o de wifi: se reabren con `invalidate` (al aceptar, al llegar el wifi). */
+const enEspera = new Set<string>();
+/** Ruta → cuándo falló su descarga. No se vuelve a pedir en cada render: `reabrir` la suelta al pasar la espera. */
+const enfriando = new Map<string, number>();
+let relojReintento: ReturnType<typeof setTimeout> | null = null;
+
+function enfriar(relPath: string): void {
+  enfriando.set(relPath, Date.now());
+  relojReintento ??= setTimeout(reabrir, MEDIOS_REINTENTO_MS);
+}
+
+/** Suelta las rutas cuya espera ya pasó y avisa: quien las pinta vuelve a preguntar y la descarga se reintenta. */
+function reabrir(): void {
+  relojReintento = null;
+  const ahora = Date.now();
+  let sueltas = 0;
+  for (const [ruta, cuando] of enfriando) {
+    if (ahora - cuando < MEDIOS_REINTENTO_MS) continue;
+    enfriando.delete(ruta);
+    existe.delete(ruta);
+    sueltas += 1;
+  }
+  if (enfriando.size > 0) relojReintento = setTimeout(reabrir, MEDIOS_REINTENTO_MS);
+  if (sueltas > 0) avisar();
 }
 
 /* ── Avisos: quien pinta un medio se entera cuando llega uno nuevo ── */
@@ -180,10 +208,12 @@ function avisar(): void {
   oyentes.forEach((o) => o());
 }
 
-/** Limpia la caché. Se llama tras descargar o borrar un pack. */
+/** Limpia la caché y lo que estaba en espera. Tras descargar o borrar un pack, al aceptar las descargas, al llegar el wifi. */
 export function invalidate(): void {
   cache.clear();
   existe.clear();
+  enEspera.clear();
+  enfriando.clear();
   avisar();
 }
 
@@ -210,15 +240,15 @@ export function descargar(relPath: string): Promise<boolean> {
 }
 
 async function bajar(relPath: string): Promise<boolean> {
-  if (!esRutaDeMedio(relPath)) return false;
+  if (!esRutaDeMedio(relPath)) return esperar(relPath);
   if (enDisco(relPath)) return true;
   const fallo = fallidos.get(relPath);
   if (fallo !== undefined && Date.now() - fallo < MEDIOS_REINTENTO_MS) return false;
   // La hoja de «¿Descargar audio e imágenes?» dice que el servidor ve la IP: sin ese sí no se pide nada.
-  if (!(await vigente('descargas'))) return false;
+  if (!(await vigente('descargas'))) return esperar(relPath);
   // Con «Solo con wifi» y datos móviles no se baja nada: la tarjeta queda como si no hubiera archivo.
   await escucharRed();
-  if (!redPermite()) return false;
+  if (!redPermite()) return esperar(relPath);
 
   const destino = fileFor(relPath);
   // Se escribe a un `.parte` y se mueve al final: una descarga cortada nunca deja un archivo a medias que pase por bueno.
@@ -246,12 +276,24 @@ async function bajar(relPath: string): Promise<boolean> {
   return true;
 }
 
+// Al aceptar «¿Descargar audio e imágenes?», lo que se dibujó antes del sí deja de esperar y se pide.
+alGuardar((tipo, aceptado) => {
+  if (tipo === 'descargas' && aceptado) invalidate();
+});
+
+/** No se pidió (sin permiso, sin wifi, ruta que no es de medio): queda en espera hasta el siguiente `invalidate`. */
+function esperar(relPath: string): false {
+  enEspera.add(relPath);
+  return false;
+}
+
 /**
  * Se rinde con una ruta. 404/403 y red caída quedan en `fallidos` (sin internet, cada render la volvería a pedir).
  * Un 429 agotado no: el archivo existe, se puede pedir otra vez en cuanto alguien lo necesite.
  */
 function soltar(relPath: string, parte: File, fin: Exclude<Fin, 'ok'>): false {
   if (fin !== 'lento') fallidos.set(relPath, Date.now());
+  enfriar(relPath);
   try {
     if (parte.exists) parte.delete();
   } catch {
