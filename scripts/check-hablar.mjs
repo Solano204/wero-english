@@ -69,7 +69,7 @@ function pantallaConHijos(rel) {
 
 const { MIGRATIONS, SCHEMA_VERSION } = await importar('src/data/esquema.ts');
 const sql = await importar('src/data/repos/hablarSql.ts');
-const { armarChat, etiquetaDia } = await importar('src/domain/hablar.ts');
+const { armarChat, etiquetaDia, oidoFinal, veredictoHablar } = await importar('src/domain/hablar.ts');
 
 process.env.TZ = 'America/Mexico_City';
 const AHORA = new Date(2026, 11, 21, 10, 0, 0).getTime();
@@ -197,6 +197,28 @@ await prueba('la pantalla lee y guarda el historial en la base y lo dibuja como 
   assert.match(p, /armarChat\(/, 'arma el chat con el dominio');
   assert.match(p, /<FlatList\s+inverted\b/, 'lista invertida: abre en lo más nuevo, abajo');
   assert.doesNotMatch(p, /useState<Turno\[\]>/, 'el historial ya no vive solo en memoria');
+});
+
+
+// Plan 02-ARREGLAR/2 (24 dec 2026): the partial text stayed on screen next to a different final result.
+await prueba('al terminar de escuchar hay un solo texto: el final del reconocedor o, si no llegó, el último parcial', () => {
+  assert.equal(oidoFinal([{ texto: 'are we there yet' }, { texto: 'are we there' }], 'are we there'), 'are we there yet');
+  assert.equal(oidoFinal([], 'are we there'), 'are we there', 'sin resultado final se pierde lo que ya se había oído');
+  assert.equal(oidoFinal([{ texto: '   ' }], ' are we there '), 'are we there');
+  assert.equal(oidoFinal([], ''), null);
+  assert.equal(oidoFinal([], '   '), null);
+});
+
+await prueba('la tarjeta del resultado dice una sola cosa: el título y el «Oí» salen del mismo intento', () => {
+  assert.deepEqual(veredictoHablar({ oido: 'are we there yet', acerto: true }), { tono: 'claro', titulo: 'Sonó claro', detalle: 'Oí: «are we there yet»' });
+  assert.deepEqual(veredictoHablar({ oido: 'are we bear yet', acerto: false }), { tono: 'otra', titulo: 'Inténtalo otra vez', detalle: 'Oí: «are we bear yet»' });
+  const nada = veredictoHablar({ oido: null, acerto: false });
+  assert.equal(nada.tono, 'no_oi');
+  assert.equal(nada.titulo, 'No te oí');
+  assert.equal(nada.detalle, null, '«No te oí» no puede ir junto a un «Oí: …»');
+  // An attempt marked right but with nothing heard can never read as clear.
+  assert.equal(veredictoHablar({ oido: null, acerto: true }).tono, 'no_oi');
+  assert.equal(veredictoHablar({ oido: '', acerto: true }).tono, 'no_oi');
 });
 
 console.log(`\ncheck:hablar ${total} pruebas ok`);

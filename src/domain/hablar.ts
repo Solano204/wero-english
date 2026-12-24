@@ -57,3 +57,28 @@ export function armarChat(intentos: readonly IntentoChat[], ahora: number, pendi
   }
   return items;
 }
+
+/**
+ * What was heard once listening ends: the recogniser's best final answer, or failing that the last partial it showed.
+ * One value, so the screen never shows a partial that disagrees with the result.
+ */
+export function oidoFinal(alternativas: readonly { texto: string }[], ultimoParcial: string): string | null {
+  const mejor = alternativas[0]?.texto.trim();
+  if (mejor) return mejor;
+  return ultimoParcial.trim() || null;
+}
+
+export interface VeredictoHablar {
+  tono: 'claro' | 'otra' | 'no_oi';
+  titulo: string;
+  /** What was heard, quoted for the person; null when nothing was. */
+  detalle: string | null;
+}
+
+/** What the result card says about an attempt: the title and the "I heard" line always come from the same attempt. */
+export function veredictoHablar(intento: { oido: string | null; acerto: boolean }): VeredictoHablar {
+  if (!intento.oido) return { tono: 'no_oi', titulo: 'No te oí', detalle: null };
+  return intento.acerto
+    ? { tono: 'claro', titulo: 'Sonó claro', detalle: `Oí: «${intento.oido}»` }
+    : { tono: 'otra', titulo: 'Inténtalo otra vez', detalle: `Oí: «${intento.oido}»` };
+}

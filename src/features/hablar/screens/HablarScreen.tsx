@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation } from '@react-navigation/native';
@@ -8,6 +8,7 @@ import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
 import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
+import { oidoFinal, veredictoHablar } from '@/domain/hablar';
 import { MAX_INTENTOS_HABLAR } from '@/data/repos/hablarSql';
 import { ChatHablar } from '@/features/hablar/components/ChatHablar';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
@@ -43,6 +44,8 @@ export function HablarScreen() {
   const [fase, setFase] = useState<'reposo' | 'preparando' | 'escuchando' | 'procesando'>('reposo');
   const nivel = useSharedValue(0);
   const [parcial, setParcial] = useState('');
+  // The latest partial, readable when listening ends (the state inside that callback is the one from when it started).
+  const ultimoParcial = useRef('');
   const [intentos, setIntentos] = useState<IntentoHablar[]>([]);
   const [avisoMic, setAvisoMic] = useState<string | null>(null);
 
@@ -87,6 +90,7 @@ export function HablarScreen() {
     }
     setAvisoMic(null);
     setParcial('');
+    ultimoParcial.current = '';
     setFase('preparando');
 
     const res = await voz.listenOnce({
@@ -98,13 +102,18 @@ export function HablarScreen() {
       onVolumen: (v) => {
         nivel.value = Math.max(0, Math.min(1, (v + 2) / 12));
       },
-      onParcial: (t) => setParcial(t),
+      onParcial: (t) => {
+        ultimoParcial.current = t;
+        setParcial(t);
+      },
       grabar: true,
     });
 
     setFase('reposo');
     nivel.value = 0;
-    const mejor = res.alternativas[0]?.texto ?? (parcial || null);
+    // The partial has done its job: from here on the only text on screen is the result.
+    const mejor = oidoFinal(res.alternativas, ultimoParcial.current);
+    setParcial('');
     const acerto = mejor ? isCloseEnough(mejor, actual.phrase) : false;
 
     const fecha = Date.now();
@@ -230,15 +239,8 @@ export function HablarScreen() {
                   <Desenfoque intensidad={blur.suave} />
                   <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
                 </View>
-                {parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
-                {ultimo && ultimo.frase === actual.phrase && ultimo.oido ? (
-                  <Card compacta style={styles.resultadoCard}>
-                    <Text style={[styles.resultadoEstado, ultimo.acerto ? styles.ok : styles.revisar]}>
-                      {ultimo.acerto ? 'Sonó claro' : 'Inténtalo otra vez'}
-                    </Text>
-                    <Text style={styles.oidoTexto}>Oí: «{ultimo.oido}»</Text>
-                  </Card>
-                ) : null}
+                {fase !== 'reposo' && parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
+                {fase === 'reposo' && ultimo && ultimo.frase === actual.phrase ? <ResultadoHablar intento={ultimo} /> : null}
                 {avisoMic ? <Text style={styles.aviso}>{avisoMic}</Text> : null}
               </View>
 
@@ -291,6 +293,17 @@ export function HablarScreen() {
       </Carga>
       {hoja}
     </Screen>
+  );
+}
+
+/** The result of the last attempt at this phrase: one card, one verdict. */
+function ResultadoHablar({ intento }: { intento: IntentoHablar }) {
+  const v = veredictoHablar(intento);
+  return (
+    <Card compacta style={styles.resultadoCard}>
+      <Text style={[styles.resultadoEstado, v.tono === 'claro' ? styles.ok : styles.revisar]}>{v.titulo}</Text>
+      {v.detalle ? <Text style={styles.oidoTexto}>{v.detalle}</Text> : null}
+    </Card>
   );
 }
 
