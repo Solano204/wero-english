@@ -71,7 +71,7 @@ function Pager({ fonemas, pagina, ancho, onCambia, renderPagina }: PagerProps) {
 /**
  * P-10, el laboratorio de sonidos.
  *
- * Abre con un índice de los 53 fonemas y cada uno es una página completa; entre fonemas se pasa deslizando. Si
+ * Abre con un índice de los 50 fonemas y cada uno es una página completa; entre fonemas se pasa deslizando. Si
  * llega `fonemaId`, abre directo en esa página.
  */
 export function PronunciationScreen() {

@@ -38,6 +38,8 @@ const FORMATO_POR_DEFECTO = { sr: 22050, canales: 1, br: 48000 };
 
 /** Archivos cuyo nombre no es un símbolo IPA, pero se sabe cuál es. */
 const ALIAS = { 'I CORTA': 'ɪ', 'I LARGA': 'iː', EI: 'eɪ', T: 't' };
+/** Retired on purpose (dec 2026): American English says them as vowel + r. A recording of one must not bring it back. */
+const RETIRADOS = new Set(['ɪə', 'ɛə', 'ʊə']);
 
 const FONEMAS = path.join(ROOT, 'assets/data/fonemas.json');
 const MEDIOS = path.join(ROOT, 'assets/medios.json');
@@ -169,6 +171,7 @@ function clasifica(archivo, porIpa, porBase) {
     return { archivo, base, tipo: 'IGNORADO', nota: 'no parece un símbolo IPA' };
   }
   const ipa = canon(alias ?? base);
+  if (RETIRADOS.has(ipa)) return { archivo, base, tipo: 'IGNORADO', nota: 'fonema retirado' };
   const exactos = porIpa.get(ipa) ?? [];
   if (exactos.length === 1) {
     return { archivo, base, ipa, destino: exactos[0], tipo: alias ? 'alias' : 'exacto' };
@@ -365,7 +368,7 @@ function actualizaFonemas(json, hechos) {
       existente.audio_manual = false;
       existente.audio_lento = `aud/fon/${h.destino.id}_lento.mp3`;
     } else {
-      lista.push({ ...borradorDe(h.destino, h.ipa), orden: lista.length + 1 });
+      lista.push({ ...borradorDe(h.destino, h.ipa), orden: Math.max(0, ...lista.map((f) => f.orden)) + 1 });
     }
   }
   json.data.total_fonemas = lista.length;
