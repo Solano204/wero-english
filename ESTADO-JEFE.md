@@ -218,6 +218,49 @@ entrar la de Javier, la misma de antes). No deslizar ahí: cerrar con Atrás.
 02, 06, 10, 13, 14, 18); Estudiar con tarjetas largas; tarea 7 (captura); tarea 2 (oídos de Javier); tag cuando
 Javier lo vea todo.
 
+### Tanda de la tarde (24 dic 2026, ~16:45)
+
+**Reglas nuevas de Javier:** no tocar las cuentas de Google del teléfono ni cerrar sesión en la app; la prueba de voz
+la hace él.
+
+**1 · Los 3 minutos (solo lectura, sin tocar nada):**
+- El Worker cobra por TIEMPO DE CONEXIÓN, no por habla: desde que acepta el socket (`unir`, `inicio = Date.now()`),
+  cada 10 s y al cerrar. Abrir la pantalla o consultar `/voz/saldo` no cobra. Una conversación en silencio sí.
+- Cobra de más ~10 %: cada tramo de ~10.00x s pasa por `Math.ceil` en `cobrar` (cuenta.ts) y se vuelve 11 s.
+- Un intento fallido también cobra: si el modelo acepta el socket pero nunca dice "listo", la app se rinde a los 12 s
+  y esos ~12 s se cobran.
+- La app descuenta en local solo en estado `hablando`. Con el build 1, al abrir la pantalla se pedía el saldo al
+  Worker y el número local se alineaba con el del servidor: si Javier eligió su cuenta en el selector, el "2 minutos"
+  es lo que el Worker ya tenía apuntado para su cuenta (pruebas anteriores), no un cobro nuevo.
+- No hay ningún camino que cobre sin un socket abierto. Falta la respuesta de Javier (¿habló él?).
+
+**2 · Estudiar, tarjetas largas — HECHO y visto en el POCO.** `src/domain/marcoEstudio.ts`
+(`altoImagenQueCabe`, mínimo 72 dp) y `src/features/estudio/hooks/useMarcoQueCabe.ts`: la tarjeta mide instrucción,
+frase y opciones, y el marco cede lo justo. `check:estudio-marco` (monta la tarjeta real; corta, larga, larguísima,
+teléfono chico; 9 roturas truenan, 2 reescrituras pasan). En el POCO: tarjeta con frase de dos renglones y opción de
+dos → marco más chico y las cuatro opciones completas. Tropiezos: `check:distractores` lee el texto de la tarjeta y
+tronó por una etiqueta (no se editó: la medición se movió a un contenedor); `check:perf` limita el archivo a 400
+líneas (la medición se sacó a un hook).
+
+**3 · Tarea 9 — HECHA.** 02, 09, 10, 13, 14 por conducta en `check-fixes-ui.mjs`; 06 vive en `check:estudio-marco`;
+18: la nota montada ahí y la secuencia de errores en `check:error-escena` (194 errores). Queda UNA regla leyendo
+código a propósito (ningún archivo dibuja barra lateral). Se quitaron sin reemplazo las dos afirmaciones sobre el
+texto de `PaginaFonema.tsx`. 11 roturas truenan, 3 reescrituras pasan. `montar.mjs` ganó más dobles de animación.
+
+**4 · Ruta de administración del Worker — ESCRITA, SIN DESPLEGAR.** En `..\wero-voz-worker` (no es repo git; copia
+previa en `C:\Users\GAMER\Downloads\wero-v7\respaldo_worker_voz_24dic\`): `src/admin.ts` nuevo,
+`reponerPrueba` en `cuenta.ts`, rutas en `index.ts`, 5 pruebas nuevas (23 en verde, typecheck limpio).
+- `GET /voz/admin/cuentas` → cuentas que pidieron hablar hace poco (`sub` y hora), para hallar el `sub`.
+- `POST /voz/admin/reponer` con `{"sub":"…"}` → le devuelve la prueba de 5 minutos (409 si tiene conversación abierta).
+- Las dos piden `Authorization: Bearer <ADMIN_TOKEN>`; sin el secreto, o con uno de menos de 32 caracteres, responden
+  404 como si no existieran. Para activarlas: `wrangler secret put ADMIN_TOKEN` y `wrangler deploy` (de Javier).
+- Dato nuevo que guarda: las últimas 100 cuentas (`sub`) que pidieron hablar, con su hora.
+
+**Estado:** `verificar` 73 de 73 en verde. Commits: `f8e63` estudio, `78ff5` checks. Build 3 (4 min 11 s) instalado.
+
+**Pendiente:** conversación de voz real (la hace Javier); decidir si se corrige el cobro de más del Worker; tarea 7
+(captura); tarea 2 (oídos); textos legales; tag cuando Javier lo vea todo.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
