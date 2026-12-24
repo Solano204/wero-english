@@ -74,7 +74,7 @@ export function crearMundo(stubs = {}) {
     'react-native-reanimated': (() => {
       const A = { View: 'View', Text: 'Text', ScrollView: 'ScrollView', createAnimatedComponent: (c) => c };
       const paso = (v) => v;
-      return { default: A, __esModule: true, useSharedValue: (v) => ({ get: () => v, set() {}, value: v }), useAnimatedStyle: () => ({}), withTiming: paso, withSpring: paso, withDelay: (_, v) => v, withSequence: paso, cancelAnimation() {}, runOnJS: (f) => f, runOnUI: () => () => {}, useDerivedValue: () => ({ get: () => 0, value: 0 }) };
+      return { default: A, __esModule: true, useSharedValue: (v) => ({ get: () => v, set() {}, value: v }), useAnimatedScrollHandler: () => () => {}, useAnimatedStyle: () => ({}), withTiming: paso, withSpring: paso, withDelay: (_, v) => v, withSequence: paso, cancelAnimation() {}, runOnJS: (f) => f, runOnUI: () => () => {}, useDerivedValue: () => ({ get: () => 0, value: 0 }) };
     })(),
   };
 

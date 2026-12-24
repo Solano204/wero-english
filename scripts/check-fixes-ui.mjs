@@ -48,12 +48,47 @@ await prueba('02: una sola decisión en el onboarding y la barra cuenta lo mismo
   for (const campo of ['notifPorDia', 'notifDesde', 'notifHasta']) assert.ok(ajustes.includes(`'${campo}'`), `Ajustes no cambia ${campo}`);
 });
 
-await prueba('09: el hueco de la barra de pestañas no se puede pisar', () => {
-  const s = leer('src/shared/ui/Screen.tsx');
-  assert.match(s, /const reservaPestanas = altoPestanas > 0 && !footer \? \{ paddingBottom: huecoAbajo \} : null;/);
-  assert.equal(s.match(/\{ paddingBottom: huecoAbajo \}, style, reservaPestanas\]/g)?.length, 4);
-  for (const f of ['src/features/phrasal/screens/PhrasalScreen.tsx', 'src/features/phrasal/screens/PhrasalVerboScreen.tsx']) {
-    assert.doesNotMatch(leer(f), /pantalla: \{ paddingBottom: 0 \}/, `${f} vuelve a quitar el hueco`);
+/** The real Screen, mounted inside the tabs (bar height given) or outside them (no bar). */
+function pantallaBase(altoBarra) {
+  const barra = { valor: altoBarra };
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView', useSafeAreaInsets: () => ({ top: 0, bottom: 10, left: 0, right: 0 }) },
+    '@react-navigation/bottom-tabs': { BottomTabBarHeightContext: barra },
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    'expo-blur': { BlurView: 'BlurView' },
+  });
+  const { Screen } = mundo.cargar('src/shared/ui/Screen.tsx');
+  /** The bottom padding the content really ends up with: the last value in its style list wins, as in React Native. */
+  const huecoFinal = (props) => {
+    const arbol = mundo.aplanar(mundo.montar(mundo.jsx(Screen, { ...props, children: mundo.jsx('Text', { children: 'CONTENIDO' }) })));
+    const listas = arbol.flatMap((n) => [n.props?.contentContainerStyle, n.props?.style]).filter((e) => Array.isArray(e) && e.some((x) => x && 'paddingBottom' in x));
+    assert.equal(listas.length, 1, 'no se encontró el contenedor que reserva el hueco de abajo');
+    return Object.assign({}, ...listas[0].flat(Infinity).filter(Boolean)).paddingBottom;
+  };
+  return { huecoFinal };
+}
+const VARIANTES_SCREEN = [{}, { scroll: true }, { scroll: true, scrollY: { value: 0 } }, { transicionCarga: 'contenido' }];
+
+await prueba('09: dentro de las pestañas, ninguna pantalla puede pisar el hueco de la barra con su estilo', () => {
+  const ALTO_BARRA = 80;
+  const { huecoFinal } = pantallaBase(ALTO_BARRA);
+  for (const variante of VARIANTES_SCREEN) {
+    const nombre = JSON.stringify(variante);
+    const normal = Number(huecoFinal(variante));
+    assert.ok(normal > ALTO_BARRA, `${nombre}: el contenido acaba debajo de la barra de pestañas (${normal})`);
+    for (const pisa of [0, 4, 16]) {
+      assert.equal(Number(huecoFinal({ ...variante, style: { paddingBottom: pisa } })), normal, `${nombre}: un estilo con paddingBottom ${pisa} pisó el hueco de la barra`);
+    }
+  }
+});
+
+await prueba('09: fuera de las pestañas hay un respiro abajo, y una pantalla sí lo puede ajustar', () => {
+  const { huecoFinal } = pantallaBase(undefined);
+  for (const variante of VARIANTES_SCREEN) {
+    const nombre = JSON.stringify(variante);
+    assert.ok(Number(huecoFinal(variante)) > 0, `${nombre}: sin pestañas el contenido queda pegado al borde`);
+    assert.equal(huecoFinal({ ...variante, style: { paddingBottom: 6 } }), 6, `${nombre}: fuera de las pestañas la pantalla no pudo ajustar su hueco`);
   }
 });
 
