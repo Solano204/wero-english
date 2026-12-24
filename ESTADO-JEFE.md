@@ -171,20 +171,52 @@ el POCO con una tarjeta de cuatro opciones (antes se cortaba ~65 px).
   pintar solo la elegida. La prueba 21 de `check-fixes-ui.mjs` monta esa pantalla: puede afirmar lo viejo. Lo de "oír
   antes de repetir" está en `BloqueShadowing.tsx` y `useAventura.ts` (sin leer aún).
 
-### Estado al parar (24 dic 2026, tarde)
+### Estado (24 dic 2026, ~15:30) — después del primer build y de probar en el POCO
 
-`npm run verificar`: 72 de 72 en verde con todo lo anterior. Nada tiene commit (83 archivos cambiados). El APK del
-POCO es anterior a todo esto (commit `3e5a7`).
+**Commits hechos (sin tag, sin push):** `ebbab` fonemas · `82f5c` checks de medios · `fe454` voz · `bf108` clips ·
+`2d4c9` hablar · `8aea6` aventura · `be597` estudio · `ec12c` lecturas · `87ab8` docs.
 
-**Esperando a Javier:** (1) permiso de build release; (2) visto bueno para borrar en R2 los 58 objetos de Lecturas;
-(3) permiso de gastar minutos de la prueba de voz con `werotestaplicacion`; (4) commit(s); (5) captura de la
-"tarjeta blanca" de Hablar (tarea 7); (6) qué hacer con los 127 clips por oír (tarea 2).
+**R2:** borrados los 58 objetos de Lecturas (lista en `respaldo_borrado_lecturas_24dic/lista-r2.txt`); foto
+actualizada (50,622 líneas) y `check-medio-en-v2.mjs --vivo` en verde.
 
-**Después del build, probar en el POCO:** voz IA (conecta, se oye, no se interrumpe sola, colgar, saldo), Clips
-(mover la barra), Hablar (un solo texto), Aventura (opciones y oír antes de repetir), Estudiar (cuarta opción),
-Sonidos (50 fonemas), Practicar (sin Lecturas).
+**Worker de voz:** vivo y configurado (`/voz/saldo` sin token → 401 `no_autorizado`).
 
-**Sin empezar:** tarea 9.
+**Build 1 (13 min 40 s):** el módulo Kotlin `wero-voz-audio` compiló a la primera.
+
+**Visto en el POCO con el build 1:**
+- Aventura: BIEN. Al elegir quedan la opción y la respuesta; después suenan dos audios seguidos (respuesta y frase)
+  y hay botón "Escuchar la frase".
+- Hablar: BIEN. Una sola tarjeta ("Inténtalo otra vez / Oí: «…»" y "No te oí" en silencio), sin parcial pegado.
+- Clips: los subtítulos siguen los saltos DENTRO de la escena y el video nunca se regresa. PERO fuera de la escena la
+  lista se quedaba quieta con líneas viejas: Javier lo vio como "no siguen al video". Corregido en el build 2: fuera
+  de la escena sale un aviso y el botón "Volver a la escena" (`VOLVER_AL_CLIP`, `fueraDelClip`).
+- Estudiar: la cuarta opción ya se lee, pero su borde inferior aún se recortaba unos px. Ajustado en el build 2
+  (`pantalla.paddingBottom: 0`, `body.paddingBottom: space.sm`, `options.paddingBottom`).
+- Voz: la pantalla abre, muestra "Te quedan 5 minutos" y el botón queda activo (el módulo nativo carga). DEFECTO
+  encontrado: al abrir la pantalla saltaba el selector de cuentas de Google, porque `iniciarSesionAutomatica` no es
+  silencioso con varias cuentas en el teléfono. Corregido en el build 2: ya no se pide token al abrir; solo al tocar
+  "Hablar", y el token tiene que ser de la cuenta con la que se entró (`google_sub`), si no → `otra_cuenta`.
+  `saldoServidor` solo usa el token de la conversación recién hecha.
+
+**NO SE PROBÓ una conversación de voz real.** La app está con la cuenta personal de Javier y `werotestaplicacion`
+no aparece en las cuentas de Google del teléfono. Sin esa cuenta en el teléfono no se puede; no se usó la de Javier.
+
+**Cuidado con el teléfono:** deslizar sobre la hoja de cuentas de Google elige una cuenta. Pasó una vez (volvió a
+entrar la de Javier, la misma de antes). No deslizar ahí: cerrar con Atrás.
+
+**Build 2 (6 min 49 s) instalado y visto en el POCO (24 dic, ~15:10):**
+- Voz: la pantalla abre SIN selector de cuentas. Mostró "Te quedan 2 minutos" (antes 5) en la cuenta de Javier: la
+  sesión no abrió ninguna conversación, así que o Javier la probó él mismo o hay algo que revisar. PREGUNTARLE.
+- Clips: fuera de la escena sale el aviso y "Volver a la escena" regresa el video con sus subtítulos. BIEN.
+- Estudiar: con frase y opciones de un renglón caben las cuatro. Con frase de dos renglones + IPA de dos + una opción
+  de dos renglones, la cuarta sigue quedando abajo (hay que deslizar). Arreglo propuesto: que el marco de la imagen
+  se achique cuando el contenido es largo (hoy es fijo: 22 % del alto). La prueba 06 de `check-fixes-ui` afirma esa
+  línea de texto: convertirla a conducta primero.
+- `npm run verificar`: 72 de 72 en verde con las correcciones.
+
+**Pendiente:** conversación de voz real (falta `werotestaplicacion` en el teléfono); tarea 9 (hecha la 09; faltan
+02, 06, 10, 13, 14, 18); Estudiar con tarjetas largas; tarea 7 (captura); tarea 2 (oídos de Javier); tag cuando
+Javier lo vea todo.
 
 ## Lo que ya se sabe y ahorra tiempo
 
