@@ -41,6 +41,8 @@ async function haySocket(m) {
   assert.ok(m.socket, `la sesión nunca abrió el socket; hizo: ${m.pasos.join(' | ')}`);
 }
 const SALDO = { plan: 'prueba', disponibleSeg: 300, reinicioMs: null };
+/** The Google account the person is signed in with. */
+const SUB = 'sub-de-la-cuenta';
 const binario = (obj) => new TextEncoder().encode(JSON.stringify(obj)).buffer;
 const audioDelModelo = (...datos) => ({
   serverContent: { modelTurn: { parts: datos.map((data) => ({ inlineData: { mimeType: 'audio/pcm;rate=24000', data } })) } },
@@ -54,7 +56,7 @@ function mundo(cambios = {}) {
   socket.send = (t) => { assert.equal(socket.cerrado, false, 'se mandó algo por un socket ya cerrado'); socket.enviados.push(JSON.parse(t)); };
   socket.close = () => { socket.cerrado = true; pasos.push('socket.close'); };
   m.piezas = {
-    token: async () => { pasos.push('token'); return 'tok-123'; },
+    token: async () => { pasos.push('token'); return { idToken: 'tok-123', sub: SUB }; },
     permiso: async () => { pasos.push('permiso'); return true; },
     pedir: async (url, cabeceras) => { pasos.push(`pedir ${url} ${cabeceras.Authorization}`); return { status: 200, cuerpo: SALDO }; },
     abrirSocket: (url, cabeceras) => { pasos.push(`socket ${url} ${cabeceras.Authorization}`); m.socket = socket; return socket; },
@@ -69,7 +71,7 @@ function mundo(cambios = {}) {
     esperar: (ms, fn) => { m.reloj = { ms, fn }; return () => { m.reloj = null; }; },
   };
   m.piezas = { ...m.piezas, ...cambios, audio: { ...m.piezas.audio, ...cambios.audio } };
-  m.abrir = () => servicio.abrirConversacion((motivo) => m.terminos.push(motivo), m.piezas);
+  m.abrir = (sub = SUB) => servicio.abrirConversacion(sub, (motivo) => m.terminos.push(motivo), m.piezas);
   /** Opens and gets the model to say it is ready. */
   m.conectar = async () => {
     const promesa = m.abrir();
@@ -143,6 +145,7 @@ await prueba('la app nunca configura al modelo: solo manda micrófono', async ()
 await prueba('sin sesión, sin minutos o sin permiso no se abre nada: ni socket ni micrófono', async () => {
   const casos = [
     [{ token: async () => null }, 'sesion'],
+    [{ token: async () => ({ idToken: 'tok-de-otro', sub: 'otra-cuenta' }) }, 'otra_cuenta'],
     [{ pedir: async () => ({ status: 200, cuerpo: { ...SALDO, disponibleSeg: 0 } }) }, 'sin_minutos'],
     [{ pedir: async () => ({ status: 401, cuerpo: { error: 'no_autorizado' } }) }, 'sesion'],
     [{ pedir: async () => ({ status: 503, cuerpo: { error: 'sin_configurar' } }) }, 'no_disponible'],
@@ -241,12 +244,37 @@ await prueba('la persona cuelga: todo se cierra, no se avisa de un corte y colga
   assert.equal(m.socket.enviados.length, 0);
 });
 
-await prueba('el saldo del Worker: se lee con la sesión; sin sesión, sin red o con otra respuesta es «no se sabe»', async () => {
-  assert.deepEqual(await servicio.saldoServidor(mundo().piezas), SALDO);
-  assert.equal(await servicio.saldoServidor(mundo({ token: async () => null }).piezas), null);
-  assert.equal(await servicio.saldoServidor(mundo({ pedir: async () => { throw new Error('x'); } }).piezas), null);
-  assert.equal(await servicio.saldoServidor(mundo({ pedir: async () => ({ status: 401, cuerpo: SALDO }) }).piezas), null);
-  assert.equal(await servicio.saldoServidor(mundo({ pedir: async () => ({ status: 200, cuerpo: { plan: 'otro' } }) }).piezas), null);
+await prueba('sin una cuenta con la que se entró a Wero no se le pide nada a Google ni se abre nada', async () => {
+  const m = mundo();
+  assert.deepEqual(await m.abrir(null), { ok: false, error: 'sesion' });
+  assert.deepEqual(m.pasos, [], 'se pidió un token sin saber de quién tiene que ser');
+});
+
+await prueba('con el token de otra cuenta de Google no se consulta el saldo ni se abre nada: los minutos serían de otra persona', async () => {
+  const m = mundo({ token: async () => ({ idToken: 'tok-de-otro', sub: 'otra-cuenta' }) });
+  assert.deepEqual(await m.abrir(), { ok: false, error: 'otra_cuenta' });
+  assert.ok(!m.pasos.some((p) => p.startsWith('pedir')), 'se mandó al Worker el token de otra cuenta');
+  assert.match(conv.avisoDeError('otra_cuenta'), /misma cuenta/);
+});
+
+// Asking Google for a token can pop up its account chooser (seen on the phone, 24 dec 2026): only a tap to talk does it.
+await prueba('el saldo del Worker se pregunta con el token de la conversación; nunca se le pide uno nuevo a Google', async () => {
+  const fresco = await importarTs('src/services/conversacionVoz.ts', { ...REEMPLAZOS, 'src/config/voz.ts': `export const VOZ = ${JSON.stringify(VOZ)};` });
+  const antes = mundo();
+  assert.equal(await fresco.saldoServidor(antes.piezas), null, 'antes de cualquier conversación no hay con qué preguntar');
+  assert.deepEqual(antes.pasos, [], 'preguntar el saldo le pidió un token a Google o llamó al Worker sin token');
+
+  const m = mundo();
+  const promesa = fresco.abrirConversacion(SUB, () => {}, m.piezas);
+  await haySocket(m);
+  m.socket.onmessage({ data: binario({ setupComplete: {} }) });
+  (await promesa).cerrar();
+  const despues = mundo({ pedir: async (url, cabeceras) => { despues.pasos.push(`pedir ${url} ${cabeceras.Authorization}`); return { status: 200, cuerpo: { ...SALDO, disponibleSeg: 240 } }; } });
+  assert.deepEqual(await fresco.saldoServidor(despues.piezas), { ...SALDO, disponibleSeg: 240 });
+  assert.deepEqual(despues.pasos, [`pedir ${VOZ.workerUrl}/voz/saldo Bearer tok-123`], 'el saldo debe pedirse con el token ya usado, sin tocar a Google');
+  assert.equal(await fresco.saldoServidor(mundo({ pedir: async () => { throw new Error('x'); } }).piezas), null);
+  assert.equal(await fresco.saldoServidor(mundo({ pedir: async () => ({ status: 401, cuerpo: SALDO }) }).piezas), null);
+  assert.equal(await fresco.saldoServidor(mundo({ pedir: async () => ({ status: 200, cuerpo: { plan: 'otro' } }) }).piezas), null);
 });
 
 await prueba('lo que el Worker dice que queda sustituye a lo apuntado en el teléfono', () => {
@@ -259,7 +287,7 @@ await prueba('la pantalla tras un fallo: sin minutos o tope cierran; lo demás d
   assert.deepEqual(conv.trasFallar('sin_minutos'), { tipo: 'cerrada', motivo: 'sin_minutos' });
   assert.deepEqual(conv.trasFallar('tope_global'), { tipo: 'cerrada', motivo: 'tope_global' });
   assert.deepEqual(conv.trasFallar('no_disponible'), { tipo: 'no_disponible' });
-  for (const e of ['sesion', 'microfono', 'ocupada', 'red']) {
+  for (const e of ['sesion', 'otra_cuenta', 'microfono', 'ocupada', 'red']) {
     assert.deepEqual(conv.trasFallar(e), { tipo: 'lista' });
     assert.ok(conv.avisoDeError(e)?.length > 20, `${e} no le dice nada a la persona`);
   }

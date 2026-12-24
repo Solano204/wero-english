@@ -39,6 +39,7 @@ export function trasFallar(error: ErrorConexion): EstadoConversacion {
 /** What to tell the person when it could not open and they can try again. Null: the state already says it. */
 export function avisoDeError(error: ErrorConexion): string | null {
   if (error === 'sesion') return 'Vuelve a entrar con tu cuenta de Google para hablar con Wero.';
+  if (error === 'otra_cuenta') return 'Elige la misma cuenta de Google con la que entraste a Wero.';
   if (error === 'microfono') return 'Wero necesita el micrófono. Dale permiso en los ajustes del teléfono.';
   if (error === 'ocupada') return 'Ya tienes una conversación abierta. Espera unos segundos y vuelve a intentar.';
   if (error === 'red') return 'No se pudo conectar. Revisa tu internet y vuelve a intentar.';

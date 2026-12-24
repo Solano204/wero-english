@@ -11,6 +11,7 @@ import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 
 export function useConversacionVoz() {
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
+  const subDeLaCuenta = useAuthStore((s) => s.user?.google_sub ?? null);
   const [saldo, setSaldo] = useState<SaldoVoz | null>(null);
   const [estado, setEstado] = useState<EstadoConversacion | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -43,16 +44,7 @@ export function useConversacionVoz() {
     if (!carga.datos) return;
     ponerSaldo(carga.datos);
     setEstado(estadoInicial(carga.datos, servicioConfigurado()));
-    let vivo = true;
-    void saldoServidor().then((servidor) => {
-      if (!vivo || !servidor) return;
-      const s = alinear(servidor);
-      if (s) setEstado((e) => (e === null || e.tipo === 'lista' || e.tipo === 'no_disponible' ? estadoInicial(s, servicioConfigurado()) : e));
-    });
-    return () => {
-      vivo = false;
-    };
-  }, [carga.datos, ponerSaldo, alinear]);
+  }, [carga.datos, ponerSaldo]);
 
   const cobrar = useCallback(async (): Promise<SaldoVoz | null> => {
     if (usuarioId === null) return null;
@@ -101,7 +93,7 @@ export function useConversacionVoz() {
     if (estado?.tipo !== 'lista') return;
     setAviso(null);
     setEstado({ tipo: 'conectando' });
-    const r = await abrirConversacion(alTerminar);
+    const r = await abrirConversacion(subDeLaCuenta, alTerminar);
     if (!r.ok) {
       setAviso(avisoDeError(r.error));
       setEstado(trasFallar(r.error));
@@ -111,7 +103,7 @@ export function useConversacionVoz() {
     ultimoCobro.current = Date.now();
     alinear(r.saldo);
     setEstado({ tipo: 'hablando' });
-  }, [estado?.tipo, alTerminar, alinear]);
+  }, [estado?.tipo, subDeLaCuenta, alTerminar, alinear]);
 
   const terminar = useCallback(async () => {
     if (estado?.tipo !== 'hablando') return;

@@ -8,7 +8,7 @@
 export type MotivoFin = 'sin_minutos' | 'tope_global' | 'sesion_max' | 'cerrada' | 'error' | 'red';
 
 /** Por qué no se pudo abrir. */
-export type ErrorConexion = 'no_disponible' | 'sin_minutos' | 'tope_global' | 'red' | 'sesion' | 'microfono' | 'ocupada';
+export type ErrorConexion = 'no_disponible' | 'sin_minutos' | 'tope_global' | 'red' | 'sesion' | 'otra_cuenta' | 'microfono' | 'ocupada';
 
 export type EventoVoz =
   | { tipo: 'lista' }

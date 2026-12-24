@@ -29,8 +29,11 @@ export interface SocketVoz {
 
 /** Everything the session touches outside itself. The check swaps these for fakes; the app uses `piezasReales`. */
 export interface PiezasVoz {
-  /** A fresh Google idToken (they expire within the hour), or null when nobody is signed in. */
-  token: () => Promise<string | null>;
+  /**
+   * A fresh Google idToken (they expire within the hour) and whose it is, or null when nobody is signed in. On a phone
+   * with several Google accounts this shows Google's account chooser, so it is only asked when the person taps to talk.
+   */
+  token: () => Promise<{ idToken: string; sub: string } | null>;
   permiso: () => Promise<boolean>;
   pedir: (url: string, cabeceras: Record<string, string>) => Promise<{ status: number; cuerpo: unknown }>;
   abrirSocket: (url: string, cabeceras: Record<string, string>) => SocketVoz;
@@ -49,7 +52,10 @@ export interface PiezasVoz {
 type ConCabeceras = new (url: string, protocolos: string[] | undefined, opciones: { headers: Record<string, string> }) => WebSocket;
 
 export const piezasReales: PiezasVoz = {
-  token: async () => (await googleAuth.iniciarSesionAutomatica())?.idToken ?? null,
+  token: async () => {
+    const perfil = await googleAuth.iniciarSesionAutomatica();
+    return perfil ? { idToken: perfil.idToken, sub: perfil.sub } : null;
+  },
   permiso: permisoMicrofono,
   pedir: async (url, cabeceras) => {
     const r = await fetch(url, { headers: cabeceras });
@@ -73,13 +79,17 @@ export const servicioConfigurado = (): boolean => VOZ.workerUrl !== '';
 
 const cabecerasDe = (token: string): Record<string, string> => ({ Authorization: `Bearer ${token}` });
 
-/** What the Worker says is left. Null when it cannot be known right now (no session, no network): never throws. */
+/** The token of the last conversation opened in this run of the app. Asking Google for a new one can show a chooser. */
+let ultimoToken: string | null = null;
+
+/**
+ * What the Worker says is left, asked with the token of the conversation just held. It never asks Google for a token:
+ * before any conversation, or when it cannot be known (no network, token expired), the answer is null. Never throws.
+ */
 export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<SaldoServidor | null> {
-  if (!servicioConfigurado()) return null;
+  if (!servicioConfigurado() || !ultimoToken) return null;
   try {
-    const token = await piezas.token();
-    if (!token) return null;
-    const r = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(token));
+    const r = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(ultimoToken));
     return r.status === 200 && esSaldo(r.cuerpo) ? r.cuerpo : null;
   } catch {
     return null;
@@ -89,19 +99,25 @@ export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<S
 /**
  * Opens the conversation: checks the session and the minutes before touching the microphone, waits for the model to be
  * ready, and only then lets audio flow both ways. `alTerminar` fires when the conversation ends on its own (the Worker
- * cut it or the connection dropped); it never fires after `cerrar()`.
+ * cut it or the connection dropped); it never fires after `cerrar()`. `subDeLaCuenta` is the Google account the person is
+ * signed in with: the minutes are charged to the account of the token, so a token of another account is refused.
  */
 export async function abrirConversacion(
+  subDeLaCuenta: string | null,
   alTerminar: (motivo: MotivoFin) => void = () => undefined,
   piezas: PiezasVoz = piezasReales
 ): Promise<ResultadoConexion> {
   if (!servicioConfigurado() || !piezas.audio.disponible) return { ok: false, error: 'no_disponible' };
+  if (!subDeLaCuenta) return { ok: false, error: 'sesion' };
 
-  let token: string | null;
+  let token: string;
   let saldo: { status: number; cuerpo: unknown };
   try {
-    token = await piezas.token();
-    if (!token) return { ok: false, error: 'sesion' };
+    const credencial = await piezas.token();
+    if (!credencial) return { ok: false, error: 'sesion' };
+    if (credencial.sub !== subDeLaCuenta) return { ok: false, error: 'otra_cuenta' };
+    token = credencial.idToken;
+    ultimoToken = token;
     saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(token));
   } catch {
     return { ok: false, error: 'red' };
