@@ -1,0 +1,210 @@
+# ESTADO-JEFE — lista de trabajo en modo autónomo (24 dic 2026)
+
+Rama `rediseno-claro`, carpeta `wero-app-rediseno`. Una sola sesión escribe. Este archivo se actualiza al cerrar
+cada tarea; si la sesión se queda sin contexto, la siguiente lo lee y sigue desde aquí.
+
+## Reglas que no cambian
+
+- Sin commit y sin build hasta que Javier lo pida. Nunca `verificar` y build a la vez.
+- Parar y preguntar: borrar en R2 o `assets/aud`, gastar dinero, commit, build, cualquier cosa irreversible.
+- Nunca: tocar `main` ni `frases-nuevas`, llave de IA dentro del APK, personajes famosos, pedir secretos en el chat.
+- Nunca editar un check para que pase. Si la especificación cambió a propósito: actualizarlo y volver a romperlo.
+- Cada tarea: check por conducta (romperlo de varias maneras, y reescritura equivalente que no truene) y
+  `npm run verificar` al cerrar.
+- Subagentes solo de lectura. El código lo escribe la sesión, una tarea a la vez.
+
+## Antes de la lista (hecho, sin commit)
+
+- Borrados los fonemas /ɪə/, /ɛə/, /ʊə/ (`fon_018/019/020`): datos, 39 audios de `assets/aud/fon`, 3 imágenes
+  locales, 42 objetos de R2, 4 pares de `confusiones_voz.json`. `total_fonemas` 53 → 50.
+  Respaldo: `C:\Users\GAMER\Downloads\wero-v7\respaldo_borrado_3_fonemas_24dic\`.
+- `scripts/importar-fonemas.mjs` ignora los tres símbolos retirados.
+- Checks nuevos, ya en `package.json`: `check:medio-en-v2` (acepta `--vivo`), `check:contador-fonemas`,
+  `check:medios-huerfanos`; pieza común `scripts/lib/hogarMedios.mjs`.
+- Pendiente de este bloque: `npm run verificar` completo y commit (lo decide Javier).
+
+## La lista
+
+| # | Tarea | Estado |
+|---|---|---|
+| 1 | Hablar con Wero (voz IA) no funciona: diagnosticar el punto exacto y arreglar | código hecho; FALTA build + prueba real en el POCO (pedir permiso: build y gasto) |
+| 2 | Conectar los 359 clips del shadowing | BLOQUEADA: 232 ya conectados; 127 esperan oído de Javier |
+| 3 | Borrar la sección de Lecturas completa (respaldo antes; visto bueno antes de borrar en R2) | repo hecho; FALTA R2 (visto bueno) |
+| 4 | Clips: subtítulos siguen la barra; mover la barra no regresa a cero | código y check hechos; falta verlo en el POCO |
+| 5 | Hablar: texto parcial pegado; "sonó claro / no te oí" no contradice el resultado | código y check hechos; falta verlo en el POCO |
+| 6 | Aventura: al elegir, las otras dos opciones desaparecen; antes de repetir, el usuario oye | código y check hechos; falta verlo en el POCO |
+| 7 | Hablar: tarjeta blanca dentro de la tarjeta grande | NO LOCALIZADA: falta captura de Javier |
+| 8 | Estudiar: la cuarta opción se corta abajo | código hecho SIN check (es de pixeles); falta captura en el POCO |
+| 9 | Las 7 pruebas de `check-fixes-ui` que leen texto → por conducta con `montar.mjs` | SIN EMPEZAR |
+
+## Bitácora por tarea
+
+(se llena al cerrar cada una: qué quedó hecho, archivos, qué falta, decisiones)
+
+### 1 · Voz IA — código hecho, sin probar en teléfono
+
+**Punto exacto de la falla:** no era permiso, llave ni respuesta. La app no tenía cliente: `workerUrl` vacío y
+`abrirConversacion` devolvía siempre `no_disponible`. El Worker sí vive (`/voz/saldo` y `/voz` → 401 sin token).
+
+**Hecho:**
+- `modules/wero-voz-audio/` (nuevo, Kotlin): micrófono PCM 16 kHz y altavoz PCM 24 kHz en modo de llamada
+  (cancelación de eco), eventos `audio`, `reproducir`, `vaciar`, `detener`. NO SE HA COMPILADO NUNCA.
+- `src/domain/vozEnVivo.ts` (nuevo): protocolo puro (qué se manda, qué significa lo que llega, errores).
+- `src/services/conversacionVoz.ts`: sesión real. Orden: token fresco de Google (`iniciarSesionAutomatica`) →
+  `/voz/saldo` → permiso de micrófono → socket `wss://…/voz` con `Authorization: Bearer` → espera `setupComplete`
+  → abre micrófono. Las piezas externas se inyectan (`PiezasVoz`) para poder probar.
+- `src/config/voz.ts`: `workerUrl`, `tasaMicrofonoHz`, `tasaVozHz`, `esperaConexionSeg`.
+- Hook y pantalla: consentimiento de micrófono antes de abrir, avisos de error, saldo alineado con el Worker
+  (`conSaldoServidor`) al entrar, al abrir y al terminar.
+- `scripts/check-voz-en-vivo.mjs` (16 pruebas; 20 roturas truenan, 4 reescrituras pasan), en `package.json`.
+- `scripts/check-conversacion.mjs`: la prueba "sin transporte real / workerUrl vacío" se actualizó a propósito
+  (la especificación cambió: ya hay Worker).
+
+**Falta (requiere permiso de Javier):**
+1. Build release (hay código nativo nuevo; puede fallar al compilar el Kotlin: revisar primero ese error).
+2. Prueba real en el POCO con `werotestaplicacion`: gasta de su prueba de 5 minutos (≈0.06 USD/min).
+   Qué mirar: que conecte, que se oiga a Wero, que no se interrumpa solo (eco), que colgar corte, que el saldo baje.
+
+**Riesgos sin confirmar:**
+- El `setup` del Worker no pide `responseModalities: ["AUDIO"]`; si el modelo contesta solo texto, no se oirá nada
+  y hay que tocar el Worker (deploy es de Javier).
+- El mensaje de micrófono usa `realtimeInput.audio`; si el modelo esperara `mediaChunks`, no escucharía.
+- Mensajes de tiempo/errores del socket en release: el motivo del rechazo sale del texto del error de OkHttp.
+- Texto legal del consentimiento de micrófono: revisar que cubra que el audio va al modelo de IA.
+- Con varias cuentas de Google en el teléfono, `iniciarSesionAutomatica` podría devolver otra cuenta que la de la app.
+
+`npm run verificar` tras la tarea 1: 73 de 73 en verde (24 dic, incluye el borrado de fonemas y los checks nuevos).
+
+### 2 · Clips del shadowing — bloqueada, no es de código
+
+La fuente (`~/Downloads/WERO-SHADOWING/shadowing`, 24 JSON) trae 359 clips. `scripts/build-clips.mjs` deja fuera los
+que tienen `revisar: true`: 127 clips, 192 líneas con el inglés mal transcrito (lista con id y segundo en
+`~/Downloads/WERO-SHADOWING/REPORTE.md`, sección "Lineas que siguen marcadas"). Los otros 232 ya están en
+`assets/data/clips.json` y en la pantalla Clips. Corregir esas líneas exige oírlas: es trabajo de Javier. Al
+corregir el origen: `npm run build:clips`. Decisión abierta para Javier: oírlas, o meter esos clips sin las líneas
+dudosas (cambia el contenido del clip), o dejarlos fuera.
+
+### 3 · Lecturas — quitada del repo; FALTA borrar en R2 (pedir visto bueno) y `verificar`
+
+Respaldo: `C:\Users\GAMER\Downloads\wero-v7\respaldo_borrado_lecturas_24dic\` (29 MB): `repo/` (51 archivos:
+feature, dominio, tipos, datos, check, portada, 29 audios locales), `datos/` (manifiestos como estaban),
+`r2/` (58 objetos, verificados con `rclone check`), `cambios-sin-commit-antes.patch`, `commit-base.txt`.
+
+**Borrado:** `src/features/lecturas/` (14), `src/domain/lectura.ts`, `src/domain/oraciones.ts`,
+`src/types/lecturas.ts`, `assets/data/lecturas.json`, `assets/data/marcas_oraciones.json`,
+`scripts/check-lecturas.mjs` (y su línea en `package.json`), `assets/_fuera_del_apk/aud/lec/` (29 mp3),
+`assets/img/juegos/lecturas.webp`; 30 filas de `medios.json` (29 audios + portada), 1 de `orden.json`,
+29 de `movidos.json`; la plantilla `not_desbloqueo` de `notificaciones.json`.
+
+**Editado:** `RootNavigator.tsx`, `TabNavigator.tsx`, `types/rutas.ts` (rutas y `P-21`), `types/modos.ts`,
+`shared/navegacion/modos.ts`, `iconosModo.ts`, `practicar/logic/hoy.ts`, `theme/portadas.ts`, `data/contenido.ts`,
+`domain/horarioNotificaciones.ts`, `data/repos/estadisticas.ts` (fuera `getDominadasPorMundo`),
+`data/repos/ajustes.ts` (fuera `leyendaLecturaVista`), `services/marcas.ts` (fuera las marcas de oración),
+`BorrarScreen.tsx` (texto), y en scripts: `polly.mjs` (grupo Lecturas y `--marcas-oraciones`), `verify.mjs`
+(sección Lecturas), `check-data.mjs`, `check-media.mjs`, `check-perf.mjs`, `audit-diseno.mjs`,
+`muestras-audio.mjs`. `check-practicar.mjs`: 16 → 15 destinos (excepción autorizada; vuelto a romper: destino
+repetido y destino faltante truenan).
+
+**Falta:**
+- Borrar en R2 los 58 objetos (`aud/lec/` 29 y `aud/v2/lec/` 29) — ESPERA EL VISTO BUENO DE JAVIER. Después quitar
+  esas 58 líneas de `scripts/r2-inventario.txt` y correr `node scripts/check-medio-en-v2.mjs --vivo`.
+- Decisiones de Javier: (a) `src/features/cuenta/legal/textos.ts` aún dice "lecturas" en dos frases (viene del repo
+  legal, no se tocó); (b) `TipoDesbloqueo` conserva el valor `'lectura'` por si hay filas viejas en `desbloqueo`
+  (sin migración); (c) el logro "Lectura" se queda.
+- No se escribió un check nuevo: lo vigilan tsc, `check:practicar`, `check:medio-en-v2` y `check:medios-huerfanos`.
+
+### 4 · Clips — hecho, sin ver en teléfono
+
+`paginaYoutube.ts`: fuera `playerVars.end` y fuera el `seekTo(clip.inicio)`. Ahora: arranca en `inicio`; se pausa UNA
+vez cuando la reproducción cruza `fin` sola (paso < 2 s desde dentro del clip); un salto de la barra nunca se pelea;
+si la barra vuelve a caer antes de `fin`, el corte vuelve a valer. `src/domain/clips.ts`: `lineaDelClip` (fuera de
+[inicio, fin) → ninguna línea). `useClip.ts` lo usa. `check-clips.mjs`: la prueba "pausa en fin y repite desde el
+inicio" se reescribió a propósito (especificación nueva: plan `02-ARREGLAR/1`); 4 pruebas nuevas; 11 roturas truenan,
+3 reescrituras pasan. Sin confirmar en release: que los mensajes de tiempo lleguen con el video en pausa.
+
+### 5 · Hablar — hecho, sin ver en teléfono
+
+`src/domain/hablar.ts`: `oidoFinal` (final del reconocedor o, si no hubo, el último parcial) y `veredictoHablar`
+(título y «Oí» del mismo intento; nuevo estado "No te oí"). `HablarScreen.tsx`: el último parcial va en un ref (antes
+se leía uno viejo del cierre, siempre vacío), el parcial se limpia al terminar y solo se pinta mientras se escucha;
+la tarjeta sale de `ResultadoHablar`. `check-hablar.mjs`: 2 pruebas nuevas de dominio; 5 roturas truenan, 1
+reescritura pasa. El cableado de la pantalla NO tiene check (se quitó uno que leía el texto del archivo).
+
+### 6 · Aventura — hecho, sin ver en teléfono
+
+`OpcionesNodo.tsx`: al elegir solo queda la elegida y, debajo, la respuesta. `useAventura.ts`: `oirYRepetir` (al
+llegar "tu turno" suena sola la frase elegida, `opcion.audio`; estado `oyendo`; las repeticiones esperan).
+`BloqueShadowing.tsx`: props `audio` y `oyendo`, botón "Escuchar la frase" solo si el audio existe y está en el
+teléfono (`useHayMedio`). `check-fixes-ui.mjs`: dos afirmaciones de la prueba 21 actualizadas a propósito (plan
+`02-ARREGLAR/3-A`) y dos pruebas nuevas; 10 roturas truenan, 2 reescrituras pasan.
+
+### 8 · Estudiar — hecho, sin check
+
+`StudyScreen.tsx`: `<Screen padded={false} style={styles.pantalla}>` con `paddingBottom: space.sm`. Hay que verlo en
+el POCO con una tarjeta de cuatro opciones (antes se cortaba ~65 px).
+
+### 7 y 8 · Lo visto en el POCO (antes de los arreglos)
+
+- **8 Estudiar (confirmado con captura):** la cuarta opción se corta ~65 px. No es el scroll: `Screen` reserva abajo
+  `space.xxxl` (48 dp) aunque Estudiar no tiene pestañas ni pie, y esa franja queda vacía. Arreglo pensado:
+  `StudyScreen` pasa `style` con `paddingBottom` chico a su `<Screen padded={false}>` (línea ~98; fuera de las
+  pestañas `Screen` lo permite). Con eso caben las cuatro en el POCO; en pantallas más bajas sigue el scroll.
+- **7 Hablar "tarjeta blanca dentro de la tarjeta grande": NO LOCALIZADA.** En las vistas Voz y Transcripción no hay
+  tarjeta anidada a la vista. Puede ser la tarjeta del resultado (`resultadoCard`, solo sale después de hablar) o
+  el disco blanco del micrófono. Hace falta una captura de Javier señalándola. No está en `02-ARREGLAR`.
+- Aparte: en la barra de pestañas, la píldora de "Hablar" seleccionada muestra una raya vertical (visto en captura).
+
+### Diagnósticos ya hechos para tareas que siguen (sin código todavía)
+
+- **4 Clips:** en `paginaYoutube.ts`, tras llegar a `fin` (o al estado 0 de YouTube) queda `terminado = true`; el
+  siguiente "reproduce" (estado 1) hace `seekTo(clip.inicio)` aunque la persona haya movido la barra a otro punto del
+  clip. Arreglo pensado: al reproducir, si `terminado` y el tiempo actual cae dentro de [inicio, fin) → quedarse ahí;
+  si cae fuera → ir a `inicio`. En el reloj de 250 ms, si el tiempo vuelve a caer dentro, `terminado = false`. Mantener
+  `playerVars.end` (lo afirma `check-clips.mjs`). App: fuera de [inicio, fin) ninguna línea activa.
+  `check-clips.mjs` ya corre la página en un `vm` con un YT falso (`correrPagina`): extender ahí.
+- **5 Hablar:** `HablarScreen.tsx`: `parcial` nunca se limpia al terminar de escuchar (se queda «pegado»), y
+  `mejor = res.alternativas[0]?.texto ?? (parcial || null)` lee un `parcial` viejo del cierre (siempre ''): sin
+  alternativas el intento se guarda como "no se oyó nada" mientras en pantalla sigue el texto parcial → contradicción.
+  Arreglo pensado: último parcial en un ref / reductor puro en `src/domain`, limpiar al terminar, y que tarjeta y
+  chat salgan del mismo intento.
+- **6 Aventura:** `OpcionesNodo.tsx` pinta las tres opciones siempre (las no elegidas quedan `dimmed`): al elegir,
+  pintar solo la elegida. La prueba 21 de `check-fixes-ui.mjs` monta esa pantalla: puede afirmar lo viejo. Lo de "oír
+  antes de repetir" está en `BloqueShadowing.tsx` y `useAventura.ts` (sin leer aún).
+
+### Estado al parar (24 dic 2026, tarde)
+
+`npm run verificar`: 72 de 72 en verde con todo lo anterior. Nada tiene commit (83 archivos cambiados). El APK del
+POCO es anterior a todo esto (commit `3e5a7`).
+
+**Esperando a Javier:** (1) permiso de build release; (2) visto bueno para borrar en R2 los 58 objetos de Lecturas;
+(3) permiso de gastar minutos de la prueba de voz con `werotestaplicacion`; (4) commit(s); (5) captura de la
+"tarjeta blanca" de Hablar (tarea 7); (6) qué hacer con los 127 clips por oír (tarea 2).
+
+**Después del build, probar en el POCO:** voz IA (conecta, se oye, no se interrumpe sola, colgar, saldo), Clips
+(mover la barra), Hablar (un solo texto), Aventura (opciones y oír antes de repetir), Estudiar (cuarta opción),
+Sonidos (50 fonemas), Practicar (sin Lecturas).
+
+**Sin empezar:** tarea 9.
+
+## Lo que ya se sabe y ahorra tiempo
+
+- **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
+  `src/types/lecturas.ts`, `assets/data/lecturas.json`, `scripts/check-lecturas.mjs`, 29 filas en `medios.json`,
+  portada `img/juegos/lecturas.webp`. Compartidos: `RootNavigator.tsx`, `TabNavigator.tsx`, `src/types/rutas.ts`,
+  `src/types/modos.ts`, `src/shared/navegacion/modos.ts`, `iconosModo.ts`, `src/data/contenido.ts`,
+  `src/theme/portadas.ts`, `assets/orden.json`, `src/features/practicar/logic/hoy.ts`,
+  `src/domain/horarioNotificaciones.ts`, `assets/data/notificaciones.json`, `check-data.mjs`, `check-media.mjs`,
+  `check-perf.mjs`, `audit-diseno.mjs`, `polly.mjs`, `package.json`. Sin tabla en la base; el ajuste
+  `leyendaLecturaVista` muere sin migración. El logro "Lectura" se queda (solo comparte nombre).
+- **Clips (tarea 4):** `src/features/clips/logic/paginaYoutube.ts:61,72`. La barra de YouTube es del video entero y
+  la app solo conoce la ventana del clip; al pasar `fin` marca `terminado` y el siguiente play salta a
+  `clip.inicio`. Sin confirmar si los mensajes de tiempo llegan en release.
+- **Shadowing (tarea 2):** `assets/data/clips.json` trae 232 clips limpios (los arma `scripts/build-clips.mjs`);
+  127 quedaron marcados `revisar` (192 líneas por escuchar). Solo id de YouTube y tiempos, sin medios locales.
+- **Voz IA (tarea 1), diagnóstico previo:** `src/config/voz.ts` `workerUrl: ''`; `src/services/conversacionVoz.ts`
+  es un stub; `check-conversacion.mjs` afirma ese estado. El Worker `wero-voz` sí está desplegado
+  (`/voz/saldo` responde 401). Falta: guardar el idToken tras el login, captura de micrófono en streaming,
+  reproducción de PCM, contador de minutos sincronizado. Requiere librería nativa de audio y APK nuevo.
+- **Build:** release tarda ~9 min solo; 1 h 42 si corre junto con `verificar`.
+- **Teléfono:** ayudas en `C:\Users\GAMER\AppData\Local\Temp\claude\s\174535966984\scratchpad\crash\`
+  (`ui.sh`, `tap.sh`, `sono.sh`). Cuenta de prueba `werotestaplicacion`, nunca la de Javier.
