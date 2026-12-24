@@ -6,7 +6,6 @@ import {
   StyleSheet,
   Text,
   View,
-  findNodeHandle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -45,9 +44,9 @@ export function HojaConsentimiento({ tipo, onAceptar, onAhoraNo, onLeerAviso }: 
     if (tipo) setMostrado(tipo);
   }, [tipo]);
 
+  // By instance, never by tag: the tag route walks the whole shadow tree and races with concurrent commits (SIGSEGV).
   const alMostrar = () => {
-    const nodo = titulo.current ? findNodeHandle(titulo.current) : null;
-    if (nodo) AccessibilityInfo.setAccessibilityFocus(nodo);
+    if (titulo.current) AccessibilityInfo.sendAccessibilityEvent(titulo.current, 'focus');
   };
 
   const texto = mostrado ? CONSENTIMIENTOS[mostrado] : null;
