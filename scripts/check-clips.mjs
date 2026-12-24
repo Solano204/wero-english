@@ -16,7 +16,7 @@ import { ROOT, importarTs, leer } from './lib/importarTs.mjs';
 import { groseriasDeClip, groseriasEn } from './lib/groserias.mjs';
 
 const dom = await importarTs('src/domain/clips.ts');
-const { paginaYoutube, leerMensaje, ORIGEN_APP, PAUSAR } = await importarTs('src/features/clips/logic/paginaYoutube.ts');
+const { paginaYoutube, leerMensaje, ORIGEN_APP, PAUSAR, VOLVER_AL_CLIP } = await importarTs('src/features/clips/logic/paginaYoutube.ts');
 const clips = JSON.parse(leer('assets/data/clips.json'));
 
 let total = 0;
@@ -92,6 +92,7 @@ function correrPagina(clip) {
         getPlayerState() { return yt.estado; }
         pauseVideo() { yt.estado = 2; llamadas.push('pausa'); }
         seekTo(t) { yt.t = t; llamadas.push(`ir a ${t}`); }
+        playVideo() { yt.estado = 1; llamadas.push('play'); }
       },
     },
   });
@@ -100,6 +101,7 @@ function correrPagina(clip) {
   contexto.onYouTubeIframeAPIReady();
   // En un navegador, las funciones globales de la página cuelgan de window.
   window.pausar = contexto.pausar;
+  window.volverAlClip = contexto.volverAlClip;
   const estado = (data) => { yt.estado = data; opciones.events.onStateChange({ data }); };
   const segundo = (t) => { yt.t = t; relojes.tic(); };
   return { opciones, mensajes, llamadas, relojes, estado, segundo, contexto };
@@ -178,6 +180,23 @@ prueba('después de pausar en fin, regresar la barra al clip sigue desde ahí y 
   assert.equal(p.llamadas.filter((l) => l.startsWith('ir a')).length, 0);
 });
 
+prueba('fuera de la escena se sabe que se está fuera, y volver es solo cuando la persona lo pide', () => {
+  const clip = { inicio: 100, fin: 130 };
+  for (const [t, fuera] of [[5, true], [99.9, true], [100, false], [129.9, false], [130, true], [1800, true]]) assert.equal(dom.fueraDelClip(clip, t), fuera, `segundo ${t}`);
+  const p = reproduciendo();
+  p.segundo(1800);
+  p.segundo(1800.25);
+  assert.deepEqual(p.llamadas, [], 'fuera de la escena la página no hace nada por su cuenta');
+  vm.runInContext(VOLVER_AL_CLIP, p.contexto);
+  assert.deepEqual(p.llamadas, ['ir a 100', 'play'], 'al pedirlo, vuelve al inicio de la escena y sigue reproduciendo');
+  p.segundo(100.25);
+  assert.deepEqual(p.llamadas, ['ir a 100', 'play']);
+  // Before the player is ready there is nothing to send back.
+  const sinListo = correrPagina(CLIP);
+  vm.runInContext(VOLVER_AL_CLIP, sinListo.contexto);
+  assert.deepEqual(sinListo.llamadas, []);
+});
+
 prueba('fuera del clip no se resalta ninguna línea; dentro, la que va en ese segundo', () => {
   const clip = { inicio: 100, fin: 130, lineas: [{ t: 100 }, { t: 110 }, { t: 120 }] };
   const esperado = [[5, -1], [99.9, -1], [100, 0], [109.9, 0], [110, 1], [129.9, 2], [130, -1], [1800, -1], [115, 1]];
@@ -206,7 +225,7 @@ prueba('un video caído queda marcado en la lista y en el reporte de errores; qu
 
 prueba('reglas de YouTube: las líneas van debajo del video, nada encima y sin publicidad propia', () => {
   const s = leer('src/features/clips/screens/ClipScreen.tsx');
-  assert.match(s, /<ReproductorYoutube [^>]*\/>\s*<LineasClip /);
+  assert.match(s, /<ReproductorYoutube [^>]*\/>[\s\S]*<LineasClip /);
   for (const f of ['screens/ClipScreen.tsx', 'components/ReproductorYoutube.tsx', 'components/LineasClip.tsx']) {
     assert.doesNotMatch(leer(`src/features/clips/${f}`), /position: 'absolute'|absoluteFill|AdBar|AdFullScreen|pedirRecompensa|flotante/, f);
   }

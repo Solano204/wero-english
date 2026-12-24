@@ -1,18 +1,18 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
-import { EmptyState, Header, Screen } from '@/shared/ui';
+import { Button, EmptyState, Header, Screen } from '@/shared/ui';
 import { LineasClip } from '@/features/clips/components/LineasClip';
 import { ReproductorYoutube } from '@/features/clips/components/ReproductorYoutube';
 import { useClip } from '@/features/clips/hooks/useClip';
-import { layout, space } from '@/theme';
+import { color, font, layout, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
 /** Un clip: el video arriba y sus líneas abajo, nunca encima. */
 export function ClipScreen() {
   const nav = useNavigation();
   const { params } = useRoute<RouteProp<RootStackParams, 'Clip'>>();
-  const { clip, linea, problema, alMensaje, reintentar } = useClip(params.clipId);
+  const { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar } = useClip(params.clipId);
   const volver = () => nav.goBack();
 
   return (
@@ -38,8 +38,15 @@ export function ClipScreen() {
         />
       ) : (
         <>
-          <ReproductorYoutube clip={clip} onMensaje={alMensaje} />
-          <LineasClip lineas={clip.lineas} activa={linea} />
+          <ReproductorYoutube clip={clip} onMensaje={alMensaje} pedidoVolver={pedidoVolver} />
+          {fuera ? (
+            <View style={styles.fuera} accessibilityLiveRegion="polite">
+              <Text style={styles.fueraTexto}>Esta parte del video ya no es de la escena: aquí no hay subtítulos.</Text>
+              <Button label="Volver a la escena" icon="repeat" variant="secondary" onPress={volverALaEscena} />
+            </View>
+          ) : (
+            <LineasClip lineas={clip.lineas} activa={linea} />
+          )}
         </>
       )}
     </Screen>
@@ -49,4 +56,6 @@ export function ClipScreen() {
 const styles = StyleSheet.create({
   pantalla: { paddingBottom: 0 },
   encabezado: { paddingHorizontal: layout.screenPad, paddingTop: space.md },
+  fuera: { padding: layout.screenPad, gap: space.md, alignItems: 'center' },
+  fueraTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, textAlign: 'center' },
 });

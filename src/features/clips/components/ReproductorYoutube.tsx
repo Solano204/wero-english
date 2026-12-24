@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { AppState, Linking, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { ORIGEN_APP, PAUSAR, leerMensaje, paginaYoutube, type MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
+import { ORIGEN_APP, PAUSAR, VOLVER_AL_CLIP, leerMensaje, paginaYoutube, type MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
 import { sinEsperar } from '@/services/fallas';
 import type { Clip } from '@/domain/clips';
 
@@ -13,6 +13,8 @@ const PROPORCION = 9 / 16;
 interface Props {
   clip: Clip;
   onMensaje: (m: MensajeYoutube) => void;
+  /** Each increase takes the video back to the start of the clip: the person asked for it. */
+  pedidoVolver?: number;
 }
 
 const abrirAfuera = (url: string) => {
@@ -20,10 +22,14 @@ const abrirAfuera = (url: string) => {
 };
 
 /** El reproductor oficial de YouTube, a todo el ancho. Nada se pinta encima: es una regla de YouTube. */
-export function ReproductorYoutube({ clip, onMensaje }: Props) {
+export function ReproductorYoutube({ clip, onMensaje, pedidoVolver = 0 }: Props) {
   const web = useRef<WebView>(null);
   const { width } = useWindowDimensions();
   const source = useMemo(() => ({ html: paginaYoutube(clip), baseUrl: ORIGEN_APP }), [clip]);
+
+  useEffect(() => {
+    if (pedidoVolver > 0) web.current?.injectJavaScript(VOLVER_AL_CLIP);
+  }, [pedidoVolver]);
 
   // YouTube no permite que siga sonando con la pantalla tapada o la app atrás.
   useFocusEffect(useCallback(() => () => web.current?.injectJavaScript(PAUSAR), []));

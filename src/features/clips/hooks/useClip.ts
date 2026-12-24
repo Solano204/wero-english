@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
-import { clipsVisibles, lineaDelClip } from '@/domain/clips';
+import { clipsVisibles, fueraDelClip, lineaDelClip } from '@/domain/clips';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import type { MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
@@ -17,6 +17,10 @@ export function useClip(clipId: string) {
     [clipId, modoLimpio]
   );
   const [linea, setLinea] = useState(-1);
+  const [fuera, setFuera] = useState(false);
+  // Grows each time the person asks to go back to the scene: the player listens to it.
+  const [pedidoVolver, setPedidoVolver] = useState(0);
+  const volverALaEscena = () => setPedidoVolver((n) => n + 1);
   const [problema, setProblema] = useState<ProblemaClip>(null);
 
   const alMensaje = (m: MensajeYoutube) => {
@@ -24,6 +28,7 @@ export function useClip(clipId: string) {
     switch (m.tipo) {
       case 'tiempo':
         setLinea(lineaDelClip(clip, m.t));
+        setFuera(fueraDelClip(clip, m.t));
         return;
       case 'reproduce':
         sinEsperar(quitarClipCaido(clip.video), 'clips:quitarCaido');
@@ -44,8 +49,9 @@ export function useClip(clipId: string) {
 
   const reintentar = () => {
     setLinea(-1);
+    setFuera(false);
     setProblema(null);
   };
 
-  return { clip, linea, problema, alMensaje, reintentar };
+  return { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar };
 }

@@ -25,6 +25,9 @@ export function leerMensaje(crudo: string): MensajeYoutube | null {
 /** Pausa el video desde la app (al salir de la pantalla o mandar la app atrás). */
 export const PAUSAR = 'window.pausar && window.pausar(); true;';
 
+/** Takes the video back to the start of the clip and plays it. Only ever run because the person asked for it. */
+export const VOLVER_AL_CLIP = 'window.volverAlClip && window.volverAlClip(); true;';
+
 /**
  * La página con el reproductor oficial de YouTube y nada más: sin capas encima ni nada que toque los anuncios.
  * Manda el segundo del video cada 250 ms. El reproductor manda: arranca en `inicio` y se pausa una vez cuando la
@@ -49,6 +52,7 @@ var SALTO = 2;
 function avisar(m) { window.ReactNativeWebView.postMessage(JSON.stringify(m)); }
 function sinRed() { if (!listo) avisar({ tipo: 'sin_red' }); }
 function pausar() { if (listo) jugador.pauseVideo(); }
+function volverAlClip() { if (!listo) return; jugador.seekTo(clip.inicio, true); jugador.playVideo(); }
 function onYouTubeIframeAPIReady() {
   jugador = new YT.Player('jugador', {
     width: '100%', height: '100%', videoId: clip.video,

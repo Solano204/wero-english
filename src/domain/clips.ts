@@ -61,6 +61,9 @@ export const indiceLinea = (lineas: readonly LineaClip[], t: number): number => 
  * The line to highlight at second `t` of the video. The player is free to go anywhere in the video; outside the clip
  * there is no subtitle to show, so nothing is highlighted (-1) instead of leaving the last line lit.
  */
+/** The video is at a second that does not belong to the clip: there are no subtitles to show for it. */
+export const fueraDelClip = (clip: Pick<Clip, 'inicio' | 'fin'>, t: number): boolean => t < clip.inicio || t >= clip.fin;
+
 export function lineaDelClip(clip: Pick<Clip, 'inicio' | 'fin' | 'lineas'>, t: number): number {
   return t < clip.inicio || t >= clip.fin ? -1 : indiceLinea(clip.lineas, t);
 }
