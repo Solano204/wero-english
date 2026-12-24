@@ -44,6 +44,8 @@ function secuencia(error) {
     iRotuloEntienden: lugar('Lo que entienden'),
     iEntienden: lugar(error.lo_que_entienden),
     iRotuloCorrecto: lugar('Lo correcto'),
+    iRotuloDices: lugar('Lo que dices'),
+    estilos: arbol.map((n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter((x) => x && typeof x === 'object'))),
   };
 }
 
@@ -72,6 +74,15 @@ prueba('va dentro de «Lo que entienden»: bajo ese texto y antes de «Lo correc
     assert.ok(p.iRotuloEntienden >= 0 && p.iEntienden > p.iRotuloEntienden && p.iRotuloCorrecto > p.iEntienden, `${e.id}: la secuencia perdió sus tres partes`);
     assert.ok(p.iMarco > p.iEntienden, `${e.id}: la ilustración va antes de lo que se entendió`);
     assert.ok(p.iMarco < p.iRotuloCorrecto, `${e.id}: la ilustración quedó en «Lo correcto» o después`);
+  }
+});
+
+// Fix 18 of 22 dec 2026, by behaviour: the three parts are labelled in words, and no card is marked with a side bar.
+prueba('las tres partes van rotuladas con palabras y ninguna tarjeta lleva barra lateral de color', () => {
+  for (const e of errores) {
+    const p = secuencia(e);
+    assert.ok(p.iRotuloDices >= 0 && p.iRotuloDices < p.iRotuloEntienden && p.iRotuloEntienden < p.iRotuloCorrecto, `${e.id}: faltan o están en desorden «Lo que dices», «Lo que entienden» y «Lo correcto»`);
+    assert.ok(!p.estilos.some((x) => 'borderLeftWidth' in x || 'borderStartWidth' in x), `${e.id}: una tarjeta volvió a llevar barra lateral`);
   }
 });
 

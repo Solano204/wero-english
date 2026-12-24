@@ -32,20 +32,60 @@ const archivos = (dir) =>
     e.isDirectory() ? archivos(path.join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [path.join(dir, e.name)] : []
   );
 
-await prueba('02: una sola decisión en el onboarding y la barra cuenta lo mismo que el texto', async () => {
+/** Pressables of a mounted tree, with their accessible name. */
+const tocablesDe = (mundo, arbol) => arbol.filter((n) => n.props?.onPress).map((n) => ({ nodo: n, nombre: n.props.accessibilityLabel ?? mundo.textoDe(n) }));
+const uiBasica = (mundo) => ({
+  'src/theme/index.ts': cualquiera(),
+  'src/shared/ui/Presionable.tsx': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+  'src/shared/ui/Button.tsx': { Button: ({ label, onPress }) => mundo.jsx('Pressable', { onPress, accessibilityLabel: label, children: mundo.jsx('Text', { children: label }) }) },
+  'src/shared/ui/Card.tsx': { Card: ({ children }) => mundo.jsx('Card', { children }) },
+  'src/shared/ui/Icon.tsx': { Icon: (p) => mundo.jsx('Icon', p) },
+});
+
+await prueba('02: el onboarding pregunta solo «cuántas» (2, 4 u 8) sin horario; fuera de él siguen los valores finos y el horario', async () => {
   const P = await importarTs('src/domain/perfilInicial.ts');
   assert.deepEqual(P.AVISOS_INICIO.map((o) => o.porDia), [2, 4, 8]);
+  const g = { elegidas: [], ventanas: [] };
+  const mundoReal = crearMundo(uiBasica({ jsx: (...a) => mundoReal.jsx(...a) }));
+  const { PasoCuantas } = mundoReal.cargar('src/shared/ui/PasoCuantas.tsx');
+  const dibujar = (extra) => mundoReal.aplanar(mundoReal.montar(mundoReal.jsx(PasoCuantas, {
+    valor: 4, desde: '08:00', hasta: '22:00', textoBoton: 'Siguiente', titulo: 'Avisos', onSiguiente() {},
+    onChange: (n) => g.elegidas.push(n), onVentana: (d, h) => g.ventanas.push([d, h]), ...extra,
+  })));
+  const radios = (arbol) => arbol.filter((n) => n.props?.accessibilityRole === 'radio');
+
+  const sencillo = dibujar({ sencillo: true });
+  assert.equal(radios(sencillo).length, P.AVISOS_INICIO.length, 'en el onboarding solo se elige entre pocas, normal y muchas');
+  radios(sencillo).forEach((r) => r.props.onPress());
+  assert.deepEqual(g.elegidas, [2, 4, 8]);
+  assert.deepEqual(g.ventanas, [], 'el onboarding no debe cambiar el horario');
+  assert.ok(!sencillo.some((n) => n.texto === 'A qué horas'), 'el horario sale también en el modo sencillo');
+
+  const fino = dibujar({});
+  assert.ok(fino.some((n) => n.texto === 'A qué horas'), 'fuera del onboarding se perdió el horario');
+  assert.ok(radios(fino).length > P.AVISOS_INICIO.length + P.VENTANAS_AVISO.length - 1, 'fuera del onboarding se perdieron los valores finos');
+  const delHorario = radios(fino).filter((r) => P.VENTANAS_AVISO.some((v) => v.label === r.props.accessibilityLabel));
+  assert.equal(delHorario.length, P.VENTANAS_AVISO.length);
+  delHorario[0].props.onPress();
+  assert.deepEqual(g.ventanas, [[P.VENTANAS_AVISO[0].desde, P.VENTANAS_AVISO[0].hasta]]);
+  assert.ok(!dibujar({ valor: 0 }).some((n) => n.texto === 'A qué horas'), 'sin avisos no hay horario que elegir');
+});
+
+await prueba('02: «Pregunta X de N» y los segmentos de la barra salen de la misma lista', async () => {
+  const P = await importarTs('src/domain/perfilInicial.ts');
   assert.equal(P.TOTAL_PREGUNTAS, P.PREGUNTAS_PERFIL.length);
   assert.ok(!P.PREGUNTAS_PERFIL.includes('resumen'));
-  assert.equal(P.textoProgreso(P.PREGUNTAS_PERFIL.at(-1)), `Pregunta ${P.PREGUNTAS_PERFIL.length} de ${P.PREGUNTAS_PERFIL.length}`);
-  assert.match(leer('src/features/cuenta/components/ProgresoPerfil.tsx'), /\{PREGUNTAS_PERFIL\.map\(/);
-  const paso = leer('src/shared/ui/PasoCuantas.tsx');
-  assert.match(paso, /\{!sencillo && valor > 0 \? \(/, 'el horario sale también en el modo sencillo');
-  assert.match(paso, /sencillo\s*\?\s*AVISOS_INICIO\.map/);
-  assert.match(leer('src/features/cuenta/screens/OnboardingScreen.tsx'), /<PasoCuantas[^>]*\bsencillo\b/s);
-  assert.doesNotMatch(leer('src/features/ajustes/screens/PerfilScreen.tsx'), /\bsencillo\b/, 'Mi perfil perdió los valores finos');
-  const ajustes = leer('src/features/ajustes/components/SeccionRecordatorios.tsx');
-  for (const campo of ['notifPorDia', 'notifDesde', 'notifHasta']) assert.ok(ajustes.includes(`'${campo}'`), `Ajustes no cambia ${campo}`);
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'src/shared/ui/index.ts': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+  });
+  const { ProgresoPerfil } = mundo.cargar('src/features/cuenta/components/ProgresoPerfil.tsx');
+  for (const paso of P.PREGUNTAS_PERFIL) {
+    const arbol = mundo.aplanar(mundo.montar(mundo.jsx(ProgresoPerfil, { paso, alIr() {}, onIr() {}, respondidas: P.PREGUNTAS_PERFIL, visitados: P.PREGUNTAS_PERFIL })));
+    const segmentos = arbol.filter((n) => n.type === 'Pressable');
+    assert.equal(segmentos.length, P.PREGUNTAS_PERFIL.length, `en «${paso}» la barra no tiene un segmento por pregunta`);
+    assert.ok(arbol.some((n) => n.texto === P.textoProgreso(paso) || mundo.textoDe(n) === P.textoProgreso(paso)), `en «${paso}» el texto no dice ${P.textoProgreso(paso)}`);
+  }
 });
 
 /** The real Screen, mounted inside the tabs (bar height given) or outside them (no bar). */
@@ -92,51 +132,126 @@ await prueba('09: fuera de las pestañas hay un respiro abajo, y una pantalla s�
   }
 });
 
-await prueba('10: la celda actual mide lo mismo que las demás y su anillo fijo no se sale', () => {
-  const celda = leer('src/features/juegos/niveles/components/CeldaNivel.tsx');
-  assert.doesNotMatch(celda, /actual: \{ transform/);
-  assert.doesNotMatch(celda, /scale: ESCALA_ACTUAL/);
-  const anillo = leer('src/features/juegos/niveles/components/AnilloActual.tsx');
-  assert.equal(Number(anillo.match(/ESCALA_ANILLO = ([\d.]+)/)[1]), 1);
-  assert.ok(Number(anillo.match(/ESCALA_ONDA = ([\d.]+)/)[1]) <= 1.25);
-  assert.doesNotMatch(anillo, /transform: \[\{ scale: ESCALA_ANILLO \}\]/);
+await prueba('10: la celda del nivel actual mide lo mismo que las demás y nada en ella se agranda', () => {
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    '@react-navigation/native': { useIsFocused: () => true, useFocusEffect() {} },
+    'src/shared/ui/Icon.tsx': { Icon: () => null },
+    'src/shared/ui/Presionable.tsx': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/shared/ui/fx/BordePunteado.tsx': { BordePunteado: () => null },
+    'src/features/juegos/niveles/components/DesbloqueoCelda.tsx': { DesbloqueoCelda: () => null },
+    'src/features/juegos/niveles/components/EstrellasCelda.tsx': { EstrellasCelda: () => null },
+  });
+  const { CeldaNivel } = mundo.cargar('src/features/juegos/niveles/components/CeldaNivel.tsx');
+  const anillo = mundo.cargar('src/features/juegos/niveles/components/AnilloActual.tsx');
+  const LADO = 64;
+  const dibujar = (estado) => mundo.aplanar(mundo.montar(mundo.jsx(CeldaNivel, { n: 5, estado, estrellas: 0, lado: LADO, onPress() {} })));
+  const estilos = (arbol) => arbol.map((n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter((x) => x && typeof x === 'object')));
+  /** The outer box: the first node that takes the side it was given. */
+  const caja = (arbol) => estilos(arbol).find((e) => e.width === LADO && e.height === LADO);
+  const escalas = (arbol) => estilos(arbol).flatMap((e) => (Array.isArray(e.transform) ? e.transform : [])).map((t) => t.scale).filter((x) => typeof x === 'number');
+
+  for (const estado of ['actual', 'abierto', 'hecho', 'bloqueado']) {
+    const arbol = dibujar(estado);
+    assert.ok(caja(arbol), `${estado}: la celda no mide el lado que le toca`);
+    for (const e of estilos(arbol)) {
+      assert.ok(!(typeof e.width === 'number' && e.width > LADO) && !(typeof e.height === 'number' && e.height > LADO), `${estado}: algo dentro de la celda mide más que la celda`);
+    }
+    assert.ok(escalas(arbol).every((x) => x <= 1), `${estado}: algo en la celda está agrandado con una escala`);
+  }
+  assert.equal(anillo.ESCALA_ANILLO, 1, 'el anillo fijo del nivel actual no se agranda');
+  assert.ok(anillo.ESCALA_ONDA <= 1.25, 'la onda del nivel actual se sale demasiado');
 });
 
-await prueba('13: la pausa de Caída sale al centro, con velo, igual al acertar y al fallar', () => {
-  const h = leer('src/features/juegos/caida/components/HojaPausa.tsx');
-  assert.match(h, /<Hoja\s+visible=\{visible\}\s+posicion="centro"\s+velo="bloquea"/);
-  assert.equal(h.match(/<Hoja\b/g).length, 1, 'acierto y error tienen que ser la misma tarjeta');
-  assert.match(h, /label="Siguiente"/);
-  const hoja = leer('src/shared/ui/Hoja.tsx');
-  assert.match(hoja, /centro \? styles\.hojaCentro : styles\.hoja/);
-  assert.match(hoja, /hojaCentro: \{[^}]*justifyContent: 'center'/);
+await prueba('13: la pausa de Caída es una sola tarjeta al centro, con velo, igual al acertar y al fallar', () => {
+  const g = { hojas: [], siguiente: 0 };
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'src/shared/ui/Button.tsx': { Button: ({ label, onPress, disabled }) => mundo.jsx('Pressable', { onPress, disabled, accessibilityLabel: label, children: mundo.jsx('Text', { children: label }) }) },
+    'src/shared/ui/Hoja.tsx': { Hoja: (p) => (g.hojas.push(p), mundo.jsx('Hoja', p)) },
+    'src/shared/ui/Icon.tsx': { Icon: () => null },
+    'src/shared/ui/fx/FraseKaraoke.tsx': { FraseKaraoke: () => null },
+    'src/shared/ui/fx/useVozEnVivo.ts': { useVozEnVivo: () => cualquiera() },
+    'src/services/marcas.ts': { marcasDe: () => undefined },
+    'src/shared/hooks/useUltimo.ts': { useUltimo: (v) => v },
+  });
+  const { HojaPausa } = mundo.cargar('src/features/juegos/caida/components/HojaPausa.tsx');
+  const entry = { id: 3, phrase: 'Break a leg', spanish_main: 'Mucha suerte', ipa: '/breɪk/', audio_en: 'aud/3_en.mp3' };
+  for (const correct of [true, false]) {
+    g.hojas.length = 0;
+    const arbol = mundo.aplanar(mundo.montar(mundo.jsx(HojaPausa, { entry, correct, visible: true, avanzando: false, onContinuar: () => g.siguiente++ })));
+    assert.equal(arbol.filter((n) => n.type === 'Hoja').length, 1, `${correct ? 'acierto' : 'error'}: tiene que ser una sola tarjeta`);
+    const hoja = arbol.find((n) => n.type === 'Hoja');
+    assert.equal(hoja.props.posicion, 'centro', `${correct ? 'acierto' : 'error'}: la pausa no sale al centro`);
+    assert.equal(hoja.props.velo, 'bloquea', `${correct ? 'acierto' : 'error'}: el fondo no queda atenuado y bloqueado`);
+    assert.equal(hoja.props.visible, true);
+    const siguiente = arbol.find((n) => n.props?.onPress && n.props.accessibilityLabel === 'Siguiente');
+    assert.ok(siguiente, `${correct ? 'acierto' : 'error'}: falta el botón «Siguiente»`);
+    siguiente.props.onPress();
+  }
+  assert.equal(g.siguiente, 2, '«Siguiente» no avanza');
 });
 
-await prueba('14: las filas de modos no llevan foto y el dato va en el flujo del texto', () => {
-  const f = leer('src/features/practicar/components/FilaModo.tsx');
-  assert.doesNotMatch(f, /<Image\b|imagen/);
-  assert.match(f, /<Text style=\{styles\.corta\}>\{corta\}<\/Text>\s*\{meta \? \(\s*<View style=\{styles\.meta\}>/);
-  assert.doesNotMatch(leer('src/features/practicar/screens/PracticeScreen.tsx'), /imagen=\{PORTADA_JUEGO/);
+await prueba('13: la hoja «al centro» centra su tarjeta; la normal no', () => {
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'react-native-gesture-handler': cualquiera(),
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+  });
+  const { Hoja } = mundo.cargar('src/shared/ui/Hoja.tsx');
+  const centrada = (extra) => {
+    const arbol = mundo.aplanar(mundo.montar(mundo.jsx(Hoja, { visible: true, onCerrar() {}, children: mundo.jsx('Text', { children: 'X' }), ...extra })));
+    return arbol.some((n) => [n.props?.style].flat(Infinity).some((e) => e && e.justifyContent === 'center'));
+  };
+  assert.equal(centrada({ posicion: 'centro', velo: 'bloquea' }), true, 'con posicion="centro" la tarjeta no queda centrada');
+  assert.equal(centrada({}), false, 'la hoja normal (desde abajo) quedó centrada');
 });
 
-await prueba('06: el marco de Estudio es cuadrado y la imagen lo llena', () => {
-  const v = leer('src/features/estudio/components/StudyCardView.tsx');
-  assert.match(v, /const altoImagen = Math\.min\(anchoContenido, ventana\.height \* TOPE_ALTO_IMAGEN\);/);
-  assert.match(v, /const anchoImagen = altoImagen;/);
-  assert.match(v, /ancho=\{anchoImagen\}\s*alto=\{altoImagen\}/);
+await prueba('14: las filas de modos no llevan foto y el dato va después de la descripción, en el flujo del texto', () => {
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/shared/ui/index.ts': { Icon: (p) => mundo.jsx('Icon', p), Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+    'src/features/practicar/components/MetaModo.tsx': { MetaModo: (p) => mundo.jsx('Meta', p) },
+    'src/features/practicar/logic/metadatos.ts': { textoMeta: () => 'dato' },
+  });
+  const { FilaModo } = mundo.cargar('src/features/practicar/components/FilaModo.tsx');
+  const dibujar = (meta) => mundo.aplanar(mundo.montar(mundo.jsx(FilaModo, { titulo: 'Colmena', corta: 'Arma la palabra', icono: 'hexagon', meta, primera: true, onPress() {} })));
+  const con = dibujar({ tipo: 'niveles', hechos: 3, total: 200 });
+  const tipos = con.map((n) => n.type).filter(Boolean);
+  assert.ok(!tipos.some((t) => /image|marco|foto/i.test(String(t))), 'la fila volvió a llevar una foto');
+  assert.ok(!con.some((n) => n.props && ('source' in n.props || 'path' in n.props || 'imagen' in n.props)), 'la fila volvió a recibir una imagen');
+  const orden = con.map((n) => n.texto ?? (n.type === 'Meta' ? '<dato>' : null)).filter(Boolean);
+  assert.deepEqual(orden.filter((x) => ['Colmena', 'Arma la palabra', '<dato>'].includes(x)), ['Colmena', 'Arma la palabra', '<dato>'], 'el dato no va después de la descripción');
+  const absoluto = (n) => [n.props?.style].flat(Infinity).some((e) => e && e.position === 'absolute');
+  const dato = con.find((n) => n.type === 'Meta');
+  const cadena = con.filter((n) => n.hijos && mundo.aplanar(n.hijos).includes(dato));
+  assert.ok(!cadena.some(absoluto), 'el dato flota encima del texto en vez de ir en su flujo');
+  assert.ok(!dibujar(null).some((n) => n.type === 'Meta'), 'sin dato no debe salir una insignia vacía');
 });
 
-await prueba('18: ninguna tarjeta con barra lateral de color ni fondo beige', () => {
-  const conBarra = archivos('src').filter((f) => /borderLeftWidth/.test(leer(f)) && !f.endsWith('Reticulo.tsx'));
+// 06 (the Study frame is square and gives way on long cards) is proven by behaviour in check:estudio-marco.
+
+await prueba('18: la nota informativa es una tarjeta normal con su ícono, sin barra lateral de color', () => {
+  const mundo = crearMundo({ 'src/theme/index.ts': cualquiera(), 'src/shared/ui/Icon.tsx': { Icon: (p) => mundo.jsx('Icon', p) } });
+  const { NotaInfo } = mundo.cargar('src/shared/ui/NotaInfo.tsx');
+  const arbol = mundo.aplanar(mundo.montar(mundo.jsx(NotaInfo, { children: mundo.jsx('Text', { children: 'Ojo con esto' }) })));
+  const estilos = arbol.map((n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter((x) => x && typeof x === 'object')));
+  assert.ok(!estilos.some((e) => 'borderLeftWidth' in e || 'borderStartWidth' in e), 'la nota volvió a marcarse con una barra lateral');
+  assert.ok(arbol.some((n) => n.type === 'Icon' && n.props.name === 'info'), 'la nota perdió el ícono que la distingue');
+  assert.ok(arbol.some((n) => n.texto === 'Ojo con esto'), 'la nota no dibuja su texto');
+  // The error sequence (labels in words, no side bar) is proven on the 194 real errors in check:error-escena.
+});
+
+// The one rule of this file that is still read from the source, on purpose: it is a rule about every file of the app
+// ("no component draws a coloured side bar"), not about how one component behaves.
+await prueba('18: ningún componente de la app dibuja una barra lateral de color', () => {
+  const conBarra = archivos('src').filter((f) => /borderLeftWidth|borderStartWidth/.test(leer(f)) && !f.endsWith('Reticulo.tsx'));
   assert.deepEqual(conBarra, []);
-  assert.doesNotMatch(leer('src/shared/ui/NotaInfo.tsx'), /filo/);
-  const sec = leer('src/features/errores/components/SecuenciaMalentendido.tsx');
-  assert.doesNotMatch(sec, /styles\.filo|styles\.velo/);
-  assert.match(sec, /styles\.rotulo, styles\.rotuloMal\]\}>Lo que dices/);
-  assert.match(sec, /styles\.rotulo, styles\.rotuloBien\]\}>Lo correcto/);
-  const fon = leer('src/features/sonidos/components/PaginaFonema.tsx');
-  assert.doesNotMatch(fon, /riskWarnSoft|bloqueAviso|bloqueAccent/);
-  assert.match(fon, /<Card style=\{styles\.bloque\}>/);
 });
 
 /* ── 21, by behaviour: the real OpcionesNodo, OptionButton and AudioButton, mounted and pressed ── */

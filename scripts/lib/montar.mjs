@@ -57,6 +57,7 @@ export function crearMundo(stubs = {}) {
     useEffect: efecto, useLayoutEffect: efecto, useInsertionEffect: efecto,
     useMemo: memo, useCallback: (fn, deps) => memo(() => fn, deps),
     useRef: (v) => slot(() => ({ current: v })),
+    useEffectEvent: (fn) => fn,
     useContext: (c) => c.valor,
     useSyncExternalStore: (suscribir, foto) => { const s = slot(() => ({})); s.baja?.(); s.baja = suscribir(() => (sucio = true)); return foto(); },
     createContext: (valor) => ({ valor, Provider: FRAGMENTO }),
@@ -74,7 +75,7 @@ export function crearMundo(stubs = {}) {
     'react-native-reanimated': (() => {
       const A = { View: 'View', Text: 'Text', ScrollView: 'ScrollView', createAnimatedComponent: (c) => c };
       const paso = (v) => v;
-      return { default: A, __esModule: true, useSharedValue: (v) => ({ get: () => v, set() {}, value: v }), useAnimatedScrollHandler: () => () => {}, useAnimatedStyle: () => ({}), withTiming: paso, withSpring: paso, withDelay: (_, v) => v, withSequence: paso, cancelAnimation() {}, runOnJS: (f) => f, runOnUI: () => () => {}, useDerivedValue: () => ({ get: () => 0, value: 0 }) };
+      return { default: A, __esModule: true, useSharedValue: (v) => ({ get: () => v, set() {}, value: v }), useAnimatedScrollHandler: () => () => {}, useFrameCallback: () => ({ setActive() {} }), useAnimatedProps: () => ({}), withRepeat: (v) => v, withSequence: (...v) => v.at(-1), cancelAnimation() {}, interpolate: (v) => v, interpolateColor: (v) => v, Extrapolation: { CLAMP: 'clamp' }, Easing: new Proxy({}, { get: () => () => (x) => x }), runOnJS: (f) => f, useAnimatedStyle: () => ({}), withTiming: paso, withSpring: paso, withDelay: (_, v) => v, withSequence: paso, cancelAnimation() {}, runOnJS: (f) => f, runOnUI: () => () => {}, useDerivedValue: () => ({ get: () => 0, value: 0 }) };
     })(),
   };
 
