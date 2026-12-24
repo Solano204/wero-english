@@ -223,8 +223,8 @@ const styles = StyleSheet.create({
   chips: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   barRow: { marginBottom: space.xs },
   // Study has no tab bar and no footer: the band Screen keeps free at the bottom was empty and cut the fourth option.
-  pantalla: { paddingBottom: space.sm },
-  body: { flex: 1, paddingHorizontal: space.lg, paddingBottom: space.md },
+  pantalla: { paddingBottom: 0 },
+  body: { flex: 1, paddingHorizontal: space.lg, paddingBottom: space.sm },
   esqueletoRaiz: { flex: 1, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.xl },
   esqueletoImagen: { marginTop: space.md },
   esqueletoTexto: { gap: space.sm, alignItems: 'center' },

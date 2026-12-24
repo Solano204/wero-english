@@ -369,6 +369,7 @@ const styles = StyleSheet.create({
   },
   reveal: { alignItems: 'center', gap: space.md },
   revealCompacto: { gap: space.sm },
-  options: { gap: space.md },
-  optionsCompacto: { gap: space.sm },
+  // The bottom padding leaves room for the last option's shadow: without it the scroll area cuts its lower edge.
+  options: { gap: space.md, paddingBottom: space.sm },
+  optionsCompacto: { gap: space.sm, paddingBottom: space.sm },
 });
