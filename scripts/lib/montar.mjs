@@ -70,7 +70,7 @@ export function crearMundo(stubs = {}) {
     react: React,
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: FRAGMENTO },
     'react/compiler-runtime': { c: (n) => (actual.caches[actual.c++] ??= new Array(n).fill(CENTINELA)) },
-    'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', StyleSheet: { create: (x) => x, absoluteFill: {}, hairlineWidth: 1, flatten: (x) => x }, Platform: { OS: 'android', select: (o) => o.android ?? o.default } },
+    'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', StyleSheet: { create: (x) => x, absoluteFill: {}, hairlineWidth: 1, flatten: (x) => x }, Platform: { OS: 'android', select: (o) => o.android ?? o.default }, AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) } },
     'react-native-reanimated': (() => {
       const A = { View: 'View', Text: 'Text', ScrollView: 'ScrollView', createAnimatedComponent: (c) => c };
       const paso = (v) => v;

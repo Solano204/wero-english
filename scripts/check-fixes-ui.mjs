@@ -104,13 +104,6 @@ await prueba('18: ninguna tarjeta con barra lateral de color ni fondo beige', ()
   assert.match(fon, /<Card style=\{styles\.bloque\}>/);
 });
 
-await prueba('21: la respuesta suena sola y sale debajo de la opción elegida', () => {
-  assert.match(leer('src/features/aventura/hooks/useAventura.ts'), /await audio\.playAndWait\(opcion\.respuesta_audio\);/);
-  const pantalla = leer('src/features/aventura/screens/AventuraScreen.tsx');
-  assert.match(pantalla, /bajoElegida=\{\s*\(fase === 'respuesta' \|\| fase === 'shadowing'\) && eleccion \?/);
-  assert.match(pantalla, /<AudioButton\s+path=\{eleccion\.opcion\.respuesta_audio\}/);
-});
-
 /* ── 21, by behaviour: the real OpcionesNodo, OptionButton and AudioButton, mounted and pressed ── */
 
 function aventura() {
@@ -168,6 +161,104 @@ await prueba('21: la respuesta del personaje sale justo debajo de la opción ele
   }
   const sinElegir = dibujar({ bajoElegida: mundo.jsx('Text', { children: 'LA RESPUESTA' }) });
   assert.ok(!sinElegir.some((n) => n.texto === 'LA RESPUESTA'), 'sin elegir nada no hay respuesta que mostrar');
+});
+
+/* ── 21, the whole screen: the real AventuraScreen and useAventura on the real first scenario ── */
+
+async function pantallaAventura() {
+  const { conRutasDeAudio } = await importarTs('src/data/escenariosRutas.ts');
+  const { estadoInicial } = await importarTs('src/domain/aventura.ts');
+  const escenario = conRutasDeAudio(JSON.parse(leer('assets/data/escenarios/esc_01.json')));
+  const g = { solas: [], tocadas: [], pendientes: [] };
+  const datos = { escenario, avanceInicial: estadoInicial(escenario.id) };
+  /** What plays by itself goes through playAndWait and only ends when the test says so; a tapped button uses play. */
+  const audio = {
+    playAndWait: (r) => (g.solas.push(r), new Promise((fin) => g.pendientes.push(fin))),
+    play: async (r) => (g.tocadas.push(r), true),
+    playSlow: async (r) => (g.tocadas.push(r), true),
+    stop() {},
+  };
+  const caja = (nombre) => ({ children }) => mundo.jsx(nombre, { children });
+  const mundo = crearMundo({
+    'src/theme/index.ts': cualquiera(),
+    'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
+    '@react-navigation/native': { useRoute: () => ({ params: { escenarioId: escenario.id } }), useNavigation: () => ({ goBack() {} }) },
+    'src/services/audio.ts': audio,
+    'src/services/haptics.ts': cualquiera(),
+    'src/services/media.ts': { estaLocal: () => true },
+    'src/data/escenarios.ts': { getEscenario: () => escenario },
+    'src/data/repos/aventura.ts': { getAvanceEscenario: async () => null, guardarAvanceEscenario: async () => {}, reiniciarEscenario: async () => {} },
+    'src/data/repos/progreso.ts': { touchStreak: async () => {} },
+    'src/estado/useAuthStore.ts': { useAuthStore: (sel) => sel({ user: { id: 1 } }) },
+    'src/shared/hooks/useCarga.ts': { useCarga: () => ({ datos, estado: 'listo', demora: false, reintentar() {} }) },
+    'src/shared/hooks/useCortarAudioAlSalir.ts': { useCortarAudioAlSalir() {} },
+    'src/shared/hooks/useHayMedio.ts': { useHayMedio: (ruta) => Boolean(ruta) },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/shared/ui/Icon.tsx': { Icon: () => null },
+    'src/shared/ui/Presionable.tsx': { Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }) },
+    'src/shared/ui/esqueleto/index.ts': { Hueso: () => null, HuesoBoton: () => null, ProveedorEsqueleto: () => null },
+    'src/features/aventura/components/EscenaActo.tsx': { EscenaActo: () => null },
+    'src/features/aventura/components/BloqueShadowing.tsx': { BloqueShadowing: () => null },
+    'src/features/aventura/components/VistaFinalAventura.tsx': { VistaFinalAventura: () => null },
+    'src/shared/ui/index.ts': {
+      get AudioButton() { return mundo.cargar('src/shared/ui/AudioButton.tsx').AudioButton; },
+      get OptionButton() { return mundo.cargar('src/shared/ui/OptionButton.tsx').OptionButton; },
+      Button: ({ label, onPress, disabled }) => mundo.jsx('Pressable', { onPress, disabled, accessibilityLabel: label, children: mundo.jsx('Text', { children: label }) }),
+      Card: caja('Card'), Screen: caja('Screen'), Header: () => null, ProgressBar: () => null, EmptyState: () => null,
+      Carga: ({ carga, children }) => children(carga.datos),
+    },
+  });
+  const { AventuraScreen } = mundo.cargar('src/features/aventura/screens/AventuraScreen.tsx');
+  /** Draws, lets promises and effects settle, and draws again until nothing moves. */
+  const dibujar = async () => {
+    let arbol = mundo.montar(mundo.jsx(AventuraScreen, {}));
+    for (let k = 0; k < 20; k++) {
+      for (let m = 0; m < 10; m++) await new Promise((r) => setImmediate(r));
+      if (!mundo.sucio()) break;
+      arbol = mundo.montar(mundo.jsx(AventuraScreen, {}));
+    }
+    return mundo.aplanar(arbol);
+  };
+  const terminarLoQueSuena = () => g.pendientes.splice(0).forEach((fin) => fin(true));
+  return { g, escenario, dibujar, terminarLoQueSuena, mundo };
+}
+
+await prueba('21: al elegir, la respuesta del personaje suena sola y queda bajo la opción con su botón para repetirla', async () => {
+  const { g, escenario, dibujar, terminarLoQueSuena, mundo } = await pantallaAventura();
+  const nodo = escenario.actos[0].nodos[0];
+  await dibujar();
+  assert.deepEqual(g.solas, [nodo.audio], 'al abrir el nodo debe sonar solo el personaje');
+  terminarLoQueSuena();
+  let arbol = await dibujar();
+  const textos = (a) => a.filter((n) => n.texto).map((n) => n.texto);
+  for (const o of nodo.opciones) assert.ok(!textos(arbol).includes(o.respuesta_texto), 'se ve una respuesta antes de elegir');
+
+  for (const [i, elegida] of nodo.opciones.entries()) {
+    if (i > 0) continue; // one choice per mounted screen: the node moves on after it
+    const boton = arbol.find((n) => n.props?.onPress && !n.props.disabled && !/scuchar/i.test(n.props.accessibilityLabel ?? '') && mundo.textoDe(n).includes(elegida.texto));
+    assert.ok(boton, 'la opción no se puede tocar cuando termina de hablar el personaje');
+    g.solas.length = 0;
+    boton.props.onPress();
+    arbol = await dibujar();
+    assert.deepEqual(g.solas, [elegida.respuesta_audio], 'al elegir no sonó sola la respuesta del personaje a ESA opción');
+    assert.deepEqual(g.tocadas, [], 'elegir no debe sonar nada más');
+
+    const orden = textos(arbol);
+    const iOpcion = orden.indexOf(elegida.texto);
+    const iRespuesta = orden.indexOf(elegida.respuesta_texto);
+    const iSiguiente = orden.indexOf(nodo.opciones[i + 1].texto);
+    assert.ok(iRespuesta > iOpcion && iRespuesta < iSiguiente, 'la respuesta no quedó entre la opción elegida y la siguiente');
+    for (const otra of nodo.opciones.filter((o) => o !== elegida)) assert.ok(!orden.includes(otra.respuesta_texto), 'se ve la respuesta de una opción que no se eligió');
+
+    const repetir = arbol.filter((n) => n.props?.onPress && !n.props.disabled);
+    let repitio = false;
+    for (const b of repetir) {
+      g.tocadas.length = 0;
+      await b.props.onPress();
+      if (g.tocadas.length === 1 && g.tocadas[0] === elegida.respuesta_audio) repitio = true;
+    }
+    assert.ok(repitio, 'no hay un botón que vuelva a hacer sonar la respuesta del personaje');
+  }
 });
 
 console.log(`\ncheck:fixes-ui ${total} pruebas ok`);
