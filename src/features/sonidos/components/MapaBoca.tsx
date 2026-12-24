@@ -162,10 +162,10 @@ export function MapaBoca({ ipa, esActual, voz }: Props) {
       accessibilityLabel={`Mapa de la boca. ${descripcionMapa(ipa) ?? ''}`}
     >
       <Svg width={ancho} height={alto} pointerEvents="none">
-        <Polygon points={esquinas} fill={color.trackFondo} stroke={color.borderStrong} strokeWidth={1.5} strokeLinejoin="round" />
-        <Line x1={tercio.x1} y1={tercio.y} x2={tercio.x2} y2={tercio.y} stroke={color.border} strokeWidth={1} />
-        <Line x1={dosTercios.x1} y1={dosTercios.y} x2={dosTercios.x2} y2={dosTercios.y} stroke={color.border} strokeWidth={1} />
-        <Line x1={centroArriba} y1={MARGEN_ARRIBA} x2={centroAbajo} y2={MARGEN_ARRIBA + h} stroke={color.border} strokeWidth={1} />
+        <Polygon points={esquinas} fill={color.trackFondo} stroke={color.textFaint} strokeWidth={2} strokeLinejoin="round" />
+        <Line x1={tercio.x1} y1={tercio.y} x2={tercio.x2} y2={tercio.y} stroke={color.borderStrong} strokeWidth={1.5} />
+        <Line x1={dosTercios.x1} y1={dosTercios.y} x2={dosTercios.x2} y2={dosTercios.y} stroke={color.borderStrong} strokeWidth={1.5} />
+        <Line x1={centroArriba} y1={MARGEN_ARRIBA} x2={centroAbajo} y2={MARGEN_ARRIBA + h} stroke={color.borderStrong} strokeWidth={1.5} />
       </Svg>
 
       <Text style={[styles.eje, { left: MARGEN_IZQ, top: 0 }]}>anterior</Text>
@@ -193,19 +193,20 @@ export function MapaBoca({ ipa, esActual, voz }: Props) {
 }
 
 const styles = StyleSheet.create({
-  eje: { position: 'absolute', fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
+  eje: { position: 'absolute', fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
   derecha: { textAlign: 'right' },
   fantasma: {
     position: 'absolute',
     width: RADIO_FANTASMA * 2,
     height: RADIO_FANTASMA * 2,
     borderRadius: RADIO_FANTASMA,
-    borderWidth: 1.5,
-    borderColor: color.textFaint,
+    borderWidth: 2,
+    borderColor: color.textMuted,
+    backgroundColor: color.cardVidrio,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  letra: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textFaint },
+  letra: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.text },
   estela: {
     position: 'absolute',
     left: 0,
