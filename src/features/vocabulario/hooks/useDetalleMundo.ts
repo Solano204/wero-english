@@ -5,7 +5,6 @@ import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
-import { color } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
@@ -34,8 +33,5 @@ export function useDetalleMundo() {
     .filter((p) => p.mundo === params.worldId)
     .sort((a, b) => a.orden - b.orden);
 
-  const tint =
-    color.world[params.worldId as keyof typeof color.world] ?? color.accent;
-
-  return { nav, params, carga, mundo, packs, tint };
+  return { nav, carga, mundo, packs };
 }

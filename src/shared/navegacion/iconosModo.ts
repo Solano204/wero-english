@@ -10,7 +10,7 @@ export const ICONO_MODO: Record<ModoId, IconName> = {
   pares: 'link',
   caida: 'arrow-down',
   cazala: 'target',
-  pares_minimos: 'microphone',
+  pares_minimos: 'letters',
   oido: 'headphones',
   sonidos: 'waveform',
   suena: 'ear',

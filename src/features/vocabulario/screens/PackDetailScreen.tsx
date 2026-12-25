@@ -1,69 +1,85 @@
 import React from 'react';
-import { conteo } from '@/domain/texto';
 import { FlatList, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
-import { Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { Badge, Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { EntryRow } from '@/features/vocabulario/components/EntryRow';
 import { EntryRowHueso } from '@/features/vocabulario/components/EntryRowHueso';
-import { space } from '@/theme';
+import { conteo, miles, plural } from '@/domain/texto';
+import { color, layout, radius, space } from '@/theme';
 import type { Entry } from '@/types';
 import { useDetallePack } from '@/features/vocabulario/hooks/useDetallePack';
 
 /**
  * Las frases de un pack.
  *
- * Con FlatList y no con map dentro de un ScrollView: un pack llega a 120
+ * Con FlatList y no con map dentro de un ScrollView: un pack llega a cientos de
  * renglones y renderizarlos todos de golpe se siente al abrir.
  */
 export function PackDetailScreen() {
   const { nav, params, carga, pack, abrir } = useDetallePack();
 
-  const renderItem = ({ item, index }: ListRenderItemInfo<Entry>) => <EntryRow entry={item} index={index} onPress={abrir} />;
-
   return (
-    <Screen padded={false}>
-      <View style={styles.head}>
+    <Screen
+      padded={false}
+      footer={<Button label="Estudiar este pack" size="lg" onPress={() => nav.navigate('Study', { packId: params.packId })} full />}
+    >
+      <View style={styles.cabeza}>
         <Header
           onBack={() => nav.goBack()}
           title={pack?.nombre ?? 'Pack'}
-          subtitle={carga.datos ? conteo(carga.datos.length, 'frase') : undefined}
-        />
-        <Button
-          label="Estudiar este pack"
-          onPress={() => nav.navigate('Study', { packId: params.packId })}
-          full
+          subtitle={carga.datos ? conteo(carga.datos.frases.length, 'frase') : undefined}
         />
       </View>
 
       <Carga
         carga={carga}
         esqueleto={
-          <ProveedorEsqueleto etiqueta="Cargando las frases" style={[styles.list, styles.esqueleto]}>
+          <ProveedorEsqueleto etiqueta="Cargando las frases" style={styles.lista}>
             {Array.from({ length: 6 }, (_, i) => (
               <EntryRowHueso key={i} />
             ))}
           </ProveedorEsqueleto>
         }
       >
-        {(entries) => (
-          <FlatList
-            data={entries}
-            keyExtractor={claveEntrada}
-            renderItem={renderItem}
-            contentContainerStyle={styles.list}
-            ItemSeparatorComponent={Separador}
-            ListEmptyComponent={
-              <EmptyState
-                icon="book"
-                title="Sin frases disponibles"
-                body="No hay frases en este pack con los filtros actuales."
-              />
-            }
-            initialNumToRender={12}
-            maxToRenderPerBatch={10}
-            windowSize={7}
-            removeClippedSubviews
-          />
+        {({ frases, vistas, dominadas, porRepasar }) => (
+          <>
+            {vistas > 0 ? (
+              <View style={styles.chips}>
+                <Badge label={`${miles(vistas)} ${plural(vistas, 'vista', 'vistas')}`} />
+                {dominadas.size > 0 ? (
+                  <Badge label={`${miles(dominadas.size)} ${plural(dominadas.size, 'dominada', 'dominadas')}`} tone="good" />
+                ) : null}
+                {porRepasar.size > 0 ? <Badge label={`${miles(porRepasar.size)} por repasar`} tone="warn" /> : null}
+              </View>
+            ) : null}
+            <FlatList
+              data={frases}
+              keyExtractor={claveEntrada}
+              renderItem={({ item, index }: ListRenderItemInfo<Entry>) => (
+                <EntryRow
+                  entry={item}
+                  index={index}
+                  onPress={abrir}
+                  dominada={dominadas.has(item.id)}
+                  porRepasar={porRepasar.has(item.id)}
+                />
+              )}
+              style={styles.scroll}
+              contentContainerStyle={frases.length > 0 ? styles.lista : undefined}
+              ItemSeparatorComponent={Separador}
+              ListEmptyComponent={
+                <EmptyState
+                  icon="book"
+                  title="Sin frases disponibles"
+                  body="No hay frases en este pack con los filtros actuales."
+                />
+              }
+              initialNumToRender={12}
+              maxToRenderPerBatch={10}
+              windowSize={7}
+              removeClippedSubviews
+            />
+          </>
         )}
       </Carga>
     </Screen>
@@ -73,13 +89,19 @@ export function PackDetailScreen() {
 const claveEntrada = (e: Entry) => String(e.id);
 
 function Separador() {
-  return <View style={styles.sep} />;
+  return <View style={styles.linea} />;
 }
 
 const styles = StyleSheet.create({
-  head: { paddingHorizontal: space.lg, paddingTop: space.sm, gap: space.sm },
-  list: { padding: space.lg, paddingBottom: space.xxxl },
-  sep: { height: space.sm },
-  // El mismo separador que la lista real.
-  esqueleto: { gap: space.sm },
+  cabeza: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingHorizontal: layout.screenPad, paddingBottom: space.md },
+  scroll: { flex: 1 },
+  lista: {
+    marginHorizontal: layout.screenPad,
+    marginBottom: space.lg,
+    paddingVertical: space.xs,
+    borderRadius: radius.lg,
+    backgroundColor: color.cardVidrio,
+  },
+  linea: { height: 1, marginHorizontal: space.lg, backgroundColor: color.surfaceAlt },
 });

@@ -30,12 +30,8 @@ import { SkipForwardIcon } from 'phosphor-react-native/src/icons/SkipForward';
 import { SpeakerHighIcon } from 'phosphor-react-native/src/icons/SpeakerHigh';
 import { SpeakerSlashIcon } from 'phosphor-react-native/src/icons/SpeakerSlash';
 import { SunIcon } from 'phosphor-react-native/src/icons/Sun';
-import { SignpostIcon } from 'phosphor-react-native/src/icons/Signpost';
-import { CurrencyDollarIcon } from 'phosphor-react-native/src/icons/CurrencyDollar';
-import { UsersThreeIcon } from 'phosphor-react-native/src/icons/UsersThree';
-import { MusicNotesIcon } from 'phosphor-react-native/src/icons/MusicNotes';
-import { CpuIcon } from 'phosphor-react-native/src/icons/Cpu';
-import { ScalesIcon } from 'phosphor-react-native/src/icons/Scales';
+import { StackIcon } from 'phosphor-react-native/src/icons/Stack';
+import { ShieldIcon } from 'phosphor-react-native/src/icons/Shield';
 import { StarIcon } from 'phosphor-react-native/src/icons/Star';
 import { StopIcon } from 'phosphor-react-native/src/icons/Stop';
 import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
@@ -54,6 +50,7 @@ import { PuzzlePieceIcon } from 'phosphor-react-native/src/icons/PuzzlePiece';
 import { ShareNetworkIcon } from 'phosphor-react-native/src/icons/ShareNetwork';
 import { ShuffleIcon } from 'phosphor-react-native/src/icons/Shuffle';
 import { TargetIcon } from 'phosphor-react-native/src/icons/Target';
+import { TextAaIcon } from 'phosphor-react-native/src/icons/TextAa';
 import { WaveformIcon } from 'phosphor-react-native/src/icons/Waveform';
 import { ArrowDownIcon } from 'phosphor-react-native/src/icons/ArrowDown';
 import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
@@ -131,14 +128,12 @@ const ICONOS = {
   shuffle: { Componente: ShuffleIcon },
   target: { Componente: TargetIcon },
   waveform: { Componente: WaveformIcon },
-  // Un ícono por mundo: los mundos son una escala de azules y lo que los distingue es el ícono (ver PuntoMundo).
+  // Di la palabra: cómo se escribe contra cómo suena. El micrófono es de Hablar con Wero.
+  letters: { Componente: TextAaIcon },
+  // Los de mundo que no usa nadie más (ver `iconoMundo.ts`).
   sun: { Componente: SunIcon },
-  signpost: { Componente: SignpostIcon },
-  money: { Componente: CurrencyDollarIcon },
-  users: { Componente: UsersThreeIcon },
-  music: { Componente: MusicNotesIcon },
-  cpu: { Componente: CpuIcon },
-  scales: { Componente: ScalesIcon },
+  layers: { Componente: StackIcon },
+  shield: { Componente: ShieldIcon },
   'arrow-down': { Componente: ArrowDownIcon },
   cube: { Componente: CubeIcon },
   game: { Componente: GameControllerIcon },

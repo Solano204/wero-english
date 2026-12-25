@@ -32,7 +32,7 @@ export function CuandoNoDecirla({ texto }: Props) {
 const styles = StyleSheet.create({
   bloque: {
     backgroundColor: color.riskWarnSoft,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     overflow: 'hidden',
     padding: space.lg,
     paddingLeft: space.lg + FILO,
@@ -40,13 +40,7 @@ const styles = StyleSheet.create({
   },
   filo: { position: 'absolute', left: 0, top: 0, bottom: 0, width: FILO, backgroundColor: color.riskWarn },
   cabeza: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  titulo: {
-    fontSize: font.size.xs,
-    color: color.riskWarn,
-    fontFamily: font.family.bodyStrong,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
+  titulo: { fontFamily: font.family.heading, fontSize: font.size.nota, color: color.riskWarn },
   cuerpo: {
     fontFamily: font.family.body,
     fontSize: font.size.md,

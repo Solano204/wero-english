@@ -1,50 +1,40 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card } from '@/shared/ui/Card';
+import { FichaIcono } from '@/shared/ui/FichaIcono';
 import { Icon } from '@/shared/ui/Icon';
-import { PuntoMundo } from '@/shared/ui/PuntoMundo';
-import { color, font, space } from '@/theme';
+import { MARCA_MUNDO, MARCA_MUNDO_NEUTRA } from '@/shared/ui/iconoMundo';
+import { Presionable } from '@/shared/ui/Presionable';
+import { color, font, layout, space } from '@/theme';
 
 interface Props {
   nombre: string;
   bloque: string;
-  /** El color del mundo: solo el punto. */
-  tinte: string;
-  /** Id del mundo, para su ícono. */
-  mundo?: string;
+  mundo: string;
   onPress: () => void;
 }
 
-/**
- * «Dónde vive» la frase: tarjeta de vidrio tocable con el ícono del mundo, su nombre,
- * el bloque y un chevron para abrir el mundo.
- */
-export function FilaDondeVive({ nombre, bloque, tinte, mundo, onPress }: Props) {
+/** «Dónde vive» la frase: el ícono y el nombre de su mundo, el bloque y una flecha para abrirlo. */
+export function FilaDondeVive({ nombre, bloque, mundo, onPress }: Props) {
   return (
-    <Card
-      compacta
+    <Presionable
       onPress={onPress}
+      accessibilityRole="button"
       accessibilityLabel={`Dónde vive: ${nombre}, ${bloque}`}
+      style={styles.fila}
     >
-      <View style={styles.fila}>
-        <PuntoMundo tinte={tinte} mundo={mundo} />
-        <View style={styles.textos}>
-          <Text style={styles.nombre}>{nombre}</Text>
-          <Text style={styles.bloque}>{bloque}</Text>
-        </View>
-        <Icon name="chevron-right" size="md" color={color.textFaint} />
+      <FichaIcono {...(MARCA_MUNDO[mundo] ?? MARCA_MUNDO_NEUTRA)} />
+      <View style={styles.textos}>
+        <Text style={styles.nombre}>{nombre}</Text>
+        <Text style={styles.bloque}>{bloque}</Text>
       </View>
-    </Card>
+      <Icon name="chevron-right" size="sm" color={color.textFaint} />
+    </Presionable>
   );
 }
 
 const styles = StyleSheet.create({
-  fila: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-  },
-  textos: { flex: 1, gap: space.xs },
-  nombre: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  bloque: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, lineHeight: font.size.sm * 1.45 },
+  fila: { minHeight: layout.tapMin, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  textos: { flex: 1 },
+  nombre: { fontFamily: font.family.bodyStrong, fontSize: font.size.nota, color: color.text },
+  bloque: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
 });

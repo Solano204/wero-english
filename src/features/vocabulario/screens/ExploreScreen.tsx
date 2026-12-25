@@ -1,12 +1,18 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Card, Carga, EmptyState, Input, ProgressBar, Screen } from '@/shared/ui';
-import { Hueso, HuesoCirculo, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
-import { EntryRow } from '@/features/vocabulario/components/EntryRow';
+import { StyleSheet, View } from 'react-native';
+import { Carga, Screen } from '@/shared/ui';
+import { Buscador } from '@/shared/ui/Buscador';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
-import { PuntoMundo } from '@/shared/ui/PuntoMundo';
-import { PORTADA_MUNDO, color, font, radius, space, text } from '@/theme';
+import { TituloGrande } from '@/shared/ui/TituloGrande';
+import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
+import { ResultadosBusqueda } from '@/features/vocabulario/components/ResultadosBusqueda';
+import { ResumenDominadas } from '@/features/vocabulario/components/ResumenDominadas';
+import { TarjetaMundo } from '@/features/vocabulario/components/TarjetaMundo';
+import { conteo } from '@/domain/texto';
+import { color, radius, space } from '@/theme';
 import { useExplorar } from '@/features/vocabulario/hooks/useExplorar';
+
+const SIN_AVANCE = { total: 0, vistas: 0, dominadas: 0 };
 
 /** P-03, los ocho mundos, con buscador encima. */
 export function ExploreScreen() {
@@ -14,134 +20,70 @@ export function ExploreScreen() {
 
   return (
     <Screen scroll>
-      <Text style={styles.title}>Vocabulario</Text>
+      <View style={styles.lista}>
+        <TituloGrande titulo="Vocabulario" subtitulo={`${conteo(mundos.length, 'mundo')} de frases reales, con audio`} />
+        <Buscador valor={term} onCambio={buscar} pista="Busca una frase o su traducción" />
 
-      <Input
-        value={term}
-        onChangeText={buscar}
-        placeholder="Busca una frase o su traducción"
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="search"
-      />
-
-      {buscando ? (
-        <View style={styles.results}>
-          <SectionTitle title="Resultados" count={results.length} />
-          {results.length === 0 ? (
-            <EmptyState
-              icon="info"
-              title="Sin resultados"
-              body="Nada con esas palabras. Prueba con otra frase o traducción."
-            />
-          ) : (
-            results.map((e, i) => (
-              <EntryRow
-                key={e.id}
-                entry={e}
-                index={i}
-                onPress={abrir}
-              />
-            ))
-          )}
-        </View>
-      ) : (
-        <Carga
-          carga={cargaMundos}
-          esqueleto={
-            <ProveedorEsqueleto etiqueta="Cargando los mundos" style={styles.worlds}>
-              {Array.from({ length: mundos.length || 4 }, (_, i) => (
-                <View key={i} style={styles.esqueletoMundo}>
-                  <HuesoImagen />
-                  <View style={styles.esqueletoMundoTexto}>
-                    <View style={styles.esqueletoMundoTitulo}>
-                      <HuesoCirculo diametro={10} />
-                      <Hueso width="45%" height={18} />
+        {buscando ? (
+          <ResultadosBusqueda frases={results} onAbrir={abrir} />
+        ) : (
+          <Carga
+            carga={cargaMundos}
+            esqueleto={
+              <ProveedorEsqueleto etiqueta="Cargando los mundos" style={styles.lista}>
+                {Array.from({ length: mundos.length || 4 }, (_, i) => (
+                  <View key={i} style={styles.hueso}>
+                    <Hueso width={56} height={56} radius={radius.md} />
+                    <View style={styles.huesoTextos}>
+                      <Hueso width="55%" height={16} />
+                      <Hueso width="80%" height={12} />
+                      <Hueso width="100%" height={4} radius={2} />
                     </View>
-                    <HuesoTexto lineas={1} anchos={['80%']} alto={13} />
-                    <Hueso width="100%" height={4} radius={2} />
                   </View>
-                </View>
-              ))}
-            </ProveedorEsqueleto>
-          }
-        >
-          {(counts) => (
-            <View style={styles.worlds}>
-              {mundos.map((m) => {
-                const c = counts[m.id] ?? { total: 0, vistas: 0 };
-                const tint =
-                  color.world[m.id as keyof typeof color.world] ?? color.accent;
-                return (
-                  <Card
-                    key={m.id}
-                    onPress={() => nav.navigate('WorldDetail', { worldId: m.id })}
-                    style={styles.world}
-                    // Portada: la imagen si existe, y si no el degradado del
-                    // mundo. Las dos se ven bien; una se ve mejor.
-                    portada={m.id}
-                    imagen={PORTADA_MUNDO[m.id]}
-                    altoPortada={96}
-                  >
-                    <View style={styles.worldHead}>
-                      <View style={styles.worldTitulo}>
-                        <PuntoMundo tinte={tint} mundo={m.id} />
-                        <Text style={styles.worldName}>{m.nombre}</Text>
-                      </View>
-                      <Text style={styles.worldCount}>
-                        {c.vistas}/{c.total}
-                      </Text>
-                    </View>
-                    <Text style={styles.worldDesc} numberOfLines={2}>
-                      {m.descripcion}
-                    </Text>
-                    <ProgressBar
-                      value={c.vistas}
-                      total={Math.max(1, c.total)}
-                      tint={tint}
-                      height={4}
+                ))}
+              </ProveedorEsqueleto>
+            }
+          >
+            {(porMundo) => (
+              <View style={styles.lista}>
+                <ResumenDominadas
+                  dominadas={Object.values(porMundo).reduce((n, c) => n + c.dominadas, 0)}
+                  total={Object.values(porMundo).reduce((n, c) => n + c.total, 0)}
+                  onEstudiar={() => nav.navigate('Study')}
+                />
+                <SectionTitle title="Mundos" variante="etiqueta" />
+                {mundos.map((m) => {
+                  const { vistas, total } = porMundo[m.id] ?? SIN_AVANCE;
+                  return (
+                    <TarjetaMundo
+                      key={m.id}
+                      mundo={m.id}
+                      nombre={m.nombre}
+                      descripcion={m.descripcion}
+                      vistas={vistas}
+                      total={total}
+                      onPress={() => nav.navigate('WorldDetail', { worldId: m.id })}
                     />
-                  </Card>
-                );
-              })}
-            </View>
-          )}
-        </Carga>
-      )}
+                  );
+                })}
+              </View>
+            )}
+          </Carga>
+        )}
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  title: {
-    ...text.display,
-    marginBottom: space.lg,
-  },
-  worlds: { gap: space.sm, marginTop: space.lg },
-  world: { gap: space.sm },
-  esqueletoMundo: {
-    backgroundColor: color.cardVidrio,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    gap: space.sm,
-    paddingBottom: space.md,
-  },
-  esqueletoMundoTexto: { paddingHorizontal: space.lg, gap: space.sm },
-  esqueletoMundoTitulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  worldHead: {
+  lista: { gap: space.md },
+  hueso: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: space.md,
+    padding: space.lg,
+    borderRadius: radius.lg,
+    backgroundColor: color.cardVidrio,
   },
-  worldTitulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 },
-  worldName: {
-    fontSize: font.size.lg,
-    fontFamily: font.family.heading,
-    color: color.text,
-  },
-  worldCount: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
-  worldDesc: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
-  results: { gap: space.sm },
+  huesoTextos: { flex: 1, gap: space.sm },
 });

@@ -1,143 +1,60 @@
-import React, { useEffect } from 'react';
-import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-  withDelay,
-  withSpring,
-  type SharedValue,
-} from 'react-native-reanimated';
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/shared/ui/Icon';
 import { PASOS_REGISTRO, PASO_EXPLICITO, pasoRegistro, textoRegistro } from '@/domain/registro';
-import { color, font, motionSpring, radius, space } from '@/theme';
-import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
+import { color, font, layout, radius, space, tono } from '@/theme';
 
-const PASOS = PASOS_REGISTRO.length;
-const HUECO = space.xs;
-const INDICADOR = 16;
-const ALTO_SEGMENTO = 4;
-/** Cuánto antes y después de su paso empieza a encenderse un segmento al pasar el indicador. */
-const ALCANCE = 0.6;
-
-interface SegmentoProps {
-  indice: number;
-  pos: SharedValue<number>;
-  tinte: string;
-}
-
-/** Un segmento de la escala: gris, y se enciende cuando el indicador pasa por él. */
-function Segmento({ indice, pos, tinte }: SegmentoProps) {
-  const luz = useAnimatedStyle(() => ({
-    opacity: interpolate(pos.get(), [indice - ALCANCE, indice, indice + ALCANCE], [0, 1, 0], Extrapolation.CLAMP),
-  }));
-  return (
-    <View style={styles.segmento}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: tinte }, luz]} />
-    </View>
-  );
-}
+/** Los cinco pasos del registro en tres segmentos: cada uno junta los pasos vecinos. */
+const SEGMENTOS = [
+  { nombre: 'Formal', pasos: [0, 1] },
+  { nombre: 'Informal', pasos: [2, 3] },
+  { nombre: 'Con amigos', pasos: [PASO_EXPLICITO] },
+] as const;
 
 interface Props {
   registro: string;
   vulgaridad: number;
-  /** Espera (ms) antes de que el indicador salga: la coreografía de entrada de la pantalla. */
-  retraso?: number;
 }
 
 /**
- * El registro de la frase como escala de 5 pasos, de «Formal» a «Solo con amigos».
- * Un indicador sale del primer paso y se desliza hasta el actual con el resorte
- * `rebote`, encendiendo los segmentos a su paso; el actual queda encendido. El último
- * paso (lenguaje explícito) va en `riskStrong`, el único rojo, con su ícono y su texto:
- * nunca solo color. Con reducir movimiento aparece ya en su paso. El lector de pantalla
- * dice «Registro: muy informal, 4 de 5».
+ * El registro de la frase en tres segmentos, con el suyo encendido. El encendido dice el paso exacto («Neutro», «Muy
+ * informal»), así que no se pierde nada de la escala de cinco. El lenguaje explícito va en `riskStrong` con su ícono:
+ * nunca solo color. El lector de pantalla dice «Registro: muy informal, 4 de 5».
  */
-export function EscalaRegistro({ registro, vulgaridad, retraso = 0 }: Props) {
-  const reducido = useMovimientoReducido();
+export function EscalaRegistro({ registro, vulgaridad }: Props) {
   const actual = pasoRegistro(registro, vulgaridad);
-  const explicito = actual === PASO_EXPLICITO;
-  const tinte = explicito ? color.riskStrong : color.accent;
-  const pos = useSharedValue(reducido ? actual : 0);
-  const ancho = useSharedValue(0);
-
-  useEffect(() => {
-    pos.set(reducido ? actual : withDelay(retraso, withSpring(actual, motionSpring.rebote)));
-  }, [actual, reducido, retraso, pos]);
-
-  const indicador = useAnimatedStyle(() => {
-    const paso = (ancho.get() + HUECO) / PASOS;
-    return { transform: [{ translateX: (pos.get() + 0.5) * paso - HUECO / 2 - INDICADOR / 2 }] };
-  });
-
-  const alMedir = (e: LayoutChangeEvent) => {
-    ancho.set(e.nativeEvent.layout.width);
-  };
-
   return (
-    <View
-      style={styles.wrap}
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={textoRegistro(actual)}
-    >
-      <View style={styles.cabeza}>
-        <Text style={styles.caption}>Registro</Text>
-        <View style={styles.actual}>
-          {explicito ? <Icon name="warning" size="sm" color={color.riskStrong} /> : null}
-          <Text style={[styles.etiqueta, explicito && styles.etiquetaExplicita]}>{PASOS_REGISTRO[actual]}</Text>
-        </View>
-      </View>
-
-      <View style={styles.pista} onLayout={alMedir}>
-        <View style={styles.segmentos}>
-          {PASOS_REGISTRO.map((nombre, i) => (
-            <Segmento key={nombre} indice={i} pos={pos} tinte={i === PASO_EXPLICITO ? color.riskStrong : color.accent} />
-          ))}
-        </View>
-        <Animated.View style={[styles.indicador, { backgroundColor: tinte }, indicador]} />
-      </View>
-
-      <View style={styles.extremos}>
-        <Text style={styles.extremo}>{PASOS_REGISTRO[0]}</Text>
-        <Text style={styles.extremo}>{PASOS_REGISTRO[PASO_EXPLICITO]}</Text>
-      </View>
+    <View style={styles.fila} accessible accessibilityRole="text" accessibilityLabel={textoRegistro(actual)}>
+      {SEGMENTOS.map(({ nombre, pasos }) => {
+        const encendido = (pasos as readonly number[]).includes(actual);
+        const explicito = encendido && actual === PASO_EXPLICITO;
+        return (
+          <View key={nombre} style={[styles.segmento, encendido && styles.encendido, explicito && styles.explicito]}>
+            {explicito ? <Icon name="warning" size="sm" color={tono.oscuro.texto} /> : null}
+            <Text style={[styles.texto, encendido && styles.textoEncendido]}>
+              {encendido && !explicito ? PASOS_REGISTRO[actual] : nombre}
+            </Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, minWidth: 160, gap: space.sm },
-  cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  caption: {
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    fontFamily: font.family.bodyStrong,
-  },
-  actual: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
-  etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  etiquetaExplicita: { color: color.riskStrong },
-  pista: { height: INDICADOR, justifyContent: 'center' },
-  segmentos: { flexDirection: 'row', gap: HUECO },
+  fila: { flexDirection: 'row', gap: space.sm },
   segmento: {
     flex: 1,
-    height: ALTO_SEGMENTO,
-    borderRadius: radius.pill,
-    backgroundColor: color.trackFondo,
-    overflow: 'hidden',
+    minHeight: layout.chip,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.xs,
+    borderRadius: radius.sm,
+    backgroundColor: color.bg,
   },
-  indicador: {
-    position: 'absolute',
-    left: 0,
-    width: INDICADOR,
-    height: INDICADOR,
-    borderRadius: INDICADOR / 2,
-    borderWidth: 2,
-    borderColor: color.bg,
-  },
-  extremos: { flexDirection: 'row', justifyContent: 'space-between', gap: space.sm },
-  extremo: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
+  encendido: { backgroundColor: tono.oscuro.fondo },
+  explicito: { backgroundColor: color.riskStrong },
+  texto: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },
+  textoEncendido: { color: tono.oscuro.texto },
 });

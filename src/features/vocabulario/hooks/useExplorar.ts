@@ -28,7 +28,7 @@ export function useExplorar() {
   const [results, setResults] = useState<Entry[]>([]);
 
   const cargaMundos = useCarga(
-    async (): Promise<Record<string, { total: number; vistas: number }>> =>
+    async (): Promise<Record<string, { total: number; vistas: number; dominadas: number }>> =>
       user ? getWorldCounts(user.id, filter()) : {},
     [user, filter],
     { alEnfocar: true }

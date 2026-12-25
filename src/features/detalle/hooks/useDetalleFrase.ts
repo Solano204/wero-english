@@ -4,7 +4,6 @@ import { AccessibilityInfo } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getEntry } from '@/data/repos/frases';
 import { isFavorite, toggleFavorite } from '@/data/repos/tarjetas';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -32,7 +31,6 @@ export function useDetalleFrase() {
   const user = useAuthStore((s) => s.user);
   const modoLimpio = useSettingsStore((s) => s.modoLimpio);
   const setSetting = useSettingsStore((s) => s.set);
-  const { top } = useSafeAreaInsets();
   useCortarAudioAlSalir();
   const scrollY = useSharedValue(0);
 
@@ -83,12 +81,12 @@ export function useDetalleFrase() {
     sinEsperar(setSetting(user.id, 'modoLimpio', valor), 'detalle:modoLimpio');
   };
 
-  // Los mundos del catálogo se leen cuando la pantalla los pide (loadContent es perezoso por archivo).
+  // Los mundos y packs del catálogo se leen cuando la pantalla los pide (loadContent es perezoso por archivo).
   const mundosCatalogo = () => loadContent().packs.mundos;
+  const packsCatalogo = () => loadContent().packs.packs;
 
   return {
     nav,
-    top,
     scrollY,
     carga,
     entry,
@@ -99,5 +97,6 @@ export function useDetalleFrase() {
     modoLimpio,
     alternarModoLimpio,
     mundosCatalogo,
+    packsCatalogo,
   };
 }

@@ -60,25 +60,27 @@ function statsDe(f: FilaStats | undefined): Stats {
 export async function getWorldCounts(
   usuarioId: number,
   filter: ContentFilter
-): Promise<Record<string, { total: number; vistas: number }>> {
+): Promise<Record<string, { total: number; vistas: number; dominadas: number }>> {
   const db = await getDb();
   const f = buildFilter(filter);
   const rows = await db.getAllAsync<{
     mundo: string;
     total: number;
     vistas: number;
+    dominadas: number;
   }>(
     `SELECT e.mundo,
             COUNT(*) AS total,
-            SUM(CASE WHEN t.entry_id IS NULL THEN 0 ELSE 1 END) AS vistas
+            SUM(CASE WHEN t.entry_id IS NULL THEN 0 ELSE 1 END) AS vistas,
+            COALESCE(SUM(t.dominada), 0) AS dominadas
        FROM entrada e
        LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
       WHERE ${f.sql}
       GROUP BY e.mundo;`,
     [usuarioId, ...f.args]
   );
-  const out: Record<string, { total: number; vistas: number }> = {};
-  for (const r of rows) out[r.mundo] = { total: r.total, vistas: r.vistas };
+  const out: Record<string, { total: number; vistas: number; dominadas: number }> = {};
+  for (const r of rows) out[r.mundo] = { total: r.total, vistas: r.vistas, dominadas: r.dominadas };
   return out;
 }
 

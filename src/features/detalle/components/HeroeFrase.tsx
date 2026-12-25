@@ -1,67 +1,54 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import type { SharedValue } from 'react-native-reanimated';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
+import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
-import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
+import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { analizar } from '@/domain/marcas';
 import { marcasDe } from '@/services/marcas';
 import { color, font, space } from '@/theme';
 import type { Entry } from '@/types';
 import { NotaPlegable } from './NotaPlegable';
 
-const ALTO_ONDA = 36;
+/** Proporción del hueco de la ilustración: apaisado, para que la frase quede a la vista sin bajar. */
+const RAZON_IMAGEN = 1.9;
 
 interface Props {
   entry: Entry;
+  scrollY: SharedValue<number>;
 }
 
 /**
- * El héroe de Detalle: tarjeta de vidrio escarchado con la frase en display (karaoke),
- * IPA, traducción, aviso ámbar de «Palabras fuertes» si aplica, onda de voz y controles
- * de audio (normal, lento y español).
+ * La tarjeta principal de Detalle: ilustración (si la hay), la frase con karaoke, IPA, traducción y los tres audios:
+ * normal, lento y en español. Con «Palabras fuertes» arriba si aplica.
  */
-export function HeroeFrase({ entry }: Props) {
+export function HeroeFrase({ entry, scrollY }: Props) {
   const vozEn = useVozEnVivo(entry.audio_en);
-  const vozEs = useVozEnVivo(entry.audio_es);
+  const hayImagen = useHayMedio(entry.imagen);
   const hablado = entry.phrase_tts || entry.phrase;
-
-  const en = analizar(entry.phrase, hablado, marcasDe(entry.audio_en), vozEn.duracion);
-  const es = analizar(entry.spanish_main, entry.spanish_main, undefined, vozEs.duracion);
-
-  const hablaEs = vozEs.sonando && !vozEn.sonando;
+  const { palabras } = analizar(entry.phrase, hablado, marcasDe(entry.audio_en), vozEn.duracion);
 
   return (
-    <Card style={styles.card}>
-      {entry.vulgaridad > 0 ? (
-        <View style={styles.topTag}>
-          <Badge label="Palabras fuertes" tone="warn" />
-        </View>
+    <Card>
+      {entry.imagen && hayImagen ? (
+        <MarcoImagen path={entry.imagen} mundo={entry.mundo} razon={RAZON_IMAGEN} scrollY={scrollY} zoomEntrada />
       ) : null}
+      {entry.vulgaridad > 0 ? <Badge label="Palabras fuertes" tone="warn" /> : null}
 
-      <View style={styles.principal}>
-        <View style={styles.textoCol}>
-          <FraseKaraoke palabras={en.palabras} voz={vozEn} tamano="display" alinear="inicio" />
-          {entry.ipa ? <Text style={styles.ipa}>{entry.ipa}</Text> : null}
-          <Text style={styles.spanish}>{entry.spanish_main}</Text>
-        </View>
-        <AudioButton path={entry.audio_en} size="lg" descripcion="Escuchar frase en inglés" />
+      <View style={styles.textos}>
+        <FraseKaraoke palabras={palabras} voz={vozEn} tamano="lg" alinear="inicio" />
+        {entry.ipa ? <Text style={styles.ipa}>{entry.ipa}</Text> : null}
+        <Text style={styles.traduccion}>{entry.spanish_main}</Text>
       </View>
 
-      <OndaVoz
-        voz={hablaEs ? vozEs : vozEn}
-        envolvente={hablaEs ? es.envolvente : en.envolvente}
-        alto={ALTO_ONDA}
-        tono={hablaEs ? 'neutro' : 'senal'}
-      />
-
-      <View style={styles.acciones}>
-        <AudioButton path={entry.audio_en} size="sm" slow label="Lento" />
-        {entry.audio_es ? (
-          <AudioButton path={entry.audio_es} size="sm" label="Español" descripcion="Escuchar traducción en español" />
-        ) : null}
+      <View style={styles.audios}>
+        <AudioButton path={entry.audio_en} label="Escuchar" />
+        <AudioButton path={entry.audio_en} slow label="Lento" />
+        {entry.audio_es ? <AudioButton path={entry.audio_es} label="Español" /> : null}
       </View>
 
       {entry.ipa_note ? <NotaPlegable titulo="Cómo se pronuncia" nota={entry.ipa_note} /> : null}
@@ -70,32 +57,8 @@ export function HeroeFrase({ entry }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { gap: space.md },
-  topTag: { flexDirection: 'row', justifyContent: 'flex-end' },
-  principal: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: space.md,
-  },
-  textoCol: { flex: 1, gap: space.xs },
-  ipa: {
-    fontFamily: font.family.ipa,
-    fontSize: font.size.md,
-    color: color.textFaint,
-    letterSpacing: 0.3,
-  },
-  spanish: {
-    fontFamily: font.family.body,
-    fontSize: font.size.xl,
-    lineHeight: font.size.xl * 1.3,
-    color: color.textMuted,
-    marginTop: space.xs,
-  },
-  acciones: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: space.sm,
-  },
+  textos: { gap: space.sm },
+  ipa: { fontFamily: font.family.ipa, fontSize: font.size.fila, letterSpacing: 0.3, color: color.textMuted },
+  traduccion: { fontFamily: font.family.body, fontSize: font.size.lg, lineHeight: font.size.lg * 1.4, color: color.text },
+  audios: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
 });
