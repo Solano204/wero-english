@@ -83,20 +83,22 @@ export function BorrarScreen() {
 
   let intro: string;
   let seBorra: string[];
-  let seQueda: string[] | null;
+  let seQueda: string[];
   if (cuenta) {
     intro =
-      'Se borra de este teléfono tu cuenta en Wero y todo lo tuyo. Como Wero no tiene servidor, no queda copia en ningún lado.';
+      'Se borra de este teléfono tu cuenta en Wero y todo lo tuyo. Si tienes activado el respaldo de Google, su copia cambia en el siguiente respaldo.';
     seBorra = [
       'Tu cuenta en la app (se desvincula tu cuenta de Google)',
       ...avance,
       'Los paquetes de audio e imágenes que solo tú descargaste',
     ];
-    seQueda = null;
+    seQueda = [
+      'Si hablaste con Wero: en nuestro servidor de voz, cuánto tiempo usaste, ligado al identificador de tu cuenta de Google. Sirve para no dar dos veces la prueba gratis. Ahí no guardamos tu voz ni lo que dijiste',
+    ];
   } else {
     intro = 'Tu avance vuelve a cero, pero sigues dentro con tu sesión.';
     seBorra = avance;
-    seQueda = ['Tu sesión con Google (tu nombre, correo y foto)'];
+    seQueda = ['Tu sesión con Google (tu nombre, correo y foto)', 'El tiempo de voz que ya usaste con Wero'];
   }
 
   return (
@@ -106,7 +108,7 @@ export function BorrarScreen() {
         <Text style={styles.cuerpo}>{intro}</Text>
 
         <Lista titulo="Se borra" renglones={seBorra} destructivo />
-        {seQueda ? <Lista titulo="Se queda" renglones={seQueda} /> : null}
+        <Lista titulo="Se queda" renglones={seQueda} />
 
         <Text style={[styles.cuerpo, styles.fuerte]}>No se puede deshacer.</Text>
 

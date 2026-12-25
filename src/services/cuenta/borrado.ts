@@ -12,8 +12,8 @@ import { borrarHistorialVoz } from '@/services/historialVoz';
 import type { User } from '@/types';
 
 /**
- * Borrar datos del teléfono, en serio: no hay servidor, así que lo que se borra aquí no queda en
- * ningún lado. Dos flujos (Ajustes, sección Legal):
+ * Borrar datos del teléfono, en serio. En el Worker de voz solo se queda el tiempo usado (así borrar la cuenta no
+ * regala otra prueba); de sus sesiones se encarga olvidarCuentaDeVoz. Dos flujos (Ajustes, sección Legal):
  *
  *  - borrarCuenta: el usuario y TODO lo suyo, sus consentimientos y la sesión.
  *  - borrarMisDatos: todo el avance, pero la persona sigue con su sesión (con Google o con usuario
