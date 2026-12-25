@@ -457,9 +457,13 @@ Pedido de Javier tras ver 17 capturas: el modelo de voz se saltaba errores, una 
   rechazan una opción se quita solo esa (`completa` → `sin_nivel` → `simple`); tras agotarse la espera no se repite;
   tope de 2048 tokens; registro por intento sin llave ni frase. `/voz/admin/corrector` acepta `modelo` y `pensamiento`
   para comparar (solo los pares de `CONFIG.correctorNiveles`). Velocidad real: sin medir.
+- **Segunda ronda (56 pruebas, SIN DESPLEGAR):** Javier probó `gemini-3.5-flash-lite` + `MINIMAL` con el modelo real:
+  756 ms. Queda como modelo del corrector; costo por minuto 0.08 → 0.066 (302 min de pruebas al mes; 7.92 USD por
+  suscriptor que use sus 120 min). El corrector recibe la última línea de Wero solo como contexto ("My is Maluma" →
+  "My favorite is"); respuestas con `charset=utf-8`. Falta probar el contexto con el modelo real.
 - **Línea de crisis:** aprobada; ese turno va en español sencillo. Falta oír cómo suena con la voz en `en-US`.
 - **Decidido:** el contador de la prueba gratis se conserva al borrar la cuenta. **Por decidir antes de publicar la
-  voz:** 120 min cuestan hasta 9.60 USD (pesimista) contra 99 MXN.
+  voz:** 120 min cuestan hasta 7.92 USD (pesimista) contra 99 MXN.
 
 ## Lo que ya se sabe y ahorra tiempo
 
