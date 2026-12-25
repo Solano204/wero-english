@@ -441,6 +441,13 @@ Pedido de Javier tras ver 17 capturas: el modelo de voz se saltaba errores, una 
   (`responseJsonSchema`) y `thinkingLevel: 'LOW'` salen de la documentación, no de una llamada real: por eso existe el
   reintento y la ruta de prueba de administración.
 - **Límite:** corrige gramática y vocabulario sobre el texto; la pronunciación no.
+- **Cierre de la tanda (25 dic 2026, 00:15):** `verificar` 73 pasos en verde (72 en la corrida completa; `presupuesto`
+  se colgó en `expo export` y pasó corrido solo). Commits `17459` (guardado y olvidar), `ee884` (corrección por turno),
+  `ac7b9` (docs). Build 10 instalado (17 min, caché de Metro vacía). Visto en el POCO: la app abre, el historial
+  sobrevivió la mudanza a archivos, el último mensaje queda completo arriba del botón, saldo del Worker "18 s". Las
+  correcciones viejas (formato anterior) ya no se pintan en el historial.
+- **Pendiente de Javier:** aprobar la línea de crisis, `npx wrangler deploy` en `wero-voz-worker`, probar el corrector
+  con `/voz/admin/corrector`, reponer minutos y hablar. Después: tag.
 
 ## Lo que ya se sabe y ahorra tiempo
 
