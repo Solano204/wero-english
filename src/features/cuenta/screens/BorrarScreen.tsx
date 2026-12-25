@@ -93,7 +93,7 @@ export function BorrarScreen() {
       'Los paquetes de audio e imágenes que solo tú descargaste',
     ];
     seQueda = [
-      'Si hablaste con Wero: en nuestro servidor de voz, cuánto tiempo usaste, ligado al identificador de tu cuenta de Google. Sirve para no dar dos veces la prueba gratis. Ahí no guardamos tu voz ni lo que dijiste',
+      'Si hablaste con Wero: el tiempo que usaste se queda en nuestro servidor de voz después de borrar tu cuenta, ligado al identificador de tu cuenta de Google. Es para no dar dos veces la prueba gratis. Ahí no guardamos tu voz ni lo que dijiste',
     ];
   } else {
     intro = 'Tu avance vuelve a cero, pero sigues dentro con tu sesión.';
