@@ -410,6 +410,38 @@ secreto de mentira (`.dev.vars`, no se despliega). Worker: 45 pruebas en verde.
 `npx wrangler secret delete <el nombre hexadecimal>`, `npx wrangler secret put ADMIN_TOKEN` (valor nuevo),
 `npx wrangler deploy`. Después reponer minutos con `/voz/admin/reponer`.
 
+### Corrector aparte y cómo se ve la corrección (24 dic 2026, ~23:45)
+
+Pedido de Javier tras ver 17 capturas: el modelo de voz se saltaba errores, una corrección cayó en otra burbuja
+("Walk around."), subrayaba la frase entera, y dio el 988 de Estados Unidos ante una frase violenta.
+
+- **Hecho antes, commit `41697`, build 9 instalado:** saldo alineado con el Worker al abrir; lista invertida (el último
+  mensaje queda pegado arriba del botón). Falta que Javier lo vea en teléfono.
+- **Worker (`wero-voz-worker`, sin git; respaldo `respaldo_worker_voz_24dic/antes_corrector/`), 52 pruebas, SIN DESPLEGAR:**
+  - `src/corrector.ts`: al cerrar cada turno de la persona, el Worker manda la frase a `gemini-3.8-flash`
+    (`generateContent`, JSON con esquema; si responde 400 reintenta sin esquema) y le manda a la app
+    `{wero:'correccion', turno, dijo, errores:[{clase, dijo, correcto, porque}]}`. La llave va en cabecera, solo en el
+    Worker. Los turnos se cuentan igual que los dibuja la app (`oir`). No se guarda ni se registra el texto.
+  - El modelo de voz ya no lleva herramienta (`tools` fuera del setup).
+  - Sensibilidad de inicio de habla: antes sin fijar (= `START_SENSITIVITY_HIGH`), ahora `START_SENSITIVITY_LOW`.
+  - Línea de crisis como segunda parte de las instrucciones (`CONFIG.instruccionSeguridad`), sin teléfonos ni países.
+    El texto de Javier no se tocó. **Javier pidió verla antes de dejarla.**
+  - Costo: `costoUsdPorMinuto` 0.06 → 0.08 (0.02 del corrector, pesimista, a precio de enero 2027). Pruebas: 250 min/mes.
+  - `POST /voz/olvidar` (sesión o idToken): revoca las sesiones de voz emitidas hasta ese momento y saca la cuenta de
+    la lista de vistas. Queda guardado solo cuánto de la prueba se usó (para no regalarla otra vez) y el gasto del mes.
+  - `POST /voz/admin/corrector {"frase"}`: prueba el corrector con el modelo real sin gastar minutos.
+- **App (sin commit todavía, verificar en curso):** evento `revision` por turno (`anotarRevision` exige turno Y frase
+  iguales); en la burbuja de la persona solo las palabras equivocadas en rojo (`riskStrong`) y subrayadas, y abajo por
+  cada error lo correcto en verde y el porqué en español; palomita si estuvo bien; en la burbuja de Wero, lo que dijo la
+  persona chico, rojo y tachado antes de la forma correcta en verde. `check:color` permite el rojo solo en esa pantalla.
+  Sesión de voz e historial pasaron de AsyncStorage a archivos en `voz/` (`src/services/guardadoVoz.ts`, con mudanza),
+  carpeta excluida del respaldo (`plugins/withRespaldo.js` y los dos XML de `android/`). Al borrar la cuenta la app
+  llama a `/voz/olvidar` antes de tirar la sesión.
+- **No verificado:** nada de esto se ha visto en teléfono ni contra el modelo real. El nombre del campo del esquema
+  (`responseJsonSchema`) y `thinkingLevel: 'LOW'` salen de la documentación, no de una llamada real: por eso existe el
+  reintento y la ruta de prueba de administración.
+- **Límite:** corrige gramática y vocabulario sobre el texto; la pronunciación no.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
