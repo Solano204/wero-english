@@ -95,7 +95,18 @@ export function useConversacionVoz() {
     if (!carga.datos) return;
     ponerSaldo(carga.datos);
     setEstado(estadoInicial(carga.datos, servicioConfigurado()));
-  }, [carga.datos, ponerSaldo]);
+    // The phone's number can be stale (minutes given back, another phone): the Worker is asked with the voice
+    // session kept here, which never shows anything. Without one, the phone's number stays until the next conversation.
+    let vivo = true;
+    void saldoServidor(undefined, subDeLaCuenta).then((servidor) => {
+      if (!vivo || !servidor) return;
+      const s = alinear(servidor);
+      if (s) setEstado((e) => (e === null || e.tipo === 'lista' || e.tipo === 'no_disponible' || e.tipo === 'cerrada' ? estadoInicial(s, servicioConfigurado()) : e));
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [carga.datos, ponerSaldo, alinear, subDeLaCuenta]);
 
   const cobrar = useCallback(async (): Promise<SaldoVoz | null> => {
     if (usuarioId === null) return null;

@@ -284,6 +284,16 @@ await prueba('el saldo del Worker se pregunta con el token de la conversación; 
   const antes = mundo();
   assert.equal(await fresco.saldoServidor(antes.piezas), null, 'antes de cualquier conversación no hay con qué preguntar');
   assert.deepEqual(antes.pasos, [], 'preguntar el saldo le pidió un token a Google o llamó al Worker sin token');
+  // With the voice session kept on the phone it can ask right away, still without touching Google (25 dec 2026: the
+  // phone said "no minutes" after they were given back, and there was no way to start).
+  const conSesion = mundo({ pedir: async (url, cabeceras) => { conSesion.pasos.push(`pedir ${url} ${cabeceras.Authorization}`); return { status: 200, cuerpo: SALDO }; } });
+  conSesion.guardadas.set(SUB, { token: `w1.${SUB}.firmado`, expiraMs: AHORA + 20 * DIA });
+  assert.deepEqual(await fresco.saldoServidor(conSesion.piezas, SUB), SALDO);
+  assert.deepEqual(conSesion.pasos, [`pedir ${VOZ.workerUrl}/voz/saldo Bearer w1.${SUB}.firmado`], 'el saldo debe pedirse con la sesión guardada y nada más');
+  const vencida = mundo();
+  vencida.guardadas.set(SUB, { token: `w1.${SUB}.firmado`, expiraMs: AHORA - DIA });
+  assert.equal(await fresco.saldoServidor(vencida.piezas, SUB), null);
+  assert.ok(!vencida.pasos.some((p) => p === 'token' || p.startsWith('silencioso')), 'por saber el saldo no se le pregunta nada a Google');
 
   const m = mundo();
   const promesa = fresco.abrirConversacion(CUENTA, () => {}, m.piezas);
@@ -529,7 +539,7 @@ await prueba('texto: la sesión entrega cada pieza en orden y avisa el fin de tu
 });
 
 /** The real screen, hook and session, with a fake Worker behind the phone's own WebSocket and fetch. */
-async function pantallaDeVoz(guardado = { historial: [] }, segundosEnElTelefono = 300) {
+async function pantallaDeVoz(guardado = { historial: [] }, segundosEnElTelefono = 300, sesionGuardada = null) {
   const { color } = await importarTs('src/theme/paleta.ts');
   const g = { socket: null, saldo: { ...SALDO }, bajadas: 0, guardado, color };
   globalThis.fetch = async () => ({ status: 200, json: async () => g.saldo });
@@ -544,7 +554,11 @@ async function pantallaDeVoz(guardado = { historial: [] }, segundosEnElTelefono 
     // The list is a host node here, so a test can see what it is given and play the part of the real list's ref.
     'react-native': {
       View: 'View', Text: 'Text', StyleSheet: { create: (x) => x },
-      FlatList: (p) => mundo.jsx('Lista', { ...p, children: (p.data ?? []).map((item, index) => ({ ...p.renderItem({ item, index }), key: p.keyExtractor(item, index) })) }),
+      // An inverted list draws its data bottom-up: on screen the first item is the lowest one.
+      FlatList: (p) => {
+        const hijos = (p.data ?? []).map((item, index) => ({ ...p.renderItem({ item, index }), key: p.keyExtractor(item, index) }));
+        return mundo.jsx('Lista', { ...p, children: p.inverted ? hijos.reverse() : hijos });
+      },
     },
     'src/services/historialVoz.ts': {
       leerHistorialVoz: async () => g.guardado.historial,
@@ -556,7 +570,7 @@ async function pantallaDeVoz(guardado = { historial: [] }, segundosEnElTelefono 
     'src/services/audio/nativo.ts': { permisoMicrofono: async () => true },
     'src/services/fallas.ts': { sinEsperar() {} },
     'src/estado/useAuthStore.ts': { useAuthStore: (sel) => sel({ user: { id: 1, google_sub: SUB, email: CORREO } }) },
-    'src/services/sesionVoz.ts': { leerSesionVoz: async () => null, guardarSesionVoz: async () => {}, olvidarSesionVoz: async () => {} },
+    'src/services/sesionVoz.ts': { leerSesionVoz: async () => sesionGuardada, guardarSesionVoz: async () => {}, olvidarSesionVoz: async () => {} },
     'src/data/repos/minutosVoz.ts': { leerMinutos: async () => null, guardarMinutos: async () => {}, descontarMinutos: async () => ({ plan: 'prueba', usadosSeg: 0, disponiblesSeg: 290, reinicioEn: null }) },
     'src/shared/hooks/useCarga.ts': { useCarga: () => DATOS },
     'src/shared/hooks/useCortarAudioAlSalir.ts': { useCortarAudioAlSalir() {} },
@@ -786,27 +800,31 @@ await prueba('historial: se borra con la cuenta (su llave está en la lista de l
   assert.ok(borrado.includes(`\`${plantilla}\${usuarioId}\``), 'borrar la cuenta o los datos dejaría las conversaciones de voz en el teléfono');
 });
 
-await prueba('la lista baja sola al último mensaje cada vez que llega texto, y termina arriba del botón', async () => {
+// Mechanism changed on purpose (24 dec 2026): scrolling to the end after each piece of text arrived late on the phone
+// and left the last message cut off. The list is now inverted, so the newest line is pinned to its bottom edge.
+await prueba('el último mensaje queda siempre pegado abajo, completo y arriba del botón, conforme llega texto', async () => {
   const p = await pantallaDeVoz();
   await hablando(p);
-  p.g.socket.onmessage({ data: binario(dijo('Hello')) });
-  let arbol = await p.dibujar();
-  const lista = () => arbol.find((n) => n.type === 'Lista');
-  lista().props.ref.current = { scrollToEnd: () => { p.g.bajadas++; } };
-  for (const pieza of [' there,', ' how are you today?']) {
-    const antes = p.g.bajadas;
+  p.g.socket.onmessage({ data: binario(oyo('Hi there.')) });
+  p.g.socket.onmessage({ data: binario(dijo('Hello', { turnComplete: true })) });
+  let arbol;
+  for (const pieza of ['That works', ' too! Listening at home', ' is a great way to relax.']) {
     p.g.socket.onmessage({ data: binario(dijo(pieza)) });
     arbol = await p.dibujar();
-    assert.ok(p.g.bajadas > antes, `llegó «${pieza}» y la lista no bajó: el último mensaje queda tapado`);
+    const lista = arbol.find((n) => n.type === 'Lista');
+    assert.equal(lista.props.inverted, true, 'la lista debe anclar lo más nuevo abajo sin depender de desplazarse a tiempo');
+    const primero = lista.props.data[0];
+    assert.equal(primero.tipo, 'linea');
+    assert.ok(primero.linea.texto.endsWith(pieza), `lo más nuevo («${pieza}») no es lo que queda pegado abajo`);
+    assert.equal(primero.linea.quien, 'wero');
   }
-  const antes = p.g.bajadas;
-  lista().props.onContentSizeChange();
-  assert.ok(p.g.bajadas > antes, 'al crecer el contenido la lista no baja');
-  // The list and the talk zone are siblings, in that order: the list ends where the button zone begins.
+  const lista = arbol.find((n) => n.type === 'Lista');
+  // Reading order is kept: oldest at the far end of the inverted list, with its date heading last.
+  assert.deepEqual(lista.props.data.map((i) => (i.tipo === 'fecha' ? 'fecha' : i.linea.texto.trim())), ['That works too! Listening at home is a great way to relax.', 'Hello', 'Hi there.', 'fecha']);
   const iLista = arbol.findIndex((n) => n.type === 'Lista');
   const iBoton = arbol.findIndex((n) => n.props?.accessibilityLabel === 'Terminar la conversación');
   assert.ok(iLista >= 0 && iBoton > iLista, 'el botón quedó antes o encima de la lista');
-  assert.equal(estiloDe(lista()).flex, 1, 'la lista debe ocupar el espacio que queda, no pasar por debajo del botón');
+  assert.equal(estiloDe(lista).flex, 1, 'la lista debe ocupar el espacio que queda, no pasar por debajo del botón');
   assert.ok(!arbol.some((n) => estiloDe(n).position === 'absolute'), 'nada debe flotar encima de la conversación');
 });
 
@@ -824,6 +842,14 @@ await prueba('si al modelo lo interrumpen, la frase cortada de Wero lo dice en p
   p.g.socket.onmessage({ data: binario({ serverContent: { interrupted: true } }) });
   const despues = await p.dibujar();
   assert.ok(!burbujaCon(p, despues, 'Sorry, go ahead.').some((n) => n.texto === 'Se interrumpió'), 'una frase que Wero ya había terminado quedó marcada como interrumpida');
+});
+
+await prueba('si el teléfono dice «sin minutos» pero el Worker ya los devolvió, la pantalla se pone al día sola y deja hablar', async () => {
+  const p = await pantallaDeVoz({ historial: [] }, 0, { token: `w1.${SUB}.firmado`, expiraMs: Date.now() + 20 * DIA });
+  const arbol = await p.dibujar();
+  assert.ok(!p.textos(arbol).includes('Se acabó tu prueba gratis'), 'la pantalla siguió diciendo que no hay minutos con 5 minutos en el Worker');
+  assert.ok(p.textos(arbol).includes('Te quedan 5 minutos'));
+  assert.ok(arbol.some((n) => n.props?.onPress && !n.props.disabled && n.props.accessibilityLabel === 'Hablar con Wero'), 'no hay botón para empezar a hablar');
 });
 
 console.log(`\ncheck:voz-en-vivo ${total} pruebas ok`);

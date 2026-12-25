@@ -122,10 +122,14 @@ let ultimoToken: string | null = null;
  * What the Worker says is left, asked with the token of the conversation just held. It never asks Google for a token:
  * before any conversation, or when it cannot be known (no network, token expired), the answer is null. Never throws.
  */
-export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<SaldoServidor | null> {
-  if (!servicioConfigurado() || !ultimoToken) return null;
+export async function saldoServidor(piezas: PiezasVoz = piezasReales, sub: string | null = null): Promise<SaldoServidor | null> {
+  if (!servicioConfigurado()) return null;
   try {
-    const r = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(ultimoToken));
+    // Without a conversation in this run, the voice session kept on the phone can still ask, as quietly as before.
+    const guardada = ultimoToken || !sub ? null : await piezas.sesion.leer(sub).catch(() => null);
+    const token = ultimoToken ?? (sesionUtil(guardada, piezas.ahora()) ? guardada.token : null);
+    if (!token) return null;
+    const r = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(token));
     return r.status === 200 && esSaldo(r.cuerpo) ? r.cuerpo : null;
   } catch {
     return null;

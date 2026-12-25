@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -129,27 +129,20 @@ const pintarItem = ({ item }: ListRenderItemInfo<ItemVoz>) =>
 const llaveDeItem = (i: ItemVoz) => i.clave;
 
 /**
- * What was said, as text: earlier conversations and the one going on. It ends above the talk button and goes down to
- * the newest line by itself, every time text arrives, so the last message is never left half hidden.
+ * What was said, as text: earlier conversations and the one going on. The list is inverted, newest first, so the
+ * newest line is always pinned to the bottom edge, right above the talk button, however fast its text grows. Scrolling
+ * to the end after each piece of text arrived late and left the last message cut off (seen on the phone, 24 dec 2026).
  */
 function LoDicho({ items }: { items: ItemVoz[] }) {
-  const lista = useRef<FlatList<ItemVoz>>(null);
-  const ultimo = items[items.length - 1];
-  const huella = `${items.length}:${ultimo?.tipo === 'linea' ? ultimo.linea.texto.length : 0}`;
-  const bajar = () => lista.current?.scrollToEnd({ animated: false });
-  useEffect(() => {
-    bajar();
-  }, [huella]);
+  const delMasNuevo = [...items].reverse();
   return (
     <FlatList
-      ref={lista}
-      data={items}
+      inverted
+      data={delMasNuevo}
       keyExtractor={llaveDeItem}
       renderItem={pintarItem}
       style={styles.dicho}
       contentContainerStyle={styles.dichoContenido}
-      onContentSizeChange={bajar}
-      onLayout={bajar}
       showsVerticalScrollIndicator={false}
     />
   );
@@ -226,7 +219,8 @@ const styles = StyleSheet.create({
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, marginTop: space.xs },
   dicho: { flex: 1 },
-  dichoContenido: { gap: space.sm, paddingTop: space.sm, paddingBottom: space.lg },
+  // Inverted list: its top padding is what shows at the bottom, under the newest line.
+  dichoContenido: { gap: space.sm, paddingTop: space.md, paddingBottom: space.sm },
   fecha: { alignSelf: 'center', fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted, paddingVertical: space.xs },
   marcado: { fontFamily: font.family.bodyStrong, textDecorationLine: 'underline' },
   nota: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs },
