@@ -85,7 +85,7 @@ export function BloqueGramatica({ nombre, resumen, total, abierto, onAlternar, c
           <Text style={styles.resumen}>{resumen}</Text>
         </View>
         <View style={styles.cola}>
-          <Badge label={String(total)} small />
+          <Badge label={String(total)} />
           <Animated.View style={chevron}>
             <Icon name="chevron-down" size="md" color={color.textMuted} />
           </Animated.View>

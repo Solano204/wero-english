@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'center',
   },
-  relleno: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.terracotaSoft },
+  relleno: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.wrongSoft },
   contenido: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -33,7 +33,7 @@ export const TarjetaError = memo(function TarjetaError({ error: e, indice, anima
 
   return (
     <Animated.View entering={animar && !reducido ? aparecerSubiendo(escalon(indice)) : undefined}>
-      <Card onPress={abrir} accessibilityLabel={descripcion} enLista>
+      <Card onPress={abrir} accessibilityLabel={descripcion}>
         <View style={styles.fila}>
           <View style={styles.textos}>
             <View style={styles.renglon}>
@@ -60,7 +60,7 @@ export const TarjetaError = memo(function TarjetaError({ error: e, indice, anima
                 {e.lo_correcto}
               </Text>
             </View>
-            {e.compartible ? <Badge label="Para contar" tone="accent" small /> : null}
+            {e.compartible ? <Badge label="Para contar" tone="accent" /> : null}
           </View>
           <MedidorGravedad gravedad={e.gravedad} />
         </View>

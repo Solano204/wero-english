@@ -150,7 +150,7 @@ export function AventuraScreen() {
 
               <EscenaActo escenarioId={datos.escenario.id} actoId={acto.id} />
 
-              <Card elevated style={styles.dialogoCard}>
+              <Card style={styles.dialogoCard}>
                 <View style={styles.dialogoCabecera}>
                   <Text style={styles.quien}>{acto.quien}</Text>
                   <AudioButton

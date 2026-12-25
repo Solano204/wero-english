@@ -54,7 +54,7 @@ export function RetoSemana({ llevas, meta, cumplido, desde, hoy, usuarioId, scro
               <Text style={styles.de}>de {meta}</Text>
             </View>
           </View>
-          {cumplido ? null : <Badge label={textoDiasReto(diasQueQuedan(desde, hoy))} tone="accent" small />}
+          {cumplido ? null : <Badge label={textoDiasReto(diasQueQuedan(desde, hoy))} tone="accent" />}
         </View>
         <MedidorVU
           valor={llevas}

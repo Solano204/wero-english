@@ -5,7 +5,7 @@
  *
  *  - los filtros con su cuenta y el orden (que solo reordena, nunca filtra);
  *  - el encabezado («194 errores» / «32 de 194»), las etiquetas de gravedad y lo que se anuncia y se comparte;
- *  - lo que se puede revisar sin teléfono de la lista y del detalle (sin rojo, sin badges de gravedad sueltos).
+ *  - lo que se puede revisar sin teléfono de la lista y del detalle (sin `riskStrong`, sin badges de gravedad sueltos).
  *
  * errores.ts solo importa tipos: se transpila en memoria con typescript, sin jest.
  */
@@ -180,10 +180,10 @@ await prueba('la secuencia del detalle: los tres pasos caben en 1.6 s en los 194
 
 /* ---------- lo que se puede revisar sin teléfono ---------- */
 
-await prueba('la lista y el detalle no usan rojo ni el badge de gravedad: la gravedad es un medidor con texto, en ámbar', () => {
+await prueba('la lista y el detalle no usan `riskStrong` ni el badge de gravedad: la gravedad es un medidor con texto, en `wrong`', () => {
   for (const rel of ['src/features/errores/screens/ErrorsScreen.tsx', 'src/features/errores/screens/ErrorDetailScreen.tsx']) {
     const codigo = sinComentarios(leer(rel));
-    assert.ok(!/riskStrong|tone="strong"/.test(codigo), `${rel}: sin rojo`);
+    assert.ok(!/riskStrong|tone="strong"/.test(codigo), `${rel}: los fallos van en wrong, no en riskStrong`);
     assert.ok(!/label="Cambia el significado"/.test(codigo), `${rel}: la gravedad no es un badge suelto`);
   }
   const detalle = sinComentarios(leer('src/features/errores/screens/ErrorDetailScreen.tsx'));
@@ -204,7 +204,7 @@ await prueba('la lista: encabezado con marcador, chips con cuenta y orden guarda
   assert.ok(existe('src/features/errores/components/TarjetaError.tsx') && existe('src/features/errores/components/MedidorGravedad.tsx'));
   const tarjeta = sinComentarios(leer('src/features/errores/components/TarjetaError.tsx'));
   assert.match(tarjeta, /<MedidorGravedad\b/);
-  assert.match(tarjeta, /color\.wrong/, 'la ✕ y lo dicho van en ámbar');
+  assert.match(tarjeta, /color\.wrong/, 'la ✕ y lo dicho van en rojo de fallo (wrong)');
   assert.match(tarjeta, /color\.correct/, 'la ✓ va en verde');
   assert.match(tarjeta, /Para contar/);
   assert.match(tarjeta, /export const TarjetaError = memo\(/);
@@ -258,7 +258,7 @@ await prueba('el detalle: el duelo solo sale con audio de contraste (los 22 de p
   assert.match(d, /<DueloContraste error=\{err\} \/>/);
   assert.match(d, /<NotaInfo>\s*<Text style=\{styles\.whyBody\}>\{err\.por_que\}<\/Text>\s*<\/NotaInfo>/, '«Por qué pasa» lleva el ícono info y el filo accent de NotaInfo');
   assert.match(d, /<MedidorGravedad gravedad=\{err\.gravedad\} disposicion="fila" animado/);
-  assert.match(d, /\{err\.compartible \? <Badge label="Para contar" tone="accent" small \/> : null\}/);
+  assert.match(d, /\{err\.compartible \? <Badge label="Para contar" tone="accent" \/> : null\}/);
   assert.match(d, /\{err\.compartible \? \(\s*<View style=\{styles\.compartir\}>/, 'Compartir solo si se puede contar');
   assert.match(d, /<Button variant="secondary" icon="share" label="Compartir"/, 'Compartir es secondary: no compite con la acción principal');
   assert.match(d, /Share\.share\(\{ message: textoParaCompartir\(err\) \}\)/, 'abre el menú del sistema con el texto armado');
@@ -268,7 +268,7 @@ await prueba('el detalle: el duelo solo sale con audio de contraste (los 22 de p
   assert.match(duelo, /if \(!e\.audio_contraste_archivo\) return null;/);
   assert.match(duelo, /titulo="Así suena mal"/);
   assert.match(duelo, /titulo="Así suena bien"/);
-  assert.match(duelo, /tono === 'mal' \? color\.wrong : color\.correct/, 'ámbar contra verde, nunca rojo');
+  assert.match(duelo, /tono === 'mal' \? color\.wrong : color\.correct/, 'rojo de fallo (wrong) contra verde');
   assert.match(duelo, /name=\{tono === 'mal' \? 'signal-broken' : 'check'\}/, 'cada mitad lleva su ícono: el color no es lo único');
   assert.ok(!/riskStrong|tone="strong"/.test(duelo));
 });

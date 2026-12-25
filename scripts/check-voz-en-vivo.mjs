@@ -713,7 +713,7 @@ await prueba('corrección en pantalla: en mi burbuja solo las palabras equivocad
   const mia = burbujaCon(p, arbol, 'with my brother goes goes there because we');
   assert.deepEqual(marcados(mia).map((n) => n.hijos[0].texto), ['The most of the time', 'likes', 'listen music'], 'deben ir señaladas las palabras equivocadas y nada más (nunca la frase entera)');
   for (const n of marcados(mia)) assert.equal(estiloDe(n).color, p.g.color.riskStrong, `«${n.hijos[0].texto}» no va en rojo`);
-  assert.ok(p.g.color.riskStrong !== p.g.color.wrong && p.g.color.riskStrong !== p.g.color.correct);
+  assert.ok(p.g.color.riskStrong !== p.g.color.correct && p.g.color.riskStrong !== p.g.color.accent, 'el rojo de un error no puede ser el verde de lo correcto ni el azul de una sugerencia');
   assert.ok(mia.some((n) => n.texto === ' uh with my brother goes goes there because we '), 'lo que no es error (titubeos, palabras repetidas) se pinta normal');
   assert.equal(mia.filter((n) => n.type === 'Icon' && n.props.name === 'close' && n.props.color === p.g.color.riskStrong).length, 3, 'cada error lleva su ícono: no puede depender solo del color');
   assert.equal(mia.filter((n) => n.texto === 'Se dice: ').length, 3);

@@ -175,7 +175,7 @@ function Contenido({ saldo, estado, aviso, detalle, items, hablar, terminar, vol
   return (
     <>
       {cierre ? (
-        <Card elevated style={styles.cierre}>
+        <Card style={styles.cierre}>
           <Text style={styles.cierreTitulo} accessibilityRole="header">
             {cierre.titulo}
           </Text>

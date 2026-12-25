@@ -1,118 +1,98 @@
 /**
- * Paleta del sistema de diseño claro (v7 — Vidrio escarchado).
+ * Paleta del diseño nuevo (diseno/wero-diseno, 25 dic 2026): fondo azulado muy claro, tarjetas blancas planas, tinta
+ * casi negra y un azul de marca. Verde, rojo y ámbar solo dicen estado.
  *
- * Basada en WERO_MOCKUPS/INDICE.md:
- * - Regla 60-30-10: fondo `#F5F8FF`, texto `#0B0F1A`, azul `#2F6BFF`
- *   reservado para acción primaria y pestaña activa.
- * - Tarjetas de vidrio escarchado (`cardVidrio` sobre BlurView), borde blanco
- *   de 1px y sombra azulada suave (`shadow`).
- * - Acentos semánticos solo donde se indica: ámbar `#C9872A` para avisos de
- *   lenguaje fuerte, terracota `#B5563F` para tachados y acciones destructivas.
- *
- * Los tokens de texto/ícono (`accent`, `textFaint`, `correct`, `wrong`,
- * `riskStrong`) garantizan contraste WCAG AA (≥ 4.5:1) sobre todas las
- * superficies claras.
+ * `textFaint` es más oscuro que el gris del diseño (#7A8199 daba 3.9:1): todo texto pasa 4.5:1 en cualquier superficie.
  */
 
 export const color = {
-  // Fondos 60%: cielo pálido frío (#F5F8FF), nunca blanco puro en superficies grandes.
-  bg: '#F5F8FF',
-  /** Extremo inferior del fondo sutil de pantalla. */
-  bgFin: '#EDF3FF',
-  /** Extremo superior del fondo sutil de pantalla. */
-  bgAlto: '#F8FAFF',
-  /** Superficie base de tarjeta clara (respaldo sólido bajo vidrio). */
-  surface: '#FAFCFF',
-  /** Superficie secundaria (secciones agrupadas, bloques informativos, inputs). */
-  surfaceAlt: '#EEF3FF',
-  /** Superficie elevada / chips y píldoras neutras. */
-  surfaceHigh: '#E3ECFF',
-  surfaceSolida: '#FAFCFF',
+  bg: '#F4F6FC',
+  /** El fondo es plano: los dos extremos valen lo mismo que `bg`. */
+  bgFin: '#F4F6FC',
+  bgAlto: '#F4F6FC',
+  /** Tarjetas, filas, campos y botones redondos. */
+  surface: '#FFFFFF',
+  /** Gris de separadores, etiquetas neutras y bloques apagados. */
+  surfaceAlt: '#EEF1F8',
+  /** Tinte de marca: fondo de íconos, píldora activa y carril de las barras. */
+  surfaceHigh: '#E6ECFF',
   /** `surface` transparente para desvanecidos laterales. */
-  surfaceSinAlfa: 'rgba(250, 252, 255, 0)',
-  /**
-   * Superficie de tarjeta: el blanco al 72 % de antes, ya mezclado sobre `bg`. Opaca a propósito: en Android la sombra
-   * (`elevation`) no se pinta bajo el centro de la vista, y con fondo translúcido ese hueco se veía como una banda clara.
-   */
-  cardVidrio: '#FCFDFF',
-  /** La tarjeta translúcida original, solo para donde hay desenfoque real detrás (iOS): ver `FONDO_VIDRIO`. */
-  cardVidrioTranslucido: 'rgba(255, 255, 255, 0.72)',
+  surfaceSinAlfa: 'rgba(255, 255, 255, 0)',
+  cardVidrio: '#FFFFFF',
+  cardVidrioTranslucido: '#FFFFFF',
 
-  // Texto 30%: tinta profunda (#0B0F1A) y neutros fríos legibles sobre claro.
-  text: '#0B0F1A',
-  textMuted: '#434C63',
-  textFaint: '#57627D',
+  text: '#141A2B',
+  textMuted: '#4A5168',
+  textFaint: '#5F667E',
 
   // Escala 50–900 de los neutros fríos (de claro a tinta).
-  neutral50: '#F5F8FF',
-  neutral100: '#E3ECFF',
-  neutral200: '#C8D3EA',
-  neutral300: '#9AA7C2',
-  neutral400: '#72809D',
-  neutral500: '#57627D',
-  neutral600: '#434C63',
-  neutral700: '#2A3245',
-  neutral800: '#161B29',
-  neutral900: '#0B0F1A',
+  neutral50: '#F4F6FC',
+  neutral100: '#EEF1F8',
+  neutral200: '#DCE3F5',
+  neutral300: '#B6BCD0',
+  neutral400: '#8A90A6',
+  neutral500: '#5F667E',
+  neutral600: '#4A5168',
+  neutral700: '#2F364B',
+  neutral800: '#1F2538',
+  neutral900: '#141A2B',
 
-  border: '#DCE5F7',
-  borderStrong: '#B8C7E8',
-  /** Borde blanco de 1px característico de las tarjetas de vidrio escarchado. */
-  bordeVidrio: 'rgba(255, 255, 255, 0.92)',
+  border: '#DCE3F5',
+  borderStrong: '#B9C8F7',
+  /** Las tarjetas no llevan borde visible: blanco sobre blanco. Lo que sí lo lleva usa `border`. */
+  bordeVidrio: '#FFFFFF',
 
-  // Azul Wero 10%: `primario` (#2F6BFF) para rellenos y pestaña activa;
-  // `accent` (#1E54E6) para texto e íconos sobre superficies claras (≥ 5.4:1).
-  accent: '#1E54E6',
-  accentSoft: 'rgba(47, 107, 255, 0.12)',
-  accentDeep: '#1E54E6',
-  accent50: '#EDF3FF',
-  accent100: '#D9E5FF',
-  accent200: '#B0CAFF',
-  accent300: '#73A0FF',
-  accent400: '#2F6BFF',
-  accent500: '#1E54E6',
-  accent600: '#1844C2',
-  accent700: '#13369B',
-  accent800: '#10265C',
-  accent900: '#0B1A40',
+  // Azul de marca: el mismo en rellenos y en texto. `accentDeep` va sobre el tinte.
+  accent: '#2F5BEA',
+  accentSoft: '#E6ECFF',
+  accentDeep: '#1E40B8',
+  accent50: '#F4F6FC',
+  accent100: '#E6ECFF',
+  accent200: '#B9C8F7',
+  accent300: '#9DB5FF',
+  accent400: '#5F82F0',
+  accent500: '#2F5BEA',
+  accent600: '#264DD1',
+  accent700: '#1E40B8',
+  accent800: '#19348F',
+  accent900: '#141A2B',
 
   onAccent: '#FFFFFF',
 
   /** Superficie de contraste (p. ej. consola o badges de alto énfasis). */
-  contraste: '#10265C',
-  onContraste: '#F5F8FF',
-  contraste50: '#EDF3FF',
-  contraste100: '#D9E5FF',
-  contraste200: '#B0CAFF',
-  contraste300: '#73A0FF',
-  contraste400: '#2F6BFF',
-  contraste500: '#1E54E6',
-  contraste600: '#1844C2',
-  contraste700: '#13369B',
-  contraste800: '#10265C',
-  contraste900: '#091436',
+  contraste: '#141A2B',
+  onContraste: '#FFFFFF',
+  contraste50: '#F4F6FC',
+  contraste100: '#EEF1F8',
+  contraste200: '#DCE3F5',
+  contraste300: '#B6BCD0',
+  contraste400: '#8A90A6',
+  contraste500: '#5F667E',
+  contraste600: '#4A5168',
+  contraste700: '#2F364B',
+  contraste800: '#1F2538',
+  contraste900: '#141A2B',
 
-  correct: '#107A4C',
-  correctSoft: 'rgba(16, 122, 76, 0.12)',
-  correctDeep: '#0C5E3A',
-  /** Fallo en ámbar legible sobre superficies claras. */
-  wrong: '#965D0E',
-  wrongSoft: 'rgba(201, 135, 42, 0.14)',
-  wrongDeep: '#7A4908',
+  correct: '#0F7A45',
+  correctSoft: '#EAF7EF',
+  correctDeep: '#0B4D2C',
+  /** Fallo: rojo, como en el diseño. */
+  wrong: '#B42318',
+  wrongSoft: '#FFE1E1',
+  wrongDeep: '#5C1A14',
 
   /** Estrellas y logros. */
-  star: '#965D0E',
-  starBrillo: '#E5A823',
-  starFilo: 'rgba(201, 135, 42, 0.36)',
+  star: '#8A5A00',
+  starBrillo: '#E0A100',
+  starFilo: '#E3D9B8',
 
-  /** Acento ámbar del INDICE.md (#C9872A) para avisos de lenguaje fuerte (en `tokens.ts#acento`). */
-  riskWarn: '#965D0E',
-  riskWarnSoft: 'rgba(201, 135, 42, 0.14)',
+  /** Avisos y por repasar. */
+  riskWarn: '#9A3F0B',
+  riskWarnSoft: '#FDE7D2',
 
-  /** Acento terracota del INDICE.md (#B5563F) para tachados y acciones destructivas (en `tokens.ts#acento`). */
-  terracotaSoft: 'rgba(181, 86, 63, 0.12)',
-  riskStrong: '#A63E28',
-  riskStrongSoft: 'rgba(181, 86, 63, 0.14)',
+  /** Tachados y acciones destructivas. */
+  riskStrong: '#B42318',
+  riskStrongSoft: '#FFE1E1',
 
   // Colores de mundo (escala de azules legibles sobre superficies claras; se distinguen por ícono).
   world: {
@@ -136,45 +116,62 @@ export const color = {
     azul: '#006EAC',
   },
 
-  /** Velo claro de la hoja de respuesta. */
-  velo: 'rgba(245, 248, 255, 0.94)',
+  /** Velo oscuro detrás de una hoja. */
+  velo: 'rgba(14, 17, 27, 0.94)',
   /** Filo blanco superior de una superficie. */
-  filo: 'rgba(255, 255, 255, 0.9)',
+  filo: '#FFFFFF',
 
-  correctFondo: '#E6F6EE',
-  wrongFondo: '#FDF4E7',
+  correctFondo: '#EAF7EF',
+  wrongFondo: '#FFE1E1',
 
-  textSobrePortada: 'rgba(11, 15, 26, 0.14)',
-  veloPortada: 'rgba(245, 248, 255, 0.45)',
+  textSobrePortada: 'rgba(20, 26, 43, 0.14)',
+  veloPortada: 'rgba(244, 246, 252, 0.45)',
   /** Carril vacío de ProgressBar sobre superficie clara. */
-  trackFondo: '#DCE5F7',
+  trackFondo: '#E6ECFF',
   /** Velo del muro de desbloqueo sobre BlurView. */
-  veloMuro: 'rgba(245, 248, 255, 0.78)',
+  veloMuro: 'rgba(244, 246, 252, 0.78)',
   /** El muro sin desenfoque (Android): casi opaco, para que lo bloqueado no se lea a través. */
-  veloMuroOpaco: 'rgba(245, 248, 255, 0.96)',
+  veloMuroOpaco: 'rgba(244, 246, 252, 0.96)',
   /** Velo de la barra de pestañas flotante sobre BlurView. */
-  veloBarra: 'rgba(255, 255, 255, 0.78)',
-  accentBorde: 'rgba(47, 107, 255, 0.28)',
-  biselSombra: 'rgba(26, 46, 102, 0.18)',
-  /** Sombra azulada suave (INDICE.md). */
-  shadow: '#1A2E66',
-  notifAndroid: '#2F6BFF',
+  veloBarra: '#FFFFFF',
+  accentBorde: '#B9C8F7',
+  biselSombra: 'rgba(20, 26, 43, 0.12)',
+  /** Sombra de tinta, muy suave. */
+  shadow: '#141A2B',
+  notifAndroid: '#2F5BEA',
 
   // ── Bloques principales ──
-  /** Azul primario del sistema (derivado de #2F6BFF, ajustado a #2D68FF para ≥ 4.5:1 AA con blanco). */
-  primario: '#2D68FF',
+  /** Relleno del botón principal (5.5:1 con blanco). */
+  primario: '#2F5BEA',
   onPrimario: '#FFFFFF',
-  barraActivo: '#2F6BFF',
-  barraInactivo: '#57627D',
-  pastilla: 'rgba(47, 107, 255, 0.12)',
-  hojaAcierto: '#E6F6EE',
-  onHojaAcierto: '#107A4C',
-  senalInicio: '#10265C',
-  senalMedio: '#2F6BFF',
-  senalFin: '#BFD2FF',
-  portadaInicio: '#E8F0FF',
-  portadaFin: '#DCE7FE',
+  barraActivo: '#2F5BEA',
+  barraInactivo: '#5F667E',
+  pastilla: '#E6ECFF',
+  hojaAcierto: '#EAF7EF',
+  onHojaAcierto: '#0F7A45',
+  senalInicio: '#1E40B8',
+  senalMedio: '#2F5BEA',
+  senalFin: '#B9C8F7',
+  portadaInicio: '#E6ECFF',
+  portadaFin: '#E6ECFF',
 } as const;
+
+/**
+ * Pares de fondo y texto para fichas de ícono, etiquetas y avisos. Todos pasan 4.5:1 (`check:componentes`).
+ */
+export const tono = {
+  marca: { fondo: '#E6ECFF', texto: '#1E40B8' },
+  ok: { fondo: '#EAF7EF', texto: '#0F7A45' },
+  error: { fondo: '#FFE1E1', texto: '#B42318' },
+  aviso: { fondo: '#FDE7D2', texto: '#9A3F0B' },
+  sol: { fondo: '#FFF3D6', texto: '#8A5A00' },
+  cian: { fondo: '#E3F4F8', texto: '#0B6478' },
+  morado: { fondo: '#F6E6FF', texto: '#7A2FB0' },
+  gris: { fondo: '#EEF1F8', texto: '#4A5168' },
+  oscuro: { fondo: '#141A2B', texto: '#FFFFFF' },
+} as const;
+
+export type Tono = keyof typeof tono;
 
 /** Tema claro: las barras del sistema van con íconos oscuros. */
 export const tema = { claro: true } as const;

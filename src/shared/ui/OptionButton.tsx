@@ -7,19 +7,14 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   color,
-  filoOk,
-  filoWrong,
   font,
   layout,
   motionDuration,
   motionEasing,
   motionSpring,
   radius,
-  shadow,
-  sol,
   space,
 } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -49,8 +44,6 @@ interface Props {
   audio?: string | null;
 }
 
-/** Grosor del filo de luz del veredicto. */
-const FILO = 1;
 /** Hueco fijo a la derecha para la marca de acierto o de fallo: así el texto no se reacomoda al aparecer. */
 const HUECO_MARCA = 20;
 
@@ -59,7 +52,7 @@ const HUECO_MARCA = 20;
  *
  * Entra escalonada por índice, así el ojo baja en orden. El veredicto se da EN la
  * opción, sin velo encima: la correcta se enciende en verde con una marca de
- * palomita y un pulso; la que elegiste mal se sacude en ámbar con una equis
+ * palomita y un pulso; la que elegiste mal se sacude en rojo con una equis
  * (movimiento y símbolo, no solo color) mientras la correcta se enciende al
  * mismo tiempo; las demás bajan a 0.45.
  */
@@ -138,17 +131,6 @@ export function OptionButton({
         collapsable={false}
         style={[styles.contenedor, state === 'dimmed' && styles.atenuada, anim]}
       >
-        {/* El filo de luz del veredicto: un degradado de 1 px que se enciende. */}
-        {conVeredicto ? (
-          <Animated.View style={[StyleSheet.absoluteFill, styles.filo, luz]} pointerEvents="none">
-            <LinearGradient
-              colors={state === 'correct' ? filoOk : filoWrong}
-              start={sol.start}
-              end={sol.end}
-              style={StyleSheet.absoluteFill}
-            />
-          </Animated.View>
-        ) : null}
         <View
           style={[
             styles.base,
@@ -160,7 +142,7 @@ export function OptionButton({
             <Animated.View
               style={[
                 StyleSheet.absoluteFill,
-                { backgroundColor: state === 'correct' ? color.correctFondo : color.wrongFondo },
+                state === 'correct' ? styles.veredictoOk : styles.veredictoMal,
                 luz,
               ]}
               pointerEvents="none"
@@ -194,18 +176,15 @@ export function OptionButton({
 }
 
 const styles = StyleSheet.create({
-  contenedor: { borderRadius: radius.md, ...shadow.soft },
+  contenedor: { borderRadius: radius.md },
   atenuada: { opacity: 0.45 },
   conAudio: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   flexible: { flex: 1 },
-  filo: { borderRadius: radius.md, overflow: 'hidden' },
-  // Sin borde en reposo: la opción se separa del fondo por su superficie, no por un
-  // contorno (con cuatro en pantalla los contornos se leían como una reja). El margen de
-  // 1 px es donde asoma el filo cuando llega el veredicto.
   base: {
-    margin: FILO,
-    minHeight: layout.tapMin + 8 - FILO * 2,
-    borderRadius: radius.md - FILO,
+    minHeight: layout.tapMin + 8,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: color.border,
     overflow: 'hidden',
     backgroundColor: color.cardVidrio,
     paddingLeft: space.lg,
@@ -213,16 +192,18 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
     justifyContent: 'center',
   },
-  baseCompacta: { minHeight: layout.tapMin + 4 - FILO * 2, paddingVertical: space.sm },
-  elegida: { backgroundColor: color.surfaceHigh },
+  baseCompacta: { minHeight: layout.tapMin + 4, paddingVertical: space.sm },
+  elegida: { backgroundColor: color.surfaceHigh, borderColor: color.accent },
+  veredictoOk: { backgroundColor: color.correctFondo, borderRadius: radius.md, borderWidth: 2, borderColor: color.correct },
+  veredictoMal: { backgroundColor: color.wrongFondo, borderRadius: radius.md, borderWidth: 2, borderColor: color.wrong },
   label: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.4,
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.fila,
+    lineHeight: font.size.fila * 1.4,
     color: color.text,
   },
-  textoOk: { color: color.correct, fontFamily: font.family.bodyStrong },
-  textoMal: { color: color.wrong, fontFamily: font.family.bodyStrong },
+  textoOk: { color: color.correctDeep },
+  textoMal: { color: color.wrongDeep },
   textoAtenuado: { color: color.textMuted },
   vaciada: { opacity: 0 },
   marca: {

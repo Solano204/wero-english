@@ -34,7 +34,7 @@ export function ShadowingScreen() {
     <Screen scroll>
       <Header onBack={() => nav.goBack()} title="Shadowing" />
       <View style={styles.cuerpo}>
-        <Card elevated style={styles.tarjeta}>
+        <Card style={styles.tarjeta}>
           <Text style={styles.contador}>
             Frase {s.indice + 1} de {s.total}
           </Text>

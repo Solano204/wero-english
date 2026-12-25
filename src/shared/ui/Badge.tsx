@@ -1,16 +1,15 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { NOMBRE_NIVEL } from '@/domain/cola';
-import { acento, color, font, radius, space } from '@/theme';
+import { font, layout, radius, space, tono } from '@/theme';
 import type { Registro, Vulgaridad } from '@/types';
 import { Icon, type IconName } from './Icon';
 
-type Tone = 'neutral' | 'warn' | 'strong' | 'accent' | 'good';
+type Tone = 'neutral' | 'warn' | 'strong' | 'accent' | 'good' | 'dark';
 
 interface Props {
   label: string;
   tone?: Tone;
-  small?: boolean;
   /** Un punto de color antes del texto (p. ej. el ámbar de "se me atoran"). */
   punto?: string;
   /** Un ícono antes del texto. */
@@ -20,15 +19,13 @@ interface Props {
   children?: ReactNode;
 }
 
-export function Badge({ label, tone = 'neutral', small = false, punto, icono, iconoColor, children }: Props) {
+export function Badge({ label, tone = 'neutral', punto, icono, iconoColor, children }: Props) {
+  const { fondo, texto } = tono[TONO_DE[tone]];
   return (
-    <View style={[styles.wrap, tones[tone].wrap, small && styles.small]}>
+    <View style={[styles.wrap, { backgroundColor: fondo }]}>
       {punto ? <View style={[styles.punto, { backgroundColor: punto }]} /> : null}
-      {icono ? <Icon name={icono} size="sm" color={iconoColor ?? color.textMuted} /> : null}
-      <Text
-        style={[styles.text, tones[tone].text, small && styles.textSmall]}
-        numberOfLines={1}
-      >
+      {icono ? <Icon name={icono} size="sm" color={iconoColor ?? texto} /> : null}
+      <Text style={[styles.text, { color: texto }]} numberOfLines={1}>
         {label}
       </Text>
       {children}
@@ -47,7 +44,6 @@ export function RiskBadge({ vulgaridad }: { vulgaridad: Vulgaridad }) {
     <Badge
       label={vulgaridad === 2 ? 'Solo con amigos' : 'Cuidado dónde'}
       tone={vulgaridad === 2 ? 'strong' : 'warn'}
-      small
     />
   );
 }
@@ -60,40 +56,19 @@ const REGISTRO_LABEL: Record<Registro, string> = {
 };
 
 export function RegistroBadge({ registro }: { registro: Registro }) {
-  return <Badge label={REGISTRO_LABEL[registro]} tone="neutral" small />;
+  return <Badge label={REGISTRO_LABEL[registro]} />;
 }
 
 export function LevelBadge({ nivel }: { nivel: 1 | 2 | 3 }) {
-  return <Badge label={NOMBRE_NIVEL[nivel]} tone="neutral" small />;
+  return <Badge label={NOMBRE_NIVEL[nivel]} />;
 }
 
-const tones: Record<Tone, { wrap: object; text: object }> = {
-  neutral: {
-    wrap: { backgroundColor: color.surfaceHigh },
-    text: { color: color.textMuted },
-  },
-  warn: {
-    wrap: { backgroundColor: color.riskWarnSoft, borderWidth: 1, borderColor: acento.ambar },
-    text: { color: color.riskWarn },
-  },
-  strong: {
-    wrap: { backgroundColor: color.riskStrongSoft },
-    text: { color: color.riskStrong },
-  },
-  accent: {
-    wrap: { backgroundColor: color.accentSoft },
-    text: { color: color.accent },
-  },
-  good: {
-    wrap: { backgroundColor: color.correctSoft },
-    text: { color: color.correct },
-  },
-};
+const TONO_DE = { neutral: 'gris', warn: 'aviso', strong: 'error', accent: 'marca', good: 'ok', dark: 'oscuro' } as const;
 
 const styles = StyleSheet.create({
   wrap: {
-    paddingHorizontal: space.md,
-    paddingVertical: 4,
+    minHeight: layout.etiqueta,
+    paddingHorizontal: space.sm,
     borderRadius: radius.pill,
     alignSelf: 'flex-start',
     flexDirection: 'row',
@@ -101,10 +76,5 @@ const styles = StyleSheet.create({
     gap: space.xs,
   },
   punto: { width: 8, height: 8, borderRadius: radius.pill },
-  small: { paddingHorizontal: space.sm, paddingVertical: space.xs },
-  text: {
-    fontSize: font.size.sm,
-    fontFamily: font.family.bodyStrong,
-  },
-  textSmall: { fontFamily: font.family.body, fontSize: font.size.xs },
+  text: { fontSize: font.size.xs, fontFamily: font.family.bodyStrong },
 });

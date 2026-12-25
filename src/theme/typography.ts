@@ -14,9 +14,9 @@ export const text = StyleSheet.create({
   h1: {
     fontFamily: font.family.display,
     fontSize: font.size.xxl,
-    letterSpacing: font.size.xxl * -0.015,
+    letterSpacing: -0.5,
     color: color.text,
-    lineHeight: font.size.xxl * 1.2,
+    lineHeight: 34,
   },
   h2: {
     fontFamily: font.family.heading,

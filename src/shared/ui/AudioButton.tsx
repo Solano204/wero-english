@@ -46,19 +46,19 @@ export function AudioButton({ path, size = 'md', slow = false, label, descripcio
       accessibilityHint="Reproduce el audio de la frase"
       style={styles.toque}
     >
-      <View style={[styles.btn, sizes[size]]}>
-        <Icon name={slow ? 'slow' : 'play'} size={size} color={color.accent} />
+      <View style={[styles.btn, etiqueta ? styles.conTexto : sizes[size]]}>
+        <Icon name={slow ? 'slow' : 'play'} size={size === 'lg' ? 'md' : 'sm'} color={etiqueta ? color.text : color.accentDeep} />
         {etiqueta ? <Text style={styles.label}>{etiqueta}</Text> : null}
       </View>
     </Presionable>
   );
 }
 
-/** Tamaño de la píldora que se ve. Lo que se toca es `styles.toque`: 48 dp o más. */
+/** Tamaño del círculo que se ve cuando va solo el ícono. Lo que se toca es `styles.toque`: 48 dp o más. */
 const sizes = {
-  sm: { minHeight: 34, paddingHorizontal: space.sm },
-  md: { minHeight: 44, paddingHorizontal: space.md },
-  lg: { minHeight: 56, paddingHorizontal: space.lg },
+  sm: { width: 36, height: 36 },
+  md: { width: 40, height: 40 },
+  lg: { width: 52, height: 52 },
 } as const;
 
 const styles = StyleSheet.create({
@@ -73,12 +73,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: space.sm,
     backgroundColor: color.accentSoft,
     borderRadius: radius.pill,
   },
+  conTexto: {
+    minHeight: layout.chip,
+    gap: space.sm,
+    paddingHorizontal: space.md,
+    backgroundColor: color.cardVidrio,
+    borderWidth: 1,
+    borderColor: color.border,
+  },
   label: {
-    color: color.accent,
+    color: color.text,
     fontSize: font.size.sm,
     fontFamily: font.family.bodyStrong,
   },

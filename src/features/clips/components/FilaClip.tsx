@@ -17,7 +17,7 @@ export const FilaClip = memo(function FilaClip({ clip, conPelicula, caido, onAbr
   const detalle = [conPelicula ? clip.pelicula : null, duracionClip(clip), caido ? 'No disponible' : null].filter(Boolean).join(' · ');
 
   return (
-    <Card enLista compacta style={styles.fila} onPress={() => onAbrir(clip.id)} accessibilityLabel={`${clip.titulo}. ${detalle}`}>
+    <Card compacta style={styles.fila} onPress={() => onAbrir(clip.id)} accessibilityLabel={`${clip.titulo}. ${detalle}`}>
       <Icon name={caido ? 'warning' : 'play'} size="sm" color={caido ? color.textMuted : color.accent} />
       <View style={styles.textos}>
         <Text style={styles.titulo} accessibilityLanguage="en-US">

@@ -61,7 +61,7 @@ export const RenglonVerbo = memo(function RenglonVerbo({ verbo, formas, coincide
         <Text ref={verboRef} style={[text.h2, styles.verbo]}>
           {verbo}
         </Text>
-        <Badge label={conteo(formas.length, 'forma')} small />
+        <Badge label={conteo(formas.length, 'forma')} />
       </View>
       <View style={styles.previa}>
         <View style={styles.chips}>

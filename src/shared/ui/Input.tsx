@@ -1,6 +1,6 @@
 import React, { forwardRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
-import { color, font, layout, radius, shadow, space } from '@/theme';
+import { color, font, layout, radius, space } from '@/theme';
 import { Presionable } from './Presionable';
 
 interface Props extends TextInputProps {
@@ -84,8 +84,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.cardVidrio,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    ...shadow.soft,
+    borderColor: color.border,
     paddingHorizontal: space.md,
     gap: space.sm,
   },

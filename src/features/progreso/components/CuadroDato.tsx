@@ -5,7 +5,7 @@ import { color, font, radius, space, text } from '@/theme';
 
 interface Props {
   etiqueta: string;
-  /** El número manda: `h1`, Bricolage, cifras tabulares. */
+  /** El número manda: `h1`, Figtree 800, cifras tabulares. */
   valor?: string;
   /** Va junto al número, en `sm` muted (p. ej. «días»). */
   unidad?: string;

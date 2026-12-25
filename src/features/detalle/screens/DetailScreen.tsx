@@ -134,7 +134,7 @@ export function DetailScreen() {
                 <View style={styles.chips}>
                   <LevelBadge nivel={entry.nivel} />
                   {entry.vigencia === 'efimera' ? (
-                    <Badge label="Puede pasar de moda" tone="warn" small />
+                    <Badge label="Puede pasar de moda" tone="warn" />
                   ) : null}
                   {entry.vulgaridad === 1 ? <RiskBadge vulgaridad={entry.vulgaridad} /> : null}
                 </View>

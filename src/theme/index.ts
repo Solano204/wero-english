@@ -6,7 +6,6 @@ export {
   filoLuz,
   filoOk,
   filoWrong,
-  resplandorSol,
   resplandorPiso,
   pieza,
   gradiente,
@@ -31,7 +30,7 @@ export {
   inclinacion,
   marcaGoogle,
 } from './tokens';
-export { color, tema, type WorldId } from './paleta';
+export { color, tema, tono, type Tono, type WorldId } from './paleta';
 export {
   motionDuration,
   motionEasing,

@@ -29,8 +29,8 @@ interface Props {
 
 /**
  * Una ficha del tablero. Inglés y español no se parecen: el inglés es la ficha más clara,
- * con filo de luz y titular en Bricolage; el español es la ficha de fondo, sin filo y en
- * Instrument Sans. Cada una lleva su idioma escrito (`EN` / `ES`) y lo anuncia el lector
+ * con filo de luz y titular en Figtree 800; el español es la ficha de fondo, sin filo y en
+ * Figtree 400. Cada una lleva su idioma escrito (`EN` / `ES`) y lo anuncia el lector
  * de pantalla, así el par no depende solo de la forma ni del color.
  */
 export function FichaPar({ ficha, recta, elevada, falla, sacude, onPress, entra }: Props) {

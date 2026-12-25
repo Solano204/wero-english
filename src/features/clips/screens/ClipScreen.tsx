@@ -18,7 +18,7 @@ export function ClipScreen() {
   return (
     <Screen padded={false} style={styles.pantalla}>
       <View style={styles.encabezado}>
-        <Header onBack={volver} title={clip?.titulo ?? 'Clip'} subtitle={clip?.pelicula} marca={false} />
+        <Header onBack={volver} title={clip?.titulo ?? 'Clip'} subtitle={clip?.pelicula} />
       </View>
       {!clip || problema === 'no_disponible' ? (
         <EmptyState

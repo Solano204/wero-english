@@ -124,7 +124,7 @@ await prueba('la pantalla: inglés grande, español chico y tenue, y los cinco b
   for (const etiqueta of ["label=\"Oír\"", "label=\"Lento\"", "'Grabarme'", "'Original y tu voz'", "label=\"Siguiente\""]) {
     assert.ok(p.includes(etiqueta), `falta ${etiqueta}`);
   }
-  assert.match(p, /<Card elevated/, 'la frase va en tarjeta de vidrio');
+  assert.match(p, /<Card\b/, 'la frase va en tarjeta');
   const h = leer('src/features/shadowing/hooks/useShadowing.ts');
   assert.match(h, /audio\.play\(actual\.audioLento\)/, 'Lento usa el archivo lento, no la velocidad');
   assert.match(h, /playSequence\(\s*\[\s*\{ path: actual\.audio[\s\S]*?\{ path: toma/, 'compara el original y luego la toma');

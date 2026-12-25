@@ -148,9 +148,9 @@ export function PaginaFonema({
           <Text style={styles.ancla}>como en {fonema.palabra_ancla}</Text>
           <View style={styles.badge}>
             {fonema.existe_en_espanol ? (
-              <Badge label="También en español" tone="neutral" small />
+              <Badge label="También en español" tone="neutral" />
             ) : (
-              <Badge label="No existe en español" tone="accent" small />
+              <Badge label="No existe en español" tone="accent" />
             )}
           </View>
         </View>
@@ -188,7 +188,7 @@ export function PaginaFonema({
         <MapaBoca ipa={fonema.ipa} esActual={esActual} voz={vozSolo} />
       ) : MODO_CONSONANTE[fonema.tipo] ? (
         <View style={styles.badge}>
-          <Badge label={`Consonante · ${MODO_CONSONANTE[fonema.tipo]}`} tone="neutral" small />
+          <Badge label={`Consonante · ${MODO_CONSONANTE[fonema.tipo]}`} tone="neutral" />
         </View>
       ) : null}
 

@@ -1,13 +1,13 @@
 /**
- * Tokens de diseño derivados de la paleta (`paleta.ts`): luz, vidrio, espacios (rejilla de 4pt),
- * radios, sombras azuladas suaves, tipografía y medidas. Ningún componente define colores ni medidas propias.
+ * Tokens de diseño derivados de la paleta (`paleta.ts`): espacios (rejilla de 4), radios, tipografía (Figtree), sombra y
+ * medidas. Ningún componente define colores ni medidas propias. Origen: diseno/wero-diseno/tokens-y-componentes.py.
  */
 import { color } from './paleta';
 
-/** Acentos exactos del INDICE.md permitidos solo donde se indica (lenguaje fuerte y destructivas/tachados). */
+/** Ámbar de avisos y rojo de tachados y acciones destructivas. */
 export const acento = {
-  ambar: '#C9872A',
-  terracota: '#B5563F',
+  ambar: '#B45309',
+  terracota: '#B42318',
 } as const;
 
 /** rgba() de un hex de `color`, para derivar transparencias y bordes de la paleta activa. */
@@ -16,10 +16,7 @@ function conAlfa(hex: string, alfa: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
 }
 
-/**
- * Fondo de pantalla claro: #F8FAFF arriba hacia #EDF3FF abajo (dentro de la misma familia #F5F8FF).
- * Mantiene contraste sutil para que las tarjetas de vidrio escarchado destaquen.
- */
+/** El fondo de pantalla es plano: el degradado queda para quien dibuja sobre él. */
 export const FONDO: [string, string] = [color.bgAlto, color.bgFin];
 
 /** Desvanecido del borde derecho de una fila que scrollea sobre el fondo de `Screen`. */
@@ -31,26 +28,19 @@ export const sol = {
   end: { x: 0.9, y: 1 },
 } as const;
 
-/**
- * Borde de vidrio escarchado de 1px: blanco luminoso arriba-izquierda (INDICE.md)
- * con un matiz azulado sutil en la esquina opuesta.
- */
-export const filoLuz: [string, string, string] = [
-  'rgba(255, 255, 255, 0.96)',
-  'rgba(255, 255, 255, 0.72)',
-  conAlfa(color.primario, 0.14),
-];
+/** El canto de 1 px de una superficie: blanco, porque las tarjetas son planas. */
+export const filoLuz: [string, string, string] = [color.filo, color.filo, color.filo];
 
 /** Filo teñido de veredicto, para bandas de acierto/fallo. */
 export const filoOk: [string, string, string] = [
-  'rgba(255, 255, 255, 0.90)',
+  color.filo,
   conAlfa(color.correct, 0.14),
   conAlfa(color.correct, 0.30),
 ];
 export const filoWrong: [string, string, string] = [
-  'rgba(255, 255, 255, 0.90)',
-  conAlfa(acento.ambar, 0.14),
-  conAlfa(acento.ambar, 0.30),
+  color.filo,
+  conAlfa(color.wrong, 0.14),
+  conAlfa(color.wrong, 0.30),
 ];
 
 /**
@@ -73,13 +63,6 @@ export const pieza = {
 
 /** Resplandor del piso de Caída. */
 export const resplandorPiso: [string, string] = [conAlfa(color.primario, 0), conAlfa(color.primario, 0.28)];
-
-/** Halo azulado muy suave en la esquina superior izquierda de `Screen`. */
-export const resplandorSol: [string, string, string] = [
-  conAlfa(color.primario, 0.08),
-  conAlfa(color.primario, 0.02),
-  conAlfa(color.primario, 0),
-];
 
 /** Señal. Degradado dentro del mismo tono azul (COLOR-2). */
 export const senal: [string, string, string] = [color.senalInicio, color.senalMedio, color.senalFin];
@@ -125,8 +108,10 @@ export const seccion = {
 export const radius = {
   sm: 12,
   md: 16,
-  lg: 24,
-  xl: 32,
+  /** Tarjetas. */
+  lg: 20,
+  /** Hojas que suben desde abajo. */
+  xl: 28,
   pill: 999,
   /** Solo partículas (confeti, trozos de un acierto): de 8 a 12 dp, un `sm` las volvería bolitas. */
   mota: 2,
@@ -134,6 +119,7 @@ export const radius = {
 
 /** Área táctil mínima de un botón circular de icono: nunca menos de 48 dp. */
 export const iconoRedondo = {
+  xs: 48,
   sm: 48,
   md: 48,
   lg: 52,
@@ -141,46 +127,35 @@ export const iconoRedondo = {
 
 /** Tamaño del círculo visual dentro del área táctil. */
 export const iconoVisual = {
-  sm: 36,
+  xs: 36,
+  sm: 44,
   md: 44,
   lg: 52,
 } as const;
 
-/**
- * Sombras azuladas suaves para el tema claro (INDICE.md).
- */
+const SIN_SOMBRA = {
+  shadowColor: 'transparent',
+  shadowOpacity: 0,
+  shadowRadius: 0,
+  shadowOffset: { width: 0, height: 0 },
+  elevation: 0,
+} as const;
+
+/** Las tarjetas y los botones son planos. Solo lleva sombra lo que flota sobre el contenido: la barra y las hojas. */
 export const shadow = {
-  none: {
-    shadowColor: 'transparent',
-    shadowOpacity: 0,
-    shadowRadius: 0,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 0,
-  },
-  soft: {
-    shadowColor: color.shadow,
-    shadowOpacity: 0.07,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-  card: {
-    shadowColor: color.shadow,
-    shadowOpacity: 0.09,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
-  },
+  none: SIN_SOMBRA,
+  soft: SIN_SOMBRA,
+  card: SIN_SOMBRA,
   raised: {
     shadowColor: color.shadow,
-    shadowOpacity: 0.14,
-    shadowRadius: 26,
-    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: -2 },
     elevation: 8,
   },
 } as const;
 
-/** Intensidad del desenfoque (expo-blur) para tarjetas y barras de vidrio escarchado. */
+/** Intensidad del desenfoque (expo-blur, solo iOS). */
 export const blur = {
   suave: 24,
   medio: 36,
@@ -195,8 +170,14 @@ export const depth = {
 
 export const font = {
   size: {
+    /** Etiquetas de la barra de pestañas y de la gráfica. */
+    mini: 11,
     xs: 12,
     sm: 13,
+    /** Cuerpo de una tarjeta y botones compactos. */
+    nota: 14,
+    /** Título de fila y subtítulo de pantalla. */
+    fila: 15,
     md: 16,
     lg: 18,
     xl: 22,
@@ -207,16 +188,14 @@ export const font = {
     /** La cifra grande del final de un juego. */
     marcador: 68,
   },
-  /**
-   * Dos pesos visuales principales: bold/semibold para títulos (`display`, `heading`),
-   * regular para cuerpo (`body`), semibold para etiquetas/énfasis (`bodyStrong`) y
-   * Charis SIL para IPA.
-   */
+  /** Figtree: 800 para títulos, 700 para filas, chips y etiquetas, 400 para el cuerpo. Charis SIL solo para IPA. */
   family: {
-    display: 'BricolageGrotesque-Bold',
-    heading: 'BricolageGrotesque-SemiBold',
-    body: 'InstrumentSans-Regular',
-    bodyStrong: 'InstrumentSans-SemiBold',
+    display: 'Figtree-ExtraBold',
+    heading: 'Figtree-ExtraBold',
+    body: 'Figtree-Regular',
+    bodyStrong: 'Figtree-Bold',
+    /** Apoyos cortos: la unidad junto a una cifra. */
+    bodySemi: 'Figtree-SemiBold',
     ipa: 'CharisSIL',
   },
 } as const;
@@ -238,8 +217,13 @@ export const marcaGoogle = {
 export const layout = {
   tapMin: 48,
   cardMaxWidth: 520,
-  /** Margen lateral generoso sobre rejilla de 4pt (24 dp). */
-  screenPad: space.xl,
+  /** Margen lateral de toda pantalla. */
+  screenPad: space.lg,
+  boton: 52,
+  chip: 36,
+  etiqueta: 22,
+  /** Cuadro del ícono de una fila. */
+  ficha: 40,
   adBar: 56,
   filaModo: 56,
 } as const;

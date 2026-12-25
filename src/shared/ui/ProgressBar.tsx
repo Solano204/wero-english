@@ -54,8 +54,6 @@ export function ProgressBar({ value, total, tint = color.primario, height = 6 }:
 
 const styles = StyleSheet.create({
   track: {
-    // Sobre tinta el carril tiene que ser más oscuro que la superficie
-    // que lo contiene, no más claro: si no, la barra vacía parece llena.
     backgroundColor: color.trackFondo,
     overflow: 'hidden',
     width: '100%',

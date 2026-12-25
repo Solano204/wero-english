@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Icon, Presionable, type IconName } from '@/shared/ui';
+import { Icon, type IconName } from './Icon';
+import { Presionable } from './Presionable';
 import { color, font, layout, radius, space } from '@/theme';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 
@@ -24,22 +25,22 @@ interface Props {
 }
 
 /**
- * Los botones de audio de una frase como un grupo segmentado compacto (Escuchar · Lento, o Inglés · Lento · Español):
- * una píldora con segmentos del mismo alto de 48 dp, separados por una línea fina. El que suena se enciende con
- * `accentSoft`; uno sin archivo se ve apagado y no se toca. `alSonar` corre al tocar, y quien lo usa reproduce.
+ * Los botones de audio de una frase (Escuchar · Lento, o Inglés · Lento · Español): una píldora por audio, de 36 dp a la
+ * vista y 48 al tacto. La que suena se enciende con el tinte de marca; una sin archivo se ve apagada y no se toca.
+ * `alSonar` corre al tocar, y quien lo usa reproduce.
  */
 export function GrupoAudio({ controles, alSonar, alinear = 'inicio' }: Props) {
   return (
     <View style={[styles.grupo, alinear === 'centro' && styles.centro]}>
-      {controles.map((c, i) => (
-        <Control key={c.clave} control={c} primero={i === 0} alSonar={alSonar} />
+      {controles.map((c) => (
+        <Control key={c.clave} control={c} alSonar={alSonar} />
       ))}
     </View>
   );
 }
 
-/** Un segmento del grupo. Es componente aparte para suscribirse a su propio archivo: se enciende cuando termina de bajar. */
-function Control({ control: c, primero, alSonar }: { control: ControlAudio; primero: boolean; alSonar: Props['alSonar'] }) {
+/** Una píldora del grupo. Es componente aparte para suscribirse a su propio archivo: se enciende cuando termina de bajar. */
+function Control({ control: c, alSonar }: { control: ControlAudio; alSonar: Props['alSonar'] }) {
   const sinAudio = !useHayMedio(c.ruta);
   return (
     <Presionable
@@ -48,36 +49,33 @@ function Control({ control: c, primero, alSonar }: { control: ControlAudio; prim
       accessibilityRole="button"
       accessibilityLabel={c.descripcion}
       accessibilityState={{ disabled: sinAudio, selected: c.suena }}
-      style={[styles.control, c.suena && styles.controlSuena, sinAudio && styles.sinAudio]}
+      style={[styles.toque, sinAudio && styles.sinAudio]}
     >
-      {primero ? null : <View style={styles.division} />}
-      <Icon name={c.icono} size="sm" color={sinAudio ? color.textFaint : color.accent} />
-      <Text style={styles.etiqueta}>{c.etiqueta}</Text>
+      <View style={[styles.pildora, c.suena && styles.suena]}>
+        <Icon name={c.icono} size="sm" color={c.suena ? color.accentDeep : color.text} />
+        <Text style={[styles.etiqueta, c.suena && styles.etiquetaSuena]}>{c.etiqueta}</Text>
+      </View>
     </Presionable>
   );
 }
 
 const styles = StyleSheet.create({
-  grupo: {
-    flexDirection: 'row',
-    alignSelf: 'flex-start',
-    backgroundColor: color.cardVidrio,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    overflow: 'hidden',
-  },
-  centro: { alignSelf: 'center' },
-  control: {
-    minHeight: layout.tapMin,
+  grupo: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'flex-start', columnGap: space.sm },
+  centro: { alignSelf: 'center', justifyContent: 'center' },
+  toque: { minHeight: layout.tapMin, justifyContent: 'center' },
+  pildora: {
+    minHeight: layout.chip,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: space.xs,
     paddingHorizontal: space.md,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: color.border,
+    backgroundColor: color.cardVidrio,
   },
-  controlSuena: { backgroundColor: color.accentSoft },
+  suena: { backgroundColor: color.accentSoft, borderColor: color.accent },
   sinAudio: { opacity: 0.4 },
-  division: { position: 'absolute', left: 0, top: space.sm, bottom: space.sm, width: 1, backgroundColor: color.border },
-  etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.accent },
+  etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.text },
+  etiquetaSuena: { color: color.accentDeep },
 });

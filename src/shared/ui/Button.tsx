@@ -7,13 +7,13 @@ import {
   type GestureResponderEvent,
   type ViewStyle,
 } from 'react-native';
-import { acento, color, font, layout, radius, shadow, space } from '@/theme';
+import { acento, color, font, layout, radius, space } from '@/theme';
 import * as haptics from '@/services/haptics';
 import { Icon, type IconName } from './Icon';
 import { Presionable } from './Presionable';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
-type Size = 'md' | 'lg';
+type Variant = 'primary' | 'dark' | 'secondary' | 'ghost' | 'danger';
+type Size = 'sm' | 'md' | 'lg';
 
 interface BaseProps {
   /** Para cuando el efecto de tocar no es obvio por el label. */
@@ -24,7 +24,7 @@ interface BaseProps {
   disabled?: boolean;
   loading?: boolean;
   full?: boolean;
-  /** Va antes del texto, con gap 8 y centrado. 20 px en `md`, 24 en `lg`. */
+  /** Va antes del texto, con gap 8 y centrado. */
   icon?: IconName;
   /** Pone el ícono después del texto (las flechas de "seguir"). */
   iconAlFinal?: boolean;
@@ -82,7 +82,7 @@ export function Button({
 
   const blocked = disabled || loading;
   const glifo =
-    iconNode ?? (icon ? <Icon name={icon} size={size === 'lg' ? 'lg' : 'md'} color={textColor[variant]} /> : null);
+    iconNode ?? (icon ? <Icon name={icon} size={size === 'sm' ? 'sm' : 'md'} color={textColor[variant]} /> : null);
 
   return (
     <Presionable
@@ -118,7 +118,7 @@ export function Button({
               style={[
                 styles.label,
                 { color: textColor[variant] },
-                size === 'lg' && styles.labelLg,
+                size === 'sm' && styles.labelSm,
               ]}
               numberOfLines={1}
             >
@@ -135,38 +135,24 @@ export function Button({
 
 const textColor: Record<Variant, string> = {
   primary: color.onPrimario,
+  dark: color.onContraste,
   secondary: color.text,
   ghost: color.accent,
   danger: color.onPrimario,
 };
 
-/**
- * El borde inferior más oscuro es lo que hace que el botón se lea como
- * una pieza que se puede hundir. Al presionar, la escala baja y la
- * franja parece comprimirse: es el mismo efecto de un botón físico y
- * cuesta dos líneas.
- */
 const variants: Record<Variant, ViewStyle> = {
-  primary: {
-    backgroundColor: color.primario,
-    // Sin franja inferior ni halo de color: el azul sólido ya es lo más
-    // encendido de la pantalla y una sombra tintada compite con él (IA-3).
-    // La sombra negra `soft` solo lo despega del fondo.
-    ...shadow.soft,
-  },
-  secondary: {
-    backgroundColor: color.surface,
-    borderWidth: 1,
-    borderColor: color.border,
-    ...shadow.soft,
-  },
+  primary: { backgroundColor: color.primario },
+  dark: { backgroundColor: color.contraste },
+  secondary: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.border },
   ghost: { backgroundColor: 'transparent' },
-  danger: { backgroundColor: acento.terracota, ...shadow.soft },
+  danger: { backgroundColor: acento.terracota },
 };
 
 const sizes: Record<Size, ViewStyle> = {
-  md: { minHeight: layout.tapMin, paddingHorizontal: space.lg },
-  lg: { minHeight: 58, paddingHorizontal: space.xl },
+  sm: { minHeight: layout.tapMin, paddingHorizontal: space.lg },
+  md: { minHeight: layout.boton, paddingHorizontal: space.lg },
+  lg: { minHeight: layout.boton, paddingHorizontal: space.xl },
 };
 
 const styles = StyleSheet.create({
@@ -181,9 +167,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   label: {
     fontSize: font.size.md,
-    fontFamily: font.family.bodyStrong,
-    letterSpacing: 0.2,
+    fontFamily: font.family.heading,
   },
-  labelLg: { fontFamily: font.family.body, fontSize: font.size.lg },
+  labelSm: { fontSize: font.size.nota },
 });
 

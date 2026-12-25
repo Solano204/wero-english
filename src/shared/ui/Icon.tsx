@@ -58,6 +58,10 @@ import { WaveformIcon } from 'phosphor-react-native/src/icons/Waveform';
 import { ArrowDownIcon } from 'phosphor-react-native/src/icons/ArrowDown';
 import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
 import { GameControllerIcon } from 'phosphor-react-native/src/icons/GameController';
+import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
+import { HouseIcon } from 'phosphor-react-native/src/icons/House';
+import { NoteIcon } from 'phosphor-react-native/src/icons/Note';
+import { SquaresFourIcon } from 'phosphor-react-native/src/icons/SquaresFour';
 import { LinkIcon } from 'phosphor-react-native/src/icons/Link';
 import { ImageSquareIcon } from 'phosphor-react-native/src/icons/ImageSquare';
 import { color } from '@/theme';
@@ -139,6 +143,10 @@ const ICONOS = {
   cube: { Componente: CubeIcon },
   game: { Componente: GameControllerIcon },
   link: { Componente: LinkIcon },
+  search: { Componente: MagnifyingGlassIcon },
+  home: { Componente: HouseIcon },
+  note: { Componente: NoteIcon },
+  grid: { Componente: SquaresFourIcon },
   // El reloj de ronda de los juegos (Pares): el ícono dice que la barra es tiempo.
   clock: { Componente: ClockIcon },
   // La señal que se rompe de Errores que te delatan: lo que entienden no es lo que dijiste.

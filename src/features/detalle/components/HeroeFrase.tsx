@@ -34,10 +34,10 @@ export function HeroeFrase({ entry }: Props) {
   const hablaEs = vozEs.sonando && !vozEn.sonando;
 
   return (
-    <Card elevated style={styles.card}>
+    <Card style={styles.card}>
       {entry.vulgaridad > 0 ? (
         <View style={styles.topTag}>
-          <Badge label="Palabras fuertes" tone="warn" small />
+          <Badge label="Palabras fuertes" tone="warn" />
         </View>
       ) : null}
 

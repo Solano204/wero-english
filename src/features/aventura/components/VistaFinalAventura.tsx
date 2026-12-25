@@ -30,7 +30,7 @@ export function VistaFinalAventura({
 
   return (
     <View style={styles.cuerpo}>
-      <Card elevated style={styles.card}>
+      <Card style={styles.card}>
         <View style={styles.cabecera}>
           <View style={[styles.badge, badgeTono[cual]]}>
             <Icon

@@ -81,7 +81,7 @@ export function GrupoPlegable({ titulo, icono, total, abierto, onAlternar, child
         <View style={styles.identidad}>
           <Icon name={icono} size="md" color={color.textMuted} />
           <Text style={styles.titulo}>{titulo}</Text>
-          <Badge label={String(total)} small />
+          <Badge label={String(total)} />
         </View>
         <Animated.View style={chevron}>
           <Icon name="chevron-down" size="md" color={color.textMuted} />

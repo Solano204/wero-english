@@ -1,12 +1,12 @@
-import React, { memo } from 'react';
+import React from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { EmptyState, Header, Presionable, Screen } from '@/shared/ui';
+import { Chip, EmptyState, Header, Screen } from '@/shared/ui';
 import { TarjetaError } from '@/features/errores/components/TarjetaError';
 import { Marcador } from '@/shared/ui/fx/Marcador';
 import { CATEGORIAS_ERRORES, ORDENES_ERRORES } from '@/domain/errores';
-import { color, desvaneceDerecha, font, layout, radius, space } from '@/theme';
+import { color, desvaneceDerecha, font, layout, space } from '@/theme';
 import type { ErrorCard } from '@/types';
 import { useErrores } from '@/features/errores/hooks/useErrores';
 
@@ -15,32 +15,6 @@ const ANIMADAS = 8;
 
 /** Lo que ocupa el desvanecido del borde derecho de los chips, en dp. */
 const ANCHO_FADE = 32;
-
-interface ChipProps {
-  etiqueta: string;
-  /** Cuántos errores tiene; sin él (los chips de orden) no lleva cuenta. */
-  cuenta?: number;
-  activo: boolean;
-  onPress: () => void;
-}
-
-/** Un chip de 48 dp: el activo en `accentSoft` con borde `accent`. Dice su cuenta y si está elegido, no solo su color. */
-const Chip = memo(function Chip({ etiqueta, cuenta, activo, onPress }: ChipProps) {
-  return (
-    <Presionable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={cuenta === undefined ? etiqueta : `${etiqueta}, ${cuenta} errores`}
-      accessibilityState={{ selected: activo }}
-      style={[styles.chip, activo && styles.chipOn]}
-    >
-      <Text style={[styles.chipLetra, activo && styles.chipLetraOn]}>
-        {etiqueta}
-        {cuenta === undefined ? null : <Text style={[styles.chipCuenta, activo && styles.chipLetraOn]}>{` ${cuenta}`}</Text>}
-      </Text>
-    </Presionable>
-  );
-});
 
 /**
  * P-22, los errores que te delatan.
@@ -91,8 +65,8 @@ export function ErrorsScreen() {
           {CATEGORIAS_ERRORES.map((c) => (
             <Chip
               key={c.id}
-              etiqueta={c.label}
-              cuenta={cuentas[c.id]}
+              label={`${c.label} ${cuentas[c.id]}`}
+              accessibilityLabel={`${c.label}, ${cuentas[c.id]} errores`}
               activo={cat === c.id}
               onPress={() => elegirCategoria(c.id)}
             />
@@ -110,7 +84,7 @@ export function ErrorsScreen() {
       <View style={styles.ordenar}>
         <Text style={styles.ordenarRotulo}>Ordenar</Text>
         {ORDENES_ERRORES.map((o) => (
-          <Chip key={o.id} etiqueta={o.label} activo={orden === o.id} onPress={() => elegirOrden(o.id)} />
+          <Chip key={o.id} label={o.label} activo={orden === o.id} onPress={() => elegirOrden(o.id)} />
         ))}
       </View>
 
@@ -145,19 +119,6 @@ const styles = StyleSheet.create({
   conteoResto: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.textMuted },
   chips: { gap: space.xs, paddingHorizontal: layout.screenPad, paddingRight: layout.screenPad + ANCHO_FADE },
   fade: { position: 'absolute', top: 0, right: 0, bottom: 0, width: ANCHO_FADE },
-  chip: {
-    minHeight: layout.tapMin,
-    justifyContent: 'center',
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
-    backgroundColor: color.cardVidrio,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-  },
-  chipOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
-  chipLetra: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
-  chipCuenta: { fontFamily: font.family.bodyStrong, color: color.textFaint },
-  chipLetraOn: { color: color.accent, fontFamily: font.family.bodyStrong },
   ordenar: {
     flexDirection: 'row',
     alignItems: 'center',

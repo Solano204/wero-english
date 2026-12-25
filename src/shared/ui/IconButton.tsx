@@ -1,12 +1,12 @@
 import React from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import { color, iconoRedondo, iconoVisual, shadow } from '@/theme';
+import { color, iconoRedondo, iconoVisual } from '@/theme';
 import * as haptics from '@/services/haptics';
 import { Icon, type IconName } from './Icon';
 import { Presionable } from './Presionable';
 
 type Tamano = keyof typeof iconoRedondo;
-type Tono = 'claro' | 'acento' | 'contraste';
+type Tono = 'claro' | 'suave' | 'tenue' | 'acento' | 'contraste';
 
 interface Props {
   icono: IconName;
@@ -70,20 +70,25 @@ export function IconButton({
           tonos[tono],
         ]}
       >
-        <Icon name={icono} size="lg" color={colores[tono]} />
+        <Icon name={icono} size={tamano === 'xs' ? 'sm' : 'md'} color={colores[tono]} />
       </View>
     </Presionable>
   );
 }
 
+/** `suave` es el de escuchar (tinte de marca); `tenue`, el de guardar en notas dentro de una tarjeta. */
 const tonos: Record<Tono, ViewStyle> = {
-  claro: { backgroundColor: color.surface, ...shadow.soft },
-  acento: { backgroundColor: color.primario, ...shadow.soft },
-  contraste: { backgroundColor: color.contraste, ...shadow.soft },
+  claro: { backgroundColor: color.surface },
+  suave: { backgroundColor: color.accentSoft },
+  tenue: { backgroundColor: color.bg },
+  acento: { backgroundColor: color.primario },
+  contraste: { backgroundColor: color.contraste },
 };
 
 const colores: Record<Tono, string> = {
   claro: color.text,
+  suave: color.accentDeep,
+  tenue: color.textMuted,
   acento: color.onPrimario,
   contraste: color.onContraste,
 };

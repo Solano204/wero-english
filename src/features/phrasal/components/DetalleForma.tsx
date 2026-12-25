@@ -131,9 +131,9 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
         <View style={styles.fraseFila}>
           <FraseKaraoke palabras={frase.palabras} voz={frase.voz} tamano="lg" alinear="inicio" />
           {mostrada.vulgaridad === 2 ? (
-            <Badge label="Fuerte" tone="strong" small />
+            <Badge label="Fuerte" tone="strong" />
           ) : mostrada.vulgaridad === 1 ? (
-            <Badge label="Cuidado" tone="warn" small />
+            <Badge label="Cuidado" tone="warn" />
           ) : null}
         </View>
         <GrupoAudio controles={controlesFrase} alSonar={sonar} />

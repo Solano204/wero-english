@@ -31,6 +31,7 @@
     "check:mazo": "node scripts/check-mazo.mjs",
     "check:errores": "node scripts/check-errores.mjs",
     "check:atoradas": "node scripts/check-atoradas.mjs",
+    "check:componentes": "node scripts/check-componentes.mjs",
     "check:color": "node scripts/check-color.mjs",
     "check:practicar": "node scripts/check-practicar.mjs",
     "check:marcas": "node scripts/check-marcas.mjs",

@@ -37,7 +37,7 @@ export function BloqueShadowing({
   const hayAudio = useHayMedio(audio);
 
   return (
-    <Card elevated style={styles.card}>
+    <Card style={styles.card}>
       <Text style={styles.etiqueta}>{oyendo ? 'Tu turno · Escucha primero' : 'Tu turno · Repite en voz alta'}</Text>
       <Text style={styles.frase}>{opcionTexto}</Text>
       {audio && hayAudio ? <AudioButton path={audio} size="sm" label="Escuchar la frase" /> : null}

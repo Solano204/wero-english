@@ -49,11 +49,11 @@ const styles = StyleSheet.create({
   wrapBloque: { marginTop: 0, marginBottom: 0 },
   wrapEtiqueta: { marginTop: space.md, marginBottom: space.xs },
   etiqueta: {
-    fontSize: font.size.xs,
+    fontSize: font.size.sm,
     fontFamily: font.family.bodyStrong,
-    color: color.textFaint,
+    color: color.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 0.6,
   },
   title: {
     fontSize: font.size.lg,

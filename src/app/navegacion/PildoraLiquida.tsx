@@ -4,8 +4,8 @@ import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring } fro
 import { color, motionEscalon, motionSpring } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
-const ANCHO = 54;
-const ALTO = 28;
+const ANCHO = 52;
+const ALTO = 30;
 const RADIO = ALTO / 2;
 
 interface Props {

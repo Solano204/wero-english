@@ -3,10 +3,9 @@ import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewProps, typ
 import Animated, { useAnimatedScrollHandler, type AnimatedRef, type SharedValue } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Vidrio } from '@/shared/ui/Vidrio';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
-import { FONDO, aparecer, color, desaparecer, layout, radius, resplandorSol, space } from '@/theme';
+import { aparecer, color, desaparecer, layout, space } from '@/theme';
 import { conFinalAsync } from '@/shared/utils/conFinal';
 
 interface Props {
@@ -154,33 +153,6 @@ export function Screen({
       edges={edges}
       onLayout={flotante !== undefined ? (e) => setAltoRaiz(e.nativeEvent.layout.height) : undefined}
     >
-      {/*
-       * El degradado del fondo es deliberadamente sutil: no está para
-       * verse, está para que las tarjetas blancas floten. Sobre un
-       * fondo plano del mismo tono, una tarjeta blanca necesita borde o
-       * sombra dura para leerse, y las dos cosas se ven pesadas.
-       */}
-      <LinearGradient
-        // FONDO es una constante del tema: no se recrea en cada render,
-        // así que el degradado no se vuelve a compilar al navegar.
-        colors={FONDO}
-        start={{ x: 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-      {/*
-       * El sol del sistema, hecho visible. Un resplandor azul arriba a
-       * la izquierda que da profundidad al fondo y justifica que todos
-       * los filos de las tarjetas brillen hacia ese lado.
-       */}
-      <LinearGradient
-        colors={resplandorSol}
-        start={{ x: 0.1, y: 0 }}
-        end={{ x: 0.85, y: 1 }}
-        style={styles.resplandor}
-        pointerEvents="none"
-      />
       {fondo}
       {scroll ? (
         scrollY ? (
@@ -259,14 +231,6 @@ export function Screen({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: color.bg, overflow: 'hidden' },
-  resplandor: {
-    position: 'absolute',
-    top: -80,
-    left: -90,
-    width: 360,
-    height: 360,
-    borderRadius: radius.pill,
-  },
   flex: { flex: 1 },
   encabezado: { position: 'absolute', top: 0, left: 0, right: 0 },
   flotante: { position: 'absolute', left: 0, right: 0, alignItems: 'center', paddingBottom: space.sm },
@@ -275,7 +239,7 @@ const styles = StyleSheet.create({
     paddingTop: space.md,
     paddingBottom: space.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.bordeVidrio,
+    borderTopColor: color.border,
     overflow: 'hidden',
   },
 });

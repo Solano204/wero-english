@@ -52,7 +52,7 @@ export function MetaModo({ meta, avance }: { meta: Meta; avance?: Avance }) {
   switch (meta.tipo) {
     case 'nivel':
       return (
-        <Badge label={`Nivel ${meta.nivel}`} small>
+        <Badge label={`Nivel ${meta.nivel}`}>
           {meta.estrellas > 0 ? (
             <>
               <Icon name="star-filled" size="sm" color={color.star} />
@@ -64,15 +64,15 @@ export function MetaModo({ meta, avance }: { meta: Meta; avance?: Avance }) {
     case 'nuevo':
       return (
         <PulsoNuevo avance={avance}>
-          <Badge label="nuevo" tone="accent" small />
+          <Badge label="nuevo" tone="accent" />
         </PulsoNuevo>
       );
     case 'atoradas':
-      return <Badge label={conteo(meta.n, 'frase')} punto={color.wrong} small />;
+      return <Badge label={conteo(meta.n, 'frase')} punto={color.wrong} />;
     case 'guardadas':
-      return <Badge label={conteo(meta.n, 'guardada')} icono="star-filled" iconoColor={color.star} small />;
+      return <Badge label={conteo(meta.n, 'guardada')} icono="star-filled" iconoColor={color.star} />;
     case 'texto':
-      return <Badge label={meta.texto} small />;
+      return <Badge label={meta.texto} />;
   }
 }
 

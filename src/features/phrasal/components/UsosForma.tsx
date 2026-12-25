@@ -113,7 +113,7 @@ function Ejemplo({ rotulo, ejemplo }: { rotulo: string; ejemplo: PhrasalEjemplo 
     <View style={styles.ejemplo}>
       <View style={styles.rotuloFila}>
         <Text style={styles.rotulo}>{rotulo}</Text>
-        {ejemplo.poco_comun ? <Badge label="Poco común" tone="neutral" small /> : null}
+        {ejemplo.poco_comun ? <Badge label="Poco común" tone="neutral" /> : null}
       </View>
       <Text style={styles.en}>{ejemplo.en}</Text>
       <Text style={styles.es}>{ejemplo.es}</Text>

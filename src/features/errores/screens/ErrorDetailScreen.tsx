@@ -41,7 +41,7 @@ export function ErrorDetailScreen() {
       <View style={styles.tags}>
         {/* Las barras se encienden cuando termina la secuencia de arriba. */}
         <MedidorGravedad gravedad={err.gravedad} disposicion="fila" animado retraso={motionMalentendido.tope} />
-        {err.compartible ? <Badge label="Para contar" tone="accent" small /> : null}
+        {err.compartible ? <Badge label="Para contar" tone="accent" /> : null}
       </View>
 
       {err.compartible ? (

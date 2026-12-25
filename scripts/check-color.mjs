@@ -21,9 +21,9 @@ const MAX_DIF_TONO = 8;
 const esColor = (l) => COLOR.test(l) || COLOR_SKSL.test(l);
 
 /**
- * COLOR-3: `riskStrong` (el único rojo) y el tono `strong` del Badge son solo para lenguaje explícito y, desde el 24 dic
+ * COLOR-3: `riskStrong` y el tono `strong` del Badge son solo para lenguaje explícito y, desde el 24 dic
  * 2026, para los errores de la conversación de voz con Wero. Cualquier otro fallo, error o gravedad va en `wrong`
- * (ámbar, nunca rojo). Solo estos archivos pueden usarlos.
+ * (desde el diseño del 25 dic 2026, el mismo rojo que `riskStrong`). El nombre dice para qué es: solo estos archivos pueden usarlos.
  */
 const EXPLICITO = new Set([
   // Define el tono `strong` y RiskBadge («Solo con amigos»).
@@ -116,7 +116,7 @@ const FONDOS = ['bg', 'bgFin', 'bgAlto', 'surface', 'surfaceAlt', 'surfaceHigh',
  * COLOR-4: la identidad es negro, blanco y azul (Cobalto nocturno).
  *  - Ningún color de la paleta (fuera de los semánticos y de Dulces) con saturación es de otro tono que el azul:
  *    ni morado, ni magenta, ni cian.
- *  - Sin #000 ni #FFF en los fondos grandes.
+ *  - Sin #000 ni #FFF en los fondos grandes, salvo `surface`: las tarjetas del diseño del 25 dic 2026 son blancas.
  *  - Los pares que sostienen la pantalla pasan AA: texto 4.5:1; el bloque del botón contra el fondo 3:1.
  */
 function revisaPaleta() {
@@ -127,7 +127,7 @@ function revisaPaleta() {
     const t = tono(v);
     if (t < TONO_AZUL[0] || t > TONO_AZUL[1]) errores.push(`COLOR-4: ${k} ${v} tiene tono ${t.toFixed(0)}° (la identidad es azul: ${TONO_AZUL[0]}–${TONO_AZUL[1]}°)`);
   }
-  for (const f of FONDOS) if (hex[f] === '#000000' || hex[f] === '#FFFFFF') errores.push(`COLOR-4: ${f} es ${hex[f]} (negro o blanco puro en un fondo grande)`);
+  for (const f of FONDOS) if (hex[f] === '#000000' || (hex[f] === '#FFFFFF' && f !== 'surface')) errores.push(`COLOR-4: ${f} es ${hex[f]} (negro o blanco puro en un fondo grande)`);
   const superficies = ['bg', 'bgAlto', 'surface', 'surfaceAlt', 'surfaceHigh'];
   const pares = [
     ...['text', 'textMuted', 'textFaint', 'accent', 'correct', 'wrong', 'star', 'riskStrong'].flatMap((t) => superficies.map((s) => [t, s, 4.5])),

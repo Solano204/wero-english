@@ -1,10 +1,9 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import { Desenfoque, FONDO_VIDRIO } from './Vidrio';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
-import { blur, color, filoLuz, gradiente, radius, shadow, sol, space } from '@/theme';
+import { color, gradiente, radius, space } from '@/theme';
 import { Presionable } from './Presionable';
 
 interface Props {
@@ -13,10 +12,9 @@ interface Props {
   /** Toque largo, para acciones secundarias (p. ej. oír algo sin abrir la tarjeta). */
   onLongPress?: () => void;
   style?: ViewStyle;
-  elevated?: boolean;
   /**
    * Id de degradado para las tarjetas que hacen de portada: una
-   * categoría, un juego, un mundo. Sin esto la tarjeta es vidrio liso.
+   * categoría, un juego, un mundo. Sin esto la tarjeta es blanca lisa.
    */
   portada?: keyof typeof gradiente | string;
   /**
@@ -42,82 +40,28 @@ interface Props {
   compacta?: boolean;
   /** El cuerpo y su contenido llenan el alto que se le dé con `style.height`: una carta de mazo mide siempre lo mismo. */
   llena?: boolean;
-  /**
-   * Una fila de lista: sin sombra. La sombra es negra sobre un fondo casi negro (`bgAlto` a `bgFin`), así que no se
-   * ve, y en Android cada `elevation` es una capa más que el scroll paga por fila.
-   */
-  enLista?: boolean;
 }
 
-/**
- * Superficie de vidrio.
- *
- * La profundidad la da el FILO DE LUZ, no el desenfoque: una envoltura
- * de 1px pintada como degradado, que brilla arriba a la izquierda (donde
- * está el sol) y se apaga abajo a la derecha. Sobre tinta, una tarjeta
- * con filo se lee como una capa de vidrio; una con borde parejo se lee
- * como un rectángulo dibujado.
- *
- * Cuesta dos vistas y ninguna GPU, así que va en TODAS las tarjetas. El
- * BlurView queda para las barras flotantes, que es donde hay algo
- * moviéndose por detrás que valga la pena desenfocar.
- *
- * El acento ya NO se pinta como franja izquierda. Esa franja partía
- * cada tarjeta en dos y con veinte en pantalla la lista parecía un
- * código de barras.
- */
+/** La tarjeta de la app: blanca, plana y de esquinas redondas. Sin borde ni sombra: la separa el fondo de la pantalla. */
 export function Card({
   children,
   onPress,
   onLongPress,
   style,
-  elevated,
   portada,
   imagen,
   altoPortada,
   accessibilityLabel,
   compacta = false,
   llena = false,
-  enLista = false,
 }: Props) {
   const [imagenFallo, setImagenFallo] = React.useState(false);
 
-  /*
-   * Reparto del `style` entre la envoltura y el cuerpo.
-   *
-   * La envoltura pinta el filo de luz y lleva la sombra, asi que solo le
-   * corresponde lo que situa la tarjeta en la pagina. Todo lo que ordena
-   * el contenido (padding, gap, alineacion) tiene que ir en el cuerpo: si
-   * se queda fuera, el padding se vuelve un marco visible y se ve una
-   * tarjeta dentro de otra.
-   */
-  const plano = (Array.isArray(style) ? Object.assign({}, ...style) : style ?? {}) as Record<string, unknown>;
-  const FUERA = [
-    'margin', 'marginTop', 'marginBottom', 'marginLeft', 'marginRight',
-    'marginHorizontal', 'marginVertical', 'width', 'minWidth', 'maxWidth',
-    'height', 'minHeight', 'maxHeight', 'alignSelf', 'flex', 'flexGrow',
-    'flexShrink', 'position', 'top', 'bottom', 'left', 'right', 'zIndex',
-  ] as const;
-  const estiloFuera: Record<string, unknown> = {};
-  const estiloDentro: Record<string, unknown> = { ...plano };
-  for (const k of FUERA) {
-    if (plano[k] !== undefined) {
-      estiloFuera[k] = plano[k];
-      delete estiloDentro[k];
-    }
-  }
   const fuente = imagen && !imagenFallo ? imageSource(imagen) : null;
-  const marco: ViewStyle[] = [
-    styles.card,
-    llena && styles.llena,
-    // El acento ya no pinta borde. Queda como línea fina abajo, que
-    // marca la categoría sin encerrar la tarjeta.
-  ].filter(Boolean) as ViewStyle[];
-
   const colores = portada ? gradiente[portada] ?? gradiente.neutro : null;
 
-  const cuerpo = (
-    <View style={marco}>
+  const body = (
+    <View style={[styles.card, compacta && styles.compacta, llena && styles.llena, style]}>
       {fuente ? (
         <Image
           source={fuente}
@@ -134,32 +78,13 @@ export function Card({
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
-      ) : (
-        <Desenfoque intensidad={blur.suave} />
-      )}
+      ) : null}
       {colores || fuente ? <View style={styles.velo} /> : null}
 
       {altoPortada ? <View style={{ height: altoPortada }} /> : null}
 
-      <View style={[compacta ? styles.contenidoCompacto : styles.contenido, llena && styles.llena, estiloDentro as ViewStyle]}>{children}</View>
+      {children}
     </View>
-  );
-
-  // Envoltura de 1px con el borde degradado. Es lo que convierte la
-  // tarjeta en una lámina con canto, en vez de un bloque plano.
-  const body = (
-    <LinearGradient
-      colors={filoLuz}
-      start={sol.start}
-      end={sol.end}
-      style={[
-        styles.filo,
-        enLista ? null : elevated ? styles.elevated : styles.apoyada,
-        estiloFuera as ViewStyle,
-      ].filter(Boolean) as ViewStyle[]}
-    >
-      {cuerpo}
-    </LinearGradient>
   );
 
   if (!onPress && !onLongPress) return body;
@@ -177,40 +102,14 @@ export function Card({
 }
 
 const styles = StyleSheet.create({
-  /** Envoltura de 1px: aquí vive el filo de luz y la sombra. */
-  filo: {
-    borderRadius: radius.lg,
-    padding: space.filo,
-  },
-  apoyada: shadow.card,
-  elevated: shadow.raised,
   card: {
-    // Un punto menos de radio que el filo, para que el canto quede
-    // parejo por dentro y por fuera.
-    borderRadius: radius.lg - 1,
-    backgroundColor: FONDO_VIDRIO,
+    borderRadius: radius.lg,
+    backgroundColor: color.cardVidrio,
     overflow: 'hidden',
+    padding: space.lg,
+    gap: space.md,
   },
-  /**
-   * Sobre tinta el velo oscurece: el texto es hueso claro, así que lo
-   * que hay que hacer es hundir la portada, no aclararla.
-   */
-  velo: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: color.veloPortada,
-  },
-  /*
-   * `gap` por defecto dentro de toda tarjeta.
-   *
-   * Sin él, título, cuerpo y etiqueta quedaban pegados y la tarjeta se
-   * leía como un párrafo en vez de como tres cosas distintas. Es el
-   * mismo problema repetido en todas las secciones, así que se arregla
-   * aquí una vez y no pantalla por pantalla.
-   *
-   * Una pantalla que necesite otro aire lo pasa en `style` y gana, porque
-   * el estilo propio se aplica después.
-   */
+  compacta: { padding: space.md, gap: space.sm },
   llena: { flex: 1 },
-  contenido: { padding: space.lg, gap: space.md },
-  contenidoCompacto: { padding: space.md, gap: space.sm },
+  velo: { ...StyleSheet.absoluteFill, backgroundColor: color.veloPortada },
 });

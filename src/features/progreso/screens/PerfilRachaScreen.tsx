@@ -58,7 +58,7 @@ const CuerpoPerfil = memo(function CuerpoPerfil({
 
   return (
     <View style={styles.bloques}>
-      <Card elevated style={styles.rachaCard}>
+      <Card style={styles.rachaCard}>
         <AnilloMeta
           valor={Math.min(7, racha)}
           total={7}
