@@ -5,7 +5,8 @@ import { IconButton } from './IconButton';
 
 interface Props {
   title?: string;
-  subtitle?: string;
+  /** Un texto, o un nodo que ya trae su estilo (`ConteoEncabezado`). */
+  subtitle?: React.ReactNode;
   onBack?: () => void;
   onClose?: () => void;
   right?: React.ReactNode;
@@ -31,11 +32,13 @@ export function Header({ title, subtitle, onBack, onClose, right }: Props) {
             {title}
           </Text>
         ) : null}
-        {subtitle ? (
+        {typeof subtitle === 'string' ? (
           <Text style={styles.subtitle} numberOfLines={1}>
             {subtitle}
           </Text>
-        ) : null}
+        ) : (
+          subtitle
+        )}
       </View>
 
       <View style={[styles.side, styles.sideRight]}>

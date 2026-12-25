@@ -90,6 +90,15 @@ export function anuncioDeError(e: Malentendido): string {
   return `Lo que dices: ${conPunto(e.lo_que_dices)} Lo que entienden: ${conPunto(e.lo_que_entienden)} Lo correcto: ${conPunto(e.lo_correcto)}`;
 }
 
+/** Varios errores no se entienden como otra frase: su texto ya describe qué pasa («Frase rota…», «Se entiende, pero…»). */
+const ES_DESCRIPCION = /^(Frase (rota|incomp)|Se entiende|Suena a|Casi bien)/;
+
+/** Lo que entienden, para la tarjeta de la lista: «Suena a: “Estoy estreñido”», o la descripción tal cual. */
+export function comoSuena(loQueEntienden: string): string {
+  const texto = loQueEntienden.trim();
+  return ES_DESCRIPCION.test(texto) ? texto : `Suena a: “${texto}”`;
+}
+
 /** El texto del menú de compartir: la frase incorrecta, lo que entienden, la correcta y una línea de la app. */
 export function textoParaCompartir(e: Malentendido): string {
   return (

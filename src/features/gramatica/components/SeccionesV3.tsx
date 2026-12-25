@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Card, Icon } from '@/shared/ui';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
 import { conDatos } from '@/domain/gramatica';
-import { color, font, space } from '@/theme';
+import { color, font, space, tono } from '@/theme';
 import type { GramaticaEjemplo, GramaticaForma, GramaticaTema, TipoForma } from '@/types';
 
 const NOMBRE_FORMA: Record<TipoForma, string> = {
@@ -50,9 +50,9 @@ export function ListaUsos({ usos }: { usos: Lista<'usos'> }) {
   return (
     <Card>
       {usos.map((u, i) => (
-        <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
-          <Text style={styles.etiqueta}>{u.nombre}</Text>
+        <View key={i} style={i > 0 && styles.conLinea}>
           <ConAudio audio={u.audio}>
+            <Text style={styles.uso}>{u.nombre}</Text>
             <TextoNegrita texto={u.ejemplo} estilo={styles.ingles} />
           </ConAudio>
         </View>
@@ -144,7 +144,7 @@ export function ListaErrores({ errores }: { errores: Lista<'errores'> }) {
   return (
     <View style={styles.pila}>
       {errores.map((e, i) => (
-        <Card key={i}>
+        <Card key={i} style={styles.tarjetaError}>
           <View style={styles.conIcono}>
             <Icon name="close" size="sm" color={color.wrong} />
             <Text style={[styles.ingles, styles.mal, styles.flexible]}>{e.mal}</Text>
@@ -154,7 +154,7 @@ export function ListaErrores({ errores }: { errores: Lista<'errores'> }) {
             <Text style={[styles.ingles, styles.flexible]}>{e.bien}</Text>
             <AudioButton path={e.audio_bien ?? null} size="sm" descripcion="Escuchar lo correcto" />
           </View>
-          <TextoNegrita texto={e.por_que} estilo={styles.espanol} />
+          <TextoNegrita texto={e.por_que} estilo={styles.porQue} />
         </Card>
       ))}
     </View>
@@ -192,10 +192,13 @@ const cuerpo = { fontFamily: font.family.body, fontSize: font.size.md, lineHeigh
 const styles = StyleSheet.create({
   renglon: { gap: space.xs },
   separado: { marginTop: space.md },
+  conLinea: { borderTopWidth: 1, borderTopColor: color.surfaceAlt, paddingTop: space.md },
+  uso: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.accent },
+  tarjetaError: { backgroundColor: tono.error.fondo, gap: space.xs },
   pila: { gap: space.md },
   etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
-  subtitulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.accent, marginBottom: space.xs },
-  formula: { ...cuerpo, color: color.text },
+  subtitulo: { fontFamily: font.family.heading, fontSize: font.size.fila, color: color.accent },
+  formula: { ...cuerpo, color: color.textMuted },
   tabla: { marginTop: space.md },
   fila: { flexDirection: 'row', gap: space.md },
   sujeto: { ...cuerpo, color: color.textMuted, width: 88 },
@@ -207,8 +210,9 @@ const styles = StyleSheet.create({
   nota: { ...cuerpo, color: color.textMuted, marginTop: space.md },
   si: { color: color.correct },
   no: { color: color.wrong },
+  porQue: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45, color: color.wrongDeep },
   mal: { color: color.wrong, textDecorationLine: 'line-through' },
-  conIcono: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xs },
+  conIcono: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   vinetaFila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   vineta: { ...cuerpo, color: color.accent },
   flexible: { flex: 1 },

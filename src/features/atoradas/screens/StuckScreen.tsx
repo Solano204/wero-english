@@ -4,7 +4,7 @@ import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { HuesoTarjeta, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Desatorar } from '@/features/atoradas/components/Desatorar';
 import { TarjetaAtorada } from '@/features/atoradas/components/TarjetaAtorada';
-import { color, font, space } from '@/theme';
+import { color, font, layout, space } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { Atorada, useAtoradas } from '@/features/atoradas/hooks/useAtoradas';
 
@@ -82,7 +82,7 @@ export function StuckScreen() {
         renderItem={renderItem}
         ListHeaderComponent={
           <View>
-            <Text style={styles.intro}>Sin cronómetro ni calificación. Léelas, escúchalas y ya.</Text>
+            <Text style={styles.intro}>Las frases que más te han costado. Sin cronómetro ni calificación. Léelas, escúchalas y ya.</Text>
             {mostrando.map((d) => (
               <Desatorar key={d.entry.id} entry={d.entry} fallos={d.fallos} retraso={d.retraso} onTerminar={() => retirar(d.entry.id)} />
             ))}
@@ -107,15 +107,15 @@ function Separador() {
 }
 
 const styles = StyleSheet.create({
-  head: { paddingHorizontal: space.lg, paddingTop: space.sm },
-  list: { padding: space.lg, paddingBottom: space.xxxl },
+  head: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
+  list: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl },
   sep: { height: space.md },
   vacio: { paddingVertical: space.xxl },
   intro: {
     fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
+    fontSize: font.size.nota,
+    lineHeight: font.size.nota * 1.45,
     color: color.textMuted,
-    marginBottom: space.lg,
+    marginBottom: space.md,
   },
 });

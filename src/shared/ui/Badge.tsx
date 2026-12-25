@@ -10,7 +10,7 @@ type Tone = 'neutral' | 'warn' | 'strong' | 'accent' | 'good' | 'dark';
 interface Props {
   label: string;
   tone?: Tone;
-  /** Un punto de color antes del texto (p. ej. el ámbar de "se me atoran"). */
+  /** Un punto de color antes del texto (p. ej. el de "se me atoran"). */
   punto?: string;
   /** Un ícono antes del texto. */
   icono?: IconName;

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { anuncioGravedad, etiquetaGravedad } from '@/domain/errores';
-import { color, escalon, font, motionDuration, motionEasing, space } from '@/theme';
+import { color, escalon, font, layout, motionDuration, motionEasing, radius, space, tono, type Tono } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const BARRAS = [1, 2, 3] as const;
@@ -42,10 +42,12 @@ function Barra({ numero, encendida, animada, retraso }: BarraProps) {
   );
 }
 
+const TONO_GRAVEDAD: Record<1 | 2 | 3, Tono> = { 1: 'gris', 2: 'aviso', 3: 'error' };
+
 interface Props {
   gravedad: 1 | 2 | 3;
-  /** `columna`: las barras y debajo la etiqueta (la lista). `fila`: la etiqueta al lado (el detalle). */
-  disposicion?: 'columna' | 'fila';
+  /** `etiqueta`: solo el texto, en una píldora (la lista). `fila`: las barras y el texto al lado (el detalle). */
+  disposicion?: 'etiqueta' | 'fila';
   /** Las barras se encienden una tras otra al montarse (una sola vez). */
   animado?: boolean;
   /** Espera antes de encenderse (ms), para acompañar una secuencia. */
@@ -53,24 +55,28 @@ interface Props {
 }
 
 /**
- * La gravedad de un error: tres barras que suben, de 1 a 3 encendidas en `wrong` (ámbar, nunca rojo), y su etiqueta en
- * texto («Suena raro», «Te delata», «Cambia el significado»). Nada se comunica solo con las barras: el lector de pantalla
- * oye «Gravedad: Te delata, 2 de 3». Con «reducir movimiento» las barras ya están encendidas.
+ * La gravedad de un error («Suena raro», «Te delata», «Cambia el significado»). En la lista es una píldora de color; en el
+ * detalle, tres barras que suben, de 1 a 3 encendidas en `wrong`, con su texto al lado. Nada se comunica solo con las
+ * barras ni con el color: el lector de pantalla oye «Gravedad: Te delata, 2 de 3». Con «reducir movimiento» las barras ya están encendidas.
  */
-export function MedidorGravedad({ gravedad, disposicion = 'columna', animado = false, retraso = 0 }: Props) {
+export function MedidorGravedad({ gravedad, disposicion = 'etiqueta', animado = false, retraso = 0 }: Props) {
+  if (disposicion === 'etiqueta') {
+    const { fondo, texto } = tono[TONO_GRAVEDAD[gravedad]];
+    return (
+      <View style={[styles.pildora, { backgroundColor: fondo }]} accessible accessibilityLabel={anuncioGravedad(gravedad)}>
+        <Text style={[styles.etiqueta, { color: texto }]}>{etiquetaGravedad(gravedad)}</Text>
+      </View>
+    );
+  }
   return (
-    <View
-      style={disposicion === 'columna' ? styles.columna : styles.fila}
-      accessible
-      accessibilityLabel={anuncioGravedad(gravedad)}
-    >
+    <View style={styles.fila} accessible accessibilityLabel={anuncioGravedad(gravedad)}>
       <View style={styles.barras} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {BARRAS.map((n) => (
           <Barra key={n} numero={n} encendida={n <= gravedad} animada={animado} retraso={retraso} />
         ))}
       </View>
       <Text
-        style={[styles.etiqueta, disposicion === 'columna' && styles.etiquetaColumna]}
+        style={styles.etiqueta}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
@@ -81,11 +87,10 @@ export function MedidorGravedad({ gravedad, disposicion = 'columna', animado = f
 }
 
 const styles = StyleSheet.create({
-  columna: { alignItems: 'flex-end', gap: space.xs, width: 88 },
+  pildora: { minHeight: layout.etiqueta, justifyContent: 'center', paddingHorizontal: space.sm, borderRadius: radius.pill },
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   barras: { flexDirection: 'row', alignItems: 'flex-end', gap: space.xs },
   barra: { width: ANCHO_BARRA, borderRadius: RADIO_BARRA, backgroundColor: color.borderStrong, overflow: 'hidden' },
   encendida: { backgroundColor: color.wrong },
   etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
-  etiquetaColumna: { textAlign: 'right' },
 });

@@ -1,7 +1,6 @@
 export {
   acento,
   FONDO,
-  desvaneceDerecha,
   sol,
   filoLuz,
   filoOk,

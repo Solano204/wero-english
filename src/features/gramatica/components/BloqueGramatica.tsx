@@ -7,8 +7,8 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { Badge, Icon, Presionable } from '@/shared/ui';
-import { color, font, layout, motionDuration, motionEasing, radius, shadow, space, text } from '@/theme';
+import { Icon, Presionable } from '@/shared/ui';
+import { color, font, layout, motionDuration, motionEasing, radius, space, text } from '@/theme';
 import { conteo } from '@/domain/texto';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
@@ -23,20 +23,22 @@ interface Props {
   nombre: string;
   resumen: string;
   total: number;
+  /** Cuántos de sus temas ya abrió; `null` mientras se leen. */
+  vistos: number | null;
   abierto: boolean;
   onAlternar: () => void;
   children: (avance: Avance) => ReactNode;
 }
 
 /**
- * Un bloque de Gramática como tarjeta, igual que los grupos de Practicar: nombre, una línea de qué reúne, la cuenta
- * en `Badge` y el chevron, que gira 180° en `base`. Los temas viven dentro, como renglones con separador. Al abrir
+ * Un bloque de Gramática como tarjeta, igual que los grupos de Practicar: nombre, una línea de qué reúne, cuántos
+ * temas lleva vistos y el chevron, que gira 180° en `base`. Los temas viven dentro, como renglones con separador. Al abrir
  * anima alto y opacidad (`lento`, ease-out) y los renglones entran escalonados; al cerrar, al revés y con ease-in.
  * Con "reducir movimiento" el cambio es inmediato. Los renglones se montan la primera vez que se abre (ochenta temas
  * a la vez pesan en un teléfono modesto) y el contenido se mide una vez con onLayout: va en absoluto para medirse
  * aun con alto 0.
  */
-export function BloqueGramatica({ nombre, resumen, total, abierto, onAlternar, children }: Props) {
+export function BloqueGramatica({ nombre, resumen, total, vistos, abierto, onAlternar, children }: Props) {
   const reducido = useMovimientoReducido();
   const alto = useSharedValue(0);
   const progreso = useSharedValue(abierto ? 1 : 0);
@@ -71,25 +73,26 @@ export function BloqueGramatica({ nombre, resumen, total, abierto, onAlternar, c
     transform: [{ rotate: `${giro.get() * 180}deg` }],
   }));
 
+  const completo = vistos !== null && total > 0 && vistos >= total;
+  const cuenta = completo ? 'Completo' : vistos === null ? conteo(total, 'tema') : `${vistos} de ${total} vistos`;
+
   return (
     <View style={styles.bloque}>
       <Presionable
         onPress={onAlternar}
         accessibilityRole="button"
-        accessibilityLabel={`${nombre}, ${conteo(total, 'tema')}. ${resumen}`}
+        accessibilityLabel={`${nombre}, ${cuenta}. ${resumen}`}
         accessibilityState={{ expanded: abierto }}
         style={styles.cabecera}
       >
         <View style={styles.identidad}>
           <Text style={text.h3}>{nombre}</Text>
           <Text style={styles.resumen}>{resumen}</Text>
+          <Text style={[styles.cuenta, completo && styles.completo]}>{cuenta}</Text>
         </View>
-        <View style={styles.cola}>
-          <Badge label={String(total)} />
-          <Animated.View style={chevron}>
-            <Icon name="chevron-down" size="md" color={color.textMuted} />
-          </Animated.View>
-        </View>
+        <Animated.View style={chevron}>
+          <Icon name="chevron-down" size="md" color={color.textFaint} />
+        </Animated.View>
       </Presionable>
 
       <Animated.View
@@ -113,10 +116,7 @@ export function BloqueGramatica({ nombre, resumen, total, abierto, onAlternar, c
 const styles = StyleSheet.create({
   bloque: {
     backgroundColor: color.cardVidrio,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    ...shadow.soft,
+    borderRadius: radius.lg,
     overflow: 'hidden',
   },
   cabecera: {
@@ -129,7 +129,8 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
   },
   identidad: { flex: 1, gap: space.xs },
-  cola: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  cuenta: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textFaint },
+  completo: { color: color.correct },
   resumen: {
     fontFamily: font.family.body,
     fontSize: font.size.sm,

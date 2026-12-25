@@ -99,7 +99,7 @@ interface Props {
  * El héroe del detalle de un error: la señal que se rompe, en tres pasos (≤ 1.6 s en total).
  *
  * a) «Lo que dices» entra con la frase normal, sin tachar. b) Un cable de señal (el de Pares) baja de esa tarjeta a «Lo
- * que entienden»; a medio camino hace interferencia (vibra y se pone ámbar) y lo que entienden llega con glitch y se
+ * que entienden»; a medio camino hace interferencia (vibra y se pone rojo) y lo que entienden llega con glitch y se
  * asienta. c) «Lo que dices» se tacha de izquierda a derecha y en «Lo correcto» la frase incorrecta se transforma en la
  * correcta con el diff de Gramática (con un fundido si se parecen poco); al terminar, la frase pasa a tener karaoke. «Ver
  * otra vez» la repite. El paso c arranca lo más tarde que deje terminar dentro del tope, según el par (`domain/errores.ts`).
@@ -133,7 +133,7 @@ export function SecuenciaMalentendido({ error: e }: Props) {
   const tension = useSharedValue(1);
   const vis = useSharedValue(0);
   const brillo = useSharedValue(0);
-  const ambar = useSharedValue(0);
+  const rojo = useSharedValue(0);
   const pulso = useSharedValue(0);
   const vibra = useSharedValue(0);
   const desvio = useDerivedValue(
@@ -151,8 +151,8 @@ export function SecuenciaMalentendido({ error: e }: Props) {
     temporizadores.current = [];
     detenerCorreccion();
     setFinal(true);
-    [v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, ambar, pulso, vibra].forEach((v) => cancelAnimation(v));
-  }, [detenerCorreccion, v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, ambar, pulso, vibra]);
+    [v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, rojo, pulso, vibra].forEach((v) => cancelAnimation(v));
+  }, [detenerCorreccion, v1, v2, v3, tachaDices, ax, ay, ex, ey, tension, vis, brillo, rojo, pulso, vibra]);
 
   const programar = useCallback((ms: number, fn: () => void) => {
     temporizadores.current.push(setTimeout(fn, ms));
@@ -173,16 +173,16 @@ export function SecuenciaMalentendido({ error: e }: Props) {
       tension.set(1);
       vis.set(1);
       brillo.set(1);
-      ambar.set(0);
+      rojo.set(0);
       pulso.set(0);
       vibra.set(0);
       const media = motionMalentendido.cable / 2;
       ey.set(withTiming(hasta, { duration: motionMalentendido.cable, easing: motionEasing.entrar }));
-      ambar.set(withDelay(media, withTiming(1, { duration: motionMalentendido.interferencia, easing: motionEasing.entrar })));
+      rojo.set(withDelay(media, withTiming(1, { duration: motionMalentendido.interferencia, easing: motionEasing.entrar })));
       vibra.set(withDelay(media, withTiming(1, { duration: motionMalentendido.interferencia, easing: motionEasing.lineal })));
       vis.set(withDelay(motionMalentendido.cable, withTiming(0, { duration: motionDuration.rapido, easing: motionEasing.salir })));
     })();
-  }, [ax, ay, ex, ey, tension, vis, brillo, ambar, pulso, vibra]);
+  }, [ax, ay, ex, ey, tension, vis, brillo, rojo, pulso, vibra]);
 
   const arrancar = useCallback(() => {
     limpiar();
@@ -311,7 +311,7 @@ export function SecuenciaMalentendido({ error: e }: Props) {
             tension={tension}
             vis={vis}
             brillo={brillo}
-            ambar={ambar}
+            ambar={rojo}
             pulso={pulso}
             desvio={desvio}
           />

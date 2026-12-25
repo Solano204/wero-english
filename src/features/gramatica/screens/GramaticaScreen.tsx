@@ -1,10 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { EmptyState, Header, Screen } from '@/shared/ui';
+import { Buscador, EmptyState, Header, Screen } from '@/shared/ui';
+import { AvanceTemas } from '@/features/gramatica/components/AvanceTemas';
 import { BloqueGramatica } from '@/features/gramatica/components/BloqueGramatica';
-import { MedidorNivel } from '@/features/gramatica/components/MedidorNivel';
 import { RenglonTema } from '@/features/gramatica/components/RenglonTema';
+import { conteo } from '@/domain/texto';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space, aparecerSubiendo, escalon } from '@/theme';
 import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
@@ -23,41 +24,40 @@ import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
  */
 
 export function GramaticaScreen() {
-  const { nav, reducido, gramatica, clavesVistas, conNota, abierto, setAbierto, porBloque, niveles, bloques, abrirTema } = useGramatica();
+  const { nav, reducido, gramatica, clavesVistas, conNota, vistos, totalVistos, esperando, consulta, setConsulta, buscando, abierto, setAbierto, niveles, bloques, abrirTema } = useGramatica();
 
   return (
     <Screen scroll>
-      <Header title="Gramática" onBack={() => nav.goBack()} />
+      <Header title="Gramática" subtitle={conteo(gramatica.temas.length, 'tema')} onBack={() => nav.goBack()} />
 
-      <Text style={styles.intro}>
-        {gramatica.temas.length} temas explicados desde el español: qué es,
-        cuándo va y en qué te vas a equivocar.
-      </Text>
-      <View style={styles.filaLeyenda}>
-        <MedidorNivel nivel={Math.ceil(niveles / 2)} total={niveles} decorativo />
-        <Text style={styles.leyenda}>Más barras, más avanzado</Text>
+      <View style={styles.tope}>
+        <Buscador valor={consulta} onCambio={setConsulta} pista="Busca un tema, por ejemplo “should”" />
+        <Text style={styles.intro}>Explicada desde el español: qué es, cuándo va y en qué te vas a equivocar.</Text>
+        <AvanceTemas vistos={totalVistos} esperando={esperando} total={gramatica.temas.length} niveles={niveles} />
       </View>
 
       <View style={styles.bloques}>
-        {bloques.map(([clave, bloque], i) => {
-          const temas = porBloque.get(clave) ?? [];
+        {bloques.map((b, i) => {
+          const { clave } = b;
           return (
             <Animated.View key={clave} entering={reducido ? undefined : aparecerSubiendo(escalon(i))}>
               <BloqueGramatica
-                nombre={bloque.nombre}
-                resumen={bloque.resumen}
-                total={temas.length}
-                abierto={abierto === clave}
+                nombre={b.nombre}
+                resumen={b.resumen}
+                total={b.total}
+                vistos={b.vistos}
+                abierto={buscando || abierto === clave}
                 onAlternar={() => setAbierto(abierto === clave ? null : clave)}
               >
                 {(avance) =>
-                  temas.map((tema, n) => (
+                  b.temas.map((tema, n) => (
                     <RenglonTema
                       key={tema.id}
                       tema={tema}
                       niveles={niveles}
                       cerrado={ANUNCIOS_ACTIVOS && !tema.gratis && !clavesVistas.has(`gramatica:${tema.id}`)}
                       conNota={conNota.has(tema.id)}
+                      visto={vistos.has(tema.id)}
                       primero={n === 0}
                       indice={n}
                       avance={avance}
@@ -79,6 +79,13 @@ export function GramaticaScreen() {
           actionLabel="Ir a Descargas"
           onAction={() => nav.navigate('Downloads')}
         />
+      ) : bloques.length === 0 ? (
+        <EmptyState
+          title={`Ningún tema coincide con «${consulta.trim()}»`}
+          body="Prueba con otra palabra del título, en inglés o en español."
+          actionLabel="Borrar búsqueda"
+          onAction={() => setConsulta('')}
+        />
       ) : null}
     </Screen>
   );
@@ -87,18 +94,11 @@ export function GramaticaScreen() {
 const styles = StyleSheet.create({
   intro: {
     fontFamily: font.family.body,
-    fontSize: font.size.md,
+    fontSize: font.size.nota,
     color: color.textMuted,
-    lineHeight: font.size.md * 1.5,
-    marginBottom: space.md,
+    lineHeight: font.size.nota * 1.45,
   },
-  filaLeyenda: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.lg },
-  leyenda: {
-    fontFamily: font.family.body,
-    fontSize: font.size.sm,
-    lineHeight: font.size.sm * 1.45,
-    color: color.textMuted,
-  },
+  tope: { gap: space.md, marginBottom: space.md },
   /*
    * Los bloques son la unidad que se escanea, asi que necesitan
    * separarse entre si. Sin este espacio, nueve bloques seguidos se

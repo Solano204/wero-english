@@ -1,11 +1,12 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { color, radius, space } from '@/theme';
+import { color, radius } from '@/theme';
 
 /** Alto de la primera barra y cuánto crece cada una respecto de la anterior, en dp. */
 const ALTO_BASE = 6;
 const ALTO_PASO = 3;
 const ANCHO_BARRA = 4;
+const SEPARACION = 2;
 
 interface Props {
   /** Cuántas barras van encendidas, de 1 a `total`. */
@@ -41,7 +42,7 @@ export function MedidorNivel({ nivel, total, decorativo = false }: Props) {
 }
 
 const styles = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'flex-end', gap: space.xs },
+  fila: { flexDirection: 'row', alignItems: 'flex-end', gap: SEPARACION },
   barra: { width: ANCHO_BARRA, borderRadius: radius.pill },
   encendida: { backgroundColor: color.accent },
   apagada: { backgroundColor: color.borderStrong },

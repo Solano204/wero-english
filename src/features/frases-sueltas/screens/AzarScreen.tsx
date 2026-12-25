@@ -51,7 +51,7 @@ export function AzarScreen() {
 
   return (
     <Screen>
-      <Header onBack={() => nav.goBack()} title="Frases sueltas" />
+      <Header onBack={() => nav.goBack()} title="Frases sueltas" subtitle="Sin cuenta, solo pasar" />
 
       <View style={styles.zona}>
         {entry ? (
@@ -81,7 +81,16 @@ export function AzarScreen() {
       </View>
 
       <View style={[styles.pie, !entry && styles.pieApagado]} pointerEvents={entry ? 'auto' : 'none'}>
-        <View style={styles.boton}>
+        <View style={styles.guardar}>
+          <BotonGuardar
+            variante="secondary"
+            guardada={guardada}
+            pulso={pulso}
+            onPress={alternarGuardada}
+            style={styles.botonPie}
+          />
+        </View>
+        <View style={styles.siguiente}>
           <Button
             label="Siguiente"
             icon="arrow-right"
@@ -89,15 +98,6 @@ export function AzarScreen() {
             onPress={pedirSiguiente}
             size="lg"
             full
-            style={styles.botonPie}
-          />
-        </View>
-        <View style={styles.boton}>
-          <BotonGuardar
-            variante="secondary"
-            guardada={guardada}
-            pulso={pulso}
-            onPress={alternarGuardada}
             style={styles.botonPie}
           />
         </View>
@@ -114,7 +114,8 @@ const styles = StyleSheet.create({
   esqueletoTexto: { alignItems: 'center' },
   pie: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },
   pieApagado: { opacity: 0.45 },
-  boton: { flex: 1 },
+  guardar: { flex: 1 },
+  siguiente: { flex: 1.4 },
   // Dos botones de `lg` en 360 dp: con el padding de `xl` «Siguiente» y su flecha no caben; con `md` sí.
   botonPie: { paddingHorizontal: space.md },
   aviso: {

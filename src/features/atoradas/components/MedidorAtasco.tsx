@@ -35,7 +35,7 @@ interface Props {
 }
 
 /**
- * El medidor de atasco: cinco puntos, tantos encendidos en `wrong` (ámbar) como fallos haya, con el tope en cinco, y
+ * El medidor de atasco: cinco puntos, tantos encendidos en `wrong` (rojo) como fallos haya, con el tope en cinco, y
  * debajo el número real («4 fallos», o «7 fallos» aunque solo haya cinco puntos). Nada se comunica solo con los puntos:
  * el lector de pantalla oye «4 fallos». Con `apagado` los puntos se apagan uno por uno; sin él no se anima nada.
  */
@@ -68,5 +68,5 @@ const styles = StyleSheet.create({
   puntos: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   punto: { backgroundColor: color.borderStrong, overflow: 'hidden' },
   encendido: { backgroundColor: color.wrong },
-  etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
+  etiqueta: { fontFamily: font.family.heading, fontSize: font.size.nota, color: color.wrong },
 });

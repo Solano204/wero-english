@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
+import { Button, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
 import { ListaEjercicios } from '@/features/gramatica/components/EjercicioHueco';
 import {
   hayFormas,
@@ -37,7 +37,7 @@ import { useTemaGramatica } from '@/features/gramatica/hooks/useTemaGramatica';
  * Al final, ya tiene con qué contrastarla.
  */
 export function GramaticaTemaScreen() {
-  const { nav, gramatica, reducido, scrollY, tema, muro } = useTemaGramatica();
+  const { nav, gramatica, reducido, scrollY, scrollRef, yEjercicios, irAEjercicios, teclado, lugar, tema, muro } = useTemaGramatica();
 
   if (!tema) {
     return (
@@ -57,10 +57,16 @@ export function GramaticaTemaScreen() {
   const paso = () => escalon(++orden);
 
   const cuerpo = (
-    <Screen scroll scrollY={scrollY}>
+    <Screen
+      scroll
+      scrollY={scrollY}
+      scrollRef={scrollRef}
+      footer={conDatos(tema.ejercicios) && !teclado ? <Button label="Practicar tema" size="lg" full onPress={irAEjercicios} /> : undefined}
+    >
       <Header
         onBack={() => nav.goBack()}
         title={gramatica.bloques[tema.bloque]?.nombre ?? 'Gramática'}
+        subtitle={lugar}
       />
 
       <Animated.View entering={reducido ? undefined : aparecerSubiendo()}>
@@ -107,7 +113,7 @@ export function GramaticaTemaScreen() {
       ) : null}
 
       {conDatos(tema.errores) ? (
-        <Bloque titulo="Los errores de siempre" retraso={paso()}>
+        <Bloque titulo="Aquí te vas a equivocar" retraso={paso()}>
           <ListaErrores errores={tema.errores} />
         </Bloque>
       ) : null}
@@ -133,7 +139,7 @@ export function GramaticaTemaScreen() {
       ) : null}
 
       {conDatos(tema.ejercicios) ? (
-        <Bloque titulo="Practica" retraso={paso()}>
+        <Bloque titulo="Practica" retraso={paso()} alMedir={(y) => yEjercicios.set(y)}>
           <ListaEjercicios temaId={tema.id} ejercicios={tema.ejercicios} />
         </Bloque>
       ) : null}
@@ -162,13 +168,17 @@ export function GramaticaTemaScreen() {
   );
 }
 
-function Bloque({ titulo, retraso, children }: {
-  titulo: string; retraso: number; children: React.ReactNode;
+function Bloque({ titulo, retraso, alMedir, children }: {
+  titulo: string; retraso: number; alMedir?: (y: number) => void; children: React.ReactNode;
 }) {
   const reducido = useMovimientoReducido();
   return (
-    <Animated.View entering={reducido ? undefined : aparecerSubiendo(retraso)} style={styles.seccion}>
-      <Text style={styles.seccionTitulo}>{titulo}</Text>
+    <Animated.View
+      entering={reducido ? undefined : aparecerSubiendo(retraso)}
+      onLayout={alMedir ? (e) => alMedir(e.nativeEvent.layout.y) : undefined}
+      style={styles.seccion}
+    >
+      <Text style={styles.seccionTitulo} accessibilityRole="header">{titulo}</Text>
       {children}
     </Animated.View>
   );
@@ -177,18 +187,18 @@ function Bloque({ titulo, retraso, children }: {
 const styles = StyleSheet.create({
   gancho: {
     fontFamily: font.family.body,
-    fontSize: font.size.md,
+    fontSize: font.size.fila,
     color: color.textMuted,
     marginTop: space.xs,
-    lineHeight: font.size.md * 1.5,
+    lineHeight: font.size.fila * 1.45,
   },
   seccion: { marginTop: space.xl },
   seccionTitulo: {
-    fontSize: font.size.xs,
-    letterSpacing: 0.8,
+    fontSize: font.size.sm,
+    letterSpacing: 0.6,
     textTransform: 'uppercase',
     fontFamily: font.family.bodyStrong,
-    color: color.textFaint,
+    color: color.textMuted,
     marginBottom: space.sm,
   },
   parrafo: {

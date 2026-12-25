@@ -10,7 +10,7 @@ import { useDetalleError } from '@/features/errores/hooks/useDetalleError';
 /**
  * Ficha de un error. Arriba, la señal que se rompe: lo que dices, lo que entienden y lo correcto en tres pasos. Los de
  * pronunciación traen el duelo «Así suena mal» contra «Así suena bien». Después, por qué pasa, la gravedad (con su texto,
- * en ámbar) y, si se puede contar, «Para contar» y el botón «Compartir», que abre el menú del sistema con un texto armado.
+ * en rojo) y, si se puede contar, «Para contar» y el botón «Compartir», que abre el menú del sistema con un texto armado.
  */
 export function ErrorDetailScreen() {
   const { nav, falloCompartir, err, compartir } = useDetalleError();

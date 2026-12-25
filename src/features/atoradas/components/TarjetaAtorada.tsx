@@ -74,12 +74,12 @@ export const TarjetaAtorada = memo(function TarjetaAtorada({ entry, fallos, indi
 
 const styles = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
-  textos: { flex: 1, gap: space.sm },
+  textos: { flex: 1, gap: space.xs },
   frase: { alignSelf: 'stretch' },
   traduccion: {
     fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
+    fontSize: font.size.nota,
+    lineHeight: font.size.nota * 1.45,
     color: color.textMuted,
   },
 });

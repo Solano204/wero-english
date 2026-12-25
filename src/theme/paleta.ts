@@ -16,8 +16,6 @@ export const color = {
   surfaceAlt: '#EEF1F8',
   /** Tinte de marca: fondo de íconos, píldora activa y carril de las barras. */
   surfaceHigh: '#E6ECFF',
-  /** `surface` transparente para desvanecidos laterales. */
-  surfaceSinAlfa: 'rgba(255, 255, 255, 0)',
   cardVidrio: '#FFFFFF',
   cardVidrioTranslucido: '#FFFFFF',
 

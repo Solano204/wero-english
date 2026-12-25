@@ -17,7 +17,7 @@ const DESPLAZO = motionMalentendido.glitchDesplazo;
 const SALTOS = [-1, 0.6, -0.4, 1, -0.7, 0.3, -0.2, 0];
 // Copias locales: un worklet captura estos colores, no el objeto de tema entero.
 const TEXTO = color.text;
-const AMBAR = color.wrong;
+const ROTA = color.wrong;
 
 /** El cuadro del glitch en el que va `g` (de 0 a `PASOS - 1`). */
 function cuadro(g: number): number {
@@ -58,12 +58,12 @@ interface CopiaProps {
   texto: string;
   estilo: TextStyle;
   g: SharedValue<number>;
-  /** Hacia dónde se corre la copia ámbar (1 o -1) y cuánta opacidad tiene al empezar. */
+  /** Hacia dónde se corre la copia roja (1 o -1) y cuánta opacidad tiene al empezar. */
   lado: 1 | -1;
   opacidad: number;
 }
 
-/** La aberración: una copia del texto en ámbar, corrida de lado, que se desvanece y vuelve a su lugar. */
+/** La aberración: una copia del texto en rojo, corrida de lado, que se desvanece y vuelve a su lugar. */
 function Aberracion({ texto, estilo, g, lado, opacidad }: CopiaProps) {
   const anim = useAnimatedStyle(() => {
     const k = 1 - g.get();
@@ -74,7 +74,7 @@ function Aberracion({ texto, estilo, g, lado, opacidad }: CopiaProps) {
       pointerEvents="none"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[estilo, styles.copia, { color: AMBAR }, anim]}
+      style={[estilo, styles.copia, { color: ROTA }, anim]}
     >
       {texto}
     </Animated.Text>
@@ -83,7 +83,7 @@ function Aberracion({ texto, estilo, g, lado, opacidad }: CopiaProps) {
 
 interface Props {
   texto: string;
-  /** El estilo del texto en reposo (en ámbar): las capas del glitch lo copian. */
+  /** El estilo del texto en reposo (en rojo): las capas del glitch lo copian. */
   estilo: TextStyle;
   /** Sube en 1 para lanzar el glitch (una sola vez por cada subida). En 0 no ha pasado nada. */
   disparo: number;
@@ -91,8 +91,8 @@ interface Props {
 
 /**
  * El texto que llega con la señal rota: aparece con un glitch de `motionMalentendido.glitch` ms y se asienta. Son varias
- * capas del mismo texto (la base, dos copias ámbar corridas de lado y dos franjas que saltan de lado a cuadros) y solo se
- * mueven con `transform` y `opacity`: sin shaders. La base parpadea y pasa de `text` al ámbar del reposo. Con «reducir
+ * capas del mismo texto (la base, dos copias rojas corridas de lado y dos franjas que saltan de lado a cuadros) y solo se
+ * mueven con `transform` y `opacity`: sin shaders. La base parpadea y pasa de `text` al rojo del reposo. Con «reducir
  * movimiento» es solo el texto, ya asentado. Solo la capa base la lee el lector de pantalla.
  */
 export function SenalRota({ texto, estilo, disparo }: Props) {
@@ -111,13 +111,13 @@ export function SenalRota({ texto, estilo, disparo }: Props) {
     const paso = cuadro(g.get());
     const k = 1 - g.get();
     return {
-      color: interpolateColor(g.get(), [0.55, 1], [TEXTO, AMBAR]),
+      color: interpolateColor(g.get(), [0.55, 1], [TEXTO, ROTA]),
       opacity: paso >= PASOS - 2 || paso % 2 === 1 ? 1 : 0.6,
       transform: [{ translateX: (SALTOS[paso] ?? 0) * DESPLAZO * 0.4 * k }],
     };
   });
 
-  if (reducido) return <Text style={[estilo, { color: AMBAR }]}>{texto}</Text>;
+  if (reducido) return <Text style={[estilo, { color: ROTA }]}>{texto}</Text>;
   return (
     <View onLayout={(e) => setAlto(e.nativeEvent.layout.height)}>
       <Animated.Text style={[estilo, base]}>{texto}</Animated.Text>

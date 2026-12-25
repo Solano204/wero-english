@@ -1,7 +1,9 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { EmptyState, Header, Input, Screen } from '@/shared/ui';
+import { EmptyState, Header, Screen } from '@/shared/ui';
+import { Buscador } from '@/shared/ui/Buscador';
 import { RenglonVerbo } from '@/features/phrasal/components/RenglonVerbo';
+import { conteo } from '@/domain/texto';
 import { color, font, space } from '@/theme';
 import { ItemVerbo, usePhrasal } from '@/features/phrasal/hooks/usePhrasal';
 
@@ -35,9 +37,7 @@ export function PhrasalScreen() {
 
   const intro = (
     <Text style={styles.intro}>
-      El verbo no cambia, la partícula sí, y con ella cambia todo el
-      significado. Por eso van juntos: {content.phrasal.total} frases en{' '}
-      {grupos.length} verbos.
+      El verbo no cambia; la partícula sí, y con ella todo el significado. Toca uno para ver ejemplos.
     </Text>
   );
   const vacio = consulta.trim() ? (
@@ -58,16 +58,8 @@ export function PhrasalScreen() {
 
   return (
     <Screen>
-      <Header onBack={() => nav.goBack()} title="Phrasal verbs" />
-      <Input
-        value={consulta}
-        onChangeText={setConsulta}
-        placeholder="Busca un verbo o una partícula"
-        accessibilityLabel="Buscar un verbo o una partícula"
-        returnKeyType="search"
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
+      <Header onBack={() => nav.goBack()} title="Phrasal verbs" subtitle={`${conteo(content.phrasal.total, 'frase')} en ${conteo(grupos.length, 'verbo')}`} />
+      <Buscador valor={consulta} onCambio={setConsulta} pista="Busca un verbo o una partícula" />
       <FlatList
         style={styles.lista}
         contentContainerStyle={styles.contenido}
@@ -90,13 +82,13 @@ export function PhrasalScreen() {
 const styles = StyleSheet.create({
   // La lista llega hasta el borde de abajo: su propio relleno reserva el hueco.
   lista: { flex: 1 },
-  contenido: { paddingTop: space.md, paddingBottom: space.xxxl },
+  contenido: { paddingTop: space.sm, paddingBottom: space.xxxl },
   intro: {
     fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
+    fontSize: font.size.nota,
+    lineHeight: font.size.nota * 1.45,
     color: color.textMuted,
-    marginBottom: space.lg,
+    marginBottom: space.md,
   },
   separador: { height: space.sm },
 });

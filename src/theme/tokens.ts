@@ -19,9 +19,6 @@ function conAlfa(hex: string, alfa: number): string {
 /** El fondo de pantalla es plano: el degradado queda para quien dibuja sobre él. */
 export const FONDO: [string, string] = [color.bgAlto, color.bgFin];
 
-/** Desvanecido del borde derecho de una fila que scrollea sobre el fondo de `Screen`. */
-export const desvaneceDerecha: [string, string] = [conAlfa(color.bgAlto, 0), color.bgAlto];
-
 /** Dirección de la luz ambiental (arriba izquierda). */
 export const sol = {
   start: { x: 0, y: 0 },

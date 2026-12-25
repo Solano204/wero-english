@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getFavorites } from '@/data/repos/frases';
+import { loadContent } from '@/data/contenido';
 import { toggleFavorite } from '@/data/repos/tarjetas';
 import { quitarDeLista, reinsertar } from '@/domain/guardadas';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -116,7 +117,9 @@ export function useMazo() {
     }
   };
 
+  const nombreMundo = new Map<string, string>(loadContent().packs.mundos.map((m) => [m.id, m.nombre]));
+
   const abrir = (e: Entry) => nav.navigate('Detail', { entryId: e.id });
 
-  return { nav, reducido, carga, items, aviso, reinsertada, quitar, deshacer, abrir };
+  return { nav, reducido, carga, items, aviso, reinsertada, nombreMundo, quitar, deshacer, abrir };
 }

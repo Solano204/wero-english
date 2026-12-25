@@ -18,7 +18,7 @@ interface MitadProps {
   ruta: string;
 }
 
-/** Una mitad del duelo: tocarla suena y la enciende con un velo de su color (ámbar el que suena mal, verde el que suena bien). */
+/** Una mitad del duelo: tocarla suena y la enciende con un velo de su color (rojo el que suena mal, verde el que suena bien). */
 function Mitad({ tono, titulo, texto, ipa, ruta }: MitadProps) {
   const reducido = useMovimientoReducido();
   const voz = useVozEnVivo(ruta);
@@ -68,7 +68,7 @@ interface Props {
 }
 
 /**
- * El duelo de un error de pronunciación, como el de Sonidos: «Así suena mal» en ámbar (lo que dices, con su IPA) contra
+ * El duelo de un error de pronunciación, como el de Sonidos: «Así suena mal» en rojo (lo que dices, con su IPA) contra
  * «Así suena bien» en `correct` (lo correcto), cada uno con su audio. Solo sale si el error trae audio de contraste.
  * El color no es lo único que los distingue: cada mitad lleva su título y su ícono.
  */

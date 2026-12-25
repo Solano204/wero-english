@@ -29,6 +29,8 @@ interface Props {
   cerrado: boolean;
   /** Tiene nota propia: un marcador chico junto al título. */
   conNota: boolean;
+  /** Ya lo abrió: palomita verde a la derecha. */
+  visto: boolean;
   primero: boolean;
   /** Posición en el bloque y avance de su despliegue: entra con `escalon(indice)` desde 8 dp más abajo. */
   indice: number;
@@ -42,7 +44,7 @@ interface Props {
  * anuncio lo abre, el candado gira y se desvanece, «Anuncio» se apaga y el título toma su color: el renglón queda como
  * los demás. La animación espera a que termine la transición de volver a la lista, para que se vea.
  */
-export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, conNota, primero, indice, avance, onPress }: Props) {
+export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, conNota, visto, primero, indice, avance, onPress }: Props) {
   const reducido = useMovimientoReducido();
   const retraso = escalon(indice);
   // Un tema que nunca estuvo cerrado no reserva el hueco del candado.
@@ -83,7 +85,7 @@ export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, c
 
   const etiqueta = `${tema.titulo}. ${tema.gancho}. Nivel ${tema.nivel} de ${niveles}.${
     cerrado ? ' Se abre con un anuncio.' : ''
-  }${conNota ? ' Tiene tu nota.' : ''}`;
+  }${visto ? ' Visto.' : ''}${conNota ? ' Tiene tu nota.' : ''}`;
 
   return (
     <Animated.View style={entrada}>
@@ -109,6 +111,7 @@ export const RenglonTema = memo(function RenglonTema({ tema, niveles, cerrado, c
             </View>
           ) : null}
         </View>
+        <View style={styles.visto}>{visto ? <Icon name="check" size="sm" color={color.correct} /> : null}</View>
       </Presionable>
     </Animated.View>
   );
@@ -124,6 +127,7 @@ function mismasProps(a: Props, b: Props): boolean {
     a.niveles === b.niveles &&
     a.cerrado === b.cerrado &&
     a.conNota === b.conNota &&
+    a.visto === b.visto &&
     a.primero === b.primero &&
     a.indice === b.indice &&
     a.onPress === b.onPress &&
@@ -141,16 +145,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
   },
-  separador: { position: 'absolute', top: 0, left: space.lg, right: 0, height: 1, backgroundColor: color.border },
+  separador: { position: 'absolute', top: 0, left: space.lg, right: space.lg, height: 1, backgroundColor: color.surfaceAlt },
   texto: { flex: 1, gap: space.xs },
   tituloFila: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  titulo: { flexShrink: 1, fontFamily: font.family.bodyStrong, fontSize: font.size.md },
+  titulo: { flexShrink: 1, fontFamily: font.family.heading, fontSize: font.size.fila },
   gancho: {
     fontFamily: font.family.body,
     fontSize: font.size.sm,
     lineHeight: font.size.sm * 1.45,
     color: color.textMuted,
   },
+  visto: { width: 16 },
   derecha: { alignItems: 'flex-end', gap: space.xs },
   candadoFila: { flexDirection: 'row', alignItems: 'center', gap: space.xs, height: ALTO_CANDADO },
   anuncio: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.accent },

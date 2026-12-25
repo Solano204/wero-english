@@ -6,10 +6,15 @@ import { loadContent } from '@/data/contenido';
 import { useUnlockStore } from '@/estado/useUnlockStore';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { temasConNota } from '@/data/repos/notas';
+import { getTemasVistos } from '@/data/repos/vistos';
+import { normalizeAnswer } from '@/domain/texto';
 import { registrarFalla } from '@/services/fallas';
+import { useCarga } from '@/shared/hooks/useCarga';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { RootStackParams } from '@/types/rutas';
 import type { GramaticaTema } from '@/types';
+
+const NINGUNO: ReadonlySet<string> = new Set();
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 
@@ -26,25 +31,29 @@ export function useGramatica() {
   const [clavesVistas, setClavesVistas] = useState(claves);
   const [abierto, setAbierto] = useState<string | null>(null);
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
-  const [conNota, setConNota] = useState<ReadonlySet<string>>(() => new Set());
-  // Misma pista que el resto de la app, pero más baja: aquí se lee.
+  const [consulta, setConsulta] = useState('');
 
   useEffect(() => {
     if (enfocada) setClavesVistas(claves);
   }, [enfocada, claves]);
 
-  // Se relee al volver de un tema: ahí se pudo escribir o borrar una nota.
-  useEffect(() => {
-    if (!enfocada || usuarioId === null) return;
-    let vigente = true;
-    temasConNota(usuarioId).then(
-      (s) => vigente && setConNota(s),
-      (e: unknown) => void registrarFalla(e, 'gramatica:notas')
-    );
-    return () => {
-      vigente = false;
-    };
-  }, [enfocada, usuarioId]);
+  // Se relee al volver de un tema: ahí se marcó como visto y se pudo escribir o borrar una nota.
+  const carga = useCarga(
+    async () => {
+      if (usuarioId === null) return { conNota: NINGUNO, vistos: NINGUNO };
+      const [conNota, vistos] = await Promise.all([temasConNota(usuarioId), getTemasVistos(usuarioId)]).catch((e: unknown) => {
+        void registrarFalla(e, 'gramatica:avance');
+        throw e;
+      });
+      return { conNota, vistos };
+    },
+    [usuarioId],
+    { alEnfocar: true }
+  );
+  const conNota = carga.datos?.conNota ?? NINGUNO;
+  const vistos = carga.datos?.vistos ?? NINGUNO;
+  // Mientras no se sabe cuántos lleva no se dice «0 vistos».
+  const hayVistos = carga.datos !== null;
 
   const porBloque = useMemo(() => {
     const m = new Map<string, GramaticaTema[]>();
@@ -57,8 +66,24 @@ export function useGramatica() {
   }, [gramatica]);
   const niveles = nivelMaximo(gramatica.temas);
 
-  const bloques = Object.entries(gramatica.bloques);
+  const totalVistos = hayVistos ? gramatica.temas.filter((t) => vistos.has(t.id)).length : null;
+
+  // Al buscar solo quedan los bloques con algún tema que coincide, abiertos y con esos temas.
+  const buscado = normalizeAnswer(consulta);
+  const coincide = (t: GramaticaTema) => normalizeAnswer(`${t.titulo} ${t.gancho}`).includes(buscado);
+  const bloques = Object.entries(gramatica.bloques)
+    .map(([clave, bloque]) => {
+      const temas = porBloque.get(clave) ?? [];
+      return {
+        clave,
+        ...bloque,
+        total: temas.length,
+        vistos: hayVistos ? temas.filter((t) => vistos.has(t.id)).length : null,
+        temas: buscado ? temas.filter(coincide) : temas,
+      };
+    })
+    .filter((b) => !buscado || b.temas.length > 0);
   const abrirTema = (tema: GramaticaTema) => nav.navigate('GramaticaTema', { temaId: tema.id });
 
-  return { nav, reducido, gramatica, clavesVistas, conNota, abierto, setAbierto, porBloque, niveles, bloques, abrirTema };
+  return { nav, reducido, gramatica, clavesVistas, conNota, vistos, totalVistos, esperando: carga.demora, consulta, setConsulta, buscando: buscado.length > 0, abierto, setAbierto, niveles, bloques, abrirTema };
 }
