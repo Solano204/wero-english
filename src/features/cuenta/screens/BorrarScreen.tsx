@@ -77,6 +77,7 @@ export function BorrarScreen() {
   const avance = [
     'Tu avance y tu racha',
     'Tu mazo y tus frases atoradas',
+    'Tus notas',
     'Tus niveles de los juegos',
     'Tus ajustes y recordatorios',
   ];

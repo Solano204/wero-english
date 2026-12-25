@@ -451,4 +451,34 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     ALTER TABLE intento_hablar ADD COLUMN grabacion TEXT;
     `,
   },
+
+  /* v19 · Mis notas. El origen lleva copia de la frase (origen_en, origen_es) para leerse aunque cambie el catálogo.
+     Las notas de Gramática (nota_tema) se copian aquí como «regla» con su fecha. Corre una sola vez, con la versión:
+     nota_tema se queda como estaba, ya sin uso, y una copia que la persona borre no vuelve. */
+  {
+    version: 19,
+    sql: `
+    CREATE TABLE IF NOT EXISTS nota (
+      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      usuario_id   INTEGER NOT NULL,
+      tipo         TEXT    NOT NULL CHECK (tipo IN ('apunte', 'frase', 'regla', 'clip')),
+      titulo       TEXT    NOT NULL DEFAULT '',
+      texto        TEXT    NOT NULL DEFAULT '',
+      etiquetas    TEXT    NOT NULL DEFAULT '[]',
+      fijada       INTEGER NOT NULL DEFAULT 0 CHECK (fijada IN (0, 1)),
+      creada_en    INTEGER NOT NULL,
+      editada_en   INTEGER NOT NULL,
+      origen       TEXT CHECK (origen IN ('frase', 'clip', 'tema', 'error')),
+      origen_id    TEXT,
+      origen_linea INTEGER,
+      origen_en    TEXT    NOT NULL DEFAULT '',
+      origen_es    TEXT    NOT NULL DEFAULT '',
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS ix_nota_usuario ON nota(usuario_id, fijada, editada_en);
+    INSERT INTO nota (usuario_id, tipo, texto, creada_en, editada_en, origen, origen_id)
+      SELECT usuario_id, 'regla', texto, editada_en, editada_en, 'tema', tema_id
+        FROM nota_tema WHERE trim(texto) <> '';
+    `,
+  },
 ];

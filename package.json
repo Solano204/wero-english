@@ -60,6 +60,7 @@
     "check:voz": "node scripts/check-voz.mjs",
     "check:hablar": "node scripts/check-hablar.mjs",
     "check:notas": "node scripts/check-notas.mjs",
+    "check:mis-notas": "node scripts/check-mis-notas.mjs",
     "check:diseno": "node scripts/check-diseno.mjs",
     "check:minutos": "node scripts/check-minutos.mjs",
     "check:detalles": "node scripts/check-detalles.mjs",
