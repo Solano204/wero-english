@@ -129,7 +129,7 @@ await prueba('el aviso dura 5 s, «Deshacer» regresa la frase y un fallo de la 
   assert.match(pantalla, /<Marcador\b/);
   assert.match(pantalla, /useFocusEffect\(|useCortarAudioAlSalir\(/);
   assert.match(pantalla, /actionLabel="Ir a Frases sueltas"/);
-  assert.match(pantalla, /body="Toca la estrella en cualquier frase para guardarla aquí\."/, 'el texto vacío ya dice cómo guardar');
+  assert.match(pantalla, /body="Aquí se juntan las frases que quieres tener a la mano\. Abre una frase, toca Guardar y aparecerá aquí\."/, 'el texto vacío dice qué es y cómo guardar');
   const aviso = sinComentarios(leer('src/features/mazo/components/AvisoDeshacer.tsx'));
   assert.match(aviso, /label="Deshacer"/);
   assert.match(aviso, /accessibilityLiveRegion="polite"/);
@@ -219,7 +219,7 @@ await prueba('la lista y la tarjeta: FlatList estable, memo, nota arriba, audio 
   assert.match(p, /Sin cronómetro ni calificación\. Léelas, escúchalas y ya\./, 'la nota se queda');
   assert.match(p, /ordenarAtoradas\(carga\.datos\?\.atoradas \?\? \[\]\)/);
   assert.match(p, /iconColor=\{color\.correct\}/, 'el vacío lleva el check en correct');
-  assert.match(p, /body="Cuando falles la misma frase tres veces, aparecerá aquí para que la repases con calma\."/, 'el texto vacío de siempre');
+  assert.match(p, /body="Aquí se juntan las frases que más se te dificultan\. Cuando falles la misma frase tres veces, aparecerá aquí para que la repases con calma\."/, 'el texto vacío dice qué es y cómo se llena');
   assert.match(p, /useFocusEffect\(|useCortarAudioAlSalir\(/);
   const t = sinComentarios(leer('src/features/atoradas/components/TarjetaAtorada.tsx'));
   assert.match(t, /export const TarjetaAtorada = memo\(/);
