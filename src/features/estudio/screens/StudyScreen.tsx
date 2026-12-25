@@ -9,7 +9,6 @@ import { Trozos } from '@/shared/ui/feedback/Trozos';
 import { BarraSesion } from '@/shared/ui/fx/BarraSesion';
 import { ChipMarcador } from '@/features/estudio/components/ChipMarcador';
 import { HojaVeredicto } from '@/features/estudio/components/HojaVeredicto';
-import { publicarBarraEstudio } from '@/shared/ui/fx/estadoTransicion';
 import { DiffFrase } from '@/features/estudio/components/DiffFrase';
 import { StudyCardView } from '@/features/estudio/components/StudyCardView';
 import { Hueso, HuesoBoton, HuesoImagen, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
@@ -27,7 +26,7 @@ const lineaFinal = (c: Cierre) => `${c.aciertos} de ${c.total} ${plural(c.total,
  * apaga a media tarjeta.
  */
 export function StudyScreen() {
-  const { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue } = useSesionEstudio();
+  const { reducido, nav, params, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue } = useSesionEstudio();
 
   if (phase === 'loading' || phase === 'idle' || demoraSesion) {
     return (
@@ -133,12 +132,7 @@ export function StudyScreen() {
           />
         </View>
 
-        <View
-          ref={barra}
-          collapsable={false}
-          style={styles.barRow}
-          onLayout={() => barra.current?.measureInWindow((_x, y, _w, alto) => publicarBarraEstudio(y + alto / 2))}
-        >
+        <View style={styles.barRow}>
           {/* Al terminar la barra se llena (aunque hayas saltado alguna) y la luz la recorre una vez. */}
           <BarraSesion
             hecho={terminada ? goal : done}

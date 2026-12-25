@@ -1,18 +1,17 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Header } from '@/shared/ui/Header';
 import { Presionable } from '@/shared/ui/Presionable';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { sinBarras } from '@/domain/vocales';
-import { color, font, layout, radius, shadow, space } from '@/theme';
+import { color, font, layout, radius, space } from '@/theme';
 import { conteo } from '@/domain/texto';
 import type { Fonema } from '@/types';
+import { FichaSonido } from './FichaSonido';
 
 const COLUMNAS = 4;
-const ALTO_CHIP = 56;
+const ALTO_CHIP = 72;
 const PUNTO = 8;
-/** El tamaño del símbolo en el chip: el viaje hacia la página parte de aquí. */
-export const SIMBOLO_CHIP = font.size.xl;
 
 type Grupo = 'Vocales' | 'Diptongos' | 'Consonantes';
 const GRUPOS: readonly Grupo[] = ['Vocales', 'Diptongos', 'Consonantes'];
@@ -26,103 +25,114 @@ function grupoDe(f: Fonema): Grupo {
 interface ChipProps {
   fonema: Fonema;
   ancho: number;
-  onAbrir: (rect: Rect) => void;
+  elegido: boolean;
+  onElegir: () => void;
 }
 
-function ChipFonema({ fonema, ancho, onAbrir }: ChipProps) {
-  const caja = useRef<View>(null);
-  const alTocar = () => caja.current?.measureInWindow((x, y, width, height) => onAbrir({ x, y, width, height }));
+function ChipFonema({ fonema, ancho, elegido, onElegir }: ChipProps) {
   return (
     <Presionable
-      onPress={alTocar}
+      onPress={onElegir}
       accessibilityRole="button"
-      accessibilityLabel={`${fonema.nombre}. ${fonema.existe_en_espanol ? 'También existe en español' : 'No existe en español'}`}
-      style={{ width: ancho }}
+      accessibilityLabel={`${fonema.nombre}, como en ${fonema.palabra_ancla}. ${fonema.existe_en_espanol ? 'También existe en español' : 'No existe en español'}`}
+      accessibilityState={{ selected: elegido }}
+      style={[styles.chip, { width: ancho }, elegido && styles.chipElegido]}
     >
-      <View ref={caja} collapsable={false} style={styles.chip}>
-        <Text style={styles.simbolo}>{sinBarras(fonema.ipa)}</Text>
-        {fonema.existe_en_espanol ? null : <View style={styles.punto} />}
-      </View>
+      <Text style={[styles.simbolo, elegido && styles.sobreMarca]}>{sinBarras(fonema.ipa)}</Text>
+      <Text style={[styles.ancla, elegido && styles.sobreMarca]} numberOfLines={1}>
+        {fonema.palabra_ancla}
+      </Text>
+      {fonema.existe_en_espanol ? null : <View style={[styles.punto, styles.esquina, elegido && styles.puntoElegido]} />}
     </Presionable>
   );
 }
 
 interface Props {
   fonemas: Fonema[];
-  /** Abre la página de ese fonema (su lugar en `fonemas`); `rect` es donde estaba su chip en la ventana. */
+  /** Abre la página de ese fonema (su lugar en `fonemas`); `rect` es donde está su símbolo en la ventana. */
   onAbrir: (indice: number, rect: Rect) => void;
   onAtras: () => void;
 }
 
 /**
- * El índice del laboratorio: una cuadrícula de chips con el símbolo IPA en Charis SIL, agrupados en vocales,
- * diptongos y consonantes. Un punto marca los sonidos que no existen en español. Tocar un chip abre ese fonema.
+ * El índice del laboratorio: la ficha del sonido elegido y, debajo, la cuadrícula del grupo (vocales, diptongos o
+ * consonantes) con su símbolo IPA y su palabra. Un punto marca los que no existen en español. Tocar uno lo pone en la
+ * ficha; de ahí se abre su página completa.
  */
 export function IndiceFonemas({ fonemas, onAbrir, onAtras }: Props) {
   const { width } = useWindowDimensions();
-  const ancho = Math.floor((width - layout.screenPad * 2 - space.md * (COLUMNAS - 1)) / COLUMNAS);
+  const ancho = Math.floor((width - layout.screenPad * 2 - space.sm * (COLUMNAS - 1)) / COLUMNAS);
+  const [grupo, setGrupo] = useState<Grupo>('Vocales');
+  const [elegido, setElegido] = useState(0);
   const indexados = fonemas.map((f, i) => ({ f, i }));
+  const ficha = fonemas[elegido];
+
+  const cambiarGrupo = (g: Grupo) => {
+    setGrupo(g);
+    setElegido(Math.max(0, fonemas.findIndex((f) => grupoDe(f) === g)));
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.contenido} showsVerticalScrollIndicator={false}>
       <Header onBack={onAtras} title="Los sonidos del inglés" subtitle={conteo(fonemas.length, 'sonido')} />
+      {ficha ? <FichaSonido fonema={ficha} onAbrir={(rect) => onAbrir(elegido, rect)} /> : null}
+
+      <View style={styles.pestanas} accessibilityRole="tablist">
+        {GRUPOS.map((g) => (
+          <Presionable
+            key={g}
+            onPress={() => cambiarGrupo(g)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: g === grupo }}
+            style={[styles.pestana, g === grupo && styles.pestanaActiva]}
+          >
+            <Text style={[styles.pestanaTexto, g === grupo && styles.pestanaTextoActivo]} numberOfLines={1} adjustsFontSizeToFit>
+              {`${g} ${fonemas.filter((f) => grupoDe(f) === g).length}`}
+            </Text>
+          </Presionable>
+        ))}
+      </View>
+
       <View style={styles.leyenda} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <View style={styles.punto2} />
+        <View style={styles.punto} />
         <Text style={styles.leyendaTexto}>No existe en español</Text>
       </View>
 
-      {GRUPOS.map((grupo) => {
-        const items = indexados.filter(({ f }) => grupoDe(f) === grupo);
-        if (items.length === 0) return null;
-        return (
-          <View key={grupo} style={styles.grupo}>
-            <View style={styles.titulo}>
-              <Text style={styles.tituloTexto} accessibilityRole="header">
-                {grupo}
-              </Text>
-              <Text style={styles.cuenta}>{items.length}</Text>
-            </View>
-            <View style={styles.rejilla}>
-              {items.map(({ f, i }) => (
-                <ChipFonema key={f.id} fonema={f} ancho={ancho} onAbrir={(rect) => onAbrir(i, rect)} />
-              ))}
-            </View>
-          </View>
-        );
-      })}
+      <View style={styles.rejilla}>
+        {indexados
+          .filter(({ f }) => grupoDe(f) === grupo)
+          .map(({ f, i }) => (
+            <ChipFonema key={f.id} fonema={f} ancho={ancho} elegido={i === elegido} onElegir={() => setElegido(i)} />
+          ))}
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: layout.screenPad, paddingBottom: space.xxxl, gap: space.lg },
+  contenido: { paddingHorizontal: layout.screenPad, paddingTop: space.sm, paddingBottom: space.xxxl, gap: space.md },
+  pestanas: { flexDirection: 'row', gap: space.xs, padding: space.xs, borderRadius: radius.md, backgroundColor: color.surfaceAlt },
+  pestana: { flex: 1, minHeight: layout.tapMin, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm },
+  pestanaActiva: { backgroundColor: color.cardVidrio },
+  pestanaTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
+  pestanaTextoActivo: { color: color.text },
   leyenda: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  leyendaTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
-  punto2: { width: PUNTO, height: PUNTO, borderRadius: PUNTO / 2, backgroundColor: color.accent },
-  grupo: { gap: space.md },
-  titulo: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  tituloTexto: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  cuenta: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  leyendaTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   chip: {
     height: ALTO_CHIP,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: space.xs,
     borderRadius: radius.md,
     backgroundColor: color.cardVidrio,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    ...shadow.soft,
   },
+  chipElegido: { backgroundColor: color.primario },
   // Charis SIL solo trae Regular: se compensa con tamaño, no con peso.
-  simbolo: { fontFamily: font.family.ipa, fontSize: SIMBOLO_CHIP, color: color.text },
-  punto: {
-    position: 'absolute',
-    top: space.sm,
-    right: space.sm,
-    width: PUNTO,
-    height: PUNTO,
-    borderRadius: PUNTO / 2,
-    backgroundColor: color.accent,
-  },
+  simbolo: { fontFamily: font.family.ipa, fontSize: font.size.xl, lineHeight: font.size.xl * 1.4, color: color.text },
+  ancla: { fontFamily: font.family.bodySemi, fontSize: font.size.xs, color: color.textMuted },
+  sobreMarca: { color: color.onPrimario },
+  punto: { width: PUNTO, height: PUNTO, borderRadius: PUNTO / 2, backgroundColor: color.primario },
+  puntoElegido: { backgroundColor: color.onPrimario },
+  esquina: { position: 'absolute', top: space.sm, right: space.sm },
 });

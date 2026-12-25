@@ -2,7 +2,6 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { EmptyState, Header, Screen } from '@/shared/ui';
-import { BarraSesion } from '@/shared/ui/fx/BarraSesion';
 import { BloqueEscucha } from '@/features/juegos/cazala/components/BloqueEscucha';
 import { PieCaza } from '@/features/juegos/cazala/components/PieCaza';
 import { RenglonCaza, type EstadoRenglon } from '@/features/juegos/cazala/components/RenglonCaza';
@@ -70,10 +69,7 @@ export function CazalaScreen() {
       }
     >
       <View style={styles.cabeza}>
-        <Header onBack={() => nav.goBack()} title="Cázala" subtitle={`${idx + 1} de ${items.length}`} />
-        <View style={styles.barra}>
-          <BarraSesion hecho={idx + (checked ? 1 : 0)} meta={items.length} />
-        </View>
+        <Header onBack={() => nav.goBack()} title="Cázala" subtitle={`Ronda ${idx + 1} de ${items.length}`} />
       </View>
 
       <View style={[styles.cuerpo, compacta && styles.cuerpoCompacto]}>
@@ -137,12 +133,9 @@ export function CazalaScreen() {
 
 const styles = StyleSheet.create({
   cabeza: { paddingHorizontal: space.lg, paddingTop: space.sm },
-  // El halo de la barra ocupa 24 dp; se le devuelve lo que sobra para que no separe la tarjeta.
-  barra: { marginTop: -space.sm, marginBottom: -space.sm },
   cuerpo: { flex: 1, paddingHorizontal: space.lg, gap: space.md },
   cuerpoCompacto: { gap: space.sm },
-  // La lista sale 8 dp a cada lado y sus filas entran 8: las esquinas del retículo asoman fuera del renglón sin recortarse.
-  lista: { flex: 1, marginHorizontal: -space.sm },
-  filas: { gap: space.sm, paddingHorizontal: space.sm, paddingTop: space.xs, paddingBottom: space.sm },
+  lista: { flex: 1 },
+  filas: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingBottom: space.sm },
   filasCompactas: { gap: space.xs },
 });

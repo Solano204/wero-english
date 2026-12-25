@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, useWindowDimensions } from 'react-native';
+import { AppState } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -61,7 +61,6 @@ export function useModoOido() {
   const nav = useNavigation<Nav>();
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
-  const { height: altoVentana } = useWindowDimensions();
 
   const [queue, setQueue] = useState<Entry[]>([]);
   const [idx, setIdx] = useState(0);
@@ -94,18 +93,13 @@ export function useModoOido() {
   );
   const loading = carga.estado === 'cargando';
 
-  // Las dos voces de la frase actual (son audios distintos) y sus tiempos de palabra: el karaoke del inglés y la onda
-  // de cualquiera de las dos. Lo que se dice puede diferir de lo que se ve: los tiempos se calculan sobre lo dicho.
+  // La voz de la frase actual y sus tiempos de palabra, para el karaoke del inglés. Lo que se dice puede diferir de lo que se ve: los tiempos se calculan sobre lo dicho.
   const actual = queue[idx];
   const vozEn = useVozEnVivo(actual?.audio_en ?? null);
-  const vozEs = useVozEnVivo(actual?.audio_es ?? null);
   const analisisEn = (actual ? analizar(actual.phrase, actual.phrase_tts || actual.phrase, marcasDe(actual.audio_en), vozEn.duracion) : null);
-  const analisisEs = (actual?.audio_es
-        ? analizar(actual.spanish_main, actual.spanish_main, marcasDe(actual.audio_es), vozEs.duracion)
-        : null);
 
-  // Modo bolsillo: sin tocar la pantalla mientras suena, baja el brillo de todo menos el anillo y la frase.
-  const { bolsillo, brillo, despertar } = useBolsillo(playing);
+  // Modo bolsillo: sin tocar la pantalla mientras suena, baja el brillo de todo menos la frase.
+  const { brillo, despertar } = useBolsillo(playing);
   const estiloBrillo = useAnimatedStyle(() => ({ opacity: brillo.get() }));
 
   const detener = useCallback(() => {
@@ -199,5 +193,5 @@ export function useModoOido() {
     if (playingRef.current) void loop(destino, 0);
   };
 
-  return { nav, altoVentana, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar };
+  return { nav, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, analisisEn, despertar, estiloBrillo, alternar, saltar };
 }

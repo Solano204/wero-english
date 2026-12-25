@@ -6,7 +6,11 @@ import { AnilloEnVista } from '@/features/juegos/niveles/components/AnilloActual
 import { CONFIGURACION_VISTA } from '@/features/juegos/niveles/hooks/useScrollNivel';
 import { EncabezadoNiveles } from '@/features/juegos/niveles/components/EncabezadoNiveles';
 import { EsqueletoNiveles } from '@/features/juegos/niveles/components/EsqueletoNiveles';
+import { TarjetaSiguiente } from '@/features/juegos/niveles/components/TarjetaSiguiente';
 import { type ItemLista } from '@/domain/niveles';
+import { ICONO_MODO } from '@/shared/navegacion/iconosModo';
+import { MODOS } from '@/shared/navegacion/modos';
+import type { ModoId } from '@/types/modos';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { aparecer, color, desaparecer, font, radius, shadow, space } from '@/theme';
@@ -48,35 +52,33 @@ export function NivelesScreen() {
     );
   }
 
-  // La acción principal, en la zona del pulgar: jugar el nivel que sigue. Con los 200 jugados no hay «actual».
-  const hayActual = Boolean(carga.datos) && siguiente <= def.total;
+  // Con los 200 jugados no hay nivel que sigue, y sin datos todavía no se sabe cuál es.
+  const proximo = carga.datos ? def.niveles[siguiente - 1] : undefined;
+  const modo = juego in MODOS ? MODOS[juego as ModoId] : null;
 
   const contenido = (
-    <Screen
-      padded={false}
-      footer={
-        hayActual ? (
-          <Button
-            label={`Jugar nivel ${siguiente}`}
-            size="lg"
-            full
-            onPress={() => {
-              const ruta = RUTA[juego];
-              if (ruta) nav.navigate(ruta, { nivel: siguiente });
-            }}
-          />
-        ) : undefined
-      }
-    >
+    <Screen padded={false}>
       <EncabezadoNiveles
         titulo={def.nombre}
+        descripcion={modo?.corta}
         estrellas={carga.datos ? cuenta : null}
         maximo={def.total * 3}
         scrollY={scrollY}
         onBack={() => nav.goBack()}
       />
 
-      <Carga carga={carga} style={styles.lista} esqueleto={<EsqueletoNiveles lado={lado} />}>
+      {proximo ? (
+        <TarjetaSiguiente
+          icono={ICONO_MODO[juego as ModoId]}
+          nivel={proximo}
+          onJugar={() => {
+            const ruta = RUTA[juego];
+            if (ruta) nav.navigate(ruta, { nivel: siguiente });
+          }}
+        />
+      ) : null}
+
+      <Carga carga={carga} style={styles.lista} esqueleto={<EsqueletoNiveles lado={lado} conSiguiente />}>
         {() => (
           <View style={styles.lista}>
             {/* Hasta que la lista se posiciona en el nivel actual no se ve: sin esto se vería un destello arriba. */}
@@ -123,7 +125,7 @@ export function NivelesScreen() {
         )}
       </Carga>
 
-      {/* Sobre la lista y encima del footer: el aviso del anuncio y, si te alejas del nivel actual, un atajo para volver. */}
+      {/* Sobre la lista: el aviso del anuncio y, si te alejas del nivel actual, un atajo para volver. */}
       <View style={styles.flotante} pointerEvents="box-none">
         {aviso ? (
           <Animated.View
@@ -174,7 +176,7 @@ export function NivelesScreen() {
 const styles = StyleSheet.create({
   lista: { flex: 1 },
   esqueletoEncima: { backgroundColor: color.bg },
-  // Pegado abajo, sobre la lista y encima del footer (el footer queda fuera de este contenedor).
+  // Pegado abajo, sobre la lista.
   flotante: { position: 'absolute', left: 0, right: 0, bottom: space.md, alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg },
   aviso: {
     alignSelf: 'stretch',

@@ -46,7 +46,7 @@ function PulsoNuevo({ avance, children }: { avance?: Avance; children: ReactNode
 
 /**
  * El dato de un renglón como `Badge`: nivel y estrellas, «nuevo», frases atoradas
- * con su punto ámbar, guardadas con su estrella, o un texto corto.
+ * con su punto rojo, guardadas con su estrella, o un texto corto.
  */
 export function MetaModo({ meta, avance }: { meta: Meta; avance?: Avance }) {
   switch (meta.tipo) {
@@ -64,7 +64,7 @@ export function MetaModo({ meta, avance }: { meta: Meta; avance?: Avance }) {
     case 'nuevo':
       return (
         <PulsoNuevo avance={avance}>
-          <Badge label="nuevo" tone="accent" />
+          <Badge label="Nuevo" tone="accent" />
         </PulsoNuevo>
       );
     case 'atoradas':

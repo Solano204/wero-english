@@ -111,8 +111,6 @@ const styles = StyleSheet.create({
     paddingBottom: ESPACIO_TRAS_TRAMO,
     justifyContent: 'center',
     gap: space.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: color.border,
   },
   toque: { minHeight: layout.tapMin, justifyContent: 'center' },
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.md },

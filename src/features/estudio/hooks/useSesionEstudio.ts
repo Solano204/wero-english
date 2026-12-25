@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useEffectEvent } from 'react';
-import { BackHandler, View } from 'react-native';
+import { BackHandler } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -37,7 +37,6 @@ export function useSesionEstudio() {
   const reducido = useMovimientoReducido();
   const nav = useNavigation<Nav>();
   const { params } = useRoute<RouteProp<RootStackParams, 'Study'>>();
-  const barra = useRef<View>(null);
   const user = useAuthStore((s) => s.user);
   // Con selector y comparación superficial: sin ellos la pantalla entera se repintaba con
   // cualquier cambio de los stores, incluso de campos que no lee (remaining, dueCount, summary).
@@ -267,5 +266,5 @@ export function useSesionEstudio() {
     next();
   };
 
-  return { reducido, nav, params, barra, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
+  return { reducido, nav, params, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
 }

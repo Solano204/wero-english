@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, Card, EmptyState, Header, ProgressBar, Screen } from '@/shared/ui';
+import { AvanceSesion, BotonMicrofono, Card, EmptyState, Header, Icon, IconButton, Screen } from '@/shared/ui';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { explicar } from '@/domain/minimalPairs';
 import { MedidorMicrofono } from '@/shared/ui/MedidorMicrofono';
-import { color, font, space, aparecer } from '@/theme';
+import { aparecer, color, font, layout, radius, space, tono } from '@/theme';
 import { useParesMinimos } from '@/features/sonidos/hooks/useParesMinimos';
 
 /**
@@ -84,46 +84,43 @@ export function MinimalPairsScreen() {
           ? 'Procesando…'
           : noEntendi
             ? 'Repetir'
-            : 'Toca para hablar';
+            : 'Toca y habla';
+  const ultima = idx + 1 >= rounds.length;
+  const resultado = RESULTADO[acerto ? 'bien' : noEntendi || veredicto?.tipo === 'no_disponible' ? 'neutro' : 'mal'];
 
   return (
     <Screen padded={false}>
       <View style={styles.top}>
-        <Header
-          onBack={() => nav.goBack()}
-          right={
-            <Text style={styles.contador}>
-              {idx + 1} de {rounds.length}
-            </Text>
-          }
-        />
-        <ProgressBar value={idx} total={rounds.length} />
+        <Header onBack={() => nav.goBack()} title="Di la palabra" subtitle={`${idx + 1} de ${rounds.length}`} />
+        <AvanceSesion hechos={idx} total={rounds.length} />
       </View>
 
       {/* Todo el contenido va en una sola columna dentro del scroll, en orden y sin encimarse:
-          lo único fijo abajo son los botones. */}
+          lo único fijo abajo es el micrófono. */}
       <ScrollView
         ref={scroll}
         style={styles.cuerpo}
         contentContainerStyle={styles.body}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.instruccion}>Di esta palabra</Text>
-        <Text style={styles.palabra}>{round.objetivo}</Text>
-        <Text style={styles.significado}>{round.objetivoEs}</Text>
-        <AudioButton
-          path={round.audioObjetivo}
-          size="md"
-          label="Escuchar el modelo"
-        />
+        <Card style={styles.tarjeta}>
+          <Text style={styles.instruccion}>Di esta palabra</Text>
+          <Text style={styles.palabra}>{round.objetivo}</Text>
+          {round.objetivoIpa ? <Text style={styles.ipa}>{round.objetivoIpa}</Text> : null}
+          <Text style={styles.significado}>{round.objetivoEs}</Text>
+          <View style={styles.audios}>
+            <AudioButton path={round.audioObjetivo} label="Escuchar" />
+          </View>
+        </Card>
 
-        <Card style={styles.contraste}>
+        <View style={styles.contraste}>
+          <Icon name="warning" size="md" color={tono.aviso.texto} />
           {/* Sin numberOfLines: con una palabra larga el aviso pasa a dos renglones y la tarjeta crece. */}
           <Text style={styles.contrasteTexto} textBreakStrategy="simple">
             No vaya a sonar como <Text style={styles.confusa}>{round.confusa}</Text>
             {round.confusaEs ? ` (${round.confusaEs})` : ''}
           </Text>
-        </Card>
+        </View>
 
         {exp ? (
           <Animated.View
@@ -134,21 +131,17 @@ export function MinimalPairsScreen() {
             }}
           >
             <Animated.View style={efecto.estilo}>
-              <Card
-                style={styles.resultadoCard}
-              >
-                <Text
-                  style={[
-                    styles.resultadoTitulo,
-                    { color: acerto ? color.correct : noEntendi ? color.text : color.wrong },
-                  ]}
-                >
-                  {exp.titulo}
-                </Text>
-                <Text style={styles.resultadoCuerpo}>{exp.cuerpo}</Text>
-                {/* Lo que escribió el reconocedor: así se aprende de la diferencia. */}
-                {oyo ? <Text style={styles.oyo}>{`Oí: «${oyo}»`}</Text> : null}
-              </Card>
+              <View style={[styles.resultadoCard, { backgroundColor: resultado.fondo }]}>
+                <View style={[styles.sello, { backgroundColor: resultado.fuerte }]}>
+                  <Icon name={resultado.icono} size="sm" color={color.onPrimario} />
+                </View>
+                <View style={styles.resultadoTextos}>
+                  <Text style={[styles.resultadoTitulo, { color: resultado.fuerte }]}>{exp.titulo}</Text>
+                  <Text style={styles.resultadoCuerpo}>{exp.cuerpo}</Text>
+                  {/* Lo que escribió el reconocedor: así se aprende de la diferencia. */}
+                  {oyo ? <Text style={styles.oyo}>{`Oí: «${oyo}»`}</Text> : null}
+                </View>
+              </View>
             </Animated.View>
 
             {fallidos >= 3 ? (
@@ -160,122 +153,123 @@ export function MinimalPairsScreen() {
           </Animated.View>
         ) : null}
 
-        {/* El micrófono va DEBAJO del resultado, en su caja del tamaño máximo: crecer con la voz no tapa la tarjeta. */}
-        <View style={styles.medidor}>
-          <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
-          {/* Siempre ocupa su renglón: aparecer o irse no mueve nada. */}
-          <Text style={styles.sinVoz} accessibilityLiveRegion="polite">
-            {sinVoz ? 'No te escucho. Acércate al teléfono o habla un poco más fuerte.' : ' '}
-          </Text>
-        </View>
+      </ScrollView>
 
+      <View style={styles.pie}>
+        {/* Siempre ocupa su lugar: aparecer o irse no mueve el botón. */}
+        <Text style={styles.sinVoz} accessibilityLiveRegion="polite">
+          {sinVoz ? 'No te escucho. Acércate al teléfono o habla un poco más fuerte.' : ' '}
+        </Text>
+        <View style={styles.controles}>
+          <View style={styles.lado} />
+          <View style={styles.centro}>
+            {/* Mientras escucha, el círculo que crece con la voz toma el lugar del botón, en la misma caja. */}
+            <View style={styles.cajaMicro}>
+              {fase === 'escuchando' ? (
+                <MedidorMicrofono nivel={nivel} activo />
+              ) : (
+                <BotonMicrofono onPress={() => void escuchar()} disabled={ocupado} etiqueta={etiquetaBoton} />
+              )}
+            </View>
+            <Text style={styles.etiquetaMicro} accessibilityLiveRegion="polite">
+              {etiquetaBoton}
+            </Text>
+          </View>
+          <View style={styles.lado}>
+            {veredicto ? (
+              <IconButton
+                icono={ultima ? 'check' : 'arrow-right'}
+                etiqueta={ultima ? 'Terminar' : 'Siguiente palabra'}
+                tamano="lg"
+                tono="contraste"
+                onPress={siguiente}
+              />
+            ) : null}
+          </View>
+        </View>
         <Text style={styles.privacidad}>
           {enDispositivo
             ? 'Tu voz se reconoce en este teléfono, y tu última grabación se guarda solo aquí.'
             : 'El servicio de voz del teléfono puede procesar tu voz en sus servidores. Tu última grabación se guarda solo en este teléfono.'}
         </Text>
-      </ScrollView>
-
-      <View style={styles.pie}>
-        <Button
-          label={etiquetaBoton}
-          onPress={() => void escuchar()}
-          loading={fase === 'preparando' || fase === 'procesando'}
-          disabled={ocupado}
-          variant={noEntendi || !veredicto ? 'primary' : 'secondary'}
-          full
-          size="lg"
-        />
-        {veredicto ? (
-          <Button
-            label={idx + 1 >= rounds.length ? 'Terminar' : 'Siguiente'}
-            icon={idx + 1 >= rounds.length ? 'check' : 'arrow-right'}
-            iconAlFinal
-            variant="secondary"
-            onPress={siguiente}
-            full
-          />
-        ) : null}
       </View>
       {hoja}
     </Screen>
   );
 }
 
+/** La caja del micrófono: la del medidor en su tamaño máximo, para que crecer con la voz no mueva nada. */
+const CAJA_MICRO = 116;
+const LADO_SELLO = 28;
+
+const RESULTADO = {
+  bien: { fondo: tono.ok.fondo, fuerte: tono.ok.texto, icono: 'check' },
+  mal: { fondo: tono.error.fondo, fuerte: tono.error.texto, icono: 'close' },
+  neutro: { fondo: tono.gris.fondo, fuerte: tono.gris.texto, icono: 'info' },
+} as const;
+
 const styles = StyleSheet.create({
-  top: { paddingHorizontal: space.lg, paddingTop: space.sm },
-  contador: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
+  top: { paddingHorizontal: layout.screenPad, paddingTop: space.sm },
   cuerpo: { flex: 1 },
-  body: {
-    paddingHorizontal: space.lg,
-    alignItems: 'center',
-    gap: space.lg,
-    paddingTop: space.lg,
-    // Aire de sobra al final: con el resultado abajo, el scroll llega hasta
-    // el final sin que el pie fijo tape la nota de privacidad.
-    paddingBottom: space.xl,
-  },
+  body: { paddingHorizontal: layout.screenPad, gap: space.md, paddingVertical: space.lg },
+  tarjeta: { alignItems: 'center', gap: space.xs, paddingVertical: space.xl },
   instruccion: {
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    letterSpacing: 0.9,
-    textTransform: 'uppercase',
     fontFamily: font.family.bodyStrong,
+    fontSize: font.size.sm,
+    color: color.textMuted,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   palabra: {
-    fontSize: font.size.display,
-    letterSpacing: font.size.display * -0.015,
     fontFamily: font.family.display,
+    fontSize: font.size.marca,
+    letterSpacing: font.size.marca * -0.015,
     color: color.text,
-  },
-  significado: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
-  contraste: { alignSelf: 'stretch' },
-  contrasteTexto: {
-    // `alignSelf` y `flexShrink`: el renglón se ajusta al ancho de la tarjeta y
-    // parte en dos en vez de salirse por la derecha («…cap (gorra)» cortado).
-    alignSelf: 'stretch',
-    flexShrink: 1,
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
-    color: color.textMuted,
     textAlign: 'center',
   },
-  confusa: { color: color.riskWarn, fontFamily: font.family.bodyStrong },
-  resultado: { alignSelf: 'stretch', gap: space.md },
-  resultadoCard: { gap: space.xs },
-  resultadoTitulo: {
-    fontSize: font.size.md,
-    fontFamily: font.family.bodyStrong,
-  },
-  resultadoCuerpo: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
-  oyo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  // El círculo vive en su caja de tamaño fijo (la del máximo con la voz): crecer no mueve nada.
-  medidor: { alignItems: 'center', gap: space.xs, marginBottom: space.xs },
-  sinVoz: {
-    minHeight: font.size.sm * 1.5 * 2,
-    fontFamily: font.family.body,
-    fontSize: font.size.sm,
-    lineHeight: font.size.sm * 1.5,
-    color: color.textMuted,
-    textAlign: 'center',
-  },
-  rendicion: {
-    fontFamily: font.family.body,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textAlign: 'center',
-  },
-  pie: {
+  // Charis SIL solo trae Regular: se compensa con tamaño, no con peso.
+  ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textMuted },
+  significado: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text, textAlign: 'center' },
+  audios: { marginTop: space.sm },
+  contraste: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space.sm,
+    paddingVertical: space.md,
     paddingHorizontal: space.lg,
-    paddingTop: space.lg,
-    paddingBottom: space.lg,
-    gap: space.md,
+    borderRadius: radius.md,
+    backgroundColor: tono.aviso.fondo,
   },
-  privacidad: {
+  // `flex`: el renglón se ajusta al ancho de la tarjeta y parte en dos en vez de salirse por la derecha.
+  contrasteTexto: {
+    flex: 1,
     fontFamily: font.family.body,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textAlign: 'center',
+    fontSize: font.size.nota,
+    lineHeight: font.size.nota * 1.45,
+    color: tono.aviso.texto,
   },
+  confusa: { fontFamily: font.family.bodyStrong },
+  resultado: { gap: space.md },
+  resultadoCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space.md,
+    paddingVertical: space.md,
+    paddingHorizontal: space.lg,
+    borderRadius: radius.md,
+  },
+  sello: { width: LADO_SELLO, height: LADO_SELLO, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  resultadoTextos: { flex: 1, gap: space.xs },
+  resultadoTitulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.md },
+  resultadoCuerpo: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45, color: color.text },
+  oyo: { fontFamily: font.family.bodyStrong, fontSize: font.size.nota, color: color.text },
+  rendicion: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },
+  pie: { paddingHorizontal: layout.screenPad, paddingBottom: space.md, gap: space.xs },
+  sinVoz: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.text, textAlign: 'center' },
+  controles: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  lado: { width: 56, alignItems: 'center' },
+  centro: { alignItems: 'center' },
+  cajaMicro: { width: CAJA_MICRO, height: CAJA_MICRO, alignItems: 'center', justifyContent: 'center' },
+  etiquetaMicro: { fontFamily: font.family.bodyStrong, fontSize: font.size.nota, color: color.textMuted },
+  privacidad: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, textAlign: 'center', marginTop: space.sm },
 });

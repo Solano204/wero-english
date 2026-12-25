@@ -7,11 +7,10 @@ import Animated, {
   useAnimatedStyle,
   type SharedValue,
 } from 'react-native-reanimated';
+import { Header } from '@/shared/ui/Header';
 import { Icon } from '@/shared/ui/Icon';
-import { IconButton } from '@/shared/ui/IconButton';
 import { Marcador } from '@/shared/ui/fx/Marcador';
-import { BarraFina } from '@/shared/ui/BarraFina';
-import { color, font, layout, space, text } from '@/theme';
+import { color, font, layout, space } from '@/theme';
 import { miles } from '@/domain/texto';
 
 /** Scroll (dp) que tarda la banda en llegar a su opacidad completa. */
@@ -19,6 +18,8 @@ const RANGO_BANDA = space.xl;
 
 interface Props {
   titulo: string;
+  /** Una línea con lo que se hace en el juego. */
+  descripcion?: string;
   /** Las estrellas que se muestran (el contador rueda cuando cambia); `null` mientras cargan. */
   estrellas: number | null;
   maximo: number;
@@ -27,12 +28,11 @@ interface Props {
 }
 
 /**
- * El encabezado del mapa: el nombre del juego y «36 de 600 estrellas» (la cifra rueda
- * con `Marcador` cuando sube) con una barra fina de progreso total en `star`. Es fijo
- * arriba y la lista empieza debajo, así que ninguna fila queda cortada; al hacer scroll
- * toma la banda de desenfoque (solo iOS; en Android, fondo sólido) con su filete.
+ * El encabezado del mapa: el nombre del juego con su línea y «36 de 600 estrellas» (la cifra rueda con `Marcador`
+ * cuando sube). Es fijo arriba y la lista empieza debajo, así que ninguna fila queda cortada; al hacer scroll toma la
+ * banda de desenfoque (solo iOS; en Android, fondo sólido) con su filete.
  */
-export function EncabezadoNiveles({ titulo, estrellas, maximo, scrollY, onBack }: Props) {
+export function EncabezadoNiveles({ titulo, descripcion, estrellas, maximo, scrollY, onBack }: Props) {
   const banda = useAnimatedStyle(() => ({
     opacity: interpolate(scrollY.get(), [0, RANGO_BANDA], [0, 1], Extrapolation.CLAMP),
   }));
@@ -45,35 +45,27 @@ export function EncabezadoNiveles({ titulo, estrellas, maximo, scrollY, onBack }
         <View style={styles.borde} />
       </Animated.View>
 
-      <View style={styles.fila}>
-        <IconButton icono="back" etiqueta="Atrás" tamano="sm" onPress={onBack} />
-        <Text accessibilityRole="header" maxFontSizeMultiplier={1.2} style={[text.h2, styles.titulo]}>
-          {titulo}
-        </Text>
-      </View>
+      <Header onBack={onBack} title={titulo} subtitle={descripcion} />
 
-      {estrellas === null ? null : (
-        <View style={styles.progreso}>
-          <View style={styles.cuenta} accessible accessibilityRole="text" accessibilityLabel={etiqueta}>
-            <Icon name="star-filled" size="sm" color={color.star} />
-            <Marcador valor={estrellas} tamano={font.size.md} color={color.star} etiqueta={etiqueta} />
+      <View style={styles.cuenta} accessible={estrellas !== null} accessibilityRole="text" accessibilityLabel={etiqueta}>
+        {estrellas === null ? null : (
+          <>
+            <Icon name="star-filled" size="sm" color={color.starBrillo} />
+            <Marcador valor={estrellas} tamano={font.size.nota} color={color.star} etiqueta={etiqueta} />
             <Text maxFontSizeMultiplier={1.2} style={styles.de}>
               de {miles(maximo)} estrellas
             </Text>
-          </View>
-          <BarraFina fraccion={maximo > 0 ? estrellas / maximo : 0} tinte={color.star} activo />
-        </View>
-      )}
+          </>
+        )}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: layout.screenPad, paddingTop: space.xs, paddingBottom: space.md, gap: space.sm },
+  wrap: { paddingHorizontal: layout.screenPad, paddingTop: space.sm, paddingBottom: space.md },
   borde: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: color.border },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  titulo: { flex: 1 },
-  progreso: { gap: space.sm, paddingLeft: space.xs },
-  cuenta: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  de: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  // El renglón se reserva mientras cargan las estrellas: al llegar no empuja la lista.
+  cuenta: { minHeight: space.xl, flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  de: { fontFamily: font.family.bodyStrong, fontSize: font.size.nota, color: color.star },
 });

@@ -23,7 +23,6 @@ import {
   space,
 } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
-import { Reticulo } from './Reticulo';
 
 /**
  * Cómo está un renglón. Antes de revisar: `libre` o `marcada`. Al revisar, cada uno se distingue por forma e
@@ -33,12 +32,12 @@ import { Reticulo } from './Reticulo';
 export type EstadoRenglon = 'libre' | 'marcada' | 'cazada' | 'perdida' | 'noIba' | 'atenuada';
 
 const APARIENCIA: Record<EstadoRenglon, { fondo: string; borde: string }> = {
-  libre: { fondo: color.cardVidrio, borde: color.bordeVidrio },
-  marcada: { fondo: color.accentSoft, borde: color.accentBorde },
+  libre: { fondo: color.cardVidrio, borde: color.border },
+  marcada: { fondo: color.accentSoft, borde: color.primario },
   cazada: { fondo: color.correctFondo, borde: color.correct },
   perdida: { fondo: 'transparent', borde: 'transparent' },
   noIba: { fondo: color.wrongFondo, borde: color.wrong },
-  atenuada: { fondo: color.cardVidrio, borde: color.bordeVidrio },
+  atenuada: { fondo: color.cardVidrio, borde: color.border },
 };
 
 const LADO_CASILLA = 24;
@@ -71,12 +70,12 @@ interface Props {
 }
 
 /**
- * Un renglón de Cázala: a la izquierda una casilla que se llena de `accent` con su palomita, y un retículo que
- * se cierra sobre el renglón marcado. Al revisar, el renglón muestra qué pasó con esa reducción (ver `EstadoRenglon`)
+ * Una opción de Cázala, en la rejilla de dos columnas: una casilla que se llena de `accent` con su palomita y la
+ * reducción. Al revisar, el renglón muestra qué pasó con esa reducción (ver `EstadoRenglon`)
  * y, en las correctas, late una vez cuando el karaoke de la frase llega a ella. Con «reducir movimiento» no hay
- * retículo, pulsos ni sacudida: solo el borde, el fondo y el ícono.
- */
-/** Memo: al marcar uno, los otros cinco reciben las mismas props y no se repintan. */
+ * pulsos ni sacudida: solo el borde, el fondo y el ícono.
+ *
+ * Memo: al marcar uno, los otros cinco reciben las mismas props y no se repintan. */
 export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, compacta, id, onPress, caceria }: Props) {
   const reducido = useMovimientoReducido();
   const [tam, setTam] = useState({ ancho: 0, alto: 0 });
@@ -128,7 +127,7 @@ export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, co
   return (
     // Sin animación de entrada ni de salida: el renglón arrancaba en opacidad 0 y, si su keyframe no llegaba a
     // correr (seis a la vez, escalonados), se quedaba invisible ocupando su lugar y no se podía elegir.
-    <View>
+    <View style={styles.celda}>
       <Presionable
         onPress={() => onPress(id)}
         disabled={!interactivo}
@@ -162,11 +161,9 @@ export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, co
             {estado === 'perdida' ? <Icon name="reveal" size="lg" color={color.correct} /> : null}
           </Animated.View>
 
-          <Text style={[styles.texto, marcada && styles.textoMarcado]}>{label}</Text>
-          {estado === 'perdida' ? <Text style={styles.etiqueta}>Esta sí iba</Text> : null}
-
-          <View style={StyleSheet.absoluteFill} pointerEvents="none">
-            <Reticulo activo={estado === 'marcada'} />
+          <View style={styles.textos}>
+            <Text style={[styles.texto, estado === 'marcada' && styles.textoMarcado]}>{label}</Text>
+            {estado === 'perdida' ? <Text style={styles.etiqueta}>Esta sí iba</Text> : null}
           </View>
         </Animated.View>
       </Presionable>
@@ -175,20 +172,24 @@ export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, co
 });
 
 const styles = StyleSheet.create({
+  // Dos por renglón: crecen parejas y nunca caben tres.
+  celda: { flexBasis: '45%', flexGrow: 1 },
   fila: {
+    flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
+    gap: space.sm,
     paddingHorizontal: space.md,
+    paddingVertical: space.sm,
     borderRadius: radius.md,
-    borderWidth: 1,
+    borderWidth: 2,
   },
   casilla: {
     width: LADO_CASILLA,
     height: LADO_CASILLA,
     borderRadius: radius.sm,
     borderWidth: GROSOR_CASILLA,
-    borderColor: color.textFaint,
+    borderColor: color.neutral400,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -196,13 +197,13 @@ const styles = StyleSheet.create({
   casillaCazada: { backgroundColor: color.correct, borderColor: color.correct },
   casillaNoIba: { borderColor: color.wrong },
   casillaSola: { borderWidth: 0 },
+  textos: { flex: 1 },
   texto: {
-    flex: 1,
-    fontFamily: font.family.body,
+    fontFamily: font.family.bodyStrong,
     fontSize: font.size.md,
     lineHeight: font.size.md * 1.4,
     color: color.text,
   },
-  textoMarcado: { fontFamily: font.family.heading },
+  textoMarcado: { color: color.accentDeep },
   etiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
 });

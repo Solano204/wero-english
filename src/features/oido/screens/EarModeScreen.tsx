@@ -2,23 +2,18 @@ import React, { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Vidrio } from '@/shared/ui/Vidrio';
-import { Button, EmptyState, ErrorCarga, Header, IconButton, Screen } from '@/shared/ui';
-import { Hueso, HuesoBoton, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
-import { AnilloRadio } from '@/features/oido/components/AnilloRadio';
-import { BarraSesion } from '@/shared/ui/fx/BarraSesion';
+import { Badge, Card, EmptyState, ErrorCarga, Header, Icon, IconButton, Presionable, ProgressBar, Screen } from '@/shared/ui';
+import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
-import { color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, space } from '@/theme';
+import { color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useModoOido } from '@/features/oido/hooks/useModoOido';
 
-/** Diámetro del anillo: con poco alto (menos de 700 dp) baja para que todo quepa sin scroll. */
-const ANILLO = 176;
-
-const ANILLO_COMPACTO = 144;
-
-const ALTO_COMPACTO = 700;
+/** El botón de reproducir: el círculo y el halo que lo rodea. */
+const LADO_PLAY = 84;
+const HALO_PLAY = 8;
+const LADO_BOTON = LADO_PLAY + HALO_PLAY * 2;
 
 // Copias locales: un worklet captura un texto, no el objeto de tema entero.
 const APAGADA = color.textMuted;
@@ -61,7 +56,7 @@ function Traduccion({ texto, luz }: { texto: string; luz: boolean }) {
  * tiene un botón principal: no se mira, se escucha.
  */
 export function EarModeScreen() {
-  const { nav, altoVentana, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, vozEs, analisisEn, analisisEs, bolsillo, despertar, estiloBrillo, alternar, saltar } = useModoOido();
+  const { nav, queue, idx, playing, empezo, pausadoPorSistema, pasoIdx, carga, loading, actual, vozEn, analisisEn, despertar, estiloBrillo, alternar, saltar } = useModoOido();
   const { bottom: insetAbajo } = useSafeAreaInsets();
 
   if (carga.estado === 'error') {
@@ -79,12 +74,13 @@ export function EarModeScreen() {
         <Header onBack={() => nav.goBack()} title="Modo oído" />
         {carga.demora ? (
           <ProveedorEsqueleto etiqueta="Preparando el modo oído" style={styles.esqueletoRaiz}>
-            <HuesoCirculo diametro={176} style={styles.esqueletoCentrado} />
-            <View style={styles.esqueletoTexto}>
-              <Hueso width="80%" height={22} style={styles.esqueletoCentrado} />
-              <Hueso width="55%" height={16} style={styles.esqueletoCentrado} />
-            </View>
-            <HuesoBoton size="lg" style={styles.esqueletoCentrado} width={220} />
+            <Card style={styles.tarjeta}>
+              <Hueso width={140} height={layout.etiqueta} radius={radius.pill} />
+              <Hueso width="80%" height={font.size.display} />
+              <Hueso width="55%" height={font.size.lg} />
+            </Card>
+            <View style={styles.flex} />
+            <HuesoCirculo diametro={LADO_BOTON} style={styles.esqueletoCentrado} />
           </ProveedorEsqueleto>
         ) : null}
       </Screen>
@@ -111,8 +107,8 @@ export function EarModeScreen() {
   // Solo resalta mientras de verdad está sonando: pasoIdx se queda
   // congelado en el paso a retomar cuando está en pausa.
   const sonandoEs = playing && idioma === 'es';
-  const suena = sonandoEs ? vozEs : vozEn;
-  const envolvente = (sonandoEs ? analisisEs : analisisEn)?.envolvente ?? [];
+  const estado = playing ? (sonandoEs ? 'Sonando en español' : 'Sonando en inglés') : empezo ? 'En pausa' : 'Listo para empezar';
+  const accion = playing ? 'Pausar' : pausadoPorSistema ? 'Seguir escuchando' : empezo ? 'Reanudar' : 'Empezar';
 
   return (
     <Screen padded={false} edges={['top']} transicionCarga={carga.huboEsqueleto ? 'contenido' : undefined}>
@@ -125,37 +121,35 @@ export function EarModeScreen() {
         }}
       >
       <Animated.View style={[styles.cabeza, estiloBrillo]}>
-        <Header onBack={() => nav.goBack()} title="Modo oído" subtitle={`${idx + 1} de ${queue.length}`} />
-        <View style={styles.barra}>
-          <BarraSesion hecho={idx} meta={queue.length} />
-        </View>
+        <Header onBack={() => nav.goBack()} title="Modo oído" subtitle={`Frase ${idx + 1} de ${queue.length}`} />
+        <ProgressBar value={idx} total={queue.length} />
       </Animated.View>
 
       <ScrollView style={styles.flex} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-        <AnilloRadio
-          voz={suena}
-          envolvente={envolvente}
-          diametro={altoVentana < ALTO_COMPACTO ? ANILLO_COMPACTO : ANILLO}
-          idioma={idioma}
-          activo={playing}
-          bolsillo={bolsillo}
-        />
-
-        <Animated.View key={actual.id} entering={fraseEntra()} exiting={fraseSale()} style={styles.frase}>
-          {analisisEn ? <FraseKaraoke palabras={analisisEn.palabras} voz={vozEn} tamano="display" apagada={sonandoEs} /> : null}
-          <Traduccion texto={actual.spanish_main} luz={sonandoEs} />
-          <Animated.View style={estiloBrillo}>
-            <PuntosRepeticion ronda={ronda} />
+        <Card style={styles.tarjeta}>
+          <Badge label={estado} tone={playing ? 'accent' : 'neutral'} />
+          <Animated.View key={actual.id} entering={fraseEntra()} exiting={fraseSale()} style={styles.frase}>
+            {analisisEn ? <FraseKaraoke palabras={analisisEn.palabras} voz={vozEn} tamano="display" apagada={sonandoEs} /> : null}
+            <Traduccion texto={actual.spanish_main} luz={sonandoEs} />
           </Animated.View>
-        </Animated.View>
+          <Animated.View style={[styles.vuelta, estiloBrillo]}>
+            <PuntosRepeticion ronda={ronda} />
+            <Text style={styles.vueltaTexto} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              {`Vuelta ${ronda} de 3 · repítela en voz alta`}
+            </Text>
+          </Animated.View>
+        </Card>
 
         {empezo ? null : (
           // La salida va en su propia vista: el brillo anima la opacidad del texto y una animación de salida en el mismo
           // nodo pelearía por esa misma propiedad.
           <Animated.View exiting={desaparecer()}>
-            <Animated.Text style={[styles.hint, estiloBrillo]}>
-              Guarda el teléfono. Cada frase suena en inglés y en español, tres veces, para que la repitas en voz alta.
-            </Animated.Text>
+            <Animated.View style={[styles.hint, estiloBrillo]}>
+              <Icon name="headphones" size="md" color={color.textMuted} />
+              <Text style={styles.hintTexto}>
+                Guarda el teléfono. Cada frase suena en inglés y en español, tres veces, para que la repitas.
+              </Text>
+            </Animated.View>
           </Animated.View>
         )}
       </ScrollView>
@@ -166,17 +160,18 @@ export function EarModeScreen() {
         </Text>
       ) : null}
 
-      {/* Vidrio hasta la orilla: el área segura de abajo es parte de la barra, no una franja de otro tono. */}
       <Animated.View style={[styles.controles, { paddingBottom: space.lg + insetAbajo }, estiloBrillo]}>
-        <Vidrio />
         <IconButton icono="previous" etiqueta="Anterior" tamano="lg" onPress={() => saltar(-1)} disabled={idx === 0} />
-        <Button
-          label={playing ? 'Pausar' : pausadoPorSistema ? 'Seguir escuchando' : empezo ? 'Reanudar' : 'Empezar'}
-          icon={playing ? 'pause' : 'play'}
-          onPress={alternar}
-          size="lg"
-          style={styles.principal}
-        />
+        <View style={styles.principal}>
+          <Presionable onPress={alternar} accessibilityRole="button" accessibilityLabel={accion} style={styles.halo}>
+            <View style={styles.play}>
+              <Icon name={playing ? 'pause' : 'play'} size="xl" color={color.onPrimario} />
+            </View>
+          </Presionable>
+          <Text style={styles.accion} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {accion}
+          </Text>
+        </View>
         <IconButton
           icono="next"
           etiqueta="Siguiente"
@@ -191,36 +186,34 @@ export function EarModeScreen() {
 }
 
 const styles = StyleSheet.create({
-  esqueletoRaiz: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xxl, paddingHorizontal: space.xl },
+  esqueletoRaiz: { flex: 1, paddingBottom: space.xxl },
   esqueletoCentrado: { alignSelf: 'center' },
-  esqueletoTexto: { gap: space.sm, alignItems: 'center' },
   flex: { flex: 1 },
   cabeza: { paddingHorizontal: space.lg, paddingTop: space.sm },
-  // El halo de la barra ocupa 24 dp; se le devuelve lo que sobra para que no separe el contenido.
-  barra: { marginTop: -space.sm, marginBottom: -space.sm },
-  // El contenido se centra entre el encabezado y los controles; si una frase larga no cabe, la zona hace scroll.
+  // Si una frase larga no cabe entre el encabezado y los controles, la zona hace scroll.
   body: {
     flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: space.lg,
+    gap: space.md,
     paddingHorizontal: layout.screenPad,
-    paddingVertical: space.md,
+    paddingVertical: space.lg,
   },
-  frase: { alignSelf: 'stretch', alignItems: 'center', gap: space.md },
+  tarjeta: { alignItems: 'center', gap: space.lg, paddingVertical: space.xl },
+  frase: { alignSelf: 'stretch', alignItems: 'center', gap: space.sm },
+  vuelta: { alignItems: 'center', gap: space.sm },
+  vueltaTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },
   spanish: {
     fontFamily: font.family.body,
-    fontSize: font.size.xl,
-    lineHeight: font.size.xl * 1.3,
+    fontSize: font.size.lg,
+    lineHeight: font.size.lg * 1.35,
     textAlign: 'center',
   },
-  hint: {
+  hint: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md, paddingHorizontal: space.sm },
+  hintTexto: {
+    flex: 1,
     fontFamily: font.family.body,
-    fontSize: font.size.md,
-    color: color.textFaint,
-    textAlign: 'center',
-    lineHeight: font.size.md * 1.5,
-    paddingHorizontal: space.lg,
+    fontSize: font.size.nota,
+    lineHeight: font.size.nota * 1.45,
+    color: color.textMuted,
   },
   // Justo encima de los controles: se entiende de un vistazo por qué dejó de sonar.
   pausado: {
@@ -231,17 +224,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingBottom: space.xs,
   },
-  // Los controles van fijos abajo, con el aspecto del footer de `Screen`, en la zona del pulgar.
+  // Los controles van fijos abajo, en la zona del pulgar.
   controles: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
-    paddingHorizontal: layout.screenPad,
+    justifyContent: 'space-between',
+    paddingHorizontal: space.xxl,
     paddingTop: space.md,
-    paddingBottom: space.lg,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.bordeVidrio,
-    overflow: 'hidden',
   },
-  principal: { flex: 1 },
+  principal: { alignItems: 'center', gap: space.xs },
+  halo: {
+    width: LADO_BOTON,
+    height: LADO_BOTON,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.accentSoft,
+  },
+  play: {
+    width: LADO_PLAY,
+    height: LADO_PLAY,
+    borderRadius: radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.primario,
+  },
+  accion: { fontFamily: font.family.bodyStrong, fontSize: font.size.nota, color: color.textMuted },
 });

@@ -11,7 +11,6 @@ import { navigationRef } from '@/shared/navegacion/navigationRef';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { ErrorBoundary } from '@/shared/ui/ErrorBoundary';
-import { TransicionHoy } from '@/app/navegacion/TransicionHoy';
 import { useBarraOculta } from '@/app/arranque/useBarraOculta';
 import { OCULTAR_BARRA_ESTADO } from '@/config/pantalla';
 import * as audio from '@/services/audio';
@@ -93,7 +92,6 @@ export default function App() {
           >
             <StatusBar hidden={OCULTAR_BARRA_ESTADO} style={tema.claro ? 'dark' : 'light'} />
             <RootNavigator />
-            <TransicionHoy />
           </NavigationContainer>
         </ErrorBoundary>
       </SafeAreaProvider>

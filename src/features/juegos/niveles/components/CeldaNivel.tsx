@@ -8,7 +8,6 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Icon } from '@/shared/ui/Icon';
 import { Presionable } from '@/shared/ui/Presionable';
 import { etiquetaNivel, type EstadoNivel } from '@/domain/niveles';
@@ -21,7 +20,6 @@ import {
   motionLogro,
   motionSpring,
   radius,
-  senal,
   space,
 } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -88,8 +86,8 @@ interface Props {
  *  - perfecto: `surface` con un filo dorado y tres estrellas llenas;
  *  - hecho: `surface` con las estrellas que tiene;
  *  - abierto sin jugar: `surfaceAlt` con tres estrellas vacías;
- *  - actual: el degradado `senal`, con el número en `onAccent` y su anillo. Mide lo MISMO que las demás: el anillo y
- *    las estrellas van dentro de su lado (antes crecía un 12 % y su anillo fijo otro 20 %, y se encimaba con el
+ *  - actual: relleno de marca, con «Sigue» bajo el número y su anillo. Mide lo MISMO que las demás: el anillo y
+ *    el texto van dentro de su lado (antes crecía un 12 % y su anillo fijo otro 20 %, y se encimaba con el
  *    encabezado o con la fila de abajo);
  *  - con anuncio: borde punteado, `play` y «Anuncio»;
  *  - bloqueado: el fondo, el número apagado y un candado.
@@ -101,7 +99,7 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
   const actual = estado === 'actual';
   const anuncio = estado === 'anuncio';
   const bloqueado = estado === 'bloqueado';
-  const conEstrellas = estado === 'perfecto' || estado === 'hecho' || estado === 'abierto' || actual;
+  const conEstrellas = estado === 'perfecto' || estado === 'hecho' || estado === 'abierto';
 
   // Un anuncio acaba de abrir esta celda: el borde punteado se vuelve sólido y el candado se abre.
   const [desbloqueando, setDesbloqueando] = useState(false);
@@ -124,9 +122,9 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
         estado === 'abierto' && styles.abierto,
         anuncio && styles.anuncio,
         bloqueado && styles.bloqueado,
+        actual && styles.actual,
       ]}
     >
-      {actual ? <LinearGradient colors={senal} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
       {anuncio ? <BordePunteado ancho={lado} alto={lado} /> : null}
       {desbloqueando ? <DesbloqueoCelda lado={lado} /> : null}
 
@@ -137,10 +135,15 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
         {n}
       </Text>
 
+      {actual ? (
+        <Text maxFontSizeMultiplier={1.2} style={styles.sigue}>
+          Sigue
+        </Text>
+      ) : null}
       {conEstrellas ? (
         <EstrellasCelda
-          llenas={actual ? 0 : estrellas}
-          colorVacia={actual ? color.onPrimario : color.textFaint}
+          llenas={estrellas}
+          colorVacia={color.textFaint}
           // Un logro enciende solo las estrellas nuevas (con destello); la cascada de entrada, todas las que tiene.
           encenderDesde={logro ? logro.antes : cascada !== undefined && estrellas > 0 ? 0 : undefined}
           retraso={logro ? RETRASO_LOGRO : (cascada ?? 0)}
@@ -204,7 +207,9 @@ const styles = StyleSheet.create({
   abierto: { backgroundColor: color.cardVidrio, borderColor: color.bordeVidrio },
   anuncio: { backgroundColor: color.surfaceAlt, borderWidth: 1, borderColor: color.accentSoft },
   bloqueado: { backgroundColor: color.surfaceAlt, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
-  numero: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
+  actual: { backgroundColor: color.primario, borderColor: color.primario, gap: 0 },
+  sigue: { fontFamily: font.family.bodyStrong, fontSize: font.size.mini, color: color.onPrimario },
+  numero: { fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
   numeroActual: { color: color.onPrimario },
   numeroApagado: { color: color.textFaint },
   play: { position: 'absolute', top: space.xs, right: space.xs },

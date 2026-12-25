@@ -14,7 +14,7 @@ interface BloqueProps {
 /**
  * Bloque con el brillo del esqueleto (ver `@/components/esqueleto`). Necesita
  * un `ProveedorEsqueleto` arriba para brillar; `SkeletonLista` ya trae el
- * suyo. Se conserva este nombre porque `ConsolaHoy` y otras pantallas ya lo
+ * suyo. Se conserva este nombre porque otras pantallas ya lo
  * usan suelto, superpuesto a su propio contenido.
  */
 export function Skeleton({ height = 16, width = '100%', relleno = false, style }: BloqueProps) {

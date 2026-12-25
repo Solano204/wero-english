@@ -10,7 +10,7 @@ import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
  * llama en cada toque: lo regresa y vuelve a armar la cuenta. Sin `activo` (en pausa, sin foco o en segundo
  * plano) no hay cuenta ni velo. Nada de esto toca el audio. Con «reducir movimiento» el brillo cambia sin fundido.
  */
-export function useBolsillo(activo: boolean): { bolsillo: boolean; brillo: SharedValue<number>; despertar: () => void } {
+export function useBolsillo(activo: boolean): { brillo: SharedValue<number>; despertar: () => void } {
   const reducido = useMovimientoReducido();
   const [bolsillo, setBolsillo] = useState(false);
   const brillo = useSharedValue(1);
@@ -45,5 +45,5 @@ export function useBolsillo(activo: boolean): { bolsillo: boolean; brillo: Share
     brillo.set(reducido ? destino : withTiming(destino, { duration: motionDuration.lento, easing: motionEasing.entrar }));
   }, [bolsillo, reducido, brillo]);
 
-  return { bolsillo, brillo, despertar };
+  return { brillo, despertar };
 }

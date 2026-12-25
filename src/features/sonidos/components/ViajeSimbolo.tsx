@@ -4,15 +4,15 @@ import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { color, font, motionDuration, motionEasing } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
-import { SIMBOLO_CHIP } from './IndiceFonemas';
+import { SIMBOLO_FICHA } from './FichaSonido';
 
 /** El símbolo grande de la página, en dp. */
 export const SIMBOLO_GRANDE = 64;
 const CAJA_ANCHO = 240;
 const CAJA_ALTO = 96;
-const ESCALA_INICIAL = SIMBOLO_CHIP / SIMBOLO_GRANDE;
+const ESCALA_INICIAL = SIMBOLO_FICHA / SIMBOLO_GRANDE;
 
-/** El símbolo que viaja: sale de su chip del índice y va a la página, medidos ambos en la ventana. */
+/** El símbolo que viaja: sale de la ficha del índice y va a la página, medidos ambos en la ventana. */
 export interface Viaje {
   /** El símbolo sin barras. */
   ipa: string;
@@ -27,7 +27,7 @@ interface Props {
 }
 
 /**
- * El chip que viaja y crece hasta el símbolo grande de la página, en `escena` con la curva de lo que entra. Solo
+ * El símbolo que viaja y crece hasta el símbolo grande de la página, en `escena` con la curva de lo que entra. Solo
  * `transform` y `opacity`. Espera a que la página diga dónde está su símbolo; mientras tanto no se ve. Las
  * medidas son de la ventana: se restan del lugar de esta capa para no depender de la barra de estado.
  */

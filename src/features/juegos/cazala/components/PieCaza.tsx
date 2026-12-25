@@ -5,6 +5,7 @@ import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue,
 import { Button } from '@/shared/ui';
 import { color, font, layout, motionDuration, motionEasing, reflejo, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
+import { MARCAS } from '@/features/juegos/cazala/hooks/useRondaCazala';
 
 /** Alto del pie: el del botón grande, para que no cambie de tamaño al revisar. */
 const ALTO_PIE = 58;
@@ -68,6 +69,7 @@ interface Props {
  */
 export function PieCaza({ marcadas, revisada, ultima, compacta, esperando, onRevisar, onSiguiente }: Props) {
   const size = compacta ? 'md' : 'lg';
+  const faltan = MARCAS - marcadas;
   return (
     <View style={[styles.pie, { minHeight: compacta ? layout.tapMin : ALTO_PIE }]}>
       {revisada ? (
@@ -82,12 +84,15 @@ export function PieCaza({ marcadas, revisada, ultima, compacta, esperando, onRev
         />
       ) : (
         <View style={styles.fila}>
-          <Text style={styles.contador}>{marcadas} de 3 marcadas</Text>
+          <View style={styles.contador}>
+            <Text style={styles.marcadas}>{`${marcadas} de ${MARCAS} marcadas`}</Text>
+            <Text style={styles.faltan}>{faltan > 0 ? `Marca ${faltan} más para revisar` : 'Ya puedes revisar'}</Text>
+          </View>
           <Button
             label="Revisar"
             size={size}
-            disabled={marcadas !== 3}
-            fondo={<Destello activo={marcadas === 3} />}
+            disabled={faltan !== 0}
+            fondo={<Destello activo={faltan === 0} />}
             onPress={onRevisar}
           />
         </View>
@@ -99,6 +104,8 @@ export function PieCaza({ marcadas, revisada, ultima, compacta, esperando, onRev
 const styles = StyleSheet.create({
   pie: { justifyContent: 'center' },
   fila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
-  contador: { flex: 1, fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
+  contador: { flex: 1 },
+  marcadas: { fontFamily: font.family.heading, fontSize: font.size.fila, color: color.text },
+  faltan: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   reflejo: { position: 'absolute', top: 0, bottom: 0, left: 0, width: `${ANCHO_REFLEJO * 100}%` },
 });

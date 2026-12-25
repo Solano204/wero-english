@@ -62,3 +62,18 @@ export function textoMeta(m: Meta | null): string | null {
       return m.texto;
   }
 }
+
+/** Un renglón de lista: el dato se lee en la misma línea que la descripción; solo «Nuevo» va aparte, como etiqueta. */
+export function renglonDe(corta: string, m: Meta | null): { corta: string; meta: Meta | null } {
+  if (!m) return { corta, meta: null };
+  switch (m.tipo) {
+    case 'atoradas':
+      return { corta: m.n === 1 ? 'La que más fallas' : `Las ${m.n} que más fallas`, meta: null };
+    case 'guardadas':
+      return { corta: conteo(m.n, 'frase guardada con estrella', 'frases guardadas con estrella'), meta: null };
+    case 'texto':
+      return { corta: `${corta} · ${m.texto}`, meta: null };
+    default:
+      return { corta, meta: m };
+  }
+}

@@ -97,7 +97,7 @@ export function BloqueEscucha({
       <Card compacta>
         {conInstruccion ? (
           <Animated.Text entering={aparecer()} exiting={desaparecer(motionDuration.rapido)} style={styles.instruccion}>
-            Escucha y marca las tres reducciones que oíste
+            Escucha y marca las 3 reducciones que oíste
           </Animated.Text>
         ) : null}
         <View style={styles.fila}>
@@ -113,13 +113,12 @@ export function BloqueEscucha({
 
 const styles = StyleSheet.create({
   instruccion: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.4,
-    color: color.textMuted,
-    textAlign: 'center',
+    fontFamily: font.family.heading,
+    fontSize: font.size.lg,
+    lineHeight: font.size.lg * 1.35,
+    color: color.text,
   },
-  fila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   onda: { height: ALTO_ONDA, alignSelf: 'stretch' },
   ondaLado: { flex: 1, minWidth: 48, height: ALTO_ONDA },
   marca: {
