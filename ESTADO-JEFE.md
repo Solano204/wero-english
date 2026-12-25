@@ -291,6 +291,45 @@ Worker (identificador de la cuenta, segundos usados y, nuevo, las últimas 100 c
 **Estado:** `verificar` 73 de 73; build 4 (2 min 29 s) instalado; tag `v-24dic-tarde` en el último commit.
 Sigue sin probarse una conversación de voz real (la hace Javier, después del deploy del Worker).
 
+### Voz: tres defectos tras la primera conversación real (24 dic 2026, ~19:30)
+
+Javier probó: la voz conecta, oye y contesta. Defectos: (1) se corta sola a los ~10 s, (2) pide elegir cuenta al tocar
+Hablar, (3) la corrección no sale escrita.
+
+**(1) El corte — CAUSA AÚN NO VISTA EN REGISTRO.** Lo que sí se sabe:
+- No es saldo: la pantalla marcaba 4 minutos. El Worker desplegado era el de hoy (17:27).
+- No es el reloj del Worker: la lógica se extrajo a `wero-voz-worker/src/conversacion.ts` y una prueba corre una
+  plática sana de 90 s con reloj simulado sin que se corte (rota a propósito: truena).
+- Quedan como sospechosos: que el modelo cierre su lado, o algo en la app (eco que interrumpe a Wero, la pantalla).
+- Para verlo sin deducir: el Worker ahora escribe una línea por conversación al cerrar
+  (`{"voz":"fin", motivo, origen: reloj|app|modelo, codigo, razon, abiertaSeg, hablandoSeg, cobradoSeg}`) y se lo
+  manda a la app, que lo muestra bajo el aviso ("Detalle: modelo · 1011 · …"). Si la conversación NO se cierra y solo
+  calla Wero, es eco/interrupción y hay que mirarlo en la app.
+- Se grabó 20 min (`wrangler tail`, logcat, pantalla) pero Javier no llegó a probar en esa ventana.
+
+**(2) Selector de cuentas — HECHO en código.** `iniciarSesionAutomatica` no es silencioso con varias cuentas. Ahora
+el Worker da su propia sesión de voz (`POST /voz/sesion`, firmada con `SESION_SECRET`, 30 días) y la app la guarda por
+cuenta (`src/services/sesionVoz.ts`, AsyncStorage) y la usa en silencio; también usa el token de la entrada reciente
+(`src/services/tokenGoogle.ts`, solo memoria). A Google se le pregunta solo si no hay nada, y su token debe ser de la
+cuenta con la que se entró. La PRIMERA vez tras instalar todavía sale el selector una vez.
+
+**(3) Transcripción — HECHO en código.** El Worker nunca la pedía; ahora el setup pide `inputAudioTranscription` y
+`outputAudioTranscription`. La app la lee (`texto`, `turno`), decodifica UTF-8 de verdad y la dibuja en
+`ConversacionVozScreen` (FlatList; Tú a la derecha, Wero a la izquierda); se conserva al colgar.
+
+**Pruebas:** Worker 38 en verde (10 roturas truenan, 2 reescrituras pasan; una rotura resultó ser un cambio sin
+efecto). App `check:voz-en-vivo` 29 pruebas, una monta la pantalla real de punta a punta (16 roturas truenan, 2
+reescrituras pasan). `verificar` 73 de 73. Commit `4cfad` (los tres temas van juntos: tocan los mismos archivos).
+Build 5 instalado.
+
+**Deploy del Worker (Javier), dentro de `wero-voz-worker`:**
+1. `npm test` y `npm run typecheck`
+2. `npx wrangler secret put SESION_SECRET` (secreto NUEVO de 32+ caracteres; distinto del de admin)
+3. `npx wrangler deploy`
+
+**Prueba después del deploy:** registros abiertos (tail + logcat + pantalla); Javier toca Hablar, elige su cuenta UNA
+vez, conversa más de un minuto, cuelga y vuelve a tocar Hablar (ya no debe salir el selector).
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
