@@ -84,21 +84,23 @@ export function Grafica({ dias, ancho, activo, retraso = 0 }: Props & { ancho: n
   }, [activo, reducido, retraso, progreso]);
 
   // Las columnas suben una tras otra: cada una empieza `columna` ms después de la anterior.
-  const dibujar = (alturas: number[]) => {
+  const dibujar = (alturas: number[], avance: number) => {
     'worklet';
     const trazo = Skia.Path.Make();
     const radio = Math.min(RADIO_COLUMNA, columna / 2);
     const duracion = motionSenal.espectro - (n - 1) * motionSenal.columna;
     for (let i = 0; i < n; i++) {
-      const t = Math.min(1, Math.max(0, (progreso.get() * motionSenal.espectro - i * motionSenal.columna) / duracion));
+      const t = Math.min(1, Math.max(0, (avance * motionSenal.espectro - i * motionSenal.columna) / duracion));
       const alto = (alturas[i] ?? 0) * (1 - (1 - t) * (1 - t) * (1 - t));
       if (alto < 0.5) continue;
       trazo.addRRect(Skia.RRectXY(Skia.XYWHRect(xs[i] ?? 0, ALTO - alto, columna, alto), radio, radio));
     }
     return trazo;
   };
-  const totales = useDerivedValue(() => dibujar(altos));
-  const aciertos = useDerivedValue(() => dibujar(altosAciertos));
+  // `progreso` is read here and not inside `dibujar`: Reanimated only watches the values it finds directly in the
+  // updater. Read inside the helper, nothing redrew the columns when they rose and they stayed at height 0.
+  const totales = useDerivedValue(() => dibujar(altos, progreso.get()));
+  const aciertos = useDerivedValue(() => dibujar(altosAciertos, progreso.get()));
   const guiaX = useDerivedValue(() => (seleccion.get() >= 0 ? (xs[seleccion.get()] ?? 0) - HUECO / 2 : -ancho));
   const guiaOpacidad = useDerivedValue(() => mostrar.get() * OPACIDAD_GUIA);
 
