@@ -12,6 +12,7 @@ export interface PerfilGoogle {
 interface WeroGoogleAuthNativeModule {
   iniciarSesion(serverClientId: string): Promise<PerfilGoogle>;
   iniciarSesionAutomatica(serverClientId: string): Promise<PerfilGoogle | null>;
+  tokenDeCuenta(serverClientId: string, correo: string): Promise<{ idToken: string; sub: string } | null>;
   cerrarSesion(): Promise<void>;
 }
 
@@ -47,6 +48,15 @@ export function iniciarSesionAutomatica(): Promise<PerfilGoogle | null> {
   if (!nativo || !disponible) return Promise.resolve(null);
   // Al abrir la app nunca debe fallar hacia afuera: cualquier problema es "no hay cuenta".
   return nativo.iniciarSesionAutomatica(SERVER_CLIENT_ID).catch(() => null);
+}
+
+/**
+ * A fresh idToken for one specific account, named by its email, without showing anything: no sheet, no account list.
+ * For someone already signed in to the app with that account. Null when Google will not give it silently.
+ */
+export function tokenDeCuenta(correo: string): Promise<{ idToken: string; sub: string } | null> {
+  if (!nativo || !disponible || typeof nativo.tokenDeCuenta !== 'function') return Promise.resolve(null);
+  return nativo.tokenDeCuenta(SERVER_CLIENT_ID, correo).catch(() => null);
 }
 
 /** Limpia el estado de Credential Manager (ClearCredentialStateRequest). */

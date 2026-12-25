@@ -45,6 +45,8 @@ async function haySocket(m) {
 const SALDO = { plan: 'prueba', disponibleSeg: 300, reinicioMs: null };
 /** The Google account the person is signed in with. */
 const SUB = 'sub-de-la-cuenta';
+const CORREO = 'persona@example.com';
+const CUENTA = { sub: SUB, correo: CORREO };
 const AHORA = Date.UTC(2026, 11, 24, 18);
 const DIA = 86_400_000;
 const binario = (obj) => new TextEncoder().encode(JSON.stringify(obj)).buffer;
@@ -69,6 +71,8 @@ function mundo(cambios = {}) {
       olvidar: async (sub) => { pasos.push(`olvidar ${sub}`); m.guardadas.delete(sub); },
     },
     tokenDeEntrada: () => null,
+    // Asking for one named account without UI: by default the phone cannot give it, as on a brand-new install.
+    tokenSilencioso: async (correo) => { pasos.push(`silencioso ${correo}`); return null; },
     enviar: async () => ({ status: 503, cuerpo: { error: 'sin_sesiones' } }),
     ahora: () => m.ahora,
     pedir: async (url, cabeceras) => { pasos.push(`pedir ${url} ${cabeceras.Authorization}`); return { status: 200, cuerpo: SALDO }; },
@@ -84,7 +88,7 @@ function mundo(cambios = {}) {
     esperar: (ms, fn) => { m.reloj = { ms, fn }; return () => { m.reloj = null; }; },
   };
   m.piezas = { ...m.piezas, ...cambios, audio: { ...m.piezas.audio, ...cambios.audio } };
-  m.abrir = (sub = SUB) => servicio.abrirConversacion(sub, (motivo) => m.terminos.push(motivo), m.piezas);
+  m.abrir = (cuenta = CUENTA) => servicio.abrirConversacion(cuenta, (motivo) => m.terminos.push(motivo), m.piezas);
   /** Opens and gets the model to say it is ready. */
   m.conectar = async () => {
     const promesa = m.abrir();
@@ -121,6 +125,7 @@ await prueba('abrir: sesión, saldo y permiso antes que nada; el micrófono no s
   const promesa = m.abrir();
   await haySocket(m);
   assert.deepEqual(m.pasos, [
+    `silencioso ${CORREO}`,
     'token',
     `pedir ${VOZ.workerUrl}/voz/saldo Bearer tok-123`,
     'permiso',
@@ -131,7 +136,7 @@ await prueba('abrir: sesión, saldo y permiso antes que nada; el micrófono no s
   const r = await promesa;
   assert.equal(r.ok, true);
   assert.deepEqual(r.saldo, SALDO);
-  assert.deepEqual(m.pasos.slice(4), [`audio.iniciar ${VOZ.tasaMicrofonoHz} ${VOZ.tasaVozHz}`, 'microfono.on']);
+  assert.deepEqual(m.pasos.slice(5), [`audio.iniciar ${VOZ.tasaMicrofonoHz} ${VOZ.tasaVozHz}`, 'microfono.on']);
   assert.equal(m.reloj, null, 'la espera de conexión siguió corriendo con la conversación ya abierta');
 });
 
@@ -281,7 +286,7 @@ await prueba('el saldo del Worker se pregunta con el token de la conversación; 
   assert.deepEqual(antes.pasos, [], 'preguntar el saldo le pidió un token a Google o llamó al Worker sin token');
 
   const m = mundo();
-  const promesa = fresco.abrirConversacion(SUB, () => {}, m.piezas);
+  const promesa = fresco.abrirConversacion(CUENTA, () => {}, m.piezas);
   await haySocket(m);
   m.socket.onmessage({ data: binario({ setupComplete: {} }) });
   (await promesa).cerrar();
@@ -418,6 +423,57 @@ await prueba('lo que el Worker devuelva como sesión solo se guarda si es de est
   assert.ok(!otra.pasos.some((p) => p.startsWith('enviar')), 'el token de otra cuenta se mandó al Worker');
 });
 
+// The case from the phone (24 dec 2026): signed in to the app, several Google accounts on the phone. `token` is
+// Android's sheet, which there shows the account chooser: it must not be reached.
+await prueba('con sesión iniciada en la app y varias cuentas en el teléfono, tocar «Hablar» no abre ningún selector', async () => {
+  const m = mundo({ tokenSilencioso: async (correo) => (correo === CORREO ? { idToken: 'tok-callado', sub: SUB } : null) });
+  m.piezas.token = async () => { m.pasos.push('SELECTOR'); return { idToken: 'tok-elegido', sub: SUB }; };
+  m.piezas.enviar = workerConSesiones(m);
+  assert.equal((await m.conectar()).ok, true);
+  assert.ok(!m.pasos.includes('SELECTOR'), 'se abrió el selector de cuentas con la sesión ya iniciada');
+  assert.ok(m.pasos.includes(`enviar ${VOZ.workerUrl}/voz/sesion Bearer tok-callado`), 'el token pedido en silencio no se cambió por una sesión');
+  assert.deepEqual(m.guardadas.get(SUB), sesionDe(SUB, 30), 'tras la primera vez debe quedar la sesión guardada');
+});
+
+await prueba('el token silencioso tiene que ser de la cuenta exacta: el de otra no se usa, y solo si no hay otro camino sale la hoja', async () => {
+  const deOtra = mundo({ tokenSilencioso: async () => ({ idToken: 'tok-de-otra', sub: 'otra-cuenta' }) });
+  assert.equal((await deOtra.conectar()).ok, true);
+  assert.ok(!deOtra.pasos.some((p) => p.includes('tok-de-otra')), 'se usó el token de otra cuenta');
+  assert.equal(deOtra.pasos.filter((p) => p === 'token').length, 1, 'sin token callado válido, queda la hoja de Android como último recurso');
+
+  const truena = mundo({ tokenSilencioso: async () => { throw new Error('servicios de Google caídos'); } });
+  assert.equal((await truena.conectar()).ok, true, 'un fallo al pedir en silencio no debe impedir hablar');
+  assert.equal(truena.pasos.filter((p) => p === 'token').length, 1);
+
+  const sinCorreo = mundo();
+  const promesa = servicio.abrirConversacion({ sub: SUB, correo: null }, () => {}, sinCorreo.piezas);
+  await haySocket(sinCorreo);
+  sinCorreo.socket.onmessage({ data: binario({ setupComplete: {} }) });
+  assert.equal((await promesa).ok, true);
+  assert.ok(!sinCorreo.pasos.some((p) => p.startsWith('silencioso')), 'sin correo no hay cuenta que nombrar');
+});
+
+await prueba('al entrar a la app la sesión de voz se obtiene ahí mismo y queda guardada; después nadie pregunta nada', async () => {
+  const entrada = mundo();
+  entrada.piezas.enviar = workerConSesiones(entrada);
+  assert.deepEqual(await servicio.canjearSesionDeVoz(SUB, 'tok-de-entrada', entrada.piezas), sesionDe(SUB, 30));
+  assert.deepEqual(entrada.guardadas.get(SUB), sesionDe(SUB, 30));
+
+  const despues = mundo();
+  despues.piezas.sesion.leer = async (sub) => entrada.guardadas.get(sub) ?? null;
+  despues.piezas.token = async () => { despues.pasos.push('SELECTOR'); return null; };
+  assert.equal((await despues.conectar()).ok, true);
+  assert.ok(!despues.pasos.some((p) => p === 'SELECTOR' || p.startsWith('silencioso')), 'con la sesión de la entrada no hace falta pedirle nada a Google');
+
+  // It never breaks signing in: no network, another account's session or a Worker without sessions leave nothing.
+  for (const enviar of [async () => { throw new Error('sin red'); }, async () => ({ status: 503, cuerpo: {} }), async () => ({ status: 200, cuerpo: { sub: 'otra-cuenta', ...sesionDe('otra-cuenta', 30) } })]) {
+    const m = mundo();
+    m.piezas.enviar = enviar;
+    assert.equal(await servicio.canjearSesionDeVoz(SUB, 'tok', m.piezas), null);
+    assert.equal(m.guardadas.size, 0);
+  }
+});
+
 /* ── the conversation as text (24 dec 2026): what the person said and what Wero answered, readable on screen ── */
 
 const trans = await importarTs('src/domain/transcripcionVoz.ts');
@@ -456,7 +512,7 @@ await prueba('texto: las piezas se juntan en renglones; cambia de renglón al ca
 await prueba('texto: la sesión entrega cada pieza en orden y avisa el fin de turno; nada antes de empezar ni después de colgar', async () => {
   const m = mundo();
   const piezas = [];
-  const promesa = servicio.abrirConversacion(SUB, () => {}, m.piezas, (p) => piezas.push(p));
+  const promesa = servicio.abrirConversacion(CUENTA, () => {}, m.piezas, (p) => piezas.push(p));
   await haySocket(m);
   m.socket.onmessage({ data: binario(dijo('demasiado pronto')) });
   m.socket.onmessage({ data: binario({ setupComplete: {} }) });
@@ -483,11 +539,11 @@ async function pantallaDeVoz() {
   const mundo = crearMundo({
     'src/theme/index.ts': cualquiera(),
     '@react-navigation/native': { useNavigation: () => ({ goBack() {} }) },
-    'modules/wero-google-auth/index.ts': { iniciarSesionAutomatica: async () => ({ idToken: 'tok-123', sub: SUB }) },
+    'modules/wero-google-auth/index.ts': { iniciarSesionAutomatica: async () => ({ idToken: 'tok-123', sub: SUB }), tokenDeCuenta: async () => null },
     'modules/wero-voz-audio/index.ts': { disponible: true, iniciar: async () => {}, reproducir() {}, vaciar() {}, detener() {}, alAudio: () => () => {} },
     'src/services/audio/nativo.ts': { permisoMicrofono: async () => true },
     'src/services/fallas.ts': { sinEsperar() {} },
-    'src/estado/useAuthStore.ts': { useAuthStore: (sel) => sel({ user: { id: 1, google_sub: SUB } }) },
+    'src/estado/useAuthStore.ts': { useAuthStore: (sel) => sel({ user: { id: 1, google_sub: SUB, email: CORREO } }) },
     'src/services/sesionVoz.ts': { leerSesionVoz: async () => null, guardarSesionVoz: async () => {}, olvidarSesionVoz: async () => {} },
     'src/data/repos/minutosVoz.ts': { leerMinutos: async () => null, guardarMinutos: async () => {}, descontarMinutos: async () => ({ plan: 'prueba', usadosSeg: 0, disponiblesSeg: 290, reinicioEn: null }) },
     'src/shared/hooks/useCarga.ts': { useCarga: () => DATOS },
@@ -549,7 +605,7 @@ await prueba('pantalla: al llegar una respuesta con corrección, lo que dijiste 
 await prueba('al cortarse, la app se entera de quién cerró y por qué: lo dice el Worker o, si se cayó la conexión, el propio socket', async () => {
   const delWorker = mundo();
   const fines = [];
-  let promesa = servicio.abrirConversacion(SUB, (motivo, detalle) => fines.push([motivo, detalle]), delWorker.piezas);
+  let promesa = servicio.abrirConversacion(CUENTA, (motivo, detalle) => fines.push([motivo, detalle]), delWorker.piezas);
   await haySocket(delWorker);
   delWorker.socket.onmessage({ data: binario({ setupComplete: {} }) });
   await promesa;
@@ -559,7 +615,7 @@ await prueba('al cortarse, la app se entera de quién cerró y por qué: lo dice
 
   const caida = mundo();
   fines.length = 0;
-  promesa = servicio.abrirConversacion(SUB, (motivo, detalle) => fines.push([motivo, detalle]), caida.piezas);
+  promesa = servicio.abrirConversacion(CUENTA, (motivo, detalle) => fines.push([motivo, detalle]), caida.piezas);
   await haySocket(caida);
   caida.socket.onmessage({ data: binario({ setupComplete: {} }) });
   await promesa;

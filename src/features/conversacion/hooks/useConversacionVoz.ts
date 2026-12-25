@@ -13,6 +13,7 @@ import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 export function useConversacionVoz() {
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
   const subDeLaCuenta = useAuthStore((s) => s.user?.google_sub ?? null);
+  const correoDeLaCuenta = useAuthStore((s) => s.user?.email ?? null);
   const [saldo, setSaldo] = useState<SaldoVoz | null>(null);
   const [estado, setEstado] = useState<EstadoConversacion | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -104,7 +105,8 @@ export function useConversacionVoz() {
     setDetalle('');
     setLineas([]);
     setEstado({ tipo: 'conectando' });
-    const r = await abrirConversacion(subDeLaCuenta, alTerminar, undefined, alTexto);
+    const cuenta = subDeLaCuenta ? { sub: subDeLaCuenta, correo: correoDeLaCuenta } : null;
+    const r = await abrirConversacion(cuenta, alTerminar, undefined, alTexto);
     if (!r.ok) {
       setAviso(avisoDeError(r.error));
       setEstado(trasFallar(r.error));
@@ -114,7 +116,7 @@ export function useConversacionVoz() {
     ultimoCobro.current = Date.now();
     alinear(r.saldo);
     setEstado({ tipo: 'hablando' });
-  }, [estado?.tipo, subDeLaCuenta, alTerminar, alTexto, alinear]);
+  }, [estado?.tipo, subDeLaCuenta, correoDeLaCuenta, alTerminar, alTexto, alinear]);
 
   const terminar = useCallback(async () => {
     if (estado?.tipo !== 'hablando') return;

@@ -3,6 +3,7 @@ import { useUnlockStore } from './useUnlockStore';
 import * as authService from '@/services/cuenta/auth';
 import { AuthFailure } from '@/services/cuenta/auth';
 import * as googleAuth from '@modules/wero-google-auth';
+import { canjearSesionDeVoz } from '@/services/canjeSesionVoz';
 import { olvidarSesionVoz } from '@/services/sesionVoz';
 import { olvidarTokenDeEntrada, recordarTokenDeEntrada } from '@/services/tokenGoogle';
 import { trasArranque } from '@/services/trasArranque';
@@ -117,6 +118,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const perfil = await googleAuth.iniciarSesion();
       recordarTokenDeEntrada(perfil.sub, perfil.idToken);
+      // The account was just chosen, on purpose: this is the moment to get the voice session, so that talking to
+      // Wero later never asks which account. Best effort; signing in does not wait for it.
+      void canjearSesionDeVoz(perfil.sub, perfil.idToken);
       const resultado = await authService.resolverGoogle(perfil);
       if (resultado.tipo === 'entro') {
         set({ user: resultado.usuario, status: 'signed', busy: false });

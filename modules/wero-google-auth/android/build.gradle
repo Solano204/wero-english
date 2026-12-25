@@ -26,4 +26,7 @@ dependencies {
   // Kotlin". Ya paso en 9bf47 y se arreglo en 4e402. No la subas sin
   // subir primero la version de Kotlin del proyecto.
   implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
+  // Silent idToken for one named account (GoogleSignIn.silentSignIn with setAccountName). Same version that
+  // credentials-play-services-auth already brings in; declared so the module can call it directly.
+  implementation "com.google.android.gms:play-services-auth:21.1.1"
 }

@@ -15,6 +15,8 @@ import androidx.credentials.exceptions.GetCredentialInterruptedException
 import androidx.credentials.exceptions.GetCredentialProviderConfigurationException
 import androidx.credentials.exceptions.GetCredentialUnsupportedException
 import androidx.credentials.exceptions.NoCredentialException
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -24,7 +26,9 @@ import expo.modules.kotlin.functions.Coroutine
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
 import org.json.JSONObject
 
 /**
@@ -75,6 +79,13 @@ class WeroGoogleAuthModule : Module() {
       }
     }
 
+    // Un idToken nuevo para UNA cuenta concreta (por su correo), sin mostrar nada: ni hoja ni lista de cuentas. Es
+    // para quien ya entró a la app con esa cuenta. La entrada automática de arriba no sirve para esto: con varias
+    // cuentas autorizadas en el teléfono muestra el selector. Devuelve null si Google no lo da en silencio.
+    AsyncFunction("tokenDeCuenta") Coroutine { serverClientId: String, correo: String ->
+      tokenSilencioso(serverClientId, correo)
+    }
+
     // Cerrar sesión o eliminar la cuenta: Credential Manager olvida la cuenta elegida, así que la
     // próxima entrada automática no entra sola con ella.
     AsyncFunction("cerrarSesion") Coroutine { ->
@@ -89,6 +100,30 @@ class WeroGoogleAuthModule : Module() {
           Log.w(TAG, "No se pudo limpiar Credential Manager: ${e.type} ${e.message}")
         }
       }
+    }
+  }
+
+  /** El idToken de esa cuenta y su `sub`, o null. Nunca abre interfaz: si haría falta, es null. */
+  @Suppress("DEPRECATION")
+  private suspend fun tokenSilencioso(serverClientId: String, correo: String): Map<String, Any?>? {
+    val contexto = appContext.reactContext ?: return null
+    if (serverClientId.isEmpty() || correo.isEmpty()) return null
+    return try {
+      val opciones = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+        .requestIdToken(serverClientId)
+        .requestEmail()
+        .setAccountName(correo)
+        .build()
+      val idToken = suspendCancellableCoroutine<String?> { continuacion ->
+        GoogleSignIn.getClient(contexto, opciones).silentSignIn().addOnCompleteListener { tarea ->
+          continuacion.resume(if (tarea.isSuccessful) tarea.result?.idToken else null)
+        }
+      } ?: return null
+      val sub = leerToken(idToken)?.optString("sub").orEmpty()
+      if (sub.isEmpty()) null else mapOf("idToken" to idToken, "sub" to sub)
+    } catch (e: Exception) {
+      Log.d(TAG, "Sin token silencioso: ${e.message}")
+      null
     }
   }
 

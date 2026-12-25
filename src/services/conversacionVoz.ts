@@ -9,12 +9,12 @@ import {
   urlDelSocket,
   type ErrorConexion,
   type MotivoFin,
-  sesionDeRespuesta,
   sesionUtil,
   type SaldoServidor,
   type SesionVoz,
 } from '@/domain/vozEnVivo';
 import { permisoMicrofono } from '@/services/audio/nativo';
+import { canjearSesionDeVoz as canjear } from '@/services/canjeSesionVoz';
 import { guardarSesionVoz, leerSesionVoz, olvidarSesionVoz } from '@/services/sesionVoz';
 import { tokenDeEntrada } from '@/services/tokenGoogle';
 import * as googleAuth from '@modules/wero-google-auth';
@@ -47,6 +47,8 @@ export interface PiezasVoz {
     guardar: (sub: string, sesion: SesionVoz) => Promise<void>;
     olvidar: (sub: string) => Promise<void>;
   };
+  /** A fresh idToken for exactly this account (by email), asked without showing anything. Null if it cannot be had quietly. */
+  tokenSilencioso: (correo: string) => Promise<{ idToken: string; sub: string } | null>;
   /** The idToken from signing in a moment ago, if any: it avoids asking Android again. */
   tokenDeEntrada: (sub: string) => string | null;
   /** POST without a body. */
@@ -75,6 +77,7 @@ export const piezasReales: PiezasVoz = {
   },
   permiso: permisoMicrofono,
   sesion: { leer: leerSesionVoz, guardar: guardarSesionVoz, olvidar: olvidarSesionVoz },
+  tokenSilencioso: (correo) => googleAuth.tokenDeCuenta(correo),
   tokenDeEntrada,
   enviar: async (url, cabeceras) => {
     const r = await fetch(url, { method: 'POST', headers: cabeceras });
@@ -120,6 +123,16 @@ export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<S
   }
 }
 
+/** The Google account the person is signed in to the app with. */
+export interface CuentaDeVoz {
+  sub: string;
+  correo: string | null;
+}
+
+/** The sign-in trade (see canjeSesionVoz.ts), with this session's own pieces. */
+export const canjearSesionDeVoz = (sub: string, idToken: string, piezas: PiezasVoz = piezasReales): Promise<SesionVoz | null> =>
+  canjear(sub, idToken, piezas.enviar, piezas.sesion.guardar);
+
 type Credencial = { ok: true; token: string; guardada: boolean } | { ok: false; error: ErrorConexion };
 
 /**
@@ -127,58 +140,57 @@ type Credencial = { ok: true; token: string; guardada: boolean } | { ok: false; 
  * idToken from signing in a moment ago; and only then Android, which may show Google's account chooser. Whatever
  * Google token is used must be of the account the person signed in with, and is traded for a session to keep.
  */
-async function credencialDe(sub: string, piezas: PiezasVoz, sinGuardada = false): Promise<Credencial> {
+async function credencialDe(cuenta: CuentaDeVoz, piezas: PiezasVoz, sinGuardada = false): Promise<Credencial> {
+  const { sub } = cuenta;
   if (!sinGuardada) {
     const guardada = await piezas.sesion.leer(sub).catch(() => null);
     if (sesionUtil(guardada, piezas.ahora())) return { ok: true, token: guardada.token, guardada: true };
   }
   let idToken = piezas.tokenDeEntrada(sub);
+  if (!idToken && cuenta.correo) {
+    // Already signed in to the app: the token is asked for that exact account, with no list to choose from.
+    const callado = await piezas.tokenSilencioso(cuenta.correo).catch(() => null);
+    if (callado && callado.sub === sub) idToken = callado.idToken;
+  }
   if (!idToken) {
+    // Last resort, only when nothing quiet worked: Android's own sheet.
     const credencial = await piezas.token();
     if (!credencial) return { ok: false, error: 'sesion' };
     if (credencial.sub !== sub) return { ok: false, error: 'otra_cuenta' };
     idToken = credencial.idToken;
   }
   // Trading it for a session is best effort: without it this conversation still opens, with Google's token.
-  try {
-    const r = await piezas.enviar(`${VOZ.workerUrl}/voz/sesion`, cabecerasDe(idToken));
-    const sesion = sesionDeRespuesta(r.status, r.cuerpo, sub);
-    if (sesion) {
-      await piezas.sesion.guardar(sub, sesion);
-      return { ok: true, token: sesion.token, guardada: false };
-    }
-  } catch {
-    // No session this time.
-  }
-  return { ok: true, token: idToken, guardada: false };
+  const sesion = await canjearSesionDeVoz(sub, idToken, piezas);
+  return { ok: true, token: sesion?.token ?? idToken, guardada: false };
 }
 
 /**
  * Opens the conversation: checks the session and the minutes before touching the microphone, waits for the model to be
  * ready, and only then lets audio flow both ways. `alTerminar` fires when the conversation ends on its own (the Worker
- * cut it or the connection dropped); it never fires after `cerrar()`. `subDeLaCuenta` is the Google account the person is
+ * cut it or the connection dropped); it never fires after `cerrar()`. `cuenta` is the Google account the person is
  * signed in with: the minutes are charged to the account of the token, so a token of another account is refused.
  */
 export async function abrirConversacion(
-  subDeLaCuenta: string | null,
+  cuenta: CuentaDeVoz | null,
   alTerminar: (motivo: MotivoFin, detalle: string) => void = () => undefined,
   piezas: PiezasVoz = piezasReales,
   /** Each piece of what is said, as text, and the end of each of Wero's turns (`null`). */
   alTexto: (pieza: { quien: 'tu' | 'wero'; texto: string } | null) => void = () => undefined
 ): Promise<ResultadoConexion> {
   if (!servicioConfigurado() || !piezas.audio.disponible) return { ok: false, error: 'no_disponible' };
-  if (!subDeLaCuenta) return { ok: false, error: 'sesion' };
+  if (!cuenta?.sub) return { ok: false, error: 'sesion' };
+  const subDeLaCuenta = cuenta.sub;
 
   let token: string;
   let saldo: { status: number; cuerpo: unknown };
   try {
-    let credencial = await credencialDe(subDeLaCuenta, piezas);
+    let credencial = await credencialDe(cuenta, piezas);
     if (!credencial.ok) return { ok: false, error: credencial.error };
     saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(credencial.token));
     // The Worker no longer accepts the session kept on the phone: it is dropped and the account is proven again.
     if (saldo.status === 401 && credencial.guardada) {
       await piezas.sesion.olvidar(subDeLaCuenta).catch(() => undefined);
-      credencial = await credencialDe(subDeLaCuenta, piezas, true);
+      credencial = await credencialDe(cuenta, piezas, true);
       if (!credencial.ok) return { ok: false, error: credencial.error };
       saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(credencial.token));
     }
