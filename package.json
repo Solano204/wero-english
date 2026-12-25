@@ -58,6 +58,7 @@
     "check:notas": "node scripts/check-notas.mjs",
     "check:diseno": "node scripts/check-diseno.mjs",
     "check:minutos": "node scripts/check-minutos.mjs",
+    "check:detalles": "node scripts/check-detalles.mjs",
     "check:shadowing": "node scripts/check-shadowing.mjs",
     "check:clips": "node scripts/check-clips.mjs",
     "check:conversacion": "node scripts/check-conversacion.mjs",
