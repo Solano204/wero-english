@@ -449,6 +449,18 @@ Pedido de Javier tras ver 17 capturas: el modelo de voz se saltaba errores, una 
 - **Pendiente de Javier:** aprobar la línea de crisis, `npx wrangler deploy` en `wero-voz-worker`, probar el corrector
   con `/voz/admin/corrector`, reponer minutos y hablar. Después: tag.
 
+### Corrector contra el modelo real (25 dic 2026, ~01:15)
+
+- **Falla vista en registro:** `gemini-3.8-flash` rechaza `MINIMAL` (400 en 93 ms); el reintento quitaba nivel Y esquema
+  y el modelo se pasó de 8 s. Antes de eso, sin tiempo de espera, daba 524.
+- **Arreglo en el Worker (54 pruebas, SIN DESPLEGAR):** modelo `gemini-3.6-flash` con `MINIMAL` (mismo precio); si
+  rechazan una opción se quita solo esa (`completa` → `sin_nivel` → `simple`); tras agotarse la espera no se repite;
+  tope de 2048 tokens; registro por intento sin llave ni frase. `/voz/admin/corrector` acepta `modelo` y `pensamiento`
+  para comparar (solo los pares de `CONFIG.correctorNiveles`). Velocidad real: sin medir.
+- **Línea de crisis:** aprobada; ese turno va en español sencillo. Falta oír cómo suena con la voz en `en-US`.
+- **Decidido:** el contador de la prueba gratis se conserva al borrar la cuenta. **Por decidir antes de publicar la
+  voz:** 120 min cuestan hasta 9.60 USD (pesimista) contra 99 MXN.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
