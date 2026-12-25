@@ -505,3 +505,24 @@ Regla de Javier: solo bugs; lo visual lo rediseña el diseñador con las captura
 - **Build:** release tarda ~9 min solo; 1 h 42 si corre junto con `verificar`.
 - **Teléfono:** ayudas en `C:\Users\GAMER\AppData\Local\Temp\claude\s\174535966984\scratchpad\crash\`
   (`ui.sh`, `tap.sh`, `sono.sh`). Cuenta de prueba `werotestaplicacion`, nunca la de Javier.
+
+## Rediseño completo (desde el 25 dic 2026)
+
+Diseño en `diseno/wero-diseno/` (segunda entrega, con anuncios, planes y modo principiante). Si la captura y el HTML
+no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos reales.
+
+| Fase | Qué | Estado |
+|---|---|---|
+| 1 | Tokens, fuentes y componentes (`check:componentes`) | hecho, con commit |
+| 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | código hecho; verificado y con commit; faltan build y capturas |
+| 3 | Pantallas por grupo | sin empezar; agentes sí o no: lo confirma Javier |
+| 4 | Mis notas (tabla v19, entra al respaldo de Google) | sin empezar; la pestaña solo tiene su lugar |
+| 5 | Verificación, build y capturas contra el diseño | sin empezar |
+| 6, 7 y 8 | Modo principiante, planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
+
+Navegación: cada pestaña es una sola pantalla. Todo lo demás vive en la pila de `RootNavigator`. Para volver a las
+pestañas se usa `popTo('Main')` o `volverAPestana`; `navigate('Main')` apilaría otra copia.
+
+Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
+puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
+`check-shadowing:127` (`<Card elevated`), `check-ruleta:192` (`PhrasalVerbo` en TabNavigator).

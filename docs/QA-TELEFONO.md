@@ -10,7 +10,7 @@ Marca cada casilla al probarla. Si algo falla, anótalo en "Cómo reportar".
 ## a) Arranque y navegación
 
 - [ ] Arranque: abre sin pantalla en blanco ni error y termina en Practicar (o en Onboarding o acceso si es cuenta nueva)
-- [ ] Fuentes: títulos en Bricolage Grotesque, cuerpo en Instrument Sans, IPA en Charis SIL; ningún texto en Roboto (mirar Practicar, Estudiar, Ajustes y Sonidos)
+- [ ] Fuentes: títulos en Figtree 800, cuerpo en Figtree, IPA en Charis SIL; ningún texto en Roboto (mirar Practicar, Estudiar, Ajustes y Sonidos)
 - [ ] Pestañas: Vocabulario, Practicar y Progreso; la activa se enciende y el ícono no cambia de forma
 - [ ] Al tocar una pestaña se siente el toque leve y no sale el ripple de Android
 - [ ] La barra de pestañas flota y el final de cada lista se puede leer y tocar; nada queda tapado

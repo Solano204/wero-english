@@ -1,7 +1,7 @@
 # Auditoría de diseño
 
 Qué reglas de `DESIGN.md` incumple hoy el código y cómo se comporta en pantallas, texto, rendimiento y audio. **No se corrigió nada.**
-Se regenera con `npm run audit:diseno` (análisis estático de 543 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
+Se regenera con `npm run audit:diseno` (análisis estático de 558 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
 
 <!-- PLAN:start -->
 ## Top 10
@@ -32,7 +32,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 |---|---|---|
 | COLOR-1 | colores de mundo que tiñen fondos grandes (portadas tintadas y rellenos) | 0 |
 | COLOR-3 | colores de marca (acento, primario, neutro) sin escala 50–900 | 0 |
-| COLOR-4 | pares texto/superficie bajo AA | 20 |
+| COLOR-4 | pares texto/superficie bajo AA | 22 |
 | TIPO-1 | familias: fuente del sistema, `CharisSIL` sin cargar, `monospace` | 0 |
 | TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 27 |
 | TIPO-2b | line-height del cuerpo fuera de 1.4–1.6 | 1 |
@@ -45,11 +45,11 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | IA-1b | líneas con glifos de texto como íconos | 2 |
 | IA-3 | sombras de color o fuera de tokens | 0 |
 | EST-carga | pantallas que cargan datos sin estado de carga | 1 |
-| EST-vacio | pantallas que cargan datos sin estado vacío | 3 |
+| EST-vacio | pantallas que cargan datos sin estado vacío | 4 |
 | EST-error | pantallas que cargan datos sin estado de error | 0 |
-| TXT-1 | texto de contenido cortado con `numberOfLines={1}` | 1 |
+| TXT-1 | texto de contenido cortado con `numberOfLines={1}` | 2 |
 | TXT-2 | texto de contenido variable en una fila con ícono, botón o badge sin poder encogerse | 0 |
-| RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 6 |
+| RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 7 |
 | RND-2 | hooks con dependencias que cambian en cada render | 0 |
 | RND-3 | estado por intervalo, cuadro o scroll que repinta toda la pantalla | 1 |
 | AUD-1 | audios de los JSON que no están en el bundle o están vacíos | 20965 |
@@ -71,8 +71,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - (ninguno)
 
 **COLOR-2 · Degradados dentro de un mismo tono.** Las portadas usan un solo degradado neutro (`gradiente.neutro`). El degradado de la señal (`senal`) va de `senalInicio` a `senalFin` (azul marino hondo, cobalto y luz), sin hex nuevos, y `npm run check:color` verifica que sus tres pasos no se separen más de 8° de tono. Para revisar: `filoLuz` mezcla blanco y el azul del acento, y `FONDO`. Usos de `<LinearGradient`:
-- `src/app/navegacion/TabNavigator.tsx:237`
-- `src/features/errores/screens/ErrorsScreen.tsx:101`
+- `src/features/errores/screens/ErrorsScreen.tsx:75`
 - `src/features/juegos/caida/components/PisoResplandor.tsx:77`
 - `src/features/juegos/caida/components/PistaCaida.tsx:62`
 - `src/features/juegos/cazala/components/PieCaza.tsx:44`
@@ -89,8 +88,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/practicar/components/MedidorVU.tsx:99`
 - `src/features/practicar/components/OndaSenal.tsx:55`
 - `src/features/practicar/components/PortadaJuego.tsx:93`
-- `src/shared/ui/Card.tsx:131`
-- `src/shared/ui/Card.tsx:151`
+- `src/shared/ui/Card.tsx:75`
 - `src/shared/ui/esqueleto/Hueso.tsx:114`
 - `src/shared/ui/fx/BarraSesion.tsx:118`
 - `src/shared/ui/fx/BarraSesion.tsx:126`
@@ -100,33 +98,32 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/shared/ui/Hoja.tsx:110`
 - `src/shared/ui/MarcoImagen.tsx:172`
 - `src/shared/ui/MuroDesbloqueo.tsx:73`
-- `src/shared/ui/OptionButton.tsx:144`
-- `src/shared/ui/Screen.tsx:163`
-- `src/shared/ui/Screen.tsx:177`
 
 **COLOR-3 · Cada color de marca con escala 50–900.** Se exige a `accent`, `contraste` (primario) y `neutral`, con los diez pasos en `tokens.ts`. Sin escala completa: ninguno. Los colores de estado y los de mundo no llevan escala.
 
 **COLOR-4 · Contraste AA (4.5:1).** Pares texto/superficie que fallan (calculados de los tokens):
-- `text` sobre `contraste`: 1.32
-- `textMuted` sobre `contraste`: 1.69
-- `textFaint` sobre `contraste`: 2.37
-- `star` sobre `contraste`: 2.66
-- `accent` sobre `contraste`: 2.38
-- `accentDeep` sobre `contraste`: 2.38
-- `correct` sobre `contraste`: 2.69
-- `correctDeep` sobre `contraste`: 1.84
-- `wrong` sobre `contraste`: 2.66
-- `wrongDeep` sobre `contraste`: 1.91
-- `riskWarn` sobre `contraste`: 2.66
-- `riskStrong` sobre `contraste`: 2.30
-- `world.dia_a_dia` sobre `contraste`: 2.38
-- `world.calle` sobre `contraste`: 2.43
-- `world.dinero` sobre `contraste`: 2.47
-- `world.gente` sobre `contraste`: 2.49
-- `world.cultura` sobre `contraste`: 2.52
-- `world.tech` sobre `contraste`: 2.53
-- `world.legal` sobre `contraste`: 2.54
-- `world.fonetica` sobre `contraste`: 2.53
+- `text` sobre `contraste`: 1.00
+- `textMuted` sobre `contraste`: 2.20
+- `textFaint` sobre `contraste`: 3.04
+- `star` sobre `contraste`: 2.92
+- `accent` sobre `contraste`: 3.14
+- `accent` sobre `wrongFondo`: 4.50
+- `accentDeep` sobre `contraste`: 2.05
+- `correct` sobre `contraste`: 3.21
+- `correct` sobre `wrongFondo`: 4.40
+- `correctDeep` sobre `contraste`: 1.74
+- `wrong` sobre `contraste`: 2.63
+- `wrongDeep` sobre `contraste`: 1.33
+- `riskWarn` sobre `contraste`: 2.55
+- `riskStrong` sobre `contraste`: 2.63
+- `world.dia_a_dia` sobre `contraste`: 2.86
+- `world.calle` sobre `contraste`: 2.92
+- `world.dinero` sobre `contraste`: 2.97
+- `world.gente` sobre `contraste`: 2.99
+- `world.cultura` sobre `contraste`: 3.02
+- `world.tech` sobre `contraste`: 3.03
+- `world.legal` sobre `contraste`: 3.04
+- `world.fonetica` sobre `contraste`: 3.03
 
 `text` sobre `accent` da 1.47: usar siempre `onAccent`.
 
@@ -152,8 +149,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/cuenta/screens/OnboardingScreen.tsx:181` — metaPasoTexto: fontSize xs = 12
 - `src/features/detalle/screens/DetailScreen.tsx:279` — pildoraTexto: fontSize sm = 13
 - `src/features/gramatica/components/EjercicioHueco.tsx:115` — resumen: fontSize sm = 13
-- `src/features/hablar/screens/HablarScreen.tsx:333` — aventuraTexto: fontSize sm = 13
-- `src/features/hablar/screens/HablarScreen.tsx:349` — segTexto: fontSize sm = 13
+- `src/features/hablar/screens/HablarScreen.tsx:285` — segTexto: fontSize sm = 13
 - `src/features/juegos/dulces/components/CapaDepuracion.tsx:51` — texto: fontSize xs = 12
 - `src/features/phrasal/components/UsosForma.tsx:148` — pestanaTexto: fontSize sm = 13
 - `src/features/phrasal/components/UsosForma.tsx:159` — porque: fontSize sm = 13
@@ -161,6 +157,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/practicar/screens/PracticeScreen.tsx:215` — avisoMigracionTexto: fontSize sm = 13
 - `src/features/progreso/screens/LogrosScreen.tsx:161` — metaTexto: fontSize xs = 12
 - `src/shared/ui/AvisoApagados.tsx:26` — texto: fontSize sm = 13
+- `src/shared/ui/Chip.tsx:70` — texto: fontSize sm = 13
 - `src/shared/ui/PasoCuantas.tsx:135` — chipTexto: fontSize sm = 13
 - `src/shared/ui/PreguntaPerfil.tsx:113` — nota: fontSize xs = 12
 
@@ -181,7 +178,7 @@ Se quedan en 12–13 px, revisados a mano (15):
 - `src/features/vocabulario/components/EntryRow.tsx:152` — verTexto: fontSize sm = 13 — etiqueta de un botón de texto: lo que se toca es el contenedor
 - `src/shared/ui/Ads.tsx:191` — fullNota: fontSize sm = 13 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
 
-Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son cuerpo): `src/features/conversacion/screens/ConversacionVozScreen.tsx` 6, `src/features/hablar/components/ChatHablar.tsx` 5, `src/features/sonidos/screens/ContractionsScreen.tsx` 5, `src/features/sonidos/screens/MinimalPairsScreen.tsx` 5, `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx` 4, `src/features/ajustes/screens/DiagnosticsScreen.tsx` 4, `src/features/aventura/screens/AventuraScreen.tsx` 4, `src/features/progreso/screens/PerfilRachaScreen.tsx` 4, `src/shared/ui/Input.tsx` 4, `src/features/ajustes/screens/DownloadsScreen.tsx` 3, `src/features/errores/components/DueloContraste.tsx` 3, `src/features/hablar/screens/HablarScreen.tsx` 3, `src/features/progreso/components/GraficaEspectrograma.tsx` 3, `src/shared/ui/SectionTitle.tsx` 3, `src/features/ajustes/screens/ProbarVozScreen.tsx` 2, `src/features/aventura/components/VistaFinalAventura.tsx` 2, `src/features/cuenta/components/PasoMeta.tsx` 2, `src/features/cuenta/components/ResumenPerfil.tsx` 2, `src/features/cuenta/screens/AuthScreen.tsx` 2, `src/features/detalle/components/EscalaRegistro.tsx` 2, `src/features/detalle/screens/DetailScreen.tsx` 2, `src/features/errores/screens/ErrorsScreen.tsx` 2, `src/features/estudio/components/HojaVeredicto.tsx` 2, `src/features/estudio/components/TileBuilder.tsx` 2, `src/features/gramatica/components/MisNotas.tsx` 2, `src/features/juegos/dulces/components/HojaPregunta.tsx` 2, `src/features/juegos/niveles/components/EncabezadoTramo.tsx` 2, `src/features/juegos/niveles/screens/NivelesScreen.tsx` 2, `src/features/juegos/pares/screens/ParesScreen.tsx` 2, `src/features/phrasal/components/UsosForma.tsx` 2, `src/features/sonidos/components/DueloPar.tsx` 2, `src/features/sonidos/components/MapaBoca.tsx` 2, `src/shared/ui/Ads.tsx` 2, `src/shared/ui/Badge.tsx` 2, `src/shared/ui/Header.tsx` 2, `src/shared/ui/PasoCuantas.tsx` 2, `src/app/arranque/BootScreen.tsx` 1, `src/app/navegacion/TabNavigator.tsx` 1, `src/features/ajustes/components/ControlesAjustes.tsx` 1, `src/features/ajustes/components/FilaLegal.tsx` 1, `src/features/ajustes/components/Identidad.tsx` 1, `src/features/ajustes/components/SeccionMedios.tsx` 1, `src/features/ajustes/components/SeccionRecordatorios.tsx` 1, `src/features/ajustes/screens/PerfilScreen.tsx` 1, `src/features/ajustes/screens/SettingsScreen.tsx` 1, `src/features/atoradas/components/Desatorar.tsx` 1, `src/features/atoradas/components/MedidorAtasco.tsx` 1, `src/features/aventura/components/BloqueShadowing.tsx` 1, `src/features/aventura/components/TarjetaEscenario.tsx` 1, `src/features/aventura/screens/AventuraMapaScreen.tsx` 1, `src/features/clips/components/FilaClip.tsx` 1, `src/features/cuenta/screens/BorrarScreen.tsx` 1, `src/features/cuenta/screens/OnboardingScreen.tsx` 1, `src/features/detalle/components/CuandoNoDecirla.tsx` 1, `src/features/detalle/components/FilaDondeVive.tsx` 1, `src/features/errores/components/MedidorGravedad.tsx` 1, `src/features/errores/components/SecuenciaMalentendido.tsx` 1, `src/features/errores/screens/ErrorDetailScreen.tsx` 1, `src/features/estudio/components/BloqueVoz.tsx` 1, `src/features/estudio/components/ChipMarcador.tsx` 1, `src/features/estudio/components/DiffFrase.tsx` 1, `src/features/estudio/components/StudyCardView.tsx` 1, `src/features/frases-sueltas/components/IndicadorArrastre.tsx` 1, `src/features/frases-sueltas/screens/AzarScreen.tsx` 1, `src/features/gramatica/components/EjercicioHueco.tsx` 1, `src/features/gramatica/components/RenglonTema.tsx` 1, `src/features/gramatica/components/SeccionesV3.tsx` 1, `src/features/gramatica/screens/GramaticaScreen.tsx` 1, `src/features/gramatica/screens/GramaticaTemaScreen.tsx` 1, `src/features/juegos/caida/screens/CaidaScreen.tsx` 1, `src/features/juegos/cazala/components/FraseMorph.tsx` 1, `src/features/juegos/cazala/components/RenglonCaza.tsx` 1, `src/features/juegos/cazala/components/ResultadoCaza.tsx` 1, `src/features/juegos/colmena/screens/ColmenaScreen.tsx` 1, `src/features/juegos/dulces/components/MetaFrase.tsx` 1, `src/features/juegos/fin/screens/GameEndScreen.tsx` 1, `src/features/juegos/niveles/components/CeldaNivel.tsx` 1, `src/features/juegos/niveles/components/EncabezadoNiveles.tsx` 1, `src/features/juegos/pares/components/FichaPar.tsx` 1, `src/features/mazo/components/DeslizarQuitar.tsx` 1, `src/features/oido/screens/EarModeScreen.tsx` 1, `src/features/phrasal/components/ChipsFormas.tsx` 1, `src/features/phrasal/components/DetalleForma.tsx` 1, `src/features/phrasal/components/RenglonVerbo.tsx` 1, `src/features/phrasal/screens/PhrasalVerboScreen.tsx` 1, `src/features/practicar/components/ConsolaHoy.tsx` 1, `src/features/practicar/components/Destacados.tsx` 1, `src/features/practicar/components/FilaModo.tsx` 1, `src/features/practicar/components/MetaModo.tsx` 1, `src/features/practicar/components/TarjetaRutina.tsx` 1, `src/features/progreso/components/CuadroDato.tsx` 1, `src/features/progreso/components/FichaJuego.tsx` 1, `src/features/progreso/components/FilaMundo.tsx` 1, `src/features/progreso/components/PanelSenal.tsx` 1, `src/features/progreso/screens/LogrosScreen.tsx` 1, `src/features/progreso/screens/ProgressScreen.tsx` 1, `src/features/shadowing/screens/ShadowingScreen.tsx` 1, `src/features/sonidos/components/IndiceFonemas.tsx` 1, `src/features/sonidos/components/PaginaFonema.tsx` 1, `src/features/sonidos/components/RenglonPalabra.tsx` 1, `src/features/sonidos/screens/PronunciationScreen.tsx` 1, `src/features/vocabulario/screens/ExploreScreen.tsx` 1, `src/features/vocabulario/screens/WorldDetailScreen.tsx` 1, `src/shared/ui/AudioButton.tsx` 1, `src/shared/ui/esqueleto/Hueso.tsx` 1, `src/shared/ui/GrupoAudio.tsx` 1, `src/shared/ui/MarcoImagen.tsx` 1, `src/shared/ui/MuroDesbloqueo.tsx` 1.
+Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son cuerpo): `src/features/conversacion/screens/ConversacionVozScreen.tsx` 6, `src/features/hablar/components/ChatHablar.tsx` 5, `src/features/sonidos/screens/ContractionsScreen.tsx` 5, `src/features/sonidos/screens/MinimalPairsScreen.tsx` 5, `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx` 4, `src/features/ajustes/screens/DiagnosticsScreen.tsx` 4, `src/features/aventura/screens/AventuraScreen.tsx` 4, `src/features/progreso/screens/PerfilRachaScreen.tsx` 4, `src/shared/ui/Input.tsx` 4, `src/features/ajustes/screens/DownloadsScreen.tsx` 3, `src/features/errores/components/DueloContraste.tsx` 3, `src/features/progreso/components/GraficaEspectrograma.tsx` 3, `src/shared/ui/SectionTitle.tsx` 3, `src/features/ajustes/screens/ProbarVozScreen.tsx` 2, `src/features/aventura/components/VistaFinalAventura.tsx` 2, `src/features/cuenta/components/PasoMeta.tsx` 2, `src/features/cuenta/components/ResumenPerfil.tsx` 2, `src/features/cuenta/screens/AuthScreen.tsx` 2, `src/features/detalle/components/EscalaRegistro.tsx` 2, `src/features/detalle/screens/DetailScreen.tsx` 2, `src/features/estudio/components/HojaVeredicto.tsx` 2, `src/features/estudio/components/TileBuilder.tsx` 2, `src/features/gramatica/components/MisNotas.tsx` 2, `src/features/hablar/components/TarjetaModoHablar.tsx` 2, `src/features/hablar/screens/HablarScreen.tsx` 2, `src/features/inicio/components/RutinaHoy.tsx` 2, `src/features/inicio/components/TarjetaWero.tsx` 2, `src/features/juegos/dulces/components/HojaPregunta.tsx` 2, `src/features/juegos/niveles/components/EncabezadoTramo.tsx` 2, `src/features/juegos/niveles/screens/NivelesScreen.tsx` 2, `src/features/juegos/pares/screens/ParesScreen.tsx` 2, `src/features/phrasal/components/UsosForma.tsx` 2, `src/features/sonidos/components/DueloPar.tsx` 2, `src/features/sonidos/components/MapaBoca.tsx` 2, `src/shared/ui/Ads.tsx` 2, `src/shared/ui/PasoCuantas.tsx` 2, `src/app/arranque/BootScreen.tsx` 1, `src/features/ajustes/components/ControlesAjustes.tsx` 1, `src/features/ajustes/components/FilaLegal.tsx` 1, `src/features/ajustes/components/Identidad.tsx` 1, `src/features/ajustes/components/SeccionMedios.tsx` 1, `src/features/ajustes/components/SeccionRecordatorios.tsx` 1, `src/features/ajustes/screens/PerfilScreen.tsx` 1, `src/features/ajustes/screens/SettingsScreen.tsx` 1, `src/features/atoradas/components/Desatorar.tsx` 1, `src/features/atoradas/components/MedidorAtasco.tsx` 1, `src/features/aventura/components/BloqueShadowing.tsx` 1, `src/features/aventura/components/TarjetaEscenario.tsx` 1, `src/features/aventura/screens/AventuraMapaScreen.tsx` 1, `src/features/clips/components/FilaClip.tsx` 1, `src/features/cuenta/screens/BorrarScreen.tsx` 1, `src/features/cuenta/screens/OnboardingScreen.tsx` 1, `src/features/detalle/components/CuandoNoDecirla.tsx` 1, `src/features/detalle/components/FilaDondeVive.tsx` 1, `src/features/errores/components/MedidorGravedad.tsx` 1, `src/features/errores/components/SecuenciaMalentendido.tsx` 1, `src/features/errores/screens/ErrorDetailScreen.tsx` 1, `src/features/errores/screens/ErrorsScreen.tsx` 1, `src/features/estudio/components/BloqueVoz.tsx` 1, `src/features/estudio/components/ChipMarcador.tsx` 1, `src/features/estudio/components/DiffFrase.tsx` 1, `src/features/estudio/components/StudyCardView.tsx` 1, `src/features/frases-sueltas/components/IndicadorArrastre.tsx` 1, `src/features/frases-sueltas/screens/AzarScreen.tsx` 1, `src/features/gramatica/components/EjercicioHueco.tsx` 1, `src/features/gramatica/components/RenglonTema.tsx` 1, `src/features/gramatica/components/SeccionesV3.tsx` 1, `src/features/gramatica/screens/GramaticaScreen.tsx` 1, `src/features/gramatica/screens/GramaticaTemaScreen.tsx` 1, `src/features/inicio/components/Mosaico.tsx` 1, `src/features/inicio/screens/InicioScreen.tsx` 1, `src/features/juegos/caida/screens/CaidaScreen.tsx` 1, `src/features/juegos/cazala/components/FraseMorph.tsx` 1, `src/features/juegos/cazala/components/RenglonCaza.tsx` 1, `src/features/juegos/cazala/components/ResultadoCaza.tsx` 1, `src/features/juegos/colmena/screens/ColmenaScreen.tsx` 1, `src/features/juegos/dulces/components/MetaFrase.tsx` 1, `src/features/juegos/fin/screens/GameEndScreen.tsx` 1, `src/features/juegos/niveles/components/CeldaNivel.tsx` 1, `src/features/juegos/niveles/components/EncabezadoNiveles.tsx` 1, `src/features/juegos/pares/components/FichaPar.tsx` 1, `src/features/mazo/components/DeslizarQuitar.tsx` 1, `src/features/oido/screens/EarModeScreen.tsx` 1, `src/features/phrasal/components/ChipsFormas.tsx` 1, `src/features/phrasal/components/DetalleForma.tsx` 1, `src/features/phrasal/components/RenglonVerbo.tsx` 1, `src/features/phrasal/screens/PhrasalVerboScreen.tsx` 1, `src/features/practicar/components/ConsolaHoy.tsx` 1, `src/features/practicar/components/Destacados.tsx` 1, `src/features/practicar/components/FilaModo.tsx` 1, `src/features/practicar/components/MetaModo.tsx` 1, `src/features/practicar/components/TarjetaRutina.tsx` 1, `src/features/progreso/components/CuadroDato.tsx` 1, `src/features/progreso/components/FichaJuego.tsx` 1, `src/features/progreso/components/FilaMundo.tsx` 1, `src/features/progreso/components/PanelSenal.tsx` 1, `src/features/progreso/screens/LogrosScreen.tsx` 1, `src/features/progreso/screens/ProgressScreen.tsx` 1, `src/features/shadowing/screens/ShadowingScreen.tsx` 1, `src/features/sonidos/components/IndiceFonemas.tsx` 1, `src/features/sonidos/components/PaginaFonema.tsx` 1, `src/features/sonidos/components/RenglonPalabra.tsx` 1, `src/features/sonidos/screens/PronunciationScreen.tsx` 1, `src/features/vocabulario/screens/ExploreScreen.tsx` 1, `src/features/vocabulario/screens/WorldDetailScreen.tsx` 1, `src/shared/ui/AudioButton.tsx` 1, `src/shared/ui/Badge.tsx` 1, `src/shared/ui/esqueleto/Hueso.tsx` 1, `src/shared/ui/Fila.tsx` 1, `src/shared/ui/GrupoAudio.tsx` 1, `src/shared/ui/Header.tsx` 1, `src/shared/ui/MarcoImagen.tsx` 1, `src/shared/ui/MuroDesbloqueo.tsx` 1.
 
 **TIPO-2b · Line-height del cuerpo entre 1.4 y 1.6** (texto de 18 px o menos):
 - `src/features/clips/components/LineasClip.tsx:77` — en: 18 px con lineHeight x1.35
@@ -195,7 +192,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 
 **ESP-1 · Escala 4/8 (4, 8, 12, 16, 24, 32, 48).** Los tokens `space` (`tokens.ts:214-222`) coinciden con la escala. Las violaciones son valores sueltos o sumas. Excepciones válidas, que no cuentan: `padding: 1` (el filo de luz), los bordes de 1 a 2 px (`borderWidth`, que no son espaciado y el audit no mira) y los márgenes negativos de hasta 2 px que compensan un borde.
 - `src/features/aventura/components/TarjetaEscenario.tsx:142` — estadoPill: paddingVertical: 2 = 2
-- `src/shared/ui/Header.tsx:82` — marca: marginBottom: 2 = 2
+- `src/shared/ui/Header.tsx:73` — title: marginBottom: 2 = 2
 
 **Excepciones revisadas (no cuentan):**
 - (ninguno)
@@ -207,7 +204,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 
 Archivos nuevos con 2 o más `primary` por verificar:
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:161` — :161 {estado === 'estres' ? 'secondary' : 'primary'}; :173 {estado === 'microfono' ? 'secondary' : 'primary'}; :206 "ghost"; :213 "ghost"
-- `src/features/hablar/screens/HablarScreen.tsx:248` — :248 primary (por defecto); :262 "secondary"; :277 primary (por defecto); :284 "secondary"
+- `src/features/hablar/screens/HablarScreen.tsx:200` — :200 primary (por defecto); :214 "secondary"; :229 primary (por defecto); :236 "secondary"
 
 Descartados tras leer el render (no son hallazgo):
 - `src/features/juegos/cazala/components/PieCaza.tsx` — `revisada ? Siguiente : Revisar`: el pie muestra uno u otro, nunca los dos
@@ -268,7 +265,8 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `aventura/screens/AventuraScreen.tsx` | ✓ `:68` | ✓ `:80` | ✓ `:68` |
 | `detalle/screens/DetailScreen.tsx` | ✓ `:55` | ✓ `:57` | ✓ `:55` |
 | `frases-sueltas/screens/AzarScreen.tsx` | ✓ `:24` | ✓ `:36` | ✓ `:26` |
-| `hablar/screens/HablarScreen.tsx` | ✓ `:70` | ✓ `:212` | ✓ `:201` |
+| `hablar/screens/HablarScreen.tsx` | ✓ `:67` | ✓ `:166` | ✓ `:155` |
+| `inicio/screens/InicioScreen.tsx` | ✓ `:65` | ✗ | ✓ `:54` |
 | `juegos/caida/screens/CaidaScreen.tsx` | ✓ `:36` | ✓ `:72` | ✓ `:38` |
 | `juegos/colmena/screens/ColmenaScreen.tsx` | ✓ `:39` | ✓ `:48` | ✓ `:30` |
 | `juegos/dulces/screens/DulcesScreen.tsx` | ✓ `:30` | ✓ `:68` | ✓ `:33` |
@@ -279,20 +277,21 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `practicar/screens/PracticeScreen.tsx` | ✓ `:106` | ✗ | ✓ `:94` |
 | `progreso/screens/LogrosScreen.tsx` | ✓ `:92` | ✓ `:122` | ✓ `:112` |
 | `progreso/screens/PerfilRachaScreen.tsx` | ✓ `:118` | ✓ `:22` | ✓ `:155` |
-| `progreso/screens/ProgressScreen.tsx` | ✓ `:69` | ✓ `:290` | ✓ `:69` |
+| `progreso/screens/ProgressScreen.tsx` | ✓ `:70` | ✓ `:291` | ✓ `:70` |
 | `sonidos/screens/ContractionsScreen.tsx` | ✓ `:17` | ✓ `:19` | ✓ `:68` |
 | `vocabulario/screens/ExploreScreen.tsx` | ✓ `:49` | ✓ `:31` | ✓ `:49` |
 | `vocabulario/screens/PackDetailScreen.tsx` | ✓ `:38` | ✓ `:56` | ✓ `:38` |
 | `vocabulario/screens/WorldDetailScreen.tsx` | ✓ `:22` | ✗ | ✓ `:22` |
 
-Sin carga: 1 de 23 · sin vacío: 3 · sin error: 0.
+Sin carga: 1 de 24 · sin vacío: 4 · sin error: 0.
 
 ## b) Texto cortado
 
 `numberOfLines={1}` en texto cuyo contenido importa (frases, traducciones, títulos, nombres). Se corta con "…" y el usuario no puede leer el resto:
-- `src/shared/ui/Header.tsx:38` — `{subtitle}`
+- `src/shared/ui/Header.tsx:30` — `{title}`
+- `src/shared/ui/Header.tsx:35` — `{subtitle}`
 
-Otros 4 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
+Otros 5 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 
 **TXT-2 · Un texto de contenido variable en una fila con un ícono, un botón o un badge tiene que poder encogerse** (`flex`, `flexShrink`, `flexGrow`, `width` o `maxWidth` en su estilo). En una fila de React Native el texto no se encoge por omisión: uno largo empuja a su hermano fuera de la tarjeta y su audio queda cortado (el bug de `PhraseBlock`). Hallazgos:
 - (ninguno)
@@ -306,6 +305,7 @@ Otros 4 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/progreso/screens/LogrosScreen.tsx:128` — FlatList: el ítem `<Text>` no está envuelto en `memo`
 - `src/features/progreso/screens/PerfilRachaScreen.tsx:75` — FlatList: el ítem `<Card>` no está envuelto en `memo`
 - `src/features/progreso/screens/PerfilRachaScreen.tsx:170` — FlatList: el ítem `<View>` no está envuelto en `memo`
+- `src/shared/ui/Chip.tsx:43` — FlatList: el ítem `<Chip>` no está envuelto en `memo`
 
 **Dependencias que cambian en cada render** (el efecto o el callback se vuelve a disparar sin necesidad, como pasaba con `grupos` en `ContractionsScreen`):
 - (ninguno)
@@ -360,15 +360,17 @@ Otros 4 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/phrasal/components/ChipsFormas.tsx:30` — key por índice
 - `src/features/phrasal/components/RuletaParticulas.tsx:169` — key por índice
 - `src/features/practicar/components/PortadaJuego.tsx:161` — key por índice
-- `src/features/progreso/screens/ProgressScreen.tsx:78` — key por índice
-- `src/features/progreso/screens/ProgressScreen.tsx:86` — key por índice
+- `src/features/progreso/screens/ProgressScreen.tsx:79` — key por índice
+- `src/features/progreso/screens/ProgressScreen.tsx:87` — key por índice
 - `src/features/sonidos/components/MapaBoca.tsx:185` — key por índice
 - `src/features/sonidos/screens/ContractionsScreen.tsx:74` — key por índice
 - `src/features/vocabulario/screens/ExploreScreen.tsx:54` — key por índice
 - `src/features/vocabulario/screens/PackDetailScreen.tsx:43` — key por índice
 - `src/features/vocabulario/screens/WorldDetailScreen.tsx:27` — key por índice
+- `src/shared/ui/AvanceSesion.tsx:27` — key por índice
 - `src/shared/ui/esqueleto/Hueso.tsx:142` — key por índice
 - `src/shared/ui/feedback/Confetti.tsx:39` — key por índice
+- `src/shared/ui/Fila.tsx:57` — key por índice
 - `src/shared/ui/fx/PuntosRepeticion.tsx:54` — key por índice
 - `src/shared/ui/Skeleton.tsx:40` — key por índice
 - `src/shared/ui/TextoNegrita.tsx:14` — key por índice
@@ -434,4 +436,4 @@ Archivos que pintan `<AudioButton>`: `features/vocabulario/components/EntryRow.t
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":20,"TIPO-1":0,"TIPO-2":27,"TIPO-2b":1,"TIPO-4":2,"ESP-1":2,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":2,"IA-3":0,"EST-carga":1,"EST-vacio":3,"EST-error":0,"TXT-1":1,"TXT-2":0,"RND-1":6,"RND-2":0,"RND-3":1,"AUD-1":20965,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":27,"TIPO-2b":1,"TIPO-4":2,"ESP-1":2,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":2,"IA-3":0,"EST-carga":1,"EST-vacio":4,"EST-error":0,"TXT-1":2,"TXT-2":0,"RND-1":7,"RND-2":0,"RND-3":1,"AUD-1":20965,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
