@@ -479,6 +479,8 @@ Regla de Javier: solo bugs; lo visual lo rediseña el diseñador con las captura
   renglones; las columnas de Progreso se dibujan (Reanimated no veía `progreso` leído dentro de otra función).
 - **Checks:** nuevo `check:detalles`; ampliados `check:minutos`, `check:conversacion` y `check:aventura`. En
   `check:minutos` cambió lo esperado de 59.2 s (60 → 59.2) porque cambió la regla. Todos se rompieron a propósito.
+- **Cierre:** `verificar` 74 en verde, build instalado en el POCO. Visto: grupos, pantallas vacías, barra de Progreso, Ajustes y
+  Aventura. Sin ver en teléfono: la racha, el descuento de segundos y el corrector (faltan deploy y minutos).
 - **Capturas para el diseñador:** `C:\Users\GAMER\Downloads\wero-capturas-25dic.zip`.
 
 ## Lo que ya se sabe y ahorra tiempo
