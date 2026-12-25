@@ -10,7 +10,7 @@ import {
 
 export type { AvanceClip } from './vistosSql';
 
-/** Qué temas y clips ya vio y cuánto ha hablado con Wero. Todo en el teléfono; se cuenta desde esta versión. */
+/** Qué temas y clips ya vio. Todo en el teléfono; se cuenta desde esta versión. */
 
 interface FilaVisto {
   item_id: string;

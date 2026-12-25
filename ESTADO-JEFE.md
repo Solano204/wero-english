@@ -514,14 +514,21 @@ no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos
 | Fase | Qué | Estado |
 |---|---|---|
 | 1 | Tokens, fuentes y componentes (`check:componentes`) | hecho, con commit |
-| 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | código hecho; verificado y con commit; faltan build y capturas |
-| 3 | Pantallas por grupo | sin empezar; agentes sí o no: lo confirma Javier |
+| 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | hecho, con commit |
+| 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; faltan capturas en el teléfono |
 | 4 | Mis notas (tabla v19, entra al respaldo de Google) | sin empezar; la pestaña solo tiene su lugar |
 | 5 | Verificación, build y capturas contra el diseño | sin empezar |
 | 6, 7 y 8 | Modo principiante, planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
 
 Navegación: cada pestaña es una sola pantalla. Todo lo demás vive en la pila de `RootNavigator`. Para volver a las
 pestañas se usa `popTo('Main')` o `volverAPestana`; `navigate('Main')` apilaría otra copia.
+
+Para seguir la Fase 3: `src/data/repos/vistos.ts` guarda los temas y las líneas de clip vistas; `src/data/repos/seguir.ts`
+da lo que quedó a medias (Inicio y Hablar) y corre después del arranque porque los clips pesan medio mega. El tiempo
+hablado con Wero sale del historial de voz, que no entra al respaldo.
+
+Pendiente de Javier: `check-diseno` guarda una excepción (`paddingVertical: 2` en `TarjetaEscenario.tsx`) que ya no existe
+en el código; quitarla necesita su OK porque es un check viejo.
 
 Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
 puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
