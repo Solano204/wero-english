@@ -3,6 +3,8 @@ import { useUnlockStore } from './useUnlockStore';
 import * as authService from '@/services/cuenta/auth';
 import { AuthFailure } from '@/services/cuenta/auth';
 import * as googleAuth from '@modules/wero-google-auth';
+import { olvidarSesionVoz } from '@/services/sesionVoz';
+import { olvidarTokenDeEntrada, recordarTokenDeEntrada } from '@/services/tokenGoogle';
 import { trasArranque } from '@/services/trasArranque';
 import * as audio from '@/services/audio';
 import * as notifications from '@/services/notificaciones';
@@ -114,6 +116,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ busy: true, error: null });
     try {
       const perfil = await googleAuth.iniciarSesion();
+      recordarTokenDeEntrada(perfil.sub, perfil.idToken);
       const resultado = await authService.resolverGoogle(perfil);
       if (resultado.tipo === 'entro') {
         set({ user: resultado.usuario, status: 'signed', busy: false });
@@ -150,6 +153,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   signOut: async () => {
     audio.releaseAudio();
+    // Signing out also ends what lets this phone talk to Wero as that account.
+    const sub = get().user?.google_sub;
+    olvidarTokenDeEntrada();
+    if (sub) await olvidarSesionVoz(sub).catch(() => undefined);
     await authService.signOut();
     await googleAuth.cerrarSesion();
     set({ user: null, status: 'anon', error: null });
@@ -163,6 +170,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       audio.detenerTodo();
       audio.releaseAudio();
       await notifications.cancelAll();
+      olvidarTokenDeEntrada();
+      if (user.google_sub) await olvidarSesionVoz(user.google_sub).catch(() => undefined);
       await borrado.borrarCuenta(user.id);
       // Sin esto, la próxima vez que se abra la app la entrada automática volvería a entrar con
       // la misma cuenta de Google y crearía un usuario nuevo sin que la persona lo pidiera.

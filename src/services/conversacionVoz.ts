@@ -1,5 +1,6 @@
 import { VOZ } from '@/config/voz';
 import {
+  detalleDeCierre,
   errorDeApertura,
   errorDeSaldo,
   esSaldo,
@@ -8,9 +9,14 @@ import {
   urlDelSocket,
   type ErrorConexion,
   type MotivoFin,
+  sesionDeRespuesta,
+  sesionUtil,
   type SaldoServidor,
+  type SesionVoz,
 } from '@/domain/vozEnVivo';
 import { permisoMicrofono } from '@/services/audio/nativo';
+import { guardarSesionVoz, leerSesionVoz, olvidarSesionVoz } from '@/services/sesionVoz';
+import { tokenDeEntrada } from '@/services/tokenGoogle';
 import * as googleAuth from '@modules/wero-google-auth';
 import * as audioVoz from '@modules/wero-voz-audio';
 
@@ -24,7 +30,7 @@ export interface SocketVoz {
   close: () => void;
   onmessage: ((ev: { data: unknown }) => void) | null;
   onerror: ((ev: { message?: unknown }) => void) | null;
-  onclose: (() => void) | null;
+  onclose: ((ev?: { code?: unknown; reason?: unknown }) => void) | null;
 }
 
 /** Everything the session touches outside itself. The check swaps these for fakes; the app uses `piezasReales`. */
@@ -35,6 +41,17 @@ export interface PiezasVoz {
    */
   token: () => Promise<{ idToken: string; sub: string } | null>;
   permiso: () => Promise<boolean>;
+  /** The Worker's voice session kept on the phone for each account: with it, nobody is asked anything. */
+  sesion: {
+    leer: (sub: string) => Promise<SesionVoz | null>;
+    guardar: (sub: string, sesion: SesionVoz) => Promise<void>;
+    olvidar: (sub: string) => Promise<void>;
+  };
+  /** The idToken from signing in a moment ago, if any: it avoids asking Android again. */
+  tokenDeEntrada: (sub: string) => string | null;
+  /** POST without a body. */
+  enviar: (url: string, cabeceras: Record<string, string>) => Promise<{ status: number; cuerpo: unknown }>;
+  ahora: () => number;
   pedir: (url: string, cabeceras: Record<string, string>) => Promise<{ status: number; cuerpo: unknown }>;
   abrirSocket: (url: string, cabeceras: Record<string, string>) => SocketVoz;
   audio: {
@@ -57,6 +74,13 @@ export const piezasReales: PiezasVoz = {
     return perfil ? { idToken: perfil.idToken, sub: perfil.sub } : null;
   },
   permiso: permisoMicrofono,
+  sesion: { leer: leerSesionVoz, guardar: guardarSesionVoz, olvidar: olvidarSesionVoz },
+  tokenDeEntrada,
+  enviar: async (url, cabeceras) => {
+    const r = await fetch(url, { method: 'POST', headers: cabeceras });
+    return { status: r.status, cuerpo: await r.json().catch(() => null) };
+  },
+  ahora: () => Date.now(),
   pedir: async (url, cabeceras) => {
     const r = await fetch(url, { headers: cabeceras });
     return { status: r.status, cuerpo: await r.json().catch(() => null) };
@@ -96,6 +120,39 @@ export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<S
   }
 }
 
+type Credencial = { ok: true; token: string; guardada: boolean } | { ok: false; error: ErrorConexion };
+
+/**
+ * Proves to the Worker which account this is, as quietly as possible: the session kept on the phone; failing that the
+ * idToken from signing in a moment ago; and only then Android, which may show Google's account chooser. Whatever
+ * Google token is used must be of the account the person signed in with, and is traded for a session to keep.
+ */
+async function credencialDe(sub: string, piezas: PiezasVoz, sinGuardada = false): Promise<Credencial> {
+  if (!sinGuardada) {
+    const guardada = await piezas.sesion.leer(sub).catch(() => null);
+    if (sesionUtil(guardada, piezas.ahora())) return { ok: true, token: guardada.token, guardada: true };
+  }
+  let idToken = piezas.tokenDeEntrada(sub);
+  if (!idToken) {
+    const credencial = await piezas.token();
+    if (!credencial) return { ok: false, error: 'sesion' };
+    if (credencial.sub !== sub) return { ok: false, error: 'otra_cuenta' };
+    idToken = credencial.idToken;
+  }
+  // Trading it for a session is best effort: without it this conversation still opens, with Google's token.
+  try {
+    const r = await piezas.enviar(`${VOZ.workerUrl}/voz/sesion`, cabecerasDe(idToken));
+    const sesion = sesionDeRespuesta(r.status, r.cuerpo, sub);
+    if (sesion) {
+      await piezas.sesion.guardar(sub, sesion);
+      return { ok: true, token: sesion.token, guardada: false };
+    }
+  } catch {
+    // No session this time.
+  }
+  return { ok: true, token: idToken, guardada: false };
+}
+
 /**
  * Opens the conversation: checks the session and the minutes before touching the microphone, waits for the model to be
  * ready, and only then lets audio flow both ways. `alTerminar` fires when the conversation ends on its own (the Worker
@@ -104,8 +161,10 @@ export async function saldoServidor(piezas: PiezasVoz = piezasReales): Promise<S
  */
 export async function abrirConversacion(
   subDeLaCuenta: string | null,
-  alTerminar: (motivo: MotivoFin) => void = () => undefined,
-  piezas: PiezasVoz = piezasReales
+  alTerminar: (motivo: MotivoFin, detalle: string) => void = () => undefined,
+  piezas: PiezasVoz = piezasReales,
+  /** Each piece of what is said, as text, and the end of each of Wero's turns (`null`). */
+  alTexto: (pieza: { quien: 'tu' | 'wero'; texto: string } | null) => void = () => undefined
 ): Promise<ResultadoConexion> {
   if (!servicioConfigurado() || !piezas.audio.disponible) return { ok: false, error: 'no_disponible' };
   if (!subDeLaCuenta) return { ok: false, error: 'sesion' };
@@ -113,12 +172,18 @@ export async function abrirConversacion(
   let token: string;
   let saldo: { status: number; cuerpo: unknown };
   try {
-    const credencial = await piezas.token();
-    if (!credencial) return { ok: false, error: 'sesion' };
-    if (credencial.sub !== subDeLaCuenta) return { ok: false, error: 'otra_cuenta' };
-    token = credencial.idToken;
+    let credencial = await credencialDe(subDeLaCuenta, piezas);
+    if (!credencial.ok) return { ok: false, error: credencial.error };
+    saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(credencial.token));
+    // The Worker no longer accepts the session kept on the phone: it is dropped and the account is proven again.
+    if (saldo.status === 401 && credencial.guardada) {
+      await piezas.sesion.olvidar(subDeLaCuenta).catch(() => undefined);
+      credencial = await credencialDe(subDeLaCuenta, piezas, true);
+      if (!credencial.ok) return { ok: false, error: credencial.error };
+      saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(credencial.token));
+    }
+    token = credencial.token;
     ultimoToken = token;
-    saldo = await piezas.pedir(`${VOZ.workerUrl}/voz/saldo`, cabecerasDe(token));
   } catch {
     return { ok: false, error: 'red' };
   }
@@ -145,12 +210,12 @@ export async function abrirConversacion(
       }
     };
     /** Ends it from the outside (Worker or network): tells whoever is waiting, exactly once. */
-    const terminar = (motivo: MotivoFin, error: ErrorConexion): void => {
+    const terminar = (motivo: MotivoFin, error: ErrorConexion, detalle = ''): void => {
       if (fase === 'terminada') return;
       const estaba = fase;
       apagar();
       if (estaba === 'abriendo') resolver({ ok: false, error });
-      else alTerminar(motivo);
+      else alTerminar(motivo, detalle);
     };
     const cancelarEspera = piezas.esperar(VOZ.esperaConexionSeg * 1000, () => terminar('red', 'red'));
 
@@ -187,7 +252,7 @@ export async function abrirConversacion(
       for (const e of leerMensaje(ev.data)) {
         if (fase === 'terminada') return;
         if (e.tipo === 'fin') {
-          terminar(e.motivo, e.motivo === 'sin_minutos' || e.motivo === 'tope_global' ? e.motivo : 'red');
+          terminar(e.motivo, e.motivo === 'sin_minutos' || e.motivo === 'tope_global' ? e.motivo : 'red', e.detalle);
         } else if (e.tipo === 'lista') {
           if (!pidioEmpezar) {
             pidioEmpezar = true;
@@ -195,11 +260,13 @@ export async function abrirConversacion(
           }
         } else if (fase === 'hablando') {
           if (e.tipo === 'interrumpido') piezas.audio.vaciar();
-          else e.trozos.forEach(piezas.audio.reproducir);
+          else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
+          else if (e.tipo === 'texto') alTexto({ quien: e.quien, texto: e.texto });
+          else alTexto(null);
         }
       }
     };
-    socket.onerror = (ev) => terminar('red', errorDeApertura(ev?.message));
-    socket.onclose = () => terminar('red', 'red');
+    socket.onerror = (ev) => terminar('red', errorDeApertura(ev?.message), detalleDeCierre('conexión', undefined, typeof ev?.message === 'string' ? ev.message : ''));
+    socket.onclose = (ev) => terminar('red', 'red', detalleDeCierre('conexión', ev?.code, ev?.reason));
   });
 }

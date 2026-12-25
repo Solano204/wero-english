@@ -14,7 +14,12 @@ export type EventoVoz =
   | { tipo: 'lista' }
   | { tipo: 'audio'; trozos: string[] }
   | { tipo: 'interrumpido' }
-  | { tipo: 'fin'; motivo: MotivoFin };
+  /** A piece of what was said, as text: by the person (`tu`, as the model heard it) or by Wero. */
+  | { tipo: 'texto'; quien: 'tu' | 'wero'; texto: string }
+  /** Wero finished its turn. */
+  | { tipo: 'turno' }
+  /** `detalle`: who closed and why, as the Worker tells it ("modelo · 1011 · Internal error"). Empty when unknown. */
+  | { tipo: 'fin'; motivo: MotivoFin; detalle: string };
 
 export interface SaldoServidor {
   plan: 'prueba' | 'suscrito';
@@ -30,17 +35,41 @@ export function mensajeAudio(base64: string, tasaHz: number): string {
   return JSON.stringify({ realtimeInput: { audio: { data: base64, mimeType: `audio/pcm;rate=${tasaHz}` } } });
 }
 
+/** One UTF-8 character starting at `i`: its code point and how many bytes it took. A broken sequence reads as U+FFFD. */
+function caracterUtf8(b: Uint8Array, i: number): [number, number] {
+  const c = b[i]!;
+  const largo = c < 0x80 ? 1 : c >= 0xc2 && c < 0xe0 ? 2 : c >= 0xe0 && c < 0xf0 ? 3 : c >= 0xf0 && c < 0xf5 ? 4 : 0;
+  if (largo === 1) return [c, 1];
+  if (largo === 0 || i + largo > b.length) return [0xfffd, 1];
+  let punto = c & (0xff >> (largo + 1));
+  for (let k = 1; k < largo; k++) {
+    const sig = b[i + k]!;
+    if ((sig & 0xc0) !== 0x80) return [0xfffd, 1];
+    punto = (punto << 6) | (sig & 0x3f);
+  }
+  return [punto, largo];
+}
+
 /**
- * El texto de un mensaje, llegue como texto o como binario. Byte a byte: lo que se lee (llaves y base64) es ASCII, y un
- * carácter de varios bytes dentro de un texto que no se usa nunca rompe la estructura del JSON.
+ * El texto de un mensaje, llegue como texto o como binario (UTF-8). Se decodifica aquí y no con TextDecoder, que no
+ * está en todos los motores de la app: lo que dijo la persona y lo que contesta Wero traen acentos y comillas.
  */
 export function textoDe(data: unknown): string | null {
   if (typeof data === 'string') return data;
   const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : null;
   if (!bytes) return null;
   let texto = '';
-  for (let i = 0; i < bytes.length; i += TROZO_TEXTO) texto += String.fromCharCode(...bytes.subarray(i, i + TROZO_TEXTO));
-  return texto;
+  let puntos: number[] = [];
+  for (let i = 0; i < bytes.length; ) {
+    const [punto, largo] = caracterUtf8(bytes, i);
+    puntos.push(punto);
+    i += largo;
+    if (puntos.length >= TROZO_TEXTO) {
+      texto += String.fromCodePoint(...puntos);
+      puntos = [];
+    }
+  }
+  return texto + String.fromCodePoint(...puntos);
 }
 
 const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -55,6 +84,14 @@ function trozosDeAudio(contenido: Record<string, unknown>): string[] {
   });
 }
 
+/** One short line saying who closed a conversation and why. Only what is known goes in. */
+export function detalleDeCierre(origen: unknown, codigo: unknown, razon: unknown): string {
+  const partes = [typeof origen === 'string' ? origen : '', typeof codigo === 'number' ? String(codigo) : '', typeof razon === 'string' ? razon.trim() : ''];
+  return partes.filter((p) => p !== '').join(' · ').slice(0, 160);
+}
+
+const textoDeTranscripcion = (t: unknown): string => (esObjeto(t) && typeof t.text === 'string' ? t.text : '');
+
 /** Qué pasó, según un mensaje que llegó por el socket. Lo que no se entiende no es nada: nunca truena. */
 export function leerMensaje(data: unknown): EventoVoz[] {
   const texto = textoDe(data);
@@ -68,18 +105,23 @@ export function leerMensaje(data: unknown): EventoVoz[] {
   if (!esObjeto(json)) return [];
   if (json.wero === 'fin') {
     const motivo = MOTIVOS.find((m) => m === json.motivo) ?? 'error';
-    return [{ tipo: 'fin', motivo }];
+    return [{ tipo: 'fin', motivo, detalle: detalleDeCierre(json.origen, json.codigo, json.razon) }];
   }
   const eventos: EventoVoz[] = [];
   if ('setupComplete' in json) eventos.push({ tipo: 'lista' });
   const contenido = json.serverContent;
   if (esObjeto(contenido)) {
+    const oido = textoDeTranscripcion(contenido.inputTranscription);
+    if (oido) eventos.push({ tipo: 'texto', quien: 'tu', texto: oido });
+    const dicho = textoDeTranscripcion(contenido.outputTranscription);
+    if (dicho) eventos.push({ tipo: 'texto', quien: 'wero', texto: dicho });
     // Si la persona interrumpió, lo que venga en ese mismo mensaje ya no se dice.
     if (contenido.interrupted === true) eventos.push({ tipo: 'interrumpido' });
     else {
       const trozos = trozosDeAudio(contenido);
       if (trozos.length > 0) eventos.push({ tipo: 'audio', trozos });
     }
+    if (contenido.turnComplete === true || contenido.interrupted === true) eventos.push({ tipo: 'turno' });
   }
   return eventos;
 }
@@ -118,4 +160,26 @@ export function errorDeApertura(mensaje: unknown): ErrorConexion {
 /** `https://…` del Worker → `wss://…/voz`. */
 export function urlDelSocket(workerUrl: string): string {
   return `${workerUrl.replace(/^http/, 'ws').replace(/\/+$/, '')}/voz`;
+}
+
+/** The Worker's own voice session for an account: what the app keeps so it does not ask Google again. */
+export interface SesionVoz {
+  token: string;
+  expiraMs: number;
+}
+
+/** With less than this left, a session is renewed instead of used: it must not run out mid-conversation. */
+export const MARGEN_SESION_MS = 24 * 60 * 60_000;
+
+export const esSesionGuardada = (v: unknown): v is SesionVoz =>
+  esObjeto(v) && typeof v.token === 'string' && v.token.startsWith('w1.') && typeof v.expiraMs === 'number' && Number.isFinite(v.expiraMs);
+
+/** Can this stored session be used right now, without asking anybody? */
+export const sesionUtil = (s: SesionVoz | null, ahoraMs: number): s is SesionVoz => s !== null && s.expiraMs - ahoraMs > MARGEN_SESION_MS;
+
+/** What `POST /voz/sesion` answers, if it is a session for exactly this account. Anything else is no session. */
+export function sesionDeRespuesta(status: number, cuerpo: unknown, sub: string): SesionVoz | null {
+  if (status !== 200 || !esObjeto(cuerpo) || cuerpo.sub !== sub) return null;
+  const s = { token: cuerpo.token, expiraMs: cuerpo.expiraMs };
+  return esSesionGuardada(s) ? s : null;
 }

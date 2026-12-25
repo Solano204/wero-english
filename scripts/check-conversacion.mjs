@@ -52,6 +52,7 @@ const servicio = await importarTs('src/services/conversacionVoz.ts', {
   '@modules/wero-google-auth': 'export const iniciarSesionAutomatica = async () => null;',
   '@modules/wero-voz-audio': 'export const disponible = false;',
   'src/services/audio/nativo.ts': 'export const permisoMicrofono = async () => false;',
+  'src/services/sesionVoz.ts': 'export const leerSesionVoz = async () => null; export const guardarSesionVoz = async () => {}; export const olvidarSesionVoz = async () => {};',
 });
 
 const DIC = Date.UTC(2026, 11, 15, 18);

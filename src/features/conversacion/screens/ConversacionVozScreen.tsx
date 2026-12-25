@@ -1,10 +1,11 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useRef } from 'react';
+import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { VOZ } from '@/config/voz';
 import { textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@/domain/conversacionVoz';
 import type { SaldoVoz } from '@/domain/minutosVoz';
+import { textoVisible, type LineaVoz } from '@/domain/transcripcionVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
 import { Button, Card, Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
@@ -22,7 +23,7 @@ const BOTON_HABLAR = 96;
  */
 export function ConversacionVozScreen() {
   const nav = useNavigation<Nav>();
-  const { carga, saldo, estado, aviso, hablar, terminar } = useConversacionVoz();
+  const { carga, saldo, estado, aviso, detalle, lineas, hablar, terminar } = useConversacionVoz();
   const { pedir, hoja } = useConsentimiento();
   // The microphone consent comes first: nothing is opened, and no minute is spent, without it.
   const hablarConPermiso = async (): Promise<void> => {
@@ -35,7 +36,7 @@ export function ConversacionVozScreen() {
       <Carga carga={carga} style={styles.relleno} vacio={<NotaInfo>Inicia sesión para hablar con Wero.</NotaInfo>}>
         {() =>
           saldo && estado ? (
-            <Contenido saldo={saldo} estado={estado} aviso={aviso} hablar={hablarConPermiso} terminar={terminar} volver={() => nav.goBack()} />
+            <Contenido saldo={saldo} estado={estado} aviso={aviso} detalle={detalle} lineas={lineas} hablar={hablarConPermiso} terminar={terminar} volver={() => nav.goBack()} />
           ) : null
         }
       </Carga>
@@ -48,12 +49,47 @@ interface ContenidoProps {
   saldo: SaldoVoz;
   estado: EstadoConversacion;
   aviso: string | null;
+  detalle: string;
+  lineas: LineaVoz[];
   hablar: () => Promise<void>;
   terminar: () => Promise<void>;
   volver: () => void;
 }
 
-function Contenido({ saldo, estado, aviso, hablar, terminar, volver }: ContenidoProps) {
+/** One line of the conversation: the person on the right, Wero on the left. */
+function Renglon({ linea }: { linea: LineaVoz }) {
+  return (
+    <View style={[styles.burbuja, linea.quien === 'tu' ? styles.burbujaTu : styles.burbujaWero]}>
+      <Text style={styles.quien}>{linea.quien === 'tu' ? 'Tú' : 'Wero'}</Text>
+      <Text style={styles.linea} accessibilityLanguage="en-US">
+        {textoVisible(linea)}
+      </Text>
+    </View>
+  );
+}
+
+const pintarRenglon = ({ item }: ListRenderItemInfo<LineaVoz>) => <Renglon linea={item} />;
+const llaveDeRenglon = (l: LineaVoz) => String(l.id);
+
+/** What was said, as text. It follows the newest line by itself. */
+function LoDicho({ lineas }: { lineas: LineaVoz[] }) {
+  const lista = useRef<FlatList<LineaVoz>>(null);
+  const visibles = lineas.filter((l) => textoVisible(l) !== '');
+  return (
+    <FlatList
+      ref={lista}
+      data={visibles}
+      keyExtractor={llaveDeRenglon}
+      renderItem={pintarRenglon}
+      style={styles.dicho}
+      contentContainerStyle={styles.dichoContenido}
+      onContentSizeChange={() => lista.current?.scrollToEnd({ animated: true })}
+      showsVerticalScrollIndicator={false}
+    />
+  );
+}
+
+function Contenido({ saldo, estado, aviso, detalle, lineas, hablar, terminar, volver }: ContenidoProps) {
   if (estado.tipo === 'cerrada') {
     const cierre = textoCierre(estado.motivo, saldo, VOZ, Date.now());
     return (
@@ -77,7 +113,9 @@ function Contenido({ saldo, estado, aviso, hablar, terminar, volver }: Contenido
         <Text style={styles.saldoPlan}>{textoPlan(saldo, VOZ)}</Text>
       </View>
 
-      <View style={styles.centro}>
+      {lineas.length > 0 ? <LoDicho lineas={lineas} /> : null}
+
+      <View style={lineas.length > 0 ? styles.pie : styles.centro}>
         <Text style={styles.estado}>
           {hablando ? 'Hablando con Wero' : estado.tipo === 'conectando' ? 'Conectando…' : 'Toca para hablar en inglés'}
         </Text>
@@ -94,9 +132,16 @@ function Contenido({ saldo, estado, aviso, hablar, terminar, volver }: Contenido
         <Text style={styles.botonEtiqueta}>{hablando ? 'Terminar' : 'Hablar'}</Text>
       </View>
 
-      {aviso && !hablando ? <NotaInfo>{aviso}</NotaInfo> : null}
+      {aviso && !hablando ? (
+        <NotaInfo>
+          <Text style={styles.avisoTexto}>{aviso}</Text>
+          {detalle ? <Text style={styles.avisoDetalle}>Detalle: {detalle}</Text> : null}
+        </NotaInfo>
+      ) : null}
       {estado.tipo === 'no_disponible' ? (
-        <NotaInfo>La conversación con Wero llega pronto. Mientras tanto tus minutos no se gastan.</NotaInfo>
+        <NotaInfo>
+          <Text style={styles.avisoTexto}>La conversación con Wero llega pronto. Mientras tanto tus minutos no se gastan.</Text>
+        </NotaInfo>
       ) : null}
     </>
   );
@@ -108,6 +153,17 @@ const styles = StyleSheet.create({
   saldoMinutos: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
   saldoPlan: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.lg },
+  // With text on screen the button moves down and the conversation takes the room.
+  pie: { alignItems: 'center', gap: space.sm, paddingVertical: space.md },
+  avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
+  avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, marginTop: space.xs },
+  dicho: { flex: 1 },
+  dichoContenido: { gap: space.sm, paddingVertical: space.sm },
+  burbuja: { maxWidth: '88%', gap: space.xs, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.sm },
+  burbujaWero: { alignSelf: 'flex-start', backgroundColor: color.cardVidrio, borderColor: color.bordeVidrio },
+  burbujaTu: { alignSelf: 'flex-end', backgroundColor: color.surfaceHigh, borderColor: color.borderStrong },
+  quien: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textFaint, textTransform: 'uppercase', letterSpacing: 0.8 },
+  linea: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.45, color: color.text },
   estado: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
   boton: {
     width: BOTON_HABLAR,

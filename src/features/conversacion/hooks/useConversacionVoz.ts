@@ -3,6 +3,7 @@ import { VOZ } from '@/config/voz';
 import { descontarMinutos, guardarMinutos, leerMinutos } from '@/data/repos/minutosVoz';
 import { avisoDeError, avisoDeFin, estadoInicial, trasDescontar, trasFallar, type EstadoConversacion } from '@/domain/conversacionVoz';
 import { conSaldoServidor, type SaldoVoz } from '@/domain/minutosVoz';
+import { agregarTexto, cerrarTurno, type LineaVoz } from '@/domain/transcripcionVoz';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { abrirConversacion, saldoServidor, servicioConfigurado, type MotivoFin, type SaldoServidor } from '@/services/conversacionVoz';
 import { sinEsperar } from '@/services/fallas';
@@ -15,6 +16,13 @@ export function useConversacionVoz() {
   const [saldo, setSaldo] = useState<SaldoVoz | null>(null);
   const [estado, setEstado] = useState<EstadoConversacion | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
+  // Who closed the last conversation and why, as it arrived: shown small, to tell a real problem from a hang-up.
+  const [detalle, setDetalle] = useState('');
+  // What has been said in this conversation, as text: it stays on screen after hanging up, until the next one starts.
+  const [lineas, setLineas] = useState<LineaVoz[]>([]);
+  const alTexto = useCallback((pieza: { quien: 'tu' | 'wero'; texto: string } | null) => {
+    setLineas((l) => (pieza ? agregarTexto(l, pieza.quien, pieza.texto) : cerrarTurno(l)));
+  }, []);
   const cerrarConexion = useRef<(() => void) | null>(null);
   const ultimoCobro = useRef(0);
   const saldoActual = useRef<SaldoVoz | null>(null);
@@ -78,9 +86,10 @@ export function useConversacionVoz() {
   }, [cobrar, alinear]);
 
   const alTerminar = useCallback(
-    (motivo: MotivoFin) => {
+    (motivo: MotivoFin, detalleCierre: string) => {
       cerrarConexion.current = null;
       setAviso(avisoDeFin(motivo));
+      setDetalle(detalleCierre);
       if (motivo === 'sin_minutos' || motivo === 'tope_global') setEstado({ tipo: 'cerrada', motivo });
       void cuadrar().then((s) => {
         if (s) setEstado((e) => (e?.tipo === 'cerrada' ? e : estadoInicial(s, servicioConfigurado())));
@@ -92,8 +101,10 @@ export function useConversacionVoz() {
   const hablar = useCallback(async () => {
     if (estado?.tipo !== 'lista') return;
     setAviso(null);
+    setDetalle('');
+    setLineas([]);
     setEstado({ tipo: 'conectando' });
-    const r = await abrirConversacion(subDeLaCuenta, alTerminar);
+    const r = await abrirConversacion(subDeLaCuenta, alTerminar, undefined, alTexto);
     if (!r.ok) {
       setAviso(avisoDeError(r.error));
       setEstado(trasFallar(r.error));
@@ -103,7 +114,7 @@ export function useConversacionVoz() {
     ultimoCobro.current = Date.now();
     alinear(r.saldo);
     setEstado({ tipo: 'hablando' });
-  }, [estado?.tipo, subDeLaCuenta, alTerminar, alinear]);
+  }, [estado?.tipo, subDeLaCuenta, alTerminar, alTexto, alinear]);
 
   const terminar = useCallback(async () => {
     if (estado?.tipo !== 'hablando') return;
@@ -120,5 +131,5 @@ export function useConversacionVoz() {
     }, [])
   );
 
-  return { carga, saldo, estado, aviso, hablar, terminar };
+  return { carga, saldo, estado, aviso, detalle, lineas, hablar, terminar };
 }
