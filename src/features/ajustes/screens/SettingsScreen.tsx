@@ -64,7 +64,7 @@ export function SettingsScreen() {
         </Text>
         <Text style={styles.hint}>
           {micEstado.ok
-            ? 'Wero puede oírte y decirte cuál palabra entendió. El audio no sale de tu teléfono y no se graba nada.'
+            ? 'En «Di la palabra» y al repetir frases te escucha el servicio de voz de tu teléfono, que a veces usa internet para entenderte. Tu última grabación se guarda solo en este teléfono. «Hablar con Wero» es distinto: manda tu voz por internet a un servicio de inteligencia artificial para contestarte.'
             : micEstado.razon}
         </Text>
         {micEstado.ok ? (
