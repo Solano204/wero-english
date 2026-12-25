@@ -373,6 +373,43 @@ Línea del Worker: `{"voz":"fin","motivo":"cerrada","origen":"app","codigo":1000
 - La cuenta de Javier quedó en 0 minutos: para otra prueba hay que reponerla con la ruta de administración.
 - SIN PROBAR: colgar y volver a tocar "Hablar" (no se pudo: sin minutos), y el token silencioso por correo.
 
+### Administración del Worker y segunda ronda de voz (24 dic 2026, ~22:00)
+
+**Ruta de administración (404 en producción):** la ruta SÍ estaba conectada; el código viejo contestaba 404 tanto sin
+secreto como con token equivocado. En `wrangler secret list` aparece un secreto cuyo NOMBRE es una cadena hexadecimal
+de 64 caracteres: alguien pasó el valor donde va el nombre. Hay que borrarlo y poner un `ADMIN_TOKEN` nuevo (ese
+valor quedó a la vista). Cambios (Worker, SIN DESPLEGAR): la puerta de entrada se sacó a `src/entrada.ts`
+(`atender`), admin contesta 404 sin secreto / 503 secreto corto / 401 token equivocado, y se ignoran espacios y
+saltos de línea alrededor del secreto. 6 pruebas de punta a punta por `atender`; reproducido con `wrangler dev` y un
+secreto de mentira (`.dev.vars`, no se despliega). Worker: 45 pruebas en verde.
+
+**Voz, app (commit `2cb22`, build 7 instalado, `verificar` 73 de 73):**
+1. Último mensaje tapado: la lista termina arriba del botón y baja sola con cada texto (`LoDicho`).
+2. Wero se calla a media frase: CAUSA SIN VER TODAVÍA. Se agregó la marca "Se interrumpió" en la frase cortada: si
+   aparece justo cuando calla, es el modelo recibiendo una interrupción (eco o ruido). Falta una conversación real.
+   El módulo nativo ya usa la fuente de llamada y cancelación de eco; si no basta, tocar la sensibilidad en el setup.
+3. Correcciones: el modelo las reporta como dato con la herramienta `anotar_correccion` (setup del Worker,
+   `CONFIG.herramientaCorreccion`); la app contesta cada llamada y pinta solo con dato. La paleta reserva el rojo para
+   lenguaje explícito (`check:color` tronó con un rojo nuevo): error = ámbar `wrong` + ✕ + subrayado, sugerencia =
+   azul `accent` + foco, bien = verde + palomita. DECISIÓN DE JAVIER: si quiere rojo, hay que cambiar esa regla.
+   SIN PROBAR con el modelo real: que llame la herramienta. Si no la llama, hace falta una línea en sus instrucciones.
+4. Historial: el texto de cada conversación (con correcciones) se guarda en el teléfono
+   (`src/services/historialVoz.ts`, AsyncStorage, hasta 20 conversaciones), se ve bajo el aviso de "sin minutos" y se
+   borra al borrar la cuenta o los datos (llave en `services/cuenta/borrado.ts`).
+`check:voz-en-vivo`: 40 pruebas; 19 roturas truenan, 3 reescrituras pasan.
+
+**Respuestas pendientes:**
+- Cerrar sesión borra la sesión de voz del teléfono: SÍ. Borrar la cuenta: la borra del teléfono, pero NO la invalida
+  en el Worker (sigue valiendo hasta que venza, 30 días; no hay lista de revocación).
+- Respaldo de Android: la sesión de voz y el historial viven en AsyncStorage, que SÍ entra al respaldo (las reglas
+  de `plugins/withRespaldo.js` solo excluyen grabaciones, medios y webview).
+- Probar la petición silenciosa: borrar los datos de la app, entrar con la cuenta, y con el teléfono con varias
+  cuentas tocar "Hablar" sin que salga selector. Requiere que Javier entre (elige cuenta al iniciar sesión).
+
+**Deploy pendiente (Javier), en `wero-voz-worker`:** `npm test`, `npm run typecheck`,
+`npx wrangler secret delete <el nombre hexadecimal>`, `npx wrangler secret put ADMIN_TOKEN` (valor nuevo),
+`npx wrangler deploy`. Después reponer minutos con `/voz/admin/reponer`.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
