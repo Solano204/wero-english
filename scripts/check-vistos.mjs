@@ -1,5 +1,5 @@
 /**
- * Lo que se guarda de «ya lo vi» y «cuánto hablé» (src/data/repos/vistosSql.ts), contra SQLite en memoria con las
+ * Lo que se guarda de «ya lo vi» (src/data/repos/vistosSql.ts), contra SQLite en memoria con las
  * migraciones reales:
  *
  *   npm run check:vistos
@@ -46,14 +46,4 @@ const avance = V.avanceDeClips(vistos(1, 'clip-linea'), vistos(1, 'clip'));
 assert.deepEqual(avance.get('a#b'), { linea: 10, visto: false, vistoEn: 3 });
 assert.deepEqual(avance.get('c'), { linea: 4, visto: true, vistoEn: 9 });
 
-// Guardar la misma conversación otra vez la reemplaza; la suma respeta la fecha y a la persona.
-const hablar = (u, inicio, seg, frases) => db.run(V.SQL_GUARDAR_HABLADO, [u, inicio, seg, frases]);
-hablar(1, 1000, 30, 2);
-hablar(1, 1000, 90, 5);
-hablar(1, 2000, 60, 3);
-hablar(1, 500, 999, 99);
-hablar(2, 2000, 7, 1);
-assert.deepEqual(consulta(V.SQL_SUMAR_HABLADO, [1, 1000]), [{ segundos: 150, frases: 8 }]);
-assert.deepEqual(consulta(V.SQL_SUMAR_HABLADO, [1, 9999]), [{ segundos: 0, frases: 0 }]);
-
-console.log('check:vistos ok · temas, avance de clips y tiempo hablado');
+console.log('check:vistos ok · temas y avance de clips');

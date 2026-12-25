@@ -1,6 +1,5 @@
 /**
- * El SQL de «qué ya vio» (tabla `extra_visto`) y de «cuánto habló con Wero» (`voz_hablada`, v19), puro, para que la
- * misma consulta que corre en el teléfono se pruebe en Node (scripts/check-vistos.mjs). Lo ejecuta repos/vistos.ts.
+ * El SQL de «qué ya vio» (tabla `extra_visto`), puro, para que la misma consulta que corre en el teléfono se pruebe en Node (scripts/check-vistos.mjs). Lo ejecuta repos/vistos.ts.
  */
 export type ModuloVisto = 'gramatica' | 'clip' | 'clip-linea';
 
@@ -9,14 +8,6 @@ export const SQL_MARCAR_VISTO = `INSERT INTO extra_visto (usuario_id, modulo, it
   ON CONFLICT(usuario_id, modulo, item_id) DO UPDATE SET visto_en = excluded.visto_en;`;
 
 export const SQL_LEER_VISTOS = 'SELECT item_id, visto_en FROM extra_visto WHERE usuario_id = ? AND modulo = ? ORDER BY visto_en ASC;';
-
-/** Una fila por conversación: guardar otra vez la misma (mismo `inicio`) la reemplaza, nunca la suma dos veces. */
-export const SQL_GUARDAR_HABLADO = `INSERT INTO voz_hablada (usuario_id, inicio, segundos, frases) VALUES (?, ?, ?, ?)
-  ON CONFLICT(usuario_id, inicio) DO UPDATE SET segundos = excluded.segundos, frases = excluded.frases;`;
-
-/** Params: usuario, desde (ms). */
-export const SQL_SUMAR_HABLADO =
-  'SELECT COALESCE(SUM(segundos), 0) AS segundos, COALESCE(SUM(frases), 0) AS frases FROM voz_hablada WHERE usuario_id = ? AND inicio >= ?;';
 
 export interface AvanceClip {
   /** La línea más lejana a la que llegó, contando desde 1. */

@@ -2,15 +2,14 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
 import { AudioButton, Icon } from '@/shared/ui';
 import type { IntentoHablar } from '@/data/repos/hablar';
-import { armarChat, type ItemChat } from '@/domain/hablar';
+import { armarChat, type FraseHablar, type ItemChat } from '@/domain/hablar';
 import { color, font, layout, radius, space } from '@/theme';
-import type { Entry } from '@/types';
 
 /**
  * Una fila del chat. Wero a la izquierda (la frase que tocaba); el usuario a la derecha, en verde con palomita si
  * acertó y en ámbar con tache si no, con «Dijiste X, era Y» debajo: el resultado no depende solo del color.
  */
-const FilaChat = memo(function FilaChat({ item, actual }: { item: ItemChat; actual: Entry }) {
+const FilaChat = memo(function FilaChat({ item, actual }: { item: ItemChat; actual: FraseHablar }) {
   if (item.tipo === 'fecha') {
     return (
       <Text style={styles.fecha} accessibilityRole="header">
@@ -59,7 +58,7 @@ const FilaChat = memo(function FilaChat({ item, actual }: { item: ItemChat; actu
  * La transcripción como chat: invertida, así abre abajo (en lo más nuevo) y se sube para ver lo de antes. Los datos
  * van del más nuevo al más viejo porque la lista invertida dibuja el primero hasta abajo.
  */
-export function ChatHablar({ intentos, actual, aviso }: { intentos: IntentoHablar[]; actual: Entry; aviso: string | null }) {
+export function ChatHablar({ intentos, actual, aviso }: { intentos: IntentoHablar[]; actual: FraseHablar; aviso: string | null }) {
   const items = useMemo(() => armarChat(intentos, Date.now(), actual.phrase).reverse(), [intentos, actual.phrase]);
   const renderItem: ListRenderItem<ItemChat> = useCallback(({ item }) => <FilaChat item={item} actual={actual} />, [actual]);
   return (

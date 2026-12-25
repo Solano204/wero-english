@@ -9,7 +9,8 @@ import { resumenTodos } from '@/data/repos/niveles';
 import { getProgresoPorMundo, getStats } from '@/data/repos/estadisticas';
 import type { Stats } from '@/types';
 import { getRecentDays } from '@/data/repos/progreso';
-import { getHablado } from '@/data/repos/vistos';
+import { habladoDesde } from '@/domain/resumenVoz';
+import { leerHistorialVoz } from '@/services/historialVoz';
 import type { Niveles } from '@/domain/resumenNiveles';
 import type { JuegoRecord } from '@/types';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -46,14 +47,15 @@ export function useProgreso() {
   const carga = useCarga(
     async (): Promise<Datos> => {
       if (!user) return SIN_DATOS;
-      const [stats, dias, mundos, niveles, records, hablado] = await Promise.all([
+      const [stats, dias, mundos, niveles, records, historialVoz] = await Promise.all([
         getStats(user.id),
         getRecentDays(user.id, 21),
         getProgresoPorMundo(user.id, filter()),
         resumenTodos(user.id),
         getGameRecords(user.id),
-        getHablado(user.id, addDays(startOfDay(), 1 - DIAS_POR_BLOQUE)),
+        leerHistorialVoz(user.id),
       ]);
+      const hablado = habladoDesde(historialVoz, addDays(startOfDay(), 1 - DIAS_POR_BLOQUE));
       return { stats, dias, mundos, niveles, records, hablado };
     },
     [user, filter],

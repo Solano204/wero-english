@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AudioButton, Button, Card, Carga, EmptyState, Header, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
 import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
-import { oidoFinal, veredictoHablar } from '@/domain/hablar';
+import { oidoFinal, veredictoHablar, type FraseHablar } from '@/domain/hablar';
 import { MAX_INTENTOS_HABLAR } from '@/data/repos/hablarSql';
 import { ChatHablar } from '@/features/hablar/components/ChatHablar';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
@@ -21,7 +21,6 @@ import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import { blur, color, font, layout, radius, shadow, space } from '@/theme';
 import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import { reemplazarGrabacion } from '@/services/audio/grabaciones';
-import type { Entry } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
@@ -33,6 +32,7 @@ type Vista = 'voz' | 'transcripcion';
  */
 export function HablarScreen() {
   const nav = useNavigation<Nav>();
+  const propias = useRoute<RouteProp<RootStackParams, 'VozAlta'>>().params?.frases;
   useCortarAudioAlSalir();
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
@@ -65,14 +65,15 @@ export function HablarScreen() {
   }, [user]);
 
   const carga = useCarga(
-    async (): Promise<Entry[]> => {
+    async (): Promise<FraseHablar[]> => {
+      if (propias) return propias.map(({ frase, nota }) => ({ phrase: frase, ipa: null, spanish_main: nota, audio_en: null }));
       if (!user) return [];
       return getRandomEntries(filter(), 20, { conAudio: true, maxWords: 10 });
     },
-    [user, filter]
+    [user, filter, propias]
   );
 
-  const hablarAhora = async (actual: Entry) => {
+  const hablarAhora = async (actual: FraseHablar) => {
     if (fase !== 'reposo') return;
     if (!micEstado.ok) {
       setAvisoMic(micEstado.razon);

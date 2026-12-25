@@ -36,7 +36,7 @@ export interface LineaVoz {
 }
 
 /** How many lines are kept. A long conversation drops its oldest ones, never the newest. */
-export const MAX_LINEAS_VOZ = 60;
+export const MAX_LINEAS_VOZ = 200;
 
 /** Adds a piece of text: it continues the last line when the same speaker is still talking, or starts a new one. */
 export function agregarTexto(lineas: readonly LineaVoz[], quien: Hablante, pieza: string): LineaVoz[] {

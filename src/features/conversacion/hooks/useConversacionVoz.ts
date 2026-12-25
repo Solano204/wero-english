@@ -29,6 +29,8 @@ export function useConversacionVoz() {
   const lineasAhora = useRef<LineaVoz[]>([]);
   const historialAhora = useRef<ConversacionVoz[]>([]);
   const inicioAhora = useRef<number | null>(null);
+  // When Wero answered the call: the time shown in the summary is spoken time, without the wait to connect.
+  const conectadoEn = useRef<number | null>(null);
 
   useEffect(() => {
     if (usuarioId === null) return;
@@ -46,7 +48,8 @@ export function useConversacionVoz() {
   /** Keeps the conversation going on now: at the end of each turn and when it ends, so nothing said is lost. */
   const guardarConversacion = useCallback(() => {
     if (usuarioId === null || inicioAhora.current === null) return;
-    const h = conConversacion(historialAhora.current, { inicio: inicioAhora.current, lineas: lineasAhora.current });
+    const segundos = conectadoEn.current === null ? 0 : Math.round((Date.now() - conectadoEn.current) / 1000);
+    const h = conConversacion(historialAhora.current, { inicio: inicioAhora.current, lineas: lineasAhora.current, segundos });
     historialAhora.current = h;
     setHistorial(h);
     sinEsperar(guardarHistorialVoz(usuarioId, h), 'voz:historial');
@@ -161,6 +164,7 @@ export function useConversacionVoz() {
     setLineas([]);
     inicioAhora.current = Date.now();
     setInicio(inicioAhora.current);
+    conectadoEn.current = null;
     setEstado({ tipo: 'conectando' });
     const cuenta = subDeLaCuenta ? { sub: subDeLaCuenta, correo: correoDeLaCuenta } : null;
     const r = await abrirConversacion(cuenta, alTerminar, undefined, alSuceso);
@@ -171,6 +175,7 @@ export function useConversacionVoz() {
     }
     cerrarConexion.current = r.cerrar;
     ultimoCobro.current = Date.now();
+    conectadoEn.current = ultimoCobro.current;
     alinear(r.saldo);
     setEstado({ tipo: 'hablando' });
   }, [estado?.tipo, subDeLaCuenta, correoDeLaCuenta, alTerminar, alSuceso, alinear]);

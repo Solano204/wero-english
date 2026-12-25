@@ -1,4 +1,8 @@
 import { MESES, dayKey, daysBetween } from '@/domain/fechas';
+import type { Entry } from '@/types';
+
+/** Lo que se necesita de una frase para decirla en voz alta. */
+export type FraseHablar = Pick<Entry, 'phrase' | 'ipa' | 'spanish_main' | 'audio_en'>;
 
 /** Un intento guardado de Hablar: lo que se oyó, la frase que tocaba, si acertó y cuándo (ms epoch). */
 export interface IntentoChat {

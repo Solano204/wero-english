@@ -1,0 +1,166 @@
+import React from 'react';
+import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
+import { etiquetaDia } from '@/domain/hablar';
+import type { ItemVoz } from '@/domain/historialVoz';
+import { textoVisible, tramosDeErrores, tramosDeRespuesta, type ClaseError, type ErrorVoz, type LineaVoz, type Tramo } from '@/domain/transcripcionVoz';
+import { Icon } from '@/shared/ui';
+import { color, font, radius, space } from '@/theme';
+
+// Red is for mistakes made while talking to Wero (Javier's decision, 24 dec 2026). A suggestion uses the accent blue
+// and what is right, green. Colour never goes alone: the wrong words are also underlined, what was said before a
+// correction is struck through, and every note carries an icon and words.
+const TINTA: Record<ClaseError, string> = { error: color.wrong, sugerencia: color.accent };
+/** Behind the marked words: my bubble is blue, so red or blue letters need their own light ground to be read. */
+const FONDO: Record<ClaseError, string> = { error: color.wrongSoft, sugerencia: color.accentSoft };
+
+/** A line with the pieces a mistake is about drawn apart. The text is the bubble itself. */
+function TextoMarcado({ tramos, mia }: { tramos: Tramo[]; mia: boolean }) {
+  return (
+    <Text style={[styles.linea, mia ? styles.lineaTu : styles.lineaWero]} accessibilityLanguage="en-US">
+      {tramos.map((t, i) => {
+        if (!t.clase) return t.texto;
+        const tinta = TINTA[t.clase];
+        // In Wero's answer: first what the person said, small and struck through, then the right form.
+        if (t.antes) {
+          return (
+            <Text key={i}>
+              <Text style={[styles.antes, { color: tinta, textDecorationColor: tinta }]}>{t.antes}</Text>{' '}
+              <Text style={styles.bien}>{t.texto}</Text>
+            </Text>
+          );
+        }
+        return (
+          <Text key={i} style={[styles.marcado, { color: tinta, textDecorationColor: tinta, backgroundColor: FONDO[t.clase] }]}>
+            {t.texto}
+          </Text>
+        );
+      })}
+    </Text>
+  );
+}
+
+/** Under what the person said, one per mistake: the right form and why. */
+function NotaError({ error }: { error: ErrorVoz }) {
+  const esError = error.clase === 'error';
+  return (
+    <View style={styles.nota} accessibilityLabel={`${esError ? 'Corrección' : 'Sugerencia'}: ${error.correcto}. ${error.porque}`}>
+      <Icon name={esError ? 'close' : 'hint'} size="sm" color={TINTA[error.clase]} />
+      <View style={styles.notaCuerpo}>
+        <Text style={styles.notaTexto}>
+          {esError ? 'Se dice: ' : 'También puedes decir: '}
+          <Text style={[styles.notaFuerte, { color: color.correct }]} accessibilityLanguage="en-US">
+            {error.correcto}
+          </Text>
+        </Text>
+        <Text style={styles.porque}>{error.porque}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** The sentence was reviewed and had nothing wrong. */
+function NotaBien() {
+  return (
+    <View style={styles.nota} accessibilityLabel="Bien dicho">
+      <Icon name="check" size="sm" color={color.correct} />
+      <Text style={[styles.notaTexto, { color: color.correct }]}>Bien dicho</Text>
+    </View>
+  );
+}
+
+/** One line of the conversation: the person on the right, Wero on the left. */
+function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[] }) {
+  const mia = linea.quien === 'tu';
+  const texto = textoVisible(linea);
+  const errores = mia ? linea.errores : undefined;
+  const tramos = mia ? tramosDeErrores(texto, errores ?? []) : tramosDeRespuesta(texto, respondeA ?? []);
+  return (
+    <View style={[styles.renglon, mia ? styles.renglonTu : styles.renglonWero]}>
+      <Text style={styles.quien}>{mia ? 'Tú' : 'Wero'}</Text>
+      <TextoMarcado tramos={tramos} mia={mia} />
+      {errores && errores.length > 0 ? (
+        <View style={styles.tarjeta}>
+          {errores.map((e, i) => (
+            <NotaError key={i} error={e} />
+          ))}
+        </View>
+      ) : null}
+      {errores?.length === 0 ? <NotaBien /> : null}
+      {linea.interrumpida ? <Text style={styles.interrumpida}>Se interrumpió</Text> : null}
+    </View>
+  );
+}
+
+const pintarItem = ({ item }: ListRenderItemInfo<ItemVoz>) =>
+  item.tipo === 'fecha' ? (
+    <Text style={styles.fecha} accessibilityRole="header">
+      {etiquetaDia(item.inicio, Date.now())}
+    </Text>
+  ) : (
+    <Renglon linea={item.linea} respondeA={item.respondeA} />
+  );
+const llaveDeItem = (i: ItemVoz) => i.clave;
+
+/**
+ * What was said, as text: earlier conversations and the one going on. The list is inverted, newest first, so the
+ * newest line is always pinned to the bottom edge, right above the talk button, however fast its text grows. Scrolling
+ * to the end after each piece of text arrived late and left the last message cut off (seen on the phone, 24 dec 2026).
+ */
+export function LoDicho({ items }: { items: ItemVoz[] }) {
+  const delMasNuevo = [...items].reverse();
+  return (
+    <FlatList
+      inverted
+      data={delMasNuevo}
+      keyExtractor={llaveDeItem}
+      renderItem={pintarItem}
+      style={styles.dicho}
+      contentContainerStyle={styles.dichoContenido}
+      showsVerticalScrollIndicator={false}
+    />
+  );
+}
+
+const ANCHO_BURBUJA = '86%';
+
+const styles = StyleSheet.create({
+  dicho: { flex: 1 },
+  // Inverted list: its top padding is what shows at the bottom, under the newest line.
+  dichoContenido: { gap: space.md, paddingTop: space.md, paddingBottom: space.sm },
+  fecha: {
+    alignSelf: 'center',
+    overflow: 'hidden',
+    borderRadius: radius.sm,
+    backgroundColor: color.surfaceAlt,
+    fontFamily: font.family.bodyStrong,
+    fontSize: font.size.xs,
+    color: color.textMuted,
+    paddingVertical: space.xs,
+    paddingHorizontal: space.md,
+  },
+  renglon: { maxWidth: ANCHO_BURBUJA, gap: space.xs },
+  renglonWero: { alignSelf: 'flex-start', alignItems: 'flex-start' },
+  renglonTu: { alignSelf: 'flex-end', alignItems: 'flex-end' },
+  quien: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted, marginHorizontal: space.sm },
+  linea: {
+    overflow: 'hidden',
+    borderRadius: radius.lg,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.md,
+    fontFamily: font.family.body,
+    fontSize: font.size.md,
+    lineHeight: font.size.md * 1.4,
+  },
+  lineaWero: { backgroundColor: color.cardVidrio, color: color.text, borderBottomLeftRadius: space.xs },
+  lineaTu: { backgroundColor: color.primario, color: color.onPrimario, borderBottomRightRadius: space.xs },
+  marcado: { fontFamily: font.family.bodyStrong, textDecorationLine: 'underline' },
+  antes: { fontFamily: font.family.body, fontSize: font.size.sm, textDecorationLine: 'line-through' },
+  bien: { fontFamily: font.family.bodyStrong, color: color.correct },
+  tarjeta: { alignSelf: 'stretch', gap: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: color.wrongSoft, backgroundColor: color.cardVidrio },
+  nota: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  notaCuerpo: { flexShrink: 1, gap: space.xs },
+  porque: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
+  notaTexto: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  notaFuerte: { fontFamily: font.family.bodyStrong },
+  interrumpida: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, marginHorizontal: space.sm },
+});

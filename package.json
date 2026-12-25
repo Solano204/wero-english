@@ -34,6 +34,7 @@
     "check:componentes": "node scripts/check-componentes.mjs",
     "check:inicio": "node scripts/check-inicio.mjs",
     "check:vistos": "node scripts/check-vistos.mjs",
+    "check:resumen-voz": "node scripts/check-resumen-voz.mjs",
     "check:color": "node scripts/check-color.mjs",
     "check:practicar": "node scripts/check-practicar.mjs",
     "check:marcas": "node scripts/check-marcas.mjs",

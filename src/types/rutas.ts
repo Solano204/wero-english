@@ -59,11 +59,14 @@ export type RootStackParams = {
   AventuraMapa: undefined;
   Shadowing: undefined;
   /** «Repite en voz alta»: una frase y qué entendió el teléfono. */
-  VozAlta: undefined;
+  VozAlta: { /** Las de una conversación con Wero, ya corregidas; sin ellas, frases del catálogo. */ frases: { frase: string; nota: string }[] } | undefined;
   /** Escenas de YouTube con subtítulo bilingüe: la lista y un clip. */
   Clips: undefined;
   Clip: { clipId: string };
   ConversacionVoz: undefined;
+  ConversacionesVoz: undefined;
+  /** `inicio` es la identidad de la conversación en el historial. */
+  ResumenVoz: { inicio: number };
   Aventura: { escenarioId?: string } | undefined;
   PerfilRacha: undefined;
   Logros: undefined;

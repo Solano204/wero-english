@@ -8,6 +8,8 @@ export interface ConversacionVoz {
   /** When it started (ms). It is also its identity: saving the same conversation again replaces it. */
   inicio: number;
   lineas: LineaVoz[];
+  /** How long it lasted. Missing in the ones kept before 25 dec 2026. */
+  segundos?: number;
 }
 
 /** How many conversations are kept. The oldest go first. */
@@ -21,7 +23,7 @@ export function conConversacion(historial: readonly ConversacionVoz[], conversac
   const otras = historial.filter((c) => c.inicio !== conversacion.inicio);
   if (!tieneAlgo(conversacion.lineas)) return otras;
   const cerradas = conversacion.lineas.filter((l) => textoVisible(l) !== '').map((l) => ({ ...l, cerrada: true }));
-  return [...otras, { inicio: conversacion.inicio, lineas: cerradas }].sort((a, b) => a.inicio - b.inicio).slice(-MAX_CONVERSACIONES_VOZ);
+  return [...otras, { ...conversacion, lineas: cerradas }].sort((a, b) => a.inicio - b.inicio).slice(-MAX_CONVERSACIONES_VOZ);
 }
 
 export type ItemVoz =
@@ -59,6 +61,10 @@ export function historialValido(crudo: unknown): ConversacionVoz[] {
   if (!Array.isArray(crudo)) return [];
   return crudo
     .filter((c): c is ConversacionVoz => !!c && typeof (c as ConversacionVoz).inicio === 'number' && Array.isArray((c as ConversacionVoz).lineas))
-    .map((c) => ({ inicio: c.inicio, lineas: c.lineas.filter(esLinea) }))
+    .map((c) => ({
+      inicio: c.inicio,
+      lineas: c.lineas.filter(esLinea),
+      ...(typeof c.segundos === 'number' && c.segundos >= 0 ? { segundos: c.segundos } : {}),
+    }))
     .filter((c) => tieneAlgo(c.lineas));
 }
