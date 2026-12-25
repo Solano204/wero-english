@@ -175,9 +175,9 @@ Se quedan en 12–13 px, revisados a mano (15):
 - `src/features/juegos/dulces/components/PieDulces.tsx:119` — nota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
 - `src/features/juegos/fin/screens/GameEndScreen.tsx:186` — estrellasNota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
 - `src/features/juegos/fin/screens/GameEndScreen.tsx:192` — repasoNota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
-- `src/features/progreso/components/GraficaEspectrograma.tsx:248` — etiquetaTexto: fontSize sm = 13 — etiqueta flotante de una línea con el dato del día que se toca: metadato, no lo que se estudia
-- `src/features/progreso/components/GraficaEspectrograma.tsx:261` — hoyTexto: fontSize xs = 12 — etiqueta de una línea (metadato o chip)
-- `src/features/progreso/components/GraficaEspectrograma.tsx:263` — listaTexto: fontSize sm = 13 — texto alternativo de la gráfica: una línea por día, información secundaria
+- `src/features/progreso/components/GraficaEspectrograma.tsx:250` — etiquetaTexto: fontSize sm = 13 — etiqueta flotante de una línea con el dato del día que se toca: metadato, no lo que se estudia
+- `src/features/progreso/components/GraficaEspectrograma.tsx:263` — hoyTexto: fontSize xs = 12 — etiqueta de una línea (metadato o chip)
+- `src/features/progreso/components/GraficaEspectrograma.tsx:265` — listaTexto: fontSize sm = 13 — texto alternativo de la gráfica: una línea por día, información secundaria
 - `src/features/vocabulario/components/EntryRow.tsx:152` — verTexto: fontSize sm = 13 — etiqueta de un botón de texto: lo que se toca es el contenedor
 - `src/shared/ui/Ads.tsx:191` — fullNota: fontSize sm = 13 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
 
