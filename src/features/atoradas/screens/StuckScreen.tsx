@@ -42,7 +42,7 @@ export function StuckScreen() {
       icon="check"
       iconColor={color.correct}
       title="Ninguna por ahora"
-      body="Cuando falles la misma frase tres veces, aparecerá aquí para que la repases con calma."
+      body="Aquí se juntan las frases que más se te dificultan. Cuando falles la misma frase tres veces, aparecerá aquí para que la repases con calma."
     />
   );
 

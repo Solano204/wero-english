@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { EmptyState } from './EmptyState';
 import { SkeletonLista } from './Skeleton';
@@ -45,8 +45,11 @@ export function Carga<T>({ carga, esqueleto, vacio = null, style, children }: Pr
         <Animated.View exiting={desaparecer()} style={style}>{esqueleto ?? <SkeletonLista />}</Animated.View>
       ) : null;
     case 'vacio':
-      return <Animated.View entering={aparecer()} style={style}>{vacio}</Animated.View>;
+      // `EmptyState` is `flex: 1`: inside a wrapper with no height it measured 0 and its text was not drawn.
+      return <Animated.View entering={aparecer()} style={[styles.vacio, style]}>{vacio}</Animated.View>;
     case 'listo':
       return <Animated.View entering={aparecer()} style={style}>{children(carga.datos as T)}</Animated.View>;
   }
 }
+
+const styles = StyleSheet.create({ vacio: { flexGrow: 1 } });

@@ -49,7 +49,7 @@ export function DeckScreen() {
     <EmptyState
       icon="star"
       title="Tu mazo está vacío"
-      body="Toca la estrella en cualquier frase para guardarla aquí."
+      body="Aquí se juntan las frases que quieres tener a la mano. Abre una frase, toca Guardar y aparecerá aquí."
       actionLabel="Ir a Frases sueltas"
       onAction={() => nav.navigate('Azar')}
     />
