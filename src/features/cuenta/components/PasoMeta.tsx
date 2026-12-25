@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Presionable } from '@/shared/ui';
 import { METAS_ONBOARDING } from '@/features/cuenta/hooks/usePrimerosPasos';
-import { color, font, radius, shadow, space } from '@/theme';
+import { color, font, radius, space } from '@/theme';
 
 interface Props {
   metaDiaria: number;
@@ -65,13 +65,11 @@ const styles = StyleSheet.create({
     paddingVertical: space.lg,
     borderRadius: radius.lg,
     backgroundColor: color.cardVidrio,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    ...shadow.card,
+    borderWidth: 2,
+    borderColor: color.cardVidrio,
   },
   cardOn: {
-    // Sólido (el azul al 12 % ya mezclado): este elemento lleva sombra y un fondo translúcido la deja ver por dentro.
-    backgroundColor: color.surfaceHigh,
+    backgroundColor: color.accentSoft,
     borderColor: color.primario,
   },
   izq: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm },

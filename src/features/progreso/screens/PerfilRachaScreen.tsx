@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-nat
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Button, Card, Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { Avatar } from '@/shared/ui/Avatar';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { AnilloMeta } from '@/shared/ui/fx/AnilloMeta';
 import { getStats } from '@/data/repos/estadisticas';
@@ -16,13 +17,6 @@ import type { Stats } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
-
-function inicialesDe(nombre: string): string {
-  const partes = nombre.trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 0) return 'W';
-  if (partes.length === 1) return partes[0]!.slice(0, 2).toUpperCase();
-  return `${partes[0]![0]}${partes[1]![0]}`.toUpperCase();
-}
 
 interface DiaActividad {
   dia: string;
@@ -142,9 +136,7 @@ export function PerfilRachaScreen() {
         <Header onBack={() => nav.goBack()} title="Mi perfil" />
 
         <View style={styles.identidad}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarTexto}>{inicialesDe(nombre)}</Text>
-          </View>
+          <Avatar nombre={nombre} foto={user?.foto} lado={56} />
           <View style={styles.identidadTextos}>
             <Text style={styles.nombre}>{nombre}</Text>
             <Text style={styles.subtitulo}>{user?.email ?? 'Progreso guardado en este teléfono'}</Text>
@@ -190,25 +182,13 @@ function Dato({ valor, etiqueta }: { valor: string; etiqueta: string }) {
   );
 }
 
-const AVATAR = 56;
 const DIA = 36;
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  cabecera: { paddingHorizontal: layout.screenPad },
+  cabecera: { paddingTop: layout.screenPad, paddingHorizontal: layout.screenPad },
   lista: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl },
   identidad: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.xl },
-  avatar: {
-    width: AVATAR,
-    height: AVATAR,
-    borderRadius: AVATAR / 2,
-    backgroundColor: color.accentSoft,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarTexto: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.accent },
   identidadTextos: { flex: 1, gap: space.xs },
   nombre: { fontFamily: font.family.heading, fontSize: font.size.xl, color: color.text },
   subtitulo: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
@@ -225,12 +205,10 @@ const styles = StyleSheet.create({
     height: DIA,
     borderRadius: DIA / 2,
     backgroundColor: color.surfaceAlt,
-    borderWidth: 1,
-    borderColor: color.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  diaActivo: { backgroundColor: color.primario, borderColor: color.primario },
+  diaActivo: { backgroundColor: color.primario },
   diaLetra: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
   diaLetraActiva: { color: color.onPrimario },
   resumenCard: {},

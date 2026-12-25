@@ -1,9 +1,14 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
-import { Button, Presionable } from '@/shared/ui';
+import { Fila, Presionable } from '@/shared/ui';
 import { color, font, layout, radius, space } from '@/theme';
 
-/** Los controles de las filas de Ajustes: interruptor, contador y fila de horas. */
+/** Las filas de Ajustes: interruptor, contador, horas y contenido libre. Van dentro de `ListaFilas`. */
+
+/** Contenido libre con el mismo margen que las demás filas. */
+export function FilaLibre({ children }: { children: ReactNode }) {
+  return <View style={styles.libre}>{children}</View>;
+}
 
 export function Toggle({
   label,
@@ -17,18 +22,22 @@ export function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <View style={styles.toggle}>
-      <View style={styles.toggleText}>
-        <Text style={styles.label}>{label}</Text>
-        {hint ? <Text style={styles.hint}>{hint}</Text> : null}
-      </View>
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        trackColor={{ false: color.surfaceHigh, true: color.primario }}
-        thumbColor={color.onPrimario}
-      />
-    </View>
+    <Fila
+      titulo={label}
+      detalle={hint}
+      prendido={value}
+      onPress={() => onChange(!value)}
+      derecha={
+        // Se toca la fila entera, así que el interruptor solo muestra el estado.
+        <View pointerEvents="none" importantForAccessibility="no-hide-descendants">
+          <Switch
+            value={value}
+            trackColor={{ false: color.borderStrong, true: color.primario }}
+            thumbColor={color.onPrimario}
+          />
+        </View>
+      }
+    />
   );
 }
 
@@ -48,24 +57,36 @@ export function Stepper({
   onChange: (v: number) => void;
 }) {
   return (
-    <View style={styles.stepper}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.stepperControls}>
-        <Button
-          label="−"
-          variant="secondary"
-          onPress={() => onChange(Math.max(min, value - step))}
-          style={styles.stepBtn}
-        />
-        <Text style={styles.stepValue}>{value}</Text>
-        <Button
-          label="+"
-          variant="secondary"
-          onPress={() => onChange(Math.min(max, value + step))}
-          style={styles.stepBtn}
-        />
+    <Fila
+      titulo={label}
+      derecha={
+        <View style={styles.contador}>
+          <BotonPaso signo="−" etiqueta={`Menos ${label.toLowerCase()}`} disabled={value <= min} onPress={() => onChange(Math.max(min, value - step))} />
+          <Text style={styles.valor} accessibilityLiveRegion="polite">
+            {value}
+          </Text>
+          <BotonPaso signo="+" etiqueta={`Más ${label.toLowerCase()}`} disabled={value >= max} onPress={() => onChange(Math.min(max, value + step))} />
+        </View>
+      }
+    />
+  );
+}
+
+/** El círculo mide 36 y lo que se toca, 48. */
+function BotonPaso({ signo, etiqueta, disabled, onPress }: { signo: string; etiqueta: string; disabled: boolean; onPress: () => void }) {
+  return (
+    <Presionable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={etiqueta}
+      accessibilityState={{ disabled }}
+      style={[styles.toque, disabled && styles.apagado]}
+    >
+      <View style={styles.circulo}>
+        <Text style={styles.signo}>{signo}</Text>
       </View>
-    </View>
+    </Presionable>
   );
 }
 
@@ -89,7 +110,7 @@ export function HoraFila({
   onChange: (v: string) => void;
 }) {
   return (
-    <View style={styles.hora}>
+    <View style={[styles.libre, styles.hora]}>
       <Text style={styles.label}>{label}</Text>
       <View style={styles.horaChips}>
         {opciones.map((h) => (
@@ -98,6 +119,7 @@ export function HoraFila({
             onPress={() => onChange(h)}
             accessibilityRole="button"
             accessibilityLabel={`${label} ${h}`}
+            accessibilityState={{ selected: value === h }}
             style={[styles.horaChip, value === h && styles.horaChipOn]}
           >
             <Text
@@ -127,27 +149,21 @@ const styles = StyleSheet.create({
   horaChipOn: { backgroundColor: color.accentSoft, borderColor: color.primario },
   horaTexto: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   horaTextoOn: { color: color.accent, fontFamily: font.family.bodyStrong },
-  label: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
-  hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, marginTop: space.xs },
-  toggle: {
-    flexDirection: 'row',
+  label: { fontFamily: font.family.bodyStrong, fontSize: font.size.fila, color: color.text },
+  libre: { paddingVertical: space.md, paddingHorizontal: space.lg },
+  contador: { flexDirection: 'row', alignItems: 'center', marginVertical: -space.sm, marginRight: -space.sm },
+  toque: { width: layout.tapMin, height: layout.tapMin, alignItems: 'center', justifyContent: 'center' },
+  apagado: { opacity: 0.45 },
+  circulo: {
+    width: layout.chip,
+    height: layout.chip,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: color.border,
+    backgroundColor: color.cardVidrio,
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space.md,
+    justifyContent: 'center',
   },
-  toggleText: { flex: 1 },
-  stepper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  stepperControls: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  stepBtn: { minWidth: 48 },
-  stepValue: {
-    fontSize: font.size.lg,
-    color: color.text,
-    fontFamily: font.family.heading,
-    minWidth: 36,
-    textAlign: 'center',
-  },
+  signo: { fontFamily: font.family.bodyStrong, fontSize: font.size.lg, lineHeight: font.size.lg * 1.3, color: color.text },
+  valor: { minWidth: 28, textAlign: 'center', fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
 });

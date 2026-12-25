@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { color, font, space, text } from '@/theme';
+import { color, font, space, text, tono } from '@/theme';
 import { Presionable } from '@/shared/ui';
 
 interface Props {
@@ -15,14 +15,16 @@ interface Props {
   variante?: 'lista' | 'bloque' | 'etiqueta';
   /** Dato corto a la derecha, sm (p. ej. un contador). */
   derecha?: string;
+  /** El título en rojo: la zona donde se borran cosas. */
+  cuidado?: boolean;
 }
 
-export function SectionTitle({ title, count, actionLabel, onAction, variante = 'lista', derecha }: Props) {
+export function SectionTitle({ title, count, actionLabel, onAction, variante = 'lista', derecha, cuidado = false }: Props) {
   const bloque = variante === 'bloque';
   const etiqueta = variante === 'etiqueta';
   return (
     <View style={[styles.wrap, bloque && styles.wrapBloque, etiqueta && styles.wrapEtiqueta]}>
-      <Text style={etiqueta ? styles.etiqueta : bloque ? text.h2 : styles.title} accessibilityRole="header">
+      <Text style={[etiqueta ? styles.etiqueta : bloque ? text.h2 : styles.title, cuidado && styles.cuidado]} accessibilityRole="header">
         {title}
         {typeof count === 'number' ? (
           <Text style={styles.count}>  {count}</Text>
@@ -55,6 +57,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
+  cuidado: { color: tono.error.texto },
   title: {
     fontSize: font.size.lg,
     fontFamily: font.family.heading,

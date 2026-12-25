@@ -1,12 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
-import { Card } from '@/shared/ui';
+import { ListaFilas } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
-import { HoraFila, Stepper, Toggle } from './ControlesAjustes';
+import { FilaLibre, HoraFila, Stepper, Toggle } from './ControlesAjustes';
 import type { useAjustes } from '@/features/ajustes/hooks/useAjustes';
 import { NOTIF_MAX_POR_DIA } from '@/config/notificaciones';
 import * as notifications from '@/services/notificaciones';
-import { color, font, space } from '@/theme';
+import { color, font } from '@/theme';
 
 type Ajustes = ReturnType<typeof useAjustes>;
 
@@ -20,9 +20,9 @@ export function SeccionRecordatorios({
   return (
     <>
       <SectionTitle title="Recordatorios" variante="etiqueta" />
-      <Card style={styles.card}>
+      <ListaFilas>
         {!notifEstado.ok ? (
-          <Text style={styles.hint}>{notifEstado.razon}</Text>
+          <Nota>{notifEstado.razon}</Nota>
         ) : null}
         <Toggle
           label="Frases durante el día"
@@ -42,62 +42,41 @@ export function SeccionRecordatorios({
         />
 
         {s.notificaciones ? (
-          <>
-            <Stepper
-              label="Cuántas al día"
-              value={s.notifPorDia}
-              min={0}
-              max={NOTIF_MAX_POR_DIA}
-              step={1}
-              onChange={(v) => void cambiar('notifPorDia', v as never)}
-            />
-            {s.notifPorDia === 1 ? (
-              <>
-                <HoraFila
-                  label="A qué hora"
-                  value={s.horaNotificacion}
-                  opciones={['08:00', '13:00', '18:00', '20:00', '21:00']}
-                  onChange={(v) => void cambiar('horaNotificacion', v as never)}
-                />
-                <Text style={styles.hint}>
-                  Con una sola al día, llega a esa hora.
-                </Text>
-              </>
-            ) : s.notifPorDia > 1 ? (
-              <>
-                <HoraFila
-                  label="Desde las"
-                  value={s.notifDesde}
-                  opciones={['07:00', '08:00', '09:00', '10:00', '12:00']}
-                  onChange={(v) => void cambiar('notifDesde', v as never)}
-                />
-                <HoraFila
-                  label="Hasta las"
-                  value={s.notifHasta}
-                  opciones={['18:00', '20:00', '21:00', '22:00']}
-                  onChange={(v) => void cambiar('notifHasta', v as never)}
-                />
-                <Text style={styles.hint}>
-                  Se reparten dentro de esa ventana, nunca dos juntas.
-                </Text>
-              </>
-            ) : (
-              <Text style={styles.hint}>
-                En cero no llega ninguna, pero el permiso se queda puesto por
-                si lo prendes otro día.
-              </Text>
-            )}
-            <Text style={styles.hint}>
-              Los cambios entran al terminar tu próxima sesión.
-            </Text>
-          </>
+          <Stepper label="Cuántas al día" value={s.notifPorDia} min={0} max={NOTIF_MAX_POR_DIA} step={1} onChange={(v) => void cambiar('notifPorDia', v as never)} />
         ) : null}
-      </Card>
+        {s.notificaciones && s.notifPorDia === 1 ? (
+          <HoraFila
+            label="A qué hora"
+            value={s.horaNotificacion}
+            opciones={['08:00', '13:00', '18:00', '20:00', '21:00']}
+            onChange={(v) => void cambiar('horaNotificacion', v as never)}
+          />
+        ) : null}
+        {s.notificaciones && s.notifPorDia > 1 ? (
+          <HoraFila label="Desde las" value={s.notifDesde} opciones={['07:00', '08:00', '09:00', '10:00', '12:00']} onChange={(v) => void cambiar('notifDesde', v as never)} />
+        ) : null}
+        {s.notificaciones && s.notifPorDia > 1 ? (
+          <HoraFila label="Hasta las" value={s.notifHasta} opciones={['18:00', '20:00', '21:00', '22:00']} onChange={(v) => void cambiar('notifHasta', v as never)} />
+        ) : null}
+        {s.notificaciones ? <Nota>{`${notaDe(s.notifPorDia)} Los cambios entran al terminar tu próxima sesión.`}</Nota> : null}
+      </ListaFilas>
     </>
   );
 }
 
+function notaDe(porDia: number): string {
+  if (porDia === 0) return 'En cero no llega ninguna, pero el permiso se queda puesto por si lo prendes otro día.';
+  return porDia === 1 ? 'Con una sola al día, llega a esa hora.' : 'Se reparten dentro de esa ventana, nunca dos juntas.';
+}
+
+function Nota({ children }: { children: string }) {
+  return (
+    <FilaLibre>
+      <Text style={styles.hint}>{children}</Text>
+    </FilaLibre>
+  );
+}
+
 const styles = StyleSheet.create({
-  card: { gap: space.lg },
-  hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, marginTop: space.xs },
+  hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, lineHeight: font.size.sm * 1.4 },
 });

@@ -32,6 +32,8 @@ import { SpeakerSlashIcon } from 'phosphor-react-native/src/icons/SpeakerSlash';
 import { SunIcon } from 'phosphor-react-native/src/icons/Sun';
 import { StackIcon } from 'phosphor-react-native/src/icons/Stack';
 import { ShieldIcon } from 'phosphor-react-native/src/icons/Shield';
+import { SignOutIcon } from 'phosphor-react-native/src/icons/SignOut';
+import { TrashIcon } from 'phosphor-react-native/src/icons/Trash';
 import { StarIcon } from 'phosphor-react-native/src/icons/Star';
 import { StopIcon } from 'phosphor-react-native/src/icons/Stop';
 import { WarningIcon } from 'phosphor-react-native/src/icons/Warning';
@@ -98,6 +100,8 @@ const ICONOS = {
   'star-filled': { Componente: StarIcon, relleno: true },
   check: { Componente: CheckIcon },
   close: { Componente: XIcon },
+  trash: { Componente: TrashIcon },
+  'sign-out': { Componente: SignOutIcon },
   'chevron-right': { Componente: CaretRightIcon },
   'chevron-down': { Componente: CaretDownIcon },
   'chevron-up': { Componente: CaretUpIcon },

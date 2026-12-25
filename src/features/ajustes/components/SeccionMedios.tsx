@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, Text } from 'react-native';
-import { Button, Card } from '@/shared/ui';
+import { Alert } from 'react-native';
+import { conteo } from '@/domain/texto';
+import { Button, Fila, ListaFilas } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
-import { Toggle } from './ControlesAjustes';
+import { FilaLibre, Toggle } from './ControlesAjustes';
 import { useCarga } from '@/shared/hooks/useCarga';
 import type { useAjustes } from '@/features/ajustes/hooks/useAjustes';
 import { resumenMedios } from '@/data/repos/medios';
 import { vigente } from '@/services/cuenta/consentimiento';
 import { borrarDescargados } from '@/services/media';
-import { color, font, space } from '@/theme';
 
 type Ajustes = ReturnType<typeof useAjustes>;
 
@@ -57,40 +57,28 @@ export function SeccionMedios({ s, cambiar, pedirConsentimiento }: Pick<Ajustes,
   return (
     <>
       <SectionTitle title="Audio e imágenes" variante="etiqueta" />
-      <Card style={styles.card}>
+      <ListaFilas>
         <Toggle
-          label="Solo con wifi"
-          hint="Con datos móviles no se baja nada: lo que falte se queda sin audio ni imagen hasta que haya wifi"
+          label="Descargar solo con wifi"
+          hint="Con datos móviles, lo que falte queda sin audio ni imagen hasta que haya wifi"
           value={s.soloWifi}
           onChange={(v) => void cambiar('soloWifi', v as never)}
         />
-        <Text style={styles.label}>
-          {resumen.archivos === 0 ? 'Nada descargado' : `${enMb(resumen.bytes)} descargados`}
-        </Text>
-        <Text style={styles.hint}>
-          {resumen.archivos === 0
-            ? 'Lo que no viene con la app se baja cuando lo abres y se guarda en este teléfono.'
-            : `${resumen.archivos} archivos guardados en este teléfono.`}
-        </Text>
+        <Fila
+          titulo="Guardado en este teléfono"
+          detalle={resumen.archivos === 0 ? 'Nada todavía. Lo que no viene con la app se baja cuando lo abres.' : `${conteo(resumen.archivos, 'archivo')} · ${enMb(resumen.bytes)}`}
+          derecha={
+            resumen.archivos > 0 ? (
+              <Button label={borrando ? 'Borrando…' : 'Borrar'} variant="secondary" size="sm" onPress={confirmarBorrar} disabled={borrando} accessibilityLabel="Borrar lo descargado" />
+            ) : null
+          }
+        />
         {permitido ? null : (
-          <Button label="Permitir descargas" variant="secondary" onPress={() => void permitir()} full />
+          <FilaLibre>
+            <Button label="Permitir descargas" variant="secondary" onPress={() => void permitir()} full />
+          </FilaLibre>
         )}
-        {resumen.archivos > 0 ? (
-          <Button
-            label={borrando ? 'Borrando…' : 'Borrar lo descargado'}
-            variant="secondary"
-            onPress={confirmarBorrar}
-            disabled={borrando}
-            full
-          />
-        ) : null}
-      </Card>
+      </ListaFilas>
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  card: { gap: space.lg },
-  label: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
-  hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, marginTop: space.xs },
-});

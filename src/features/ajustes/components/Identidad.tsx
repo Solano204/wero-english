@@ -1,43 +1,26 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Image } from 'expo-image';
-import { Icon } from '@/shared/ui';
-import { color, font, radius, space } from '@/theme';
+import { Avatar } from '@/shared/ui/Avatar';
+import { color, font, space } from '@/theme';
 import type { User } from '@/types';
 
 /** Quién está usando la app: la foto, el nombre y el correo de su cuenta de Google. */
 export function Identidad({ user }: { user: User }) {
-  const [sinFoto, setSinFoto] = useState(false);
   return (
-    <View style={styles.identidad}>
-      {user.foto && !sinFoto ? (
-        <Image
-          source={{ uri: user.foto }}
-          // Foto de la cuenta (remota): memoria para volver a Ajustes sin decodificar, disco para verla sin red.
-          cachePolicy="memory-disk"
-          style={styles.avatar}
-          onError={() => setSinFoto(true)}
-          accessibilityIgnoresInvertColors
-          accessible={false}
-        />
-      ) : (
-        <View style={[styles.avatar, styles.avatarVacio]}>
-          <Icon name="smile" size="md" color={color.textMuted} />
-        </View>
-      )}
-      <View style={styles.identidadTexto}>
-        <Text style={styles.label}>{user.nombre ?? 'Tu cuenta de Google'}</Text>
-        {user.email ? <Text style={styles.hint}>{user.email}</Text> : null}
+    <View style={styles.fila}>
+      <Avatar nombre={user.nombre ?? 'Wero'} foto={user.foto} />
+      <View style={styles.textos}>
+        <Text style={styles.nombre}>{user.nombre ?? 'Tu cuenta de Google'}</Text>
+        <Text style={styles.detalle}>Entraste con tu cuenta de Google</Text>
+        {user.email ? <Text style={styles.detalle}>{user.email}</Text> : null}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  identidad: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  identidadTexto: { flex: 1 },
-  avatar: { width: 48, height: 48, borderRadius: radius.pill },
-  avatarVacio: { backgroundColor: color.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
-  label: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
-  hint: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, marginTop: space.xs },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  textos: { flex: 1 },
+  nombre: { fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
+  detalle: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
 });

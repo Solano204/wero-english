@@ -159,10 +159,10 @@ const styles = StyleSheet.create({
   card: { gap: space.md },
   seccionLabel: {
     fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
+    fontSize: font.size.sm,
+    color: color.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 0.6,
   },
   lista: { gap: space.sm },
   subtitulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },

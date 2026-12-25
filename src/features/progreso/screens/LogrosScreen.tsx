@@ -148,15 +148,15 @@ export function LogrosScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  cabecera: { paddingHorizontal: layout.screenPad },
+  cabecera: { paddingTop: layout.screenPad, paddingHorizontal: layout.screenPad },
   esqueleto: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingHorizontal: layout.screenPad },
   lista: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl, gap: space.sm },
   fila: { gap: space.sm },
   conteo: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, marginBottom: space.xs },
   ficha: { flex: 1, minHeight: 108, alignItems: 'center', justifyContent: 'center', gap: space.xs },
-  fichaBloqueada: { flex: 1, minHeight: 108, alignItems: 'center', justifyContent: 'center', gap: space.xs, opacity: 0.72 },
+  fichaBloqueada: { flex: 1, minHeight: 108, alignItems: 'center', justifyContent: 'center', gap: space.xs },
   fichaTitulo: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.text, textAlign: 'center' },
-  fichaTituloOff: { color: color.textFaint },
+  fichaTituloOff: { color: color.textMuted },
   metaBloque: { alignSelf: 'stretch', gap: space.xs },
-  metaTexto: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, textAlign: 'center' },
+  metaTexto: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, textAlign: 'center' },
 });

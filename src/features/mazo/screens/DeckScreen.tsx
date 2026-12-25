@@ -104,7 +104,7 @@ export function DeckScreen() {
           ListHeaderComponent={
             <Text style={styles.intro}>
               Las frases que marcaste con estrella. Para apuntes con tus palabras, usa{' '}
-              <Text style={styles.enlace} accessibilityRole="link" onPress={() => nav.navigate('Main', { screen: 'Notas' })}>
+              <Text style={styles.enlace} accessibilityRole="link" onPress={() => nav.popTo('Main', { screen: 'Notas' })}>
                 Mis notas
               </Text>
               .

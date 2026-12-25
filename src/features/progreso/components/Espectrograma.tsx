@@ -4,10 +4,9 @@ import { FxSeguro } from '@/shared/ui/fx/FxSeguro';
 import { Grafica, type Props } from './GraficaEspectrograma';
 
 /**
- * Espectrograma de las últimas tres semanas: 21 columnas en tres bloques, cada una con
- * los aciertos en `accent` y el resto de las respuestas en `accentSoft`. La altura sale
- * de la raíz cuadrada (un día muy alto no aplasta a los demás) y el máximo va como
- * referencia en una línea punteada. Los días sin práctica son un punto. Al entrar las
+ * Las últimas tres semanas: 21 columnas en tres bloques, cada una con los aciertos en
+ * `accent` y el resto de las respuestas más claro. La altura sale de la raíz cuadrada (un
+ * día muy alto no aplasta a los demás). Los días sin práctica son una marca al ras. Al entrar las
  * columnas suben de izquierda a derecha como un ecualizador; al deslizar el dedo sale
  * «Mar 15 · 42 respuestas · 30 aciertos» con un háptico por columna.
  */

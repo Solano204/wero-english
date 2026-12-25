@@ -120,6 +120,15 @@ export function listaAccesible(dias: DiaGrafica[]): string[] {
   return dias.filter((d) => d.respuestas > 0).map(etiquetaDia);
 }
 
+/* ── Hablado con Wero ───────────────────────────────────────────────── */
+
+/** «23 min esta semana · 41 frases dichas». */
+export function textoHablado({ segundos, frases }: { segundos: number; frases: number }): string {
+  if (segundos <= 0) return 'Esta semana todavía no';
+  const min = Math.round(segundos / 60);
+  return `${min < 1 ? 'Menos de 1 min' : `${min} min`} esta semana · ${conteo(frases, 'frase dicha', 'frases dichas')}`;
+}
+
 /* ── Por mundo ───────────────────────────────────────────────────────── */
 
 export interface MundoBase {

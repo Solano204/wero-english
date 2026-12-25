@@ -17,10 +17,12 @@ interface Props {
   onPress?: () => void;
   disabled?: boolean;
   accessibilityLabel?: string;
+  /** Toda la fila es un interruptor, prendido o apagado. */
+  prendido?: boolean;
 }
 
 /** Un renglón de lista: ficha de ícono, título, detalle y flecha. Va dentro de `ListaFilas`. */
-export function Fila({ titulo, detalle, icono, tinte, derecha, children, onPress, disabled = false, accessibilityLabel }: Props) {
+export function Fila({ titulo, detalle, icono, tinte, derecha, children, onPress, disabled = false, accessibilityLabel, prendido }: Props) {
   const flecha = onPress ? <Icon name="chevron-right" size="sm" color={color.textFaint} /> : null;
   const cuerpo = (
     <>
@@ -38,9 +40,9 @@ export function Fila({ titulo, detalle, icono, tinte, derecha, children, onPress
     <Presionable
       onPress={onPress}
       disabled={disabled}
-      accessibilityRole="button"
+      accessibilityRole={prendido === undefined ? 'button' : 'switch'}
       accessibilityLabel={accessibilityLabel ?? (detalle ? `${titulo}. ${detalle}` : titulo)}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, checked: prendido }}
       style={[styles.fila, disabled && styles.apagada]}
     >
       {cuerpo}
