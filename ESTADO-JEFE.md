@@ -465,6 +465,22 @@ Pedido de Javier tras ver 17 capturas: el modelo de voz se saltaba errores, una 
 - **Decidido:** el contador de la prueba gratis se conserva al borrar la cuenta. **Por decidir antes de publicar la
   voz:** 120 min cuestan hasta 7.92 USD (pesimista) contra 99 MXN.
 
+### Tanda de bugs tras la revisión con capturas (25 dic 2026)
+
+Regla de Javier: solo bugs; lo visual lo rediseña el diseñador con las capturas. Agentes: nunca más.
+
+- **Worker del corrector (59 pruebas, SIN DESPLEGAR; respaldo en `respaldo_worker_voz_25dic/`):** lo anterior ya está
+  desplegado. Un 503 de Google se reintenta una vez tras 400 ms; "Bien dicho" ya no sale en muletillas, repeticiones ni
+  una palabra suelta (`mereceBienDicho`: el Worker no manda el mensaje y la app no pinta nada); las instrucciones piden
+  español bien escrito, razones sin términos de gramática y releer la frase corregida. Sin probar con el modelo real.
+- **App:** Ajustes dice a dónde va la voz; acentos y eñes en las historias 2 a 15; Mi mazo y Se me atoran dicen qué son
+  y cómo se llenan (el texto no se veía: `Carga` envolvía el estado vacío en una caja sin alto); la racha solo sube al
+  contestar; los minutos se descuentan en segundos reales; los grupos de Practicar que aparecen abiertos enseñan sus
+  renglones; las columnas de Progreso se dibujan (Reanimated no veía `progreso` leído dentro de otra función).
+- **Checks:** nuevo `check:detalles`; ampliados `check:minutos`, `check:conversacion` y `check:aventura`. En
+  `check:minutos` cambió lo esperado de 59.2 s (60 → 59.2) porque cambió la regla. Todos se rompieron a propósito.
+- **Capturas para el diseñador:** `C:\Users\GAMER\Downloads\wero-capturas-25dic.zip`.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
