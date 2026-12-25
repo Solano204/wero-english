@@ -53,7 +53,7 @@ export function useFinJuego() {
   });
   useEffect(() => alMontar(), []);
 
-  const salir = () => nav.navigate('Main');
+  const salir = () => nav.popTo('Main');
 
   const pct = rondas > 0 ? Math.round((aciertos / rondas) * 100) : 0;
   // Buen resultado: dos estrellas o más donde el juego las da (Niveles); en el

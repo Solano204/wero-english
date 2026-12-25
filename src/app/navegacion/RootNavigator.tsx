@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TabNavigator } from './TabNavigator';
 import { limitePorPantalla } from './limitePantalla';
-import { navigate, navigationRef } from '@/shared/navegacion/navigationRef';
+import { navigate, navigationRef, volverAPestana } from '@/shared/navegacion/navigationRef';
 import { NOTIF_TARGETS, type RootStackParams } from '@/types/rutas';
 // Solo lo del arranque se importa aquí: el resto de las pantallas se evalúa la
 // primera vez que se abre (ver `diferida`), no en el arranque en frío.
@@ -17,7 +17,7 @@ import { listoParaDiferidos } from '@/services/trasArranque';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
 
-/** Cuánto después de entrar se precarga lo de Estudiar: pasada la entrada de Practicar. */
+/** Cuánto después de entrar se precarga lo de Estudiar: pasada la entrada de Inicio. */
 const PRECARGA_MS = 2500;
 
 export function RootNavigator() {
@@ -29,20 +29,17 @@ export function RootNavigator() {
   useEffect(() => {
     return notifications.onNotificationTap((abreEn) => {
       const target = NOTIF_TARGETS[abreEn] ?? 'Main';
-      if (target === 'Errors') {
-        navigate('Main', { screen: 'Practice', params: { screen: target } });
-        return;
-      }
-      navigate(target, undefined);
+      if (target === 'Main') volverAPestana('Inicio');
+      else navigate(target, undefined);
     });
   }, []);
 
-  // Si el arranque no termina en Practicar (la entrada o las preguntas de bienvenida), lo diferido corre ya.
+  // Si el arranque no termina en Inicio (la entrada o las preguntas de bienvenida), lo diferido corre ya.
   useEffect(() => {
     if (status === 'anon' || (status === 'signed' && settingsLoaded && !onboardingHecho)) listoParaDiferidos();
   }, [status, settingsLoaded, onboardingHecho]);
 
-  // Ya dentro y con Practicar pintado, se prepara en segundo plano lo que Estudiar va a pedir.
+  // Ya dentro y con Inicio pintado, se prepara en segundo plano lo que Estudiar va a pedir.
   useEffect(() => {
     if (status !== 'signed') return;
     const t = setTimeout(precargarDistractores, PRECARGA_MS);
@@ -108,6 +105,23 @@ export function RootNavigator() {
       <Stack.Screen name="PackDetail" getComponent={() => require('@/features/vocabulario/screens/PackDetailScreen').PackDetailScreen} />
       <Stack.Screen name="WorldDetail" getComponent={() => require('@/features/vocabulario/screens/WorldDetailScreen').WorldDetailScreen} />
       <Stack.Screen name="ErrorDetail" getComponent={() => require('@/features/errores/screens/ErrorDetailScreen').ErrorDetailScreen} />
+      <Stack.Screen name="Niveles" getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen} />
+      <Stack.Screen name="Pronunciation" getComponent={() => require('@/features/sonidos/screens/PronunciationScreen').PronunciationScreen} />
+      <Stack.Screen name="Contractions" getComponent={() => require('@/features/sonidos/screens/ContractionsScreen').ContractionsScreen} />
+      <Stack.Screen name="Errors" getComponent={() => require('@/features/errores/screens/ErrorsScreen').ErrorsScreen} />
+      <Stack.Screen name="Gramatica" getComponent={() => require('@/features/gramatica/screens/GramaticaScreen').GramaticaScreen} />
+      <Stack.Screen name="GramaticaTema" getComponent={() => require('@/features/gramatica/screens/GramaticaTemaScreen').GramaticaTemaScreen} />
+      <Stack.Screen name="Phrasal" getComponent={() => require('@/features/phrasal/screens/PhrasalScreen').PhrasalScreen} />
+      <Stack.Screen
+        name="PhrasalVerbo"
+        getComponent={() => require('@/features/phrasal/screens/PhrasalVerboScreen').PhrasalVerboScreen}
+        options={OPCIONES_FUNDIDO}
+      />
+      <Stack.Screen name="Stuck" getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen} />
+      <Stack.Screen name="Deck" getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen} />
+      <Stack.Screen name="VozAlta" getComponent={() => require('@/features/hablar/screens/HablarScreen').HablarScreen} />
+      <Stack.Screen name="Progress" getComponent={() => require('@/features/progreso/screens/ProgressScreen').ProgressScreen} />
+      <Stack.Screen name="Settings" getComponent={() => require('@/features/ajustes/screens/SettingsScreen').SettingsScreen} />
       <Stack.Screen name="Downloads" getComponent={() => require('@/features/ajustes/screens/DownloadsScreen').DownloadsScreen} />
       <Stack.Screen name="MiPerfil" getComponent={() => require('@/features/ajustes/screens/PerfilScreen').PerfilScreen} />
       <Stack.Screen name="LegalDoc" getComponent={() => require('@/features/cuenta/screens/LegalDocScreen').LegalDocScreen} />

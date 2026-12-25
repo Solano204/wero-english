@@ -146,3 +146,13 @@ export async function armarSesion<T>(p: {
   return { due, fresh };
 }
 
+
+/** Lo que trae la próxima sesión, sin armarla: la misma cuenta que `armarSesion`, para decirla antes de entrar. */
+export function composicionSesion(p: { size: number; nuevasPorDia: number; yaHoy: number; vencidas: number; nuevas: number }): {
+  repasos: number;
+  nuevas: number;
+} {
+  const posibles = Math.min(p.nuevas, nuevasRestantesHoy(p.nuevasPorDia, p.yaHoy));
+  const repasos = Math.min(p.vencidas, cupoVencidas(p.size, posibles));
+  return { repasos, nuevas: cupoNuevas(p.size, repasos, posibles) };
+}

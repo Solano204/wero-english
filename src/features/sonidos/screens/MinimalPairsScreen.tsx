@@ -51,8 +51,7 @@ export function MinimalPairsScreen() {
           body={`${estado.razon} Mientras tanto, el laboratorio de sonidos funciona igual: escuchas el modelo y repites en voz alta.`}
           actionLabel="Ir al laboratorio de sonidos"
           onAction={() => {
-            nav.goBack();
-            nav.navigate('Main', { screen: 'Practice', params: { screen: 'Pronunciation' } });
+            nav.replace('Pronunciation', undefined);
           }}
         />
       </Screen>

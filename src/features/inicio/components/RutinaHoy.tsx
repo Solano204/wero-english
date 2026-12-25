@@ -1,0 +1,59 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { conteo } from '@/domain/texto';
+import type { DatosInicio } from '@/features/inicio/hooks/useInicio';
+import { AvanceSesion, Button, Card, FichaIcono } from '@/shared/ui';
+import { color, font, space } from '@/theme';
+
+interface Props {
+  datos: DatosInicio;
+  onEstudiar: (modo?: 'nuevas') => void;
+  onAlAzar: () => void;
+}
+
+function detalle({ repasos, nuevas }: DatosInicio): string {
+  const partes = [
+    repasos > 0 ? conteo(repasos, 'repaso') : null,
+    nuevas > 0 ? conteo(nuevas, 'frase nueva', 'frases nuevas') : null,
+  ].filter(Boolean);
+  return partes.length > 0 ? partes.join(' y ') : 'Ya no te toca nada por hoy';
+}
+
+/** «Tu rutina de hoy»: lo que trae la próxima sesión, el avance contra la meta y el botón que la abre. */
+export function RutinaHoy({ datos, onEstudiar, onAlAzar }: Props) {
+  const hechas = Math.min(datos.hechas, datos.meta);
+  const nadaPorHoy = datos.repasos + datos.nuevas === 0;
+  // Sin nada pendiente, la sesión extra es solo de nuevas (si quedan); con el catálogo visto, Estudiar enseña su final.
+  const soloNuevas = nadaPorHoy && datos.nuevasCatalogo > 0;
+  const seguir = datos.hechas > 0 ? 'Seguir con mi rutina' : 'Empezar mi rutina';
+  const etiqueta = soloNuevas ? 'Aprender frases nuevas' : nadaPorHoy ? 'Ver mi día' : seguir;
+
+  return (
+    <Card style={styles.tarjeta}>
+      <View style={styles.arriba}>
+        <FichaIcono icono="cards" />
+        <View style={styles.textos}>
+          <Text style={styles.titulo} accessibilityRole="header">
+            Tu rutina de hoy
+          </Text>
+          <Text style={styles.detalle}>{detalle(datos)}</Text>
+        </View>
+        <Text style={styles.avance}>{`${hechas} de ${datos.meta}`}</Text>
+      </View>
+      <AvanceSesion hechos={hechas} total={datos.meta} />
+      <View>
+        <Button label={etiqueta} onPress={() => onEstudiar(soloNuevas ? 'nuevas' : undefined)} full />
+        <Button label="o haz una rutina al azar de 10 frases" variant="ghost" size="sm" onPress={onAlAzar} full />
+      </View>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  tarjeta: { borderWidth: 2, borderColor: color.primario, paddingBottom: space.sm },
+  arriba: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  textos: { flex: 1 },
+  titulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
+  detalle: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
+  avance: { fontFamily: font.family.heading, fontSize: font.size.sm, color: color.accent },
+});

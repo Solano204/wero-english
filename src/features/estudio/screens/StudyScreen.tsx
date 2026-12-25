@@ -73,7 +73,7 @@ export function StudyScreen() {
           proximoRepaso={proximoRepaso}
           nuevasCatalogo={nuevasCatalogo}
           apagadas={apagadas}
-          onAjustes={() => nav.popTo('Main', { screen: 'Progress', params: { screen: 'Settings', initial: false } })}
+          onAjustes={() => nav.replace('Settings', undefined)}
           onSeguirRepasando={seguirRepasando}
           onAprenderNuevas={aprenderNuevas}
           onJugar={() => nav.popTo('Main', { screen: 'Practice' })}

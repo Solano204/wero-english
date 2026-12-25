@@ -29,7 +29,7 @@ export function GameEndScreen() {
 
   return (
     <Screen scroll edges={['top', 'bottom']}>
-      <Header onBack={() => nav.navigate('Main')} />
+      <Header onBack={() => nav.popTo('Main')} />
       <Confetti active={merece} />
 
       {/*
@@ -41,7 +41,7 @@ export function GameEndScreen() {
        */}
       {/* Con buen resultado el resumen sube; sin él, entra sobrio. */}
       <Animated.View entering={merece ? aparecerSubiendo() : aparecer()} style={styles.headWrap}>
-        <Card elevated style={styles.head}>
+        <Card style={styles.head}>
           <Text style={styles.marcador} maxFontSizeMultiplier={1.2}>
             {aciertos}
             <Text style={styles.marcadorTotal}> / {rondas}</Text>

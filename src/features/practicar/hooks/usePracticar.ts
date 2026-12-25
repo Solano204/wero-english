@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,8 +13,6 @@ import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { PHRASAL_VERBOS } from '@/data/resumenContenido';
 import { dayKey } from '@/domain/fechas';
-import { marcar, marcarPracticarInteractivo } from '@/shared/utils/marcasArranque';
-import { listoParaDiferidos } from '@/services/trasArranque';
 import type { JuegoRecord, RetoSemanal } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 import { metaDe, textoMeta, type FuentesMeta } from '@/features/practicar/logic/metadatos';
@@ -56,7 +54,7 @@ const SIN_DATOS: Datos = {
 };
 
 /**
- * Practicar (la pestaña de inicio): lo de HOY, los destacados, los grupos y las celebraciones.
+ * Practicar: lo de HOY, los destacados, los grupos y las celebraciones.
  */
 export function usePracticar() {
   const nav = useNavigation<Nav>();
@@ -86,18 +84,6 @@ export function usePracticar() {
   // Hasta que carga, HOY se maqueta pero no se ve ni se toca: si no, pintaría
   // el caso "usuario nuevo" un instante y luego saltaría a otro.
   const listo = carga.estado === 'listo';
-  // Medición del arranque: el primer cuadro de Practicar, con o sin datos.
-  useEffect(() => marcar('primerRender'), []);
-  // El primer cuadro con los datos ya pintados: la marca del arranque (docs/RENDIMIENTO.md) y, desde ahí, lo que se
-  // dejó para después (trasArranque: audio, canal de notificaciones, desbloqueos).
-  useEffect(() => {
-    if (!listo) return undefined;
-    const id = requestAnimationFrame(() => {
-      marcarPracticarInteractivo();
-      listoParaDiferidos();
-    });
-    return () => cancelAnimationFrame(id);
-  }, [listo]);
 
   // Jalar para refrescar: recarga sin esqueleto y la onda de HOY da un pulso al terminar.
   const [refrescos, setRefrescos] = useState(0);

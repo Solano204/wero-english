@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AudioButton, Button, Card, Carga, EmptyState, Icon, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
+import { AudioButton, Button, Card, Carga, EmptyState, Header, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
@@ -18,7 +18,7 @@ import { useSettingsStore } from '@/estado/useSettingsStore';
 import * as voz from '@/services/voz';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
-import { blur, color, font, layout, radius, shadow, space, text } from '@/theme';
+import { blur, color, font, layout, radius, shadow, space } from '@/theme';
 import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
 import { reemplazarGrabacion } from '@/services/audio/grabaciones';
 import type { Entry } from '@/types';
@@ -28,11 +28,8 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 type Vista = 'voz' | 'transcripcion';
 
 /**
- * Pestaña Hablar (mockups 43 y 44 en tema claro de vidrio escarchado).
- *
- * Práctica guiada de voz y transcripción con frases reales del catálogo y el
- * reconocedor local del teléfono (`services/voz`). También da acceso directo al
- * modo Aventura.
+ * «Repite en voz alta»: una frase real del catálogo, su audio y qué entendió el reconocedor local del teléfono
+ * (`services/voz`). Se abre desde la pestaña Hablar.
  */
 export function HablarScreen() {
   const nav = useNavigation<Nav>();
@@ -133,50 +130,7 @@ export function HablarScreen() {
   return (
     <Screen padded={false}>
       <View style={styles.cabecera}>
-        <View style={styles.tituloFila}>
-          <Text style={styles.titulo} accessibilityRole="header">
-            Hablar
-          </Text>
-          <Presionable
-            onPress={() => nav.navigate('AventuraMapa')}
-            accessibilityRole="button"
-            accessibilityLabel="Abrir modo Aventura"
-            style={styles.aventuraBtn}
-          >
-            <Icon name="explore" size="sm" color={color.accent} />
-            <Text style={styles.aventuraTexto}>Aventura</Text>
-          </Presionable>
-        </View>
-
-        <View style={styles.accesos}>
-          <Presionable
-            onPress={() => nav.navigate('Shadowing')}
-            accessibilityRole="button"
-            accessibilityLabel="Abrir Shadowing"
-            style={styles.aventuraBtn}
-          >
-            <Icon name="repeat" size="sm" color={color.accent} />
-            <Text style={styles.aventuraTexto}>Shadowing</Text>
-          </Presionable>
-          <Presionable
-            onPress={() => nav.navigate('ConversacionVoz')}
-            accessibilityRole="button"
-            accessibilityLabel="Hablar con Wero por voz"
-            style={styles.aventuraBtn}
-          >
-            <Icon name="microphone" size="sm" color={color.accent} />
-            <Text style={styles.aventuraTexto}>Con Wero</Text>
-          </Presionable>
-          <Presionable
-            onPress={() => nav.navigate('Clips')}
-            accessibilityRole="button"
-            accessibilityLabel="Abrir Clips"
-            style={styles.aventuraBtn}
-          >
-            <Icon name="play" size="sm" color={color.accent} />
-            <Text style={styles.aventuraTexto}>Clips</Text>
-          </Presionable>
-        </View>
+        <Header onBack={() => nav.goBack()} title="Repite en voz alta" />
 
         <View style={styles.segmento} accessibilityRole="tablist">
           <Presionable
@@ -223,9 +177,7 @@ export function HablarScreen() {
 
           return vista === 'voz' ? (
             <ScrollView contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
-              <Text style={styles.subtitulo}>Repite en voz alta</Text>
-
-              <Card elevated style={styles.promptCard}>
+              <Card style={styles.promptCard}>
                 <Text style={styles.frase}>{actual.phrase}</Text>
                 {actual.ipa ? <Text style={styles.ipa}>{actual.ipa}</Text> : null}
                 <Text style={styles.espanol}>{actual.spanish_main}</Text>
@@ -308,7 +260,6 @@ function ResultadoHablar({ intento }: { intento: IntentoHablar }) {
 }
 
 const styles = StyleSheet.create({
-  accesos: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   flex: { flex: 1 },
   cabecera: {
     paddingHorizontal: layout.screenPad,
@@ -316,21 +267,6 @@ const styles = StyleSheet.create({
     paddingBottom: space.sm,
     gap: space.md,
   },
-  tituloFila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
-  titulo: { ...text.display, flexShrink: 1 },
-  aventuraBtn: {
-    minHeight: layout.tapMin,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
-    backgroundColor: color.cardVidrio,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    ...shadow.soft,
-  },
-  aventuraTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.accent },
   segmento: {
     flexDirection: 'row',
     backgroundColor: color.surfaceHigh,
@@ -350,14 +286,6 @@ const styles = StyleSheet.create({
   segTextoOn: { color: color.onPrimario },
   esqueleto: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl, paddingHorizontal: layout.screenPad },
   vozContenido: { paddingHorizontal: layout.screenPad, paddingTop: space.md, paddingBottom: space.xxxl, gap: space.lg },
-  subtitulo: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    textAlign: 'center',
-  },
   promptCard: { alignItems: 'center', gap: space.sm },
   frase: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.text, textAlign: 'center' },
   ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textFaint, textAlign: 'center' },

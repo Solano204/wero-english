@@ -116,7 +116,7 @@ export function PracticeScreen() {
               }
             />
           )}
-          <AvisoApagados apagados={apagadas} onAjustes={() => nav.navigate('Main', { screen: 'Progress', params: { screen: 'Settings', initial: false } })} />
+          <AvisoApagados apagados={apagadas} onAjustes={() => nav.navigate('Settings')} />
           <TarjetaRutina
             rutina={rutina}
             cargando={carga.estado === 'cargando' && carga.demora}

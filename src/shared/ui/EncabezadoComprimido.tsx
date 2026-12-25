@@ -8,6 +8,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { IconButton } from './IconButton';
 import { aparecer, color, font, layout, space, text } from '@/theme';
 
 /** Alto del encabezado ya comprimido, debajo del safe area. */
@@ -26,6 +27,8 @@ interface Props {
   scrollY: SharedValue<number>;
   /** Primera vez por sesión: el título abre la coreografía con un fundido. */
   entrada?: boolean;
+  /** Si viene, la pantalla se abrió encima de otra: flecha de regreso antes del título. */
+  onBack?: () => void;
   /** Lo que va a la derecha del título (p. ej. el chip de racha). */
   derecha?: ReactNode;
 }
@@ -35,7 +38,7 @@ interface Props {
  * compacto con banda de desenfoque (solo iOS; en Android, fondo sólido). Todo va
  * interpolado al scroll en el hilo de UI (transform y opacity), sin saltos.
  */
-export function EncabezadoComprimido({ titulo, scrollY, entrada = false, derecha }: Props) {
+export function EncabezadoComprimido({ titulo, scrollY, entrada = false, onBack, derecha }: Props) {
   const { top } = useSafeAreaInsets();
 
   const banda = useAnimatedStyle(() => ({
@@ -56,6 +59,7 @@ export function EncabezadoComprimido({ titulo, scrollY, entrada = false, derecha
       </Animated.View>
       <Animated.View entering={entrada ? aparecer() : undefined} pointerEvents="box-none">
         <Animated.View style={[styles.fila, { marginTop: top }, fila]} pointerEvents="box-none">
+          {onBack ? <IconButton icono="back" etiqueta="Atrás" tamano="sm" onPress={onBack} /> : null}
           <Animated.Text accessibilityRole="header" style={[styles.titulo, tituloAnimado]}>
             {titulo}
           </Animated.Text>
@@ -81,7 +85,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: space.sm,
     paddingHorizontal: layout.screenPad,
   },
-  titulo: { ...text.display, transformOrigin: 'left center' },
+  titulo: { ...text.display, flex: 1, transformOrigin: 'left center' },
 });

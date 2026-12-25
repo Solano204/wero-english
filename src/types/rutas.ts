@@ -51,11 +51,15 @@ export type RootStackParams = {
   PhrasalVerbo: { verbo: string; origen?: { x: number; y: number; width: number; height: number } | null };
   Azar: undefined;
 
+  /** Se abre desde Inicio: la racha y el botón de la gráfica. */
+  Progress: undefined;
   Downloads: undefined;
   Settings: undefined;
   MiPerfil: undefined;
   AventuraMapa: undefined;
   Shadowing: undefined;
+  /** «Repite en voz alta»: una frase y qué entendió el teléfono. */
+  VozAlta: undefined;
   /** Escenas de YouTube con subtítulo bilingüe: la lista y un clip. */
   Clips: undefined;
   Clip: { clipId: string };
@@ -76,41 +80,13 @@ export type RootStackParams = {
   ProbarVoz: undefined;
 };
 
-export type ExploreStackParams = {
-  ExploreRoot: undefined;
-};
-
-export type PracticeStackParams = {
-  PracticeRoot: undefined;
-  Niveles: { juego: JuegoId };
-  Pronunciation: { fonemaId?: string } | undefined;
-  Contractions: undefined;
-  Errors: undefined;
-  Gramatica: undefined;
-  GramaticaTema: { temaId: string };
-  Phrasal: undefined;
-  PhrasalVerbo: { verbo: string; origen?: { x: number; y: number; width: number; height: number } | null };
-  Stuck: undefined;
-  Deck: undefined;
-};
-
-export type SpeakStackParams = {
-  SpeakRoot: undefined;
-};
-
-export type ProgressStackParams = {
-  ProgressRoot: undefined;
-  Settings: undefined;
-  Niveles: { juego: JuegoId };
-  Stuck: undefined;
-  Deck: undefined;
-};
-
+/** Las cinco pestañas. Cada una es una sola pantalla: todo lo demás se abre encima, en la pila de RootStackParams. */
 export type MainTabParams = {
-  Explore: NavigatorScreenParams<ExploreStackParams> | undefined;
-  Practice: NavigatorScreenParams<PracticeStackParams> | undefined;
-  Speak: NavigatorScreenParams<SpeakStackParams> | undefined;
-  Progress: NavigatorScreenParams<ProgressStackParams> | undefined;
+  Inicio: undefined;
+  Speak: undefined;
+  Explore: undefined;
+  Practice: undefined;
+  Notas: undefined;
 };
 
 /** El destino que abre cada notificación, según el campo abre_en. */

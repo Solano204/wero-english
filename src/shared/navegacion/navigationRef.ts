@@ -1,5 +1,5 @@
-import { createNavigationContainerRef } from '@react-navigation/native';
-import type { RootStackParams } from '@/types/rutas';
+import { createNavigationContainerRef, StackActions } from '@react-navigation/native';
+import type { MainTabParams, RootStackParams } from '@/types/rutas';
 
 /**
  * Referencia global de navegación.
@@ -19,4 +19,9 @@ export function navigate<T extends keyof RootStackParams>(
     p?: object
   ) => void;
   go(name, params as object | undefined);
+}
+
+/** Cierra lo que haya encima y muestra una pestaña. Con `navigate('Main')` se apilaría otra copia de las pestañas. */
+export function volverAPestana(pestana: keyof MainTabParams): void {
+  if (navigationRef.isReady()) navigationRef.dispatch(StackActions.popTo('Main', { screen: pestana }));
 }

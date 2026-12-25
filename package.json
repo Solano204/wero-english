@@ -32,6 +32,7 @@
     "check:errores": "node scripts/check-errores.mjs",
     "check:atoradas": "node scripts/check-atoradas.mjs",
     "check:componentes": "node scripts/check-componentes.mjs",
+    "check:inicio": "node scripts/check-inicio.mjs",
     "check:color": "node scripts/check-color.mjs",
     "check:practicar": "node scripts/check-practicar.mjs",
     "check:marcas": "node scripts/check-marcas.mjs",

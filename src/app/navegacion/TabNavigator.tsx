@@ -6,155 +6,30 @@ import {
   type BottomTabBarButtonProps,
   type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
-import { Vidrio } from '@/shared/ui/Vidrio';
-import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSequence,
   withTiming } from 'react-native-reanimated';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { PracticeScreen } from '@/features/practicar/screens/PracticeScreen';
-import { color, filoLuz, font, radius, shadow, sol, space, motionDuration, motionEasing } from '@/theme';
+import { InicioScreen } from '@/features/inicio/screens/InicioScreen';
+import { color, font, shadow, space, motionDuration, motionEasing } from '@/theme';
 import { AdBar, Icon, Presionable, type IconName } from '@/shared/ui';
 import { PildoraLiquida } from '@/app/navegacion/PildoraLiquida';
 import * as haptics from '@/services/haptics';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type {
-  ExploreStackParams,
-  MainTabParams,
-  PracticeStackParams,
-  ProgressStackParams,
-  SpeakStackParams,
-} from '@/types/rutas';
+import type { MainTabParams } from '@/types/rutas';
 import { limitePorPantalla } from './limitePantalla';
 
 const Tab = createBottomTabNavigator<MainTabParams>();
-const ExploreStack = createNativeStackNavigator<ExploreStackParams>();
-const PracticeStack = createNativeStackNavigator<PracticeStackParams>();
-const SpeakStack = createNativeStackNavigator<SpeakStackParams>();
-const ProgressStack = createNativeStackNavigator<ProgressStackParams>();
 
-const STACK_OPTIONS = {
-  headerShown: false,
-  contentStyle: { backgroundColor: color.bg },
-  animation: 'slide_from_right',
-} as const;
-
-function ExploreNavigator() {
-  return (
-    <ExploreStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
-      <ExploreStack.Screen
-        name="ExploreRoot"
-        getComponent={() => require('@/features/vocabulario/screens/ExploreScreen').ExploreScreen}
-      />
-    </ExploreStack.Navigator>
-  );
-}
-
-function PracticeNavigator() {
-  return (
-    <PracticeStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
-      <PracticeStack.Screen name="PracticeRoot" component={PracticeScreen} />
-      <PracticeStack.Screen
-        name="Niveles"
-        getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen}
-      />
-      <PracticeStack.Screen
-        name="Pronunciation"
-        getComponent={() => require('@/features/sonidos/screens/PronunciationScreen').PronunciationScreen}
-      />
-      <PracticeStack.Screen
-        name="Contractions"
-        getComponent={() => require('@/features/sonidos/screens/ContractionsScreen').ContractionsScreen}
-      />
-      <PracticeStack.Screen
-        name="Errors"
-        getComponent={() => require('@/features/errores/screens/ErrorsScreen').ErrorsScreen}
-      />
-      <PracticeStack.Screen
-        name="Gramatica"
-        getComponent={() => require('@/features/gramatica/screens/GramaticaScreen').GramaticaScreen}
-      />
-      <PracticeStack.Screen
-        name="GramaticaTema"
-        getComponent={() => require('@/features/gramatica/screens/GramaticaTemaScreen').GramaticaTemaScreen}
-      />
-      <PracticeStack.Screen
-        name="Phrasal"
-        getComponent={() => require('@/features/phrasal/screens/PhrasalScreen').PhrasalScreen}
-      />
-      <PracticeStack.Screen
-        name="PhrasalVerbo"
-        getComponent={() => require('@/features/phrasal/screens/PhrasalVerboScreen').PhrasalVerboScreen}
-        options={{ animation: 'fade', animationDuration: motionDuration.lento }}
-      />
-      <PracticeStack.Screen
-        name="Stuck"
-        getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen}
-      />
-      <PracticeStack.Screen
-        name="Deck"
-        getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen}
-      />
-    </PracticeStack.Navigator>
-  );
-}
-
-function SpeakNavigator() {
-  return (
-    <SpeakStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
-      <SpeakStack.Screen
-        name="SpeakRoot"
-        getComponent={() => require('@/features/hablar/screens/HablarScreen').HablarScreen}
-      />
-    </SpeakStack.Navigator>
-  );
-}
-
-function ProgressNavigator() {
-  return (
-    <ProgressStack.Navigator screenOptions={STACK_OPTIONS} screenLayout={limitePorPantalla}>
-      <ProgressStack.Screen
-        name="ProgressRoot"
-        getComponent={() => require('@/features/progreso/screens/ProgressScreen').ProgressScreen}
-      />
-      <ProgressStack.Screen
-        name="Settings"
-        getComponent={() => require('@/features/ajustes/screens/SettingsScreen').SettingsScreen}
-      />
-      <ProgressStack.Screen
-        name="Niveles"
-        getComponent={() => require('@/features/juegos/niveles/screens/NivelesScreen').NivelesScreen}
-      />
-      <ProgressStack.Screen
-        name="Stuck"
-        getComponent={() => require('@/features/atoradas/screens/StuckScreen').StuckScreen}
-      />
-      <ProgressStack.Screen
-        name="Deck"
-        getComponent={() => require('@/features/mazo/screens/DeckScreen').DeckScreen}
-      />
-    </ProgressStack.Navigator>
-  );
-}
-
-/**
- * Tres pestañas y ni una más.
- *
- * Se quitó "Hoy". Era la pantalla del plan diario, y sin plan diario ya
- * no le quedaba trabajo propio: su tarjeta de sesión vive ahora en
- * Practicar, arriba de todo, que es donde la gente la busca.
- *
- * Los íconos salen de `Icon`, el mismo set de toda la app. La pestaña
- * activa cambia de color (acento), no de ícono.
- */
+/** Cinco pestañas, cada una con una sola pantalla. Progreso y Ajustes se abren desde Inicio. */
 const ICONO: Record<keyof MainTabParams, IconName> = {
-  Explore: 'book',
-  Practice: 'practice',
+  Inicio: 'home',
   Speak: 'microphone',
-  Progress: 'progress',
+  Explore: 'book',
+  Practice: 'grid',
+  Notas: 'note',
 };
 
 /** Las pestañas en el orden en que se dibujan: el índice que la barra reporta como activo. */
@@ -222,29 +97,14 @@ function Icono({ nombre, activo, tint, indice }: IconoProps) {
   );
 }
 
-/**
- * Fondo de la barra.
- *
- * Aquí sí vale el desenfoque: el contenido pasa por detrás al hacer
- * scroll y es justo eso lo que da la sensación de capa flotante. Encima
- * lleva un velo de tinta para que los glifos no compitan con lo que
- * pasa abajo, y el mismo filo de luz que las tarjetas.
- */
+/** El fondo blanco de la barra, con la píldora que se desliza hasta la pestaña activa. */
 function FondoBarra() {
   const indice = useContext(IndicePestana);
   const [ancho, setAncho] = useState(0);
   return (
-    <LinearGradient
-      colors={filoLuz}
-      start={sol.start}
-      end={sol.end}
-      style={styles.filo}
-    >
-      <View style={styles.filoInterior} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
-        <Vidrio />
-        <PildoraLiquida indice={indice} total={Object.keys(ICONO).length} ancho={ancho} arriba={ARRIBA_PILDORA} />
-      </View>
-    </LinearGradient>
+    <View style={styles.fondo} onLayout={(e) => setAncho(e.nativeEvent.layout.width)}>
+      <PildoraLiquida indice={indice} total={Object.keys(ICONO).length} ancho={ancho} arriba={ARRIBA_PILDORA} />
+    </View>
   );
 }
 
@@ -266,10 +126,12 @@ function BarraLiquida(props: BottomTabBarProps) {
 /**
  * Dónde empieza el ícono contando desde el borde de arriba de la barra: el paddingTop
  * de la barra (`sm`), el del ítem (`xs`) y el `padding: 5` que React Navigation le
- * pone al botón de cada pestaña (variante uikit); menos el px del filo de luz.
+ * pone al botón de cada pestaña (variante uikit).
  */
 const PADDING_BOTON_PESTANA = 5;
-const ARRIBA_PILDORA = space.sm + space.xs + PADDING_BOTON_PESTANA - 1;
+/** Alto de la barra sin el hueco de abajo: ícono, etiqueta y su aire. */
+const ALTO_BARRA = 64;
+const ARRIBA_PILDORA = space.sm + space.xs + PADDING_BOTON_PESTANA;
 
 /*
  * Lo que la barra le pide a cada pestaña, fuera del componente: las mismas funciones en cada render del navegador
@@ -287,28 +149,18 @@ const ICONO_DE_PESTANA: Record<string, ReturnType<typeof iconoDe>> = Object.from
 
 export function TabNavigator() {
   const insets = useSafeAreaInsets();
-  /*
-   * Con la barra de navegación de Android oculta (useBarraOculta), el
-   * inset inferior es 0 y la pestaña flotante se queda en el margen
-   * mínimo `space.md`, para que no quede pegada al borde donde se
-   * desliza para verla. Si algo la deja visible (el instante antes de
-   * ocultarse, un dispositivo donde falle), `insets.bottom` no es 0 y la
-   * pestaña sube por encima suyo en vez de quedar tapada.
-   */
-  const abajo = insets.bottom > 0 ? insets.bottom + space.xs : space.md;
-  const estiloBarra = [styles.bar, { bottom: abajo }];
+  // Con la barra de navegación de Android oculta (useBarraOculta) el inset es 0 y queda un respiro mínimo bajo las etiquetas.
+  const abajo = Math.max(insets.bottom, space.sm);
+  const estiloBarra = [styles.bar, { height: ALTO_BARRA + abajo, paddingBottom: abajo }];
 
   return (
     <View style={{ flex: 1, backgroundColor: color.bg }}>
       <Tab.Navigator
-      initialRouteName="Practice"
+      initialRouteName="Inicio"
       screenLayout={limitePorPantalla}
       tabBar={barraDePestanas}
       screenOptions={({ route }) => ({
         headerShown: false,
-        // La barra flota: se despega de los bordes y deja ver el
-        // contenido desenfocado por detrás. Pegada al borde aplastaba la
-        // pantalla; flotando, la app respira.
         tabBarStyle: estiloBarra,
         tabBarBackground: fondoDeBarra,
         tabBarActiveTintColor: color.barraActivo,
@@ -319,27 +171,27 @@ export function TabNavigator() {
         tabBarIcon: ICONO_DE_PESTANA[route.name],
       })}
     >
-      {/* Solo Practicar (la inicial) se evalúa al abrir: Vocabulario y Progreso (con sus gráficas de Skia) cargan
-          su código la primera vez que se tocan. Las pestañas ya se montan perezosas (lazy, el default). */}
+      {/* Solo Inicio se evalúa al abrir: las demás cargan su código la primera vez que se tocan. */}
+      <Tab.Screen name="Inicio" component={InicioScreen} options={{ title: 'Inicio' }} />
+      <Tab.Screen
+        name="Speak"
+        getComponent={() => require('@/features/hablar/screens/HablarInicioScreen').HablarInicioScreen}
+        options={{ title: 'Hablar' }}
+      />
       <Tab.Screen
         name="Explore"
-        component={ExploreNavigator}
+        getComponent={() => require('@/features/vocabulario/screens/ExploreScreen').ExploreScreen}
         options={{ title: 'Vocabulario' }}
       />
       <Tab.Screen
         name="Practice"
-        component={PracticeNavigator}
+        getComponent={() => require('@/features/practicar/screens/PracticeScreen').PracticeScreen}
         options={{ title: 'Practicar' }}
       />
       <Tab.Screen
-        name="Speak"
-        component={SpeakNavigator}
-        options={{ title: 'Hablar' }}
-      />
-      <Tab.Screen
-        name="Progress"
-        component={ProgressNavigator}
-        options={{ title: 'Progreso' }}
+        name="Notas"
+        getComponent={() => require('@/features/notas/screens/NotasScreen').NotasScreen}
+        options={{ title: 'Notas' }}
       />
       </Tab.Navigator>
 
@@ -354,25 +206,17 @@ export function TabNavigator() {
 const styles = StyleSheet.create({
   bar: {
     position: 'absolute',
-    left: space.md,
-    right: space.md,
-    height: 68,
+    left: 0,
+    right: 0,
+    bottom: 0,
     borderTopWidth: 0,
-    borderRadius: radius.lg,
-    backgroundColor: 'transparent',
-    ...shadow.card,
-    elevation: 0,
-    paddingBottom: space.sm,
+    backgroundColor: color.surface,
     paddingTop: space.sm,
+    ...shadow.raised,
   },
-  filo: { flex: 1, borderRadius: radius.lg, padding: space.filo },
-  filoInterior: {
-    flex: 1,
-    borderRadius: radius.lg - 1,
-    overflow: 'hidden',
-  },
+  fondo: { flex: 1, backgroundColor: color.surface },
   label: {
-    fontSize: font.size.xs,
+    fontSize: font.size.mini,
     fontFamily: font.family.bodyStrong,
     marginTop: space.xs,
   },
@@ -380,7 +224,7 @@ const styles = StyleSheet.create({
   icon: {
     alignItems: 'center',
     justifyContent: 'center',
-    width: 54,
-    height: 28,
+    width: 52,
+    height: 30,
   },
 });

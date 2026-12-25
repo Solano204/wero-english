@@ -2,10 +2,10 @@ import { InteractionManager } from 'react-native';
 import { registrarFalla } from './fallas';
 
 /**
- * Lo que no hace falta para mostrar Practicar y tocarlo: se anota aquí y corre después del primer cuadro
- * interactivo (Practicar con sus datos pintados), cuando el hilo de JS ya está libre.
+ * Lo que no hace falta para mostrar Inicio y tocarlo: se anota aquí y corre después del primer cuadro
+ * interactivo (Inicio con sus datos pintados), cuando el hilo de JS ya está libre.
  *
- * `listoParaDiferidos()` lo llama Practicar al quedar interactivo, o el navegador si el arranque termina en otra
+ * `listoParaDiferidos()` lo llama Inicio al quedar interactivo, o el navegador si el arranque termina en otra
  * pantalla (la entrada o las preguntas de bienvenida). Por si nada lo llama, corre solo a los TOPE_MS.
  */
 

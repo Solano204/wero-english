@@ -53,6 +53,7 @@ export function ProgressScreen() {
           titulo="Tu progreso"
           scrollY={scrollY}
           entrada={primera}
+          onBack={() => nav.goBack()}
           derecha={
             <View style={styles.encabezadoAcciones} pointerEvents="box-none">
               <IconButton icono="fire" etiqueta="Mi perfil y logros" onPress={() => nav.navigate('PerfilRacha')} />

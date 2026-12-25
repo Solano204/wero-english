@@ -69,7 +69,7 @@ export function BorrarScreen() {
     const ok = await borrarMisDatos();
     if (ok) {
       nav.dispatch(
-        CommonActions.reset({ index: 0, routes: [{ name: 'Main', params: { screen: 'Practice' } }] })
+        CommonActions.reset({ index: 0, routes: [{ name: 'Main', params: { screen: 'Inicio' } }] })
       );
     }
   };

@@ -2,7 +2,7 @@
  * Marcas del arranque para la serie de rendimiento (docs/RENDIMIENTO.md, «Arranque»).
  *
  * Cada marca guarda cuánto pasó desde que empezó a correr el JS (`__BUNDLE_START_TIME__`, que Metro pone en la
- * primera línea del bundle con el mismo reloj que `nativePerformanceNow`). Al llegar a `interactivo` (Practicar ya
+ * primera línea del bundle con el mismo reloj que `nativePerformanceNow`). Al llegar a `interactivo` (Inicio ya
  * pintó sus datos) se imprime una sola línea con todos los tramos y el bloqueo más largo del hilo de JS:
  *
  *   [medir] app 180 · base 260 · catalogo 300 · splash 330 · primerRender 520 · interactivo 690 ms
@@ -75,5 +75,5 @@ export function marcar(m: Marca): void {
   }
 }
 
-/** Practicar ya pintó sus datos (el primer cuadro con ellos). */
-export const marcarPracticarInteractivo = (): void => marcar('interactivo');
+/** Inicio ya pintó sus datos (el primer cuadro con ellos). */
+export const marcarInteractivo = (): void => marcar('interactivo');
