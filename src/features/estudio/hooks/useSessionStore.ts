@@ -340,9 +340,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
       audio.reiniciaRacha();
 
       // Opening a session and leaving is not studying: only an answer counts for the streak.
-      const contesto = engine.summary(0).total > 0;
-      const racha = contesto ? (await touchStreak(usuarioId)).racha : await getStreak(usuarioId);
-      const summary = engine.summary(racha);
+      if (engine.summary(0).total > 0) await touchStreak(usuarioId);
+      const summary = engine.summary(await getStreak(usuarioId));
       const completa = engine.terminada;
 
       if (sesionId !== null) {
@@ -359,8 +358,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
         await marcarRutinaHecha(usuarioId, rutinaDia);
       }
 
-      const pendientes =
-        completa && filtroSesion ? await countDue(usuarioId, filtroSesion) : 0;
+      const pendientes = completa && filtroSesion ? await countDue(usuarioId, filtroSesion) : 0;
       const cierre = completa && filtroSesion ? await datosDeCierre(usuarioId, filtroSesion) : {};
 
       set({ phase: 'finished', summary, card: null, feedback: null, pendientes, ...cierre });
