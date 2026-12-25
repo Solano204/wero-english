@@ -292,7 +292,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `practicar/screens/PracticeScreen.tsx` | ✓ `:41` | ✗ | ✓ `:32` |
 | `progreso/screens/LogrosScreen.tsx` | ✓ `:92` | ✓ `:122` | ✓ `:112` |
 | `progreso/screens/PerfilRachaScreen.tsx` | ✓ `:112` | ✓ `:156` | ✓ `:147` |
-| `progreso/screens/ProgressScreen.tsx` | ✓ `:53` | ✓ `:233` | ✓ `:53` |
+| `progreso/screens/ProgressScreen.tsx` | ✓ `:53` | ✓ `:234` | ✓ `:53` |
 | `sonidos/screens/ContractionsScreen.tsx` | ✓ `:13` | ✓ `:15` | ✓ `:44` |
 | `vocabulario/screens/ExploreScreen.tsx` | ✓ `:30` | ✗ | ✓ `:30` |
 | `vocabulario/screens/PackDetailScreen.tsx` | ✓ `:34` | ✓ `:72` | ✓ `:34` |
