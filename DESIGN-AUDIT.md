@@ -146,7 +146,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/gramatica/components/AvanceTemas.tsx:41` — leyendaTexto: fontSize xs = 12
 - `src/features/gramatica/components/EjercicioHueco.tsx:115` — resumen: fontSize sm = 13
 - `src/features/hablar/components/ResultadoHablar.tsx:38` — oidoTexto: fontSize sm = 13
-- `src/features/hablar/screens/HablarScreen.tsx:276` — segTexto: fontSize sm = 13
+- `src/features/hablar/screens/HablarScreen.tsx:277` — segTexto: fontSize sm = 13
 - `src/features/juegos/dulces/components/CapaDepuracion.tsx:51` — texto: fontSize xs = 12
 - `src/features/oido/screens/EarModeScreen.tsx:203` — vueltaTexto: fontSize sm = 13
 - `src/features/phrasal/components/UsosForma.tsx:148` — pestanaTexto: fontSize sm = 13
@@ -184,7 +184,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 
 **TIPO-2b · Line-height del cuerpo entre 1.4 y 1.6** (texto de 18 px o menos):
 - `src/features/ajustes/components/ControlesAjustes.tsx:167` — signo: 18 px con lineHeight x1.30
-- `src/features/clips/components/LineasClip.tsx:78` — enActiva: 18 px con lineHeight x1.35
+- `src/features/clips/components/LineasClip.tsx:81` — enActiva: 18 px con lineHeight x1.35
 - `src/features/errores/components/TarjetaError.tsx:68` — dice: 16 px con lineHeight x1.35
 - `src/features/errores/components/TarjetaError.tsx:73` — correcto: 18 px con lineHeight x1.30
 - `src/features/juegos/cazala/components/BloqueEscucha.tsx:118` — instruccion: 18 px con lineHeight x1.35
@@ -195,8 +195,8 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 **TIPO-4 · Títulos ≥ 28 px con letterSpacing de −1% a −2%:**
 - `src/features/conversacion/components/InicioVoz.tsx:61` — wGrande: 34 px, letterSpacing sin definir (debe estar entre -0.68 y -0.34)
 - `src/features/cuenta/components/PasoMeta.tsx:76` — numero: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
-- `src/features/hablar/screens/HablarScreen.tsx:280` — frase: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
-- `src/features/shadowing/screens/ShadowingScreen.tsx:83` — en: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
+- `src/features/hablar/screens/HablarScreen.tsx:281` — frase: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
+- `src/features/shadowing/screens/ShadowingScreen.tsx:84` — en: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/vocabulario/components/ResumenDominadas.tsx:40` — numero: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 
 
@@ -295,7 +295,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `progreso/screens/ProgressScreen.tsx` | ✓ `:53` | ✓ `:233` | ✓ `:53` |
 | `sonidos/screens/ContractionsScreen.tsx` | ✓ `:13` | ✓ `:15` | ✓ `:44` |
 | `vocabulario/screens/ExploreScreen.tsx` | ✓ `:30` | ✗ | ✓ `:30` |
-| `vocabulario/screens/PackDetailScreen.tsx` | ✓ `:34` | ✓ `:71` | ✓ `:34` |
+| `vocabulario/screens/PackDetailScreen.tsx` | ✓ `:34` | ✓ `:72` | ✓ `:34` |
 | `vocabulario/screens/WorldDetailScreen.tsx` | ✓ `:20` | ✗ | ✓ `:20` |
 
 Sin carga: 1 de 27 · sin vacío: 6 · sin error: 0.
@@ -384,7 +384,7 @@ Otros 6 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/sonidos/components/MapaBoca.tsx:185` — key por índice
 - `src/features/sonidos/screens/ContractionsScreen.tsx:50` — key por índice
 - `src/features/vocabulario/screens/ExploreScreen.tsx:35` — key por índice
-- `src/features/vocabulario/screens/PackDetailScreen.tsx:39` — key por índice
+- `src/features/vocabulario/screens/PackDetailScreen.tsx:40` — key por índice
 - `src/features/vocabulario/screens/WorldDetailScreen.tsx:25` — key por índice
 - `src/shared/ui/AvanceSesion.tsx:27` — key por índice
 - `src/shared/ui/esqueleto/Hueso.tsx:142` — key por índice

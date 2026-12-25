@@ -118,7 +118,7 @@ export function BorrarScreen() {
               Quitarle a Wero el acceso a tu cuenta de Google
             </Text>
             <Text style={styles.cuerpo}>
-              Wero no guarda nada en tu cuenta de Google. Si además quieres quitarle el permiso de identificarte:
+              Si además quieres quitarle a Wero el permiso de identificarte con Google:
             </Text>
             {[
               'Entra a myaccount.google.com.',
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   },
   fuerte: { fontFamily: font.family.bodyStrong, color: acento.terracota },
   renglon: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
-  numero: { minWidth: 20, color: color.textMuted },
+  numero: { flex: 0, minWidth: 20, color: color.textMuted },
   error: {
     fontFamily: font.family.body,
     fontSize: font.size.md,

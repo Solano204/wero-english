@@ -52,6 +52,7 @@ export function ProgressScreen() {
       <Animated.View style={[styles.bloques, estiloFundido]}>
         <Carga
           carga={carga}
+          style={styles.bloques}
           esqueleto={
             <ProveedorEsqueleto etiqueta="Cargando tu progreso" style={styles.bloques}>
               <Hueso height={196} radius={radius.lg} />
