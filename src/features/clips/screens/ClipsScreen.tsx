@@ -22,13 +22,13 @@ export function ClipsScreen() {
   const { pedir, hoja } = useConsentimiento();
 
   // Antes de cargar nada de YouTube. «Ahora no» deja en la lista.
-  const abrir = async (clipId: string) => {
-    if (await pedir('youtube')) nav.navigate('Clip', { clipId });
+  const abrir = async (clipId: string, linea?: number) => {
+    if (await pedir('youtube')) nav.navigate('Clip', { clipId, linea });
   };
 
   // «Sigue donde te quedaste» en Inicio: se abre ese clip una sola vez, con el mismo permiso.
   const alEntrar = useEffectEvent(() => {
-    if (params?.abrir) void abrir(params.abrir);
+    if (params?.abrir) void abrir(params.abrir.clipId, params.abrir.linea);
   });
   useEffect(() => alEntrar(), []);
 
@@ -51,9 +51,19 @@ export function ClipsScreen() {
             keyboardShouldPersistTaps="handled"
             ListEmptyComponent={<EmptyState icon="search" title="Sin resultados" body="Prueba con otra palabra, en inglés o en español." />}
             renderSectionHeader={({ section }) => <SectionTitle title={section.titulo} derecha={conteo(section.data.length, 'clip')} />}
-            renderItem={({ item, section }) => (
-              <FilaClip clip={item} conPelicula={section.titulo === GRUPO_SUELTAS} caido={item.video in caidos} avance={avance.get(item.id)} onAbrir={(id) => void abrir(id)} />
-            )}
+            renderItem={({ item, section }) => {
+              const visto = avance.get(item.id);
+              return (
+                <FilaClip
+                  clip={item}
+                  conPelicula={section.titulo === GRUPO_SUELTAS}
+                  caido={item.video in caidos}
+                  avance={visto}
+                  // A medias, sigue en su línea; terminado o nuevo, desde el principio.
+                  onAbrir={(id) => void abrir(id, visto && !visto.visto ? visto.linea : undefined)}
+                />
+              );
+            }}
           />
         )}
       </Carga>

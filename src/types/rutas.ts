@@ -61,8 +61,9 @@ export type RootStackParams = {
   /** «Repite en voz alta»: una frase y qué entendió el teléfono. */
   VozAlta: { /** Las de una conversación con Wero, ya corregidas; sin ellas, frases del catálogo. */ frases: { frase: string; nota: string }[] } | undefined;
   /** Escenas de YouTube con subtítulo bilingüe: la lista y un clip. */
-  Clips: { /** Abre este clip al entrar (con su permiso), para seguir donde se quedó. */ abrir?: string } | undefined;
-  Clip: { clipId: string };
+  Clips: { /** Abre este clip al entrar (con su permiso), en la línea donde se quedó. */ abrir: { clipId: string; linea: number } } | undefined;
+  /** `linea` (desde 1): empieza ahí y no al principio. */
+  Clip: { clipId: string; linea?: number };
   ConversacionVoz: undefined;
   ConversacionesVoz: undefined;
   /** `inicio` es la identidad de la conversación en el historial. */

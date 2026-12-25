@@ -13,7 +13,7 @@ import type { RootStackParams } from '@/types/rutas';
 export function ClipScreen() {
   const nav = useNavigation();
   const { params } = useRoute<RouteProp<RootStackParams, 'Clip'>>();
-  const { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId);
+  const { clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId, params.linea);
   const volver = () => nav.goBack();
 
   return (
@@ -39,7 +39,7 @@ export function ClipScreen() {
         />
       ) : (
         <>
-          <ReproductorYoutube clip={clip} onMensaje={alMensaje} pedidoVolver={pedidoVolver} orden={orden} />
+          <ReproductorYoutube clip={clip} desde={desde} onMensaje={alMensaje} pedidoVolver={pedidoVolver} orden={orden} />
           {fuera ? (
             <View style={styles.fuera} accessibilityLiveRegion="polite">
               <Text style={styles.fueraTexto}>Esta parte del video ya no es de la escena: aquí no hay subtítulos.</Text>

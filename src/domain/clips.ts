@@ -77,6 +77,12 @@ export function lineaDelClip(clip: Pick<Clip, 'inicio' | 'fin' | 'lineas'>, t: n
   return t < clip.inicio || t >= clip.fin ? -1 : indiceLinea(clip.lineas, t);
 }
 
+/** El segundo donde empieza el video para seguir en esa línea (desde 1). YouTube solo acepta segundos enteros. */
+export function segundoDeLinea(clip: Pick<Clip, 'inicio' | 'lineas'>, linea?: number): number {
+  const guardada = linea === undefined ? undefined : clip.lineas[linea - 1];
+  return guardada ? Math.max(clip.inicio, Math.floor(guardada.t)) : clip.inicio;
+}
+
 export function duracionClip({ inicio, fin }: Pick<Clip, 'inicio' | 'fin'>): string {
   const total = Math.round(fin - inicio);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;

@@ -12,6 +12,8 @@ const PROPORCION = 9 / 16;
 
 interface Props {
   clip: Clip;
+  /** El segundo donde arranca: el inicio de la escena o la línea donde se quedó. */
+  desde: number;
   onMensaje: (m: MensajeYoutube) => void;
   /** Each increase takes the video back to the start of the clip: the person asked for it. */
   pedidoVolver?: number;
@@ -24,10 +26,10 @@ const abrirAfuera = (url: string) => {
 };
 
 /** El reproductor oficial de YouTube, a todo el ancho. Nada se pinta encima: es una regla de YouTube. */
-export function ReproductorYoutube({ clip, onMensaje, pedidoVolver = 0, orden = null }: Props) {
+export function ReproductorYoutube({ clip, desde, onMensaje, pedidoVolver = 0, orden = null }: Props) {
   const web = useRef<WebView>(null);
   const { width } = useWindowDimensions();
-  const source = useMemo(() => ({ html: paginaYoutube(clip), baseUrl: ORIGEN_APP }), [clip]);
+  const source = useMemo(() => ({ html: paginaYoutube(clip, desde), baseUrl: ORIGEN_APP }), [clip, desde]);
 
   useEffect(() => {
     if (pedidoVolver > 0) web.current?.injectJavaScript(VOLVER_AL_CLIP);

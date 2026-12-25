@@ -36,12 +36,12 @@ export const ponerVelocidad = (v: number): string => `window.ponerVelocidad && w
 
 /**
  * La página con el reproductor oficial de YouTube y nada más: sin capas encima ni nada que toque los anuncios.
- * Manda el segundo del video cada 250 ms. El reproductor manda: arranca en `inicio` y se pausa una vez cuando la
+ * Manda el segundo del video cada 250 ms. El reproductor manda: arranca en `desde` (el inicio, o la línea guardada) y se pausa una vez cuando la
  * reproducción cruza `fin` por sí sola, pero si la persona mueve la barra o le da play, se queda donde ella lo puso.
  * Nunca se le regresa a la fuerza.
  */
-export function paginaYoutube({ video, inicio, fin }: Pick<Clip, 'video' | 'inicio' | 'fin'>): string {
-  const datos = JSON.stringify({ video, inicio, fin, origen: ORIGEN_APP });
+export function paginaYoutube({ video, inicio, fin }: Pick<Clip, 'video' | 'inicio' | 'fin'>, desde = inicio): string {
+  const datos = JSON.stringify({ video, inicio, fin, desde, origen: ORIGEN_APP });
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -64,7 +64,7 @@ function ponerVelocidad(v) { if (listo) jugador.setPlaybackRate(v); }
 function onYouTubeIframeAPIReady() {
   jugador = new YT.Player('jugador', {
     width: '100%', height: '100%', videoId: clip.video,
-    playerVars: { start: clip.inicio, playsinline: 1, rel: 0, fs: 0, hl: 'es', origin: clip.origen },
+    playerVars: { start: clip.desde, playsinline: 1, rel: 0, fs: 0, hl: 'es', origin: clip.origen },
     events: {
       onReady: function () { listo = true; },
       onError: function (e) { listo = true; avisar({ tipo: 'error', codigo: e.data }); },

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
-import { clipsVisibles, fueraDelClip, lineaDelClip } from '@/domain/clips';
+import { clipsVisibles, fueraDelClip, lineaDelClip, segundoDeLinea } from '@/domain/clips';
 import { marcarLineaClip } from '@/data/repos/vistos';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
@@ -14,7 +14,7 @@ export const VELOCIDAD_LENTA = 0.75;
 
 export type ProblemaClip = 'no_disponible' | 'sin_red' | null;
 
-export function useClip(clipId: string) {
+export function useClip(clipId: string, lineaGuardada?: number) {
   useKeepAwake();
   const modoLimpio = useSettingsStore((s) => s.modoLimpio);
   const clip = useMemo(
@@ -32,7 +32,7 @@ export function useClip(clipId: string) {
   const [orden, setOrden] = useState<{ n: number; js: string } | null>(null);
   const pedir = (js: string) => setOrden((o) => ({ n: (o?.n ?? 0) + 1, js }));
   const repetirLinea = () => {
-    const actual = clip?.lineas[Math.max(0, linea)];
+    const actual = clip?.lineas[linea >= 0 ? linea : (lineaGuardada ?? 1) - 1];
     if (actual) pedir(irASegundo(actual.t));
   };
   const alternarLento = () => {
@@ -79,5 +79,7 @@ export function useClip(clipId: string) {
     setOrden(null);
   };
 
-  return { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento };
+  const desde = clip ? segundoDeLinea(clip, lineaGuardada) : 0;
+
+  return { clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento };
 }

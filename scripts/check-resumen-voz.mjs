@@ -54,11 +54,23 @@ assert.deepEqual(clipsAMedias(avance, new Set(['a', 'b', 'c'])).map((c) => c.id)
 assert.equal(aventuraEnCurso([{ escenarioId: 'x', estado: 'terminado', actualizadoEn: 9 }, { escenarioId: 'y', estado: 'en_curso', actualizadoEn: 3 }, { escenarioId: 'z', estado: 'en_curso', actualizadoEn: 5 }]).escenarioId, 'z');
 assert.equal(aventuraEnCurso([]), null);
 
-const { buscarClips } = await importarTs('src/domain/clips.ts');
+const { buscarClips, segundoDeLinea } = await importarTs('src/domain/clips.ts');
 const clip = (id, titulo, en, es) => ({ id, titulo, pelicula: '', lineas: [{ t: 0, en, es }] });
 const lista = [clip('1', 'The dance', 'Will you go with me?', '¿Vas conmigo al baile?'), clip('2', 'Other', 'Nope', 'Nel, mamá')];
 assert.deepEqual(buscarClips(lista, 'BAILE').map((c) => c.id), ['1']);
 assert.deepEqual(buscarClips(lista, 'mama').map((c) => c.id), ['2'], 'se busca sin acentos');
 assert.equal(buscarClips(lista, '  ').length, 2);
+
+// Seguir un clip: el reproductor arranca en la línea guardada; «Volver a la escena» sigue yendo al inicio.
+const conLineas = { video: 'v', inicio: 100, fin: 130, lineas: [{ t: 100.4 }, { t: 110.7 }, { t: 120 }] };
+assert.equal(segundoDeLinea(conLineas, 2), 110, 'YouTube solo acepta segundos enteros');
+assert.equal(segundoDeLinea({ ...conLineas, inicio: 101 }, 1), 101, 'nunca antes de la escena');
+for (const sinLinea of [undefined, 0, 9]) assert.equal(segundoDeLinea(conLineas, sinLinea), 100);
+const { paginaYoutube } = await importarTs('src/features/clips/logic/paginaYoutube.ts');
+const pagina = paginaYoutube(conLineas, 110);
+assert.match(pagina, /"inicio":100,"fin":130,"desde":110/);
+assert.match(pagina, /start: clip\.desde/);
+assert.match(pagina, /seekTo\(clip\.inicio, true\)/);
+assert.match(paginaYoutube(conLineas), /"desde":100/);
 
 console.log('check:resumen-voz ok · conteo, frases corregidas, duración y semana, palabras oídas, lo pendiente y buscar clips');

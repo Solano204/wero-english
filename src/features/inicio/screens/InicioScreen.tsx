@@ -26,12 +26,12 @@ function ChipRacha({ dias, onPress }: { dias: number; onPress: () => void }) {
 }
 
 /** «Sigue donde te quedaste»: el último clip que se dejó a medias. */
-function SigueClip({ clip, onPress }: { clip: NonNullable<Pendientes['clip']>; onPress: (id: string) => void }) {
+function SigueClip({ clip, onPress }: { clip: NonNullable<Pendientes['clip']>; onPress: (clipId: string, linea: number) => void }) {
   return (
     <View>
       <SectionTitle title="Sigue donde te quedaste" variante="etiqueta" />
       <ListaFilas>
-        <Fila titulo={clip.titulo} detalle={`Clip · línea ${clip.linea} de ${clip.lineas}`} icono="play" tinte="oscuro" onPress={() => onPress(clip.id)}>
+        <Fila titulo={clip.titulo} detalle={`Clip · línea ${clip.linea} de ${clip.lineas}`} icono="play" tinte="oscuro" onPress={() => onPress(clip.id, clip.linea)}>
           <View style={styles.barra}>
             <ProgressBar value={clip.linea} total={clip.lineas} height={4} />
           </View>
@@ -100,7 +100,7 @@ export function InicioScreen() {
         />
       </ListaFilas>
 
-      {pendientes?.clip ? <SigueClip clip={pendientes.clip} onPress={(id) => nav.navigate('Clips', { abrir: id })} /> : null}
+      {pendientes?.clip ? <SigueClip clip={pendientes.clip} onPress={(clipId, linea) => nav.navigate('Clips', { abrir: { clipId, linea } })} /> : null}
 
       <SectionTitle title="Explora más" variante="etiqueta" actionLabel="Ver todo" onAction={() => nav.navigate('Main', { screen: 'Practice' })} />
       <ListaFilas>
