@@ -118,11 +118,20 @@ await prueba('descontar suma a usados y resta a disponibles, sin pasar de lo dis
   const db = base();
   guardar(db, 1, dom.saldoInicial(VOZ));
   descontar(db, 1, 59.2);
-  assert.deepEqual([leer(db, 1).usadosSeg, leer(db, 1).disponiblesSeg], [60, 240]);
+  assert.deepEqual([leer(db, 1).usadosSeg, leer(db, 1).disponiblesSeg], [59.2, 240.8], 'se cobran los segundos reales, como el Worker');
   descontar(db, 1, 10_000);
   assert.deepEqual([leer(db, 1).usadosSeg, leer(db, 1).disponiblesSeg], [300, 0]);
   descontar(db, 1, -50);
   assert.deepEqual([leer(db, 1).usadosSeg, leer(db, 1).disponiblesSeg], [300, 0]);
+});
+
+await prueba('cuenta igual que el Worker: 28 tramos de 10.003 s son 280 s, no 308', () => {
+  const db = base();
+  guardar(db, 1, dom.saldoInicial(VOZ));
+  for (let i = 0; i < 28; i++) descontar(db, 1, 10.003);
+  const s = leer(db, 1);
+  assert.ok(Math.abs(s.usadosSeg - 280.084) < 0.01, `la app descontó ${s.usadosSeg} s de 280.084`);
+  assert.ok(Math.abs(s.disponiblesSeg - 19.916) < 0.01, 'le quitó tiempo de prueba a la persona');
 });
 
 await prueba('no mezcla usuarios y se borra con el usuario (cuelga de usuario_id)', () => {

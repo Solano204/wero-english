@@ -93,6 +93,7 @@ await prueba('minutos que quedan: minutos, segundos al final y «Sin minutos»',
   assert.equal(conv.textoMinutos(saldo('prueba', 61)), 'Te quedan 1 minuto');
   assert.equal(conv.textoMinutos(saldo('prueba', 45)), 'Te quedan 45 s');
   assert.equal(conv.textoMinutos(saldo('prueba', 0)), 'Sin minutos');
+  assert.equal(conv.textoMinutos(saldo('prueba', 17.03)), 'Te quedan 18 s', 'los segundos se enseñan enteros');
   assert.equal(conv.textoPlan(saldo('prueba', 300), VOZ), 'Prueba gratis de 5 minutos, una sola vez');
 });
 

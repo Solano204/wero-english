@@ -55,7 +55,7 @@ export function avisoDeFin(motivo: MotivoFin): string | null {
 
 export function textoMinutos(saldo: SaldoVoz): string {
   if (sinMinutos(saldo)) return 'Sin minutos';
-  if (saldo.disponiblesSeg < 60) return `Te quedan ${saldo.disponiblesSeg} s`;
+  if (saldo.disponiblesSeg < 60) return `Te quedan ${Math.ceil(saldo.disponiblesSeg)} s`;
   const min = minutosRestantes(saldo);
   return `Te quedan ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
 }

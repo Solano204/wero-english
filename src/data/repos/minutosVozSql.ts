@@ -44,7 +44,8 @@ export const paramsGuardarMinutos = (usuarioId: number, s: SaldoVoz, ahora: numb
   ahora,
 ];
 
+/** The real seconds, as the Worker charges them: rounding each 10.003 s stretch up charged 11 and ended the trial 19 s early. */
 export const paramsDescontar = (usuarioId: number, segundos: number, ahora: number): number[] => {
-  const seg = Math.max(0, Math.ceil(segundos));
+  const seg = Math.max(0, segundos);
   return [seg, seg, ahora, usuarioId];
 };
