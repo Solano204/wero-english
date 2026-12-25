@@ -8,6 +8,7 @@ import * as downloads from '@/services/descargas';
 import * as consentimiento from './consentimiento';
 import { signOut } from './auth';
 import { borrarGrabaciones } from '@/services/audio/grabaciones';
+import { borrarHistorialVoz } from '@/services/historialVoz';
 import type { User } from '@/types';
 
 /**
@@ -31,12 +32,12 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
   }
   await vaciarTablasDelUsuario(usuarioId);
   borrarGrabaciones(usuarioId);
+  // The text of the voice conversations with Wero.
+  await borrarHistorialVoz(usuarioId);
   await AsyncStorage.multiRemove([
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).
     `wero:nuevas-sin-contestar:${usuarioId}`,
-    // The text of the voice conversations with Wero (services/historialVoz.ts).
-    `wero:voz:historial:${usuarioId}`,
   ]);
 }
 

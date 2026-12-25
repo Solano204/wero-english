@@ -5,6 +5,7 @@
  *  - files/grabaciones: el aviso de privacidad promete que la voz nunca sale del teléfono;
  *  - files/media: los audios e imágenes descargados se vuelven a bajar solos, y con más de 25 MB Android no respalda
  *    NADA en la nube, tampoco el avance;
+ *  - files/voz: la sesión de voz del Worker (no debe viajar a otro teléfono) y el texto de lo hablado con Wero;
  *  - app_webview: las cookies del reproductor de YouTube.
  *
  * Android 12+ lee `dataExtractionRules`; los anteriores, `fullBackupContent`. Lo verifica scripts/check-privacidad.mjs.
@@ -16,6 +17,7 @@ const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/c
 const EXCLUIDOS = [
   ['file', 'grabaciones'],
   ['file', 'media'],
+  ['file', 'voz'],
   ['root', 'app_webview'],
 ];
 

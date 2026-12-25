@@ -31,6 +31,8 @@ g.todas = (sql, p = []) => consulta(g.db, sql, p);
 
 const vacio = (...nombres) => nombres.map((n) => `export const ${n} = async () => {};`).join('\n');
 const REEMPLAZOS = {
+  // The voice session lives in files (expo-file-system), which this check does not exercise: check:voz-en-vivo does.
+  'src/services/guardadoVoz.ts': 'export const guardarVoz = () => {}; export const leerVoz = async () => null; export const borrarVoz = async () => {};',
   zustand: `export const create = (fn) => {
     let s; const g = globalThis.__sesion;
     const get = () => s;

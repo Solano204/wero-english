@@ -23,7 +23,8 @@ function prueba(nombre, fn) {
 }
 
 const excluidos = (xml) => [...xml.matchAll(/<exclude domain="(\w+)" path="([^"]+)"\/>/g)].map((m) => `${m[1]}:${m[2]}`);
-const FUERA = ['file:grabaciones', 'file:media', 'root:app_webview'];
+// `file:voz` added on purpose (24 dec 2026): the voice session and the text of what was said stay out of the backup.
+const FUERA = ['file:grabaciones', 'file:media', 'file:voz', 'root:app_webview'];
 
 prueba('el respaldo deja fuera grabaciones, descargas y cookies, en la nube y entre teléfonos', () => {
   assert.deepEqual(excluidos(ARCHIVOS['wero_respaldo.xml']), FUERA);
@@ -34,6 +35,10 @@ prueba('el respaldo deja fuera grabaciones, descargas y cookies, en la nube y en
   // Las carpetas del código son las que se excluyen.
   assert.match(leer('src/services/audio/grabaciones.ts'), /new Directory\(Paths\.document, 'grabaciones'/);
   assert.match(leer('src/services/media.ts'), /new Directory\(Paths\.document, 'media'\)/);
+  assert.match(leer('src/services/guardadoVoz.ts'), /new Directory\(Paths\.document, 'voz'\)/);
+  // Nothing of the voice is written to AsyncStorage, which is backed up.
+  for (const f of ['src/services/sesionVoz.ts', 'src/services/historialVoz.ts']) assert.doesNotMatch(leer(f), /AsyncStorage/, f);
+  assert.doesNotMatch(leer('src/services/guardadoVoz.ts'), /AsyncStorage\.(setItem|multiSet|mergeItem)/);
 });
 
 prueba('el avance sí se respalda: respaldo prendido y sin <include>, que dejaría fuera lo demás', () => {

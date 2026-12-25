@@ -3,7 +3,7 @@ import { useUnlockStore } from './useUnlockStore';
 import * as authService from '@/services/cuenta/auth';
 import { AuthFailure } from '@/services/cuenta/auth';
 import * as googleAuth from '@modules/wero-google-auth';
-import { canjearSesionDeVoz } from '@/services/canjeSesionVoz';
+import { canjearSesionDeVoz, olvidarCuentaDeVoz } from '@/services/canjeSesionVoz';
 import { olvidarSesionVoz } from '@/services/sesionVoz';
 import { olvidarTokenDeEntrada, recordarTokenDeEntrada } from '@/services/tokenGoogle';
 import { trasArranque } from '@/services/trasArranque';
@@ -175,7 +175,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       audio.releaseAudio();
       await notifications.cancelAll();
       olvidarTokenDeEntrada();
-      if (user.google_sub) await olvidarSesionVoz(user.google_sub).catch(() => undefined);
+      if (user.google_sub) {
+        await olvidarCuentaDeVoz(user.google_sub);
+        await olvidarSesionVoz(user.google_sub).catch(() => undefined);
+      }
       await borrado.borrarCuenta(user.id);
       // Sin esto, la próxima vez que se abra la app la entrada automática volvería a entrar con
       // la misma cuenta de Google y crearía un usuario nuevo sin que la persona lo pidiera.
