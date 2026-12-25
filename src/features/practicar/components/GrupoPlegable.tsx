@@ -1,5 +1,5 @@
-import React, { useEffect, type ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { Badge, Icon, Presionable, type IconName } from '@/shared/ui';
 import { color, font, layout, motionDuration, motionEasing, radius, shadow, space } from '@/theme';
@@ -35,6 +35,10 @@ export function GrupoPlegable({ titulo, icono, total, abierto, onAlternar, child
   const progreso = useSharedValue(abierto ? 1 : 0);
   const abriendo = useSharedValue(abierto ? 1 : 0);
   const giro = useSharedValue(abierto ? 1 : 0);
+  // Until it is tapped, an open group has its natural height. The animated height starts at 0 and the first
+  // measurement could be lost: the group came back open with nothing inside and took two taps.
+  const [tocado, setTocado] = useState(false);
+  const natural = abierto && !tocado;
 
   useEffect(() => {
     const meta = abierto ? 1 : 0;
@@ -58,10 +62,17 @@ export function GrupoPlegable({ titulo, icono, total, abierto, onAlternar, child
     transform: [{ rotate: `${giro.get() * 180}deg` }],
   }));
 
+  const medir = (e: LayoutChangeEvent) => {
+    alto.set(e.nativeEvent.layout.height);
+  };
+
   return (
     <View style={styles.grupo}>
       <Presionable
-        onPress={onAlternar}
+        onPress={() => {
+          setTocado(true);
+          onAlternar();
+        }}
         accessibilityRole="button"
         accessibilityLabel={`${titulo}, ${conteo(total, 'modo')}`}
         accessibilityState={{ expanded: abierto }}
@@ -77,20 +88,19 @@ export function GrupoPlegable({ titulo, icono, total, abierto, onAlternar, child
         </Animated.View>
       </Presionable>
 
-      <Animated.View
-        style={[styles.cuerpo, estilo, { pointerEvents: abierto ? 'auto' : 'none' }]}
-        accessibilityElementsHidden={!abierto}
-        importantForAccessibility={abierto ? 'auto' : 'no-hide-descendants'}
-      >
-        <View
-          style={styles.medida}
-          onLayout={(e) => {
-            alto.set(e.nativeEvent.layout.height);
-          }}
+      {natural ? (
+        <View onLayout={medir}>{children({ progreso, abriendo })}</View>
+      ) : (
+        <Animated.View
+          style={[styles.cuerpo, estilo, { pointerEvents: abierto ? 'auto' : 'none' }]}
+          accessibilityElementsHidden={!abierto}
+          importantForAccessibility={abierto ? 'auto' : 'no-hide-descendants'}
         >
-          {children({ progreso, abriendo })}
-        </View>
-      </Animated.View>
+          <View style={styles.medida} onLayout={medir}>
+            {children({ progreso, abriendo })}
+          </View>
+        </Animated.View>
+      )}
     </View>
   );
 }
