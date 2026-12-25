@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 18;
+export const SCHEMA_VERSION = 19;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -449,6 +449,22 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     sql: `
     ALTER TABLE habla_log ADD COLUMN grabacion TEXT;
     ALTER TABLE intento_hablar ADD COLUMN grabacion TEXT;
+    `,
+  },
+
+  /* v19 · cuánto se habló con Wero: una fila por conversación (su inicio, en ms), con segundos y frases dichas. Solo
+     cuentas, nunca el texto. */
+  {
+    version: 19,
+    sql: `
+    CREATE TABLE IF NOT EXISTS voz_hablada (
+      usuario_id INTEGER NOT NULL,
+      inicio     INTEGER NOT NULL,
+      segundos   INTEGER NOT NULL CHECK (segundos >= 0),
+      frases     INTEGER NOT NULL CHECK (frases >= 0),
+      PRIMARY KEY (usuario_id, inicio),
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
     `,
   },
 ];
