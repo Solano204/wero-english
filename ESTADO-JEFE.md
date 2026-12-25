@@ -330,6 +330,37 @@ Build 5 instalado.
 **Prueba después del deploy:** registros abiertos (tail + logcat + pantalla); Javier toca Hablar, elige su cuenta UNA
 vez, conversa más de un minuto, cuelga y vuelve a tocar Hablar (ya no debe salir el selector).
 
+### Voz: causa del corte VISTA EN REGISTRO y segunda ronda (24 dic 2026, ~21:00)
+
+**Prueba de Javier tras el primer deploy (19:21):** transcripción BIEN ("you WENT" en pantalla); la segunda y tercera
+vez no pidió cuenta; se cortó a los ~20 s con "Detalle: reloj".
+
+**Línea del Worker (`wrangler tail`):**
+`{"voz":"fin","motivo":"error","origen":"reloj","abiertaSeg":20,"hablandoSeg":null,"cobradoSeg":0}`
+→ lo cerró la regla de "20 s sin que el modelo avise que está listo" (agregada hoy). El Worker nunca reconoció el
+aviso: esperaba un `setupComplete` que pudiera leer y en producción el mensaje llega en otra forma (probablemente
+Blob; queda registrado en `primerMensaje` de la siguiente línea de cierre). La prueba simulada no lo atrapó porque su
+modelo falso entregaba ArrayBuffer.
+
+**Arreglo (Worker, SIN DESPLEGAR):** "listo" = el primer mensaje del modelo, llegue como llegue
+(`src/conversacion.ts`; se quitó `modeloListo`). Prueba nueva con texto, ArrayBuffer, Blob y un objeto opaco: 90 s sin
+corte. Con el código que está en producción esa prueba truena; con el arreglo pasa. 38 pruebas en verde.
+
+**Selector de cuentas, segunda vuelta (app, build 6 instalado, commit `4e99b`):**
+- La sesión de voz se obtiene al iniciar sesión en la app (`src/services/canjeSesionVoz.ts`, llamado desde
+  `useAuthStore`; módulo chico a propósito: `check:sesion-google` tronó cuando la tienda importaba el servicio entero).
+- Para quien ya está dentro: token silencioso de la cuenta exacta por su correo, sin lista
+  (`tokenDeCuenta` en `modules/wero-google-auth`: `GoogleSignIn.silentSignIn` con `setAccountName`; se verificó con
+  `javap` que existe en play-services-base 18.5.0 / auth 21.1.1, que la app ya trae). La hoja de Android queda como
+  último recurso. El token debe ser del `sub` con el que se entró.
+- `check:voz-en-vivo` 32 pruebas (5 roturas nuevas truenan, 1 reescritura pasa). `verificar` 73 de 73.
+- SIN PROBAR EN TELÉFONO: que `silentSignIn` de verdad no muestre nada en el POCO.
+
+**Deploy pendiente (Javier), dentro de `wero-voz-worker`:** `npm test`, `npm run typecheck`, `npx wrangler deploy`
+(no hay secretos nuevos).
+
+**Prueba pendiente:** registros abiertos; conversación de más de un minuto; mirar que no salga selector.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
