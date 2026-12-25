@@ -3,7 +3,7 @@ import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinCon
 import { marcarRutinaHecha, nuevaRutina } from '@/data/repos/rutina';
 import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
-import { endSession, getNuevasHoy, startSession, touchStreak } from '@/data/repos/progreso';
+import { endSession, getNuevasHoy, getStreak, startSession, touchStreak } from '@/data/repos/progreso';
 import { nuevaSemilla } from '@/data/semilla/semillaAleatoria';
 import { MAX_REINSERCIONES, armarSesion, filtroEstudio, type RepasosApagados } from '@/domain/cola';
 import { StudySession, etiquetaRepaso, gradeFrom } from '@/domain/session';
@@ -339,7 +339,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
       audio.stop();
       audio.reiniciaRacha();
 
-      const { racha } = await touchStreak(usuarioId);
+      // Opening a session and leaving is not studying: only an answer counts for the streak.
+      const contesto = engine.summary(0).total > 0;
+      const racha = contesto ? (await touchStreak(usuarioId)).racha : await getStreak(usuarioId);
       const summary = engine.summary(racha);
       const completa = engine.terminada;
 

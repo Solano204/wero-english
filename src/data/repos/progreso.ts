@@ -64,6 +64,13 @@ export async function touchStreak(
   return { racha, esNuevoDia: true };
 }
 
+/** The streak as it is, without touching it. */
+export async function getStreak(usuarioId: number): Promise<number> {
+  const db = await getDb();
+  const fila = await db.getFirstAsync<{ racha: number }>('SELECT racha FROM progreso WHERE usuario_id = ?;', [usuarioId]);
+  return fila?.racha ?? 0;
+}
+
 export async function startSession(
   usuarioId: number,
   now = Date.now()
