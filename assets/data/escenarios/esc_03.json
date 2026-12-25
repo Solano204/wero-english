@@ -3,7 +3,7 @@
   "titulo": "The Phone on the Table",
   "nivel": "intermedio",
   "tema": "preguntar directo, acusar, negar, pedir la verdad",
-  "gancho": "El celular de tu pareja se prende boca arriba en la mesa. Alcanzas a leer el mensaje. Y ella alcanza a ver que lo leiste.",
+  "gancho": "El celular de tu pareja se prende boca arriba en la mesa. Alcanzas a leer el mensaje. Y ella alcanza a ver que lo leíste.",
   "personaje": {
     "nombre": "Sofi",
     "voz": "voz_femenina_03"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Screen Lit Up",
-      "situacion": "Estan cenando en casa. Su celular esta boca arriba junto al plato. Se prende: 'Alex — can't stop thinking about saturday'. Los dos lo vieron. Los dos saben que el otro lo vio.",
+      "situacion": "Están cenando en casa. Su celular está boca arriba junto al plato. Se prende: 'Alex — can't stop thinking about saturday'. Los dos lo vieron. Los dos saben que el otro lo vio.",
       "quien": "Sofi",
       "voz": "voz_femenina_03",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "Who Is Alex",
-      "situacion": "Levantaron los platos sin comer. Estan en la sala, uno en cada sillon, y ella empieza por el principio.",
+      "situacion": "Levantaron los platos sin comer. Están en la sala, uno en cada sillón, y ella empieza por el principio.",
       "quien": "Sofi",
       "voz": "voz_femenina_03",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "The Long Silence",
-      "situacion": "No preguntaste nada. Ella se durmio y tu te quedaste con su celular en la mano a las dos de la manana. A las siete te descubre.",
+      "situacion": "No preguntaste nada. Ella se durmió y tú te quedaste con su celular en la mano a las dos de la mañana. A las siete te descubre.",
       "quien": "Sofi",
       "voz": "voz_femenina_03",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "What We Do Now",
-      "situacion": "Es sabado, una semana despues. Salieron a caminar sin celulares. Es la primera conversacion que no empieza con Alex.",
+      "situacion": "Es sábado, una semana después. Salieron a caminar sin celulares. Es la primera conversación que no empieza con Alex.",
       "quien": "Sofi",
       "voz": "voz_femenina_03",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "The Second Phone",
-      "situacion": "Buscando un cargador encuentras un celular que no conoces en el fondo de un cajon. Esta prendido. Ella llega y te ve con el.",
+      "situacion": "Buscando un cargador encuentras un celular que no conoces en el fondo de un cajón. Está prendido. Ella llega y te ve con él.",
       "quien": "Sofi",
       "voz": "voz_femenina_03",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc03_fin_bueno.mp3",
       "texto": "We're still here. It's not the same and I don't think it goes back to the same. But she tells me things now before I find them, and that turned out to be the thing I actually wanted.",
-      "aprendizaje": "Preguntar directo da miedo y funciona. En ingles practicaste preguntar sin acusar, que es la diferencia entre una pelea y una conversacion."
+      "aprendizaje": "Preguntar directo da miedo y funciona. En inglés practicaste preguntar sin acusar, que es la diferencia entre una pelea y una conversación."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc03_fin_triste.mp3",
       "texto": "She moved out in May. We were kind to each other the whole time, which somehow made it worse. I still don't know if I asked too late or just too quietly.",
-      "aprendizaje": "A veces la verdad llega y no alcanza. Esquivar en el momento cuesta despues."
+      "aprendizaje": "A veces la verdad llega y no alcanza. Esquivar en el momento cuesta después."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc03_fin_malo.mp3",
       "texto": "I read everything and I was right about all of it, and it didn't help once. She left in March and told her sister I'd gone through her phone. That's the part people remember.",
-      "aprendizaje": "Tener razon no es lo mismo que resolver. Acusar y espiar te quitan el lugar desde donde podias reclamar."
+      "aprendizaje": "Tener razón no es lo mismo que resolver. Acusar y espiar te quitan el lugar desde donde podías reclamar."
     }
   ]
 }

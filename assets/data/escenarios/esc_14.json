@@ -3,7 +3,7 @@
   "titulo": "Secondary Inspection",
   "nivel": "intermedio",
   "tema": "contestar a una autoridad, pedir que repitan, decir que no entendiste",
-  "gancho": "Te mandan al cuartito del aeropuerto. Son las once de la noche, tu vuelo de conexion sale en dos horas y el oficial tiene tu pasaporte.",
+  "gancho": "Te mandan al cuartito del aeropuerto. Son las once de la noche, tu vuelo de conexión sale en dos horas y el oficial tiene tu pasaporte.",
   "personaje": {
     "nombre": "Officer Reyes",
     "voz": "voz_masculina_11"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Room",
-      "situacion": "Cuarto chico, sillas de plastico, sin ventanas. El oficial se sienta con tu pasaporte y una hoja impresa. Habla rapido y claro.",
+      "situacion": "Cuarto chico, sillas de plástico, sin ventanas. El oficial se sienta con tu pasaporte y una hoja impresa. Habla rápido y claro.",
       "quien": "Officer Reyes",
       "voz": "voz_masculina_11",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Supervisor",
-      "situacion": "Treinta minutos despues. Entra una segunda oficial con una carpeta. El primero le resume en voz baja y despues te hablan los dos.",
+      "situacion": "Treinta minutos después. Entra una segunda oficial con una carpeta. El primero le resume en voz baja y después te hablan los dos.",
       "quien": "Supervisor Hayes",
       "voz": "voz_femenina_18",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "Two More Hours",
-      "situacion": "Contestaste de mala gana y con prisa. El oficial cerro la carpeta, salio, y volvio con otra oficial y un formulario nuevo.",
+      "situacion": "Contestaste de mala gana y con prisa. El oficial cerró la carpeta, salió, y volvió con otra oficial y un formulario nuevo.",
       "quien": "Supervisor Hayes",
       "voz": "voz_femenina_18",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Airline Desk",
-      "situacion": "Medianoche pasada. Mostrador casi vacio. Una agente cansada, una computadora lenta, y tu con el papel del oficial en la mano.",
+      "situacion": "Medianoche pasada. Mostrador casi vacío. Una agente cansada, una computadora lenta, y tú con el papel del oficial en la mano.",
       "quien": "Dana",
       "voz": "voz_femenina_19",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "The Phone Call Home",
-      "situacion": "Una de la manana, piso del aeropuerto, bateria al nueve por ciento. Llamas a tu hermana que lleva tres horas esperando.",
+      "situacion": "Una de la mañana, piso del aeropuerto, batería al nueve por ciento. Llamas a tu hermana que lleva tres horas esperando.",
       "quien": "Hermana",
       "voz": "voz_femenina_20",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc14_fin_bueno.mp3",
       "texto": "Cleared in forty minutes, rebooked without a fee, hotel voucher, and I filed the redress thing the week I got back. Last trip they waved me through in nine seconds.",
-      "aprendizaje": "La frase mas util frente a una autoridad en ingles es 'I didn't understand, could you repeat that more slowly?'. Practicaste contestar con fechas exactas y pedir cosas en vez de exigirlas."
+      "aprendizaje": "La frase más útil frente a una autoridad en inglés es 'I didn't understand, could you repeat that more slowly?'. Practicaste contestar con fechas exactas y pedir cosas en vez de exigirlas."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc14_fin_triste.mp3",
       "texto": "Two hours, missed connection, six a.m. flight. Nobody was rude and nothing got fixed. I still haven't filed the form.",
-      "aprendizaje": "Contestar vago alarga todo. 'About two weeks' cuesta mas que una fecha."
+      "aprendizaje": "Contestar vago alarga todo. 'About two weeks' cuesta más que una fecha."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc14_fin_malo.mp3",
       "texto": "Interview length noted on the record. Four hours, no voucher, because I never asked for one. My sister waited at arrivals until two and I told her it was her letter's fault.",
-      "aprendizaje": "El tono es parte de la respuesta. En ingles practicaste discutir con una autoridad y lo que cuesta exactamente."
+      "aprendizaje": "El tono es parte de la respuesta. En inglés practicaste discutir con una autoridad y lo que cuesta exactamente."
     }
   ]
 }

@@ -2,8 +2,8 @@
   "id": "esc_10",
   "titulo": "He Knows",
   "nivel": "intermedio-alto",
-  "tema": "confesar, negar, aguantar un reclamo, pedir perdon",
-  "gancho": "Tu mejor amigo te confeso algo y tu se lo contaste a tu esposa. Un ano despues, el esta divorciado y acaba de entender de donde salio.",
+  "tema": "confesar, negar, aguantar un reclamo, pedir perdón",
+  "gancho": "Tu mejor amigo te confesó algo y tú se lo contaste a tu esposa. Un año después, él está divorciado y acaba de entender de dónde salió.",
   "personaje": {
     "nombre": "Chuy",
     "voz": "voz_masculina_08"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Garage",
-      "situacion": "Sabado en la tarde. Chuy llega a tu cochera como cualquier otro sabado, pero no se sienta. Se queda parado junto a la puerta.",
+      "situacion": "Sábado en la tarde. Chuy llega a tu cochera como cualquier otro sábado, pero no se sienta. Se queda parado junto a la puerta.",
       "quien": "Chuy",
       "voz": "voz_masculina_08",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Long Version",
-      "situacion": "Se sento. Llevan dos horas en la cochera y ya no esta gritando; esta preguntando. Esta es la parte que de verdad importa.",
+      "situacion": "Se sentó. Llevan dos horas en la cochera y ya no está gritando; está preguntando. Esta es la parte que de verdad importa.",
       "quien": "Chuy",
       "voz": "voz_masculina_08",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "You Said No",
-      "situacion": "Negaste. Se fue sin discutir. Tres dias despues te manda una captura: su cunada, por escrito, diciendo de donde lo supo.",
+      "situacion": "Negaste. Se fue sin discutir. Tres días después te manda una captura: su cuñada, por escrito, diciendo de dónde lo supo.",
       "quien": "Chuy",
       "voz": "voz_masculina_08",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "Karla",
-      "situacion": "Esa noche, en tu cocina. Tu esposa ya sabe que Chuy vino. Y sabe lo que su hermana escribio.",
+      "situacion": "Esa noche, en tu cocina. Tu esposa ya sabe que Chuy vino. Y sabe lo que su hermana escribió.",
       "quien": "Karla",
       "voz": "voz_femenina_13",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "Lupita Calls",
-      "situacion": "Un mes despues. Llama la ex esposa de Chuy. No esta enojada; esta juntando las piezas de su propio divorcio.",
+      "situacion": "Un mes después. Llama la ex esposa de Chuy. No está enojada; está juntando las piezas de su propio divorcio.",
       "quien": "Lupita",
       "voz": "voz_femenina_10",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc10_fin_bueno.mp3",
       "texto": "He doesn't call me. I didn't go to the birthdays. Last December he sent one message: 'thanks for telling me the whole thing.' That's the entire relationship now, and I think it's the correct size.",
-      "aprendizaje": "Confesar completo, sin repartir la culpa y sin pedir nada en cambio. En ingles practicaste la disculpa real, la que nombra lo que hiciste en vez de lo que paso."
+      "aprendizaje": "Confesar completo, sin repartir la culpa y sin pedir nada en cambio. En inglés practicaste la disculpa real, la que nombra lo que hiciste en vez de lo que pasó."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc10_fin_triste.mp3",
       "texto": "We're polite at family things. Nobody mentions the garage. His kids still call me tio and I don't know how long that lasts.",
-      "aprendizaje": "Dejar una disculpa a medias deja la relacion a medias."
+      "aprendizaje": "Dejar una disculpa a medias deja la relación a medias."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc10_fin_malo.mp3",
       "texto": "He blocked my number in October. I found out his mother died from a post. I went to the service and stood in the back and I didn't go up to him, because he'd asked me once and I'd finally learned to listen.",
-      "aprendizaje": "Negar lo que ya se sabe cuesta mas que lo original. En ingles practicaste negar, minimizar y la frase que cierra todo."
+      "aprendizaje": "Negar lo que ya se sabe cuesta más que lo original. En inglés practicaste negar, minimizar y la frase que cierra todo."
     }
   ]
 }

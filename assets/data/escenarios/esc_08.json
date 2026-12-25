@@ -3,7 +3,7 @@
   "titulo": "The Diagnosis",
   "nivel": "avanzado",
   "tema": "traducir, pedir que repitan, preguntar al doctor, dar malas noticias",
-  "gancho": "Vas de traductor a la cita de tu mama. El doctor habla rapido y lo que dice es grave. Ella te esta viendo la cara mientras el habla.",
+  "gancho": "Vas de traductor a la cita de tu mamá. El doctor habla rápido y lo que dice es grave. Ella te está viendo la cara mientras él habla.",
   "personaje": {
     "nombre": "Dr. Keller",
     "voz": "voz_masculina_06"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Appointment",
-      "situacion": "Consultorio pequeno. Tu mama esta sentada a tu derecha con el boli y la libreta que trae a todas las citas. El doctor abre la computadora y empieza sin pausas.",
+      "situacion": "Consultorio pequeño. Tu mamá está sentada a tu derecha con el boli y la libreta que trae a todas las citas. El doctor abre la computadora y empieza sin pausas.",
       "quien": "Dr. Keller",
       "voz": "voz_masculina_06",
       "nodos": [
@@ -250,8 +250,8 @@
     {
       "id": "a2a",
       "titulo": "The Parking Lot",
-      "situacion": "Estan sentados en el carro, sin arrancar. Tu mama trae la libreta cerrada en las rodillas y no la ha abierto.",
-      "quien": "Mama",
+      "situacion": "Están sentados en el carro, sin arrancar. Tu mamá trae la libreta cerrada en las rodillas y no la ha abierto.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -488,8 +488,8 @@
     {
       "id": "a2b",
       "titulo": "What You Didn't Say",
-      "situacion": "Le dijiste que era rutina y que no habia de que preocuparse. Ocho dias despues llama el consultorio y la recepcionista le habla en espanol.",
-      "quien": "Mama",
+      "situacion": "Le dijiste que era rutina y que no había de qué preocuparse. Ocho días después llama el consultorio y la recepcionista le habla en español.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Second Appointment",
-      "situacion": "Diez dias despues. Tu mama, tu hermana y tu. Esta vez llevas preguntas escritas y pides que paren cuando no entiendes.",
+      "situacion": "Diez días después. Tu mamá, tu hermana y tú. Esta vez llevas preguntas escritas y pides que paren cuando no entiendes.",
       "quien": "Dr. Keller",
       "voz": "voz_masculina_06",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "My Sister Finds Out",
-      "situacion": "Tu hermana Carla se enteró de que suavizaste la primera cita. Te espera afuera del consultorio despues de la segunda.",
+      "situacion": "Tu hermana Carla se enteró de que suavizaste la primera cita. Te espera afuera del consultorio después de la segunda.",
       "quien": "Carla",
       "voz": "voz_femenina_07",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc08_fin_bueno.mp3",
       "texto": "She finished treatment in November and the scan in February was clean. She still brings the notebook. Now there are three sets of handwriting in it.",
-      "aprendizaje": "Traducir es pedir que repitan, escribir la palabra y no regalar esperanza que nadie pidio. En ingles practicaste pedir aclaraciones y hacer la pregunta dificil."
+      "aprendizaje": "Traducir es pedir que repitan, escribir la palabra y no regalar esperanza que nadie pidió. En inglés practicaste pedir aclaraciones y hacer la pregunta difícil."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc08_fin_triste.mp3",
       "texto": "She got through it, and she never asked me to translate again. Carla does it now. I sit on the other side and take notes, and that's the job I have.",
-      "aprendizaje": "Suavizar una noticia le quita a alguien la informacion de su propia vida. Se recupera despacio."
+      "aprendizaje": "Suavizar una noticia le quita a alguien la información de su propia vida. Se recupera despacio."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc08_fin_malo.mp3",
       "texto": "She asked the receptionist to call her directly from then on. She said it kindly, which was worse. There are appointments I find out about afterward.",
-      "aprendizaje": "Decidir por alguien 'por su bien' le quita el control. En ingles practicaste minimizar y defenderse, y lo que cuestan."
+      "aprendizaje": "Decidir por alguien 'por su bien' le quita el control. En inglés practicaste minimizar y defenderse, y lo que cuestan."
     }
   ]
 }

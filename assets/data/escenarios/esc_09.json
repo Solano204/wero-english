@@ -2,8 +2,8 @@
   "id": "esc_09",
   "titulo": "Hold This For Me",
   "nivel": "intermedio",
-  "tema": "decir no a un amigo, hacer preguntas incomodas, poner condiciones",
-  "gancho": "Tu amigo de toda la vida llega a tu casa con una bolsa y te pide que se la guardes. No te quiere decir de donde salio.",
+  "tema": "decir no a un amigo, hacer preguntas incómodas, poner condiciones",
+  "gancho": "Tu amigo de toda la vida llega a tu casa con una bolsa y te pide que se la guardes. No te quiere decir de dónde salió.",
   "personaje": {
     "nombre": "Beto",
     "voz": "voz_masculina_07"
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Real Version",
-      "situacion": "Dijiste no a la bolsa y si a la noche. Son las once, estan en la cocina, y Beto por fin empieza por el principio.",
+      "situacion": "Dijiste no a la bolsa y sí a la noche. Son las once, están en la cocina, y Beto por fin empieza por el principio.",
       "quien": "Beto",
       "voz": "voz_masculina_07",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "It's in My Closet",
-      "situacion": "Aceptaste la bolsa. Lleva nueve dias en tu closet. Tu esposa encontro la mochila buscando una maleta.",
+      "situacion": "Aceptaste la bolsa. Lleva nueve días en tu clóset. Tu esposa encontró la mochila buscando una maleta.",
       "quien": "Esposa",
       "voz": "voz_femenina_11",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "Marisol at the Door",
-      "situacion": "Tres semanas despues. La esposa de Beto llega sola a tu casa. Ya sabe de la camioneta. Quiere saber que sabias tu.",
+      "situacion": "Tres semanas después. La esposa de Beto llega sola a tu casa. Ya sabe de la camioneta. Quiere saber qué sabías tú.",
       "quien": "Marisol",
       "voz": "voz_femenina_12",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "He Comes Back for It",
-      "situacion": "Un mes despues. Beto toca a tu puerta a las seis de la manana. Esta serio y trae un sobre en la mano, no una mochila.",
+      "situacion": "Un mes después. Beto toca a tu puerta a las seis de la mañana. Está serio y trae un sobre en la mano, no una mochila.",
       "quien": "Beto",
       "voz": "voz_masculina_07",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc09_fin_bueno.mp3",
       "texto": "He told her himself, on a Tuesday, with the papers on the table. It got very bad for about a year. They're still married. He calls me before he does anything stupid now, which is a strange kind of promotion.",
-      "aprendizaje": "Decir no a un amigo sin dejarlo solo. En ingles practicaste poner condiciones ('no to the bag, yes to everything else') y hacer la pregunta que nadie quiere hacer."
+      "aprendizaje": "Decir no a un amigo sin dejarlo solo. En inglés practicaste poner condiciones ('no to the bag, yes to everything else') y hacer la pregunta que nadie quiere hacer."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc09_fin_triste.mp3",
       "texto": "I gave the bag back and I kept my mouth shut about all of it. They separated in the spring. He still comes around. We talk about the game.",
-      "aprendizaje": "Devolver el problema no es lo mismo que ayudar. Quedarse callado es comodo y deja todo igual."
+      "aprendizaje": "Devolver el problema no es lo mismo que ayudar. Quedarse callado es cómodo y deja todo igual."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc09_fin_malo.mp3",
       "texto": "I kept it, my wife found it, and I handed it back saying it was her fault I had to. Beto's brother held it after me. Marisol doesn't look at either of us at birthdays anymore.",
-      "aprendizaje": "Decir si por no quedar mal te mete en el problema de otro. En ingles practicaste encubrir, minimizar y echar la culpa."
+      "aprendizaje": "Decir sí por no quedar mal te mete en el problema de otro. En inglés practicaste encubrir, minimizar y echar la culpa."
     }
   ]
 }

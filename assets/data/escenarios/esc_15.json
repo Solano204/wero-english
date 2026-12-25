@@ -2,18 +2,18 @@
   "id": "esc_15",
   "titulo": "The Funeral",
   "nivel": "avanzado",
-  "tema": "dar el pesame, reconciliar o no, hablar con quien te traiciono",
-  "gancho": "Murio tu mejor amigo de la infancia. En el velorio esta el otro amigo, el que no ves desde hace diez anos por lo que te hizo.",
+  "tema": "dar el pésame, reconciliar o no, hablar con quien te traiciónó",
+  "gancho": "Murió tu mejor amigo de la infancia. En el velorio está el otro amigo, el que no ves desde hace diez años por lo que te hizo.",
   "personaje": {
-    "nombre": "Dona Chelo",
+    "nombre": "Doña Chelo",
     "voz": "voz_femenina_21"
   },
   "actos": [
     {
       "id": "a1",
       "titulo": "Giving Condolences",
-      "situacion": "Funeraria, siete de la noche. Dona Chelo, la mama de tu amigo Tavo, esta en la primera fila. Te ve llegar y se levanta.",
-      "quien": "Dona Chelo",
+      "situacion": "Funeraria, siete de la noche. Doña Chelo, la mamá de tu amigo Tavo, está en la primera fila. Te ve llegar y se levanta.",
+      "quien": "Doña Chelo",
       "voz": "voz_femenina_21",
       "nodos": [
         {
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Parking Lot",
-      "situacion": "Diez y media de la noche. Sales y Nacho esta junto a tu carro. Diez anos sin hablar. El habla primero.",
+      "situacion": "Diez y media de la noche. Sales y Nacho está junto a tu carro. Diez años sin hablar. Él habla primero.",
       "quien": "Nacho",
       "voz": "voz_masculina_12",
       "nodos": [
@@ -726,8 +726,8 @@
     {
       "id": "a3a",
       "titulo": "The Church",
-      "situacion": "Manana siguiente. Acabas de hablar cinco minutos frente a la iglesia. Afuera, en los escalones, Dona Chelo te espera.",
-      "quien": "Dona Chelo",
+      "situacion": "Mañana siguiente. Acabas de hablar cinco minutos frente a la iglesia. Afuera, en los escalones, Doña Chelo te espera.",
+      "quien": "Doña Chelo",
       "voz": "voz_femenina_21",
       "nodos": [
         {
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "A Year Later",
-      "situacion": "Un ano despues, el aniversario. En el panteon. Nacho ya esta ahi cuando llegas, y no has hablado con el en todo el ano.",
+      "situacion": "Un año después, el aniversario. En el panteón. Nacho ya está ahí cuando llegas, y no has hablado con él en todo el año.",
       "quien": "Nacho",
       "voz": "voz_masculina_12",
       "nodos": [
@@ -1198,7 +1198,7 @@
       "min": 25,
       "audio": "esc15_fin_bueno.mp3",
       "texto": "Nacho comes to Dona Chelo's with me now, about once a month. He finished paying in 2029 and I cashed every check. We don't talk about 2016. We talk about Tavo, which turns out to be the same conversation from a better angle.",
-      "aprendizaje": "El pesame real es un detalle concreto, no una frase hecha. En ingles practicaste consolar, escuchar una disculpa sin perdonar de inmediato, y poner un plazo honesto ('ask me in six months')."
+      "aprendizaje": "El pésame real es un detalle concreto, no una frase hecha. En inglés practicaste consolar, escuchar una disculpa sin perdonar de inmediato, y poner un plazo honesto ('ask me in six months')."
     },
     {
       "cual": "triste",
@@ -1212,7 +1212,7 @@
       "min": -40,
       "audio": "esc15_fin_malo.mp3",
       "texto": "I never talked to him. Dona Chelo died in the spring and the church was half full and we stood on opposite sides of it, two men in our fifties, and the only person who ever asked us to fix it was in a box in both rooms.",
-      "aprendizaje": "Esperar el momento correcto para hablar con alguien es como se acaba el tiempo. En ingles practicaste esquivar, cerrar y lo que cuesta exactamente."
+      "aprendizaje": "Esperar el momento correcto para hablar con alguien es como se acaba el tiempo. En inglés practicaste esquivar, cerrar y lo que cuesta exactamente."
     }
   ]
 }

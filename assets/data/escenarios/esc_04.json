@@ -3,17 +3,17 @@
   "titulo": "The Other Family",
   "nivel": "intermedio",
   "tema": "presentarse, preguntar por la familia, aceptar, rechazar",
-  "gancho": "Tu papa esta en el hospital. En la cafeteria se te acerca un hombre de tu edad y te dice que es tu hermano.",
+  "gancho": "Tu papá está en el hospital. En la cafetería se te acerca un hombre de tu edad y te dice que es tu hermano.",
   "personaje": {
-    "nombre": "Ivan",
+    "nombre": "Iván",
     "voz": "voz_masculina_02"
   },
   "actos": [
     {
       "id": "a1",
       "titulo": "The Hospital Cafeteria",
-      "situacion": "Llevas dos dias en el hospital. Bajas por un cafe. Un hombre como de tu edad se para frente a tu mesa con una carpeta en la mano y dice tu nombre completo.",
-      "quien": "Ivan",
+      "situacion": "Llevas dos días en el hospital. Bajas por un café. Un hombre como de tu edad se para frente a tu mesa con una carpeta en la mano y dice tu nombre completo.",
+      "quien": "Iván",
       "voz": "voz_masculina_02",
       "nodos": [
         {
@@ -250,8 +250,8 @@
     {
       "id": "a2a",
       "titulo": "Thirty-One Years",
-      "situacion": "Se quedan en la cafeteria hasta que apagan las luces. Es la primera vez que alguien te cuenta la otra mitad de la vida de tu papa.",
-      "quien": "Ivan",
+      "situacion": "Se quedan en la cafetería hasta que apagan las luces. Es la primera vez que alguien te cuenta la otra mitad de la vida de tu papá.",
+      "quien": "Iván",
       "voz": "voz_masculina_02",
       "nodos": [
         {
@@ -488,8 +488,8 @@
     {
       "id": "a2b",
       "titulo": "Visiting Hours",
-      "situacion": "Le dijiste a la enfermera que solo familia directa entra. Ivan esta en el pasillo cuando sales del cuarto y ya sabe lo que hiciste.",
-      "quien": "Ivan",
+      "situacion": "Le dijiste a la enfermera que solo familia directa entra. Iván está en el pasillo cuando sales del cuarto y ya sabe lo que hiciste.",
+      "quien": "Iván",
       "voz": "voz_masculina_02",
       "nodos": [
         {
@@ -726,8 +726,8 @@
     {
       "id": "a3a",
       "titulo": "Telling My Mother",
-      "situacion": "Tu mama esta en la sala de espera con un cafe frio. Decidiste decirselo tu antes de que lo oiga en un pasillo.",
-      "quien": "Mama",
+      "situacion": "Tu mamá está en la sala de espera con un café frío. Decidiste decírselo tú antes de que lo oiga en un pasillo.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -960,8 +960,8 @@
     {
       "id": "a3b",
       "titulo": "Two Families in One Hallway",
-      "situacion": "Tu mama bajo por un cafe y vio a Ivan en la cafeteria. Nadie le dijo nada. Lo supo sola, en el pasillo, frente a los dos.",
-      "quien": "Mama",
+      "situacion": "Tu mamá bajó por un café y vio a Iván en la cafetería. Nadie le dijo nada. Lo supo sola, en el pasillo, frente a los dos.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -1198,7 +1198,7 @@
       "min": 25,
       "audio": "esc04_fin_bueno.mp3",
       "texto": "He woke up for eleven minutes on Thursday and we were both in the room. He looked at Ivan for a long time. We still don't know if he recognized him. Ivan comes up twice a year now, and my mother sets a place for him.",
-      "aprendizaje": "Preguntar en vez de defender abre puertas que no se vuelven a abrir. En ingles practicaste presentarte, preguntar por una familia y aceptar algo dificil."
+      "aprendizaje": "Preguntar en vez de defender abre puertas que no se vuelven a abrir. En inglés practicaste presentarte, preguntar por una familia y aceptar algo difícil."
     },
     {
       "cual": "triste",
@@ -1212,7 +1212,7 @@
       "min": -40,
       "audio": "esc04_fin_malo.mp3",
       "texto": "I kept him in the hallway and my father died at four in the morning. Ivan blocked my number in June. My mother found out from an aunt at the funeral, and she hasn't really spoken to me since.",
-      "aprendizaje": "Proteger a todos escondiendo todo termina costando mas. En ingles practicaste rechazar, poner reglas y lo que suena a cerrar una puerta."
+      "aprendizaje": "Proteger a todos escondiendo todo termina costando más. En inglés practicaste rechazar, poner reglas y lo que suena a cerrar una puerta."
     }
   ]
 }

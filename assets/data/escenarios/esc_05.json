@@ -2,18 +2,18 @@
   "id": "esc_05",
   "titulo": "The 3 AM Call",
   "nivel": "intermedio-alto",
-  "tema": "dar una mala noticia, dar el pesame, consolar, pedir ayuda",
-  "gancho": "Tu tia te llama a las tres de la manana. Murio el hermano de tu mama. Y le toca a alguien decirselo a tu mama. Ese alguien eres tu.",
+  "tema": "dar una mala noticia, dar el pésame, consolar, pedir ayuda",
+  "gancho": "Tu tía te llama a las tres de la mañana. Murió el hermano de tu mamá. Y le toca a alguien decírselo a tu mamá. Ese alguien eres tú.",
   "personaje": {
-    "nombre": "Tia Rosa",
+    "nombre": "Tía Rosa",
     "voz": "voz_femenina_05"
   },
   "actos": [
     {
       "id": "a1",
       "titulo": "Rosa Calls",
-      "situacion": "Tres de la manana. Es tu tia Rosa, la hermana menor de tu mama. Esta en casa de tu tio Beto con los paramedicos. Beto murio de un infarto y lo encontraron hoy.",
-      "quien": "Tia Rosa",
+      "situacion": "Tres de la mañana. Es tu tía Rosa, la hermana menor de tu mamá. Está en casa de tu tío Beto con los paramédicos. Beto murió de un infarto y lo encontraron hoy.",
+      "quien": "Tía Rosa",
       "voz": "voz_femenina_05",
       "nodos": [
         {
@@ -250,8 +250,8 @@
     {
       "id": "a2a",
       "titulo": "Her Kitchen, Six A.M.",
-      "situacion": "Manejaste dos horas. Tu mama abre la puerta en bata. Ya sabe que algo pasa porque estas ahi a las seis de la manana.",
-      "quien": "Mama",
+      "situacion": "Manejaste dos horas. Tu mamá abre la puerta en bata. Ya sabe que algo pasa porque estás ahí a las seis de la mañana.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -488,8 +488,8 @@
     {
       "id": "a2b",
       "titulo": "She Already Heard",
-      "situacion": "En el camino tu prima subio algo a Facebook. Tu mama lo vio en el telefono a las cinco y media. Cuando llegas, ya lo sabe.",
-      "quien": "Mama",
+      "situacion": "En el camino tu prima subió algo a Facebook. Tu mamá lo vio en el teléfono a las cinco y media. Cuando llegas, ya lo sabe.",
+      "quien": "Mamá",
       "voz": "voz_femenina_04",
       "nodos": [
         {
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "My Sister's Version",
-      "situacion": "Tu hermana Carla te encuentra en el estacionamiento de la funeraria. No le avisaste nada en todo el dia de la noticia.",
+      "situacion": "Tu hermana Carla te encuentra en el estacionamiento de la funeraria. No le avisaste nada en todo el día de la noticia.",
       "quien": "Carla",
       "voz": "voz_femenina_07",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc05_fin_bueno.mp3",
       "texto": "I spoke at the service and I said he was funny, and the room laughed once, and Mariela grabbed my hand. My mother slept at my sister's that week. We take turns now. We didn't used to take turns.",
-      "aprendizaje": "Dar una mala noticia tiene forma: sentarse, decir el nombre, no adornar el como. En ingles practicaste el pesame y el consuelo real, no las frases hechas."
+      "aprendizaje": "Dar una mala noticia tiene forma: sentarse, decir el nombre, no adornar el cómo. En inglés practicaste el pésame y el consuelo real, no las frases hechas."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc05_fin_triste.mp3",
       "texto": "Everybody got through it. Nobody said the wrong thing out loud. We don't talk about the two days, and we don't talk about the morning she found out from a phone.",
-      "aprendizaje": "Lo que no se dice no desaparece, se guarda. Evitar la conversacion deja la familia intacta y distante."
+      "aprendizaje": "Lo que no se dice no desaparece, se guarda. Evitar la conversación deja la familia intacta y distante."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc05_fin_malo.mp3",
       "texto": "My sister didn't speak at the service and she didn't speak to me for eight months. My mother still brings it up, gently, in the way that means she hasn't let it go.",
-      "aprendizaje": "Hacerse cargo solo no es lo mismo que cuidar a la familia. En ingles practicaste minimizar y defenderse, y lo que cuestan."
+      "aprendizaje": "Hacerse cargo solo no es lo mismo que cuidar a la familia. En inglés practicaste minimizar y defenderse, y lo que cuestan."
     }
   ]
 }

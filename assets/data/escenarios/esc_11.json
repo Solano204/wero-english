@@ -3,7 +3,7 @@
   "titulo": "The Will",
   "nivel": "intermedio",
   "tema": "negociar en familia, repartir, acusar, ceder sin perder",
-  "gancho": "Murio tu abuela y dejo la casa a los tres nietos. Tus hermanos ya se pusieron de acuerdo entre ellos antes de hablar contigo.",
+  "gancho": "Murió tu abuela y dejó la casa a los tres nietos. Tus hermanos ya se pusieron de acuerdo entre ellos antes de hablar contigo.",
   "personaje": {
     "nombre": "Mariana",
     "voz": "voz_femenina_14"
@@ -250,8 +250,8 @@
     {
       "id": "a2a",
       "titulo": "Sunday at Mom's",
-      "situacion": "Los tres en la mesa de tu mama. Llevas el avaluo, una propuesta de pagos y el estado de la cuenta de los gastos de la abuela.",
-      "quien": "Tono",
+      "situacion": "Los tres en la mesa de tu mamá. Llevas el avalúo, una propuesta de pagos y el estado de la cuenta de los gastos de la abuela.",
+      "quien": "Toño",
       "voz": "voz_masculina_09",
       "nodos": [
         {
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Empty House",
-      "situacion": "Sabado. Los tres solos en la casa, con cajas, decidiendo que se queda y que se va. Mariana abre el closet de la abuela.",
+      "situacion": "Sábado. Los tres solos en la casa, con cajas, decidiendo qué se queda y qué se va. Mariana abre el clóset de la abuela.",
       "quien": "Mariana",
       "voz": "voz_femenina_14",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "The Lawyer's Office",
-      "situacion": "Cuatro meses despues. Sala de juntas, cada uno con su abogado. Tu hermana no te ha visto a la cara desde que llegaste.",
+      "situacion": "Cuatro meses después. Sala de juntas, cada uno con su abogado. Tu hermana no te ha visto a la cara desde que llegaste.",
       "quien": "Mariana",
       "voz": "voz_femenina_14",
       "nodos": [
@@ -1198,7 +1198,7 @@
       "min": 25,
       "audio": "esc11_fin_bueno.mp3",
       "texto": "I kept the house, Mom's name is on the deed, and Tono got paid in August. He still takes the dining table story too far at parties. Christmas is at the house. Her kitchen hasn't changed.",
-      "aprendizaje": "Negociar en familia es cambiar el favor por un acuerdo: un numero, una fecha y un papel. En ingles practicaste proponer, ceder sin perder y poner una condicion."
+      "aprendizaje": "Negociar en familia es cambiar el favor por un acuerdo: un número, una fecha y un papel. En inglés practicaste proponer, ceder sin perder y poner una condición."
     },
     {
       "cual": "triste",
@@ -1212,7 +1212,7 @@
       "min": -40,
       "audio": "esc11_fin_malo.mp3",
       "texto": "Two lawyers, four months, forty thousand less, and a third-floor apartment with no elevator. Tono doesn't speak to either of us. I was right about the value of the house the whole time.",
-      "aprendizaje": "Tener razon en los numeros y perder a la familia es perder. En ingles practicaste acusar y defender posiciones, y lo que cuestan."
+      "aprendizaje": "Tener razón en los números y perder a la familia es perder. En inglés practicaste acusar y defender posiciones, y lo que cuestan."
     }
   ]
 }

@@ -3,7 +3,7 @@
   "titulo": "My Son Did What?",
   "nivel": "intermedio-alto",
   "tema": "hablar con autoridad escolar, defender sin excusar, confrontar a tu hijo",
-  "gancho": "Te llaman de la escuela a media manana. Tu hijo de catorce hizo algo y la directora no lo quiere decir por telefono.",
+  "gancho": "Te llaman de la escuela a media mañana. Tu hijo de catorce hizo algo y la directora no lo quiere decir por teléfono.",
   "personaje": {
     "nombre": "Ms. Pratt",
     "voz": "voz_femenina_15"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Principal's Office",
-      "situacion": "Dejaste el trabajo y llegaste en treinta minutos. La directora cierra la puerta. Tu hijo esta afuera, en una silla, viendo el piso.",
+      "situacion": "Dejaste el trabajo y llegaste en treinta minutos. La directora cierra la puerta. Tu hijo está afuera, en una silla, viendo el piso.",
       "quien": "Ms. Pratt",
       "voz": "voz_femenina_15",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Car Ride",
-      "situacion": "Salieron de la escuela. Vas manejando. El esta en el asiento de atras, con el telefono apagado en la mano.",
+      "situacion": "Salieron de la escuela. Vas manejando. Él está en el asiento de atrás, con el teléfono apagado en la mano.",
       "quien": "Diego",
       "voz": "voz_masculina_10",
       "nodos": [
@@ -488,8 +488,8 @@
     {
       "id": "a2b",
       "titulo": "The Other Mother",
-      "situacion": "Defendiste a Diego en la oficina. Esa noche la mama del otro nino consigue tu numero y te llama.",
-      "quien": "Senora Ortiz",
+      "situacion": "Defendiste a Diego en la oficina. Esa noche la mamá del otro niño consigue tu número y te llama.",
+      "quien": "Señora Ortiz",
       "voz": "voz_femenina_16",
       "nodos": [
         {
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Meeting",
-      "situacion": "Viernes, salon vacio de la escuela. Los dos ninos, las dos familias y la directora. Diego trae una hoja escrita a mano.",
+      "situacion": "Viernes, salón vacío de la escuela. Los dos niños, las dos familias y la directora. Diego trae una hoja escrita a mano.",
       "quien": "Ms. Pratt",
       "voz": "voz_femenina_15",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "The Hearing",
-      "situacion": "Jueves. Comite de disciplina. Diego esta sentado a tu lado. La directora lee el expediente en voz alta y la semana entera esta ahi.",
+      "situacion": "Jueves. Comité de disciplina. Diego está sentado a tu lado. La directora lee el expediente en voz alta y la semana entera está ahí.",
       "quien": "Ms. Pratt",
       "voz": "voz_femenina_15",
       "nodos": [
@@ -1198,7 +1198,7 @@
       "min": 25,
       "audio": "esc12_fin_bueno.mp3",
       "texto": "Two week suspension. He said it out loud to his class in January, and he got through four sentences before he stopped being able to talk. The Ortiz boy still goes to that school. They're not friends. They say hi, and that's more than I expected.",
-      "aprendizaje": "Defender a tu hijo sin excusarlo, y hablar con una autoridad en ingles sin pelear ni ceder. Practicaste admitir hechos con fechas exactas, que es lo que de verdad pesa en una oficina."
+      "aprendizaje": "Defender a tu hijo sin excusarlo, y hablar con una autoridad en inglés sin pelear ni ceder. Practicaste admitir hechos con fechas exactas, que es lo que de verdad pesa en una oficina."
     },
     {
       "cual": "triste",
@@ -1212,7 +1212,7 @@
       "min": -40,
       "audio": "esc12_fin_malo.mp3",
       "texto": "Expelled. The file says the family was contacted late, declined responsibility, and appealed. He's at a school across the city and he tells people the kid was being dramatic. I taught him that sentence without ever saying it.",
-      "aprendizaje": "Proteger a un hijo del castigo le ensena a defenderse, no a reparar. En ingles practicaste excusar, minimizar y lo que cuestan frente a una autoridad."
+      "aprendizaje": "Proteger a un hijo del castigo le enseña a defenderse, no a reparar. En inglés practicaste excusar, minimizar y lo que cuestan frente a una autoridad."
     }
   ]
 }

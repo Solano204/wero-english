@@ -2,8 +2,8 @@
   "id": "esc_02",
   "titulo": "My Brother's Wife",
   "nivel": "intermedio-alto",
-  "tema": "poner un limite, esquivar, confesar, lealtad",
-  "gancho": "Tu cunada te lleva a la cocina en la cena del domingo y te dice que va a dejar a tu hermano. Y que parte de la razon eres tu.",
+  "tema": "poner un límite, esquivar, confesar, lealtad",
+  "gancho": "Tu cuñada te lleva a la cocina en la cena del domingo y te dice que va a dejar a tu hermano. Y que parte de la razón eres tú.",
   "personaje": {
     "nombre": "Dani",
     "voz": "voz_femenina_02"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "The Kitchen at Mom's House",
-      "situacion": "Es la cena del domingo en casa de tu mama. Tu hermano Marco esta afuera en el asador. Dani entra a la cocina detras de ti y cierra la puerta.",
+      "situacion": "Es la cena del domingo en casa de tu mamá. Tu hermano Marco está afuera en el asador. Dani entra a la cocina detrás de ti y cierra la puerta.",
       "quien": "Dani",
       "voz": "voz_femenina_02",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "I Have to Tell You Something",
-      "situacion": "Dos dias despues. Le pides a Marco que salgan a caminar. Vas a decirle lo que Dani te dijo, y lo que tu contestaste.",
+      "situacion": "Dos días después. Le pides a Marco que salgan a caminar. Vas a decirle lo que Dani te dijo, y lo que tú contestaste.",
       "quien": "Marco",
       "voz": "voz_masculina_01",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "He Already Knows",
-      "situacion": "Marco llega a tu casa sin avisar, a las siete de la manana. Trae el celular en la mano. Dani ya le conto, a su manera.",
+      "situacion": "Marco llega a tu casa sin avisar, a las siete de la mañana. Trae el celular en la mano. Dani ya le contó, a su manera.",
       "quien": "Marco",
       "voz": "voz_masculina_01",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc02_fin_bueno.mp3",
       "texto": "He didn't hug me. He just said 'thanks for telling me yourself' and got in his truck. He called four days later to ask about a drill. That's how I knew we were gonna be okay.",
-      "aprendizaje": "Decir la verdad temprano no te evita el golpe, pero te deja a tu hermano. En ingles practicaste poner un limite y confesar sin justificarte."
+      "aprendizaje": "Decir la verdad temprano no te evita el golpe, pero te deja a tu hermano. En inglés practicaste poner un límite y confesar sin justificarte."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc02_fin_triste.mp3",
       "texto": "Nothing ever happened. She moved out in March, I still go to Sunday dinner, and he still passes me the salt. We just don't talk about anything real anymore.",
-      "aprendizaje": "No hacer nada tambien cuesta. Esquivar una conversacion la deja abierta para siempre."
+      "aprendizaje": "No hacer nada también cuesta. Esquivar una conversación la deja abierta para siempre."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc02_fin_malo.mp3",
       "texto": "He found out from her, not from me. That's the only part he couldn't forgive. My nephew turned six last month. I saw the pictures on my mother's phone.",
-      "aprendizaje": "Lo que rompe la relacion no siempre es el hecho: es enterarse por alguien mas. En ingles practicaste negar, minimizar y lo que eso cuesta."
+      "aprendizaje": "Lo que rompe la relación no siempre es el hecho: es enterarse por alguien más. En inglés practicaste negar, minimizar y lo que eso cuesta."
     }
   ]
 }

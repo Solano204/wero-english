@@ -3,17 +3,17 @@
   "titulo": "The Wedding Toast",
   "nivel": "intermedio-alto",
   "tema": "guardar o soltar un secreto, confrontar, advertir a alguien",
-  "gancho": "La boda de tu hermana es manana. Esta noche el padrino te cuenta algo del novio que no querias saber.",
+  "gancho": "La boda de tu hermana es mañana. Esta noche el padrino te cuenta algo del novio que no querías saber.",
   "personaje": {
-    "nombre": "Tono",
+    "nombre": "Toño",
     "voz": "voz_masculina_04"
   },
   "actos": [
     {
       "id": "a1",
       "titulo": "The Night Before",
-      "situacion": "Once de la noche, estacionamiento del hotel. Tono, el padrino, lleva media hora dando vueltas antes de hablarte.",
-      "quien": "Tono",
+      "situacion": "Once de la noche, estacionamiento del hotel. Toño, el padrino, lleva media hora dando vueltas antes de hablarte.",
+      "quien": "Toño",
       "voz": "voz_masculina_04",
       "nodos": [
         {
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "Room 412",
-      "situacion": "Subes al cuarto del novio. Rafa abre en camiseta, con el traje colgado detras de el.",
+      "situacion": "Subes al cuarto del novio. Rafa abre en camiseta, con el traje colgado detrás de él.",
       "quien": "Rafa",
       "voz": "voz_masculina_05",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "Her Hotel Room",
-      "situacion": "Decides ir directo con tu hermana. Esta en bata, con el vestido en la puerta del closet y tres primas dormidas en el cuarto de al lado.",
+      "situacion": "Decides ir directo con tu hermana. Está en bata, con el vestido en la puerta del clóset y tres primas dormidas en el cuarto de al lado.",
       "quien": "Lupita",
       "voz": "voz_femenina_10",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Toast",
-      "situacion": "La boda se hizo, dos semanas despues, con cuarenta personas en casa de tus papas. Tu hermana te pide hablar antes de que brindes.",
+      "situacion": "La boda se hizo, dos semanas después, con cuarenta personas en casa de tus papás. Tu hermana te pide hablar antes de que brindes.",
       "quien": "Lupita",
       "voz": "voz_femenina_10",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "Six Months Later",
-      "situacion": "Cafe de un centro comercial, un martes. Tu hermana te llamo ella. Trae lentes oscuros adentro.",
+      "situacion": "Café de un centro comercial, un martes. Tu hermana te llamó ella. Trae lentes oscuros adentro.",
       "quien": "Lupita",
       "voz": "voz_femenina_10",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc07_fin_bueno.mp3",
       "texto": "She got the full story before she said yes, and whatever happened after, she was never the last person in the room to know. She still calls me first. That turned out to be the whole prize.",
-      "aprendizaje": "Advertir a alguien sin decidir por el. En ingles practicaste confrontar, poner un plazo ('by seven, or I tell her') y sostener un limite sin pelear."
+      "aprendizaje": "Advertir a alguien sin decidir por él. En inglés practicaste confrontar, poner un plazo ('by seven, or I tell her') y sostener un límite sin pelear."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc07_fin_triste.mp3",
       "texto": "The wedding happened on schedule and nobody said anything out loud. She found out her own way, a year later. We're fine. We're just careful with each other now.",
-      "aprendizaje": "Guardar un secreto por no arruinar un dia te cuesta la confianza despues."
+      "aprendizaje": "Guardar un secreto por no arruinar un día te cuesta la confianza después."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc07_fin_malo.mp3",
       "texto": "I stayed out of it, and then I couldn't stop saying 'I told you' once it fell apart. She moved in with a friend instead of with me. That part was mine, not his.",
-      "aprendizaje": "Tener razon y restregarlo son dos cosas. En ingles practicaste el tono que cierra puertas."
+      "aprendizaje": "Tener razón y restregarlo son dos cosas. En inglés practicaste el tono que cierra puertas."
     }
   ]
 }

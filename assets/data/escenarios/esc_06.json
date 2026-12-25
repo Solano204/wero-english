@@ -3,7 +3,7 @@
   "titulo": "She's Not Mine",
   "nivel": "avanzado",
   "tema": "pedir la verdad completa, negociar, decidir quedarse o irse",
-  "gancho": "Tu hija tiene tres anos. Tu pareja espera a que se duerma y te dice que no es tuya.",
+  "gancho": "Tu hija tiene tres años. Tu pareja espera a que se duerma y te dice que no es tuya.",
   "personaje": {
     "nombre": "Paola",
     "voz": "voz_femenina_08"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "After She Fell Asleep",
-      "situacion": "Acabas de acostar a la nina. Paola esta sentada en el borde de la cama con las manos juntas, esperandote.",
+      "situacion": "Acabas de acostar a la niña. Paola está sentada en el borde de la cama con las manos juntas, esperándote.",
       "quien": "Paola",
       "voz": "voz_femenina_08",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "Every Question I Have",
-      "situacion": "Son las dos de la manana. Estan en la cocina con la luz de la estufa prendida. Ella contesta todo lo que preguntes.",
+      "situacion": "Son las dos de la mañana. Están en la cocina con la luz de la estufa prendida. Ella contesta todo lo que preguntes.",
       "quien": "Paola",
       "voz": "voz_femenina_08",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "The Spare Room",
-      "situacion": "Llevas cuatro dias durmiendo en el cuarto de atras. Casi no se hablan. Ella entra con una taza y la deja en el buro.",
+      "situacion": "Llevas cuatro días durmiendo en el cuarto de atrás. Casi no se hablan. Ella entra con una taza y la deja en el buró.",
       "quien": "Paola",
       "voz": "voz_femenina_08",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "What She Calls Me",
-      "situacion": "Seis semanas despues. Primera sesion de terapia de pareja. La terapeuta les pide hablar de la nina delante de ella.",
+      "situacion": "Seis semanas después. Primera sesión de terapia de pareja. La terapeuta les pide hablar de la niña delante de ella.",
       "quien": "Terapeuta",
       "voz": "voz_femenina_09",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "He Wants to Meet Her",
-      "situacion": "Un sabado, un numero desconocido. Es el. Hizo la cuenta, habla con calma y ya sabe el nombre de la nina.",
+      "situacion": "Un sábado, un número desconocido. Es él. Hizo la cuenta, habla con calma y ya sabe el nombre de la niña.",
       "quien": "Daniel",
       "voz": "voz_masculina_03",
       "nodos": [
@@ -1198,21 +1198,21 @@
       "min": 25,
       "audio": "esc06_fin_bueno.mp3",
       "texto": "She's seven now. We told her last spring, both of us, in the kitchen, with the sentences we wrote in that therapist's office. She asked two questions and then asked for pancakes. She still calls me Papa. Nothing about that was ever in doubt for her.",
-      "aprendizaje": "Pedir la verdad completa de una vez, y poner una condicion concreta en vez de una exigencia vaga. En ingles practicaste negociar sin ceder y preguntar sin castigar."
+      "aprendizaje": "Pedir la verdad completa de una vez, y poner una condición concreta en vez de una exigencia vaga. En inglés practicaste negociar sin ceder y preguntar sin castigar."
     },
     {
       "cual": "triste",
       "min": 6,
       "audio": "esc06_fin_triste.mp3",
       "texto": "We stayed together and we never fixed it. She's nine, she's fine, and the three of us live in a house where one subject doesn't exist. I'm still at the door at six.",
-      "aprendizaje": "Quedarse sin hablar es una decision tambien, y se nota desde afuera."
+      "aprendizaje": "Quedarse sin hablar es una decisión también, y se nota desde afuera."
     },
     {
       "cual": "malo",
       "min": -40,
       "audio": "esc06_fin_malo.mp3",
       "texto": "I moved out in April. I send money and I see her every other weekend, and last year she started calling me by my first name. Nobody decided that. It just happened in the gap.",
-      "aprendizaje": "Irse en silencio le cuesta mas a quien no eligio nada. En ingles practicaste cerrar una puerta y lo que significa."
+      "aprendizaje": "Irse en silencio le cuesta más a quien no eligió nada. En inglés practicaste cerrar una puerta y lo que significa."
     }
   ]
 }

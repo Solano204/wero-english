@@ -247,4 +247,26 @@ prueba('imagen por acto: 75 rutas distintas, un solo lugar arma el nombre', () =
   assert.match(leer('src/features/aventura/screens/AventuraScreen.tsx'), /<EscenaActo /);
 });
 
+prueba('los textos en español llevan sus acentos y sus eñes', () => {
+  // Only words that do not exist without the mark, so a right text can never fail here.
+  const sinMarca = new RegExp(`\\b(${[
+    'mama|manana|nino|nina|ninos|ninas|ano|anos|cunada|cunado|dona|senora|senor|pequeno|espanol|ensena|sueno|dia|dias|tia|tio|tios|telefono|rapido',
+    'despues|detras|atras|ahi|tambien|ademas|adios|jamas|quizas|razon|ingles|sabado|limite|limites|pesame|dificil|facil|util|cafe|cafeteria|bateria',
+    'murio|pidio|salio|volvio|subio|durmio|escribio|encontro|traiciono|eligio|leiste|estan|habia|podia|podias|podian|querias|sabias|tenias|frio|vacio|comodo',
+    'plastico|medico|paramedicos|panteon|sillon|cajon|salon|perdon|escalon|comite|avaluo|decirselo|numero|numeros|ultimo|ultima|unico|unica|\\w+cion|\\w+sion',
+  ].join('|')})\\b`, 'giu');
+  const CLAVES = new Set(['tema', 'gancho', 'situacion', 'aprendizaje', 'nombre', 'quien']);
+  const malas = [];
+  const recorrer = (v, archivo) => {
+    if (Array.isArray(v)) return v.forEach((x) => recorrer(x, archivo));
+    if (v === null || typeof v !== 'object') return;
+    for (const [k, x] of Object.entries(v)) {
+      if (CLAVES.has(k) && typeof x === 'string') malas.push(...(x.replace(/"[^"]*"/g, '').normalize('NFC').match(sinMarca) ?? []).map((p) => `${archivo} ${k}: ${p}`));
+      else recorrer(x, archivo);
+    }
+  };
+  escenarios.forEach(({ archivo, esc }) => recorrer(esc, archivo));
+  assert.deepEqual(malas, []);
+});
+
 console.log(`\ncheck:aventura ${total} pruebas ok\n`);

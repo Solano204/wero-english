@@ -2,8 +2,8 @@
   "id": "esc_13",
   "titulo": "The Ex at the Door",
   "nivel": "intermedio-alto",
-  "tema": "hacer preguntas directas, establecer limites, hablar con tu pareja",
-  "gancho": "Tu ex toca tu puerta un sabado en la manana. No viene sola. Viene con un nino de cinco anos que tiene tus ojos.",
+  "tema": "hacer preguntas directas, establecer límites, hablar con tu pareja",
+  "gancho": "Tu ex toca tu puerta un sábado en la mañana. No viene sola. Viene con un niño de cinco años que tiene tus ojos.",
   "personaje": {
     "nombre": "Vanessa",
     "voz": "voz_femenina_17"
@@ -12,7 +12,7 @@
     {
       "id": "a1",
       "titulo": "Saturday Morning",
-      "situacion": "Nueve de la manana. Abres en pijama. Vanessa, a la que no ves desde hace seis anos, esta en el porche con un nino que no suelta su mano.",
+      "situacion": "Nueve de la mañana. Abres en pijama. Vanessa, a la que no ves desde hace seis años, está en el porche con un niño que no suelta su mano.",
       "quien": "Vanessa",
       "voz": "voz_femenina_17",
       "nodos": [
@@ -250,7 +250,7 @@
     {
       "id": "a2a",
       "titulo": "The Coffee Place",
-      "situacion": "Lunes, despues de la prueba. Vanessa y tu solos. Sin el nino, sin su esposo. Las preguntas que no se podian hacer en el porche.",
+      "situacion": "Lunes, después de la prueba. Vanessa y tú solos. Sin el niño, sin su esposo. Las preguntas que no se podían hacer en el porche.",
       "quien": "Vanessa",
       "voz": "voz_femenina_17",
       "nodos": [
@@ -488,7 +488,7 @@
     {
       "id": "a2b",
       "titulo": "My Wife Comes Home",
-      "situacion": "Vanessa ya se fue. Tu esposa llega del mercado y hay dos vasos en la mesa y un juguete en el escalon.",
+      "situacion": "Vanessa ya se fue. Tu esposa llega del mercado y hay dos vasos en la mesa y un juguete en el escalón.",
       "quien": "Esposa",
       "voz": "voz_femenina_11",
       "nodos": [
@@ -726,7 +726,7 @@
     {
       "id": "a3a",
       "titulo": "The Park",
-      "situacion": "Sabado. El parque. Mateo lleva veinte minutos ensenandote piedras. Vanessa esta en la banca con tu esposa, a diez metros.",
+      "situacion": "Sábado. El parque. Mateo lleva veinte minutos enseñándote piedras. Vanessa está en la banca con tu esposa, a diez metros.",
       "quien": "Mateo",
       "voz": "voz_nino_01",
       "nodos": [
@@ -960,7 +960,7 @@
     {
       "id": "a3b",
       "titulo": "She Leaves Again",
-      "situacion": "Tres semanas sin respuesta. Vanessa contesta el telefono desde la carretera. Ya se llevo a Mateo de regreso.",
+      "situacion": "Tres semanas sin respuesta. Vanessa contesta el teléfono desde la carretera. Ya se llevó a Mateo de regreso.",
       "quien": "Vanessa",
       "voz": "voz_femenina_17",
       "nodos": [
@@ -1198,7 +1198,7 @@
       "min": 25,
       "audio": "esc13_fin_bueno.mp3",
       "texto": "I was at the play on the fourteenth. He calls me by my first name and Rodrigo Papa, and that's the arrangement, and it's fine. He stays with us one weekend a month. My wife taught him to make eggs.",
-      "aprendizaje": "Preguntar directo, no quitarle a un nino las palabras que ya tiene, y dar fechas en vez de intenciones. En ingles practicaste preguntar sin acusar y hablar con un nino sin mentirle."
+      "aprendizaje": "Preguntar directo, no quitarle a un niño las palabras que ya tiene, y dar fechas en vez de intenciones. En inglés practicaste preguntar sin acusar y hablar con un niño sin mentirle."
     },
     {
       "cual": "triste",
@@ -1212,7 +1212,7 @@
       "min": -40,
       "audio": "esc13_fin_malo.mp3",
       "texto": "She stopped calling. I have an address and I don't use it. He's nine now. Somebody is going to tell him a version of this and it won't be mine, because I took three weeks and then a year.",
-      "aprendizaje": "'Necesito tiempo' sin una fecha es un no que nadie dijo. En ingles practicaste posponer, excusarte y lo que cuestan."
+      "aprendizaje": "'Necesito tiempo' sin una fecha es un no que nadie dijo. En inglés practicaste posponer, excusarte y lo que cuestan."
     }
   ]
 }
