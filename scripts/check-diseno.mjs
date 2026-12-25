@@ -29,9 +29,6 @@ const TOQUE_MIN = 44;
  * cuántas veces aparece y por qué. Una excepción que ya no aparece en su archivo también es un hallazgo.
  */
 const ESPACIO_REVISADO = {
-  'src/features/aventura/components/TarjetaEscenario.tsx': [
-    ['paddingVertical: 2', 1, 'corrección óptica: la píldora de estado no crece 4 px de alto'],
-  ],
   'src/shared/ui/Header.tsx': [
     ['marginBottom: 2', 1, 'corrección óptica: la etiqueta chica queda pegada a su título'],
   ],

@@ -527,8 +527,7 @@ Para seguir la Fase 3: `src/data/repos/vistos.ts` guarda los temas y las líneas
 da lo que quedó a medias (Inicio y Hablar) y corre después del arranque porque los clips pesan medio mega. El tiempo
 hablado con Wero sale del historial de voz, que no entra al respaldo.
 
-Pendiente de Javier: `check-diseno` guarda una excepción (`paddingVertical: 2` en `TarjetaEscenario.tsx`) que ya no existe
-en el código; quitarla necesita su OK porque es un check viejo.
+`check-diseno`: se quitó la excepción `paddingVertical: 2` de `TarjetaEscenario.tsx` (autorizado por Javier el 25 dic 2026).
 
 Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
 puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
