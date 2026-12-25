@@ -361,6 +361,18 @@ corte. Con el código que está en producción esa prueba truena; con el arreglo
 
 **Prueba pendiente:** registros abiertos; conversación de más de un minuto; mirar que no salga selector.
 
+### Voz: prueba tras el segundo deploy (24 dic 2026, 20:14) — EL CORTE QUEDÓ RESUELTO
+
+Línea del Worker: `{"voz":"fin","motivo":"cerrada","origen":"app","codigo":1000,"abiertaSeg":271.2,
+"hablandoSeg":270.99,"cobradoSeg":270.95,"primerMensaje":"Blob"}`
+- La conversación duró 4 min 31 s sin cortarse; terminó porque se acabaron los minutos de la prueba (la app cerró
+  al llegar a 0 y mostró "Se acabó tu prueba gratis").
+- `primerMensaje: "Blob"` confirma la causa del corte anterior: el aviso del modelo llega como Blob.
+- Cobro: 270.95 s cobrados por 270.99 s hablados (sin redondeo de más).
+- No salió el selector de cuentas en ningún momento de esta prueba. Sin fallos en logcat.
+- La cuenta de Javier quedó en 0 minutos: para otra prueba hay que reponerla con la ruta de administración.
+- SIN PROBAR: colgar y volver a tocar "Hablar" (no se pudo: sin minutos), y el token silencioso por correo.
+
 ## Lo que ya se sabe y ahorra tiempo
 
 - **Lecturas (tarea 3):** carpeta `src/features/lecturas/` (14 archivos), `src/domain/lectura.ts`,
