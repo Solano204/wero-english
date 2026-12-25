@@ -515,7 +515,7 @@ no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos
 |---|---|---|
 | 1 | Tokens, fuentes y componentes (`check:componentes`) | hecho, con commit |
 | 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | hecho, con commit |
-| 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; faltan capturas en el teléfono |
+| 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; verificado (78 de 78) y con capturas |
 | 4 | Mis notas (tabla v19, entra al respaldo de Google) | sin empezar; la pestaña solo tiene su lugar |
 | 5 | Verificación, build y capturas contra el diseño | sin empezar |
 | 6, 7 y 8 | Modo principiante, planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
@@ -528,6 +528,15 @@ da lo que quedó a medias (Inicio y Hablar) y corre después del arranque porque
 hablado con Wero sale del historial de voz, que no entra al respaldo.
 
 `check-diseno`: se quitó la excepción `paddingVertical: 2` de `TarjetaEscenario.tsx` (autorizado por Javier el 25 dic 2026).
+
+Pendientes apuntados por Javier (25 dic 2026), sin empezar:
+
+- **Worker de voz, borrar todo:** guardar solo una huella irreversible del identificador de Google. Así al borrar la
+  cuenta se podría eliminar el registro (y la entrada en `suscriptores`) sin regalar otra prueba. El deploy es de Javier.
+  Junto con eso, reintentar `POST /voz/olvidar` cuando se borra la cuenta sin internet.
+- **"Repasar mi mazo" y "Practicar estas 5":** piden que la sesión de estudio acepte una lista de frases sin mover las
+  fechas de repaso. Hoy `check-atoradas` prohíbe "Repasar" en Mi mazo: avisar antes de tocar esa regla.
+- **Aviso de privacidad y `docs/PLAY_SEGURIDAD_DATOS.md`:** todavía dicen que Wero no tiene servidor. Lo edita Javier.
 
 Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
 puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
