@@ -3,6 +3,8 @@
  * el modelo, sus instrucciones y la llave los pone el Worker. Aquí no hay red ni audio: solo qué se manda y qué
  * significa lo que llega.
  */
+import type { ClaseCorreccion, Correccion } from './transcripcionVoz';
+
 
 /** Por qué terminó una conversación ya abierta. Los cinco primeros los dice el Worker; `red` es que se cayó la conexión. */
 export type MotivoFin = 'sin_minutos' | 'tope_global' | 'sesion_max' | 'cerrada' | 'error' | 'red';
@@ -18,6 +20,11 @@ export type EventoVoz =
   | { tipo: 'texto'; quien: 'tu' | 'wero'; texto: string }
   /** Wero finished its turn. */
   | { tipo: 'turno' }
+  /**
+   * The model reports, as data, how the last thing the person said was: `correccion` is null when what it sent
+   * cannot be read as one. Every such call has to be acknowledged (`respuestaDeHerramienta`) or the model waits.
+   */
+  | { tipo: 'correccion'; id: string; nombre: string; correccion: Correccion | null }
   /** `detalle`: who closed and why, as the Worker tells it ("modelo · 1011 · Internal error"). Empty when unknown. */
   | { tipo: 'fin'; motivo: MotivoFin; detalle: string };
 
@@ -90,6 +97,27 @@ export function detalleDeCierre(origen: unknown, codigo: unknown, razon: unknown
   return partes.filter((p) => p !== '').join(' · ').slice(0, 160);
 }
 
+/** The tool the Worker gives the model to report a correction as data. */
+export const HERRAMIENTA_CORRECCION = 'anotar_correccion';
+const CLASES: readonly ClaseCorreccion[] = ['error', 'sugerencia', 'bien'];
+const recortado = (v: unknown): string => (typeof v === 'string' ? v.trim().slice(0, 240) : '');
+
+/** A correction, only if the model's arguments really are one. An error or a suggestion needs both sides. */
+export function correccionDe(args: unknown): Correccion | null {
+  if (!esObjeto(args)) return null;
+  const clase = CLASES.find((c) => c === args.clase);
+  if (!clase) return null;
+  const dijo = recortado(args.dijo);
+  const correcto = recortado(args.correcto);
+  if (clase === 'bien') return { clase, dijo: '', correcto: '' };
+  return dijo !== '' && correcto !== '' ? { clase, dijo, correcto } : null;
+}
+
+/** What is sent back so the model goes on after reporting a correction. */
+export function respuestaDeHerramienta(id: string, nombre: string): string {
+  return JSON.stringify({ toolResponse: { functionResponses: [{ id, name: nombre, response: { result: 'ok' } }] } });
+}
+
 const textoDeTranscripcion = (t: unknown): string => (esObjeto(t) && typeof t.text === 'string' ? t.text : '');
 
 /** Qué pasó, según un mensaje que llegó por el socket. Lo que no se entiende no es nada: nunca truena. */
@@ -109,6 +137,12 @@ export function leerMensaje(data: unknown): EventoVoz[] {
   }
   const eventos: EventoVoz[] = [];
   if ('setupComplete' in json) eventos.push({ tipo: 'lista' });
+  const llamadas = esObjeto(json.toolCall) && Array.isArray(json.toolCall.functionCalls) ? json.toolCall.functionCalls : [];
+  for (const ll of llamadas) {
+    if (!esObjeto(ll) || typeof ll.name !== 'string') continue;
+    const id = typeof ll.id === 'string' ? ll.id : '';
+    eventos.push({ tipo: 'correccion', id, nombre: ll.name, correccion: ll.name === HERRAMIENTA_CORRECCION ? correccionDe(ll.args) : null });
+  }
   const contenido = json.serverContent;
   if (esObjeto(contenido)) {
     const oido = textoDeTranscripcion(contenido.inputTranscription);

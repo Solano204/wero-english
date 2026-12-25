@@ -6,6 +6,7 @@ import {
   esSaldo,
   leerMensaje,
   mensajeAudio,
+  respuestaDeHerramienta,
   urlDelSocket,
   type ErrorConexion,
   type MotivoFin,
@@ -13,6 +14,7 @@ import {
   type SaldoServidor,
   type SesionVoz,
 } from '@/domain/vozEnVivo';
+import type { Correccion } from '@/domain/transcripcionVoz';
 import { permisoMicrofono } from '@/services/audio/nativo';
 import { canjearSesionDeVoz as canjear } from '@/services/canjeSesionVoz';
 import { guardarSesionVoz, leerSesionVoz, olvidarSesionVoz } from '@/services/sesionVoz';
@@ -21,6 +23,13 @@ import * as googleAuth from '@modules/wero-google-auth';
 import * as audioVoz from '@modules/wero-voz-audio';
 
 export type { ErrorConexion, MotivoFin, SaldoServidor };
+
+/** What happens in a conversation that the screen cares about, besides the audio. */
+export type SucesoVoz =
+  | { tipo: 'texto'; quien: 'tu' | 'wero'; texto: string }
+  | { tipo: 'turno' }
+  | { tipo: 'interrumpido' }
+  | { tipo: 'correccion'; correccion: Correccion };
 export type ResultadoConexion =
   | { ok: true; cerrar: () => void; saldo: SaldoServidor }
   | { ok: false; error: ErrorConexion };
@@ -174,8 +183,8 @@ export async function abrirConversacion(
   cuenta: CuentaDeVoz | null,
   alTerminar: (motivo: MotivoFin, detalle: string) => void = () => undefined,
   piezas: PiezasVoz = piezasReales,
-  /** Each piece of what is said, as text, and the end of each of Wero's turns (`null`). */
-  alTexto: (pieza: { quien: 'tu' | 'wero'; texto: string } | null) => void = () => undefined
+  /** Text as it is said, the end of each turn, interruptions and corrections: what the screen draws. */
+  alSuceso: (suceso: SucesoVoz) => void = () => undefined
 ): Promise<ResultadoConexion> {
   if (!servicioConfigurado() || !piezas.audio.disponible) return { ok: false, error: 'no_disponible' };
   if (!cuenta?.sub) return { ok: false, error: 'sesion' };
@@ -271,10 +280,17 @@ export async function abrirConversacion(
             void empezar();
           }
         } else if (fase === 'hablando') {
-          if (e.tipo === 'interrumpido') piezas.audio.vaciar();
-          else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
-          else if (e.tipo === 'texto') alTexto({ quien: e.quien, texto: e.texto });
-          else alTexto(null);
+          if (e.tipo === 'interrumpido') {
+            piezas.audio.vaciar();
+            alSuceso({ tipo: 'interrumpido' });
+          } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
+          else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
+          else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
+          else if (e.tipo === 'correccion') {
+            // The model waits for an answer to every call, whether or not it could be read as a correction.
+            socket.send(respuestaDeHerramienta(e.id, e.nombre));
+            if (e.correccion) alSuceso({ tipo: 'correccion', correccion: e.correccion });
+          }
         }
       }
     };

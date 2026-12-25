@@ -1,11 +1,13 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { VOZ } from '@/config/voz';
 import { textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@/domain/conversacionVoz';
+import { etiquetaDia } from '@/domain/hablar';
+import { itemsDeVoz, type ItemVoz } from '@/domain/historialVoz';
 import type { SaldoVoz } from '@/domain/minutosVoz';
-import { textoVisible, type LineaVoz } from '@/domain/transcripcionVoz';
+import { textoVisible, tramosDe, type ClaseCorreccion, type Correccion, type LineaVoz } from '@/domain/transcripcionVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
 import { Button, Card, Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
@@ -23,7 +25,8 @@ const BOTON_HABLAR = 96;
  */
 export function ConversacionVozScreen() {
   const nav = useNavigation<Nav>();
-  const { carga, saldo, estado, aviso, detalle, lineas, hablar, terminar } = useConversacionVoz();
+  const { carga, saldo, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar } = useConversacionVoz();
+  const items = itemsDeVoz(historial, inicio === null ? null : { inicio, lineas });
   const { pedir, hoja } = useConsentimiento();
   // The microphone consent comes first: nothing is opened, and no minute is spent, without it.
   const hablarConPermiso = async (): Promise<void> => {
@@ -36,7 +39,7 @@ export function ConversacionVozScreen() {
       <Carga carga={carga} style={styles.relleno} vacio={<NotaInfo>Inicia sesión para hablar con Wero.</NotaInfo>}>
         {() =>
           saldo && estado ? (
-            <Contenido saldo={saldo} estado={estado} aviso={aviso} detalle={detalle} lineas={lineas} hablar={hablarConPermiso} terminar={terminar} volver={() => nav.goBack()} />
+            <Contenido saldo={saldo} estado={estado} aviso={aviso} detalle={detalle} items={items} hablar={hablarConPermiso} terminar={terminar} volver={() => nav.goBack()} />
           ) : null
         }
       </Carga>
@@ -50,87 +53,152 @@ interface ContenidoProps {
   estado: EstadoConversacion;
   aviso: string | null;
   detalle: string;
-  lineas: LineaVoz[];
+  items: ItemVoz[];
   hablar: () => Promise<void>;
   terminar: () => Promise<void>;
   volver: () => void;
 }
 
-/** One line of the conversation: the person on the right, Wero on the left. */
-function Renglon({ linea }: { linea: LineaVoz }) {
+// The app's palette keeps red for explicit language only (check:color), so a mistake uses the tone the rest of the app
+// already uses for "not right" (amber), a suggestion the accent blue, and what is right, green.
+const COLOR_DE: Record<ClaseCorreccion, string> = { error: color.wrong, sugerencia: color.accent, bien: color.correct };
+
+/** Text with the part a correction is about drawn apart: coloured AND underlined, so it does not depend on colour. */
+function TextoMarcado({ texto, buscado, tinta }: { texto: string; buscado: string; tinta: string }) {
   return (
-    <View style={[styles.burbuja, linea.quien === 'tu' ? styles.burbujaTu : styles.burbujaWero]}>
-      <Text style={styles.quien}>{linea.quien === 'tu' ? 'Tú' : 'Wero'}</Text>
-      <Text style={styles.linea} accessibilityLanguage="en-US">
-        {textoVisible(linea)}
+    <Text style={styles.linea} accessibilityLanguage="en-US">
+      {tramosDe(texto, buscado).map((t, i) => (
+        <Text key={i} style={t.marcado ? [styles.marcado, { color: tinta, textDecorationColor: tinta }] : undefined}>
+          {t.texto}
+        </Text>
+      ))}
+    </Text>
+  );
+}
+
+/** Under what the person said: what Wero made of it. An icon and words carry the meaning; the colour only helps. */
+function NotaCorreccion({ correccion }: { correccion: Correccion }) {
+  const tinta = COLOR_DE[correccion.clase];
+  if (correccion.clase === 'bien') {
+    return (
+      <View style={styles.nota} accessibilityLabel="Bien dicho">
+        <Icon name="check" size="sm" color={tinta} />
+        <Text style={[styles.notaTexto, { color: tinta }]}>Bien dicho</Text>
+      </View>
+    );
+  }
+  const esError = correccion.clase === 'error';
+  return (
+    <View style={styles.nota} accessibilityLabel={`${esError ? 'Corrección' : 'Sugerencia'}: ${correccion.correcto}`}>
+      <Icon name={esError ? 'close' : 'hint'} size="sm" color={tinta} />
+      <Text style={styles.notaTexto}>
+        {esError ? 'Se dice: ' : 'También puedes decir: '}
+        <Text style={[styles.notaFuerte, { color: esError ? color.correct : tinta }]} accessibilityLanguage="en-US">
+          {correccion.correcto}
+        </Text>
       </Text>
     </View>
   );
 }
 
-const pintarRenglon = ({ item }: ListRenderItemInfo<LineaVoz>) => <Renglon linea={item} />;
-const llaveDeRenglon = (l: LineaVoz) => String(l.id);
+/** One line of the conversation: the person on the right, Wero on the left. */
+function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: Correccion }) {
+  const mia = linea.quien === 'tu';
+  const c = mia ? linea.correccion : undefined;
+  // In the person's line, what they said; in Wero's answer, the right way to say it.
+  const buscado = c && c.clase !== 'bien' ? c.dijo : (respondeA?.correcto ?? '');
+  const tinta = c ? COLOR_DE[c.clase] : respondeA?.clase === 'sugerencia' ? color.accent : color.correct;
+  return (
+    <View style={[styles.burbuja, mia ? styles.burbujaTu : styles.burbujaWero]}>
+      <Text style={styles.quien}>{mia ? 'Tú' : 'Wero'}</Text>
+      <TextoMarcado texto={textoVisible(linea)} buscado={buscado} tinta={tinta} />
+      {c ? <NotaCorreccion correccion={c} /> : null}
+      {linea.interrumpida ? <Text style={styles.interrumpida}>Se interrumpió</Text> : null}
+    </View>
+  );
+}
 
-/** What was said, as text. It follows the newest line by itself. */
-function LoDicho({ lineas }: { lineas: LineaVoz[] }) {
-  const lista = useRef<FlatList<LineaVoz>>(null);
-  const visibles = lineas.filter((l) => textoVisible(l) !== '');
+const pintarItem = ({ item }: ListRenderItemInfo<ItemVoz>) =>
+  item.tipo === 'fecha' ? (
+    <Text style={styles.fecha} accessibilityRole="header">
+      {etiquetaDia(item.inicio, Date.now())}
+    </Text>
+  ) : (
+    <Renglon linea={item.linea} respondeA={item.respondeA} />
+  );
+const llaveDeItem = (i: ItemVoz) => i.clave;
+
+/**
+ * What was said, as text: earlier conversations and the one going on. It ends above the talk button and goes down to
+ * the newest line by itself, every time text arrives, so the last message is never left half hidden.
+ */
+function LoDicho({ items }: { items: ItemVoz[] }) {
+  const lista = useRef<FlatList<ItemVoz>>(null);
+  const ultimo = items[items.length - 1];
+  const huella = `${items.length}:${ultimo?.tipo === 'linea' ? ultimo.linea.texto.length : 0}`;
+  const bajar = () => lista.current?.scrollToEnd({ animated: false });
+  useEffect(() => {
+    bajar();
+  }, [huella]);
   return (
     <FlatList
       ref={lista}
-      data={visibles}
-      keyExtractor={llaveDeRenglon}
-      renderItem={pintarRenglon}
+      data={items}
+      keyExtractor={llaveDeItem}
+      renderItem={pintarItem}
       style={styles.dicho}
       contentContainerStyle={styles.dichoContenido}
-      onContentSizeChange={() => lista.current?.scrollToEnd({ animated: true })}
+      onContentSizeChange={bajar}
+      onLayout={bajar}
       showsVerticalScrollIndicator={false}
     />
   );
 }
 
-function Contenido({ saldo, estado, aviso, detalle, lineas, hablar, terminar, volver }: ContenidoProps) {
-  if (estado.tipo === 'cerrada') {
-    const cierre = textoCierre(estado.motivo, saldo, VOZ, Date.now());
-    return (
-      <Card elevated style={styles.cierre}>
-        <Text style={styles.cierreTitulo} accessibilityRole="header">
-          {cierre.titulo}
-        </Text>
-        <Text style={styles.cierreCuerpo}>{cierre.cuerpo}</Text>
-        <Button label="Volver" onPress={volver} full />
-      </Card>
-    );
-  }
-
+function Contenido({ saldo, estado, aviso, detalle, items, hablar, terminar, volver }: ContenidoProps) {
+  const cerrada = estado.tipo === 'cerrada';
   const hablando = estado.tipo === 'hablando';
   const disponible = estado.tipo === 'lista' || hablando;
+  const cierre = cerrada ? textoCierre(estado.motivo, saldo, VOZ, Date.now()) : null;
 
   return (
     <>
-      <View style={styles.saldo} accessibilityRole="summary">
-        <Text style={styles.saldoMinutos}>{textoMinutos(saldo)}</Text>
-        <Text style={styles.saldoPlan}>{textoPlan(saldo, VOZ)}</Text>
-      </View>
+      {cierre ? (
+        <Card elevated style={styles.cierre}>
+          <Text style={styles.cierreTitulo} accessibilityRole="header">
+            {cierre.titulo}
+          </Text>
+          <Text style={styles.cierreCuerpo}>{cierre.cuerpo}</Text>
+          <Button label="Volver" onPress={volver} full />
+        </Card>
+      ) : (
+        <View style={styles.saldo} accessibilityRole="summary">
+          <Text style={styles.saldoMinutos}>{textoMinutos(saldo)}</Text>
+          <Text style={styles.saldoPlan}>{textoPlan(saldo, VOZ)}</Text>
+        </View>
+      )}
 
-      {lineas.length > 0 ? <LoDicho lineas={lineas} /> : null}
+      {/* The conversations stay readable with or without minutes left: the notice goes above, the history below. */}
+      {items.length > 0 ? <LoDicho items={items} /> : null}
 
-      <View style={lineas.length > 0 ? styles.pie : styles.centro}>
-        <Text style={styles.estado}>
-          {hablando ? 'Hablando con Wero' : estado.tipo === 'conectando' ? 'Conectando…' : 'Toca para hablar en inglés'}
-        </Text>
-        <Presionable
-          onPress={() => void (hablando ? terminar() : hablar())}
-          disabled={!disponible}
-          accessibilityRole="button"
-          accessibilityLabel={hablando ? 'Terminar la conversación' : 'Hablar con Wero'}
-          accessibilityState={{ disabled: !disponible }}
-          style={[styles.boton, !disponible && styles.botonApagado]}
-        >
-          <Icon name={hablando ? 'stop' : 'microphone'} size="lg" color={color.onPrimario} />
-        </Presionable>
-        <Text style={styles.botonEtiqueta}>{hablando ? 'Terminar' : 'Hablar'}</Text>
-      </View>
+      {cerrada ? null : (
+        <View style={items.length > 0 ? styles.pie : styles.centro}>
+          <Text style={styles.estado}>
+            {hablando ? 'Hablando con Wero' : estado.tipo === 'conectando' ? 'Conectando…' : 'Toca para hablar en inglés'}
+          </Text>
+          <Presionable
+            onPress={() => void (hablando ? terminar() : hablar())}
+            disabled={!disponible}
+            accessibilityRole="button"
+            accessibilityLabel={hablando ? 'Terminar la conversación' : 'Hablar con Wero'}
+            accessibilityState={{ disabled: !disponible }}
+            style={[styles.boton, !disponible && styles.botonApagado]}
+          >
+            <Icon name={hablando ? 'stop' : 'microphone'} size="lg" color={color.onPrimario} />
+          </Presionable>
+          <Text style={styles.botonEtiqueta}>{hablando ? 'Terminar' : 'Hablar'}</Text>
+        </View>
+      )}
 
       {aviso && !hablando ? (
         <NotaInfo>
@@ -158,7 +226,13 @@ const styles = StyleSheet.create({
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, marginTop: space.xs },
   dicho: { flex: 1 },
-  dichoContenido: { gap: space.sm, paddingVertical: space.sm },
+  dichoContenido: { gap: space.sm, paddingTop: space.sm, paddingBottom: space.lg },
+  fecha: { alignSelf: 'center', fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted, paddingVertical: space.xs },
+  marcado: { fontFamily: font.family.bodyStrong, textDecorationLine: 'underline' },
+  nota: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs },
+  notaTexto: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  notaFuerte: { fontFamily: font.family.bodyStrong },
+  interrumpida: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, fontStyle: 'italic' },
   burbuja: { maxWidth: '88%', gap: space.xs, borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.md, paddingVertical: space.sm },
   burbujaWero: { alignSelf: 'flex-start', backgroundColor: color.cardVidrio, borderColor: color.bordeVidrio },
   burbujaTu: { alignSelf: 'flex-end', backgroundColor: color.surfaceHigh, borderColor: color.borderStrong },
@@ -177,7 +251,7 @@ const styles = StyleSheet.create({
   },
   botonApagado: { opacity: 0.4 },
   botonEtiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
-  cierre: { gap: space.md, marginTop: space.xl },
+  cierre: { gap: space.md, marginTop: space.md },
   cierreTitulo: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.text },
   cierreCuerpo: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
 });

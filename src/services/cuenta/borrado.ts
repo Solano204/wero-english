@@ -35,6 +35,8 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).
     `wero:nuevas-sin-contestar:${usuarioId}`,
+    // The text of the voice conversations with Wero (services/historialVoz.ts).
+    `wero:voz:historial:${usuarioId}`,
   ]);
 }
 
