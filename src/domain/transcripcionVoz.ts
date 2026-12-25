@@ -4,16 +4,21 @@
  */
 export type Hablante = 'tu' | 'wero';
 
-/** How Wero judged what the person said: a mistake, a better way to say something that was fine, or just right. */
-export type ClaseCorreccion = 'error' | 'sugerencia' | 'bien';
+/** A mistake, or a better way to say something that was fine. */
+export type ClaseError = 'error' | 'sugerencia';
 
-/** A correction as data, straight from the model: never guessed from the text. */
-export interface Correccion {
-  clase: ClaseCorreccion;
-  /** The words the person said that the correction is about. Empty when the whole phrase was right. */
+/**
+ * One thing the corrector found in a sentence the person said. It comes as data from the Worker, which has a text
+ * model review each whole sentence: never guessed from the text on the phone.
+ */
+export interface ErrorVoz {
+  clase: ClaseError;
+  /** The exact words the person said. */
   dijo: string;
-  /** The right (or better) way to say it. Empty when the phrase was right. */
+  /** What should go in place of those words. */
   correcto: string;
+  /** Why, in one line of Spanish. */
+  porque: string;
 }
 
 export interface LineaVoz {
@@ -22,8 +27,10 @@ export interface LineaVoz {
   texto: string;
   /** The turn ended: the next piece from the same speaker starts a new line. */
   cerrada: boolean;
-  /** Only on the person's lines: what Wero said about them. */
-  correccion?: Correccion;
+  /** Only on the person's lines: which of their turns this is (1, 2, 3…), counted the same way the Worker does. */
+  turno?: number;
+  /** Only on the person's lines, once the corrector reviewed them: what it found. Empty: it was fine. */
+  errores?: ErrorVoz[];
   /** Only on Wero's lines: it was cut off before finishing (the model heard someone speak over it). */
   interrumpida?: boolean;
 }
@@ -38,7 +45,9 @@ export function agregarTexto(lineas: readonly LineaVoz[], quien: Hablante, pieza
   if (ultima && ultima.quien === quien && !ultima.cerrada) {
     return [...lineas.slice(0, -1), { ...ultima, texto: ultima.texto + pieza }];
   }
-  const nueva: LineaVoz = { id: (ultima?.id ?? 0) + 1, quien, texto: pieza.replace(/^\s+/, ''), cerrada: false };
+  const base = { id: (ultima?.id ?? 0) + 1, quien, texto: pieza.replace(/^\s+/, ''), cerrada: false };
+  const turnoAnterior = lineas.findLast((l) => l.quien === 'tu')?.turno ?? 0;
+  const nueva: LineaVoz = quien === 'tu' ? { ...base, turno: turnoAnterior + 1 } : base;
   return [...lineas, nueva].slice(-MAX_LINEAS_VOZ);
 }
 
@@ -53,35 +62,69 @@ export function marcarInterrumpida(lineas: readonly LineaVoz[]): LineaVoz[] {
   return i < 0 ? [...lineas] : lineas.map((l, k) => (k === i ? { ...l, interrumpida: true } : l));
 }
 
-/** The correction belongs to the last thing the person said. With nothing said yet, it has nowhere to go. */
-export function anotarCorreccion(lineas: readonly LineaVoz[], correccion: Correccion): LineaVoz[] {
-  const i = lineas.findLastIndex((l) => l.quien === 'tu');
-  return i < 0 ? [...lineas] : lineas.map((l, k) => (k === i ? { ...l, correccion } : l));
-}
-
 /** What the screen shows for a line: trimmed, and nothing at all for a line that is only spaces. */
 export const textoVisible = (l: LineaVoz): string => l.texto.replace(/\s+/g, ' ').trim();
 
-export interface Tramo {
-  texto: string;
-  marcado: boolean;
+const ES_DE_PALABRA = /[A-Za-z0-9À-ÿ'’]/;
+const dePalabra = (c: string | undefined): boolean => c !== undefined && ES_DE_PALABRA.test(c);
+
+/** Where `buscado` appears in `texto` as whole words, ignoring case. -1: it does not ("go" is not inside "going"). */
+export function posicionDe(texto: string, buscado: string): number {
+  const aguja = buscado.trim().toLowerCase();
+  if (aguja === '') return -1;
+  const bajo = texto.toLowerCase();
+  for (let i = bajo.indexOf(aguja); i >= 0; i = bajo.indexOf(aguja, i + 1)) {
+    const entera = !(dePalabra(aguja[0]) && dePalabra(bajo[i - 1])) && !(dePalabra(aguja[aguja.length - 1]) && dePalabra(bajo[i + aguja.length]));
+    if (entera) return i;
+  }
+  return -1;
 }
 
 /**
- * The text split so that `buscado` can be drawn differently wherever it appears (ignoring case). If it does not
- * appear, or there is nothing to look for, the whole text is one plain piece: nothing is highlighted by guessing.
+ * The corrector's review of one turn goes to the line of exactly that turn, and only if that line still says what was
+ * reviewed: a note must never land on another sentence (it did on 24 dec 2026). Mistakes whose words are not in the
+ * line are dropped. If the turn is not there, nothing changes.
  */
-export function tramosDe(texto: string, buscado: string): Tramo[] {
-  const aguja = buscado.trim().toLowerCase();
-  if (aguja === '' || texto === '') return texto === '' ? [] : [{ texto, marcado: false }];
-  const bajo = texto.toLowerCase();
+export function anotarRevision(lineas: readonly LineaVoz[], turno: number, dijo: string, errores: readonly ErrorVoz[]): LineaVoz[] {
+  const i = lineas.findIndex((l) => l.quien === 'tu' && l.turno === turno);
+  const linea = lineas[i];
+  if (!linea || textoVisible(linea) !== dijo) return [...lineas];
+  const suyos = errores.filter((e) => posicionDe(dijo, e.dijo) >= 0);
+  return lineas.map((l, k) => (k === i ? { ...l, errores: suyos } : l));
+}
+
+export interface Tramo {
+  texto: string;
+  /** Set on the pieces a mistake is about. */
+  clase?: ClaseError;
+  /** Only in Wero's answer: what the person had said where Wero now says the right form. */
+  antes?: string;
+}
+
+/** Splits `texto` around the first whole-word appearance of each `buscado`. What is not found is simply not marked. */
+function partir(texto: string, marcas: readonly { buscado: string; clase: ClaseError; antes?: string }[]): Tramo[] {
+  const halladas = marcas
+    .map((m) => ({ ...m, i: posicionDe(texto, m.buscado), largo: m.buscado.trim().length }))
+    .filter((m) => m.i >= 0)
+    .sort((a, b) => a.i - b.i);
   const tramos: Tramo[] = [];
   let desde = 0;
-  for (let i = bajo.indexOf(aguja); i >= 0; i = bajo.indexOf(aguja, desde)) {
-    if (i > desde) tramos.push({ texto: texto.slice(desde, i), marcado: false });
-    tramos.push({ texto: texto.slice(i, i + aguja.length), marcado: true });
-    desde = i + aguja.length;
+  for (const m of halladas) {
+    if (m.i < desde) continue;
+    if (m.i > desde) tramos.push({ texto: texto.slice(desde, m.i) });
+    tramos.push({ texto: texto.slice(m.i, m.i + m.largo), clase: m.clase, ...(m.antes ? { antes: m.antes } : {}) });
+    desde = m.i + m.largo;
   }
-  if (desde < texto.length) tramos.push({ texto: texto.slice(desde), marcado: false });
+  if (desde < texto.length) tramos.push({ texto: texto.slice(desde) });
   return tramos;
 }
+
+/** The person's line, with only the wrong words set apart: never the whole sentence. */
+export const tramosDeErrores = (texto: string, errores: readonly ErrorVoz[]): Tramo[] => partir(texto, errores.map((e) => ({ buscado: e.dijo, clase: e.clase })));
+
+/**
+ * Wero's answer to a line that had mistakes: wherever Wero says a right form, what the person had said goes before it
+ * ("doesn't" → "DON'T"). Only where the right form really appears in the answer.
+ */
+export const tramosDeRespuesta = (texto: string, errores: readonly ErrorVoz[]): Tramo[] =>
+  partir(texto, errores.map((e) => ({ buscado: e.correcto, clase: e.clase, antes: e.dijo })));

@@ -3,7 +3,7 @@
  * el modelo, sus instrucciones y la llave los pone el Worker. Aquí no hay red ni audio: solo qué se manda y qué
  * significa lo que llega.
  */
-import type { ClaseCorreccion, Correccion } from './transcripcionVoz';
+import type { ErrorVoz } from './transcripcionVoz';
 
 
 /** Por qué terminó una conversación ya abierta. Los cinco primeros los dice el Worker; `red` es que se cayó la conexión. */
@@ -21,10 +21,10 @@ export type EventoVoz =
   /** Wero finished its turn. */
   | { tipo: 'turno' }
   /**
-   * The model reports, as data, how the last thing the person said was: `correccion` is null when what it sent
-   * cannot be read as one. Every such call has to be acknowledged (`respuestaDeHerramienta`) or the model waits.
+   * The Worker's corrector reviewed one whole turn of the person: `turno` says which, `dijo` the sentence reviewed,
+   * `errores` everything it found (empty: it was fine).
    */
-  | { tipo: 'correccion'; id: string; nombre: string; correccion: Correccion | null }
+  | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] }
   /** `detalle`: who closed and why, as the Worker tells it ("modelo · 1011 · Internal error"). Empty when unknown. */
   | { tipo: 'fin'; motivo: MotivoFin; detalle: string };
 
@@ -97,25 +97,21 @@ export function detalleDeCierre(origen: unknown, codigo: unknown, razon: unknown
   return partes.filter((p) => p !== '').join(' · ').slice(0, 160);
 }
 
-/** The tool the Worker gives the model to report a correction as data. */
-export const HERRAMIENTA_CORRECCION = 'anotar_correccion';
-const CLASES: readonly ClaseCorreccion[] = ['error', 'sugerencia', 'bien'];
-const recortado = (v: unknown): string => (typeof v === 'string' ? v.trim().slice(0, 240) : '');
+const recortado = (v: unknown): string => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 240) : '');
 
-/** A correction, only if the model's arguments really are one. An error or a suggestion needs both sides. */
-export function correccionDe(args: unknown): Correccion | null {
-  if (!esObjeto(args)) return null;
-  const clase = CLASES.find((c) => c === args.clase);
-  if (!clase) return null;
-  const dijo = recortado(args.dijo);
-  const correcto = recortado(args.correcto);
-  if (clase === 'bien') return { clase, dijo: '', correcto: '' };
-  return dijo !== '' && correcto !== '' ? { clase, dijo, correcto } : null;
+/** One mistake, only if it really is one: a known class, and words, correction and reason all there. */
+function errorDe(v: unknown): ErrorVoz | null {
+  if (!esObjeto(v) || (v.clase !== 'error' && v.clase !== 'sugerencia')) return null;
+  const e: ErrorVoz = { clase: v.clase, dijo: recortado(v.dijo), correcto: recortado(v.correcto), porque: recortado(v.porque) };
+  return e.dijo !== '' && e.correcto !== '' && e.porque !== '' ? e : null;
 }
 
-/** What is sent back so the model goes on after reporting a correction. */
-export function respuestaDeHerramienta(id: string, nombre: string): string {
-  return JSON.stringify({ toolResponse: { functionResponses: [{ id, name: nombre, response: { result: 'ok' } }] } });
+/** The corrector's review of a turn, as the Worker sends it. Anything that is not one is nothing. */
+export function revisionDe(json: Record<string, unknown>): Extract<EventoVoz, { tipo: 'revision' }> | null {
+  if (typeof json.turno !== 'number' || !Number.isInteger(json.turno) || json.turno < 1) return null;
+  if (typeof json.dijo !== 'string' || !Array.isArray(json.errores)) return null;
+  const errores = json.errores.map(errorDe).filter((e): e is ErrorVoz => e !== null);
+  return { tipo: 'revision', turno: json.turno, dijo: json.dijo, errores };
 }
 
 const textoDeTranscripcion = (t: unknown): string => (esObjeto(t) && typeof t.text === 'string' ? t.text : '');
@@ -135,14 +131,12 @@ export function leerMensaje(data: unknown): EventoVoz[] {
     const motivo = MOTIVOS.find((m) => m === json.motivo) ?? 'error';
     return [{ tipo: 'fin', motivo, detalle: detalleDeCierre(json.origen, json.codigo, json.razon) }];
   }
+  if (json.wero === 'correccion') {
+    const revision = revisionDe(json);
+    return revision ? [revision] : [];
+  }
   const eventos: EventoVoz[] = [];
   if ('setupComplete' in json) eventos.push({ tipo: 'lista' });
-  const llamadas = esObjeto(json.toolCall) && Array.isArray(json.toolCall.functionCalls) ? json.toolCall.functionCalls : [];
-  for (const ll of llamadas) {
-    if (!esObjeto(ll) || typeof ll.name !== 'string') continue;
-    const id = typeof ll.id === 'string' ? ll.id : '';
-    eventos.push({ tipo: 'correccion', id, nombre: ll.name, correccion: ll.name === HERRAMIENTA_CORRECCION ? correccionDe(ll.args) : null });
-  }
   const contenido = json.serverContent;
   if (esObjeto(contenido)) {
     const oido = textoDeTranscripcion(contenido.inputTranscription);

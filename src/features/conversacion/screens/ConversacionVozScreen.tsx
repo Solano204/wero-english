@@ -7,7 +7,7 @@ import { textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@
 import { etiquetaDia } from '@/domain/hablar';
 import { itemsDeVoz, type ItemVoz } from '@/domain/historialVoz';
 import type { SaldoVoz } from '@/domain/minutosVoz';
-import { textoVisible, tramosDe, type ClaseCorreccion, type Correccion, type LineaVoz } from '@/domain/transcripcionVoz';
+import { textoVisible, tramosDeErrores, tramosDeRespuesta, type ClaseError, type ErrorVoz, type LineaVoz, type Tramo } from '@/domain/transcripcionVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
 import { Button, Card, Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
@@ -59,60 +59,78 @@ interface ContenidoProps {
   volver: () => void;
 }
 
-// The app's palette keeps red for explicit language only (check:color), so a mistake uses the tone the rest of the app
-// already uses for "not right" (amber), a suggestion the accent blue, and what is right, green.
-const COLOR_DE: Record<ClaseCorreccion, string> = { error: color.wrong, sugerencia: color.accent, bien: color.correct };
+// Red is for mistakes made while talking to Wero (Javier's decision, 24 dec 2026; check:color allows it in this file
+// only). A suggestion uses the accent blue and what is right, green. Colour never goes alone: the wrong words are also
+// underlined, what was said before a correction is struck through, and every note carries an icon and words.
+const TINTA: Record<ClaseError, string> = { error: color.riskStrong, sugerencia: color.accent };
 
-/** Text with the part a correction is about drawn apart: coloured AND underlined, so it does not depend on colour. */
-function TextoMarcado({ texto, buscado, tinta }: { texto: string; buscado: string; tinta: string }) {
+/** A line with the pieces a mistake is about drawn apart. */
+function TextoMarcado({ tramos }: { tramos: Tramo[] }) {
   return (
     <Text style={styles.linea} accessibilityLanguage="en-US">
-      {tramosDe(texto, buscado).map((t, i) => (
-        <Text key={i} style={t.marcado ? [styles.marcado, { color: tinta, textDecorationColor: tinta }] : undefined}>
-          {t.texto}
-        </Text>
-      ))}
+      {tramos.map((t, i) => {
+        if (!t.clase) return t.texto;
+        const tinta = TINTA[t.clase];
+        // In Wero's answer: first what the person said, small and struck through, then the right form.
+        if (t.antes) {
+          return (
+            <Text key={i}>
+              <Text style={[styles.antes, { color: tinta, textDecorationColor: tinta }]}>{t.antes}</Text>{' '}
+              <Text style={styles.bien}>{t.texto}</Text>
+            </Text>
+          );
+        }
+        return (
+          <Text key={i} style={[styles.marcado, { color: tinta, textDecorationColor: tinta }]}>
+            {t.texto}
+          </Text>
+        );
+      })}
     </Text>
   );
 }
 
-/** Under what the person said: what Wero made of it. An icon and words carry the meaning; the colour only helps. */
-function NotaCorreccion({ correccion }: { correccion: Correccion }) {
-  const tinta = COLOR_DE[correccion.clase];
-  if (correccion.clase === 'bien') {
-    return (
-      <View style={styles.nota} accessibilityLabel="Bien dicho">
-        <Icon name="check" size="sm" color={tinta} />
-        <Text style={[styles.notaTexto, { color: tinta }]}>Bien dicho</Text>
-      </View>
-    );
-  }
-  const esError = correccion.clase === 'error';
+/** Under what the person said, one per mistake: the right form and why. */
+function NotaError({ error }: { error: ErrorVoz }) {
+  const esError = error.clase === 'error';
   return (
-    <View style={styles.nota} accessibilityLabel={`${esError ? 'Corrección' : 'Sugerencia'}: ${correccion.correcto}`}>
-      <Icon name={esError ? 'close' : 'hint'} size="sm" color={tinta} />
-      <Text style={styles.notaTexto}>
-        {esError ? 'Se dice: ' : 'También puedes decir: '}
-        <Text style={[styles.notaFuerte, { color: esError ? color.correct : tinta }]} accessibilityLanguage="en-US">
-          {correccion.correcto}
+    <View style={styles.nota} accessibilityLabel={`${esError ? 'Corrección' : 'Sugerencia'}: ${error.correcto}. ${error.porque}`}>
+      <Icon name={esError ? 'close' : 'hint'} size="sm" color={TINTA[error.clase]} />
+      <View style={styles.notaCuerpo}>
+        <Text style={styles.notaTexto}>
+          {esError ? 'Se dice: ' : 'También puedes decir: '}
+          <Text style={[styles.notaFuerte, { color: color.correct }]} accessibilityLanguage="en-US">
+            {error.correcto}
+          </Text>
         </Text>
-      </Text>
+        <Text style={styles.porque}>{error.porque}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** The sentence was reviewed and had nothing wrong. */
+function NotaBien() {
+  return (
+    <View style={styles.nota} accessibilityLabel="Bien dicho">
+      <Icon name="check" size="sm" color={color.correct} />
+      <Text style={[styles.notaTexto, { color: color.correct }]}>Bien dicho</Text>
     </View>
   );
 }
 
 /** One line of the conversation: the person on the right, Wero on the left. */
-function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: Correccion }) {
+function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[] }) {
   const mia = linea.quien === 'tu';
-  const c = mia ? linea.correccion : undefined;
-  // In the person's line, what they said; in Wero's answer, the right way to say it.
-  const buscado = c && c.clase !== 'bien' ? c.dijo : (respondeA?.correcto ?? '');
-  const tinta = c ? COLOR_DE[c.clase] : respondeA?.clase === 'sugerencia' ? color.accent : color.correct;
+  const texto = textoVisible(linea);
+  const errores = mia ? linea.errores : undefined;
+  const tramos = mia ? tramosDeErrores(texto, errores ?? []) : tramosDeRespuesta(texto, respondeA ?? []);
   return (
     <View style={[styles.burbuja, mia ? styles.burbujaTu : styles.burbujaWero]}>
       <Text style={styles.quien}>{mia ? 'Tú' : 'Wero'}</Text>
-      <TextoMarcado texto={textoVisible(linea)} buscado={buscado} tinta={tinta} />
-      {c ? <NotaCorreccion correccion={c} /> : null}
+      <TextoMarcado tramos={tramos} />
+      {errores?.map((e, i) => <NotaError key={i} error={e} />)}
+      {errores?.length === 0 ? <NotaBien /> : null}
       {linea.interrumpida ? <Text style={styles.interrumpida}>Se interrumpió</Text> : null}
     </View>
   );
@@ -223,7 +241,11 @@ const styles = StyleSheet.create({
   dichoContenido: { gap: space.sm, paddingTop: space.md, paddingBottom: space.sm },
   fecha: { alignSelf: 'center', fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted, paddingVertical: space.xs },
   marcado: { fontFamily: font.family.bodyStrong, textDecorationLine: 'underline' },
-  nota: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs },
+  antes: { fontFamily: font.family.body, fontSize: font.size.sm, textDecorationLine: 'line-through' },
+  bien: { fontFamily: font.family.bodyStrong, color: color.correct },
+  nota: { flexDirection: 'row', alignItems: 'flex-start', gap: space.xs, marginTop: space.xs },
+  notaCuerpo: { flexShrink: 1, gap: space.xs },
+  porque: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
   notaTexto: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   notaFuerte: { fontFamily: font.family.bodyStrong },
   interrumpida: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint, fontStyle: 'italic' },

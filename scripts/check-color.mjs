@@ -21,8 +21,9 @@ const MAX_DIF_TONO = 8;
 const esColor = (l) => COLOR.test(l) || COLOR_SKSL.test(l);
 
 /**
- * COLOR-3: `riskStrong` (el único rojo) y el tono `strong` del Badge son solo para lenguaje explícito. Un fallo, un
- * error o una gravedad van en `wrong` (ámbar, nunca rojo). Solo estos archivos pueden usarlos.
+ * COLOR-3: `riskStrong` (el único rojo) y el tono `strong` del Badge son solo para lenguaje explícito y, desde el 24 dic
+ * 2026, para los errores de la conversación de voz con Wero. Cualquier otro fallo, error o gravedad va en `wrong`
+ * (ámbar, nunca rojo). Solo estos archivos pueden usarlos.
  */
 const EXPLICITO = new Set([
   // Define el tono `strong` y RiskBadge («Solo con amigos»).
@@ -32,6 +33,8 @@ const EXPLICITO = new Set([
   // El aviso «Fuerte» de una frase con vulgaridad 2.
   'src/features/frases-sueltas/components/CartaFrase.tsx',
   'src/features/phrasal/components/DetalleForma.tsx',
+  // Decisión de Javier (24 dic 2026): los errores al hablar con Wero van en rojo. Solo en esta pantalla.
+  'src/features/conversacion/screens/ConversacionVozScreen.tsx',
 ]);
 const ROJO = /\briskStrong(?:Soft)?\b|['"]strong['"]/;
 const rojoFueraDeLugar = (rel, src) => (EXPLICITO.has(rel) ? [] : sinComentarios(src).split('\n').flatMap((l, i) => (ROJO.test(l) ? [i + 1] : [])));

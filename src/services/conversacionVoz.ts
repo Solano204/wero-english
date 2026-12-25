@@ -6,7 +6,6 @@ import {
   esSaldo,
   leerMensaje,
   mensajeAudio,
-  respuestaDeHerramienta,
   urlDelSocket,
   type ErrorConexion,
   type MotivoFin,
@@ -14,7 +13,7 @@ import {
   type SaldoServidor,
   type SesionVoz,
 } from '@/domain/vozEnVivo';
-import type { Correccion } from '@/domain/transcripcionVoz';
+import type { ErrorVoz } from '@/domain/transcripcionVoz';
 import { permisoMicrofono } from '@/services/audio/nativo';
 import { canjearSesionDeVoz as canjear } from '@/services/canjeSesionVoz';
 import { guardarSesionVoz, leerSesionVoz, olvidarSesionVoz } from '@/services/sesionVoz';
@@ -29,7 +28,7 @@ export type SucesoVoz =
   | { tipo: 'texto'; quien: 'tu' | 'wero'; texto: string }
   | { tipo: 'turno' }
   | { tipo: 'interrumpido' }
-  | { tipo: 'correccion'; correccion: Correccion };
+  | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] };
 export type ResultadoConexion =
   | { ok: true; cerrar: () => void; saldo: SaldoServidor }
   | { ok: false; error: ErrorConexion };
@@ -290,11 +289,7 @@ export async function abrirConversacion(
           } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
           else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
           else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
-          else if (e.tipo === 'correccion') {
-            // The model waits for an answer to every call, whether or not it could be read as a correction.
-            socket.send(respuestaDeHerramienta(e.id, e.nombre));
-            if (e.correccion) alSuceso({ tipo: 'correccion', correccion: e.correccion });
-          }
+          else if (e.tipo === 'revision') alSuceso(e);
         }
       }
     };

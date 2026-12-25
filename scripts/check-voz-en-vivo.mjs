@@ -550,7 +550,7 @@ async function pantallaDeVoz(guardado = { historial: [] }, segundosEnElTelefono 
   };
   const caja = (nombre) => ({ children }) => mundo.jsx(nombre, { children });
   const mundo = crearMundo({
-    'src/theme/index.ts': new Proxy({ color }, { get: (o, k) => (k in o ? o[k] : cualquiera()) }),
+    'src/theme/index.ts': new Proxy({ color, font: { family: cualquiera(), size: { xs: 12, sm: 14, md: 16, lg: 20, xl: 26 } } }, { get: (o, k) => (k in o ? o[k] : cualquiera()) }),
     // The list is a host node here, so a test can see what it is given and play the part of the real list's ref.
     'react-native': {
       View: 'View', Text: 'Text', StyleSheet: { create: (x) => x },
@@ -652,7 +652,9 @@ await prueba('al cortarse, la app se entera de quién cerró y por qué: lo dice
 /* ── corrections as data, history, the list following the newest line, interruptions (24 dec 2026, second round) ── */
 
 const hist = await importarTs('src/domain/historialVoz.ts');
-const correccionDelModelo = (id, args, name = 'anotar_correccion') => ({ toolCall: { functionCalls: [{ id, name, args }] } });
+/** What the Worker's corrector says about one turn of the person. */
+const revision = (turno, dijo, errores) => ({ wero: 'correccion', turno, dijo, errores });
+const err = (dijo, correcto, porque = 'Porque así se dice.', clase = 'error') => ({ clase, dijo, correcto, porque });
 const estiloDe = (n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter((x) => x && typeof x === 'object'));
 /** Opens a conversation on the mounted screen and leaves it talking. */
 async function hablando(p) {
@@ -668,81 +670,141 @@ const burbujaCon = (p, arbol, texto) => {
   return p.mundo.aplanar([candidatas.at(-1)]);
 };
 
-await prueba('corrección: llega como dato del modelo, la app le contesta que la recibió y solo un dato válido cuenta', async () => {
-  assert.deepEqual(voz.leerMensaje(binario(correccionDelModelo('c1', { clase: 'error', dijo: ' I go ', correcto: 'I went' }))), [{ tipo: 'correccion', id: 'c1', nombre: 'anotar_correccion', correccion: { clase: 'error', dijo: 'I go', correcto: 'I went' } }]);
-  assert.deepEqual(voz.correccionDe({ clase: 'bien', dijo: 'lo que sea', correcto: 'x' }), { clase: 'bien', dijo: '', correcto: '' });
-  for (const malo of [{ clase: 'regular', dijo: 'a', correcto: 'b' }, { clase: 'error', dijo: '', correcto: 'I went' }, { clase: 'sugerencia', dijo: 'my pop' }, { dijo: 'a', correcto: 'b' }, null, 'error', 7]) {
-    assert.equal(voz.correccionDe(malo), null, `se aceptó como corrección: ${JSON.stringify(malo)}`);
+// Design changed on purpose (24 dec 2026): the voice model no longer reports corrections through a tool. The Worker has
+// a text model review each whole sentence and sends `{wero:'correccion', turno, dijo, errores}`.
+await prueba('corrección: llega del corrector del Worker con el número de su turno, y solo un dato válido cuenta', async () => {
+  const bueno = err('goes', 'go', 'Con "we" el verbo va sin -s: we go.');
+  assert.deepEqual(voz.leerMensaje(binario(revision(2, 'We goes there.', [bueno, { ...bueno, clase: 'regular' }, { ...bueno, porque: ' ' }, { ...bueno, correcto: '' }, { dijo: 'x' }, null, 'goes']))), [{ tipo: 'revision', turno: 2, dijo: 'We goes there.', errores: [bueno] }]);
+  assert.deepEqual(voz.leerMensaje(binario(revision(1, 'I went home.', []))), [{ tipo: 'revision', turno: 1, dijo: 'I went home.', errores: [] }], 'una frase sin errores también es un dato');
+  for (const malo of [revision(0, 'a b', []), revision(1.5, 'a b', []), revision('1', 'a b', []), revision(1, null, []), revision(1, 'a b', 'nada'), { wero: 'correccion' }]) {
+    assert.deepEqual(voz.leerMensaje(binario(malo)), [], `se aceptó como corrección: ${JSON.stringify(malo)}`);
   }
-  assert.deepEqual(JSON.parse(voz.respuestaDeHerramienta('c1', 'anotar_correccion')), { toolResponse: { functionResponses: [{ id: 'c1', name: 'anotar_correccion', response: { result: 'ok' } }] } });
-
+  // The voice model's tool is gone: a tool call is nothing to the app, and the app answers nothing.
   const m = mundo();
   const sucesos = [];
   const promesa = servicio.abrirConversacion(CUENTA, () => {}, m.piezas, (x) => sucesos.push(x));
   await haySocket(m);
   m.socket.onmessage({ data: binario({ setupComplete: {} }) });
   await promesa;
-  m.socket.onmessage({ data: binario(correccionDelModelo('c1', { clase: 'error', dijo: 'I go', correcto: 'I went' })) });
-  m.socket.onmessage({ data: binario(correccionDelModelo('c2', { clase: 'inventada' })) });
-  m.socket.onmessage({ data: binario(correccionDelModelo('c3', { x: 1 }, 'otra_herramienta')) });
-  assert.deepEqual(sucesos, [{ tipo: 'correccion', correccion: { clase: 'error', dijo: 'I go', correcto: 'I went' } }], 'un dato que no es una corrección llegó a la pantalla');
-  assert.deepEqual(m.socket.enviados.map((x) => x.toolResponse.functionResponses[0].id), ['c1', 'c2', 'c3'], 'el modelo se queda esperando si no se le contesta cada llamada');
+  const antes = m.socket.enviados.length;
+  m.socket.onmessage({ data: binario({ toolCall: { functionCalls: [{ id: 'c1', name: 'anotar_correccion', args: { clase: 'error', dijo: 'I go', correcto: 'I went' } }] } }) });
+  m.socket.onmessage({ data: binario(revision(1, 'We goes there.', [bueno])) });
+  m.socket.onmessage({ data: binario(revision(1, 'We goes there.', 'basura')) });
+  assert.deepEqual(sucesos, [{ tipo: 'revision', turno: 1, dijo: 'We goes there.', errores: [bueno] }]);
+  assert.equal(m.socket.enviados.length, antes, 'la app ya no le contesta nada al modelo por una corrección');
 });
 
-// The palette keeps red for explicit language only (check:color): a mistake uses the app's own "not right" tone.
-await prueba('corrección en pantalla: lo que dije mal va señalado (color de error y subrayado), lo correcto en verde en la respuesta de Wero, con su ícono y su frase', async () => {
+const FRASE_LARGA = 'The most of the time uh with my brother goes goes there because we likes a lot to listen music.';
+const ERRORES_LARGA = [
+  err('The most of the time', 'Most of the time', '"Most of the time" va sin "the" al inicio.'),
+  err('likes', 'like', 'Con "we" el verbo va sin -s: we like.'),
+  err('listen music', 'listen to music', '"Listen" siempre lleva "to": listen to music.'),
+];
+const marcados = (burbuja) => burbuja.filter((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto !== undefined && estiloDe(n).textDecorationLine === 'underline');
+
+// Red is allowed for voice mistakes (Javier's decision, 24 dec 2026; check:color lets only this screen use it).
+await prueba('corrección en pantalla: en mi burbuja solo las palabras equivocadas van en rojo y subrayadas, y abajo cada error trae lo correcto en verde y su porqué en español', async () => {
   const p = await pantallaDeVoz();
   await hablando(p);
-  p.g.socket.onmessage({ data: binario(oyo('Yesterday I go with my brother to the park.')) });
-  p.g.socket.onmessage({ data: binario(correccionDelModelo('c1', { clase: 'error', dijo: 'I go', correcto: 'you WENT' })) });
-  p.g.socket.onmessage({ data: binario(dijo('Ah, you WENT with your brother to the park.', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(oyo(FRASE_LARGA)) });
+  p.g.socket.onmessage({ data: binario(dijo('Most of the time, you go with your brother because you LIKE listening to music.', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(revision(1, FRASE_LARGA, ERRORES_LARGA)) });
   const arbol = await p.dibujar();
-  const mia = burbujaCon(p, arbol, 'Yesterday I go with my brother to the park.');
-  const marcadoMio = mia.filter((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === 'I go');
-  assert.equal(marcadoMio.length, 1, 'lo que dije mal no está señalado dentro de mi frase');
-  assert.equal(estiloDe(marcadoMio[0]).color, p.g.color.wrong, 'el error no va en el color de error de la app');
-  assert.equal(estiloDe(marcadoMio[0]).textDecorationLine, 'underline', 'el error no puede depender solo del color');
-  assert.ok(mia.some((n) => n.type === 'Icon' && n.props.name === 'close'), 'la corrección no lleva ícono');
-  assert.ok(mia.some((n) => n.texto === 'Se dice: '), 'la corrección no dice con palabras qué es');
-  const deWero = burbujaCon(p, arbol, 'Ah, you WENT with your brother to the park.');
-  const marcadoWero = deWero.filter((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === 'you WENT');
-  assert.equal(marcadoWero.length, 1, 'la forma correcta no está señalada en la respuesta de Wero');
-  assert.equal(estiloDe(marcadoWero[0]).color, p.g.color.correct, 'la forma correcta no va en verde');
-  assert.equal(estiloDe(marcadoWero[0]).textDecorationLine, 'underline');
+  const mia = burbujaCon(p, arbol, 'with my brother goes goes there because we');
+  assert.deepEqual(marcados(mia).map((n) => n.hijos[0].texto), ['The most of the time', 'likes', 'listen music'], 'deben ir señaladas las palabras equivocadas y nada más (nunca la frase entera)');
+  for (const n of marcados(mia)) assert.equal(estiloDe(n).color, p.g.color.riskStrong, `«${n.hijos[0].texto}» no va en rojo`);
+  assert.ok(p.g.color.riskStrong !== p.g.color.wrong && p.g.color.riskStrong !== p.g.color.correct);
+  assert.ok(mia.some((n) => n.texto === ' uh with my brother goes goes there because we '), 'lo que no es error (titubeos, palabras repetidas) se pinta normal');
+  assert.equal(mia.filter((n) => n.type === 'Icon' && n.props.name === 'close' && n.props.color === p.g.color.riskStrong).length, 3, 'cada error lleva su ícono: no puede depender solo del color');
+  assert.equal(mia.filter((n) => n.texto === 'Se dice: ').length, 3);
+  for (const e of ERRORES_LARGA) {
+    const correcto = mia.find((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === e.correcto);
+    assert.ok(correcto, `falta la forma correcta «${e.correcto}»`);
+    assert.equal(estiloDe(correcto).color, p.g.color.correct, 'la forma correcta va en verde');
+    assert.ok(mia.some((n) => n.texto === e.porque), `falta la explicación en español: ${e.porque}`);
+  }
+  assert.ok(!mia.some((n) => n.texto === 'Bien dicho'));
 });
 
-await prueba('corrección en pantalla: una sugerencia va en un tercer color, una frase bien dicha lleva su marca verde, y sin dato no se pinta nada', async () => {
+await prueba('corrección en pantalla: cada corrección se pinta en la burbuja de su turno, nunca en otra, llegue en el orden que llegue', async () => {
+  const p = await pantallaDeVoz();
+  await hablando(p);
+  p.g.socket.onmessage({ data: binario(oyo('Walk around.')) });
+  p.g.socket.onmessage({ data: binario(dijo('Where do you walk?', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(oyo("We doesn't have a good relationship.")) });
+  p.g.socket.onmessage({ data: binario(dijo('I see.', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(oyo("What's going?")) });
+  p.g.socket.onmessage({ data: binario(dijo('Ok.', { turnComplete: true })) });
+  // The second turn's review arrives first (the first one took longer), as on 24 dec 2026.
+  p.g.socket.onmessage({ data: binario(revision(2, "We doesn't have a good relationship.", [err("doesn't", "don't", 'Con "we" se usa "don\'t".')])) });
+  let arbol = await p.dibujar();
+  const walk = () => burbujaCon(p, arbol, 'Walk around.');
+  assert.ok(!walk().some((n) => n.type === 'Icon' || n.texto === 'Se dice: '), '«Walk around.» muestra la corrección de otra frase');
+  assert.deepEqual(marcados(burbujaCon(p, arbol, 'have a good relationship.')).map((n) => n.hijos[0].texto), ["doesn't"]);
+  p.g.socket.onmessage({ data: binario(revision(1, 'Walk around.', [])) });
+  arbol = await p.dibujar();
+  assert.ok(walk().some((n) => n.texto === 'Bien dicho') && walk().some((n) => n.type === 'Icon' && n.props.name === 'check' && n.props.color === p.g.color.correct), 'una frase bien dicha lleva su palomita verde');
+  assert.equal(marcados(walk()).length, 0);
+  // A review whose sentence is not the one in that bubble, or of a turn that does not exist, paints nothing.
+  p.g.socket.onmessage({ data: binario(revision(3, "We doesn't have a good relationship.", [err("doesn't", "don't")])) });
+  p.g.socket.onmessage({ data: binario(revision(9, "What's going?", [err("What's going", "What's going on")])) });
+  arbol = await p.dibujar();
+  const tercera = burbujaCon(p, arbol, "What's going?");
+  assert.ok(!tercera.some((n) => n.type === 'Icon' || estiloDe(n).textDecorationLine === 'underline'), 'se pintó una corrección que no era de esa frase');
+  p.g.socket.onmessage({ data: binario(revision(3, "What's going?", [err("What's going", "What's going on", 'La expresión completa lleva "on".'), err('palabras que no dijo', 'x')])) });
+  arbol = await p.dibujar();
+  assert.deepEqual(marcados(burbujaCon(p, arbol, "What's going?")).map((n) => n.hijos[0].texto), ["What's going"]);
+  assert.equal(burbujaCon(p, arbol, "What's going?").filter((n) => n.texto === 'Se dice: ').length, 1, 'un error cuyas palabras no están en la frase no se pinta');
+});
+
+await prueba('corrección en pantalla: cuando Wero repite mi frase corregida, primero va lo que dije en rojo, chico y tachado, y enseguida lo correcto en verde', async () => {
+  const p = await pantallaDeVoz();
+  await hablando(p);
+  p.g.socket.onmessage({ data: binario(oyo("We doesn't have a good relationship.")) });
+  p.g.socket.onmessage({ data: binario(dijo("That is very honest of you. We DON'T have a good relationship. Why is that?", { turnComplete: true })) });
+  let arbol = await p.dibujar();
+  let deWero = burbujaCon(p, arbol, 'That is very honest of you.');
+  assert.ok(!deWero.some((n) => estiloDe(n).textDecorationLine), 'sin dato del corrector no se pinta nada en la respuesta de Wero');
+  p.g.socket.onmessage({ data: binario(revision(1, "We doesn't have a good relationship.", [err("doesn't", "don't", 'Con "we" se usa "don\'t".')])) });
+  arbol = await p.dibujar();
+  deWero = burbujaCon(p, arbol, 'That is very honest of you.');
+  const hojas = deWero.filter((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto !== undefined);
+  const iAntes = hojas.findIndex((n) => n.hijos[0].texto === "doesn't");
+  const iBien = hojas.findIndex((n) => n.hijos[0].texto === "DON'T");
+  assert.ok(iAntes >= 0 && iBien === iAntes + 1, 'lo que dije debe ir justo antes de la forma correcta');
+  const antes = estiloDe(hojas[iAntes]);
+  assert.equal(antes.color, p.g.color.riskStrong, 'lo que dije va en rojo');
+  assert.equal(antes.textDecorationLine, 'line-through', 'lo que dije va tachado: no puede depender solo del color');
+  const base = estiloDe(deWero.find((n) => n.type === 'Text' && n.props.accessibilityLanguage === 'en-US'));
+  assert.ok(antes.fontSize < base.fontSize, 'lo que dije va más chico que el resto');
+  assert.equal(estiloDe(hojas[iBien]).color, p.g.color.correct, 'lo correcto va en verde');
+  // "go" inside "going" is not the right form being said.
+  p.g.socket.onmessage({ data: binario(oyo('We goes there.')) });
+  p.g.socket.onmessage({ data: binario(dijo('Are you going today?', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(revision(2, 'We goes there.', [err('goes', 'go', 'Con "we" el verbo va sin -s: we go.')])) });
+  arbol = await p.dibujar();
+  assert.ok(!burbujaCon(p, arbol, 'Are you going today?').some((n) => estiloDe(n).textDecorationLine), 'se marcó «go» dentro de «going»');
+  assert.deepEqual(marcados(burbujaCon(p, arbol, 'We goes there.')).map((n) => n.hijos[0].texto), ['goes']);
+});
+
+await prueba('corrección en pantalla: una sugerencia va en un tercer color con su ícono, y sin dato no se pinta nada', async () => {
   const p = await pantallaDeVoz();
   await hablando(p);
   p.g.socket.onmessage({ data: binario(oyo('I will tell my pop.')) });
-  p.g.socket.onmessage({ data: binario(correccionDelModelo('c1', { clase: 'sugerencia', dijo: 'my pop', correcto: 'my dad' })) });
-  p.g.socket.onmessage({ data: binario(dijo("You can say 'my dad' when you talk to him.", { turnComplete: true })) });
-  p.g.socket.onmessage({ data: binario(oyo('I went to the park.')) });
-  p.g.socket.onmessage({ data: binario(correccionDelModelo('c2', { clase: 'bien' })) });
-  p.g.socket.onmessage({ data: binario(dijo('Great. What did you do there?', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(dijo('Nice. When?', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(revision(1, 'I will tell my pop.', [err('my pop', 'my dad', 'Es más común decir "my dad".', 'sugerencia')])) });
   p.g.socket.onmessage({ data: binario(oyo('We played soccer.')) });
-  p.g.socket.onmessage({ data: binario(dijo('Nice.', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(dijo('Great.', { turnComplete: true })) });
   const arbol = await p.dibujar();
   const tercer = p.g.color.accent;
-  assert.ok(tercer !== p.g.color.wrong && tercer !== p.g.color.correct, 'la sugerencia necesita un color propio');
-
+  assert.ok(tercer !== p.g.color.riskStrong && tercer !== p.g.color.correct, 'la sugerencia necesita un color propio');
   const sugerida = burbujaCon(p, arbol, 'I will tell my pop.');
-  const marca = sugerida.find((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === 'my pop');
-  assert.ok(marca, 'la parte sugerida no está señalada');
-  assert.equal(estiloDe(marca).color, tercer, 'una sugerencia no es un error: no va en el color de error');
-  assert.ok(sugerida.some((n) => n.type === 'Icon' && n.props.name === 'hint'));
+  assert.deepEqual(marcados(sugerida).map((n) => [n.hijos[0].texto, estiloDe(n).color]), [['my pop', tercer]], 'una sugerencia no es un error: no va en rojo');
+  assert.ok(sugerida.some((n) => n.type === 'Icon' && n.props.name === 'hint' && n.props.color === tercer));
   assert.ok(sugerida.some((n) => n.texto === 'También puedes decir: '));
-  const respuesta = burbujaCon(p, arbol, "You can say 'my dad' when you talk to him.");
-  assert.equal(estiloDe(respuesta.find((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === 'my dad')).color, tercer);
-
-  const bien = burbujaCon(p, arbol, 'I went to the park.');
-  assert.ok(bien.some((n) => n.type === 'Icon' && n.props.name === 'check' && n.props.color === p.g.color.correct), 'una frase bien dicha no lleva su marca verde');
-  assert.ok(bien.some((n) => n.texto === 'Bien dicho'));
-  assert.ok(!bien.some((n) => estiloDe(n).textDecorationLine === 'underline'), 'en una frase bien dicha no hay nada que señalar');
-
-  for (const texto of ['We played soccer.', 'Nice.', 'Great. What did you do there?']) {
+  for (const texto of ['We played soccer.', 'Great.', 'Nice. When?']) {
     const sinDato = burbujaCon(p, arbol, texto);
-    assert.ok(!sinDato.some((n) => n.type === 'Icon' || estiloDe(n).textDecorationLine === 'underline'), `sin dato del modelo se pintó algo en «${texto}»`);
+    assert.ok(!sinDato.some((n) => n.type === 'Icon' || estiloDe(n).textDecorationLine), `sin dato del corrector se pintó algo en «${texto}»`);
   }
 });
 
@@ -751,12 +813,12 @@ await prueba('historial: al quedarse sin minutos el aviso va arriba y la convers
   const p = await pantallaDeVoz(guardado);
   await hablando(p);
   p.g.socket.onmessage({ data: binario(oyo('I goed to the store.')) });
-  p.g.socket.onmessage({ data: binario(correccionDelModelo('c1', { clase: 'error', dijo: 'goed', correcto: 'went' })) });
   p.g.socket.onmessage({ data: binario(dijo('We say went.', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(revision(1, 'I goed to the store.', [err('goed', 'went', 'El pasado de "go" es "went".')])) });
   await p.dibujar();
   assert.equal(guardado.historial.length, 1, 'la conversación no se guardó al terminar el turno');
   assert.deepEqual(guardado.historial[0].lineas.map((l) => l.texto.trim()), ['I goed to the store.', 'We say went.']);
-  assert.deepEqual(guardado.historial[0].lineas[0].correccion, { clase: 'error', dijo: 'goed', correcto: 'went' }, 'la corrección no se guardó con su frase');
+  assert.deepEqual(guardado.historial[0].lineas[0].errores, [err('goed', 'went', 'El pasado de "go" es "went".')], 'la corrección no se guardó con su frase');
   assert.ok(!JSON.stringify(guardado.historial).includes('inlineData'), 'en el teléfono solo se guarda texto, nunca audio');
 
   p.g.socket.onmessage({ data: binario({ wero: 'fin', motivo: 'sin_minutos' }) });
@@ -792,12 +854,56 @@ await prueba('historial: guarda lo dicho, sustituye la misma conversación, no g
   assert.deepEqual(items.map((i) => (i.tipo === 'fecha' ? 'fecha' : i.linea.texto)), ['fecha', 'Hi', 'Hello']);
 });
 
-await prueba('historial: se borra con la cuenta (su llave está en la lista de lo que se borra del usuario)', async () => {
-  const fuente = fs.readFileSync(path.join(ROOT, 'src/services/historialVoz.ts'), 'utf8');
+// Storage changed on purpose (24 dec 2026): the voice session and the conversations left AsyncStorage (which Android
+// backs up) for files in `voz/`, a folder the backup leaves out (check:privacidad proves the rule).
+await prueba('guardado: sesión e historial viven en archivos de voz/, lo que había en AsyncStorage se muda, y al borrar no queda nada en ningún lado', async () => {
+  const disco = new Map();
+  const viejo = new Map([['wero:voz:historial:7', JSON.stringify([{ inicio: 5, lineas: [{ id: 1, quien: 'tu', texto: 'Hi there', cerrada: true }] }])], ['wero:voz:sesion:123456', JSON.stringify({ token: 'w1.123456.9.firma', expiraMs: 99 })]]);
+  globalThis.__voz = { disco, viejo };
+  const FALSOS = {
+    'expo-file-system': `const d = globalThis.__voz.disco;
+      export const Paths = { document: 'doc' };
+      export class Directory { constructor(...p) { this.uri = p.map((x) => x.uri ?? x).join('/'); } get exists() { return d.has(this.uri + '/'); } create() { d.set(this.uri + '/', null); } }
+      export class File { constructor(...p) { this.uri = p.map((x) => x.uri ?? x).join('/'); this.dir = p[0].uri + '/'; } get exists() { return d.has(this.uri); }
+        create() { if (!d.has(this.dir)) throw new Error('no folder'); d.set(this.uri, ''); } write(t) { if (!d.has(this.uri)) throw new Error('no file'); d.set(this.uri, t); }
+        async text() { return d.get(this.uri); } delete() { d.delete(this.uri); } }`,
+    '@react-native-async-storage/async-storage': `const v = globalThis.__voz.viejo; export default { getItem: async (k) => v.get(k) ?? null, removeItem: async (k) => { v.delete(k); }, setItem: async () => { throw new Error('lo de voz no se escribe en AsyncStorage'); } };`,
+  };
+  const historial = await importarTs('src/services/historialVoz.ts', FALSOS);
+  const sesion = await importarTs('src/services/sesionVoz.ts', FALSOS);
+  assert.deepEqual((await historial.leerHistorialVoz(7)).map((c) => c.lineas[0].texto), ['Hi there'], 'lo guardado antes no se debe perder');
+  assert.deepEqual(await sesion.leerSesionVoz('123456'), { token: 'w1.123456.9.firma', expiraMs: 99 });
+  assert.equal(viejo.size, 0, 'lo de voz sigue en AsyncStorage, que sí entra al respaldo');
+  assert.deepEqual([...disco.keys()].sort(), ['doc/voz/', 'doc/voz/historial-7.json', 'doc/voz/sesion-123456.json']);
+  await historial.guardarHistorialVoz(7, [{ inicio: 6, lineas: [{ id: 1, quien: 'tu', texto: 'Bye', cerrada: true }] }]);
+  assert.deepEqual((await historial.leerHistorialVoz(7)).map((c) => c.inicio), [6]);
+  assert.deepEqual(await historial.leerHistorialVoz(8), [], 'cada usuario tiene lo suyo');
+  viejo.set('wero:voz:historial:7', '[]');
+  await historial.borrarHistorialVoz(7);
+  await sesion.olvidarSesionVoz('123456');
+  assert.deepEqual([...disco.keys()], ['doc/voz/'], 'al borrar quedó algo de voz en el teléfono');
+  assert.equal(viejo.size, 0);
+  // Deleting the user's data goes through that same function.
   const borrado = fs.readFileSync(path.join(ROOT, 'src/services/cuenta/borrado.ts'), 'utf8');
-  const plantilla = fuente.match(/`(wero:voz:historial:)\$\{usuarioId\}`/)?.[1];
-  assert.ok(plantilla, 'no se encontró la llave del historial');
-  assert.ok(borrado.includes(`\`${plantilla}\${usuarioId}\``), 'borrar la cuenta o los datos dejaría las conversaciones de voz en el teléfono');
+  assert.match(borrado.match(/async function vaciarUsuario[\s\S]*?\n}/)?.[0] ?? '', /await borrarHistorialVoz\(usuarioId\)/, 'borrar la cuenta o los datos dejaría las conversaciones de voz en el teléfono');
+});
+
+await prueba('borrar la cuenta le avisa al Worker con la sesión guardada, para que esa sesión deje de servir; sin red no truena', async () => {
+  const canje = await importarTs('src/services/canjeSesionVoz.ts', REEMPLAZOS);
+  const pedidos = [];
+  const enviar = async (url, cabeceras) => { pedidos.push([url, cabeceras.Authorization]); return { status: 200, cuerpo: { olvidada: true } }; };
+  assert.equal(await canje.olvidarCuentaDeVoz(SUB, enviar, async () => ({ token: 'w1.sesion', expiraMs: 1 })), true);
+  assert.equal(pedidos.length, 1);
+  assert.match(pedidos[0][0], /\/voz\/olvidar$/);
+  assert.equal(pedidos[0][1], 'Bearer w1.sesion');
+  assert.equal(await canje.olvidarCuentaDeVoz(SUB, enviar, async () => null), false, 'sin sesión guardada no hay nada que invalidar');
+  assert.equal(pedidos.length, 1);
+  assert.equal(await canje.olvidarCuentaDeVoz(SUB, async () => { throw new Error('sin red'); }, async () => ({ token: 'w1.sesion', expiraMs: 1 })), false);
+  assert.equal(await canje.olvidarCuentaDeVoz(SUB, async () => ({ status: 401, cuerpo: null }), async () => ({ token: 'w1.sesion', expiraMs: 1 })), false);
+  // The account deletion calls it before forgetting the session on the phone.
+  const tienda = fs.readFileSync(path.join(ROOT, 'src/estado/useAuthStore.ts'), 'utf8');
+  const eliminar = tienda.slice(tienda.indexOf('eliminarCuenta: async'));
+  assert.ok(eliminar.indexOf('olvidarCuentaDeVoz(') > 0 && eliminar.indexOf('olvidarCuentaDeVoz(') < eliminar.indexOf('olvidarSesionVoz('), 'al borrar la cuenta hay que avisar al Worker antes de tirar la sesión');
 });
 
 // Mechanism changed on purpose (24 dec 2026): scrolling to the end after each piece of text arrived late on the phone

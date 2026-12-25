@@ -1,4 +1,4 @@
-import { textoVisible, type Correccion, type LineaVoz } from './transcripcionVoz';
+import { textoVisible, type ErrorVoz, type LineaVoz } from './transcripcionVoz';
 
 /**
  * The voice conversations kept on the phone: only their text and corrections, never audio. They stay readable when
@@ -26,7 +26,7 @@ export function conConversacion(historial: readonly ConversacionVoz[], conversac
 
 export type ItemVoz =
   | { clave: string; tipo: 'fecha'; inicio: number }
-  | { clave: string; tipo: 'linea'; linea: LineaVoz; /** On Wero's lines: the correction of what the person had just said. */ respondeA?: Correccion };
+  | { clave: string; tipo: 'linea'; linea: LineaVoz; /** On Wero's lines: what the corrector found in what the person had just said. */ respondeA?: ErrorVoz[] };
 
 /**
  * Everything the screen lists, oldest first: each kept conversation under its date, then the one going on now. The
@@ -35,10 +35,10 @@ export type ItemVoz =
 export function itemsDeVoz(historial: readonly ConversacionVoz[], actual: ConversacionVoz | null): ItemVoz[] {
   const todas = [...historial.filter((c) => c.inicio !== actual?.inicio), ...(actual && tieneAlgo(actual.lineas) ? [actual] : [])];
   return todas.flatMap((c) => {
-    let pendiente: Correccion | undefined;
+    let pendiente: ErrorVoz[] | undefined;
     const lineas = c.lineas.filter((l) => textoVisible(l) !== '').map((linea): ItemVoz => {
       if (linea.quien === 'tu') {
-        pendiente = linea.correccion && linea.correccion.clase !== 'bien' ? linea.correccion : undefined;
+        pendiente = linea.errores && linea.errores.length > 0 ? linea.errores : undefined;
         return { clave: `${c.inicio}:${linea.id}`, tipo: 'linea', linea };
       }
       const respondeA = pendiente;
