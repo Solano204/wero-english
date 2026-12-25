@@ -67,8 +67,11 @@ const styles = StyleSheet.create({
     gap: space.xs,
     padding: space.md,
     borderRadius: radius.md,
+    // Con borde desde el principio, Android sí redondea el fondo que aparece al activarse.
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
-  lineaActiva: { backgroundColor: color.cardVidrio },
+  lineaActiva: { backgroundColor: color.cardVidrio, borderColor: color.cardVidrio },
   en: {
     fontFamily: font.family.heading,
     fontSize: font.size.md,

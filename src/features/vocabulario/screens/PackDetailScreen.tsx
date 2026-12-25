@@ -33,6 +33,7 @@ export function PackDetailScreen() {
 
       <Carga
         carga={carga}
+        style={styles.scroll}
         esqueleto={
           <ProveedorEsqueleto etiqueta="Cargando las frases" style={styles.lista}>
             {Array.from({ length: 6 }, (_, i) => (

@@ -210,6 +210,7 @@ export function HablarScreen() {
                   icono="headphones"
                   etiqueta="Oír tu grabación"
                   tamano="lg"
+                  style={styles.lado}
                   disabled={fase !== 'reposo' || !miGrabacion}
                   onPress={() => void audio.play(miGrabacion)}
                 />
@@ -220,7 +221,7 @@ export function HablarScreen() {
                   etiqueta="Hablar"
                   onPress={() => void hablarAhora(actual)}
                 />
-                <IconButton icono="arrow-right" etiqueta="Siguiente frase" tamano="lg" tono="contraste" onPress={() => siguiente(entries.length)} />
+                <IconButton icono="arrow-right" etiqueta="Siguiente frase" tamano="lg" tono="contraste" style={styles.lado} onPress={() => siguiente(entries.length)} />
               </View>
             </View>
           ) : (
@@ -282,6 +283,8 @@ const styles = StyleSheet.create({
   espanol: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
   audios: { flexDirection: 'row', gap: space.sm },
   escucha: { alignItems: 'center', gap: space.md },
+  // A la altura del círculo del micrófono, no de su texto.
+  lado: { marginTop: space.xl },
   controles: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: space.xxl, paddingVertical: space.md },
   parcial: { fontFamily: font.family.body, fontSize: font.size.md, color: color.accent, textAlign: 'center' },
   aviso: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },

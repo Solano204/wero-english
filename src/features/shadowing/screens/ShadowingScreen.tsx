@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { BotonMicrofono, Button, Card, Carga, EmptyState, Header, IconButton, NotaInfo, Screen, type IconName } from '@/shared/ui';
+import { miles } from '@/domain/texto';
 import { useShadowing } from '@/features/shadowing/hooks/useShadowing';
 import { color, font, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
@@ -32,7 +33,7 @@ export function ShadowingScreen() {
 
   return (
     <Screen style={styles.pantalla}>
-      <Header onBack={() => nav.goBack()} title="Shadowing" subtitle={`Frase ${s.indice + 1} de ${s.total}`} />
+      <Header onBack={() => nav.goBack()} title="Shadowing" subtitle={`Frase ${miles(s.indice + 1)} de ${miles(s.total)}`} />
       <ScrollView style={styles.lleno} contentContainerStyle={styles.cuerpo} showsVerticalScrollIndicator={false}>
         <Card style={styles.tarjeta}>
           <Text style={styles.en} accessibilityLanguage="en-US">
@@ -72,7 +73,7 @@ export function ShadowingScreen() {
 }
 
 function Redondo({ label, icono, principal = false, onPress }: { label: string; icono: IconName; principal?: boolean; onPress: () => void }) {
-  return <IconButton icono={icono} etiqueta={label} tamano="lg" tono={principal ? 'contraste' : 'claro'} onPress={onPress} />;
+  return <IconButton icono={icono} etiqueta={label} tamano="lg" tono={principal ? 'contraste' : 'claro'} style={styles.lado} onPress={onPress} />;
 }
 
 const styles = StyleSheet.create({
@@ -84,5 +85,7 @@ const styles = StyleSheet.create({
   es: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.45, color: color.textMuted },
   fila: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   pista: { paddingHorizontal: space.md, textAlign: 'center', fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
+  // A la altura del círculo del micrófono, no de su texto.
+  lado: { marginTop: space.xl },
   controles: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: space.sm },
 });
