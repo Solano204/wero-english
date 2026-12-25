@@ -67,7 +67,7 @@ interface SessionState {
     filter: ContentFilter,
     meta: number,
     nuevasPorDia: number,
-    opciones?: { soloNuevas?: boolean; rutina?: boolean }
+    opciones?: { soloNuevas?: boolean; rutina?: boolean; packId?: string }
   ) => Promise<void>;
   answer: (
     usuarioId: number,
@@ -146,9 +146,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
     meta: number,
     nuevasPorDia: number,
     soloNuevas: boolean,
-    rutina: boolean
+    rutina: boolean,
+    packId?: string
   ): Promise<void> {
-    const filtro = filtroEstudio(filter);
+    const filtro = filtroEstudio(filter, packId);
+    // Quien pide solo nuevas o un pack lo pidió a propósito: el tope diario de nuevas no le cierra la puerta.
+    const sinTope = soloNuevas || packId !== undefined;
     filtroSesion = filtro;
 
     let due: Awaited<ReturnType<typeof getDueCards>>;
@@ -167,8 +170,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const excluir = await leerSinContestar(usuarioId);
       const armada = await armarSesion({
         size: meta,
-        nuevasPorDia: soloNuevas ? meta : nuevasPorDia,
-        yaHoy: soloNuevas ? 0 : await getNuevasHoy(usuarioId),
+        nuevasPorDia: sinTope ? meta : nuevasPorDia,
+        yaHoy: sinTope ? 0 : await getNuevasHoy(usuarioId),
         traerNuevas: (n) => getNewCards(usuarioId, filtro, n, sal),
         traerVencidas: soloNuevas ? async () => [] : (n) => getDueCards(usuarioId, filtro, n),
         excluir,
@@ -241,7 +244,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     const rutina = Boolean(opciones?.rutina);
     set({ phase: 'loading', feedback: null, summary: null, pendientes: 0, soloNuevas, enRutina: rutina });
     try {
-      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, soloNuevas, rutina);
+      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, soloNuevas, rutina, opciones?.packId);
     } catch (err) {
       if (__DEV__) console.warn('[estudio] no se pudo armar la sesión', err);
       engine = null;

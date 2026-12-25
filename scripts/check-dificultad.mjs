@@ -5,7 +5,8 @@
  *
  *  - con un nivel apagado, ni las vencidas ni las nuevas ni los conteos traen frases de ese nivel;
  *  - las vencidas apagadas se cuentan por nivel: prendidas + apagadas = todas, así que ninguna se pierde;
- *  - el texto las dice («23 repasos en Difícil (apagado)»), y Practicar y el final de Estudiar lo pintan.
+ *  - el texto las dice («23 repasos en Difícil (apagado)»), y Practicar y el final de Estudiar lo pintan;
+ *  - «Estudiar este pack» arma la sesión solo con ese pack, y sin él la sesión no se limita a ninguno.
  */
 import assert from 'node:assert/strict';
 import { baseConMigraciones, consulta, importarTs, leer } from './lib/importarTs.mjs';
@@ -83,6 +84,23 @@ await prueba('Practicar y el final de Estudiar lo piden y lo pintan', () => {
   assert.match(leer('src/features/estudio/hooks/useSessionStore.ts'), /getVencidasApagadas\(usuarioId, filtro\)/);
   assert.match(leer('src/features/estudio/screens/StudyScreen.tsx'), /apagadas=\{apagadas\}/);
   assert.match(leer('src/features/estudio/components/FinDelDia.tsx'), /<AvisoApagados apagados=\{apagadas\}/);
+});
+
+await prueba('«Estudiar este pack» trae solo ese pack, con la Dificultad de Ajustes', () => {
+  const AJUSTES = { modoLimpio: false, niveles: [1, 2], packs: ['otro'] };
+  db.run("UPDATE entrada SET pack_final = CASE WHEN id % 2 = 0 THEN 'uno' ELSE 'otro' END;");
+  const traer = (filtro) => [...filas(cola.consultaVencidas(1, filtro, 500, AHORA)), ...filas(cola.consultaNuevas(1, 7, filtro, 500))];
+  const delPack = traer(filtroEstudio(AJUSTES, 'uno'));
+  assert.ok(delPack.length > 0 && delPack.every((e) => e.pack_final === 'uno' && e.nivel !== 3));
+  assert.equal(new Set(traer(filtroEstudio(AJUSTES)).map((e) => e.pack_final)).size, 2);
+
+  const store = leer('src/features/estudio/hooks/useSessionStore.ts');
+  assert.match(store, /filtroEstudio\(filter, packId\)/);
+  assert.match(store, /opciones\?\.packId\)/);
+  const arranques = leer('src/features/estudio/hooks/useSesionEstudio.ts').match(/void start\([\s\S]*?\}\);/g);
+  assert.equal(arranques.length, 2);
+  for (const a of arranques) assert.match(a, /packId: params\?\.packId/);
+  assert.match(leer('src/features/vocabulario/screens/PackDetailScreen.tsx'), /navigate\('Study', \{ packId: params\.packId \}\)/);
 });
 
 console.log(`\ncheck:dificultad ${total} pruebas ok`);

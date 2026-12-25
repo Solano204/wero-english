@@ -34,9 +34,13 @@ export const MAX_REINSERCIONES = 1;
 export const REINSERCION_MIN = 3;
 export const REINSERCION_MAX = 5;
 
-/** Lo que cuenta en Estudiar, HOY y los avisos: modo limpio y Dificultad de Ajustes, nunca un pack ni un mundo. */
-export function filtroEstudio(f: ContentFilter): ContentFilter {
-  return { modoLimpio: f.modoLimpio, niveles: f.niveles };
+/**
+ * Lo que cuenta en Estudiar, HOY y los avisos: modo limpio y Dificultad de Ajustes, nunca un pack ni un mundo.
+ * Solo «Estudiar este pack» manda `packId`, y entonces la sesión sale de ese pack.
+ */
+export function filtroEstudio(f: ContentFilter, packId?: string): ContentFilter {
+  const base = { modoLimpio: f.modoLimpio, niveles: f.niveles };
+  return packId ? { ...base, packs: [packId] } : base;
 }
 
 /** La Dificultad de Ajustes, por nivel. */

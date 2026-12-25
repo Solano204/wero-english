@@ -19,6 +19,8 @@ interface Props {
   nuevasCatalogo: number;
   /** Repasos vencidos de niveles apagados en Ajustes. */
   apagadas: readonly RepasosApagados[];
+  /** La sesión fue de un solo pack: los conteos son de ese pack, no de todo el día. */
+  dePack: boolean;
   onAjustes: () => void;
   onSeguirRepasando: () => void;
   onAprenderNuevas: () => void;
@@ -41,6 +43,7 @@ export function FinDelDia({
   proximoRepaso,
   nuevasCatalogo,
   apagadas,
+  dePack,
   onAjustes,
   onSeguirRepasando,
   onAprenderNuevas,
@@ -60,7 +63,7 @@ export function FinDelDia({
     >
       <View style={styles.textos}>
         <Text style={styles.titulo} accessibilityRole="header">
-          {quedan ? 'Sesión terminada' : 'Terminaste por hoy'}
+          {quedan || dePack ? 'Sesión terminada' : 'Terminaste por hoy'}
         </Text>
         {resumen && resumen.total > 0 ? (
           <Text style={styles.linea}>
@@ -68,14 +71,13 @@ export function FinDelDia({
           </Text>
         ) : null}
         {quedan ? (
-          <Text style={styles.linea}>{`Te quedan ${conteo(pendientes, 'repaso', 'repasos')} para hoy.`}</Text>
+          <Text style={styles.linea}>{`Te quedan ${conteo(pendientes, 'repaso', 'repasos')} ${dePack ? 'de este pack' : 'para hoy'}.`}</Text>
         ) : proximoRepaso !== null ? (
-          <Text style={styles.linea}>{`Tus próximos repasos: ${etiquetaProximoRepaso(proximoRepaso)}.`}</Text>
+          <Text style={styles.linea}>{`Tus próximos repasos${dePack ? ' de este pack' : ''}: ${etiquetaProximoRepaso(proximoRepaso)}.`}</Text>
         ) : null}
         {!quedan && sinNuevas ? (
           <Text style={styles.linea}>
-            Ya viste todas las frases del catálogo con tus filtros actuales. Puedes seguir con Frases sueltas o con un
-            juego.
+            {`Ya viste todas las frases ${dePack ? 'de este pack' : 'del catálogo'} con tus filtros actuales. Puedes seguir con Frases sueltas o con un juego.`}
           </Text>
         ) : null}
         <AvisoApagados apagados={apagadas} onAjustes={onAjustes} />

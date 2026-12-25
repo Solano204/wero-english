@@ -72,6 +72,7 @@ export function StudyScreen() {
           proximoRepaso={proximoRepaso}
           nuevasCatalogo={nuevasCatalogo}
           apagadas={apagadas}
+          dePack={params?.packId !== undefined}
           onAjustes={() => nav.replace('Settings', undefined)}
           onSeguirRepasando={seguirRepasando}
           onAprenderNuevas={aprenderNuevas}
