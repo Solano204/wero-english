@@ -120,6 +120,26 @@ export const useSessionStore = create<SessionState>((set, get) => {
     }, AVANZAR_COOLDOWN_MS);
   }
 
+  /** Pasa a la tarjeta que sigue; `antes` toca el motor primero (Saltar). Sin más tarjetas, la sesión termina. */
+  function avanzar(antes?: (e: StudySession) => void): void {
+    // Si ya se está procesando un avance, este toque se ignora: sin
+    // esto, tocar "Siguiente" rápido podía disparar dos audios de
+    // frase encimados de tarjetas distintas.
+    if (!engine || get().avanzando) return;
+    marcarAvanzando();
+    // Corta lo que esté sonando ANTES de cambiar de tarjeta: si no, el
+    // audio automático de la nueva se pone a competir con el de la
+    // anterior, que es justo el síntoma reportado.
+    audio.stop();
+    antes?.(engine);
+    const card = engine.current();
+    if (!card) {
+      set({ phase: 'finished', card: null, feedback: null, remaining: 0 });
+      return;
+    }
+    set({ card, siguienteImagen: engine.imagenSiguiente(), feedback: null, remaining: engine.remaining });
+  }
+
   /** Lo que dice el estado final: cuándo vuelve el próximo repaso y cuántas nuevas quedan en el catálogo. */
   async function datosDeCierre(
     usuarioId: number,
@@ -290,37 +310,9 @@ export const useSessionStore = create<SessionState>((set, get) => {
     });
   },
 
-  next: () => {
-    // Si ya se está procesando un avance, este toque se ignora: sin
-    // esto, tocar "Siguiente" rápido podía disparar dos audios de
-    // frase encimados de tarjetas distintas.
-    if (!engine || get().avanzando) return;
-    marcarAvanzando();
-    // Corta lo que esté sonando ANTES de cambiar de tarjeta: si no, el
-    // audio automático de la nueva se pone a competir con el de la
-    // anterior, que es justo el síntoma reportado.
-    audio.stop();
-    const card = engine.current();
-    if (!card) {
-      set({ phase: 'finished', card: null, feedback: null });
-      return;
-    }
-    set({ card, siguienteImagen: engine.imagenSiguiente(), feedback: null, remaining: engine.remaining });
-  },
+  next: () => avanzar(),
 
-  skip: () => {
-    if (!engine || get().avanzando) return;
-    marcarAvanzando();
-    audio.stop();
-    engine.skip();
-    const card = engine.current();
-    // Saltar la última tarjeta también termina la sesión: sin esto quedaba una pantalla vacía.
-    if (!card) {
-      set({ phase: 'finished', card: null, feedback: null, remaining: 0 });
-      return;
-    }
-    set({ card, siguienteImagen: engine.imagenSiguiente(), feedback: null, remaining: engine.remaining });
-  },
+  skip: () => avanzar((e) => e.skip()),
 
   finish: async (usuarioId) => {
     // Candado sincrónico: el botón físico de atrás a veces entrega el
