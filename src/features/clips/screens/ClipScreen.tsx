@@ -2,9 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { Button, EmptyState, Header, Screen } from '@/shared/ui';
+import { conteo } from '@/domain/texto';
 import { LineasClip } from '@/features/clips/components/LineasClip';
 import { ReproductorYoutube } from '@/features/clips/components/ReproductorYoutube';
-import { useClip } from '@/features/clips/hooks/useClip';
+import { VELOCIDAD_LENTA, useClip } from '@/features/clips/hooks/useClip';
 import { color, font, layout, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -12,13 +13,13 @@ import type { RootStackParams } from '@/types/rutas';
 export function ClipScreen() {
   const nav = useNavigation();
   const { params } = useRoute<RouteProp<RootStackParams, 'Clip'>>();
-  const { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar } = useClip(params.clipId);
+  const { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId);
   const volver = () => nav.goBack();
 
   return (
     <Screen padded={false} style={styles.pantalla}>
       <View style={styles.encabezado}>
-        <Header onBack={volver} title={clip?.titulo ?? 'Clip'} subtitle={clip?.pelicula} />
+        <Header onBack={volver} title={clip?.titulo ?? 'Clip'} subtitle={clip ? [clip.pelicula, conteo(clip.lineas.length, 'línea')].filter(Boolean).join(' · ') : undefined} />
       </View>
       {!clip || problema === 'no_disponible' ? (
         <EmptyState
@@ -38,14 +39,27 @@ export function ClipScreen() {
         />
       ) : (
         <>
-          <ReproductorYoutube clip={clip} onMensaje={alMensaje} pedidoVolver={pedidoVolver} />
+          <ReproductorYoutube clip={clip} onMensaje={alMensaje} pedidoVolver={pedidoVolver} orden={orden} />
           {fuera ? (
             <View style={styles.fuera} accessibilityLiveRegion="polite">
               <Text style={styles.fueraTexto}>Esta parte del video ya no es de la escena: aquí no hay subtítulos.</Text>
               <Button label="Volver a la escena" icon="repeat" variant="secondary" onPress={volverALaEscena} />
             </View>
           ) : (
-            <LineasClip lineas={clip.lineas} activa={linea} />
+            <>
+              <LineasClip lineas={clip.lineas} activa={linea} />
+              <View style={styles.pie}>
+                <Button
+                  label={`${VELOCIDAD_LENTA}×`}
+                  variant={lento ? 'dark' : 'secondary'}
+                  onPress={alternarLento}
+                  accessibilityLabel={lento ? 'Volver a la velocidad normal' : 'Más lento'}
+                />
+                <View style={styles.crece}>
+                  <Button label="Repetir esta línea" icon="repeat" onPress={repetirLinea} full />
+                </View>
+              </View>
+            </>
           )}
         </>
       )}
@@ -56,6 +70,8 @@ export function ClipScreen() {
 const styles = StyleSheet.create({
   pantalla: { paddingBottom: 0 },
   encabezado: { paddingHorizontal: layout.screenPad, paddingTop: space.md },
+  pie: { flexDirection: 'row', gap: space.sm, paddingHorizontal: layout.screenPad, paddingVertical: space.md, backgroundColor: color.cardVidrio },
+  crece: { flex: 1 },
   fuera: { padding: layout.screenPad, gap: space.md, alignItems: 'center' },
   fueraTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, textAlign: 'center' },
 });

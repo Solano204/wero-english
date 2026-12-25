@@ -15,6 +15,8 @@ interface Props {
   onMensaje: (m: MensajeYoutube) => void;
   /** Each increase takes the video back to the start of the clip: the person asked for it. */
   pedidoVolver?: number;
+  /** Lo último que la persona le pidió al video (repetir la línea, más lento). `n` crece con cada toque. */
+  orden?: { n: number; js: string } | null;
 }
 
 const abrirAfuera = (url: string) => {
@@ -22,7 +24,7 @@ const abrirAfuera = (url: string) => {
 };
 
 /** El reproductor oficial de YouTube, a todo el ancho. Nada se pinta encima: es una regla de YouTube. */
-export function ReproductorYoutube({ clip, onMensaje, pedidoVolver = 0 }: Props) {
+export function ReproductorYoutube({ clip, onMensaje, pedidoVolver = 0, orden = null }: Props) {
   const web = useRef<WebView>(null);
   const { width } = useWindowDimensions();
   const source = useMemo(() => ({ html: paginaYoutube(clip), baseUrl: ORIGEN_APP }), [clip]);
@@ -30,6 +32,10 @@ export function ReproductorYoutube({ clip, onMensaje, pedidoVolver = 0 }: Props)
   useEffect(() => {
     if (pedidoVolver > 0) web.current?.injectJavaScript(VOLVER_AL_CLIP);
   }, [pedidoVolver]);
+
+  useEffect(() => {
+    if (orden) web.current?.injectJavaScript(orden.js);
+  }, [orden]);
 
   // YouTube no permite que siga sonando con la pantalla tapada o la app atrás.
   useFocusEffect(useCallback(() => () => web.current?.injectJavaScript(PAUSAR), []));

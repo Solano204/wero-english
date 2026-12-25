@@ -3,7 +3,10 @@ import { StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { leerMinutos } from '@/data/repos/minutosVoz';
+import { leerPendientes } from '@/data/repos/seguir';
 import { textoMinutos } from '@/domain/conversacionVoz';
+import { conteo } from '@/domain/texto';
+import { useSettingsStore } from '@/estado/useSettingsStore';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { TarjetaModoHablar } from '@/features/hablar/components/TarjetaModoHablar';
 import { useCarga } from '@/shared/hooks/useCarga';
@@ -17,9 +20,13 @@ import type { RootStackParams } from '@/types/rutas';
 export function HablarInicioScreen() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
+  const modoLimpio = useSettingsStore((s) => s.modoLimpio);
   // Si los minutos no se pueden leer, la tarjeta sale sin ese dato: la pantalla de Wero lo vuelve a pedir.
   const saldo = useCarga(() => (usuarioId === null ? Promise.resolve(null) : leerMinutos(usuarioId)), [usuarioId], { alEnfocar: true });
   const minutos = saldo.datos ? textoMinutos(saldo.datos) : saldo.estado === 'cargando' && saldo.demora ? 'Viendo tus minutos…' : undefined;
+
+  const pendientes = useCarga(() => (usuarioId === null ? Promise.resolve(null) : leerPendientes(usuarioId, modoLimpio)), [usuarioId, modoLimpio], { alEnfocar: true }).datos;
+  const clips = pendientes?.clipsAMedias ? conteo(pendientes.clipsAMedias, 'clip a medias', 'clips a medias') : undefined;
 
   return (
     <Screen scroll edges={['top']} style={styles.contenido}>
@@ -35,8 +42,8 @@ export function HablarInicioScreen() {
       <SectionTitle title="Más formas de practicar" variante="etiqueta" />
       <TarjetaModoHablar titulo="Repite en voz alta" detalle="Una frase, su pronunciación y Wero te dice qué entendió" icono="waveform" onPress={() => nav.navigate('VozAlta')} />
       <TarjetaModoHablar titulo="Shadowing" detalle="Repite al mismo tiempo que un nativo y compara tu voz" icono="repeat" onPress={() => nav.navigate('Shadowing')} />
-      <TarjetaModoHablar titulo="Clips" detalle="Escenas reales de series con subtítulos en inglés y español" icono="play" tinte="oscuro" onPress={() => nav.navigate('Clips')} />
-      <TarjetaModoHablar titulo="Aventura" detalle="15 historias donde lo que dices cambia el final" icono="explore" tinte="aviso" onPress={() => nav.navigate('AventuraMapa')} />
+      <TarjetaModoHablar titulo="Clips" detalle="Escenas reales de series con subtítulos en inglés y español" icono="play" tinte="oscuro" estado={clips} onPress={() => nav.navigate('Clips')} />
+      <TarjetaModoHablar titulo="Aventura" detalle="15 historias donde lo que dices cambia el final" icono="explore" tinte="aviso" estado={pendientes?.aventura ? `En curso: ${pendientes.aventura.titulo}` : undefined} onPress={() => nav.navigate('AventuraMapa')} />
       <TarjetaModoHablar titulo="Di la palabra" detalle="Palabras que se pronuncian distinto a como se escriben" icono={ICONO_MODO.pares_minimos} onPress={() => nav.navigate('MinimalPairs', undefined)} />
     </Screen>
   );

@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { rutaLenta } from '@/config/medios';
 import { entradasShadowing } from '@/data/repos/shadowing';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { faseTrasGrabar, frasesShadowing, siguienteIndice, type FaseShadowing } from '@/domain/shadowing';
+import { anteriorIndice, faseTrasGrabar, frasesShadowing, siguienteIndice, type FaseShadowing } from '@/domain/shadowing';
 import { useCarga } from '@/shared/hooks/useCarga';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
@@ -71,15 +71,17 @@ export function useShadowing() {
     setComparando(false);
   }, [actual, toma]);
 
-  const siguiente = useCallback(async () => {
+  const mover = useCallback(async (a: (i: number, total: number) => number) => {
     vigente.current = false;
     audio.stop();
     if (audio.grabando()) await audio.terminarGrabacion();
     setToma(null);
     setFase('sin_toma');
     setComparando(false);
-    setIndice((i) => siguienteIndice(i, frases.length));
+    setIndice((i) => a(i, frases.length));
   }, [frases.length]);
+  const siguiente = () => mover(siguienteIndice);
+  const anterior = () => mover(anteriorIndice);
 
-  return { carga, actual, indice, total: frases.length, fase, comparando, sinMicrofono, hoja, oir, oirLento, alternarGrabacion, compararSeguidos, siguiente };
+  return { carga, actual, indice, total: frases.length, fase, comparando, sinMicrofono, hoja, oir, oirLento, alternarGrabacion, compararSeguidos, siguiente, anterior };
 }

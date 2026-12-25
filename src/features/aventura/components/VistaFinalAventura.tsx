@@ -86,7 +86,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingVertical: space.xs,
     borderRadius: radius.pill,
-    borderWidth: 1,
   },
   badgeTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs },
   puntos: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
@@ -103,7 +102,7 @@ const styles = StyleSheet.create({
     fontSize: font.size.xs,
     color: color.accent,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 0.6,
   },
   aprendizajeTexto: {
     fontFamily: font.family.body,
@@ -115,9 +114,9 @@ const styles = StyleSheet.create({
 });
 
 const badgeTono = StyleSheet.create({
-  bueno: { backgroundColor: color.correctSoft, borderColor: color.correct },
-  triste: { backgroundColor: color.accentSoft, borderColor: color.accentBorde },
-  malo: { backgroundColor: color.wrongSoft, borderColor: acento.terracota },
+  bueno: { backgroundColor: color.correctSoft },
+  triste: { backgroundColor: color.accentSoft },
+  malo: { backgroundColor: color.wrongSoft },
 });
 
 const badgeTextoTono = StyleSheet.create({

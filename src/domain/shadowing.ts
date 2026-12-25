@@ -35,6 +35,9 @@ export function frasesShadowing(
 /** La siguiente frase; al final vuelve a la primera. */
 export const siguienteIndice = (i: number, total: number): number => (total > 0 ? (i + 1) % total : 0);
 
+/** La anterior; antes de la primera está la última. */
+export const anteriorIndice = (i: number, total: number): number => (total > 0 ? (i - 1 + total) % total : 0);
+
 /** Lo que hace la pantalla con la grabación: nada todavía, grabando, o ya hay una toma para comparar. */
 export type FaseShadowing = 'sin_toma' | 'grabando' | 'con_toma';
 

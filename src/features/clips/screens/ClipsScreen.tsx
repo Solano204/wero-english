@@ -1,14 +1,15 @@
-import React from 'react';
-import { SectionList, StyleSheet, Text } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useEffectEvent } from 'react';
+import { SectionList, StyleSheet } from 'react-native';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { Buscador, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
+import { conteo } from '@/domain/texto';
 import { GRUPO_SUELTAS } from '@/domain/clips';
 import { FilaClip } from '@/features/clips/components/FilaClip';
 import { useClips } from '@/features/clips/hooks/useClips';
-import { color, font, space } from '@/theme';
+import { space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
@@ -16,7 +17,8 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 /** Clips: escenas de películas y series en YouTube, con subtítulo en inglés y español. Aquí se escoge una. */
 export function ClipsScreen() {
   const nav = useNavigation<Nav>();
-  const { carga, grupos } = useClips();
+  const { params } = useRoute<RouteProp<RootStackParams, 'Clips'>>();
+  const { carga, grupos, consulta, setConsulta } = useClips();
   const { pedir, hoja } = useConsentimiento();
 
   // Antes de cargar nada de YouTube. «Ahora no» deja en la lista.
@@ -24,27 +26,33 @@ export function ClipsScreen() {
     if (await pedir('youtube')) nav.navigate('Clip', { clipId });
   };
 
+  // «Sigue donde te quedaste» en Inicio: se abre ese clip una sola vez, con el mismo permiso.
+  const alEntrar = useEffectEvent(() => {
+    if (params?.abrir) void abrir(params.abrir);
+  });
+  useEffect(() => alEntrar(), []);
+
   return (
     <Screen style={styles.pantalla}>
-      <Header onBack={() => nav.goBack()} title="Clips" />
+      <Header onBack={() => nav.goBack()} title="Clips" subtitle="Escenas de series en YouTube" />
+      <Buscador valor={consulta} onCambio={setConsulta} pista="Busca una escena o una frase" />
       <Carga
         carga={carga}
         style={styles.flex}
         vacio={<EmptyState icon="play" title="Sin clips todavía" body="Aquí van a salir escenas con subtítulos en inglés y español." />}
       >
-        {({ caidos }) => (
+        {({ caidos, avance }) => (
           <SectionList
             sections={grupos}
             keyExtractor={(c) => c.id}
             stickySectionHeadersEnabled={false}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.lista}
-            ListHeaderComponent={
-              <Text style={styles.intro}>Escenas de películas y series en YouTube, con lo que dicen en inglés y en español.</Text>
-            }
-            renderSectionHeader={({ section }) => <SectionTitle title={section.titulo} count={section.data.length} />}
+            keyboardShouldPersistTaps="handled"
+            ListEmptyComponent={<EmptyState icon="search" title="Sin resultados" body="Prueba con otra palabra, en inglés o en español." />}
+            renderSectionHeader={({ section }) => <SectionTitle title={section.titulo} derecha={conteo(section.data.length, 'clip')} />}
             renderItem={({ item, section }) => (
-              <FilaClip clip={item} conPelicula={section.titulo === GRUPO_SUELTAS} caido={item.video in caidos} onAbrir={(id) => void abrir(id)} />
+              <FilaClip clip={item} conPelicula={section.titulo === GRUPO_SUELTAS} caido={item.video in caidos} avance={avance.get(item.id)} onAbrir={(id) => void abrir(id)} />
             )}
           />
         )}
@@ -58,10 +66,4 @@ const styles = StyleSheet.create({
   pantalla: { paddingBottom: 0 },
   flex: { flex: 1 },
   lista: { paddingBottom: space.xxxl },
-  intro: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.5,
-    color: color.textMuted,
-  },
 });

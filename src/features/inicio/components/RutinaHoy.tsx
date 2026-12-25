@@ -11,12 +11,13 @@ interface Props {
   onAlAzar: () => void;
 }
 
+/** Lo que trae la próxima sesión: no es la meta del día, que va aparte junto a su barra. */
 function detalle({ repasos, nuevas }: DatosInicio): string {
   const partes = [
     repasos > 0 ? conteo(repasos, 'repaso') : null,
     nuevas > 0 ? conteo(nuevas, 'frase nueva', 'frases nuevas') : null,
   ].filter(Boolean);
-  return partes.length > 0 ? partes.join(' y ') : 'Ya no te toca nada por hoy';
+  return partes.length > 0 ? `En esta sesión: ${partes.join(' y ')}` : 'Ya no te toca nada por hoy';
 }
 
 /** «Tu rutina de hoy»: lo que trae la próxima sesión, el avance contra la meta y el botón que la abre. */
@@ -38,9 +39,14 @@ export function RutinaHoy({ datos, onEstudiar, onAlAzar }: Props) {
           </Text>
           <Text style={styles.detalle}>{detalle(datos)}</Text>
         </View>
-        <Text style={styles.avance}>{`${hechas} de ${datos.meta}`}</Text>
       </View>
-      <AvanceSesion hechos={hechas} total={datos.meta} />
+      <View style={styles.meta}>
+        <View style={styles.metaFila}>
+          <Text style={styles.detalle}>Tu meta de hoy</Text>
+          <Text style={styles.avance}>{`${hechas} de ${datos.meta} respuestas`}</Text>
+        </View>
+        <AvanceSesion hechos={hechas} total={datos.meta} />
+      </View>
       <View>
         <Button label={etiqueta} onPress={() => onEstudiar(soloNuevas ? 'nuevas' : undefined)} full />
         <Button label="o haz una rutina al azar de 10 frases" variant="ghost" size="sm" onPress={onAlAzar} full />
@@ -53,6 +59,8 @@ const styles = StyleSheet.create({
   tarjeta: { borderWidth: 2, borderColor: color.primario, paddingBottom: space.sm },
   arriba: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   textos: { flex: 1 },
+  meta: { gap: space.sm },
+  metaFila: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: space.md },
   titulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
   detalle: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
   avance: { fontFamily: font.family.heading, fontSize: font.size.sm, color: color.accent },

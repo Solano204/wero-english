@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Icon, Presionable } from '@/shared/ui';
+import { Badge, Button, Card, Icon, ProgressBar } from '@/shared/ui';
+import { EscenaActo } from '@/features/aventura/components/EscenaActo';
 import { TOTAL_PASOS_ESCENARIO, numeroActo } from '@/domain/aventura';
-import { acento, color, font, radius, space } from '@/theme';
+import { acento, color, font, radius, space, tono } from '@/theme';
 import type { AvanceEscenario, EscenarioHistoria, FinalCual } from '@/types/aventura';
 
 interface Props {
@@ -12,159 +13,71 @@ interface Props {
   onPress: () => void;
 }
 
-const TEXTO_FINAL: Record<FinalCual, string> = {
-  bueno: 'Final bueno',
-  triste: 'Final triste',
-  malo: 'Final malo',
-};
+const TEXTO_FINAL: Record<FinalCual, string> = { bueno: 'Final bueno', triste: 'Final triste', malo: 'Final malo' };
 
-function descripcionEstado(avance: AvanceEscenario | null): {
-  texto: string;
-  tono: 'neutro' | 'curso' | 'bueno' | 'triste' | 'malo';
-} {
-  if (!avance || avance.estado === 'sin_empezar') {
-    return { texto: 'Sin empezar', tono: 'neutro' };
-  }
-  if (avance.estado === 'en_curso') {
-    const acto = numeroActo(avance.actoId);
-    return {
-      texto: `En curso · Acto ${acto} de 3 (${avance.pasosHechos}/${TOTAL_PASOS_ESCENARIO})`,
-      tono: 'curso',
-    };
-  }
-  const fin = avance.finalCual;
-  if (!fin) return { texto: 'Terminado', tono: 'bueno' };
-  return {
-    texto: `Terminado · ${TEXTO_FINAL[fin]}`,
-    tono: fin,
-  };
+function textoEstado(avance: AvanceEscenario | null): string {
+  if (!avance || avance.estado === 'sin_empezar') return 'Sin empezar';
+  if (avance.estado === 'en_curso') return `En curso · Acto ${numeroActo(avance.actoId)} de 3`;
+  return avance.finalCual ? `Terminado · ${TEXTO_FINAL[avance.finalCual]}` : 'Terminado';
 }
 
-/** Tarjeta de un escenario en el mapa de Aventura, con su estado y final alcanzado. */
-export const TarjetaEscenario = memo(function TarjetaEscenario({
-  indice,
-  escenario,
-  avance,
-  onPress,
-}: Props) {
-  const derecha = indice % 2 === 1;
+/** Una historia en la lista de Aventura: su número (o su palomita), de qué trata y cómo vas. */
+export const TarjetaEscenario = memo(function TarjetaEscenario({ indice, escenario, avance, onPress }: Props) {
   const terminado = avance?.estado === 'terminado';
-  const enCurso = avance?.estado === 'en_curso';
-  const estado = descripcionEstado(avance);
-
+  const estado = textoEstado(avance);
   return (
-    <Presionable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`Escenario ${indice + 1}: ${escenario.titulo}. ${estado.texto}`}
-    >
-      <Card compacta style={styles.tarjeta}>
-        <View style={[styles.fila, derecha && styles.filaInvertida]}>
-          <View
-            style={[
-              styles.nodo,
-              enCurso && styles.nodoEnCurso,
-              terminado && styles.nodoTerminado,
-            ]}
-          >
-            {terminado ? (
-              <Icon name="check" size="md" color={color.onPrimario} />
-            ) : (
-              <Text style={[styles.nodoNumero, enCurso && styles.nodoNumeroActivo]}>
-                {indice + 1}
-              </Text>
-            )}
-          </View>
-
-          <View style={styles.textos}>
-            <View style={styles.metaFila}>
-              <Text style={styles.nivel}>{escenario.nivel}</Text>
-              <View style={[styles.estadoPill, pillTono[estado.tono]]}>
-                <Text style={[styles.estadoTexto, textoTono[estado.tono]]}>
-                  {estado.texto}
-                </Text>
-              </View>
-            </View>
-            <Text style={styles.titulo}>{escenario.titulo}</Text>
-            <Text style={styles.gancho} numberOfLines={2}>
-              {escenario.gancho}
-            </Text>
-          </View>
-
-          <Icon name="chevron-right" size="md" color={color.textFaint} />
-        </View>
-      </Card>
-    </Presionable>
+    <Card compacta style={styles.fila} onPress={onPress} accessibilityLabel={`Historia ${indice + 1}: ${escenario.titulo}. ${escenario.gancho} ${escenario.nivel}. ${estado}`}>
+      <View style={[styles.nodo, terminado && styles.nodoTerminado]}>
+        {terminado ? <Icon name="check" size="sm" color={color.onPrimario} /> : <Text style={styles.numero}>{indice + 1}</Text>}
+      </View>
+      <View style={styles.textos}>
+        <Text style={styles.titulo}>{escenario.titulo}</Text>
+        <Text style={styles.gancho}>{escenario.gancho}</Text>
+        <Text style={[styles.estado, terminado && styles.estadoTerminado]}>{`${escenario.nivel} · ${estado}`}</Text>
+      </View>
+      <Icon name="chevron-right" size="sm" color={color.textFaint} />
+    </Card>
   );
 });
 
-const NODO = 48;
+/** La historia en curso, arriba de la lista: la escena donde se quedó y el botón para seguirla. */
+export function EscenarioEnCurso({ escenario, avance, onPress }: Omit<Props, 'indice' | 'avance'> & { avance: AvanceEscenario }) {
+  return (
+    <Card>
+      <EscenaActo escenarioId={escenario.id} actoId={avance.actoId} />
+      <View style={styles.etiquetas}>
+        <Badge label="En curso" tone="warn" />
+        <Badge label={escenario.nivel} />
+      </View>
+      <Text style={styles.tituloGrande} accessibilityRole="header">
+        {escenario.titulo}
+      </Text>
+      <Text style={styles.gancho}>{escenario.gancho}</Text>
+      <View style={styles.avance}>
+        <View style={styles.barra}>
+          <ProgressBar value={avance.pasosHechos} total={TOTAL_PASOS_ESCENARIO} tint={acento.ambar} />
+        </View>
+        <Text style={styles.estado}>{`Acto ${numeroActo(avance.actoId)} de 3`}</Text>
+      </View>
+      <Button label="Seguir la historia" onPress={onPress} full />
+    </Card>
+  );
+}
+
+const NODO = 36;
 
 const styles = StyleSheet.create({
-  tarjeta: {},
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  filaInvertida: { flexDirection: 'row-reverse' },
-  nodo: {
-    width: NODO,
-    height: NODO,
-    borderRadius: NODO / 2,
-    backgroundColor: color.accentSoft,
-    borderWidth: 2,
-    borderColor: color.accentBorde,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nodoEnCurso: {
-    backgroundColor: color.primario,
-    borderColor: color.primario,
-  },
-  nodoTerminado: {
-    backgroundColor: color.correct,
-    borderColor: color.correct,
-  },
-  nodoNumero: {
-    fontFamily: font.family.display,
-    fontSize: font.size.lg,
-    color: color.accent,
-  },
-  nodoNumeroActivo: { color: color.onPrimario },
+  nodo: { width: NODO, height: NODO, borderRadius: radius.pill, backgroundColor: tono.aviso.fondo, alignItems: 'center', justifyContent: 'center' },
+  nodoTerminado: { backgroundColor: color.correct },
+  numero: { fontFamily: font.family.heading, fontSize: font.size.fila, color: tono.aviso.texto },
   textos: { flex: 1, gap: space.xs },
-  metaFila: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.xs },
-  nivel: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-  },
-  estadoPill: {
-    paddingHorizontal: space.sm,
-    paddingVertical: 2,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-  },
-  estadoTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs },
   titulo: { fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
-  gancho: {
-    fontFamily: font.family.body,
-    fontSize: font.size.sm,
-    color: color.textMuted,
-    lineHeight: font.size.sm * 1.45,
-  },
-});
-
-const pillTono = StyleSheet.create({
-  neutro: { backgroundColor: color.surfaceAlt, borderColor: color.border },
-  curso: { backgroundColor: color.accentSoft, borderColor: color.accentBorde },
-  bueno: { backgroundColor: color.correctSoft, borderColor: color.correct },
-  triste: { backgroundColor: color.accentSoft, borderColor: color.accentBorde },
-  malo: { backgroundColor: color.wrongSoft, borderColor: acento.terracota },
-});
-
-const textoTono = StyleSheet.create({
-  neutro: { color: color.textMuted },
-  curso: { color: color.accent },
-  bueno: { color: color.correct },
-  triste: { color: color.accent },
-  malo: { color: acento.terracota },
+  tituloGrande: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.text },
+  gancho: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
+  estado: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
+  estadoTerminado: { color: color.correct },
+  etiquetas: { flexDirection: 'row', gap: space.sm },
+  avance: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  barra: { flex: 1 },
 });

@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Button, Card, Carga, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
+import { BotonMicrofono, Button, Card, Carga, EmptyState, Header, IconButton, NotaInfo, Screen, type IconName } from '@/shared/ui';
 import { useShadowing } from '@/features/shadowing/hooks/useShadowing';
 import { color, font, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
@@ -31,38 +31,19 @@ export function ShadowingScreen() {
   const grabando = s.fase === 'grabando';
 
   return (
-    <Screen scroll>
-      <Header onBack={() => nav.goBack()} title="Shadowing" />
-      <View style={styles.cuerpo}>
+    <Screen style={styles.pantalla}>
+      <Header onBack={() => nav.goBack()} title="Shadowing" subtitle={`Frase ${s.indice + 1} de ${s.total}`} />
+      <ScrollView style={styles.lleno} contentContainerStyle={styles.cuerpo} showsVerticalScrollIndicator={false}>
         <Card style={styles.tarjeta}>
-          <Text style={styles.contador}>
-            Frase {s.indice + 1} de {s.total}
-          </Text>
           <Text style={styles.en} accessibilityLanguage="en-US">
             {s.actual.en}
           </Text>
           <Text style={styles.es}>{s.actual.es}</Text>
+          <View style={styles.fila}>
+            <Button label="Oír" icon="play" variant="secondary" size="sm" onPress={s.oir} disabled={grabando} />
+            <Button label="Lento" icon="slow" variant="secondary" size="sm" onPress={s.oirLento} disabled={grabando} />
+          </View>
         </Card>
-
-        <View style={styles.fila}>
-          <View style={styles.mitad}>
-            <Button label="Oír" icon="play" variant="secondary" onPress={s.oir} disabled={grabando} full />
-          </View>
-          <View style={styles.mitad}>
-            <Button label="Lento" icon="slow" variant="secondary" onPress={s.oirLento} disabled={grabando} full />
-          </View>
-        </View>
-
-        <Button
-          label={grabando ? 'Detener' : s.fase === 'con_toma' ? 'Grabarme otra vez' : 'Grabarme'}
-          icon={grabando ? 'stop' : 'microphone'}
-          onPress={() => void s.alternarGrabacion()}
-          size="lg"
-          full
-        />
-
-        {s.sinMicrofono ? <NotaInfo>Wero necesita el micrófono para grabarte. Dale permiso en los ajustes del teléfono.</NotaInfo> : null}
-
         <Button
           label={s.comparando ? 'Comparando…' : 'Original y tu voz'}
           icon="repeat"
@@ -71,37 +52,37 @@ export function ShadowingScreen() {
           disabled={s.fase !== 'con_toma' || s.comparando}
           full
         />
+        <Text style={styles.pista}>Dale a oír y habla al mismo tiempo que el nativo, como su sombra. Luego grábate y compara.</Text>
+        {s.sinMicrofono ? <NotaInfo>Wero necesita el micrófono para grabarte. Dale permiso en los ajustes del teléfono.</NotaInfo> : null}
+      </ScrollView>
 
-        <Button label="Siguiente" icon="arrow-right" iconAlFinal variant="ghost" onPress={() => void s.siguiente()} full />
+      <View style={styles.controles}>
+        <Redondo label="Anterior" icono="back" onPress={() => void s.anterior()} />
+        <BotonMicrofono
+          grabando={grabando}
+          label={grabando ? 'Detener' : s.fase === 'con_toma' ? 'Otra vez' : 'Grabarme'}
+          etiqueta={grabando ? 'Detener la grabación' : 'Grabarme'}
+          onPress={() => void s.alternarGrabacion()}
+        />
+        <Redondo label="Siguiente" icono="arrow-right" principal onPress={() => void s.siguiente()} />
       </View>
       {s.hoja}
     </Screen>
   );
 }
 
+function Redondo({ label, icono, principal = false, onPress }: { label: string; icono: IconName; principal?: boolean; onPress: () => void }) {
+  return <IconButton icono={icono} etiqueta={label} tamano="lg" tono={principal ? 'contraste' : 'claro'} onPress={onPress} />;
+}
+
 const styles = StyleSheet.create({
-  cuerpo: { gap: space.lg, paddingBottom: space.xxl },
-  tarjeta: { gap: space.md, paddingVertical: space.xl },
-  contador: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textMuted,
-    textAlign: 'center',
-  },
-  en: {
-    fontFamily: font.family.display,
-    fontSize: font.size.xxl,
-    lineHeight: font.size.xxl * 1.2,
-    color: color.text,
-    textAlign: 'center',
-  },
-  es: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    lineHeight: font.size.md * 1.45,
-    color: color.textMuted,
-    textAlign: 'center',
-  },
-  fila: { flexDirection: 'row', gap: space.md },
-  mitad: { flex: 1 },
+  pantalla: { paddingBottom: space.lg },
+  lleno: { flex: 1 },
+  cuerpo: { gap: space.md, paddingBottom: space.lg },
+  tarjeta: { padding: space.xl },
+  en: { fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
+  es: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.45, color: color.textMuted },
+  fila: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  pista: { paddingHorizontal: space.md, textAlign: 'center', fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
+  controles: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: space.sm },
 });

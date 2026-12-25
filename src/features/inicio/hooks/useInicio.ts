@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getFallosMigracion } from '@/data/cliente';
 import { leerMinutos } from '@/data/repos/minutosVoz';
+import { leerPendientes, type Pendientes } from '@/data/repos/seguir';
 import { getNuevasHoy } from '@/data/repos/progreso';
 import { getResumenPracticar } from '@/data/repos/resumenPracticar';
 import { composicionSesion, filtroEstudio } from '@/domain/cola';
@@ -10,7 +11,7 @@ import { textoMinutos } from '@/domain/conversacionVoz';
 import { dayKey } from '@/domain/fechas';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { listoParaDiferidos } from '@/services/trasArranque';
+import { listoParaDiferidos, trasArranque } from '@/services/trasArranque';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { marcar, marcarInteractivo } from '@/shared/utils/marcasArranque';
 import type { RootStackParams } from '@/types/rutas';
@@ -36,6 +37,7 @@ export function useInicio() {
   const filter = useSettingsStore((s) => s.filter);
   const meta = useSettingsStore((s) => s.metaDiaria);
   const nuevasPorDia = useSettingsStore((s) => s.nuevasPorDia);
+  const modoLimpio = useSettingsStore((s) => s.modoLimpio);
 
   const carga = useCarga(
     async (): Promise<DatosInicio | null> => {
@@ -60,6 +62,17 @@ export function useInicio() {
     { alEnfocar: true }
   );
 
+  // Lo empezado va aparte y después de la rutina: nada de esto retrasa el primer cuadro con datos.
+  const pendientes = useCarga(
+    async (): Promise<Pendientes | null> => {
+      if (!user) return null;
+      await new Promise<void>((resolve) => trasArranque(resolve));
+      return leerPendientes(user.id, modoLimpio);
+    },
+    [user, modoLimpio],
+    { alEnfocar: true }
+  );
+
   // Medición del arranque: el primer cuadro, con o sin datos.
   useEffect(() => marcar('primerRender'), []);
   // El primer cuadro con los datos pintados: desde ahí corre lo que se dejó para después (trasArranque).
@@ -74,5 +87,5 @@ export function useInicio() {
   }, [listo]);
 
   const nombre = user?.nombre?.trim().split(/\s+/)[0];
-  return { nav, carga, nombre, falloMigracion: getFallosMigracion()[0] };
+  return { nav, carga, pendientes: pendientes.datos, nombre, falloMigracion: getFallosMigracion()[0] };
 }

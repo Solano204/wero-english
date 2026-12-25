@@ -19,7 +19,7 @@ import { OpcionesNodo } from '@/features/aventura/components/OpcionesNodo';
 import { VistaFinalAventura } from '@/features/aventura/components/VistaFinalAventura';
 import { useAventura } from '@/features/aventura/hooks/useAventura';
 import { TOTAL_PASOS_ESCENARIO, numeroActo } from '@/domain/aventura';
-import { color, font, radius, space } from '@/theme';
+import { acento, color, font, radius, space, tono } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
 
 type Ruta = RouteProp<RootStackParams, 'Aventura'>;
@@ -60,9 +60,13 @@ export function AventuraScreen() {
   return (
     <Screen scroll>
       <Header
-        onBack={() => nav.goBack()}
+        onClose={() => nav.goBack()}
         title={escenario?.titulo ?? 'Aventura'}
-        subtitle={escenario ? `${escenario.nivel} · ${escenario.personaje.nombre}` : undefined}
+        subtitle={
+          turno && avance && fase !== 'final'
+            ? `Acto ${numeroActo(turno.acto.id)} de 3 · Turno ${avance.nodoIdx + 1} de ${turno.acto.nodos.length}`
+            : escenario?.nivel
+        }
       />
 
       <Carga
@@ -124,7 +128,6 @@ export function AventuraScreen() {
           }
 
           const { acto, nodo } = turno;
-          const actoNum = numeroActo(acto.id);
           const pasoActual = Math.min(TOTAL_PASOS_ESCENARIO, avance.pasosHechos + 1);
           const mostrarOpcionesEnPantalla =
             fase === 'eligiendo' || fase === 'respuesta' || fase === 'shadowing';
@@ -132,23 +135,20 @@ export function AventuraScreen() {
           return (
             <View style={styles.cuerpo}>
               <View style={styles.progreso}>
+                <ProgressBar value={pasoActual} total={TOTAL_PASOS_ESCENARIO} tint={acento.ambar} />
+              </View>
+
+              <EscenaActo escenarioId={datos.escenario.id} actoId={acto.id} />
+
+              <View style={styles.contexto}>
                 <View style={styles.progresoFila}>
-                  <Text style={styles.actoEtiqueta}>
-                    Acto {actoNum} de 3 · Turno {avance.nodoIdx + 1} de {acto.nodos.length}
-                  </Text>
+                  <Text style={styles.contextoTitulo}>{acto.titulo}</Text>
                   <Text style={styles.puntosEtiqueta}>
                     {avance.puntos >= 0 ? `+${avance.puntos}` : avance.puntos} pts
                   </Text>
                 </View>
-                <ProgressBar value={pasoActual} total={TOTAL_PASOS_ESCENARIO} />
-              </View>
-
-              <Card compacta style={styles.contextoCard}>
-                <Text style={styles.contextoTitulo}>{acto.titulo}</Text>
                 <Text style={styles.contextoTexto}>{acto.situacion}</Text>
-              </Card>
-
-              <EscenaActo escenarioId={datos.escenario.id} actoId={acto.id} />
+              </View>
 
               <Card style={styles.dialogoCard}>
                 <View style={styles.dialogoCabecera}>
@@ -175,6 +175,7 @@ export function AventuraScreen() {
                 </Card>
               ) : null}
 
+              {fase === 'eligiendo' ? <Text style={styles.pregunta}>¿Qué le dices?</Text> : null}
               {mostrarOpcionesEnPantalla ? (
                 <OpcionesNodo
                   opciones={nodo.opciones}
@@ -240,15 +241,9 @@ const styles = StyleSheet.create({
   cuerpo: { gap: space.md },
   progreso: { gap: space.xs },
   progresoFila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  actoEtiqueta: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  puntosEtiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.accent },
-  contextoCard: { gap: space.xs },
+  puntosEtiqueta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: tono.aviso.texto },
+  contexto: { gap: space.xs, paddingHorizontal: space.xs },
+  pregunta: { marginTop: space.xs, fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted, textTransform: 'uppercase', letterSpacing: 0.6 },
   contextoTitulo: { fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
   contextoTexto: {
     fontFamily: font.family.body,
@@ -256,12 +251,12 @@ const styles = StyleSheet.create({
     color: color.textMuted,
     lineHeight: font.size.sm * 1.45,
   },
-  dialogoCard: { gap: space.sm },
+  dialogoCard: { gap: space.sm, borderBottomLeftRadius: space.xs },
   dialogoCabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   quien: {
     fontFamily: font.family.bodyStrong,
     fontSize: font.size.xs,
-    color: color.accent,
+    color: tono.aviso.texto,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
@@ -271,7 +266,7 @@ const styles = StyleSheet.create({
     color: color.text,
     lineHeight: font.size.lg * 1.4,
   },
-  avisoAudio: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
+  avisoAudio: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
   estadoCard: { gap: space.sm },
   estadoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, textAlign: 'center' },
   respuestaCard: { gap: space.sm },

@@ -1,5 +1,6 @@
 /**
  * El resumen de una conversación con Wero (src/domain/resumenVoz.ts): solo cuenta lo que de verdad se dijo y se revisó.
+ * También lo demás de Hablar que se calcula: palabras entendidas, lo que quedó a medias y buscar clips.
  *
  *   npm run check:resumen-voz
  */
@@ -36,4 +37,28 @@ assert.deepEqual(R.habladoDesde(leido, 100), { segundos: 90, frases: 5 });
 assert.deepEqual(R.habladoDesde(leido, 150), { segundos: 0, frases: 1 }, 'la semana solo suma desde su fecha');
 assert.deepEqual([252, 60, 5.9, -3].map(R.textoReloj), ['4:12', '1:00', '0:05', '0:00']);
 
-console.log('check:resumen-voz ok · conteo, frases corregidas, duración y semana');
+// «Repite en voz alta»: solo se marca la palabra que el teléfono no entendió.
+const { palabrasOidas } = await importarTs('src/domain/hablar.ts');
+const mal = (oido, frase) => palabrasOidas(oido, frase).filter((p) => !p.bien).map((p) => p.palabra);
+assert.deepEqual(mal("that's about eat", "That's about it"), ['it']);
+assert.deepEqual(mal("That's about it", "That’s about it!"), [], 'la puntuación y el tipo de apóstrofo no cuentan');
+assert.deepEqual(mal('about it', "That's about it"), ["That's"]);
+assert.deepEqual(mal('the the dog', 'the big dog'), ['big']);
+assert.equal(mal('very good', 'very very good').length, 1, 'una palabra oída una vez no vale por dos');
+assert.deepEqual(mal('', 'Wait — what?'), ['Wait', 'what?'], 'un guion suelto no se dice');
+
+// «Sigue donde te quedaste»: el último a medias; ni los terminados ni los que esconde Modo limpio.
+const { clipsAMedias, aventuraEnCurso } = await importarTs('src/domain/seguir.ts');
+const avance = new Map([['a', { linea: 2, visto: false, vistoEn: 10 }], ['b', { linea: 9, visto: true, vistoEn: 99 }], ['c', { linea: 4, visto: false, vistoEn: 50 }], ['d', { linea: 1, visto: false, vistoEn: 70 }]]);
+assert.deepEqual(clipsAMedias(avance, new Set(['a', 'b', 'c'])).map((c) => c.id), ['c', 'a']);
+assert.equal(aventuraEnCurso([{ escenarioId: 'x', estado: 'terminado', actualizadoEn: 9 }, { escenarioId: 'y', estado: 'en_curso', actualizadoEn: 3 }, { escenarioId: 'z', estado: 'en_curso', actualizadoEn: 5 }]).escenarioId, 'z');
+assert.equal(aventuraEnCurso([]), null);
+
+const { buscarClips } = await importarTs('src/domain/clips.ts');
+const clip = (id, titulo, en, es) => ({ id, titulo, pelicula: '', lineas: [{ t: 0, en, es }] });
+const lista = [clip('1', 'The dance', 'Will you go with me?', '¿Vas conmigo al baile?'), clip('2', 'Other', 'Nope', 'Nel, mamá')];
+assert.deepEqual(buscarClips(lista, 'BAILE').map((c) => c.id), ['1']);
+assert.deepEqual(buscarClips(lista, 'mama').map((c) => c.id), ['2'], 'se busca sin acentos');
+assert.equal(buscarClips(lista, '  ').length, 2);
+
+console.log('check:resumen-voz ok · conteo, frases corregidas, duración y semana, palabras oídas, lo pendiente y buscar clips');

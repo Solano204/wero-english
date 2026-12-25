@@ -4,16 +4,17 @@ import { conteo } from '@/domain/texto';
 import { Mosaico } from '@/features/inicio/components/Mosaico';
 import { RutinaHoy } from '@/features/inicio/components/RutinaHoy';
 import { TarjetaWero } from '@/features/inicio/components/TarjetaWero';
+import type { Pendientes } from '@/data/repos/seguir';
 import { useInicio } from '@/features/inicio/hooks/useInicio';
 import { ICONO_MODO } from '@/shared/navegacion/iconosModo';
 import { MODOS } from '@/shared/navegacion/modos';
-import { Card, ErrorCarga, Fila, Icon, IconButton, ListaFilas, Presionable, Screen, TituloGrande } from '@/shared/ui';
+import { Card, ErrorCarga, Fila, Icon, IconButton, ListaFilas, Presionable, ProgressBar, Screen, TituloGrande } from '@/shared/ui';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { acento, color, font, layout, radius, space } from '@/theme';
 
 /** El alto de la tarjeta de la rutina: el hueco se reserva para que nada salte al cargar. */
-const ALTO_RUTINA = 212;
+const ALTO_RUTINA = 232;
 
 function ChipRacha({ dias, onPress }: { dias: number; onPress: () => void }) {
   return (
@@ -24,9 +25,25 @@ function ChipRacha({ dias, onPress }: { dias: number; onPress: () => void }) {
   );
 }
 
+/** «Sigue donde te quedaste»: el último clip que se dejó a medias. */
+function SigueClip({ clip, onPress }: { clip: NonNullable<Pendientes['clip']>; onPress: (id: string) => void }) {
+  return (
+    <View>
+      <SectionTitle title="Sigue donde te quedaste" variante="etiqueta" />
+      <ListaFilas>
+        <Fila titulo={clip.titulo} detalle={`Clip · línea ${clip.linea} de ${clip.lineas}`} icono="play" tinte="oscuro" onPress={() => onPress(clip.id)}>
+          <View style={styles.barra}>
+            <ProgressBar value={clip.linea} total={clip.lineas} height={4} />
+          </View>
+        </Fila>
+      </ListaFilas>
+    </View>
+  );
+}
+
 /** Inicio, la primera pestaña: hablar con Wero, la rutina de hoy y accesos a lo demás. */
 export function InicioScreen() {
-  const { nav, carga, nombre, falloMigracion } = useInicio();
+  const { nav, carga, pendientes, nombre, falloMigracion } = useInicio();
   const { datos } = carga;
   const verProgreso = () => nav.navigate('Progress');
 
@@ -74,8 +91,16 @@ export function InicioScreen() {
         <Mosaico titulo="Shadowing" detalle="Repite al mismo tiempo que un nativo" icono="repeat" tinte="marca" onPress={() => nav.navigate('Shadowing')} />
       </View>
       <ListaFilas>
-        <Fila titulo="Modo aventura" detalle="Lo que dices cambia la historia" icono="explore" tinte="aviso" onPress={() => nav.navigate('AventuraMapa')} />
+        <Fila
+          titulo={pendientes?.aventura?.titulo ?? 'Modo aventura'}
+          detalle={pendientes?.aventura ? `Lo que dices cambia la historia · Acto ${pendientes.aventura.acto} de 3` : 'Lo que dices cambia la historia'}
+          icono="explore"
+          tinte="aviso"
+          onPress={() => nav.navigate('AventuraMapa')}
+        />
       </ListaFilas>
+
+      {pendientes?.clip ? <SigueClip clip={pendientes.clip} onPress={(id) => nav.navigate('Clips', { abrir: id })} /> : null}
 
       <SectionTitle title="Explora más" variante="etiqueta" actionLabel="Ver todo" onAction={() => nav.navigate('Main', { screen: 'Practice' })} />
       <ListaFilas>
@@ -102,5 +127,6 @@ const styles = StyleSheet.create({
   rachaNumero: { fontFamily: font.family.heading, fontSize: font.size.fila, color: color.text },
   fallo: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: acento.terracota },
   reservaRutina: { height: ALTO_RUTINA },
+  barra: { marginTop: space.sm },
   mosaicos: { flexDirection: 'row', gap: space.md },
 });

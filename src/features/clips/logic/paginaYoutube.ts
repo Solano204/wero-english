@@ -28,6 +28,12 @@ export const PAUSAR = 'window.pausar && window.pausar(); true;';
 /** Takes the video back to the start of the clip and plays it. Only ever run because the person asked for it. */
 export const VOLVER_AL_CLIP = 'window.volverAlClip && window.volverAlClip(); true;';
 
+/** Va al segundo de una línea y le da play. Solo porque la persona tocó «Repetir esta línea». */
+export const irASegundo = (t: number): string => `window.irASegundo && window.irASegundo(${Number(t)}); true;`;
+
+/** 1 es la velocidad normal. */
+export const ponerVelocidad = (v: number): string => `window.ponerVelocidad && window.ponerVelocidad(${Number(v)}); true;`;
+
 /**
  * La página con el reproductor oficial de YouTube y nada más: sin capas encima ni nada que toque los anuncios.
  * Manda el segundo del video cada 250 ms. El reproductor manda: arranca en `inicio` y se pausa una vez cuando la
@@ -53,6 +59,8 @@ function avisar(m) { window.ReactNativeWebView.postMessage(JSON.stringify(m)); }
 function sinRed() { if (!listo) avisar({ tipo: 'sin_red' }); }
 function pausar() { if (listo) jugador.pauseVideo(); }
 function volverAlClip() { if (!listo) return; jugador.seekTo(clip.inicio, true); jugador.playVideo(); }
+function irASegundo(t) { if (!listo) return; jugador.seekTo(t, true); jugador.playVideo(); }
+function ponerVelocidad(v) { if (listo) jugador.setPlaybackRate(v); }
 function onYouTubeIframeAPIReady() {
   jugador = new YT.Player('jugador', {
     width: '100%', height: '100%', videoId: clip.video,

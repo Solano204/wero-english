@@ -1,3 +1,5 @@
+import { normalizeAnswer } from '@/domain/texto';
+
 /** Clips: fragmentos de video de YouTube con subtítulo bilingüe. Lógica pura de la lista y del avance de las líneas. */
 export interface LineaClip {
   /** Segundo del video (no del clip) en que empieza. */
@@ -31,6 +33,13 @@ export const GRUPO_SIN_NOMBRE = 'Otras escenas';
 
 export const clipsVisibles = (clips: readonly Clip[], modoLimpio: boolean): Clip[] =>
   clips.filter((c) => c.limpio || !modoLimpio);
+
+/** Los que tienen lo buscado en el título, la película o alguna línea, en inglés o español. */
+export function buscarClips(clips: readonly Clip[], texto: string): Clip[] {
+  const q = normalizeAnswer(texto).trim();
+  if (!q) return [...clips];
+  return clips.filter((c) => [c.titulo, c.pelicula, ...c.lineas.flatMap((l) => [l.en, l.es])].some((t) => normalizeAnswer(t).includes(q)));
+}
 
 /** Por película o serie, de la que tiene más a la que tiene menos; las de un solo clip y las sin nombre van al final. */
 export function agruparClips(clips: readonly Clip[]): GrupoClips[] {

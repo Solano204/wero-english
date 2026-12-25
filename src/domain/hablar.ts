@@ -1,8 +1,30 @@
 import { MESES, dayKey, daysBetween } from '@/domain/fechas';
+import { normalizeAnswer } from '@/domain/texto';
 import type { Entry } from '@/types';
 
 /** Lo que se necesita de una frase para decirla en voz alta. */
-export type FraseHablar = Pick<Entry, 'phrase' | 'ipa' | 'spanish_main' | 'audio_en'>;
+export type FraseHablar = Pick<Entry, 'phrase' | 'ipa' | 'spanish_main'> & { audio_en: string | null };
+
+const desnuda = (p: string): string => normalizeAnswer(p).replace(/[^a-z0-9]/g, '');
+
+/** Cada palabra de la frase, y si el teléfono la entendió en su lugar (la secuencia común más larga entre las dos). */
+export function palabrasOidas(oido: string, frase: string): { palabra: string; bien: boolean }[] {
+  const palabras = frase.split(/\s+/).filter(Boolean);
+  const a = palabras.map(desnuda);
+  const b = oido.split(/\s+/).map(desnuda).filter(Boolean);
+  const largo = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) largo[i]![j] = a[i] === b[j] ? 1 + largo[i + 1]![j + 1]! : Math.max(largo[i + 1]![j]!, largo[i]![j + 1]!);
+  let j = 0;
+  return palabras.map((palabra, i) => {
+    // Un signo suelto no se dice: nunca se marca.
+    if (a[i] === '') return { palabra, bien: true };
+    while (j < b.length && a[i] !== b[j] && largo[i]![j + 1]! === largo[i]![j]!) j++;
+    const bien = j < b.length && a[i] === b[j];
+    if (bien) j++;
+    return { palabra, bien };
+  });
+}
 
 /** Un intento guardado de Hablar: lo que se oyó, la frase que tocaba, si acertó y cuándo (ms epoch). */
 export interface IntentoChat {

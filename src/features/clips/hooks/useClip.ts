@@ -1,11 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
 import { clipsVisibles, fueraDelClip, lineaDelClip } from '@/domain/clips';
+import { marcarLineaClip } from '@/data/repos/vistos';
+import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import type { MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
+import { irASegundo, ponerVelocidad, type MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
+
+/** «Más lento» de un clip. */
+export const VELOCIDAD_LENTA = 0.75;
 
 export type ProblemaClip = 'no_disponible' | 'sin_red' | null;
 
@@ -22,6 +27,25 @@ export function useClip(clipId: string) {
   const [pedidoVolver, setPedidoVolver] = useState(0);
   const volverALaEscena = () => setPedidoVolver((n) => n + 1);
   const [problema, setProblema] = useState<ProblemaClip>(null);
+
+  const [lento, setLento] = useState(false);
+  const [orden, setOrden] = useState<{ n: number; js: string } | null>(null);
+  const pedir = (js: string) => setOrden((o) => ({ n: (o?.n ?? 0) + 1, js }));
+  const repetirLinea = () => {
+    const actual = clip?.lineas[Math.max(0, linea)];
+    if (actual) pedir(irASegundo(actual.t));
+  };
+  const alternarLento = () => {
+    pedir(ponerVelocidad(lento ? 1 : VELOCIDAD_LENTA));
+    setLento(!lento);
+  };
+
+  // Hasta dónde se vio: la lista dice «línea 4 de 9» y, al llegar a la última, «Visto».
+  const usuarioId = useAuthStore((s) => s.user?.id ?? null);
+  useEffect(() => {
+    if (usuarioId === null || !clip || linea < 0) return;
+    sinEsperar(marcarLineaClip(usuarioId, clip.id, linea + 1, clip.lineas.length), 'clips:marcarLinea');
+  }, [usuarioId, clip, linea]);
 
   const alMensaje = (m: MensajeYoutube) => {
     if (!clip) return;
@@ -51,7 +75,9 @@ export function useClip(clipId: string) {
     setLinea(-1);
     setFuera(false);
     setProblema(null);
+    setLento(false);
+    setOrden(null);
   };
 
-  return { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar };
+  return { clip, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento };
 }

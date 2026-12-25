@@ -1,15 +1,17 @@
 import React, { useCallback } from 'react';
-import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
+import { FlatList, StyleSheet, View, type ListRenderItem } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
-import { TarjetaEscenario } from '@/features/aventura/components/TarjetaEscenario';
+import { SectionTitle } from '@/shared/ui/SectionTitle';
+import { aventuraEnCurso } from '@/domain/seguir';
+import { EscenarioEnCurso, TarjetaEscenario } from '@/features/aventura/components/TarjetaEscenario';
 import { getEscenarios } from '@/data/escenarios';
 import { getAvancesAventura } from '@/data/repos/aventura';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useCarga } from '@/shared/hooks/useCarga';
-import { color, font, layout, radius, space, text } from '@/theme';
+import { layout, radius, space } from '@/theme';
 import type { AvanceEscenario, EscenarioHistoria } from '@/types/aventura';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -67,11 +69,7 @@ export function AventuraMapaScreen() {
   return (
     <Screen padded={false}>
       <View style={styles.cabecera}>
-        <Header onBack={() => nav.goBack()} />
-        <Text style={styles.subtitulo}>15 historias interactivas</Text>
-        <Text style={styles.titulo} accessibilityRole="header">
-          Aventura
-        </Text>
+        <Header onBack={() => nav.goBack()} title="Aventura" subtitle="15 historias interactivas" />
       </View>
 
       <Carga
@@ -92,15 +90,27 @@ export function AventuraMapaScreen() {
           />
         }
       >
-        {(items) => (
+        {(items) => {
+          const enCurso = aventuraEnCurso(items.flatMap((i) => (i.avance ? [i.avance] : [])));
+          const actual = enCurso ? items.find((i) => i.escenario.id === enCurso.escenarioId) : undefined;
+          return (
           <FlatList
-            data={items}
+            data={items.filter((i) => i !== actual)}
+            ListHeaderComponent={
+              actual && enCurso ? (
+                <View>
+                  <EscenarioEnCurso escenario={actual.escenario} avance={enCurso} onPress={() => abrirEscenario(actual.escenario.id)} />
+                  <SectionTitle title="Más historias" variante="etiqueta" />
+                </View>
+              ) : null
+            }
             keyExtractor={(item) => item.escenario.id}
             renderItem={renderItem}
             contentContainerStyle={styles.lista}
             showsVerticalScrollIndicator={false}
           />
-        )}
+          );
+        }}
       </Carga>
     </Screen>
   );
@@ -108,15 +118,7 @@ export function AventuraMapaScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  cabecera: { paddingHorizontal: layout.screenPad },
-  subtitulo: {
-    fontFamily: font.family.bodyStrong,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  titulo: { ...text.display, marginBottom: space.md },
+  cabecera: { paddingTop: layout.screenPad, paddingHorizontal: layout.screenPad },
   esqueleto: { paddingHorizontal: layout.screenPad, gap: space.md },
   lista: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl, gap: space.md },
 });

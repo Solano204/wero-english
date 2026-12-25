@@ -3,23 +3,24 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AudioButton, Button, Card, Carga, EmptyState, Header, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
+import { AudioButton, BotonMicrofono, Button, Card, Carga, EmptyState, Header, IconButton, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
 import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
-import { oidoFinal, veredictoHablar, type FraseHablar } from '@/domain/hablar';
+import { oidoFinal, type FraseHablar } from '@/domain/hablar';
 import { MAX_INTENTOS_HABLAR } from '@/data/repos/hablarSql';
 import { ChatHablar } from '@/features/hablar/components/ChatHablar';
+import { ResultadoHablar } from '@/features/hablar/components/ResultadoHablar';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
 import { isCloseEnough } from '@/domain/texto';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
+import * as audio from '@/services/audio';
 import * as voz from '@/services/voz';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
-import { blur, color, font, layout, radius, shadow, space } from '@/theme';
-import { Desenfoque, FONDO_VIDRIO } from '@/shared/ui/Vidrio';
+import { color, font, layout, radius, space } from '@/theme';
 import { reemplazarGrabacion } from '@/services/audio/grabaciones';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -43,6 +44,8 @@ export function HablarScreen() {
   const [parcial, setParcial] = useState('');
   // The latest partial, readable when listening ends (the state inside that callback is the one from when it started).
   const ultimoParcial = useRef('');
+  /** Solo existe la grabación del último intento: la anterior se borra al guardar otra. */
+  const [miToma, setMiToma] = useState<{ frase: string; uri: string } | null>(null);
   const [intentos, setIntentos] = useState<IntentoHablar[]>([]);
   const [avisoMic, setAvisoMic] = useState<string | null>(null);
 
@@ -66,7 +69,7 @@ export function HablarScreen() {
 
   const carga = useCarga(
     async (): Promise<FraseHablar[]> => {
-      if (propias) return propias.map(({ frase, nota }) => ({ phrase: frase, ipa: null, spanish_main: nota, audio_en: null }));
+      if (propias) return propias.map(({ frase, nota }) => ({ phrase: frase, ipa: '', spanish_main: nota, audio_en: null }));
       if (!user) return [];
       return getRandomEntries(filter(), 20, { conAudio: true, maxWords: 10 });
     },
@@ -116,6 +119,7 @@ export function HablarScreen() {
 
     const fecha = Date.now();
     const grabacion = user ? reemplazarGrabacion(user.id, 'hablar', res.grabacion, fecha) : null;
+    setMiToma(grabacion ? { frase: actual.phrase, uri: grabacion } : null);
     const intento = { frase: actual.phrase, oido: mejor, acerto, fecha, grabacion };
     setIntentos((prev) => [...prev, { id: (prev[prev.length - 1]?.id ?? 0) + 1, ...intento }].slice(-MAX_INTENTOS_HABLAR));
     if (user) sinEsperar(guardarIntento(user.id, intento), 'hablar:guardarIntento');
@@ -127,11 +131,10 @@ export function HablarScreen() {
     setIndice((i) => (i + 1) % Math.max(1, total));
   };
 
-
   return (
     <Screen padded={false}>
       <View style={styles.cabecera}>
-        <Header onBack={() => nav.goBack()} title="Repite en voz alta" />
+        <Header onBack={() => nav.goBack()} title="Repite en voz alta" subtitle={propias ? 'De tu conversación con Wero' : undefined} />
 
         <View style={styles.segmento} accessibilityRole="tablist">
           <Presionable
@@ -175,53 +178,51 @@ export function HablarScreen() {
           const actual = entries[indice % entries.length];
           if (!actual) return null;
           const ultimo = intentos[intentos.length - 1];
+          const miGrabacion = miToma?.frase === actual.phrase ? miToma.uri : null;
 
           return vista === 'voz' ? (
-            <ScrollView contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
-              <Card style={styles.promptCard}>
-                <Text style={styles.frase}>{actual.phrase}</Text>
-                {actual.ipa ? <Text style={styles.ipa}>{actual.ipa}</Text> : null}
-                <Text style={styles.espanol}>{actual.spanish_main}</Text>
-                <View style={styles.audioCentro}>
-                  <AudioButton path={actual.audio_en} size="md" label="Escuchar modelo" />
-                </View>
-              </Card>
+            <View style={styles.flex}>
+              <ScrollView style={styles.flex} contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
+                <Card>
+                  <Text style={styles.frase} accessibilityLanguage="en-US">
+                    {actual.phrase}
+                  </Text>
+                  {actual.ipa ? <Text style={styles.ipa}>{actual.ipa}</Text> : null}
+                  <Text style={styles.espanol}>{actual.spanish_main}</Text>
+                  {actual.audio_en ? (
+                    <View style={styles.audios}>
+                      <AudioButton path={actual.audio_en} label="Escuchar" />
+                      <AudioButton path={actual.audio_en} slow />
+                    </View>
+                  ) : null}
+                </Card>
 
-              <View style={styles.orbeZona}>
-                <View style={styles.orbeExterior}>
-                  <Desenfoque intensidad={blur.suave} />
-                  <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />
-                </View>
-                {fase !== 'reposo' && parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
                 {fase === 'reposo' && ultimo && ultimo.frase === actual.phrase ? <ResultadoHablar intento={ultimo} /> : null}
-                {avisoMic ? <Text style={styles.aviso}>{avisoMic}</Text> : null}
-              </View>
 
-              <View style={styles.accionesVoz}>
-                <Button
-                  label={
-                    fase === 'escuchando'
-                      ? 'Te escucho…'
-                      : fase === 'preparando' || fase === 'procesando'
-                        ? 'Procesando…'
-                        : 'Toca para hablar'
-                  }
-                  icon="microphone"
-                  size="lg"
+                <View style={styles.escucha}>
+                  {fase === 'reposo' ? null : <MedidorMicrofono nivel={nivel} activo={fase === 'escuchando'} />}
+                  {fase !== 'reposo' && parcial ? <Text style={styles.parcial}>«{parcial}»</Text> : null}
+                  {avisoMic ? <Text style={styles.aviso}>{avisoMic}</Text> : null}
+                </View>
+              </ScrollView>
+              <View style={styles.controles}>
+                <IconButton
+                  icono="headphones"
+                  etiqueta="Oír tu grabación"
+                  tamano="lg"
+                  disabled={fase !== 'reposo' || !miGrabacion}
+                  onPress={() => void audio.play(miGrabacion)}
+                />
+                <BotonMicrofono
+                  grabando={fase === 'escuchando'}
                   disabled={fase !== 'reposo'}
+                  label={fase === 'escuchando' ? 'Te escucho…' : fase !== 'reposo' ? 'Procesando…' : ultimo?.frase === actual.phrase ? 'Otra vez' : 'Toca y habla'}
+                  etiqueta="Hablar"
                   onPress={() => void hablarAhora(actual)}
-                  full
                 />
-                <Button
-                  label="Siguiente frase"
-                  variant="secondary"
-                  icon="arrow-right"
-                  iconAlFinal
-                  onPress={() => siguiente(entries.length)}
-                  full
-                />
+                <IconButton icono="arrow-right" etiqueta="Siguiente frase" tamano="lg" tono="contraste" onPress={() => siguiente(entries.length)} />
               </View>
-            </ScrollView>
+            </View>
           ) : (
             <View style={styles.flex}>
               <ChatHablar intentos={intentos} actual={actual} aviso={avisoMic} />
@@ -246,17 +247,6 @@ export function HablarScreen() {
       </Carga>
       {hoja}
     </Screen>
-  );
-}
-
-/** The result of the last attempt at this phrase: one card, one verdict. */
-function ResultadoHablar({ intento }: { intento: IntentoHablar }) {
-  const v = veredictoHablar(intento);
-  return (
-    <Card compacta style={styles.resultadoCard}>
-      <Text style={[styles.resultadoEstado, v.tono === 'claro' ? styles.ok : styles.revisar]}>{v.titulo}</Text>
-      {v.detalle ? <Text style={styles.oidoTexto}>{v.detalle}</Text> : null}
-    </Card>
   );
 }
 
@@ -287,32 +277,14 @@ const styles = StyleSheet.create({
   segTextoOn: { color: color.onPrimario },
   esqueleto: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl, paddingHorizontal: layout.screenPad },
   vozContenido: { paddingHorizontal: layout.screenPad, paddingTop: space.md, paddingBottom: space.xxxl, gap: space.lg },
-  promptCard: { alignItems: 'center', gap: space.sm },
-  frase: { fontFamily: font.family.display, fontSize: font.size.xl, color: color.text, textAlign: 'center' },
-  ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textFaint, textAlign: 'center' },
-  espanol: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, textAlign: 'center' },
-  audioCentro: { marginTop: space.xs },
-  orbeZona: { alignItems: 'center', gap: space.md },
-  orbeExterior: {
-    width: 148,
-    height: 148,
-    borderRadius: radius.pill,
-    backgroundColor: FONDO_VIDRIO,
-    borderWidth: 1,
-    borderColor: color.bordeVidrio,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    ...shadow.card,
-  },
+  frase: { fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
+  ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textMuted },
+  espanol: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
+  audios: { flexDirection: 'row', gap: space.sm },
+  escucha: { alignItems: 'center', gap: space.md },
+  controles: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: space.xxl, paddingVertical: space.md },
   parcial: { fontFamily: font.family.body, fontSize: font.size.md, color: color.accent, textAlign: 'center' },
-  resultadoCard: { alignSelf: 'stretch', alignItems: 'center', gap: space.xs },
-  resultadoEstado: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm },
-  ok: { color: color.correct },
-  revisar: { color: color.wrong },
-  oidoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text, textAlign: 'center' },
   aviso: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, textAlign: 'center' },
-  accionesVoz: { gap: space.sm },
   chatPie: {
     flexDirection: 'row',
     gap: space.sm,

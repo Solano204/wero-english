@@ -108,6 +108,7 @@ export function StudyScreen() {
         <View style={styles.filaSuperior}>
           <IconButton icono="back" etiqueta="Atrás" tamano="sm" onPress={handleClose} />
           <View style={styles.chips}>
+            {terminada ? null : <Text style={styles.cuenta}>{`${Math.min(done + 1, goal)} de ${goal}`}</Text>}
             {aciertos > 0 ? (
               <ChipMarcador
                 valor={aciertos}
@@ -215,6 +216,7 @@ const styles = StyleSheet.create({
   top: { paddingHorizontal: space.lg, paddingTop: space.xs },
   filaSuperior: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: layout.tapMin },
   chips: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  cuenta: { fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.textMuted },
   barRow: { marginBottom: space.xs },
   // Study has no tab bar and no footer: the band Screen keeps free at the bottom was empty and cut the fourth option.
   pantalla: { paddingBottom: 0 },
