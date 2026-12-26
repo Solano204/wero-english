@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { diaDeNota, sinMarcas } from '@/domain/notas';
 import { EtiquetaTipo } from '@/features/notas/components/EtiquetaTipo';
 import { Card, Icon } from '@/shared/ui';
-import { color, font, space } from '@/theme';
+import { color, font, radius, space } from '@/theme';
 import type { Nota } from '@/types/notas';
 
 /** Una nota en la lista: tipo y día, título, la frase de donde salió y dos renglones del texto. */
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   fijadaTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.accent },
   dia: { marginLeft: 'auto', fontFamily: font.family.body, fontSize: font.size.xs, color: color.textFaint },
   titulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  cita: { borderLeftWidth: 3, borderLeftColor: color.accent, paddingLeft: space.md },
+  cita: { paddingVertical: space.sm, paddingHorizontal: space.md, borderRadius: radius.sm, backgroundColor: color.bg },
   frase: { fontFamily: font.family.heading, fontSize: font.size.fila, color: color.text },
   texto: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45, color: color.textMuted },
 });

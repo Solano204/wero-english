@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
@@ -8,7 +9,6 @@ import { marcarLineaClip } from '@/data/repos/vistos';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { irASegundo, ponerVelocidad, type MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
-import { useCarga } from '@/shared/hooks/useCarga';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
 
 /** «Más lento» de un clip. */
@@ -52,8 +52,20 @@ export function useClip(clipId: string, lineaGuardada?: number) {
   }, [usuarioId, clip, linea]);
 
   // Se releen al volver de la hoja de nota.
-  const cargaNotas = useCarga(async () => (usuarioId === null ? SIN_NOTAS : lineasConNota(usuarioId, clipId)), [usuarioId, clipId], { alEnfocar: true });
-  const conNota = cargaNotas.datos ?? SIN_NOTAS;
+  const [conNota, setConNota] = useState(SIN_NOTAS);
+  useFocusEffect(
+    useCallback(() => {
+      if (usuarioId === null) return;
+      let vigente = true;
+      const leidas = lineasConNota(usuarioId, clipId).then((lineas) => {
+        if (vigente) setConNota(lineas);
+      });
+      sinEsperar(leidas, 'clips:lineasConNota');
+      return () => {
+        vigente = false;
+      };
+    }, [usuarioId, clipId])
+  );
 
   const alMensaje = (m: MensajeYoutube) => {
     if (!clip) return;
