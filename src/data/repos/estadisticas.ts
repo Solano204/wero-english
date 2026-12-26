@@ -1,6 +1,6 @@
 import { getDb } from '@/data/cliente';
 import { correr, type Parte } from './lote';
-import { buildFilter, consultaProgresoPorMundo } from './cola';
+import { buildFilter, consultaDominadas, consultaProgresoPorMundo } from './cola';
 import type { ContentFilter, Stats } from '@/types';
 
 /* ============================================================
@@ -54,6 +54,18 @@ function statsDe(f: FilaStats | undefined): Stats {
     rachaMax: f?.racha_max ?? 0,
     precision: respuestas > 0 ? (f?.total_aciertos ?? 0) / respuestas : 0,
   };
+}
+
+export interface Dominadas {
+  dominadas: number;
+  total: number;
+}
+
+/** Cuántas frases dominas de las que puedes estudiar con tus ajustes: lo que dicen Vocabulario y Progreso. */
+export async function getDominadas(usuarioId: number, filter: ContentFilter): Promise<Dominadas> {
+  const db = await getDb();
+  const q = consultaDominadas(usuarioId, filter);
+  return (await db.getFirstAsync<Dominadas>(q.sql, q.params)) ?? { dominadas: 0, total: 0 };
 }
 
 /** Cuenta por mundo, para la pantalla de mundos. */

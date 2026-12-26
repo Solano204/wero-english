@@ -67,11 +67,11 @@ export function ProgressScreen() {
             </ProveedorEsqueleto>
           }
         >
-          {({ stats, mundos, niveles, records, hablado }) => {
+          {({ stats, dominadas, mundos, niveles, records, hablado }) => {
             const filas = filasMundo(mundosCatalogo(), mundos);
             return (
               <>
-                {stats && user ? <PanelProgreso stats={stats} user={user} onPerfil={() => nav.navigate('PerfilRacha')} /> : null}
+                {stats && user ? <PanelProgreso stats={stats} dominadas={dominadas} user={user} onPerfil={() => nav.navigate('PerfilRacha')} /> : null}
 
                 <Animated.View ref={espectro.ref} collapsable={false} onLayout={espectro.alAcomodar}>
                   <Card>

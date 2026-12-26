@@ -71,6 +71,22 @@ await prueba('los repasos apagados se cuentan: prendidos + apagados = todos', as
   }
 });
 
+await prueba('«Frases dominadas»: solo las que se pueden estudiar con los ajustes, y Vocabulario y Progreso leen la misma cuenta', () => {
+  const regla = ++id;
+  entrada({ id: regla, nivel: 1, vulgaridad: 0, tipo: 'regla_fonetica' });
+  const cuenta = (niveles, modoLimpio) => filas(cola.consultaDominadas(1, { modoLimpio, niveles }))[0];
+  assert.equal(cuenta([1, 2, 3], false).total, 62, 'la regla de pronunciación no cuenta');
+  assert.equal(cuenta([1, 2, 3], true).total, 59, 'Modo limpio quita las fuertes');
+  assert.equal(cuenta([1, 2], false).total, 29, 'un nivel apagado no cuenta');
+  db.run('UPDATE tarjeta SET dominada = 1 WHERE entry_id = 2;');
+  assert.equal(cuenta([1, 2, 3], true).dominadas, 1);
+  db.run('UPDATE tarjeta SET dominada = 0 WHERE entry_id = 2;');
+  db.run('DELETE FROM entrada WHERE id = ?;', [regla]);
+  for (const f of ['progreso/hooks/useProgreso.ts', 'vocabulario/hooks/useExplorar.ts']) {
+    assert.match(leer(`src/features/${f}`), /getDominadas\(user\.id, filter\(\)\)/, f);
+  }
+});
+
 await prueba('el texto dice cuántos y en qué nivel', () => {
   assert.equal(textoApagados([{ nivel: 3, n: 23 }]), '23 repasos en Difícil (apagado)');
   assert.equal(textoApagados([{ nivel: 1, n: 1 }]), '1 repaso en Fácil (apagado)');

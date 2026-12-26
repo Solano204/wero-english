@@ -7,6 +7,7 @@ import { useCelebracion } from '@/estado/useCelebracion';
 import { miles } from '@/domain/texto';
 import { esRecordActual, etiquetaMedidor, precisionPct, textoRacha, textoRecord, textoVistas } from '@/features/progreso/logic/datos';
 import { color, font, layout, space } from '@/theme';
+import type { Dominadas } from '@/data/repos/estadisticas';
 import type { Stats, User } from '@/types';
 import { CuadroDato } from './CuadroDato';
 
@@ -15,12 +16,13 @@ const TEXTO_VACIO = 'Una frase se domina cuando la sigues acertando semanas desp
 
 interface Props {
   stats: Stats;
+  dominadas: Dominadas;
   user: User;
   onPerfil: () => void;
 }
 
 /** Arriba de Progreso: quién eres, cuántas frases dominas del catálogo y tus tres datos (racha, récord y precisión). */
-export function PanelProgreso({ stats, user, onPerfil }: Props) {
+export function PanelProgreso({ stats, dominadas, user, onPerfil }: Props) {
   const actual = esRecordActual(stats.racha, stats.rachaMax);
   const celebrar = useCelebracion(actual, user.id, 'record', String(stats.rachaMax));
   const nombre = user.nombre ?? 'Tu cuenta de Google';
@@ -42,13 +44,13 @@ export function PanelProgreso({ stats, user, onPerfil }: Props) {
           </View>
           <Icon name="chevron-right" size="sm" color={color.textFaint} />
         </Presionable>
-        <View accessible accessibilityLabel={etiquetaMedidor(stats.dominadas, stats.total, stats.vistas)} style={styles.dominadas}>
+        <View accessible accessibilityLabel={etiquetaMedidor(dominadas.dominadas, dominadas.total, stats.vistas)} style={styles.dominadas}>
           <Text style={styles.suave}>Frases dominadas</Text>
           <View style={styles.cifra}>
-            <Marcador valor={stats.dominadas} tamano={font.size.display} color={color.text} />
-            <Text style={styles.total}>de {miles(stats.total)}</Text>
+            <Marcador valor={dominadas.dominadas} tamano={font.size.display} color={color.text} />
+            <Text style={styles.total}>de {miles(dominadas.total)}</Text>
           </View>
-          <ProgressBar value={stats.dominadas} total={stats.total} tint={color.correct} height={8} />
+          <ProgressBar value={dominadas.dominadas} total={dominadas.total} tint={color.correct} height={8} />
           <Text style={styles.suave}>{stats.vistas > 0 ? textoVistas(stats.vistas) : TEXTO_VACIO}</Text>
         </View>
       </Card>

@@ -44,11 +44,11 @@ export function ExploreScreen() {
               </ProveedorEsqueleto>
             }
           >
-            {(porMundo) => (
+            {({ dominadas, porMundo }) => (
               <View style={styles.lista}>
                 <ResumenDominadas
-                  dominadas={Object.values(porMundo).reduce((n, c) => n + c.dominadas, 0)}
-                  total={Object.values(porMundo).reduce((n, c) => n + c.total, 0)}
+                  dominadas={dominadas.dominadas}
+                  total={dominadas.total}
                   onEstudiar={() => nav.navigate('Study')}
                 />
                 <SectionTitle title="Mundos" variante="etiqueta" />

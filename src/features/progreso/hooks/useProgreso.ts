@@ -6,7 +6,7 @@ import { useVisto } from '@/shared/hooks/useVisibilidad';
 import { DIAS_POR_BLOQUE, ventana, type ProgresoMundo } from '@/features/progreso/logic/datos';
 import { getGameRecords } from '@/data/repos/partidas';
 import { resumenTodos } from '@/data/repos/niveles';
-import { getProgresoPorMundo, getStats } from '@/data/repos/estadisticas';
+import { getDominadas, getProgresoPorMundo, getStats, type Dominadas } from '@/data/repos/estadisticas';
 import type { Stats } from '@/types';
 import { getRecentDays } from '@/data/repos/progreso';
 import { habladoDesde } from '@/domain/resumenVoz';
@@ -24,6 +24,7 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 
 interface Datos {
   stats: Stats | null;
+  dominadas: Dominadas;
   dias: { dia: string; respuestas: number; aciertos: number }[];
   mundos: Record<string, ProgresoMundo>;
   niveles: Record<string, Niveles>;
@@ -32,7 +33,7 @@ interface Datos {
   hablado: { segundos: number; frases: number };
 }
 
-const SIN_DATOS: Datos = { stats: null, dias: [], mundos: {}, niveles: {}, records: {}, hablado: { segundos: 0, frases: 0 } };
+const SIN_DATOS: Datos = { stats: null, dominadas: { dominadas: 0, total: 0 }, dias: [], mundos: {}, niveles: {}, records: {}, hablado: { segundos: 0, frases: 0 } };
 
 /**
  * Progreso: estadísticas, mundos, juegos y la gráfica de días.
@@ -47,8 +48,9 @@ export function useProgreso() {
   const carga = useCarga(
     async (): Promise<Datos> => {
       if (!user) return SIN_DATOS;
-      const [stats, dias, mundos, niveles, records, historialVoz] = await Promise.all([
+      const [stats, dominadas, dias, mundos, niveles, records, historialVoz] = await Promise.all([
         getStats(user.id),
+        getDominadas(user.id, filter()),
         getRecentDays(user.id, 21),
         getProgresoPorMundo(user.id, filter()),
         resumenTodos(user.id),
@@ -56,7 +58,7 @@ export function useProgreso() {
         leerHistorialVoz(user.id),
       ]);
       const hablado = habladoDesde(historialVoz, addDays(startOfDay(), 1 - DIAS_POR_BLOQUE));
-      return { stats, dias, mundos, niveles, records, hablado };
+      return { stats, dominadas, dias, mundos, niveles, records, hablado };
     },
     [user, filter],
     { alEnfocar: true }

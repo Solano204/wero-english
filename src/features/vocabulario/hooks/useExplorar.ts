@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { getWorldCounts } from '@/data/repos/estadisticas';
+import { getDominadas, getWorldCounts, type Dominadas } from '@/data/repos/estadisticas';
 import { searchEntries } from '@/data/repos/frases';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
@@ -14,6 +14,11 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 
 /** Cuánto se espera sin teclear antes de buscar. */
 const ESPERA_BUSQUEDA_MS = 150;
+
+interface DatosMundos {
+  dominadas: Dominadas;
+  porMundo: Record<string, { total: number; vistas: number; dominadas: number }>;
+}
 
 /**
  * Explorar: los mundos del catálogo y su avance.
@@ -28,8 +33,11 @@ export function useExplorar() {
   const [results, setResults] = useState<Entry[]>([]);
 
   const cargaMundos = useCarga(
-    async (): Promise<Record<string, { total: number; vistas: number; dominadas: number }>> =>
-      user ? getWorldCounts(user.id, filter()) : {},
+    async (): Promise<DatosMundos> => {
+      if (!user) return { dominadas: { dominadas: 0, total: 0 }, porMundo: {} };
+      const [dominadas, porMundo] = await Promise.all([getDominadas(user.id, filter()), getWorldCounts(user.id, filter())]);
+      return { dominadas, porMundo };
+    },
     [user, filter],
     { alEnfocar: true }
   );

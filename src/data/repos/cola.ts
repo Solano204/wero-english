@@ -251,6 +251,22 @@ export function consultaProgresoPorMundo(usuarioId: number, filter: ContentFilte
   };
 }
 
+/**
+ * «Frases dominadas: N de M», el mismo número en Vocabulario y en Progreso. M son las frases que de verdad se pueden
+ * dominar con los ajustes de ahora: las del filtro (Modo limpio y niveles) sin las reglas de pronunciación, que Estudiar
+ * nunca pregunta.
+ */
+export function consultaDominadas(usuarioId: number, filter: ContentFilter): Consulta {
+  const f = buildFilter(filter);
+  return {
+    sql: `SELECT COUNT(*) AS total, COALESCE(SUM(t.dominada), 0) AS dominadas
+            FROM entrada e
+            LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+           WHERE ${f.sql} AND ${SIN_REGLAS};`,
+    params: [usuarioId, ...f.args],
+  };
+}
+
 /** Las vencidas más atrasadas, hasta `limite`. */
 export function consultaVencidas(usuarioId: number, filter: ContentFilter, limite: number, now: number): Consulta {
   const f = buildFilter(filter);
