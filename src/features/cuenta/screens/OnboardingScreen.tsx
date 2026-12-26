@@ -1,7 +1,7 @@
-import React, { useEffect, useEffectEvent } from 'react';
-import { AccessibilityInfo, Alert, BackHandler, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useEffectEvent, useState } from 'react';
+import { AccessibilityInfo, BackHandler, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, SlideInLeft, SlideInRight } from 'react-native-reanimated';
-import { Icon, Presionable, Screen } from '@/shared/ui';
+import { Confirmacion, Icon, Presionable, Screen } from '@/shared/ui';
 import { color, font, layout, motionDuration, motionEasing, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { textoProgreso } from '@/domain/perfilInicial';
@@ -35,19 +35,16 @@ export function OnboardingScreen() {
   const reducido = useMovimientoReducido();
   const { paso, slide, setSlide } = p;
 
-  const confirmarSalida = () =>
-    Alert.alert('¿Salir de Wero?', 'Lo que contestaste queda guardado: al volver sigues donde ibas.', [
-      { text: 'Quedarme', style: 'cancel' },
-      { text: 'Salir', onPress: () => BackHandler.exitApp() },
-    ]);
+  const [saliendo, setSaliendo] = useState(false);
+  const quedarme = useCallback(() => setSaliendo(false), []);
 
   // El botón atrás del sistema y el gesto de atrás: una pregunta (o slide) hacia atrás; en la primera, preguntan.
   const alAtrasSistema = useEffectEvent(() => {
     if (paso === 'intro') {
       if (slide > 0) setSlide(slide - 1);
-      else confirmarSalida();
+      else setSaliendo(true);
     } else if (p.puedeAtras) p.atras();
-    else confirmarSalida();
+    else setSaliendo(true);
     return true;
   });
   useEffect(() => {
@@ -71,104 +68,123 @@ export function OnboardingScreen() {
     : (p.direccion === 'adelante' ? SlideInRight : SlideInLeft).duration(DESLIZA_MS).easing(motionEasing.entrar);
 
   return (
-    <Screen scroll>
-      {paso !== 'intro' ? (
-        <View style={styles.head}>
-          {p.puedeAtras ? (
+    <View style={styles.raiz}>
+      <Screen scroll>
+        {paso !== 'intro' ? (
+          <View style={styles.head}>
+            {p.puedeAtras ? (
+              <Presionable
+                onPress={p.atras}
+                accessibilityRole="button"
+                accessibilityLabel="Atrás"
+                style={styles.atras}
+              >
+                <Icon name="back" size="lg" color={color.text} />
+              </Presionable>
+            ) : (
+              <View style={styles.atras} />
+            )}
+            {paso !== 'meta' ? (
+              <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
+            ) : (
+              <View style={styles.metaProgreso}>
+                <Text style={styles.metaPasoTexto}>Meta diaria</Text>
+              </View>
+            )}
             <Presionable
-              onPress={p.atras}
+              onPress={p.saltarTodo}
+              hitSlop={12}
               accessibilityRole="button"
-              accessibilityLabel="Atrás"
-              style={styles.atras}
+              accessibilityLabel="Saltar la configuración"
             >
-              <Icon name="back" size="lg" color={color.text} />
+              <Text style={styles.saltar}>Saltar</Text>
             </Presionable>
-          ) : (
-            <View style={styles.atras} />
-          )}
-          {paso !== 'meta' ? (
-            <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
-          ) : (
-            <View style={styles.metaProgreso}>
-              <Text style={styles.metaPasoTexto}>Meta diaria</Text>
-            </View>
-          )}
-          <Presionable
-            onPress={p.saltarTodo}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel="Saltar la configuración"
-          >
-            <Text style={styles.saltar}>Saltar</Text>
-          </Presionable>
-        </View>
-      ) : null}
-
-      <Animated.View key={paso} entering={entrada}>
-        {paso === 'intro' ? (
-          <Presentacion
-            slide={slide}
-            onSiguiente={() => {
-              if (slide + 1 < PRESENTACION.length) setSlide((v) => v + 1);
-              else p.empezar();
-            }}
-          />
+          </View>
         ) : null}
 
-        {paso === 'p1' ? (
-          <PreguntaPerfil
-            titulo="¿Te enseñamos las groserías?"
-            bajada="El catálogo trae lenguaje fuerte marcado. Tú decides si aparece."
-            opciones={[
-              { label: 'Sí, para eso vine', valor: false },
-              { label: 'No, déjalo limpio', valor: true },
-            ]}
-            valor={p.respuestas.limpio}
-            onElegir={p.elegirLimpio}
-            onSiguiente={p.siguiente}
-            nota="Aunque salgan, cada frase trae su aviso de dónde no decirla."
-          />
-        ) : null}
+        <Animated.View key={paso} entering={entrada}>
+          {paso === 'intro' ? (
+            <Presentacion
+              slide={slide}
+              onSiguiente={() => {
+                if (slide + 1 < PRESENTACION.length) setSlide((v) => v + 1);
+                else p.empezar();
+              }}
+            />
+          ) : null}
 
-        {paso === 'p2' ? (
-          <PasoCuantas
-            valor={p.respuestas.porDia}
-            onChange={p.cambiarPorDia}
-            desde={p.respuestas.desde}
-            hasta={p.respuestas.hasta}
-            onVentana={p.cambiarVentana}
-            onSiguiente={p.siguiente}
-            sencillo
-          />
-        ) : null}
+          {paso === 'p1' ? (
+            <PreguntaPerfil
+              titulo="¿Te enseñamos las groserías?"
+              bajada="El catálogo trae lenguaje fuerte marcado. Tú decides si aparece."
+              opciones={[
+                { label: 'Sí, para eso vine', valor: false },
+                { label: 'No, déjalo limpio', valor: true },
+              ]}
+              valor={p.respuestas.limpio}
+              onElegir={p.elegirLimpio}
+              onSiguiente={p.siguiente}
+              nota="Aunque salgan, cada frase trae su aviso de dónde no decirla."
+            />
+          ) : null}
 
-        {paso === 'meta' ? (
-          <PasoMeta
-            metaDiaria={p.metaDiaria}
-            onElegir={p.setMetaDiaria}
-            onSiguiente={p.continuarDesdeMeta}
-          />
-        ) : null}
+          {paso === 'p2' ? (
+            <PasoCuantas
+              valor={p.respuestas.porDia}
+              onChange={p.cambiarPorDia}
+              desde={p.respuestas.desde}
+              hasta={p.respuestas.hasta}
+              onVentana={p.cambiarVentana}
+              onSiguiente={p.siguiente}
+              sencillo
+            />
+          ) : null}
 
-        {paso === 'resumen' ? (
-          <ResumenPerfil
-            respuestas={p.respuestas}
-            metaDiaria={p.metaDiaria}
-            notifEstado={p.notifEstado}
-            permisoNegado={p.permisoNegado}
-            onCambiar={p.cambiarDesdeResumen}
-            onCambiarMeta={p.cambiarMetaDesdeResumen}
-            onListo={p.respuestas.porDia > 0 && p.notifEstado.ok && !p.permisoNegado ? p.pedirNotificaciones : p.terminar}
-            onSinAvisos={p.terminar}
-          />
-        ) : null}
-      </Animated.View>
-      {p.hoja}
-    </Screen>
+          {paso === 'meta' ? (
+            <PasoMeta
+              metaDiaria={p.metaDiaria}
+              onElegir={p.setMetaDiaria}
+              onSiguiente={p.continuarDesdeMeta}
+            />
+          ) : null}
+
+          {paso === 'resumen' ? (
+            <ResumenPerfil
+              respuestas={p.respuestas}
+              metaDiaria={p.metaDiaria}
+              notifEstado={p.notifEstado}
+              permisoNegado={p.permisoNegado}
+              onCambiar={p.cambiarDesdeResumen}
+              onCambiarMeta={p.cambiarMetaDesdeResumen}
+              onListo={p.respuestas.porDia > 0 && p.notifEstado.ok && !p.permisoNegado ? p.pedirNotificaciones : p.terminar}
+              onSinAvisos={p.terminar}
+            />
+          ) : null}
+        </Animated.View>
+        {p.hoja}
+      </Screen>
+      <Confirmacion
+        visible={saliendo}
+        icono="sign-out"
+        tinte="marca"
+        titulo="¿Salir de Wero?"
+        texto="Lo que contestaste queda guardado: al volver sigues donde ibas."
+        principal={{ label: 'Quedarme', onPress: quedarme }}
+        secundaria={{
+          label: 'Salir',
+          onPress: () => {
+            quedarme();
+            BackHandler.exitApp();
+          },
+        }}
+        onCerrar={quedarme}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  raiz: { flex: 1 },
   head: {
     flexDirection: 'row',
     alignItems: 'center',

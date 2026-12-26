@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CommonActions, useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Button, Card, Header, Icon, Screen } from '@/shared/ui';
+import { Button, Card, Confirmacion, Header, Icon, Screen } from '@/shared/ui';
 import { BotonMantener } from '@/features/cuenta/components/BotonMantener';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { acento, color, font, space } from '@/theme';
@@ -58,7 +58,11 @@ export function BorrarScreen() {
   const eliminarCuenta = useAuthStore((s) => s.eliminarCuenta);
   const borrarMisDatos = useAuthStore((s) => s.borrarMisDatos);
 
+  const [preguntando, setPreguntando] = useState(false);
+  const cerrarPregunta = useCallback(() => setPreguntando(false), []);
+
   const cuenta = params.modo === 'cuenta';
+  const accion = cuenta ? 'Borrar cuenta y datos' : 'Borrar mis datos';
 
   const confirmar = async () => {
     if (cuenta) {
@@ -103,61 +107,78 @@ export function BorrarScreen() {
   }
 
   return (
-    <Screen scroll>
-      <Header onBack={() => nav.goBack()} title={cuenta ? 'Borrar cuenta y datos' : 'Borrar todos mis datos'} />
-      <View style={styles.bloques}>
-        <Text style={styles.cuerpo}>{intro}</Text>
+    <View style={styles.raiz}>
+      <Screen scroll>
+        <Header onBack={() => nav.goBack()} title={cuenta ? 'Borrar cuenta y datos' : 'Borrar todos mis datos'} />
+        <View style={styles.bloques}>
+          <Text style={styles.cuerpo}>{intro}</Text>
 
-        <Lista titulo="Se borra" renglones={seBorra} destructivo />
-        <Lista titulo="Se queda" renglones={seQueda} />
+          <Lista titulo="Se borra" renglones={seBorra} destructivo />
+          <Lista titulo="Se queda" renglones={seQueda} />
 
-        <Text style={[styles.cuerpo, styles.fuerte]}>No se puede deshacer.</Text>
+          <Text style={[styles.cuerpo, styles.fuerte]}>No se puede deshacer.</Text>
 
-        {cuenta ? (
-          <View style={styles.lista}>
-            <Text style={styles.subtitulo} accessibilityRole="header">
-              Quitarle a Wero el acceso a tu cuenta de Google
+          {cuenta ? (
+            <View style={styles.lista}>
+              <Text style={styles.subtitulo} accessibilityRole="header">
+                Quitarle a Wero el acceso a tu cuenta de Google
+              </Text>
+              <Text style={styles.cuerpo}>
+                Si además quieres quitarle a Wero el permiso de identificarte con Google:
+              </Text>
+              {[
+                'Entra a myaccount.google.com.',
+                'Ve a Seguridad.',
+                'Abre «Tus conexiones con apps y servicios de terceros».',
+                'Busca Wero y quítale el acceso.',
+              ].map((paso, i) => (
+                <View key={paso} style={styles.renglon}>
+                  <Text style={[styles.cuerpo, styles.numero]}>{i + 1}.</Text>
+                  <Text style={styles.cuerpo}>{paso}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+
+          {error ? (
+            <Text style={styles.error} accessibilityLiveRegion="polite">
+              {error}
             </Text>
-            <Text style={styles.cuerpo}>
-              Si además quieres quitarle a Wero el permiso de identificarte con Google:
-            </Text>
-            {[
-              'Entra a myaccount.google.com.',
-              'Ve a Seguridad.',
-              'Abre «Tus conexiones con apps y servicios de terceros».',
-              'Busca Wero y quítale el acceso.',
-            ].map((paso, i) => (
-              <View key={paso} style={styles.renglon}>
-                <Text style={[styles.cuerpo, styles.numero]}>{i + 1}.</Text>
-                <Text style={styles.cuerpo}>{paso}</Text>
-              </View>
-            ))}
-          </View>
-        ) : null}
+          ) : null}
 
-        {error ? (
-          <Text style={styles.error} accessibilityLiveRegion="polite">
-            {error}
-          </Text>
-        ) : null}
-
-        <BotonMantener
-          etiqueta="Mantén presionado para borrar"
-          cargando={busy}
-          onConfirmar={() => void confirmar()}
-          dialogo={{
-            titulo: cuenta ? '¿Borrar tu cuenta y tus datos?' : '¿Borrar todos tus datos?',
-            mensaje: `${intro} No se puede deshacer.`,
-            boton: cuenta ? 'Borrar cuenta y datos' : 'Borrar mis datos',
-          }}
-        />
-        <Button label="Cancelar" variant="ghost" onPress={() => nav.goBack()} disabled={busy} full />
-      </View>
-    </Screen>
+          <BotonMantener
+            etiqueta="Mantén presionado para borrar"
+            cargando={busy}
+            onConfirmar={() => void confirmar()}
+            etiquetaLector={accion}
+            onPreguntar={() => setPreguntando(true)}
+          />
+          <Button label="Cancelar" variant="ghost" onPress={() => nav.goBack()} disabled={busy} full />
+        </View>
+      </Screen>
+      <Confirmacion
+        visible={preguntando}
+        icono="trash"
+        tinte="error"
+        titulo={cuenta ? '¿Borrar tu cuenta y tus datos?' : '¿Borrar todos tus datos?'}
+        texto={`${intro} No se puede deshacer.`}
+        principal={{
+          label: accion,
+          peligro: true,
+          onPress: () => {
+            cerrarPregunta();
+            void confirmar();
+          },
+        }}
+        secundaria={{ label: 'Cancelar', onPress: cerrarPregunta }}
+        onCerrar={cerrarPregunta}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  raiz: { flex: 1 },
   bloques: { gap: space.lg },
   card: { gap: space.md },
   seccionLabel: {

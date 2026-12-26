@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Alert } from 'react-native';
 import { conteo } from '@/domain/texto';
 import { Button, Fila, ListaFilas } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
@@ -12,6 +11,11 @@ import { borrarDescargados } from '@/services/media';
 
 type Ajustes = ReturnType<typeof useAjustes>;
 
+interface Props extends Pick<Ajustes, 's' | 'cambiar' | 'pedirConsentimiento'> {
+  /** Pregunta antes de borrar; la pregunta la pinta la pantalla, fuera del scroll. */
+  preguntarBorrar: (borrar: () => void) => void;
+}
+
 const BYTES_POR_MB = 1_048_576;
 
 function enMb(bytes: number): string {
@@ -20,7 +24,7 @@ function enMb(bytes: number): string {
 }
 
 /** Ajustes › Audio e imágenes: solo con wifi, cuánto ocupa lo bajado de internet, el permiso de descargar y el botón de borrarlo. */
-export function SeccionMedios({ s, cambiar, pedirConsentimiento }: Pick<Ajustes, 's' | 'cambiar' | 'pedirConsentimiento'>) {
+export function SeccionMedios({ s, cambiar, pedirConsentimiento, preguntarBorrar }: Props) {
   const [borrando, setBorrando] = useState(false);
   const carga = useCarga(async () => {
     const [resumen, permitido] = await Promise.all([resumenMedios(), vigente('descargas')]);
@@ -44,16 +48,6 @@ export function SeccionMedios({ s, cambiar, pedirConsentimiento }: Pick<Ajustes,
     }
   };
 
-  const confirmarBorrar = () =>
-    Alert.alert(
-      '¿Borrar lo descargado?',
-      'Se borra el audio y las imágenes bajados de internet. Lo que viene con la app se queda, y lo demás se vuelve a bajar cuando lo abras.',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        { text: 'Borrar', style: 'destructive', onPress: () => void borrar() },
-      ]
-    );
-
   return (
     <>
       <SectionTitle title="Audio e imágenes" variante="etiqueta" />
@@ -69,7 +63,7 @@ export function SeccionMedios({ s, cambiar, pedirConsentimiento }: Pick<Ajustes,
           detalle={resumen.archivos === 0 ? 'Nada todavía. Lo que no viene con la app se baja cuando lo abres.' : `${conteo(resumen.archivos, 'archivo')} · ${enMb(resumen.bytes)}`}
           derecha={
             resumen.archivos > 0 ? (
-              <Button label={borrando ? 'Borrando…' : 'Borrar'} variant="secondary" size="sm" onPress={confirmarBorrar} disabled={borrando} accessibilityLabel="Borrar lo descargado" />
+              <Button label={borrando ? 'Borrando…' : 'Borrar'} variant="secondary" size="sm" onPress={() => preguntarBorrar(() => void borrar())} disabled={borrando} accessibilityLabel="Borrar lo descargado" />
             ) : null
           }
         />

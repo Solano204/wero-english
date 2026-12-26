@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Alert, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
 import { Girando } from '@/shared/ui/Girando';
 import Animated, { cancelAnimation, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Presionable } from '@/shared/ui/Presionable';
@@ -12,17 +12,19 @@ interface Props {
   etiqueta: string;
   onConfirmar: () => void;
   cargando?: boolean;
-  /** El diálogo que ve quien usa lector de pantalla (mantener presionado no es un gesto accesible). */
-  dialogo: { titulo: string; mensaje: string; boton: string };
+  /** Lo que lee el lector de pantalla: con él, el botón se toca y abre una pregunta (mantener presionado no es un gesto accesible). */
+  etiquetaLector: string;
+  /** Abre esa pregunta; la pinta la pantalla, fuera del scroll. */
+  onPreguntar: () => void;
 }
 
 /**
  * La confirmación fuerte de lo que borra datos: hay que mantener presionado
  * `motionConfirmar.mantener` (2 s) mientras una barra se llena; soltar antes no hace nada y la
- * barra regresa. Con lector de pantalla, tocar abre un diálogo de confirmación normal. Alto de
+ * barra regresa. Con lector de pantalla, tocar abre una pregunta normal. Alto de
  * 58 dp, como los botones grandes de la app.
  */
-export function BotonMantener({ etiqueta, onConfirmar, cargando = false, dialogo }: Props) {
+export function BotonMantener({ etiqueta, onConfirmar, cargando = false, etiquetaLector, onPreguntar }: Props) {
   const [lector, setLector] = useState(false);
   const progreso = useSharedValue(0);
 
@@ -52,11 +54,7 @@ export function BotonMantener({ etiqueta, onConfirmar, cargando = false, dialogo
   };
 
   const conLector = () => {
-    if (!lector || cargando) return;
-    Alert.alert(dialogo.titulo, dialogo.mensaje, [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: dialogo.boton, style: 'destructive', onPress: onConfirmar },
-    ]);
+    if (lector && !cargando) onPreguntar();
   };
 
   const { ancho, alMedir } = useAnchoRelleno();
@@ -69,7 +67,7 @@ export function BotonMantener({ etiqueta, onConfirmar, cargando = false, dialogo
       onPress={conLector}
       disabled={cargando}
       accessibilityRole="button"
-      accessibilityLabel={lector ? dialogo.boton : etiqueta}
+      accessibilityLabel={lector ? etiquetaLector : etiqueta}
       accessibilityHint={lector ? 'Abre una confirmación antes de borrar' : undefined}
       accessibilityState={{ disabled: cargando, busy: cargando }}
       style={styles.boton}

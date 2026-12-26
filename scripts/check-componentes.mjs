@@ -7,6 +7,7 @@
  *   npm run check:componentes
  */
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { crearMundo } from './lib/montar.mjs';
 import { contraste } from './lib/contraste.mjs';
 
@@ -166,6 +167,13 @@ prueba('Buscador: el botón de vaciar solo está cuando hay texto, y vacía', ()
   assert.ok(alto(borrar) >= TOQUE_MIN);
   borrar.props.onPress();
   assert.equal(valor, '');
+});
+
+prueba('ninguna pantalla usa el diálogo del teléfono: las preguntas son las de Wero (Confirmacion)', () => {
+  const conAlert = fs
+    .readdirSync('src', { recursive: true })
+    .filter((f) => /\.tsx?$/.test(f) && /\bAlert\s*\.\s*(alert|prompt)\b|import[^;]*\bAlert\b[^;]*'react-native'/.test(fs.readFileSync(`src/${f}`, 'utf8')));
+  assert.deepEqual(conAlert, []);
 });
 
 console.log(`check:componentes ok (${pruebas} pruebas)`);
