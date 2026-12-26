@@ -128,6 +128,12 @@ export async function notasDeTema(usuarioId: number, temaId: string): Promise<No
   return f.map(aNota);
 }
 
+/** Los temas que ya tienen nota, para marcarlos en el índice. */
+export async function temasConNota(usuarioId: number): Promise<ReadonlySet<string>> {
+  const f = await filas<{ tema: string }>("SELECT DISTINCT origen_id AS tema FROM nota WHERE usuario_id = ? AND origen = 'tema';", [usuarioId]);
+  return new Set(f.map((x) => x.tema));
+}
+
 /** Las líneas de un clip (desde 1) que ya tienen nota. */
 export async function lineasConNota(usuarioId: number, clipId: string): Promise<ReadonlySet<number>> {
   const f = await filas<{ linea: number }>(

@@ -13,7 +13,7 @@ import type { RootStackParams } from '@/types/rutas';
 export function ClipScreen() {
   const nav = useNavigation();
   const { params } = useRoute<RouteProp<RootStackParams, 'Clip'>>();
-  const { clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId, params.linea);
+  const { conNota, clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId, params.linea);
   const volver = () => nav.goBack();
 
   return (
@@ -47,7 +47,7 @@ export function ClipScreen() {
             </View>
           ) : (
             <>
-              <LineasClip lineas={clip.lineas} activa={linea} />
+              <LineasClip clipId={clip.id} lineas={clip.lineas} activa={linea} conNota={conNota} />
               <View style={styles.pie}>
                 <Button
                   label={`${VELOCIDAD_LENTA}×`}

@@ -48,9 +48,10 @@ export function filtrarNotas(notas: readonly Nota[], filtro: FiltroNotas, consul
 
 /* ---------- de dónde sale ---------- */
 
-export const origenDeFrase = (e: Pick<Entry, 'id' | 'phrase' | 'spanish_main'>): OrigenNota => ({
+/** Sin `id` si la frase no es del catálogo (una de una conversación con Wero). */
+export const origenDeFrase = (e: Pick<Entry, 'phrase' | 'spanish_main'> & { id?: number }): OrigenNota => ({
   tipo: 'frase',
-  id: String(e.id),
+  id: e.id === undefined ? null : String(e.id),
   en: e.phrase,
   es: e.spanish_main,
 });

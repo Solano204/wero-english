@@ -2,7 +2,8 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { BotonMicrofono, Button, Card, Carga, EmptyState, Header, IconButton, NotaInfo, Screen, type IconName } from '@/shared/ui';
+import { origenDeFrase } from '@/domain/notas';
+import { BotonMicrofono, BotonNota, Button, Card, Carga, EmptyState, Header, IconButton, NotaInfo, Screen, type IconName } from '@/shared/ui';
 import { miles } from '@/domain/texto';
 import { useShadowing } from '@/features/shadowing/hooks/useShadowing';
 import { color, font, space } from '@/theme';
@@ -36,9 +37,16 @@ export function ShadowingScreen() {
       <Header onBack={() => nav.goBack()} title="Shadowing" subtitle={`Frase ${miles(s.indice + 1)} de ${miles(s.total)}`} />
       <ScrollView style={styles.lleno} contentContainerStyle={styles.cuerpo} showsVerticalScrollIndicator={false}>
         <Card style={styles.tarjeta}>
-          <Text style={styles.en} accessibilityLanguage="en-US">
-            {s.actual.en}
-          </Text>
+          <View style={styles.cabeza}>
+            <Text style={styles.en} accessibilityLanguage="en-US">
+              {s.actual.en}
+            </Text>
+            <BotonNota
+              origen={origenDeFrase({ id: s.actual.id, phrase: s.actual.en, spanish_main: s.actual.es })}
+              icono="bookmark"
+              disabled={grabando}
+            />
+          </View>
           <Text style={styles.es}>{s.actual.es}</Text>
           <View style={styles.fila}>
             <Button label="Oír" icon="play" variant="secondary" size="sm" onPress={s.oir} disabled={grabando} />
@@ -81,7 +89,8 @@ const styles = StyleSheet.create({
   lleno: { flex: 1 },
   cuerpo: { gap: space.md, paddingBottom: space.lg },
   tarjeta: { padding: space.xl },
-  en: { fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
+  cabeza: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  en: { flex: 1, fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
   es: { fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.45, color: color.textMuted },
   fila: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   pista: { paddingHorizontal: space.md, textAlign: 'center', fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },

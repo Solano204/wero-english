@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
+import { origenDeTema } from '@/domain/notas';
+import { BotonNota, Button, EmptyState, Header, NotaInfo, Screen } from '@/shared/ui';
 import { ListaEjercicios } from '@/features/gramatica/components/EjercicioHueco';
 import {
   hayFormas,
@@ -67,6 +68,7 @@ export function GramaticaTemaScreen() {
         onBack={() => nav.goBack()}
         title={gramatica.bloques[tema.bloque]?.nombre ?? 'Gramática'}
         subtitle={lugar}
+        right={<BotonNota origen={origenDeTema(tema)} tono="claro" />}
       />
 
       <Animated.View entering={reducido ? undefined : aparecerSubiendo()}>
@@ -145,7 +147,7 @@ export function GramaticaTemaScreen() {
       ) : null}
 
       <Bloque titulo="Mis notas" retraso={paso()}>
-        <MisNotas temaId={tema.id} />
+        <MisNotas tema={tema} />
       </Bloque>
     </Screen>
   );

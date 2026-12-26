@@ -3,7 +3,11 @@ import { normalizeAnswer } from '@/domain/texto';
 import type { Entry } from '@/types';
 
 /** Lo que se necesita de una frase para decirla en voz alta. */
-export type FraseHablar = Pick<Entry, 'phrase' | 'ipa' | 'spanish_main'> & { audio_en: string | null };
+export type FraseHablar = Pick<Entry, 'phrase' | 'ipa' | 'spanish_main'> & {
+  /** Solo las del catálogo: las de una conversación con Wero no tienen. */
+  id?: number;
+  audio_en: string | null;
+};
 
 const desnuda = (p: string): string => normalizeAnswer(p).replace(/[^a-z0-9]/g, '');
 

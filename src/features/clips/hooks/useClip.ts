@@ -3,14 +3,18 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { todosLosClips } from '@/data/clips';
 import { marcarClipCaido, quitarClipCaido } from '@/data/local/clipsCaidos';
 import { clipsVisibles, fueraDelClip, lineaDelClip, segundoDeLinea } from '@/domain/clips';
+import { lineasConNota } from '@/data/repos/misNotas';
 import { marcarLineaClip } from '@/data/repos/vistos';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { irASegundo, ponerVelocidad, type MensajeYoutube } from '@/features/clips/logic/paginaYoutube';
+import { useCarga } from '@/shared/hooks/useCarga';
 import { registrarFalla, sinEsperar } from '@/services/fallas';
 
 /** «Más lento» de un clip. */
 export const VELOCIDAD_LENTA = 0.75;
+
+const SIN_NOTAS: ReadonlySet<number> = new Set();
 
 export type ProblemaClip = 'no_disponible' | 'sin_red' | null;
 
@@ -47,6 +51,10 @@ export function useClip(clipId: string, lineaGuardada?: number) {
     sinEsperar(marcarLineaClip(usuarioId, clip.id, linea + 1, clip.lineas.length), 'clips:marcarLinea');
   }, [usuarioId, clip, linea]);
 
+  // Se releen al volver de la hoja de nota.
+  const cargaNotas = useCarga(async () => (usuarioId === null ? SIN_NOTAS : lineasConNota(usuarioId, clipId)), [usuarioId, clipId], { alEnfocar: true });
+  const conNota = cargaNotas.datos ?? SIN_NOTAS;
+
   const alMensaje = (m: MensajeYoutube) => {
     if (!clip) return;
     switch (m.tipo) {
@@ -81,5 +89,5 @@ export function useClip(clipId: string, lineaGuardada?: number) {
 
   const desde = clip ? segundoDeLinea(clip, lineaGuardada) : 0;
 
-  return { clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento };
+  return { conNota, clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento };
 }

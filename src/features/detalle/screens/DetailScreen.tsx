@@ -1,7 +1,8 @@
 import React from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Badge, Card, Carga, EmptyState, Header, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
+import { origenDeFrase } from '@/domain/notas';
+import { Badge, BotonNota, Card, Carga, EmptyState, Header, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
 import { Hueso, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Aparece } from '@/features/detalle/components/Aparece';
 import { BotonGuardar } from '@/shared/ui/BotonGuardar';
@@ -85,7 +86,7 @@ export function DetailScreen() {
         scrollY={scrollY}
         footer={<BotonGuardar guardada={fav} pulso={pulso} onPress={alternar} />}
       >
-        <Header onBack={() => nav.goBack()} title="Frase" subtitle={pack?.nombre} />
+        <Header onBack={() => nav.goBack()} title="Frase" subtitle={pack?.nombre} right={<BotonNota origen={origenDeFrase(entry)} tono="claro" />} />
         <HeroeFrase entry={entry} scrollY={scrollY} />
 
         <Aparece scrollY={scrollY} retraso={motionEntrada.detalleRegistro}>

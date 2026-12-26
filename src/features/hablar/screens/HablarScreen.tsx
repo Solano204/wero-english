@@ -3,12 +3,13 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { AudioButton, BotonMicrofono, Button, Card, Carga, EmptyState, Header, IconButton, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
+import { AudioButton, BotonMicrofono, BotonNota, Button, Card, Carga, EmptyState, Header, IconButton, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
 import { guardarIntento, listarIntentos, type IntentoHablar } from '@/data/repos/hablar';
 import { oidoFinal, type FraseHablar } from '@/domain/hablar';
+import { origenDeFrase } from '@/domain/notas';
 import { MAX_INTENTOS_HABLAR } from '@/data/repos/hablarSql';
 import { ChatHablar } from '@/features/hablar/components/ChatHablar';
 import { ResultadoHablar } from '@/features/hablar/components/ResultadoHablar';
@@ -184,9 +185,12 @@ export function HablarScreen() {
             <View style={styles.flex}>
               <ScrollView style={styles.flex} contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
                 <Card>
-                  <Text style={styles.frase} accessibilityLanguage="en-US">
-                    {actual.phrase}
-                  </Text>
+                  <View style={styles.cabeza}>
+                    <Text style={styles.frase} accessibilityLanguage="en-US">
+                      {actual.phrase}
+                    </Text>
+                    <BotonNota origen={origenDeFrase(actual)} icono="bookmark" disabled={fase !== 'reposo'} />
+                  </View>
                   {actual.ipa ? <Text style={styles.ipa}>{actual.ipa}</Text> : null}
                   <Text style={styles.espanol}>{actual.spanish_main}</Text>
                   {actual.audio_en ? (
@@ -278,7 +282,8 @@ const styles = StyleSheet.create({
   segTextoOn: { color: color.onPrimario },
   esqueleto: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl, paddingHorizontal: layout.screenPad },
   vozContenido: { paddingHorizontal: layout.screenPad, paddingTop: space.md, paddingBottom: space.xxxl, gap: space.lg },
-  frase: { fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
+  cabeza: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  frase: { flex: 1, fontFamily: font.family.display, fontSize: font.size.xxl, lineHeight: font.size.xxl * 1.2, color: color.text },
   ipa: { fontFamily: font.family.ipa, fontSize: font.size.md, color: color.textMuted },
   espanol: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
   audios: { flexDirection: 'row', gap: space.sm },

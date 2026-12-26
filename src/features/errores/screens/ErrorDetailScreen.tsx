@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Badge, Button, Header, NotaInfo, Screen } from '@/shared/ui';
+import { origenDeError } from '@/domain/notas';
+import { Badge, BotonNota, Button, Header, NotaInfo, Screen } from '@/shared/ui';
 import { DueloContraste } from '@/features/errores/components/DueloContraste';
 import { MedidorGravedad } from '@/features/errores/components/MedidorGravedad';
 import { SecuenciaMalentendido } from '@/features/errores/components/SecuenciaMalentendido';
@@ -25,7 +26,7 @@ export function ErrorDetailScreen() {
 
   return (
     <Screen scroll>
-      <Header onBack={() => nav.goBack()} />
+      <Header onBack={() => nav.goBack()} right={<BotonNota origen={origenDeError(err)} tono="claro" />} />
 
       <SecuenciaMalentendido key={err.id} error={err} />
 

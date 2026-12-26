@@ -5,7 +5,7 @@ import { nivelMaximo } from '@/domain/gramatica';
 import { loadContent } from '@/data/contenido';
 import { useUnlockStore } from '@/estado/useUnlockStore';
 import { useAuthStore } from '@/estado/useAuthStore';
-import { temasConNota } from '@/data/repos/notas';
+import { temasConNota } from '@/data/repos/misNotas';
 import { getTemasVistos } from '@/data/repos/vistos';
 import { normalizeAnswer } from '@/domain/texto';
 import { registrarFalla } from '@/services/fallas';

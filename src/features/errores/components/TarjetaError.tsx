@@ -1,7 +1,8 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButton, Badge, Card, Icon } from '@/shared/ui';
+import { origenDeError } from '@/domain/notas';
+import { AudioButton, Badge, BotonNota, Card, Icon } from '@/shared/ui';
 import { anuncioDeError, anuncioGravedad, comoSuena } from '@/domain/errores';
 import { aparecerSubiendo, color, escalon, font, space, tono } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -50,6 +51,7 @@ export const TarjetaError = memo(function TarjetaError({ error: e, indice, anima
           <Icon name="check" size="md" color={color.correct} />
           <Text style={styles.correcto}>{e.lo_correcto}</Text>
           <AudioButton path={e.audio} size="sm" descripcion="Escuchar lo correcto" />
+          <BotonNota origen={origenDeError(e)} />
         </View>
       </Card>
     </Animated.View>

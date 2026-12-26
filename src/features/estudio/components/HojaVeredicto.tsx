@@ -7,6 +7,7 @@ import {
   withSpring,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BotonNota } from '@/shared/ui/BotonNota';
 import { Button } from '@/shared/ui/Button';
 import { Hoja } from '@/shared/ui/Hoja';
 import { Icon } from '@/shared/ui/Icon';
@@ -23,6 +24,7 @@ import {
 import { useUltimo } from '@/shared/hooks/useUltimo';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { ACIERTO, elegirFrase } from '@/domain/frases';
+import type { OrigenNota } from '@/types/notas';
 
 /** Lo que hay que deslizar hacia arriba (dp), o la velocidad (dp/s), para que cuente como «Siguiente». */
 const UMBRAL_DESLIZAR = 48;
@@ -46,6 +48,8 @@ interface Props {
   avanzando?: boolean;
   onContinue: () => void;
   onDetail?: () => void;
+  /** La frase de la tarjeta, para guardarle una nota. Sale aquí y no en la tarjeta: la hoja de nota enseña la respuesta. */
+  origen?: OrigenNota;
 }
 
 interface Contenido {
@@ -76,6 +80,7 @@ export function HojaVeredicto({
   avanzando = false,
   onContinue,
   onDetail,
+  origen,
 }: Props) {
   const reducido = useMovimientoReducido();
   const { bottom } = useSafeAreaInsets();
@@ -152,6 +157,7 @@ export function HojaVeredicto({
           </Text>
         </View>
         {c.repaso ? <Text style={styles.repaso}>{c.repaso}</Text> : null}
+        {origen ? <BotonNota origen={origen} tono="claro" /> : null}
       </View>
 
       {c.frase ?? <Text style={styles.frase}>{c.answer}</Text>}
@@ -182,7 +188,7 @@ const styles = StyleSheet.create({
   ok: { backgroundColor: color.hojaAcierto },
   mal: { backgroundColor: color.wrongFondo },
   cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  titulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  titulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginRight: 'auto' },
   veredicto: {
     fontSize: font.size.sm,
     fontFamily: font.family.bodyStrong,

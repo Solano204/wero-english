@@ -7,6 +7,7 @@
  *    vez no las duplica ni regresa una copia borrada (corre el `getDb` real de cliente.ts, abriendo y cerrando);
  *  - crear, editar, fijar y borrar, sin tocar las de otra persona; una vacía no se guarda;
  *  - filtros, buscador, etiquetas, negrita, lista y fechas;
+ *  - el ícono de nota está en las ocho pantallas donde se pidió, cada uno con su origen;
  *  - de dónde sale cada nota, y salir con cambios sin guardar pregunta primero;
  *  - borrar la cuenta se las lleva, y la pantalla de borrar lo dice.
  */
@@ -185,6 +186,23 @@ await prueba('el origen lleva la frase, su traducción y con qué se vuelve a ab
   assert.equal(D.origenDeError({ id: 'e1', lo_correcto: 'I have a cold', lo_que_dices: 'I am constipated' }).en, 'I have a cold');
   assert.equal(D.tieneContenido(D.borradorVacio(linea)), true);
   assert.equal(D.tieneContenido(D.borradorVacio(D.origenDeTema({ id: 't', titulo: 'Can' }))), false);
+});
+
+await prueba('el ícono de nota está en frase, estudio, clip, tema, error, Repite en voz alta y Shadowing', () => {
+  const LUGARES = {
+    'src/features/detalle/screens/DetailScreen.tsx': 'origenDeFrase(entry)',
+    'src/features/estudio/components/HojaVeredicto.tsx': 'origen',
+    'src/features/clips/components/LineasClip.tsx': 'origenDeLinea(clipId, index + 1, item)',
+    'src/features/gramatica/screens/GramaticaTemaScreen.tsx': 'origenDeTema(tema)',
+    'src/features/errores/components/TarjetaError.tsx': 'origenDeError(e)',
+    'src/features/errores/screens/ErrorDetailScreen.tsx': 'origenDeError(err)',
+    'src/features/hablar/screens/HablarScreen.tsx': 'origenDeFrase(actual)',
+    'src/features/shadowing/screens/ShadowingScreen.tsx': 'origenDeFrase(',
+  };
+  for (const [archivo, origen] of Object.entries(LUGARES)) {
+    assert.ok(leer(archivo).replace(/\s+/g, ' ').includes(`<BotonNota origen={${origen}`), archivo);
+  }
+  assert.equal(D.origenDeFrase({ phrase: 'Hi', spanish_main: 'Hola' }).id, null, 'una frase de una conversación no trae id');
 });
 
 await prueba('salir con cambios pregunta antes de perderlos, y atrás en Estudiar no cierra la sesión con una nota encima', () => {

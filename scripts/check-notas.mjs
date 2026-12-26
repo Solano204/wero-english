@@ -1,35 +1,29 @@
 /**
- * Prueba las notas propias de los temas de gramática (src/data/repos/notas.ts):
+ * Las notas propias de los temas de gramática, en sql.js con las migraciones reales:
  *
  *   node scripts/check-notas.mjs
  *
- *  - la migración v12 crea nota_tema con una fila por (usuario_id, tema_id);
- *  - la nota se guarda, se reemplaza y se lee por (usuario_id, tema_id), sin mezclar usuarios ni temas;
- *  - una nota vacía se borra; un tema sin nota (o sin la tabla, si la migración falló) devuelve vacío;
- *  - el borrado de cuenta se la lleva (vaciarTablasDelUsuario descubre la tabla sola por su usuario_id).
+ *  - la migración v12 crea nota_tema con una fila por (usuario_id, tema_id): de ahí salió la copia a Mis notas;
+ *  - las notas de un tema viven en la tabla `nota` (origen 'tema'), varias por tema, sin mezclar usuarios ni temas;
+ *  - una nota vacía no se guarda; un tema sin nota (o sin la tabla, si la migración falló) devuelve vacío;
+ *  - el borrado de cuenta se las lleva, también las de la tabla vieja;
+ *  - se escriben en la hoja con «Guardar nota»: nada se guarda solo.
  *
- * Node 20 no trae SQLite: una base en memoria responde solo las sentencias de notas.ts y borrado.ts, y truena con
- * cualquier otra, así un cambio de SQL se nota aquí. Los módulos se transpilan en memoria con typescript.
+ * Lo demás de Mis notas (la copia única, editar, fijar, filtros) está en check-mis-notas.mjs.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import { ROOT, baseConMigraciones, cacheDe, consulta, importarTs, leer } from './lib/importarTs.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const leer = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-
-function cargar(rel, deps = {}) {
-  const { outputText } = ts.transpileModule(leer(rel), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  });
-  const modulo = { exports: {} };
-  new Function('module', 'exports', 'require', outputText)(modulo, modulo.exports, (id) => {
-    if (!(id in deps)) throw new Error(`${rel} importa ${id} y el check no lo simula`);
-    return deps[id];
-  });
-  return modulo.exports;
-}
+const { MIGRATIONS, SCHEMA_VERSION } = await importarTs('src/data/esquema.ts');
+const cache = cacheDe({
+  'src/data/cliente.ts': `
+    export const getDb = async () => globalThis.__conexion;
+    export const esTablaInexistente = (e) => /\\bno such table\\b/i.test(e instanceof Error ? e.message : String(e));`,
+});
+const N = await importarTs('src/data/repos/misNotas.ts', cache);
+const B = await importarTs('src/data/repos/borrado.ts', cache);
 
 let total = 0;
 const prueba = async (nombre, fn) => {
@@ -38,72 +32,25 @@ const prueba = async (nombre, fn) => {
   console.log(`  ok  ${nombre}`);
 };
 
-/* ---------- base en memoria ---------- */
+const YO = 1;
+const OTRO = 2;
 
-const COLUMNAS = {
-  usuario: ['id', 'username'],
-  nota_tema: ['usuario_id', 'tema_id', 'texto', 'editada_en'],
-  tarjeta: ['usuario_id', 'entry_id'],
-  app_meta: ['clave', 'valor'],
-};
-
-function crearDb({ conNotas = true } = {}) {
-  const tablas = new Map(Object.keys(COLUMNAS).filter((n) => conNotas || n !== 'nota_tema').map((n) => [n, []]));
-  const tabla = (n) => {
-    if (!tablas.has(n)) throw new Error(`no such table: ${n}`);
-    return tablas.get(n);
-  };
-  const ejecutar = (crudo, p = []) => {
-    const sql = crudo.replace(/\s+/g, ' ').trim();
-    let m;
-    if (sql === 'SELECT texto FROM nota_tema WHERE usuario_id = ? AND tema_id = ?;') {
-      return tabla('nota_tema').filter((f) => f.usuario_id === p[0] && f.tema_id === p[1]).map(({ texto }) => ({ texto }));
-    }
-    if (sql === 'SELECT tema_id FROM nota_tema WHERE usuario_id = ?;') {
-      return tabla('nota_tema').filter((f) => f.usuario_id === p[0]).map(({ tema_id }) => ({ tema_id }));
-    }
-    if (sql === 'DELETE FROM nota_tema WHERE usuario_id = ? AND tema_id = ?;') {
-      tablas.set('nota_tema', tabla('nota_tema').filter((f) => !(f.usuario_id === p[0] && f.tema_id === p[1])));
-      return 1;
-    }
-    if (
-      sql ===
-      'INSERT INTO nota_tema (usuario_id, tema_id, texto, editada_en) VALUES (?, ?, ?, ?) ON CONFLICT (usuario_id, tema_id) DO UPDATE SET texto = excluded.texto, editada_en = excluded.editada_en;'
-    ) {
-      const filas = tabla('nota_tema');
-      const hay = filas.find((f) => f.usuario_id === p[0] && f.tema_id === p[1]);
-      if (hay) Object.assign(hay, { texto: p[2], editada_en: p[3] });
-      else filas.push({ usuario_id: p[0], tema_id: p[1], texto: p[2], editada_en: p[3] });
-      return 1;
-    }
-    if (sql === "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';") {
-      return [...tablas.keys()].map((name) => ({ name }));
-    }
-    if ((m = sql.match(/^PRAGMA table_info\("(\w+)"\);$/))) return COLUMNAS[m[1]].map((name) => ({ name }));
-    if ((m = sql.match(/^DELETE FROM "(\w+)" WHERE usuario_id = \?;$/))) {
-      tablas.set(m[1], tabla(m[1]).filter((f) => f.usuario_id !== p[0]));
-      return 1;
-    }
-    throw new Error(`SQL no simulado (¿cambió notas.ts o borrado.ts?): ${sql}`);
-  };
-  return {
-    tablas,
-    getAllAsync: async (s, p) => ejecutar(s, p),
-    getFirstAsync: async (s, p) => ejecutar(s, p)[0] ?? null,
-    runAsync: async (s, p) => ({ changes: ejecutar(s, p), lastInsertRowId: 0 }),
+async function nueva() {
+  const db = await baseConMigraciones();
+  globalThis.__conexion = {
+    getAllAsync: async (q, p = []) => consulta(db, q, p),
+    getFirstAsync: async (q, p = []) => consulta(db, q, p)[0] ?? null,
+    runAsync: async (q, p = []) => {
+      db.run(q, p);
+      const changes = db.getRowsModified();
+      return { changes, lastInsertRowId: consulta(db, 'SELECT last_insert_rowid() AS id;')[0].id };
+    },
     withTransactionAsync: async (fn) => fn(),
   };
+  return db;
 }
-
-let db = crearDb();
-const esTablaInexistente = (e) => /\bno such table\b/i.test(e instanceof Error ? e.message : String(e));
-const cliente = { getDb: async () => db, esTablaInexistente };
-const N = cargar('src/data/repos/notas.ts', { '@/data/cliente': cliente });
-const B = cargar('src/data/repos/borrado.ts', { '@/data/cliente': cliente });
-const { MIGRATIONS, SCHEMA_VERSION } = cargar('src/data/esquema.ts');
-
-const YO = 7;
-const OTRO = 8;
+const deTema = (id, texto, titulo = '') => ({ titulo, texto, etiquetas: [], origen: { tipo: 'tema', id, en: id, es: '' } });
+const textos = async (usuario, tema) => (await N.notasDeTema(usuario, tema)).map((n) => n.texto);
 
 /* ---------- pruebas ---------- */
 
@@ -123,65 +70,83 @@ await prueba('migración v12: crea nota_tema (usuario_id, tema_id, texto, editad
   assert.match(sql, /REFERENCES usuario\(id\) ON DELETE CASCADE/);
 });
 
-await prueba('se guarda y se lee por (usuario_id, tema_id), sin mezclar usuarios ni temas', async () => {
-  db = crearDb();
-  await N.guardarNota(YO, 'presente_simple', 'do/does en preguntas', 1000);
-  await N.guardarNota(YO, 'pasado_simple', 'did + verbo base', 1000);
-  await N.guardarNota(OTRO, 'presente_simple', 'la nota de otra persona', 1000);
-  assert.equal(await N.leerNota(YO, 'presente_simple'), 'do/does en preguntas');
-  assert.equal(await N.leerNota(YO, 'pasado_simple'), 'did + verbo base');
-  assert.equal(await N.leerNota(OTRO, 'presente_simple'), 'la nota de otra persona');
-  assert.equal(await N.leerNota(OTRO, 'pasado_simple'), '');
+await prueba('las notas de un tema van en la tabla `nota`, varias por tema, sin mezclar usuarios ni temas', async () => {
+  const db = await nueva();
+  await N.crearNota(YO, deTema('presente_simple', 'do/does en preguntas'), 1000);
+  await N.crearNota(YO, deTema('presente_simple', 'la -s de he, she, it'), 2000);
+  await N.crearNota(YO, deTema('pasado_simple', 'did + verbo base'), 1000);
+  await N.crearNota(OTRO, deTema('presente_simple', 'la nota de otra persona'), 1000);
+  // Una de otro origen con el mismo id no es del tema.
+  await N.crearNota(YO, { ...deTema('presente_simple', 'de una frase'), origen: { tipo: 'frase', id: 'presente_simple', en: '', es: '' } }, 3000);
+  assert.deepEqual(await textos(YO, 'presente_simple'), ['la -s de he, she, it', 'do/does en preguntas'], 'las dos, la más reciente arriba');
+  assert.deepEqual(await textos(YO, 'pasado_simple'), ['did + verbo base']);
+  assert.deepEqual(await textos(OTRO, 'presente_simple'), ['la nota de otra persona']);
+  assert.deepEqual(await textos(OTRO, 'pasado_simple'), []);
   assert.deepEqual([...(await N.temasConNota(YO))].sort(), ['pasado_simple', 'presente_simple']);
+  assert.equal(consulta(db, 'SELECT count(*) AS n FROM nota_tema;')[0].n, 0, 'en la tabla vieja ya no se escribe');
+  // Nadie más en la app escribe ni lee la tabla vieja: solo las migraciones la nombran.
+  const conVieja = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).map((f) => `src/${String(f).replaceAll('\\', '/')}`)
+    .filter((f) => /\.tsx?$/.test(f) && /\bnota_tema\b/.test(leer(f)));
+  assert.deepEqual(conVieja, ['src/data/esquema.ts']);
 });
 
-await prueba('volver a guardar reemplaza (una sola fila) y actualiza la fecha de edición', async () => {
-  db = crearDb();
-  await N.guardarNota(YO, 'presente_simple', 'primera versión', 1000);
-  await N.guardarNota(YO, 'presente_simple', 'segunda versión\ncon salto de línea', 2000);
-  const filas = db.tablas.get('nota_tema');
-  assert.equal(filas.length, 1);
-  assert.deepEqual(filas[0], { usuario_id: YO, tema_id: 'presente_simple', texto: 'segunda versión\ncon salto de línea', editada_en: 2000 });
-  assert.equal(await N.leerNota(YO, 'presente_simple'), 'segunda versión\ncon salto de línea');
+await prueba('editar una nota la reemplaza en su lugar (una sola fila) y actualiza la fecha de edición', async () => {
+  const db = await nueva();
+  const id = await N.crearNota(YO, deTema('presente_simple', 'primera versión'), 1000);
+  assert.equal(await N.editarNota(YO, id, deTema('presente_simple', 'segunda versión\ncon salto de línea'), 2000), true);
+  assert.deepEqual(consulta(db, 'SELECT usuario_id, origen_id, texto, editada_en FROM nota;'), [
+    { usuario_id: YO, origen_id: 'presente_simple', texto: 'segunda versión\ncon salto de línea', editada_en: 2000 },
+  ]);
 });
 
-await prueba('una nota vacía (o solo espacios) se borra y el tema deja de marcarse', async () => {
-  db = crearDb();
-  await N.guardarNota(YO, 'presente_simple', 'algo', 1000);
-  await N.guardarNota(YO, 'presente_simple', '   \n ', 2000);
-  assert.equal(db.tablas.get('nota_tema').length, 0);
-  assert.equal(await N.leerNota(YO, 'presente_simple'), '');
+await prueba('una nota vacía (o solo espacios) no se guarda, y al borrar la última el tema deja de marcarse', async () => {
+  const db = await nueva();
+  assert.equal(await N.crearNota(YO, deTema('presente_simple', '   \n ')), null);
+  assert.equal(consulta(db, 'SELECT count(*) AS n FROM nota;')[0].n, 0);
+  assert.equal((await N.temasConNota(YO)).size, 0);
+  const id = await N.crearNota(YO, deTema('presente_simple', 'algo'));
+  assert.equal(await N.editarNota(YO, id, deTema('presente_simple', ' ')), false);
+  assert.deepEqual(await textos(YO, 'presente_simple'), ['algo']);
+  await N.borrarNota(YO, id);
   assert.equal((await N.temasConNota(YO)).size, 0);
 });
 
 await prueba('un tema sin nota devuelve vacío; sin la tabla (migración fallida) también, sin reventar', async () => {
-  db = crearDb();
-  assert.equal(await N.leerNota(YO, 'no_existe'), '');
+  const db = await nueva();
+  assert.deepEqual(await textos(YO, 'no_existe'), []);
   assert.equal((await N.temasConNota(YO)).size, 0);
-  db = crearDb({ conNotas: false });
-  assert.equal(await N.leerNota(YO, 'presente_simple'), '');
+  db.run('ALTER TABLE nota RENAME TO otra;');
+  assert.deepEqual(await textos(YO, 'presente_simple'), []);
   assert.equal((await N.temasConNota(YO)).size, 0);
 });
 
 await prueba('el borrado de cuenta se lleva las notas del usuario y deja las de los demás', async () => {
-  db = crearDb();
-  await N.guardarNota(YO, 'presente_simple', 'mía', 1000);
-  await N.guardarNota(YO, 'futuro_will', 'mía también', 1000);
-  await N.guardarNota(OTRO, 'presente_simple', 'de otra persona', 1000);
+  const db = await nueva();
+  db.run("INSERT INTO nota_tema (usuario_id, tema_id, texto, editada_en) VALUES (1, 'a', 'vieja mía', 1), (2, 'a', 'vieja ajena', 1);");
+  await N.crearNota(YO, deTema('presente_simple', 'mía'));
+  await N.crearNota(YO, deTema('futuro_will', 'mía también'));
+  await N.crearNota(OTRO, deTema('presente_simple', 'de otra persona'));
   await B.vaciarTablasDelUsuario(YO);
-  assert.equal(await N.leerNota(YO, 'presente_simple'), '');
+  assert.deepEqual(await textos(YO, 'presente_simple'), []);
   assert.equal((await N.temasConNota(YO)).size, 0);
-  assert.equal(await N.leerNota(OTRO, 'presente_simple'), 'de otra persona');
+  assert.deepEqual(await textos(OTRO, 'presente_simple'), ['de otra persona']);
+  assert.deepEqual(consulta(db, 'SELECT texto FROM nota_tema;'), [{ texto: 'vieja ajena' }]);
   // borrarCuenta y borrarMisDatos pasan por vaciarTablasDelUsuario.
   const servicio = leer('src/services/cuenta/borrado.ts');
   assert.match(servicio, /async function vaciarUsuario[\s\S]*?await vaciarTablasDelUsuario\(usuarioId\)/);
   assert.match(servicio, /export async function borrarCuenta[\s\S]*?await vaciarUsuario\(usuarioId\)/);
 });
 
-await prueba('la pantalla guarda sola tras 1 s y no tiene botón de guardar', () => {
-  assert.match(leer('src/features/gramatica/hooks/useNotaTema.ts'), /RESPIRO_GUARDADO_MS = 1000;/);
-  assert.doesNotMatch(leer('src/features/gramatica/components/MisNotas.tsx'), /label="Guardar"/);
-  assert.match(leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx'), /<MisNotas temaId=\{tema\.id\} \/>/);
+await prueba('se escriben en la hoja, con «Guardar nota», y nada se guarda solo', () => {
+  assert.match(leer('src/features/gramatica/screens/GramaticaTemaScreen.tsx'), /<MisNotas tema=\{tema\} \/>/);
+  assert.match(leer('src/features/gramatica/hooks/useNotasTema.ts'), /nav\.navigate\('NotaRapida', \{ origen: origenDeTema\(tema\) \}\)/);
+  assert.match(leer('src/features/notas/screens/NotaRapidaScreen.tsx'), /'Guardar nota'\}[\s\S]{0,120}onPress=\{guardar\}/);
+  // Solo `guardar` escribe, y ningún efecto ni reloj la llama.
+  const editor = leer('src/features/notas/hooks/useEditorNota.ts');
+  const guardar = editor.slice(editor.indexOf('const guardar = async'));
+  const resto = editor.slice(editor.indexOf('export function useEditorNota'), editor.indexOf('const guardar = async'));
+  assert.match(guardar, /crearNota\([\s\S]*editarNota\(/);
+  assert.doesNotMatch(resto, /crearNota\(|editarNota\(|guardar\(/);
 });
 
 console.log(`\ncheck:notas ${total} pruebas ok\n`);

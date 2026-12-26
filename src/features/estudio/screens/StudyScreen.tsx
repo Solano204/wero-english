@@ -12,6 +12,7 @@ import { HojaVeredicto } from '@/features/estudio/components/HojaVeredicto';
 import { DiffFrase } from '@/features/estudio/components/DiffFrase';
 import { StudyCardView } from '@/features/estudio/components/StudyCardView';
 import { Hueso, HuesoBoton, HuesoImagen, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
+import { origenDeFrase } from '@/domain/notas';
 import { nivelSeguidas } from '@/domain/seguidas';
 import { aparecerSubiendo, color, font, layout, radius, space } from '@/theme';
 import { Cierre, useSesionEstudio } from '@/features/estudio/hooks/useSesionEstudio';
@@ -187,6 +188,7 @@ export function StudyScreen() {
             ) : undefined
           }
           avanzando={avanzando}
+          origen={origenDeFrase(ultimaTarjeta.entry)}
           onContinue={handleContinue}
           onDetail={() => {
             const abierta = ultimaTarjeta;

@@ -1,19 +1,24 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
+import { origenDeLinea } from '@/domain/notas';
+import { BotonNota } from '@/shared/ui';
 import type { LineaClip } from '@/domain/clips';
 import { color, font, layout, radius, space } from '@/theme';
 
 interface Props {
+  clipId: string;
   lineas: readonly LineaClip[];
   /** La línea que va sonando; -1 si todavía ninguna. */
   activa: number;
+  /** Las líneas (desde 1) que ya tienen nota. */
+  conNota: ReadonlySet<number>;
 }
 
 /** Espera a que se pinten los renglones que faltaban antes de volver a buscar la línea. */
 const REINTENTO_MS = 100;
 
 /** El subtítulo bilingüe, debajo del video: la línea que suena se resalta y el resto se recorre solo. */
-export function LineasClip({ lineas, activa }: Props) {
+export function LineasClip({ clipId, lineas, activa, conNota }: Props) {
   const lista = useRef<FlatList<LineaClip>>(null);
   const reintento = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -31,13 +36,16 @@ export function LineasClip({ lineas, activa }: Props) {
   const pintar = useCallback(
     ({ item, index }: ListRenderItemInfo<LineaClip>) => (
       <View style={[styles.linea, index === activa && styles.lineaActiva]}>
-        <Text style={[styles.en, index === activa && styles.enActiva]} accessibilityLanguage="en-US">
-          {item.en}
-        </Text>
-        <Text style={styles.es}>{item.es}</Text>
+        <View style={styles.textos}>
+          <Text style={[styles.en, index === activa && styles.enActiva]} accessibilityLanguage="en-US">
+            {item.en}
+          </Text>
+          <Text style={styles.es}>{item.es}</Text>
+        </View>
+        <BotonNota origen={origenDeLinea(clipId, index + 1, item)} icono="bookmark" conNota={conNota.has(index + 1)} />
       </View>
     ),
-    [activa]
+    [activa, clipId, conNota]
   );
 
   return (
@@ -63,8 +71,11 @@ export function LineasClip({ lineas, activa }: Props) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   contenido: { paddingHorizontal: layout.screenPad, paddingVertical: space.lg, gap: space.sm },
+  textos: { flex: 1, gap: space.xs },
   linea: {
-    gap: space.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
     padding: space.md,
     borderRadius: radius.md,
     // Con borde desde el principio, Android sí redondea el fondo que aparece al activarse.
