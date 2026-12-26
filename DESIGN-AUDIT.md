@@ -187,7 +187,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 - `src/features/clips/components/LineasClip.tsx:92` — enActiva: 18 px con lineHeight x1.35
 - `src/features/errores/components/TarjetaError.tsx:70` — dice: 16 px con lineHeight x1.35
 - `src/features/errores/components/TarjetaError.tsx:75` — correcto: 18 px con lineHeight x1.30
-- `src/features/estudio/components/HojaVeredicto.tsx:113` — respuesta: 18 px con lineHeight x1.30
+- `src/features/estudio/components/HojaVeredicto.tsx:121` — respuesta: 18 px con lineHeight x1.30
 - `src/features/estudio/components/PistaEspanol.tsx:13` — larga: 18 px con lineHeight x1.35
 - `src/features/juegos/cazala/components/BloqueEscucha.tsx:118` — instruccion: 18 px con lineHeight x1.35
 - `src/features/juegos/niveles/components/TarjetaSiguiente.tsx:52` — apoyo: 13 px con lineHeight x1.30

@@ -96,7 +96,7 @@ function tarjeta(kind, { contestada = false, reducido = false, alto = 873 } = {}
     isRelearn: false,
   };
   const nodos = mundo.aplanar(
-    mundo.montar(mundo.jsx(StudyCardView, { card, locked: contestada, chosen: contestada ? 'pie' : null, autoAudio: false, onAnswer() {}, onChoose() {} }))
+    mundo.montar(mundo.jsx(StudyCardView, { card, locked: contestada, chosen: contestada ? 'pie' : null, autoAudio: false, onAnswer() {}, onChoose() {}, children: contestada ? mundo.jsx('Explicacion', {}) : null }))
   );
   const dentro = (n) => mundo.aplanar(n.hijos ?? []);
   const blanca = nodos.find((n) => n.type === 'View' && n.props.style && estilo(n).backgroundColor === color.cardVidrio);
@@ -150,6 +150,8 @@ prueba('las opciones van debajo de la tarjeta y son lo único que se desliza si 
       // Sin encogerse, la lista mide lo que miden sus opciones: se sale de la pantalla y no hay nada que deslizar.
       assert.ok(estilo(lista).flexShrink > 0, `${kind}: la lista no se encoge, así que no desliza`);
       assert.ok(!t.dentro(t.blanca).includes(lista) && t.nodos.indexOf(t.blanca) < t.nodos.indexOf(lista), `${kind}: las opciones van debajo de la tarjeta`);
+      const hermanos = t.nodos[0].hijos;
+      if (contestada) assert.equal(hermanos[hermanos.indexOf(lista) + 1]?.type, 'Explicacion', `${kind}: la explicación va justo debajo de las opciones`);
       assert.equal(estilo(t.blanca).flexShrink, 0, `${kind}: la tarjeta se encoge`);
       assert.equal(estilo(t.nodos[0]).flex, 1, `${kind}: la tarjeta entera no se limita al alto de la pantalla`);
     }

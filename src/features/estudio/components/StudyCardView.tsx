@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useEffectEvent } from 'react';
+import React, { useEffect, useRef, useState, useEffectEvent, type ReactNode } from 'react';
 import { Keyboard, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { BloqueVoz } from './BloqueVoz';
@@ -54,6 +54,8 @@ interface Props {
   onOrigenAcierto?: (punto: { x: number; y: number }) => void;
   /** La imagen de la tarjeta que probablemente sigue: se decodifica por adelantado, sin verse. */
   siguienteImagen?: string | null;
+  /** Justo debajo de lo que se toca: la explicación, ya contestada. */
+  children?: ReactNode;
 }
 
 /**
@@ -72,6 +74,7 @@ export function StudyCardView({
   onChoose,
   onOrigenAcierto,
   siguienteImagen = null,
+  children,
 }: Props) {
   const startedAt = useRef(Date.now());
   const compacto = useWindowDimensions().height < ALTURA_COMPACTA;
@@ -308,6 +311,8 @@ export function StudyCardView({
           ))}
         </ScrollView>
       )}
+
+      {children}
 
       {esCompletar ? (
         <View ref={capaRef} collapsable={false} onLayout={acomodarCapa} pointerEvents="none" style={StyleSheet.absoluteFill}>

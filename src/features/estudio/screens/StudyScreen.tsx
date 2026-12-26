@@ -6,7 +6,7 @@ import { AvanceSesion, Button, ErrorCarga, Header, Screen } from '@/shared/ui';
 import { FinDelDia } from '@/features/estudio/components/FinDelDia';
 import { Confetti } from '@/shared/ui/feedback/Confetti';
 import { Trozos } from '@/shared/ui/feedback/Trozos';
-import { HojaVeredicto } from '@/features/estudio/components/HojaVeredicto';
+import { Explicacion, HojaVeredicto } from '@/features/estudio/components/HojaVeredicto';
 import { DiffFrase } from '@/features/estudio/components/DiffFrase';
 import { StudyCardView } from '@/features/estudio/components/StudyCardView';
 import { Hueso, HuesoBoton, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
@@ -20,11 +20,11 @@ import { Cierre, useSesionEstudio } from '@/features/estudio/hooks/useSesionEstu
 
 const lineaFinal = (c: Cierre) => `${c.aciertos} de ${c.total} ${plural(c.total, 'frase atinada', 'frases atinadas')}`;
 
-/** De qué es esta sesión: el pack, solo nuevas o la rutina del día. */
+/** De qué es esta sesión, con el nombre que lleva en Inicio: el pack, solo nuevas, la rutina al azar o la del día. */
 function tituloDe(params: RootStackParams['Study']): string {
   if (params?.packId) return loadContent().packs.packs.find((p) => p.id === params.packId)?.nombre ?? 'Estudiar';
   if (params?.modo === 'nuevas') return 'Frases nuevas';
-  return params?.modo === 'rutina' ? 'Tu rutina de hoy' : 'Estudiar';
+  return params?.modo === 'rutina' ? 'Rutina al azar' : 'Tu rutina de hoy';
 }
 
 /**
@@ -135,8 +135,8 @@ export function StudyScreen() {
             )
           }
         />
-        {/* Al terminar se llena, aunque hayas saltado alguna. */}
-        <AvanceSesion hechos={terminada ? goal : done} total={goal} />
+        {/* La tarjeta contestada sigue siendo la de ahora hasta «Siguiente». Al terminar se llena, aunque hayas saltado alguna. */}
+        <AvanceSesion hechos={terminada ? goal : done - (feedback ? 1 : 0)} total={goal} />
       </View>
 
       <View style={styles.body}>
@@ -151,7 +151,25 @@ export function StudyScreen() {
             onAnswer={handleAnswer}
             onOrigenAcierto={setOrigenTrozos}
             siguienteImagen={siguienteImagen}
-          />
+          >
+            {feedback ? (
+              <Explicacion
+                correct={feedback.correct}
+                answer={feedback.answer}
+                respuestaALaVista={feedback.correct && answerMode(card.kind) === 'choice'}
+                explicacion={card.entry.note}
+                nota={feedback.nota}
+                repaso={feedback.nextLabel}
+                frase={
+                  // Dictado y Escribir: la frase con lo que faltó y lo que sobró marcado en su lugar.
+                  !feedback.correct && answerMode(card.kind) === 'type' && chosen ? (
+                    <DiffFrase dado={chosen} esperado={feedback.answer} />
+                  ) : undefined
+                }
+                onDetail={() => nav.navigate('Detail', { entryId: card.entry.id })}
+              />
+            ) : null}
+          </StudyCardView>
         ) : fin ? (
           <Animated.View
             entering={reducido ? undefined : aparecerSubiendo()}
@@ -165,25 +183,7 @@ export function StudyScreen() {
       </View>
 
       {feedback && card ? (
-        <HojaVeredicto
-          correct={feedback.correct}
-          answer={feedback.answer}
-          respuestaALaVista={feedback.correct && answerMode(card.kind) === 'choice'}
-          explicacion={card.entry.note}
-          nota={feedback.nota}
-          repaso={feedback.nextLabel}
-          frase={
-            // Dictado y Escribir: la frase con lo que faltó y lo que sobró marcado en su lugar.
-            !feedback.correct && answerMode(card.kind) === 'type' && chosen ? (
-              <DiffFrase dado={chosen} esperado={feedback.answer} />
-            ) : undefined
-          }
-          avanzando={avanzando}
-          entryId={card.entry.id}
-          origen={origenDeFrase(card.entry)}
-          onContinue={handleContinue}
-          onDetail={() => nav.navigate('Detail', { entryId: card.entry.id })}
-        />
+        <HojaVeredicto avanzando={avanzando} entryId={card.entry.id} origen={origenDeFrase(card.entry)} onContinue={handleContinue} />
       ) : null}
       {hoja}
     </Screen>

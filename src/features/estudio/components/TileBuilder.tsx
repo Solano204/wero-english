@@ -229,9 +229,7 @@ export function TileBuilder({ tiles, locked, onSubmit, respuesta, compacto = fal
             <Text style={styles.revisarTexto}>Revisar</Text>
           </Presionable>
         </View>
-      ) : (
-        <View style={styles.accionesReserva} />
-      )}
+      ) : null}
     </View>
   );
 }
@@ -243,8 +241,6 @@ const styles = StyleSheet.create({
   cuerpoContenido: { gap: space.md },
   cuerpoCompacto: { gap: space.sm },
   bancoCompacto: { gap: space.sm },
-  // Al calificar las acciones se van, pero su hueco se queda: el banco no salta.
-  accionesReserva: { minHeight: 48 },
   linea: {
     flexDirection: 'row',
     flexWrap: 'wrap',

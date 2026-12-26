@@ -15,7 +15,7 @@ import type { OrigenNota } from '@/types/notas';
 /** Lo más alto que llega la explicación; de ahí en adelante se desliza por dentro y las opciones no se aplastan. */
 const ALTO_MAXIMO_TEXTO = 168;
 
-interface Props {
+interface PropsExplicacion {
   correct: boolean;
   /** La frase o palabra correcta. */
   answer: string;
@@ -29,25 +29,57 @@ interface Props {
   repaso?: string;
   /** Reemplaza la respuesta (la frase con lo que faltó y lo que sobró marcado en un dictado). */
   frase?: ReactNode;
+  onDetail: () => void;
+}
+
+interface Props {
   /** Un salto ya está en curso en la sesión: comparte el candado con "Saltar". */
   avanzando?: boolean;
   onContinue: () => void;
-  onDetail: () => void;
   entryId: number;
   /** La frase de la tarjeta, para guardarle una nota. Sale aquí y no en la tarjeta: la hoja de nota enseña la respuesta. */
   origen: OrigenNota;
 }
 
 /**
- * El veredicto de una tarjeta, debajo de las opciones y sin taparlas: la explicación en verde si le atinaste o en rojo
- * suave si no, y abajo, fijos, la nota, Mi mazo y «Siguiente». Nunca dice «incorrecto»: dice «Era esta».
+ * El veredicto de una tarjeta, justo debajo de las opciones y sin taparlas: en verde si le atinaste o en rojo suave si
+ * no. Nunca dice «incorrecto»: dice «Era esta».
  */
-export function HojaVeredicto({ correct, answer, respuestaALaVista, explicacion, nota, repaso, frase, avanzando = false, onContinue, onDetail, entryId, origen }: Props) {
+export function Explicacion({ correct, answer, respuestaALaVista, explicacion, nota, repaso, frase, onDetail }: PropsExplicacion) {
+  const reducido = useMovimientoReducido();
+  // Una felicitación distinta cada vez (frases.ts): la oye el lector de pantalla; en pantalla manda «Eso es».
+  const [felicitacion] = useState(() => (correct ? elegirFrase(ACIERTO) : 'Era esta'));
+
+  const tinta = correct ? styles.textoOk : styles.textoMal;
+  return (
+    <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={[styles.caja, correct ? styles.ok : styles.mal]}>
+      <Icon name="hint" size="md" color={correct ? color.correct : color.wrong} />
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.textos} showsVerticalScrollIndicator={false}>
+        <View
+          style={styles.textos}
+          accessible
+          accessibilityLiveRegion="polite"
+          accessibilityLabel={[felicitacion, answer, explicacion, nota, repaso].filter(Boolean).join('. ')}
+        >
+          <View style={styles.cabeza}>
+            <Text style={[styles.veredicto, tinta]}>{correct ? 'Eso es' : 'Era esta'}</Text>
+            {repaso ? <Text style={[styles.repaso, tinta]}>{repaso}</Text> : null}
+          </View>
+          {frase ?? (respuestaALaVista ? null : <Text style={[styles.respuesta, tinta]}>{answer}</Text>)}
+          {explicacion ? <Text style={[styles.texto, tinta]}>{explicacion}</Text> : null}
+          {nota ? <Text style={[styles.texto, tinta]}>{nota}</Text> : null}
+        </View>
+        <Button label="Ver detalle" variant="ghost" size="sm" onPress={onDetail} style={styles.detalle} />
+      </ScrollView>
+    </Animated.View>
+  );
+}
+
+/** Abajo, fijos, ya contestada la tarjeta: la nota, Mi mazo y «Siguiente». */
+export function HojaVeredicto({ avanzando = false, onContinue, entryId, origen }: Props) {
   const reducido = useMovimientoReducido();
   const { enMazo, alternar } = useEnMazo(entryId);
   const [esperando, setEsperando] = useState(false);
-  // Una felicitación distinta cada vez (frases.ts): la oye el lector de pantalla; en pantalla manda «Eso es».
-  const [felicitacion] = useState(() => (correct ? elegirFrase(ACIERTO) : 'Era esta'));
 
   const continuar = async () => {
     if (esperando || avanzando) return;
@@ -59,60 +91,36 @@ export function HojaVeredicto({ correct, answer, respuestaALaVista, explicacion,
     onContinue();
   };
 
-  const tinta = correct ? styles.textoOk : styles.textoMal;
   return (
-    <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.pie}>
-      <View style={[styles.caja, correct ? styles.ok : styles.mal]}>
-        <Icon name="hint" size="md" color={correct ? color.correct : color.wrong} />
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.textos} showsVerticalScrollIndicator={false}>
-          <View
-            style={styles.textos}
-            accessible
-            accessibilityLiveRegion="polite"
-            accessibilityLabel={[felicitacion, answer, explicacion, nota, repaso].filter(Boolean).join('. ')}
-          >
-            <View style={styles.cabeza}>
-              <Text style={[styles.veredicto, tinta]}>{correct ? 'Eso es' : 'Era esta'}</Text>
-              {repaso ? <Text style={[styles.repaso, tinta]}>{repaso}</Text> : null}
-            </View>
-            {frase ?? (respuestaALaVista ? null : <Text style={[styles.respuesta, tinta]}>{answer}</Text>)}
-            {explicacion ? <Text style={[styles.texto, tinta]}>{explicacion}</Text> : null}
-            {nota ? <Text style={[styles.texto, tinta]}>{nota}</Text> : null}
-          </View>
-          <Button label="Ver detalle" variant="ghost" size="sm" onPress={onDetail} style={styles.detalle} />
-        </ScrollView>
-      </View>
-
-      <View style={styles.acciones}>
-        <BotonNota origen={origen} tono="claro" tamano="lg" />
-        <IconButton
-          icono={enMazo ? 'star-filled' : 'star'}
-          etiqueta={enMazo ? 'Guardada en Mi mazo. Toca para quitarla' : 'Guardar en Mi mazo'}
-          tamano="lg"
-          tono={enMazo ? 'suave' : 'claro'}
-          onPress={alternar}
-        />
-        <Button label="Siguiente" size="lg" loading={esperando} disabled={esperando || avanzando} onPress={() => void continuar()} style={styles.siguiente} />
-      </View>
+    <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.acciones}>
+      <BotonNota origen={origen} tono="claro" tamano="lg" />
+      <IconButton
+        icono={enMazo ? 'star-filled' : 'star'}
+        etiqueta={enMazo ? 'Guardada en Mi mazo. Toca para quitarla' : 'Guardar en Mi mazo'}
+        tamano="lg"
+        tono={enMazo ? 'suave' : 'claro'}
+        onPress={alternar}
+      />
+      <Button label="Siguiente" size="lg" loading={esperando} disabled={esperando || avanzando} onPress={() => void continuar()} style={styles.siguiente} />
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  pie: { paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md },
-  caja: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, borderRadius: radius.md, padding: space.md },
+  // En un teléfono chico primero se acortan las opciones; solo si ya no pueden más, la explicación.
+  caja: { flexShrink: 0.1, flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, borderRadius: radius.md, padding: space.md },
   ok: { backgroundColor: color.correctFondo },
   mal: { backgroundColor: color.wrongFondo },
   textoOk: { color: color.correctDeep },
   textoMal: { color: color.wrongDeep },
-  scroll: { flex: 1, flexGrow: 1, maxHeight: ALTO_MAXIMO_TEXTO },
+  scroll: { flex: 1, alignSelf: 'stretch', maxHeight: ALTO_MAXIMO_TEXTO },
   textos: { gap: space.xs },
   cabeza: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: space.sm },
   veredicto: { fontFamily: font.family.heading, fontSize: font.size.fila },
   repaso: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.xs, textAlign: 'right' },
   respuesta: { fontFamily: font.family.heading, fontSize: font.size.lg, lineHeight: font.size.lg * 1.3 },
   texto: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45 },
-  detalle: { alignSelf: 'flex-start' },
-  acciones: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  detalle: { alignSelf: 'flex-start', paddingHorizontal: 0 },
+  acciones: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.lg, paddingBottom: space.md },
   siguiente: { flex: 1 },
 });
