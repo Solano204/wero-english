@@ -7,13 +7,13 @@ import { color, font, space } from '@/theme';
 import type { Nota } from '@/types/notas';
 
 /** Una nota en la lista: tipo y día, título, la frase de donde salió y dos renglones del texto. */
-export function TarjetaNota({ nota }: { nota: Nota }) {
+export function TarjetaNota({ nota, onAbrir }: { nota: Nota; onAbrir: (id: number) => void }) {
   const { tipo, fijada, titulo, texto, origen, editada_en } = nota;
   const esDeTema = origen?.tipo === 'tema';
   const encabezado = titulo || (esDeTema ? origen.en : '');
 
   return (
-    <Card style={styles.tarjeta}>
+    <Card style={styles.tarjeta} onPress={() => onAbrir(nota.id)}>
       <View style={styles.arriba}>
         <EtiquetaTipo tipo={tipo} />
         {fijada ? (

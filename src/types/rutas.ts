@@ -1,6 +1,7 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 import type { Entry, JuegoId } from '@/types';
 import type { DocLegal } from '@/types/legal';
+import type { OrigenNota } from '@/types/notas';
 
 /** Todas las rutas en un solo lugar, tipadas. */
 
@@ -75,6 +76,12 @@ export type RootStackParams = {
   LegalDoc: { doc: DocLegal };
   /** Confirmación de «Borrar cuenta y datos» (`cuenta`) o «Borrar todos mis datos» (`datos`). */
   Borrar: { modo: 'cuenta' | 'datos' };
+  /** El detalle de una nota. */
+  Nota: { id: number };
+  /** El editor completo: con `id`, una que ya existe; sin él, una en blanco. */
+  NotaEditar: { id: number } | undefined;
+  /** La hoja «Nota de esta frase»: se abre encima de donde se tocó el ícono, con el origen ya puesto. */
+  NotaRapida: { origen: OrigenNota };
   Stuck: undefined;
   Deck: undefined;
   Diagnostics: undefined;

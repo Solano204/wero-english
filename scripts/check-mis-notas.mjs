@@ -7,6 +7,7 @@
  *    vez no las duplica ni regresa una copia borrada (corre el `getDb` real de cliente.ts, abriendo y cerrando);
  *  - crear, editar, fijar y borrar, sin tocar las de otra persona; una vacía no se guarda;
  *  - filtros, buscador, etiquetas, negrita, lista y fechas;
+ *  - de dónde sale cada nota, y salir con cambios sin guardar pregunta primero;
  *  - borrar la cuenta se las lleva, y la pantalla de borrar lo dice.
  */
 import assert from 'node:assert/strict';
@@ -174,6 +175,22 @@ await prueba('fechas: hoy, ayer, este año y otro año', () => {
   const dia = (...f) => D.diaDeNota(new Date(...f).getTime(), HOY);
   assert.deepEqual([dia(2026, 11, 25, 0, 1), dia(2026, 11, 24, 23, 59), dia(2026, 11, 22), dia(2025, 0, 3)], ['Hoy', 'Ayer', '22 dic', '3 ene 2025']);
   assert.equal(D.fechaDeNota(HOY, HOY), 'Hoy, 9:02');
+});
+
+await prueba('el origen lleva la frase, su traducción y con qué se vuelve a abrir', () => {
+  assert.deepEqual(D.origenDeFrase({ id: 7, phrase: 'My bad', spanish_main: 'Fue mi culpa' }), { tipo: 'frase', id: '7', en: 'My bad', es: 'Fue mi culpa' });
+  const linea = D.origenDeLinea('c1', 3, { en: 'Hi', es: 'Hola' });
+  assert.deepEqual(linea, { tipo: 'clip', id: 'c1', linea: 3, en: 'Hi', es: 'Hola' });
+  assert.equal(D.nombreDeOrigen(linea), 'Clip, línea 3');
+  assert.equal(D.origenDeError({ id: 'e1', lo_correcto: 'I have a cold', lo_que_dices: 'I am constipated' }).en, 'I have a cold');
+  assert.equal(D.tieneContenido(D.borradorVacio(linea)), true);
+  assert.equal(D.tieneContenido(D.borradorVacio(D.origenDeTema({ id: 't', titulo: 'Can' }))), false);
+});
+
+await prueba('salir con cambios pregunta antes de perderlos, y atrás en Estudiar no cierra la sesión con una nota encima', () => {
+  const editor = leer('src/features/notas/hooks/useEditorNota.ts');
+  assert.match(editor, /usePreventRemove\(conCambios && estado !== 'guardada',[\s\S]*?Alert\.alert\([\s\S]*?nav\.dispatch\(data\.action\)/);
+  assert.match(leer('src/features/estudio/hooks/useSesionEstudio.ts'), /hardwareBackPress', \(\) => \{[^}]*if \(!nav\.isFocused\(\)\) return false;/);
 });
 
 await prueba('sin la tabla (migración fallida) se lee como sin notas', async () => {

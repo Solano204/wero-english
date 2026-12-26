@@ -55,6 +55,8 @@ import { TargetIcon } from 'phosphor-react-native/src/icons/Target';
 import { TextAaIcon } from 'phosphor-react-native/src/icons/TextAa';
 import { WaveformIcon } from 'phosphor-react-native/src/icons/Waveform';
 import { ArrowDownIcon } from 'phosphor-react-native/src/icons/ArrowDown';
+import { PencilSimpleIcon } from 'phosphor-react-native/src/icons/PencilSimple';
+import { TextBIcon } from 'phosphor-react-native/src/icons/TextB';
 import { CubeIcon } from 'phosphor-react-native/src/icons/Cube';
 import { GameControllerIcon } from 'phosphor-react-native/src/icons/GameController';
 import { MagnifyingGlassIcon } from 'phosphor-react-native/src/icons/MagnifyingGlass';
@@ -145,6 +147,8 @@ const ICONOS = {
   search: { Componente: MagnifyingGlassIcon },
   home: { Componente: HouseIcon },
   note: { Componente: NoteIcon },
+  edit: { Componente: PencilSimpleIcon },
+  bold: { Componente: TextBIcon },
   grid: { Componente: SquaresFourIcon },
   // El reloj de ronda de los juegos (Pares): el ícono dice que la barra es tiempo.
   clock: { Componente: ClockIcon },

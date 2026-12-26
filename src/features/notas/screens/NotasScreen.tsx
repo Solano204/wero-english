@@ -2,7 +2,7 @@ import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { TarjetaNota } from '@/features/notas/components/TarjetaNota';
 import { useMisNotas } from '@/features/notas/hooks/useMisNotas';
-import { Buscador, Carga, EmptyState, FilaChips, Icon, Screen, TituloGrande } from '@/shared/ui';
+import { Buscador, Button, Carga, EmptyState, FilaChips, Icon, Screen, TituloGrande } from '@/shared/ui';
 import { color, font, layout, radius, space } from '@/theme';
 import type { Nota } from '@/types/notas';
 
@@ -11,11 +11,11 @@ const Separador = () => <View style={styles.separador} />;
 
 /** Pestaña Notas: las fijadas arriba y luego la que se tocó más tarde, con buscador y filtros por tipo. */
 export function NotasScreen() {
-  const { carga, total, visibles, opciones, filtro, setFiltro, consulta, setConsulta, limpiar } = useMisNotas();
+  const { abrir, nueva, carga, total, visibles, opciones, filtro, setFiltro, consulta, setConsulta, limpiar } = useMisNotas();
 
   const encabezado = (
     <View style={styles.encabezado}>
-      <TituloGrande titulo="Mis notas" subtitulo="Frases, reglas, ideas: lo que quieras recordar" />
+      <TituloGrande titulo="Mis notas" subtitulo="Frases, reglas, ideas: lo que quieras recordar" derecha={<Button label="Nueva" accessibilityLabel="Nueva nota" size="sm" onPress={nueva} />} />
       {total > 0 ? (
         <>
           <Buscador valor={consulta} onCambio={setConsulta} pista="Busca en tus notas" />
@@ -33,7 +33,7 @@ export function NotasScreen() {
 
   const vacio =
     total === 0 ? (
-      <EmptyState icon="note" title="Todavía no tienes notas" body="Lo que apuntes aparece aquí, con lo más reciente arriba." />
+      <EmptyState icon="note" title="Todavía no tienes notas" body="Lo que apuntes aparece aquí, con lo más reciente arriba." actionLabel="Escribir una nota" onAction={nueva} />
     ) : (
       <EmptyState title="Ninguna nota coincide" body="Prueba con otra palabra o con otro filtro." actionLabel="Ver todas" onAction={limpiar} />
     );
@@ -47,7 +47,7 @@ export function NotasScreen() {
             contentContainerStyle={styles.contenido}
             data={visibles}
             keyExtractor={claveNota}
-            renderItem={({ item }) => <TarjetaNota nota={item} />}
+            renderItem={({ item }) => <TarjetaNota nota={item} onAbrir={abrir} />}
             ItemSeparatorComponent={Separador}
             ListHeaderComponent={encabezado}
             ListEmptyComponent={vacio}

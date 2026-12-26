@@ -10,10 +10,12 @@ interface Props extends TextInputProps {
   secureToggle?: boolean;
   /** Ya calificado: el borde del campo dice si quedó bien o mal (Dictado y Escribir). */
   tono?: 'correcto' | 'incorrecto' | null;
+  /** Sin borde ni fondo ni relleno: se escribe directo sobre la tarjeta (el editor de una nota). */
+  sinMarco?: boolean;
 }
 
 export const Input = forwardRef<TextInput, Props>(function Input(
-  { label, error, hint, secureToggle, tono = null, style, ...rest },
+  { label, error, hint, secureToggle, tono = null, sinMarco = false, style, ...rest },
   ref
 ) {
   const [focused, setFocused] = useState(false);
@@ -29,6 +31,7 @@ export const Input = forwardRef<TextInput, Props>(function Input(
           Boolean(error) && styles.errored,
           tono === 'correcto' && styles.correcto,
           tono === 'incorrecto' && styles.errored,
+          sinMarco && styles.sinMarco,
         ]}
       >
         <TextInput
@@ -36,7 +39,7 @@ export const Input = forwardRef<TextInput, Props>(function Input(
           // pantalla pasa su propio onFocus, onBlur o secureTextEntry; los suyos se llaman desde los de aquí.
           {...rest}
           ref={ref}
-          style={[styles.input, style]}
+          style={[styles.input, sinMarco && styles.inputSinMarco, style]}
           placeholderTextColor={color.textFaint}
           selectionColor={color.accent}
           secureTextEntry={secureToggle ? hidden : rest.secureTextEntry}
@@ -88,6 +91,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     gap: space.sm,
   },
+  sinMarco: { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' },
+  inputSinMarco: { paddingVertical: space.xs },
   focused: { borderColor: color.accent },
   errored: { borderColor: color.wrong },
   correcto: { borderColor: color.correct },

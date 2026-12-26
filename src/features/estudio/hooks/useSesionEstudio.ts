@@ -249,6 +249,8 @@ export function useSesionEstudio() {
   // El botón físico de atrás cierra la sesión igual que la X.
   const efectoUser = useEffectEvent(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      // Con otra pantalla encima (el detalle o una nota) el botón es de esa pantalla.
+      if (!nav.isFocused()) return false;
       void handleClose();
       return true;
     });

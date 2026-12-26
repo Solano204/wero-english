@@ -1,15 +1,19 @@
 import { useMemo, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { loadContent } from '@/data/contenido';
 import { listarNotas } from '@/data/repos/misNotas';
 import { FILTROS_NOTAS, conTituloDeTema, filtrarNotas, type FiltroNotas } from '@/domain/notas';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useCarga } from '@/shared/hooks/useCarga';
 import type { Nota } from '@/types/notas';
+import type { RootStackParams } from '@/types/rutas';
 
 const SIN_NOTAS: Nota[] = [];
 
 /** La pestaña Notas: todas las notas, el filtro y lo que se busca. */
 export function useMisNotas() {
+  const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
   const user = useAuthStore((s) => s.user);
   const [filtro, setFiltro] = useState<FiltroNotas>('todas');
   const [consulta, setConsulta] = useState('');
@@ -36,5 +40,8 @@ export function useMisNotas() {
     setConsulta('');
   };
 
-  return { carga, total: notas.length, visibles, opciones, filtro, setFiltro, consulta, setConsulta, limpiar };
+  const abrir = (id: number) => nav.navigate('Nota', { id });
+  const nueva = () => nav.navigate('NotaEditar');
+
+  return { abrir, nueva, carga, total: notas.length, visibles, opciones, filtro, setFiltro, consulta, setConsulta, limpiar };
 }

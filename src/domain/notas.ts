@@ -1,5 +1,6 @@
 import { MESES, dayKey, daysBetween } from '@/domain/fechas';
 import { normalizeAnswer } from '@/domain/texto';
+import type { Entry, ErrorCard } from '@/types';
 import type { BorradorNota, Nota, OrigenNota, TipoNota, TipoOrigen } from '@/types/notas';
 
 /** Lo puro de Mis notas: qué tipo le toca, qué se filtra, cómo se busca y las marcas de negrita y lista. */
@@ -44,6 +45,41 @@ export function filtrarNotas(notas: readonly Nota[], filtro: FiltroNotas, consul
     return [n.titulo, n.texto, ...n.etiquetas, n.origen?.en ?? '', n.origen?.es ?? ''].some((t) => normalizeAnswer(t).includes(q));
   });
 }
+
+/* ---------- de dónde sale ---------- */
+
+export const origenDeFrase = (e: Pick<Entry, 'id' | 'phrase' | 'spanish_main'>): OrigenNota => ({
+  tipo: 'frase',
+  id: String(e.id),
+  en: e.phrase,
+  es: e.spanish_main,
+});
+
+export const origenDeError = (e: Pick<ErrorCard, 'id' | 'lo_correcto' | 'lo_que_dices'>): OrigenNota => ({
+  tipo: 'error',
+  id: e.id,
+  en: e.lo_correcto,
+  es: `En vez de «${e.lo_que_dices}»`,
+});
+
+export const origenDeTema = (t: { id: string; titulo: string }): OrigenNota => ({ tipo: 'tema', id: t.id, en: t.titulo, es: '' });
+
+/** `linea` va desde 1, como en el avance de los clips. */
+export const origenDeLinea = (clipId: string, linea: number, { en, es }: { en: string; es: string }): OrigenNota => ({
+  tipo: 'clip',
+  id: clipId,
+  linea,
+  en,
+  es,
+});
+
+const NOMBRE_ORIGEN: Readonly<Record<TipoOrigen, string>> = { frase: 'Frase', clip: 'Clip', tema: 'Gramática', error: 'Errores que te delatan' };
+
+/** «Clip, línea 3», «Gramática»… */
+export const nombreDeOrigen = ({ tipo, linea }: OrigenNota): string =>
+  linea === undefined ? NOMBRE_ORIGEN[tipo] : `${NOMBRE_ORIGEN[tipo]}, línea ${linea}`;
+
+export const borradorVacio = (origen: OrigenNota | null = null): BorradorNota => ({ titulo: '', texto: '', etiquetas: [], origen });
 
 /** El título del tema de ahora: las notas que venían de Gramática solo guardaban el id. */
 export function conTituloDeTema<T extends BorradorNota>(nota: T, titulos: ReadonlyMap<string, string>): T {

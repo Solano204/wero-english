@@ -135,6 +135,18 @@ export function RootNavigator() {
       <Stack.Screen name="Aventura" getComponent={() => require('@/features/aventura/screens/AventuraScreen').AventuraScreen} />
       <Stack.Screen name="PerfilRacha" getComponent={() => require('@/features/progreso/screens/PerfilRachaScreen').PerfilRachaScreen} />
       <Stack.Screen name="Logros" getComponent={() => require('@/features/progreso/screens/LogrosScreen').LogrosScreen} />
+      <Stack.Screen name="Nota" getComponent={() => require('@/features/notas/screens/NotaScreen').NotaScreen} />
+      <Stack.Screen
+        name="NotaEditar"
+        getComponent={() => require('@/features/notas/screens/NotaEditarScreen').NotaEditarScreen}
+        options={OPCIONES_MODO}
+      />
+      <Stack.Screen
+        name="NotaRapida"
+        getComponent={() => require('@/features/notas/screens/NotaRapidaScreen').NotaRapidaScreen}
+        // Nada se pinta encima del reproductor de YouTube: desde un clip es una pantalla normal, no una hoja transparente.
+        options={({ route }) => (route.params.origen.tipo === 'clip' ? OPCIONES_MODO : OPCIONES_HOJA)}
+      />
       <Stack.Screen name="Borrar" getComponent={() => require('@/features/cuenta/screens/BorrarScreen').BorrarScreen} />
       <Stack.Screen name="Azar" getComponent={() => require('@/features/frases-sueltas/screens/AzarScreen').AzarScreen} />
       <Stack.Screen name="Diagnostics" getComponent={() => require('@/features/ajustes/screens/DiagnosticsScreen').DiagnosticsScreen} />
@@ -151,6 +163,8 @@ export function RootNavigator() {
 
 /** Las pantallas que son un modo (sesión, juegos) entran desde abajo. */
 const OPCIONES_MODO = { animation: 'slide_from_bottom' } as const;
+/** Una hoja sobre la pantalla de antes, que se sigue viendo detrás del velo. */
+const OPCIONES_HOJA = { presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } } as const;
 /** El verbo de Phrasal viaja a su título: la pantalla solo se funde. */
 const OPCIONES_FUNDIDO = { animation: 'fade', animationDuration: motionDuration.lento } as const;
 
