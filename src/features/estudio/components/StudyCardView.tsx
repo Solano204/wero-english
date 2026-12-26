@@ -2,18 +2,19 @@ import React, { useEffect, useRef, useState, useEffectEvent } from 'react';
 import { Keyboard, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { BloqueVoz } from './BloqueVoz';
+import { FilaImagen } from './FilaImagen';
 import { FraseHueco } from './FraseHueco';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { PrecargaImagen } from '@/shared/ui/PrecargaImagen';
 import { OptionButton, type OptionState } from '@/shared/ui/OptionButton';
 import { PalabraVoladora } from './PalabraVoladora';
+import { PistaEspanol } from './PistaEspanol';
 import { TileBuilder } from './TileBuilder';
 import { ZonaEscribir } from './ZonaEscribir';
-import { RiskBadge } from '@/shared/ui';
-import { answerMode, imagenRevelaSignificado, instructionFor, promptFor } from '@/domain/exercise';
+import { Badge, RiskBadge } from '@/shared/ui';
+import { answerMode, esLarga, imagenRevelaSignificado, instructionFor, promptFor } from '@/domain/exercise';
 import { isCloseEnough } from '@/domain/texto';
-import { useMarcoQueCabe } from '@/features/estudio/hooks/useMarcoQueCabe';
-import { color, font, layout, motionDuration, space, aparecer, desaparecer, tarjetaEntra, tarjetaSale, type WorldId } from '@/theme';
+import { color, font, motionDuration, radius, space, aparecer, desaparecer, tarjetaEntra, tarjetaSale, type WorldId } from '@/theme';
 import type { RellenoHueco } from './FraseHueco';
 import * as audio from '@/services/audio';
 import type { StudyCard } from '@/types';
@@ -37,8 +38,10 @@ const tarjetaSeVa = desaparecer(motionDuration.rapido);
  * huecos de 8 y opciones de 52. Por encima se queda holgado.
  */
 const ALTURA_COMPACTA = 700;
-/** Tope del marco de imagen: no más del 22 % de la pantalla, para que las 4 opciones sigan cabiendo. */
-const TOPE_ALTO_IMAGEN = 0.22;
+/** La imagen, cuadrada como el arte, a la izquierda de la frase. */
+const LADO_IMAGEN = 84;
+/** Lo más ancho que arranca el hueco de Completar: la frase comparte renglón con la imagen. */
+const TOPE_HUECO = 160;
 
 interface Props {
   card: StudyCard;
@@ -71,15 +74,11 @@ export function StudyCardView({
   siguienteImagen = null,
 }: Props) {
   const startedAt = useRef(Date.now());
-  const ventana = useWindowDimensions();
-  const compacto = ventana.height < ALTURA_COMPACTA;
-  // Cuadrado como el arte (1024x1024), sin pasar del 22 % de la pantalla: un marco 16:9
-  // dejaba franjas a los lados de la imagen.
-  const anchoContenido = ventana.width - layout.screenPad * 2;
-  const altoBase = Math.min(anchoContenido, ventana.height * TOPE_ALTO_IMAGEN);
-  const huecos = (compacto ? space.sm : space.md) * 2 + (compacto ? space.xs : space.lg);
-  const { alto: altoImagen, anotar } = useMarcoQueCabe(altoBase, huecos, answerMode(card.kind) === 'choice');
-  const anchoImagen = altoImagen;
+  const compacto = useWindowDimensions().height < ALTURA_COMPACTA;
+  // Se decide al aparecer: al responder, la frase deja de ser nueva, pero la etiqueta no cambia a media tarjeta.
+  const [esNueva] = useState(card.state.ultimo_repaso === null);
+  const etiqueta = esNueva ? 'Nueva' : 'Repaso';
+  const tonoEtiqueta = esNueva ? 'accent' : 'warn';
   const [typed, setTyped] = useState('');
   // Bloquea el paso mientras suena el audio. En Escuchar y Dictado el
   // audio ES el ejercicio: dejar avanzar a media reproducción es dejar
@@ -107,7 +106,9 @@ export function StudyCardView({
   const { alAcomodar: acomodarCapa, desfase, ref: capaRef } = useDesfaseVentana();
   const [vuelo, setVuelo] = useState<{ palabra: string; de: Rect; a: Rect } | null>(null);
   const [aterrizo, setAterrizo] = useState(false);
-  const anchoHueco = Math.min(220, Math.max(72, ...card.options.map((o) => o.length * font.size.xxl * 0.55)));
+  const larga = esLarga(prompt);
+  const letra = larga ? font.size.lg : font.size.xxl;
+  const anchoHueco = Math.min(TOPE_HUECO, Math.max(72, ...card.options.map((o) => o.length * letra * 0.55)));
   const relleno: RellenoHueco | null =
     esCompletar && aterrizo && chosen !== null ? { palabra: chosen, estado: acierto ? 'ok' : 'mal' } : null;
   useEffect(() => {
@@ -205,64 +206,58 @@ export function StudyCardView({
     return 'dimmed';
   };
 
+  const imagen = (
+    <MarcoImagen
+      path={card.entry.imagen}
+      tinte={color.world[card.entry.mundo as WorldId]}
+      mundo={card.entry.mundo}
+      ancho={LADO_IMAGEN}
+      alto={LADO_IMAGEN}
+      desenfocada={!locked && imagenRevelaSignificado(card.kind)}
+      style={styles.imagen}
+    />
+  );
+
   return (
     /*
-     * Estructura fija, pensada para el pulgar: la instrucción y la frase
-     * arriba (tercio superior) y lo que se toca abajo (mitad inferior).
-     *
-     * Nada scrollea si cabe. Antes toda la tarjeta era un scroll, y la
-     * cuarta opción quedaba fuera de pantalla en un teléfono chico. Ahora
-     * el bloque de la frase no encoge y solo la zona de abajo se acorta y
-     * scrollea si de verdad no cabe (con la acción principal fija fuera
-     * del scroll), así que las opciones siempre están donde el dedo llega.
+     * La tarjeta blanca con lo que se pregunta y, debajo, lo que se toca. La
+     * tarjeta no encoge: si algo no cabe, solo la zona de abajo se acorta y
+     * scrollea (con la acción principal fija fuera del scroll).
      */
     <Animated.View
       entering={reducido ? tarjetaAparece : tarjetaEntraAnim}
       exiting={reducido ? tarjetaSeVa : tarjetaSaleAnim}
       style={[styles.wrap, compacto && styles.wrapCompacto]}
-      onLayout={(e) => anotar('tarjeta', e.nativeEvent.layout.height)}
     >
-      <View style={styles.topMedida} onLayout={(e) => anotar('instruccion', e.nativeEvent.layout.height)}>
-      <View style={styles.top}>
-        <Text style={styles.instruction} accessibilityRole="header">
-          {instructionFor(card.kind)}
-        </Text>
-        <RiskBadge vulgaridad={card.entry.vulgaridad} />
-      </View>
-      </View>
+      <View style={[styles.tarjeta, compacto && styles.tarjetaCompacta]}>
+        <View style={styles.top}>
+          <Badge label={etiqueta} tone={tonoEtiqueta} />
+          <RiskBadge vulgaridad={card.entry.vulgaridad} />
+          <Text style={styles.instruction} accessibilityRole="header">
+            {instructionFor(card.kind)}
+          </Text>
+        </View>
 
-      <View style={[styles.stage, compacto && styles.stageCompacto]}>
-        <View
-          style={styles.bloqueFrase}
-          onLayout={(e) => anotar('frase', e.nativeEvent.layout.height)}
-        >
-        <MarcoImagen
-          path={card.entry.imagen}
-          tinte={color.world[card.entry.mundo as WorldId]}
-          mundo={card.entry.mundo}
-          ancho={anchoImagen}
-          alto={altoImagen}
-          desenfocada={!locked && imagenRevelaSignificado(card.kind)}
-          style={styles.marco}
-        />
-        {/* Dentro del marco la imagen mide 1 dp menos por lado (su borde): la precarga usa ese tamaño. */}
-        <PrecargaImagen path={siguienteImagen} ancho={anchoImagen - 2} alto={altoImagen - 2} />
-
-        {card.kind === 'escuchar' || card.kind === 'dictado' ? (
-          <BloqueVoz entry={card.entry} variante="oido" dictado={card.kind === 'dictado'} compacto={compacto} />
-        ) : card.kind === 'construir' ? (
-          <BloqueVoz entry={card.entry} variante="pista" pista={prompt} compacto={compacto} />
-        ) : card.kind === 'completar' ? (
-          <FraseHueco texto={prompt} relleno={relleno} huecoRef={huecoRef} anchoHueco={anchoHueco} />
-        ) : card.kind === 'escribir' ? (
-          <Text style={styles.spanishPrompt}>{prompt}</Text>
-        ) : (
-          <View style={[styles.reveal, compacto && styles.revealCompacto]}>
-            <BloqueVoz entry={card.entry} variante="frase" compacto={compacto} />
-          </View>
-        )}
+        <View style={[styles.stage]}>
+          {card.kind === 'escuchar' || card.kind === 'dictado' ? (
+            <BloqueVoz entry={card.entry} variante="oido" dictado={card.kind === 'dictado'} imagen={imagen} />
+          ) : card.kind === 'construir' ? (
+            <BloqueVoz entry={card.entry} variante="pista" pista={prompt} imagen={imagen} />
+          ) : card.kind === 'completar' ? (
+            <FilaImagen imagen={imagen}>
+              <FraseHueco texto={prompt} relleno={relleno} huecoRef={huecoRef} anchoHueco={anchoHueco} larga={larga} />
+            </FilaImagen>
+          ) : card.kind === 'escribir' ? (
+            <FilaImagen imagen={imagen}>
+              <PistaEspanol texto={prompt} />
+            </FilaImagen>
+          ) : (
+            <BloqueVoz entry={card.entry} variante="frase" imagen={imagen} />
+          )}
         </View>
       </View>
+      {/* Dentro del marco la imagen mide 1 dp menos por lado (su borde): la precarga usa ese tamaño. */}
+      <PrecargaImagen path={siguienteImagen} ancho={LADO_IMAGEN - 2} alto={LADO_IMAGEN - 2} />
 
       {modo === 'tiles' ? (
         <Animated.View style={[styles.zona, estiloBloque]}>
@@ -293,8 +288,7 @@ export function StudyCardView({
       ) : (
         <ScrollView
           style={styles.zona}
-          contentContainerStyle={[styles.options, compacto && styles.optionsCompacto]}
-          onContentSizeChange={(_ancho, alto) => anotar('opciones', alto)}
+          contentContainerStyle={styles.options}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
@@ -323,6 +317,7 @@ export function StudyCardView({
               de={vuelo.de}
               a={vuelo.a}
               desfase={desfase}
+              letra={letra}
               alTerminar={() => setAterrizo(true)}
             />
           ) : null}
@@ -341,51 +336,21 @@ function firstWords(answer: string): string {
 const styles = StyleSheet.create({
   wrap: { flex: 1, gap: space.md },
   wrapCompacto: { gap: space.sm },
-  // La instrucción nunca cede: ni encoge ni la tapa la frase cuando esta es alta (imagen, IPA y tres líneas).
-  top: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: 26,
-    flexShrink: 0,
-    zIndex: 1,
-    gap: space.sm,
-  },
-  // Only measures the instruction row; it keeps the row above the phrase, as `top` did on its own.
-  topMedida: { flexShrink: 0, zIndex: 1 },
+  tarjeta: { flexShrink: 0, gap: space.md, padding: space.lg, borderRadius: radius.lg, backgroundColor: color.cardVidrio },
+  tarjetaCompacta: { gap: space.sm, padding: space.md },
+  top: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   // `flexShrink`: con una frase vulgar la insignia comparte la fila y la instrucción empujaba fuera a la insignia.
   instruction: {
     flexShrink: 1,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    letterSpacing: 0.9,
-    textTransform: 'uppercase',
+    marginLeft: 'auto',
+    textAlign: 'right',
     fontFamily: font.family.bodyStrong,
+    fontSize: font.size.sm,
+    color: color.textMuted,
   },
-  // La frase se ancla arriba y no encoge: si algo tiene que ceder, es la zona de abajo.
-  stage: {
-    flexGrow: 1,
-    flexShrink: 0,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingTop: space.lg,
-  },
-  stageCompacto: { paddingTop: space.xs },
-  // The image and the phrase together, at their natural height: this is what gets measured.
-  bloqueFrase: { alignSelf: 'stretch', alignItems: 'center' },
-  marco: { marginBottom: space.md },
+  stage: { flexShrink: 0 },
+  imagen: { borderRadius: radius.md },
   // Lo que se toca: no crece, y si no cabe es lo único que se acorta (y scrollea).
   zona: { flexGrow: 0, flexShrink: 1, minHeight: 120 },
-  spanishPrompt: {
-    fontSize: font.size.xl,
-    color: color.text,
-    textAlign: 'center',
-    lineHeight: font.size.xl * 1.35,
-    fontFamily: font.family.body,
-  },
-  reveal: { alignItems: 'center', gap: space.md },
-  revealCompacto: { gap: space.sm },
-  // The bottom padding leaves room for the last option's shadow: without it the scroll area cuts its lower edge.
-  options: { gap: space.md, paddingBottom: space.sm },
-  optionsCompacto: { gap: space.sm, paddingBottom: space.sm },
+  options: { gap: space.sm, paddingBottom: space.sm },
 });

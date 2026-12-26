@@ -1,112 +1,53 @@
 import React, { useState, type ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Gesture } from 'react-native-gesture-handler';
-import {
-  runOnJS,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { BotonNota } from '@/shared/ui/BotonNota';
 import { Button } from '@/shared/ui/Button';
-import { Hoja } from '@/shared/ui/Hoja';
 import { Icon } from '@/shared/ui/Icon';
+import { IconButton } from '@/shared/ui/IconButton';
 import * as audio from '@/services/audio';
-import {
-  color,
-  filoOk,
-  filoWrong,
-  font,
-  motionDuration,
-  motionSpring,
-  space,
-} from '@/theme';
-import { useUltimo } from '@/shared/hooks/useUltimo';
+import { aparecerSubiendo, color, font, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
+import { useEnMazo } from '@/features/estudio/hooks/useEnMazo';
 import { ACIERTO, elegirFrase } from '@/domain/frases';
 import type { OrigenNota } from '@/types/notas';
 
-/** Lo que hay que deslizar hacia arriba (dp), o la velocidad (dp/s), para que cuente como «Siguiente». */
-const UMBRAL_DESLIZAR = 48;
-const VELOCIDAD_DESLIZAR = 800;
-/** Cuánto sigue el dedo la hoja al deslizar: hacia arriba un poco, hacia abajo casi nada (no se cierra). */
-const SEGUIR_ARRIBA = 0.4;
-const SEGUIR_ABAJO = 0.25;
-const TOPE_ABAJO = 60;
+/** Lo más alto que llega la explicación; de ahí en adelante se desliza por dentro y las opciones no se aplastan. */
+const ALTO_MAXIMO_TEXTO = 168;
 
 interface Props {
-  visible: boolean;
   correct: boolean;
   /** La frase o palabra correcta. */
   answer: string;
+  /** La respuesta ya se ve en su opción, en verde: aquí no se repite. */
+  respuestaALaVista: boolean;
+  /** Qué quiere decir o de dónde sale la frase (del catálogo). */
+  explicacion?: string | null;
+  /** Cuándo no usarla. */
   nota?: string | null;
   /** Cuándo vuelve la tarjeta: «Vuelve en esta sesión», «La vuelves a ver mañana»… */
   repaso?: string;
-  /** Reemplaza la frase (p. ej. la frase con lo que faltó y lo que sobró marcado en un dictado). */
+  /** Reemplaza la respuesta (la frase con lo que faltó y lo que sobró marcado en un dictado). */
   frase?: ReactNode;
   /** Un salto ya está en curso en la sesión: comparte el candado con "Saltar". */
   avanzando?: boolean;
   onContinue: () => void;
-  onDetail?: () => void;
+  onDetail: () => void;
+  entryId: number;
   /** La frase de la tarjeta, para guardarle una nota. Sale aquí y no en la tarjeta: la hoja de nota enseña la respuesta. */
-  origen?: OrigenNota;
-}
-
-interface Contenido {
-  correct: boolean;
-  answer: string;
-  nota?: string | null;
-  repaso?: string;
-  frase?: ReactNode;
+  origen: OrigenNota;
 }
 
 /**
- * El veredicto de una tarjeta: una hoja que sube desde abajo con el resorte de
- * `rebote`, DESPUÉS de que el veredicto ya se vio en su sitio (la opción, las
- * fichas, el hueco). «ESO ES» si le atinaste, «ERA ESTA» si no, con la frase
- * correcta; el fallo es ámbar, nunca rojo, y nunca dice «incorrecto». Un solo
- * botón sólido, «Siguiente», igual en los dos casos; deslizar hacia arriba lo
- * activa, deslizar hacia abajo no la cierra.
- *
- * Con movimiento reducido no sube: aparece con un fundido.
+ * El veredicto de una tarjeta, debajo de las opciones y sin taparlas: la explicación en verde si le atinaste o en rojo
+ * suave si no, y abajo, fijos, la nota, Mi mazo y «Siguiente». Nunca dice «incorrecto»: dice «Era esta».
  */
-export function HojaVeredicto({
-  visible,
-  correct,
-  answer,
-  nota,
-  repaso,
-  frase,
-  avanzando = false,
-  onContinue,
-  onDetail,
-  origen,
-}: Props) {
+export function HojaVeredicto({ correct, answer, respuestaALaVista, explicacion, nota, repaso, frase, avanzando = false, onContinue, onDetail, entryId, origen }: Props) {
   const reducido = useMovimientoReducido();
-  const { bottom } = useSafeAreaInsets();
+  const { enMazo, alternar } = useEnMazo(entryId);
   const [esperando, setEsperando] = useState(false);
-
-  // Al irse, la hoja se lleva su contenido: no se vacía a media salida.
-  // `frase` es un elemento nuevo en cada render: cuenta como el mismo contenido si lo demás no cambió.
-  const c = useUltimo<Contenido>(
-    visible ? { correct, answer, nota, repaso, frase } : null,
-    (a, b) => a.correct === b.correct && a.answer === b.answer && a.nota === b.nota && a.repaso === b.repaso
-  );
-
-  // Una felicitación distinta cada vez (frases.ts): la oye el lector de pantalla; en pantalla manda «ESO ES».
-  // Se elige de nuevo cada vez que la hoja sube (o cambia de respuesta), no en cada render.
-  const claveFelicitacion = `${visible}|${correct}|${answer}`;
-  const [felicitacionGuardada, setFelicitacion] = useState(() => ({
-    clave: claveFelicitacion,
-    texto: correct ? elegirFrase(ACIERTO) : 'Era esta',
-  }));
-  let felicitacion = felicitacionGuardada.texto;
-  if (felicitacionGuardada.clave !== claveFelicitacion) {
-    felicitacion = correct ? elegirFrase(ACIERTO) : 'Era esta';
-    setFelicitacion({ clave: claveFelicitacion, texto: felicitacion });
-  }
-
-  const arrastre = useSharedValue(0);
+  // Una felicitación distinta cada vez (frases.ts): la oye el lector de pantalla; en pantalla manda «Eso es».
+  const [felicitacion] = useState(() => (correct ? elegirFrase(ACIERTO) : 'Era esta'));
 
   const continuar = async () => {
     if (esperando || avanzando) return;
@@ -118,99 +59,60 @@ export function HojaVeredicto({
     onContinue();
   };
 
-  const gesto = Gesture.Pan()
-    .enabled(visible)
-    .activeOffsetY([-12, 12])
-    .failOffsetX([-24, 24])
-    .onUpdate((e) => {
-      arrastre.set(e.translationY < 0
-          ? e.translationY * SEGUIR_ARRIBA
-          : Math.min(e.translationY, TOPE_ABAJO) * SEGUIR_ABAJO);
-    })
-    .onEnd((e) => {
-      const sube = e.translationY < -UMBRAL_DESLIZAR || e.velocityY < -VELOCIDAD_DESLIZAR;
-      // Con reducir movimiento la hoja vuelve a su lugar sin resorte.
-      arrastre.set(reducido ? 0 : withSpring(0, motionSpring.rebote));
-      if (sube) runOnJS(continuar)();
-    });
-
-  if (!c) return null;
-
-  const ok = c.correct;
+  const tinta = correct ? styles.textoOk : styles.textoMal;
   return (
-    <Hoja
-      visible={visible}
-      filo={ok ? filoOk : filoWrong}
-      estiloCuerpo={[styles.contenido, ok ? styles.ok : styles.mal, { paddingBottom: bottom + space.lg }]}
-      velo="bloquea"
-      // Espera a que el veredicto se vea en su sitio antes de subir.
-      retraso={motionDuration.lento}
-      arrastre={arrastre}
-      gesto={gesto}
-      accessibilityLabel={`${felicitacion}. ${c.answer}${c.nota ? `. ${c.nota}` : ''}`}
-    >
-      <View style={styles.cabeza}>
-        <View style={styles.titulo}>
-          <Icon name={ok ? 'check' : 'close'} size="md" color={ok ? color.onHojaAcierto : color.wrong} />
-          <Text style={[styles.veredicto, ok ? styles.textoOk : styles.textoMal]}>
-            {ok ? 'Eso es' : 'Era esta'}
-          </Text>
-        </View>
-        {c.repaso ? <Text style={styles.repaso}>{c.repaso}</Text> : null}
-        {origen ? <BotonNota origen={origen} tono="claro" /> : null}
+    <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.pie}>
+      <View style={[styles.caja, correct ? styles.ok : styles.mal]}>
+        <Icon name="hint" size="md" color={correct ? color.correct : color.wrong} />
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.textos} showsVerticalScrollIndicator={false}>
+          <View
+            style={styles.textos}
+            accessible
+            accessibilityLiveRegion="polite"
+            accessibilityLabel={[felicitacion, answer, explicacion, nota, repaso].filter(Boolean).join('. ')}
+          >
+            <View style={styles.cabeza}>
+              <Text style={[styles.veredicto, tinta]}>{correct ? 'Eso es' : 'Era esta'}</Text>
+              {repaso ? <Text style={[styles.repaso, tinta]}>{repaso}</Text> : null}
+            </View>
+            {frase ?? (respuestaALaVista ? null : <Text style={[styles.respuesta, tinta]}>{answer}</Text>)}
+            {explicacion ? <Text style={[styles.texto, tinta]}>{explicacion}</Text> : null}
+            {nota ? <Text style={[styles.texto, tinta]}>{nota}</Text> : null}
+          </View>
+          <Button label="Ver detalle" variant="ghost" size="sm" onPress={onDetail} style={styles.detalle} />
+        </ScrollView>
       </View>
-
-      {c.frase ?? <Text style={styles.frase}>{c.answer}</Text>}
-
-      {c.nota ? <Text style={styles.nota}>{c.nota}</Text> : null}
 
       <View style={styles.acciones}>
-        {onDetail ? (
-          <Button label="Ver detalle" variant="ghost" onPress={onDetail} style={styles.detalle} />
-        ) : null}
-        <Button
-          label="Siguiente"
-          icon="arrow-right"
-          iconAlFinal
-          size="lg"
-          loading={esperando}
-          disabled={esperando || avanzando}
-          onPress={continuar}
-          style={styles.siguiente}
+        <BotonNota origen={origen} tono="claro" tamano="lg" />
+        <IconButton
+          icono={enMazo ? 'star-filled' : 'star'}
+          etiqueta={enMazo ? 'Guardada en Mi mazo. Toca para quitarla' : 'Guardar en Mi mazo'}
+          tamano="lg"
+          tono={enMazo ? 'suave' : 'claro'}
+          onPress={alternar}
         />
+        <Button label="Siguiente" size="lg" loading={esperando} disabled={esperando || avanzando} onPress={() => void continuar()} style={styles.siguiente} />
       </View>
-    </Hoja>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: space.lg, paddingTop: space.lg, gap: space.sm },
-  ok: { backgroundColor: color.hojaAcierto },
+  pie: { paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md },
+  caja: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, borderRadius: radius.md, padding: space.md },
+  ok: { backgroundColor: color.correctFondo },
   mal: { backgroundColor: color.wrongFondo },
-  cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  titulo: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginRight: 'auto' },
-  veredicto: {
-    fontSize: font.size.sm,
-    fontFamily: font.family.bodyStrong,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-  },
-  textoOk: { color: color.onHojaAcierto },
-  textoMal: { color: color.wrong },
-  repaso: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, textAlign: 'right' },
-  frase: {
-    fontSize: font.size.xl,
-    fontFamily: font.family.heading,
-    color: color.text,
-    lineHeight: font.size.xl * 1.3,
-  },
-  nota: {
-    fontFamily: font.family.body,
-    fontSize: font.size.md,
-    color: color.textMuted,
-    lineHeight: font.size.md * 1.5,
-  },
-  acciones: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: space.sm },
-  detalle: { flex: 1 },
-  siguiente: { flex: 2 },
+  textoOk: { color: color.correctDeep },
+  textoMal: { color: color.wrongDeep },
+  scroll: { flex: 1, flexGrow: 1, maxHeight: ALTO_MAXIMO_TEXTO },
+  textos: { gap: space.xs },
+  cabeza: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: space.sm },
+  veredicto: { fontFamily: font.family.heading, fontSize: font.size.fila },
+  repaso: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.xs, textAlign: 'right' },
+  respuesta: { fontFamily: font.family.heading, fontSize: font.size.lg, lineHeight: font.size.lg * 1.3 },
+  texto: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45 },
+  detalle: { alignSelf: 'flex-start' },
+  acciones: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  siguiente: { flex: 1 },
 });

@@ -18,6 +18,7 @@ interface Props {
   icono?: 'note' | 'bookmark';
   /** `claro` en el encabezado; `tenue` dentro de una tarjeta blanca. */
   tono?: 'claro' | 'tenue';
+  tamano?: 'md' | 'lg';
   /** Ya tiene nota: se pinta con el tinte de marca. */
   conNota?: boolean;
   /** Apagado mientras se graba: salir de la pantalla perdería la toma. */
@@ -25,13 +26,14 @@ interface Props {
 }
 
 /** El ícono de nota: abre la hoja «Nota de esta frase» con el origen ya puesto. */
-export function BotonNota({ origen, icono = 'note', tono = 'tenue', conNota = false, disabled }: Props) {
+export function BotonNota({ origen, icono = 'note', tono = 'tenue', tamano = 'md', conNota = false, disabled }: Props) {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
   return (
     <IconButton
       icono={icono}
       etiqueta={conNota ? `${ETIQUETA[origen.tipo]}. Ya tiene nota` : ETIQUETA[origen.tipo]}
       tono={conNota ? 'suave' : tono}
+      tamano={tamano}
       disabled={disabled}
       onPress={() => nav.navigate('NotaRapida', { origen })}
     />

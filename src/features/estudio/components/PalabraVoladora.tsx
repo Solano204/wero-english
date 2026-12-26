@@ -5,8 +5,6 @@ import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { color, font, motionDuration, motionEasing } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
-/** Cuánto crece al llegar: de la letra de una opción (16) a la de la frase (28). */
-const CRECE = font.size.xxl / font.size.md - 1;
 /** Desde este avance empieza a desvanecerse para que el hueco tome la palabra sin doble imagen. */
 const DESDE_DESVANECE = 0.8;
 
@@ -17,6 +15,8 @@ interface Props {
   a: Rect;
   /** Dónde queda esta capa en la ventana, para pasar de coordenadas de ventana a las suyas. */
   desfase: { x: number; y: number };
+  /** El tamaño de letra de la frase a la que llega. */
+  letra: number;
   alTerminar: () => void;
 }
 
@@ -26,7 +26,8 @@ interface Props {
  * decoración: el veredicto no depende de que llegue (si esto falla, el hueco se llena
  * igual al calificar).
  */
-export function PalabraVoladora({ palabra, de, a, desfase, alTerminar }: Props) {
+export function PalabraVoladora({ palabra, de, a, desfase, letra, alTerminar }: Props) {
+  const crece = letra / font.size.md - 1;
   const reducido = useMovimientoReducido();
   const avance = useSharedValue(0);
   const dx = a.x + a.width / 2 - (de.x + de.width / 2);
@@ -49,7 +50,7 @@ export function PalabraVoladora({ palabra, de, a, desfase, alTerminar }: Props) 
     const t = avance.get();
     return {
       opacity: t < DESDE_DESVANECE ? 1 : (1 - t) / (1 - DESDE_DESVANECE),
-      transform: [{ translateX: dx * t }, { translateY: dy * t }, { scale: 1 + CRECE * t }],
+      transform: [{ translateX: dx * t }, { translateY: dy * t }, { scale: 1 + crece * t }],
     };
   });
 

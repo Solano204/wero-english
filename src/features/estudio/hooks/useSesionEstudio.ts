@@ -8,14 +8,12 @@ import { sesionMerece } from '@/domain/session';
 import { DEMORA_ESQUELETO_MS, MINIMO_ESQUELETO_MS } from '@/shared/hooks/useCarga';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { useShallow } from 'zustand/react/shallow';
-import { useUltimo } from '@/shared/hooks/useUltimo';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSessionStore } from '@/features/estudio/hooks/useSessionStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 import * as notifications from '@/services/notificaciones';
-import type { StudyCard } from '@/types';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -137,8 +135,6 @@ export function useSesionEstudio() {
   // finish() ya se pidió (lo pide la flecha o, al llegar al final, esta pantalla) y la salida fue con la flecha.
   const cerrada = useRef(false);
   const salidaManual = useRef(false);
-  // La hoja de veredicto sigue en pantalla mientras sale, cuando ya no hay tarjeta.
-  const ultimaTarjeta = useUltimo<StudyCard>(card);
 
   // Cubitos al responder. Salen de la opción acertada; sin opción (armar, escribir) del centro.
   const reaccion = useReaccion();
@@ -270,5 +266,5 @@ export function useSesionEstudio() {
     next();
   };
 
-  return { reducido, nav, params, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, ultimaTarjeta, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
+  return { reducido, nav, params, settings, phase, card, siguienteImagen, feedback, done, goal, seguidas, avanzando, skip, aciertos, pendientes, summary, proximoRepaso, nuevasCatalogo, apagadas, demoraSesion, huboEsqueleto, chosen, setChosen, hoja, mostrarFin, fin, reaccion, origenTrozos, setOrigenTrozos, otraSesion, seguirRepasando, aprenderNuevas, handleClose, handleAnswer, handleContinue };
 }

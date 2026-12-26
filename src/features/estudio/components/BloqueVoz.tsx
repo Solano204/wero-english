@@ -1,40 +1,37 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton } from '@/shared/ui/AudioButton';
-import { PhraseBlock } from './PhraseBlock';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
+import { esLarga } from '@/domain/exercise';
 import { analizar } from '@/domain/marcas';
 import { marcasDe } from '@/services/marcas';
 import { color, font, space } from '@/theme';
 import type { Entry } from '@/types';
+import { FilaImagen } from './FilaImagen';
+import { PistaEspanol } from './PistaEspanol';
 
-const ALTO_ONDA = 40;
-const ALTO_ONDA_COMPACTA = 32;
-const ALTO_ONDA_GRANDE = 104;
-const ALTO_ONDA_GRANDE_COMPACTA = 80;
+const ALTO_ONDA = 72;
 
 interface Props {
   entry: Entry;
   /**
    * frase: la frase con karaoke, su IPA y los botones de audio (Reconocer).
-   * oido: sin texto, la onda grande y «Otra vez» debajo (Escuchar y Dictado).
+   * oido: sin texto, la onda junto a la imagen y «Otra vez» debajo (Escuchar y Dictado).
    * pista: el texto en español que se muestra y el botón para oírla en inglés (Construir).
    */
   variante: 'frase' | 'oido' | 'pista';
   pista?: string;
   dictado?: boolean;
-  compacto: boolean;
+  imagen: ReactNode;
 }
 
 /**
- * La voz de la tarjeta: onda encima y, según el ejercicio, la frase con
- * karaoke o solo los botones. Aquí vive el héroe de Estudio («la frase es
- * señal»); el audio lo disparan los botones y la tarjeta como siempre, esto
- * solo mira cuándo suena.
+ * La voz de la tarjeta: junto a la imagen, la frase con karaoke, la pista o la onda; debajo, los botones de audio.
+ * El audio lo disparan los botones y la tarjeta; esto solo mira cuándo suena.
  */
-export function BloqueVoz({ entry, variante, pista, dictado = false, compacto }: Props) {
+export function BloqueVoz({ entry, variante, pista = '', dictado = false, imagen }: Props) {
   const voz = useVozEnVivo(entry.audio_en);
   // Lo que se dice puede diferir de lo que se ve; los tiempos se calculan sobre lo dicho.
   const hablado = entry.phrase_tts || entry.phrase;
@@ -42,54 +39,53 @@ export function BloqueVoz({ entry, variante, pista, dictado = false, compacto }:
 
   if (variante === 'oido') {
     return (
-      <View style={styles.oido}>
-        <OndaVoz voz={voz} envolvente={analisis.envolvente} alto={compacto ? ALTO_ONDA_GRANDE_COMPACTA : ALTO_ONDA_GRANDE} />
+      <View style={styles.bloque}>
+        <FilaImagen imagen={imagen}>
+          <OndaVoz voz={voz} envolvente={analisis.envolvente} alto={ALTO_ONDA} />
+        </FilaImagen>
         <View style={styles.botones}>
-          <AudioButton path={entry.audio_en} size="lg" label="Otra vez" />
-          <AudioButton path={entry.audio_en} size="md" slow label="Más lento" />
+          <AudioButton path={entry.audio_en} label="Otra vez" />
+          <AudioButton path={entry.audio_en} slow label="Más lento" />
         </View>
-        {dictado ? <Text style={styles.hintLine}>No hay texto. Dale las veces que quieras.</Text> : null}
+        {dictado ? <Text style={styles.ayuda}>No hay texto. Dale las veces que quieras.</Text> : null}
       </View>
     );
   }
 
-  const onda = <OndaVoz voz={voz} envolvente={analisis.envolvente} alto={compacto ? ALTO_ONDA_COMPACTA : ALTO_ONDA} />;
-
   if (variante === 'pista') {
     return (
-      <View style={[styles.frase, compacto && styles.fraseCompacta]}>
-        {onda}
-        <Text style={styles.spanishPrompt}>{pista}</Text>
-        <AudioButton path={entry.audio_en} size="md" label="Escuchar" />
+      <View style={styles.bloque}>
+        <FilaImagen imagen={imagen}>
+          <PistaEspanol texto={pista} />
+        </FilaImagen>
+        <View style={styles.botones}>
+          <AudioButton path={entry.audio_en} label="Escuchar" />
+        </View>
       </View>
     );
   }
 
   return (
-    <View style={[styles.frase, compacto && styles.fraseCompacta]}>
-      {onda}
-      <PhraseBlock entry={entry} frase={<FraseKaraoke palabras={analisis.palabras} voz={voz} />} />
+    <View style={styles.bloque}>
+      <FilaImagen imagen={imagen}>
+        <FraseKaraoke palabras={analisis.palabras} voz={voz} tamano={esLarga(entry.phrase) ? 'h3' : 'lg'} alinear="inicio" />
+        {entry.ipa ? (
+          <Text style={styles.ipa} numberOfLines={2}>
+            {entry.ipa}
+          </Text>
+        ) : null}
+      </FilaImagen>
+      <View style={styles.botones}>
+        <AudioButton path={entry.audio_en} label="Escuchar" />
+        <AudioButton path={entry.audio_en} slow label="Lento" />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  frase: { alignSelf: 'stretch', alignItems: 'center', gap: space.md },
-  fraseCompacta: { gap: space.sm },
-  // Sin texto que leer, la onda manda: ocupa el centro del bloque y los botones cuelgan de ella.
-  oido: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: space.md },
-  botones: { alignItems: 'center', gap: space.sm },
-  hintLine: {
-    fontFamily: font.family.body,
-    fontSize: font.size.xs,
-    color: color.textFaint,
-    textAlign: 'center',
-  },
-  spanishPrompt: {
-    fontSize: font.size.xl,
-    color: color.text,
-    textAlign: 'center',
-    lineHeight: font.size.xl * 1.35,
-    fontFamily: font.family.body,
-  },
+  bloque: { gap: space.sm },
+  botones: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.sm },
+  ayuda: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  ipa: { fontFamily: font.family.ipa, fontSize: font.size.nota, color: color.textMuted, letterSpacing: 0.3 },
 });

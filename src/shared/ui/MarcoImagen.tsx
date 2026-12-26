@@ -22,6 +22,8 @@ import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 const RAZON = 1;
 /** Cuánto puede alejarse la imagen (en proporción) de la del marco para seguir llenándolo sin recortarla de más. */
 const TOLERANCIA_RAZON = 0.02;
+/** En un marco más angosto que esto el aviso no cabe: va solo el ícono. */
+const ANCHO_AVISO = 120;
 const FADE_MS = motionDuration.base;
 const REVELA_MS = 320;
 /** Al entrar en Detalle, la imagen se aleja un poco: de 1.06 a 1. */
@@ -136,7 +138,11 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
       ) : null}
       {conImagen && cargada && desenfocada ? (
         <View style={[StyleSheet.absoluteFill, styles.centro, styles.escondida]}>
-          <Text style={styles.pista}>Responde para ver la imagen</Text>
+          {ancho && ancho < ANCHO_AVISO ? (
+            <Icon name="image" size="lg" color={color.textFaint} />
+          ) : (
+            <Text style={styles.pista}>Responde para ver la imagen</Text>
+          )}
         </View>
       ) : null}
       {conImagen ? (

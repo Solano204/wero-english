@@ -184,6 +184,13 @@ export function promptFor(card: StudyCard): string {
   }
 }
 
+/** Desde aquí la frase no cabe en letra grande junto a su imagen y baja de tamaño. */
+const LARGO_GRANDE = 36;
+
+export function esLarga(texto: string): boolean {
+  return texto.length > LARGO_GRANDE;
+}
+
 export function instructionFor(kind: ExerciseKind): string {
   switch (kind) {
     case 'reconocer':

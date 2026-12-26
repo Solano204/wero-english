@@ -18,11 +18,13 @@ interface Props {
   huecoRef: RefObject<View | null>;
   /** Ancho mínimo del hueco: el de la palabra más larga, para que la frase no se reacomode al llenarse. */
   anchoHueco: number;
+  /** La frase es larga: letra más chica. */
+  larga: boolean;
 }
 
 const MARCA_HUECO = '______';
 
-function Relleno({ palabra, estado }: RellenoHueco) {
+function Relleno({ palabra, estado, larga }: RellenoHueco & { larga: boolean }) {
   const reducido = useMovimientoReducido();
   const escala = useSharedValue(reducido ? 1 : 0.85);
   useEffect(() => {
@@ -30,7 +32,7 @@ function Relleno({ palabra, estado }: RellenoHueco) {
   }, [reducido, escala]);
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: escala.get() }] }));
   return (
-    <Animated.Text style={[styles.palabra, estado === 'ok' ? styles.ok : styles.mal, anim]}>{palabra}</Animated.Text>
+    <Animated.Text numberOfLines={1} adjustsFontSizeToFit style={[styles.palabra, larga && styles.larga, estado === 'ok' ? styles.ok : styles.mal, anim]}>{palabra}</Animated.Text>
   );
 }
 
@@ -39,7 +41,8 @@ function Relleno({ palabra, estado }: RellenoHueco) {
  * ahí aterriza la palabra que el usuario tocó. Al calificar queda la palabra en
  * verde, o en ámbar y tachada (no solo color) si no era esa.
  */
-export function FraseHueco({ texto, relleno, huecoRef, anchoHueco }: Props) {
+export function FraseHueco({ texto, relleno, huecoRef, anchoHueco, larga }: Props) {
+  const letra = [styles.palabra, larga && styles.larga];
   const fichas = texto.split(/\s+/).filter(Boolean);
   const frase = texto.replace(MARCA_HUECO, relleno ? relleno.palabra : 'hueco');
   return (
@@ -47,7 +50,7 @@ export function FraseHueco({ texto, relleno, huecoRef, anchoHueco }: Props) {
       {fichas.map((ficha, i) => {
         if (!ficha.includes(MARCA_HUECO)) {
           return (
-            <Text key={`${i}-${ficha}`} style={styles.palabra}>
+            <Text key={`${i}-${ficha}`} style={letra}>
               {ficha}
             </Text>
           );
@@ -55,15 +58,15 @@ export function FraseHueco({ texto, relleno, huecoRef, anchoHueco }: Props) {
         const [antes = '', despues = ''] = ficha.split(MARCA_HUECO);
         return (
           <View key={`${i}-hueco`} style={styles.conHueco}>
-            {antes ? <Text style={styles.palabra}>{antes}</Text> : null}
+            {antes ? <Text style={letra}>{antes}</Text> : null}
             <View
               ref={huecoRef}
               collapsable={false}
               style={[styles.hueco, { minWidth: anchoHueco }, relleno && (relleno.estado === 'ok' ? styles.huecoOk : styles.huecoMal)]}
             >
-              {relleno ? <Relleno {...relleno} /> : null}
+              {relleno ? <Relleno {...relleno} larga={larga} /> : null}
             </View>
-            {despues ? <Text style={styles.palabra}>{despues}</Text> : null}
+            {despues ? <Text style={letra}>{despues}</Text> : null}
           </View>
         );
       })}
@@ -75,11 +78,10 @@ const styles = StyleSheet.create({
   fila: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
     alignItems: 'baseline',
     columnGap: space.sm,
   },
-  conHueco: { flexDirection: 'row', alignItems: 'baseline' },
+  conHueco: { flexDirection: 'row', alignItems: 'baseline', maxWidth: '100%' },
   palabra: {
     fontSize: font.size.xxl,
     letterSpacing: font.size.xxl * -0.015,
@@ -87,9 +89,11 @@ const styles = StyleSheet.create({
     lineHeight: font.size.xxl * 1.25,
     color: color.text,
   },
+  larga: { fontSize: font.size.lg, lineHeight: font.size.lg * 1.4, letterSpacing: 0 },
   ok: { color: color.correct },
   mal: { color: color.wrong, textDecorationLine: 'line-through' },
   hueco: {
+    flexShrink: 1,
     alignItems: 'center',
     justifyContent: 'center',
     borderBottomWidth: 2,
