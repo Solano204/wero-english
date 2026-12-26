@@ -31,6 +31,8 @@ export interface LineaVoz {
   turno?: number;
   /** Only on the person's lines, once the corrector reviewed them: what it found. Empty: it was fine. */
   errores?: ErrorVoz[];
+  /** Only on Wero's lines: the same in Spanish, once the Worker translated it. */
+  es?: string;
   /** Only on Wero's lines: it was cut off before finishing (the model heard someone speak over it). */
   interrumpida?: boolean;
 }
@@ -91,6 +93,15 @@ export function anotarRevision(lineas: readonly LineaVoz[], turno: number, dijo:
   if (!linea || textoVisible(linea) !== dijo) return [...lineas];
   const suyos = errores.filter((e) => posicionDe(dijo, e.dijo) >= 0);
   return lineas.map((l, k) => (k === i ? { ...l, errores: suyos } : l));
+}
+
+/**
+ * The translation goes to the line of Wero's that says exactly what was translated; the newest, if it said it twice.
+ * If none says it, nothing changes.
+ */
+export function anotarTraduccion(lineas: readonly LineaVoz[], dijo: string, es: string): LineaVoz[] {
+  const i = lineas.findLastIndex((l) => l.quien === 'wero' && textoVisible(l) === dijo);
+  return i < 0 ? [...lineas] : lineas.map((l, k) => (k === i ? { ...l, es } : l));
 }
 
 export interface Tramo {

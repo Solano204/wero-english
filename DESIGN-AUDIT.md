@@ -34,7 +34,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | COLOR-3 | colores de marca (acento, primario, neutro) sin escala 50–900 | 0 |
 | COLOR-4 | pares texto/superficie bajo AA | 22 |
 | TIPO-1 | familias: fuente del sistema, `CharisSIL` sin cargar, `monospace` | 0 |
-| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 45 |
+| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 46 |
 | TIPO-2b | line-height del cuerpo fuera de 1.4–1.6 | 12 |
 | TIPO-4 | títulos ≥ 28 px sin letterSpacing negativo | 6 |
 | ESP-1 | espaciado fuera de 4/8 | 1 |
@@ -118,7 +118,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 **TIPO-1 · Máximo 2 familias; prohibidas Inter, Roboto, Arial y Space Grotesk como default.** Familias de `font.family` (`tokens.ts`), incrustadas en el APK por el plugin de `expo-font` en `app.json`: Bricolage Grotesque (títulos), Instrument Sans (cuerpo) y Charis SIL (IPA). Un `fontFamily` que no salga de `font.family`, o un texto sin familia, cae a la fuente del sistema (en Android, **Roboto**). Ocurrencias fuera de `font.family`:
 - (ninguno)
 
-**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (45):
+**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (46):
 - `src/features/ajustes/components/SeccionSesion.tsx:82` — nivelTexto: fontSize sm = 13
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:253` — intro: fontSize sm = 13
 - `src/features/ajustes/screens/DownloadsScreen.tsx:110` — resumenTotal: fontSize sm = 13
@@ -128,8 +128,9 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/aventura/components/TarjetaEscenario.tsx:77` — gancho: fontSize sm = 13
 - `src/features/aventura/components/VistaFinalAventura.tsx:90` — badgeTexto: fontSize xs = 12
 - `src/features/aventura/screens/AventuraScreen.tsx:250` — contextoTexto: fontSize sm = 13
-- `src/features/conversacion/components/Dicho.tsx:162` — porque: fontSize sm = 13
-- `src/features/conversacion/components/Dicho.tsx:163` — notaTexto: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:167` — porque: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:168` — notaTexto: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:170` — traduccion: fontSize sm = 13
 - `src/features/conversacion/components/RelojVoz.tsx:32` — texto: fontSize sm = 13
 - `src/features/conversacion/screens/ConversacionVozScreen.tsx:202` — cierreCuerpo: fontSize sm = 13
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:115` — numeroTexto: fontSize sm = 13
@@ -325,7 +326,7 @@ Otros 6 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 
 **Listas:** `FlatList` o `SectionList` sin `keyExtractor`, con clave por índice, con el ítem sin `memo` o con el separador creado en cada render, y colecciones grandes pintadas con `.map` dentro de un `ScrollView`:
 - `src/features/clips/components/LineasClip.tsx:52` — FlatList: el ítem `<View>` no está envuelto en `memo`
-- `src/features/conversacion/components/Dicho.tsx:112` — FlatList: el ítem `<Text>` no está envuelto en `memo`
+- `src/features/conversacion/components/Dicho.tsx:117` — FlatList: el ítem `<Text>` no está envuelto en `memo`
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:40` — FlatList: `keyExtractor` usa el índice
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:40` — FlatList: el ítem `<FilaRepaso>` no está envuelto en `memo`
 - `src/features/hablar/components/ChatHablar.tsx:65` — FlatList: el ítem `<Text>` no está envuelto en `memo`
@@ -342,7 +343,7 @@ Otros 6 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 **Estado que se actualiza por intervalo, cuadro o scroll** (`setInterval`, `requestAnimationFrame`, `onScroll` con `setState`; solo el de una pantalla cuenta como hallazgo, el de un componente hoja es informativo):
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:45` — `setInterval` cada 500 ms con `setState`: repinta **toda la pantalla**
 - `src/features/conversacion/components/RelojVoz.tsx:15` — `setInterval` cada 1000 ms con `setState`: repinta un componente hoja
-- `src/features/conversacion/hooks/useConversacionVoz.ts:125` — `setInterval` cada ? ms con `setState`: repinta un componente hoja
+- `src/features/conversacion/hooks/useConversacionVoz.ts:126` — `setInterval` cada ? ms con `setState`: repinta un componente hoja
 
 **Solo informativo (no cuenta):** claves por índice en listas estáticas, que solo importan si la lista se reordena o se filtra:
 - `src/features/atoradas/components/MedidorAtasco.tsx:50` — key por índice
@@ -350,7 +351,7 @@ Otros 6 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/atoradas/screens/StuckScreen.tsx:59` — key por índice
 - `src/features/conversacion/components/Dicho.tsx:26` — key por índice
 - `src/features/conversacion/components/Dicho.tsx:33` — key por índice
-- `src/features/conversacion/components/Dicho.tsx:84` — key por índice
+- `src/features/conversacion/components/Dicho.tsx:89` — key por índice
 - `src/features/conversacion/components/PanelVoz.tsx:32` — key por índice
 - `src/features/cuenta/components/Presentacion.tsx:78` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:12` — key por índice
@@ -463,4 +464,4 @@ Archivos que pintan `<AudioButton>`: `features/estudio/components/BloqueVoz.tsx`
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":45,"TIPO-2b":12,"TIPO-4":6,"ESP-1":1,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":3,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":2,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":20965,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":46,"TIPO-2b":12,"TIPO-4":6,"ESP-1":1,"ACC-1":2,"ACC-3":7,"MOV-1":0,"IA-1":0,"IA-1b":3,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":2,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":20965,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->

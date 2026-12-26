@@ -78,6 +78,11 @@ function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[]
     <View style={[styles.renglon, mia ? styles.renglonTu : styles.renglonWero]}>
       <Text style={styles.quien}>{mia ? 'Tú' : 'Wero'}</Text>
       <TextoMarcado tramos={tramos} mia={mia} />
+      {linea.es ? (
+        <Text style={styles.traduccion} accessibilityLanguage="es-MX">
+          {linea.es}
+        </Text>
+      ) : null}
       {errores && errores.length > 0 ? (
         <View style={styles.tarjeta}>
           {errores.map((e, i) => (
@@ -162,5 +167,6 @@ const styles = StyleSheet.create({
   porque: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
   notaTexto: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   notaFuerte: { fontFamily: font.family.bodyStrong },
+  traduccion: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted, marginHorizontal: space.sm },
   interrumpida: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, marginHorizontal: space.sm },
 });

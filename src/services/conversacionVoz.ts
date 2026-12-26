@@ -28,7 +28,8 @@ export type SucesoVoz =
   | { tipo: 'texto'; quien: 'tu' | 'wero'; texto: string }
   | { tipo: 'turno' }
   | { tipo: 'interrumpido' }
-  | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] };
+  | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] }
+  | { tipo: 'traduccion'; dijo: string; es: string };
 export type ResultadoConexion =
   | { ok: true; cerrar: () => void; saldo: SaldoServidor }
   | { ok: false; error: ErrorConexion };
@@ -289,7 +290,7 @@ export async function abrirConversacion(
           } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
           else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
           else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
-          else if (e.tipo === 'revision') alSuceso(e);
+          else if (e.tipo === 'revision' || e.tipo === 'traduccion') alSuceso(e);
         }
       }
     };

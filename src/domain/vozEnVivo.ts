@@ -25,6 +25,8 @@ export type EventoVoz =
    * `errores` everything it found (empty: it was fine).
    */
   | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] }
+  /** What Wero said in one line (`dijo`), in Spanish. */
+  | { tipo: 'traduccion'; dijo: string; es: string }
   /** `detalle`: who closed and why, as the Worker tells it ("modelo · 1011 · Internal error"). Empty when unknown. */
   | { tipo: 'fin'; motivo: MotivoFin; detalle: string };
 
@@ -114,6 +116,12 @@ export function revisionDe(json: Record<string, unknown>): Extract<EventoVoz, { 
   return { tipo: 'revision', turno: json.turno, dijo: json.dijo, errores };
 }
 
+/** The translation of a line of Wero's, as the Worker sends it. */
+function traduccionDe(json: Record<string, unknown>): EventoVoz[] {
+  const { dijo, es } = json;
+  return typeof dijo === 'string' && dijo !== '' && typeof es === 'string' && es.trim() !== '' ? [{ tipo: 'traduccion', dijo, es: es.trim() }] : [];
+}
+
 const textoDeTranscripcion = (t: unknown): string => (esObjeto(t) && typeof t.text === 'string' ? t.text : '');
 
 /** Qué pasó, según un mensaje que llegó por el socket. Lo que no se entiende no es nada: nunca truena. */
@@ -135,6 +143,7 @@ export function leerMensaje(data: unknown): EventoVoz[] {
     const revision = revisionDe(json);
     return revision ? [revision] : [];
   }
+  if (json.wero === 'traduccion') return traduccionDe(json);
   const eventos: EventoVoz[] = [];
   if ('setupComplete' in json) eventos.push({ tipo: 'lista' });
   const contenido = json.serverContent;

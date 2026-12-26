@@ -958,5 +958,33 @@ await prueba('si el teléfono dice «sin minutos» pero el Worker ya los devolvi
   assert.ok(arbol.some((n) => n.props?.onPress && !n.props.disabled && n.props.accessibilityLabel === 'Hablar con Wero'), 'no hay botón para empezar a hablar');
 });
 
+// Beginner mode (26 dec 2026): the Worker sends {wero:'traduccion', dijo, es} for each line of Wero's.
+await prueba('traducción: sale en chico y en español debajo de la frase de Wero que traduce, nunca en otra ni en la mía, y se guarda en el historial', async () => {
+  const traduccion = (dijo, es) => ({ wero: 'traduccion', dijo, es });
+  assert.deepEqual(voz.leerMensaje(binario(traduccion('Hi!', ' ¡Hola! '))), [{ tipo: 'traduccion', dijo: 'Hi!', es: '¡Hola!' }]);
+  for (const malo of [traduccion('', 'x'), traduccion('Hi!', ' '), traduccion(3, 'x'), traduccion('Hi!', null), { wero: 'traduccion' }]) assert.deepEqual(voz.leerMensaje(binario(malo)), []);
+
+  const p = await pantallaDeVoz();
+  await hablando(p);
+  p.g.socket.onmessage({ data: binario(dijo('Hi! How is')) });
+  p.g.socket.onmessage({ data: binario(dijo(' your day going?', { turnComplete: true })) });
+  p.g.socket.onmessage({ data: binario(oyo('It is very good.')) });
+  p.g.socket.onmessage({ data: binario(dijo('Great! What did you do?', { turnComplete: true })) });
+  // The first line's translation arrives late, when the conversation is already further on.
+  p.g.socket.onmessage({ data: binario(traduccion('Hi! How is your day going?', '¡Hola! ¿Cómo va tu día?')) });
+  p.g.socket.onmessage({ data: binario(traduccion('It is very good.', 'Está muy bien.')) });
+  p.g.socket.onmessage({ data: binario(traduccion('Otra frase', 'de otra llamada')) });
+  const arbol = await p.dibujar();
+  const vistos = p.textos(arbol);
+  const i = vistos.indexOf('Hi! How is your day going?');
+  assert.equal(vistos[i + 1], '¡Hola! ¿Cómo va tu día?', 'la traducción no quedó justo debajo de su frase');
+  assert.ok(!vistos.includes('Está muy bien.') && !vistos.includes('de otra llamada'), 'se pintó una traducción que no es de una frase de Wero');
+  assert.ok(vistos.includes('Great! What did you do?'), 'sin traducción la frase se ve igual');
+  const nodo = arbol.find((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto === '¡Hola! ¿Cómo va tu día?');
+  assert.equal(nodo.props.accessibilityLanguage, 'es-MX', 'el lector de pantalla la leería con voz en inglés');
+  assert.equal(estiloDe(nodo).fontSize, 14, 'va en chico');
+  assert.equal(p.g.guardado.historial.at(-1).lineas[0].es, '¡Hola! ¿Cómo va tu día?', 'la traducción se pierde al volver a entrar');
+});
+
 console.log(`\ncheck:voz-en-vivo ${total} pruebas ok`);
 process.exit(0);

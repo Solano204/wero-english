@@ -4,7 +4,7 @@ import { descontarMinutos, guardarMinutos, leerMinutos } from '@/data/repos/minu
 import { avisoDeError, avisoDeFin, estadoInicial, trasDescontar, trasFallar, type EstadoConversacion } from '@/domain/conversacionVoz';
 import { conSaldoServidor, type SaldoVoz } from '@/domain/minutosVoz';
 import { conConversacion, type ConversacionVoz } from '@/domain/historialVoz';
-import { agregarTexto, anotarRevision, cerrarTurno, marcarInterrumpida, type LineaVoz } from '@/domain/transcripcionVoz';
+import { agregarTexto, anotarRevision, anotarTraduccion, cerrarTurno, marcarInterrumpida, type LineaVoz } from '@/domain/transcripcionVoz';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { abrirConversacion, saldoServidor, servicioConfigurado, type MotivoFin, type SaldoServidor, type SucesoVoz } from '@/services/conversacionVoz';
 import { guardarHistorialVoz, leerHistorialVoz } from '@/services/historialVoz';
@@ -62,10 +62,11 @@ export function useConversacionVoz() {
         s.tipo === 'texto' ? agregarTexto(l, s.quien, s.texto)
         : s.tipo === 'turno' ? cerrarTurno(l)
         : s.tipo === 'interrumpido' ? marcarInterrumpida(l)
+        : s.tipo === 'traduccion' ? anotarTraduccion(l, s.dijo, s.es)
         : anotarRevision(l, s.turno, s.dijo, s.errores);
       lineasAhora.current = nuevas;
       setLineas(nuevas);
-      if (s.tipo === 'turno' || s.tipo === 'revision') guardarConversacion();
+      if (s.tipo === 'turno' || s.tipo === 'revision' || s.tipo === 'traduccion') guardarConversacion();
     },
     [guardarConversacion]
   );
