@@ -7,5 +7,5 @@ export const ICONO_ORIGEN: Readonly<Record<TipoOrigen, { icono: IconName; tinte:
   frase: { icono: 'cards', tinte: 'marca' },
   clip: { icono: 'play', tinte: 'oscuro' },
   tema: { icono: 'book', tinte: 'ok' },
-  error: { icono: 'signal-broken', tinte: 'error' },
+  error: { icono: 'warning', tinte: 'error' },
 };

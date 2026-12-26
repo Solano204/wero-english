@@ -67,7 +67,7 @@ export function AventuraMapaScreen() {
   );
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.cabecera}>
         <Header onBack={() => nav.goBack()} title="Aventura" subtitle="15 historias interactivas" />
       </View>
@@ -117,6 +117,8 @@ export function AventuraMapaScreen() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   flex: { flex: 1 },
   cabecera: { paddingTop: layout.screenPad, paddingHorizontal: layout.screenPad },
   esqueleto: { paddingHorizontal: layout.screenPad, gap: space.md },

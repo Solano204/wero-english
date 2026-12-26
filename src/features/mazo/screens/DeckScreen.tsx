@@ -79,7 +79,7 @@ export function DeckScreen() {
   }
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.head}>
         <Header
           onBack={() => nav.goBack()}
@@ -133,6 +133,8 @@ function Separador() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   head: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
   intro: {
     fontFamily: font.family.body,

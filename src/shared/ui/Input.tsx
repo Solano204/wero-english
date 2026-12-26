@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     gap: space.sm,
   },
   sinMarco: { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' },
-  inputSinMarco: { paddingVertical: space.xs },
+  inputSinMarco: { paddingHorizontal: 0, paddingVertical: space.xs },
   focused: { borderColor: color.accent },
   errored: { borderColor: color.wrong },
   correcto: { borderColor: color.correct },

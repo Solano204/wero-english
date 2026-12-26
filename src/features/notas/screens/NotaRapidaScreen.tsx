@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { nombreDeOrigen } from '@/domain/notas';
+import { AvisoSinGuardar } from '@/features/notas/components/AvisoSinGuardar';
 import { CabezaNota } from '@/features/notas/components/CabezaNota';
 import { Etiquetas } from '@/features/notas/components/Etiquetas';
 import { PieGuardado } from '@/features/notas/components/PieGuardado';
@@ -27,7 +28,7 @@ const TITULO: Readonly<Record<TipoOrigen, string>> = {
 /** La hoja que abre el ícono de nota: de dónde sale ya va puesto y solo falta escribir (o nada, si con guardarla basta). */
 export function NotaRapidaScreen() {
   const { origen } = useRoute<RouteProp<RootStackParams, 'NotaRapida'>>().params;
-  const { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar } = useEditorNota({ origen, esperaMs: CONFIRMACION_MS });
+  const { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar, aviso } = useEditorNota({ origen, esperaMs: CONFIRMACION_MS });
   const insets = useSafeAreaInsets();
   // Desde un clip no hay velo ni pantalla detrás: la hoja ocupa todo.
   const completa = origen.tipo === 'clip';
@@ -39,7 +40,7 @@ export function NotaRapidaScreen() {
       {completa ? null : (
         // Tocar fuera es «Cancelar». No es un botón: el lector de pantalla usa el de la hoja.
         <View
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, styles.velo]}
           onStartShouldSetResponder={() => true}
           onResponderRelease={cancelar}
           accessible={false}
@@ -47,12 +48,12 @@ export function NotaRapidaScreen() {
         />
       )}
       <View
-        style={[completa ? styles.completa : styles.hoja, { paddingTop: completa ? insets.top : space.sm, paddingBottom: insets.bottom + space.lg }]}
+        style={[completa ? styles.completa : styles.hoja, { paddingTop: completa ? insets.top : space.sm }]}
         accessibilityViewIsModal
       >
         {completa ? null : <View style={styles.asa} importantForAccessibility="no" accessibilityElementsHidden />}
         <CabezaNota titulo={TITULO[origen.tipo]} onCancelar={cancelar} />
-        <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled" bounces={false} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={[styles.contenido, { paddingBottom: insets.bottom + space.lg }]} keyboardShouldPersistTaps="handled" bounces={false} showsVerticalScrollIndicator={false}>
           <View style={styles.origen}>
             <Text style={styles.origenNombre}>{nombreDeOrigen(origen)}</Text>
             <Text style={styles.frase}>{origen.en}</Text>
@@ -87,13 +88,15 @@ export function NotaRapidaScreen() {
           <PieGuardado fallo={estado === 'error'} />
         </ScrollView>
       </View>
+      <AvisoSinGuardar {...aviso} />
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   raiz: { flex: 1 },
-  raizHoja: { justifyContent: 'flex-end', backgroundColor: color.veloMuro },
+  raizHoja: { justifyContent: 'flex-end' },
+  velo: { backgroundColor: color.velo, opacity: 0.6 },
   raizCompleta: { backgroundColor: color.surface },
   hoja: { maxHeight: '88%', paddingHorizontal: space.lg, backgroundColor: color.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl },
   completa: { flex: 1, paddingHorizontal: space.lg, backgroundColor: color.surface },

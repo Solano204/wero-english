@@ -122,6 +122,13 @@ await prueba('el tipo sale del origen y una nota en blanco no se guarda', async 
   assert.equal((await R.getNota(YO, id)).texto, 'algo');
 });
 
+await prueba('una nota en blanco que se vincula antes de guardarse sigue siendo apunte', async () => {
+  await nueva();
+  const id = await R.crearNota(YO, { ...EN_BLANCO, texto: 'algo', origen: CLIP }, HOY, D.tipoDeNota(null));
+  assert.equal((await R.getNota(YO, id)).tipo, 'apunte');
+  assert.match(leer('src/features/notas/hooks/useEditorNota.ts'), /crearNota\(usuarioId, borrador, Date\.now\(\), tipoDeNota\(inicial\.origen\)\)/);
+});
+
 await prueba('editar cambia la fecha y nada más; fijar la sube sin cambiar la fecha', async () => {
   await nueva();
   const a = await R.crearNota(YO, { ...EN_BLANCO, texto: 'a' }, 1000);
@@ -207,7 +214,12 @@ await prueba('el ícono de nota está en frase, estudio, clip, tema, error, Repi
 
 await prueba('salir con cambios pregunta antes de perderlos, y atrás en Estudiar no cierra la sesión con una nota encima', () => {
   const editor = leer('src/features/notas/hooks/useEditorNota.ts');
-  assert.match(editor, /usePreventRemove\(conCambios && estado !== 'guardada',[\s\S]*?Alert\.alert\([\s\S]*?nav\.dispatch\(data\.action\)/);
+  assert.match(editor, /usePreventRemove\(conCambios && estado !== 'guardada', \(\{ data \}\) => setSalida\(data\.action\)\)/);
+  assert.match(editor, /if \(salida\) nav\.dispatch\(salida\)/);
+  assert.match(editor, /visible: salida !== null/);
+  for (const f of ['components/EditorNota.tsx', 'screens/NotaRapidaScreen.tsx']) {
+    assert.match(leer(`src/features/notas/${f}`), /<AvisoSinGuardar \{\.\.\.aviso\} \/>/, f);
+  }
   assert.match(leer('src/features/estudio/hooks/useSesionEstudio.ts'), /hardwareBackPress', \(\) => \{[^}]*if \(!nav\.isFocused\(\)\) return false;/);
 });
 

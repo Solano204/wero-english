@@ -57,7 +57,7 @@ export function PhrasalScreen() {
   );
 
   return (
-    <Screen>
+    <Screen style={styles.pantalla}>
       <Header onBack={() => nav.goBack()} title="Phrasal verbs" subtitle={`${conteo(content.phrasal.total, 'frase')} en ${conteo(grupos.length, 'verbo')}`} />
       <Buscador valor={consulta} onCambio={setConsulta} pista="Busca un verbo o una partícula" />
       <FlatList
@@ -80,6 +80,7 @@ export function PhrasalScreen() {
 }
 
 const styles = StyleSheet.create({
+  pantalla: { paddingBottom: 0 },
   // La lista llega hasta el borde de abajo: su propio relleno reserva el hueco.
   lista: { flex: 1 },
   contenido: { paddingTop: space.sm, paddingBottom: space.xxxl },

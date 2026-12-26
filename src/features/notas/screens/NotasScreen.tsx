@@ -15,7 +15,7 @@ export function NotasScreen() {
 
   const encabezado = (
     <View style={styles.encabezado}>
-      <TituloGrande titulo="Mis notas" subtitulo="Frases, reglas, ideas: lo que quieras recordar" derecha={<Button label="Nueva" accessibilityLabel="Nueva nota" size="sm" onPress={nueva} />} />
+      <TituloGrande titulo="Mis notas" subtitulo="Frases, reglas, ideas: lo que quieras recordar" derecha={<Button label="Nueva" icon="add" accessibilityLabel="Nueva nota" size="sm" onPress={nueva} />} />
       {total > 0 ? (
         <>
           <Buscador valor={consulta} onCambio={setConsulta} pista="Busca en tus notas" />

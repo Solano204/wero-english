@@ -104,7 +104,7 @@ export function LogrosScreen() {
   );
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.cabecera}>
         <Header onBack={() => nav.goBack()} title="Mis logros" />
       </View>
@@ -147,6 +147,8 @@ export function LogrosScreen() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   flex: { flex: 1 },
   cabecera: { paddingTop: layout.screenPad, paddingHorizontal: layout.screenPad },
   esqueleto: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingHorizontal: layout.screenPad },

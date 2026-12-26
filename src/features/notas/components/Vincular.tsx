@@ -29,7 +29,7 @@ export function Vincular({ onElegir, onCerrar }: Props) {
   }, [onCerrar]);
 
   return (
-    <Screen>
+    <Screen style={styles.pantalla}>
       <CabezaNota titulo="Vincular con" onCancelar={onCerrar} />
       <Buscador valor={consulta} onCambio={setConsulta} pista="Busca una frase, un tema, un error o un clip" />
       <FlatList
@@ -61,6 +61,7 @@ export function Vincular({ onElegir, onCerrar }: Props) {
 }
 
 const styles = StyleSheet.create({
+  pantalla: { paddingBottom: 0 },
   lista: { flex: 1 },
   contenido: { paddingVertical: space.md },
   separador: { height: space.sm },

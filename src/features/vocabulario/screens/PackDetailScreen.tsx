@@ -33,7 +33,7 @@ export function PackDetailScreen() {
 
       <Carga
         carga={carga}
-        style={styles.scroll}
+        style={styles.cuerpo}
         esqueleto={
           <ProveedorEsqueleto etiqueta="Cargando las frases" style={styles.lista}>
             {Array.from({ length: 6 }, (_, i) => (
@@ -95,10 +95,11 @@ function Separador() {
 
 const styles = StyleSheet.create({
   cabeza: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingHorizontal: layout.screenPad, paddingBottom: space.md },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingBottom: space.md },
+  // El margen va por fuera de la lista y no en su contenido: arrastrar desde esa orilla dejaba los renglones sin responder.
+  cuerpo: { flex: 1, marginHorizontal: layout.screenPad },
   scroll: { flex: 1 },
   lista: {
-    marginHorizontal: layout.screenPad,
     marginBottom: space.lg,
     paddingVertical: space.xs,
     borderRadius: radius.lg,

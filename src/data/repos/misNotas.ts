@@ -83,14 +83,14 @@ const valores = (b: BorradorNota): (string | number | null)[] => [
   b.origen?.es ?? '',
 ];
 
-/** Guarda una nota nueva y devuelve su id. Una vacía no se guarda: null. */
-export async function crearNota(usuarioId: number, borrador: BorradorNota, ahora = Date.now()): Promise<number | null> {
+/** Guarda una nota nueva y devuelve su id. Una vacía no se guarda: null. `tipo`: con el que nació, si se vinculó después. */
+export async function crearNota(usuarioId: number, borrador: BorradorNota, ahora = Date.now(), tipo = tipoDeNota(borrador.origen)): Promise<number | null> {
   if (!tieneContenido(borrador)) return null;
   const db = await getDb();
   const r = await db.runAsync(
     `INSERT INTO nota (titulo, texto, etiquetas, origen, origen_id, origen_linea, origen_en, origen_es, usuario_id, tipo, creada_en, editada_en)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-    [...valores(borrador), usuarioId, tipoDeNota(borrador.origen), ahora, ahora]
+    [...valores(borrador), usuarioId, tipo, ahora, ahora]
   );
   return r.lastInsertRowId;
 }

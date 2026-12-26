@@ -57,7 +57,7 @@ export function NivelesScreen() {
   const modo = juego in MODOS ? MODOS[juego as ModoId] : null;
 
   const contenido = (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <EncabezadoNiveles
         titulo={def.nombre}
         descripcion={modo?.corta}
@@ -174,6 +174,8 @@ export function NivelesScreen() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   lista: { flex: 1 },
   esqueletoEncima: { backgroundColor: color.bg },
   // Pegado abajo, sobre la lista.

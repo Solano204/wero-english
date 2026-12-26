@@ -50,7 +50,7 @@ export function ErrorsScreen() {
   }
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.tope}>
         <Header
           onBack={() => nav.goBack()}
@@ -101,6 +101,8 @@ function Separador() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   flex: { flex: 1 },
   tope: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
   ordenar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },

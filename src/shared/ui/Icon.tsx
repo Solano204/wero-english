@@ -48,6 +48,7 @@ import { FlameIcon } from 'phosphor-react-native/src/icons/Flame';
 import { HeadphonesIcon } from 'phosphor-react-native/src/icons/Headphones';
 import { HexagonIcon } from 'phosphor-react-native/src/icons/Hexagon';
 import { MicrophoneIcon } from 'phosphor-react-native/src/icons/Microphone';
+import { PlusIcon } from 'phosphor-react-native/src/icons/Plus';
 import { PuzzlePieceIcon } from 'phosphor-react-native/src/icons/PuzzlePiece';
 import { ShareNetworkIcon } from 'phosphor-react-native/src/icons/ShareNetwork';
 import { ShuffleIcon } from 'phosphor-react-native/src/icons/Shuffle';
@@ -102,6 +103,7 @@ const ICONOS = {
   'star-filled': { Componente: StarIcon, relleno: true },
   check: { Componente: CheckIcon },
   close: { Componente: XIcon },
+  add: { Componente: PlusIcon },
   trash: { Componente: TrashIcon },
   'sign-out': { Componente: SignOutIcon },
   'chevron-right': { Componente: CaretRightIcon },

@@ -96,7 +96,7 @@ export function PronunciationScreen() {
   const actual = fonemas[vista];
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.flex}>
         <Animated.View
           style={[StyleSheet.absoluteFill, estiloIndice]}
@@ -154,6 +154,8 @@ export function PronunciationScreen() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   flex: { flex: 1 },
   barra: {
     flexDirection: 'row',

@@ -144,8 +144,8 @@ export function Screen({
       ? altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.xl
       : space.xxxl;
   // Dentro de las pestañas el hueco va al final y ninguna pantalla lo puede pisar con su `style` (Phrasal lo ponía en 0
-  // y su lista acababa debajo de la barra). Fuera de las pestañas, un juego sí puede quitarlo (`paddingBottom: 0`).
-  const reservaPestanas = altoPestanas > 0 && !footer ? { paddingBottom: huecoAbajo } : null;
+  // y su lista acababa debajo de la barra). Sin scroll propio, la lista de adentro ya trae su respiro y se corta justo en la barra. Fuera de las pestañas, un juego sí puede quitarlo (`paddingBottom: 0`).
+  const reservaPestanas = altoPestanas > 0 && !footer ? { paddingBottom: scroll ? huecoAbajo : huecoAbajo - space.xl } : null;
 
   return (
     <SafeAreaView

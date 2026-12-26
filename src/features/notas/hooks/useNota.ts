@@ -1,4 +1,4 @@
-import { Alert } from 'react-native';
+import { useCallback, useState } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { todosLosClips } from '@/data/clips';
@@ -77,12 +77,15 @@ export function useNota() {
     esVacio: (d) => d === null,
   });
   const datos = carga.datos;
+  const [aviso, setAviso] = useState<'borrar' | 'fallo' | null>(null);
+  const cerrarAviso = useCallback(() => setAviso(null), []);
+  const preguntarBorrar = () => setAviso('borrar');
 
   const hacer = (accion: (usuario: number) => Promise<unknown>, despues: () => unknown) => {
     if (usuarioId === null) return;
     accion(usuarioId).then(despues, (e: unknown) => {
       void registrarFalla(e, 'notas:detalle');
-      Alert.alert('No se pudo guardar el cambio', 'Intenta otra vez.');
+      setAviso('fallo');
     });
   };
 
@@ -93,11 +96,10 @@ export function useNota() {
     const entry = datos?.entry;
     if (entry) hacer((u) => toggleFavorite(u, entry.id), carga.refrescar);
   };
-  const borrar = () =>
-    Alert.alert('¿Borrar esta nota?', 'No se puede recuperar después.', [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: 'Borrar', style: 'destructive', onPress: () => hacer((u) => borrarNota(u, id), () => nav.goBack()) },
-    ]);
+  const borrar = () => {
+    setAviso(null);
+    hacer((u) => borrarNota(u, id), () => nav.goBack());
+  };
 
   const abrirOrigen = () => {
     const origen = datos?.nota.origen;
@@ -112,5 +114,5 @@ export function useNota() {
     else nav.navigate('GramaticaTema', { temaId: origen.id });
   };
 
-  return { nav, id, carga, datos, alternarFijada, alternarMazo, borrar, abrirOrigen };
+  return { nav, id, carga, datos, alternarFijada, alternarMazo, borrar, abrirOrigen, aviso, cerrarAviso, preguntarBorrar };
 }

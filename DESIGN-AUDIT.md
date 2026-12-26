@@ -1,7 +1,7 @@
 # Auditoría de diseño
 
 Qué reglas de `DESIGN.md` incumple hoy el código y cómo se comporta en pantallas, texto, rendimiento y audio. **No se corrigió nada.**
-Se regenera con `npm run audit:diseno` (análisis estático de 587 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
+Se regenera con `npm run audit:diseno` (análisis estático de 589 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
 
 <!-- PLAN:start -->
 ## Top 10
@@ -142,7 +142,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/cuenta/screens/OnboardingScreen.tsx:181` — metaPasoTexto: fontSize xs = 12
 - `src/features/detalle/components/EscalaRegistro.tsx:58` — texto: fontSize sm = 13
 - `src/features/detalle/screens/DetailScreen.tsx:208` — pildoraTexto: fontSize sm = 13
-- `src/features/errores/screens/ErrorsScreen.tsx:109` — cambiarTexto: fontSize sm = 13
+- `src/features/errores/screens/ErrorsScreen.tsx:111` — cambiarTexto: fontSize sm = 13
 - `src/features/gramatica/components/AvanceTemas.tsx:41` — leyendaTexto: fontSize xs = 12
 - `src/features/gramatica/components/EjercicioHueco.tsx:115` — resumen: fontSize sm = 13
 - `src/features/hablar/components/ResultadoHablar.tsx:38` — oidoTexto: fontSize sm = 13
@@ -158,7 +158,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/practicar/components/TarjetaJuego.tsx:64` — datoTexto: fontSize xs = 12
 - `src/features/progreso/components/FichaJuego.tsx:55` — texto: fontSize xs = 12
 - `src/features/progreso/components/GraficaEspectrograma.tsx:244` — leyendaTexto: fontSize xs = 12
-- `src/features/progreso/screens/LogrosScreen.tsx:161` — metaTexto: fontSize xs = 12
+- `src/features/progreso/screens/LogrosScreen.tsx:163` — metaTexto: fontSize xs = 12
 - `src/features/sonidos/components/IndiceFonemas.tsx:117` — pestanaTexto: fontSize sm = 13
 - `src/features/sonidos/components/IndiceFonemas.tsx:120` — leyendaTexto: fontSize sm = 13
 - `src/features/sonidos/components/TarjetaReduccion.tsx:100` — pildoraTexto: fontSize sm = 13
@@ -194,14 +194,14 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 - `src/features/juegos/niveles/components/TarjetaSiguiente.tsx:52` — apoyo: 13 px con lineHeight x1.30
 - `src/features/juegos/niveles/components/TarjetaSiguiente.tsx:53` — titulo: 18 px con lineHeight x1.25
 - `src/features/notas/components/VieneDe.tsx:49` — frase: 16 px con lineHeight x1.30
-- `src/features/notas/screens/NotaRapidaScreen.tsx:104` — frase: 18 px con lineHeight x1.30
+- `src/features/notas/screens/NotaRapidaScreen.tsx:107` — frase: 18 px con lineHeight x1.30
 - `src/features/oido/screens/EarModeScreen.tsx:207` — spanish: 18 px con lineHeight x1.35
 
 **TIPO-4 · Títulos ≥ 28 px con letterSpacing de −1% a −2%:**
 - `src/features/conversacion/components/InicioVoz.tsx:61` — wGrande: 34 px, letterSpacing sin definir (debe estar entre -0.68 y -0.34)
 - `src/features/cuenta/components/PasoMeta.tsx:76` — numero: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/hablar/screens/HablarScreen.tsx:286` — frase: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
-- `src/features/notas/components/EditorNota.tsx:81` — titulo: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
+- `src/features/notas/components/EditorNota.tsx:83` — titulo: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/shadowing/screens/ShadowingScreen.tsx:93` — en: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/vocabulario/components/ResumenDominadas.tsx:40` — numero: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 
@@ -295,7 +295,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `juegos/pares/screens/ParesScreen.tsx` | ✓ `:30` | ✓ `:68` | ✓ `:33` |
 | `mazo/screens/DeckScreen.tsx` | ✓ `:64` | ✓ `:51` | ✓ `:64` |
 | `notas/screens/NotaEditarScreen.tsx` | ✓ `:21` | ✓ `:21` | ✓ `:21` |
-| `notas/screens/NotaScreen.tsx` | ✓ `:26` | ✓ `:26` | ✓ `:26` |
+| `notas/screens/NotaScreen.tsx` | ✓ `:27` | ✓ `:27` | ✓ `:27` |
 | `oido/screens/EarModeScreen.tsx` | ✓ `:59` | ✓ `:90` | ✓ `:62` |
 | `practicar/screens/PracticeScreen.tsx` | ✓ `:41` | ✗ | ✓ `:32` |
 | `progreso/screens/LogrosScreen.tsx` | ✓ `:92` | ✓ `:122` | ✓ `:112` |

@@ -516,8 +516,8 @@ no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos
 | 1 | Tokens, fuentes y componentes (`check:componentes`) | hecho, con commit |
 | 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | hecho, con commit |
 | 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; verificado (78 de 78) y con capturas |
-| 4 | Mis notas (tabla v19, entra al respaldo de Google) | hecho, un commit por paso (`check:mis-notas`, `check:notas`); falta verlo en el teléfono, en la Fase 5 |
-| 5 | Verificación, build y capturas contra el diseño | sin empezar |
+| 4 | Mis notas (tabla v19, entra al respaldo de Google) | hecho, un commit por paso (`check:mis-notas`, `check:notas`); visto en el teléfono en la Fase 5 |
+| 5 | Verificación, build y capturas contra el diseño | 79 de 79, APK instalado sin borrar datos, 80 capturas en `capturas-fase5-25dic.zip`; falta el visto bueno a las diferencias |
 | 6, 7 y 8 | Modo principiante, planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
 
 Navegación: cada pestaña es una sola pantalla. Todo lo demás vive en la pila de `RootNavigator`. Para volver a las

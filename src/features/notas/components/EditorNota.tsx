@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native';
 import { NOMBRE_TIPO, fechaDeNota, nombreDeOrigen } from '@/domain/notas';
+import { AvisoSinGuardar } from '@/features/notas/components/AvisoSinGuardar';
 import { CabezaNota } from '@/features/notas/components/CabezaNota';
 import { CampoTexto } from '@/features/notas/components/CampoTexto';
 import { Etiquetas } from '@/features/notas/components/Etiquetas';
@@ -14,7 +15,7 @@ import type { Nota } from '@/types/notas';
 
 /** Título, texto, vínculo y etiquetas: de una nota en blanco o de una de antes. */
 export function EditorNota({ nota }: { nota?: Nota }) {
-  const { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar } = useEditorNota({ nota });
+  const { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar, aviso } = useEditorNota({ nota });
   const [vinculando, setVinculando] = useState(false);
   const cerrarVincular = useCallback(() => setVinculando(false), []);
 
@@ -70,6 +71,7 @@ export function EditorNota({ nota }: { nota?: Nota }) {
         </View>
         <PieGuardado fallo={estado === 'error'} />
       </Screen>
+      <AvisoSinGuardar {...aviso} />
     </KeyboardAvoidingView>
   );
 }

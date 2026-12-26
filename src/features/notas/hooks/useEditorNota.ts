@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
-import { useNavigation, usePreventRemove } from '@react-navigation/native';
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigation, usePreventRemove, type NavigationAction } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { crearNota, editarNota } from '@/data/repos/misNotas';
-import { borradorVacio, mismoBorrador, tieneContenido } from '@/domain/notas';
+import { borradorVacio, mismoBorrador, tieneContenido, tipoDeNota } from '@/domain/notas';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { registrarFalla } from '@/services/fallas';
 import type { BorradorNota, Nota, OrigenNota } from '@/types/notas';
@@ -32,12 +31,13 @@ export function useEditorNota({ nota, origen, esperaMs = 0 }: Opciones) {
   const conCambios = !mismoBorrador(inicial, borrador);
   const puedeGuardar = tieneContenido(borrador) && estado !== 'guardando' && estado !== 'guardada';
 
-  usePreventRemove(conCambios && estado !== 'guardada', ({ data }) => {
-    Alert.alert('¿Salir sin guardar?', 'Se pierde lo que escribiste en esta nota.', [
-      { text: 'Seguir escribiendo', style: 'cancel' },
-      { text: 'Salir sin guardar', style: 'destructive', onPress: () => nav.dispatch(data.action) },
-    ]);
-  });
+  // Lo que se iba a hacer al salir, mientras se pregunta.
+  const [salida, setSalida] = useState<NavigationAction | null>(null);
+  usePreventRemove(conCambios && estado !== 'guardada', ({ data }) => setSalida(data.action));
+  const seguir = useCallback(() => setSalida(null), []);
+  const salir = () => {
+    if (salida) nav.dispatch(salida);
+  };
 
   useEffect(() => {
     if (estado !== 'guardada') return;
@@ -62,7 +62,7 @@ export function useEditorNota({ nota, origen, esperaMs = 0 }: Opciones) {
     }
     setEstado('guardando');
     try {
-      const quedo = nota === undefined ? (await crearNota(usuarioId, borrador)) !== null : await editarNota(usuarioId, nota.id, borrador);
+      const quedo = nota === undefined ? (await crearNota(usuarioId, borrador, Date.now(), tipoDeNota(inicial.origen))) !== null : await editarNota(usuarioId, nota.id, borrador);
       setEstado(quedo ? 'guardada' : 'error');
     } catch (e) {
       void registrarFalla(e, 'notas:guardar');
@@ -70,5 +70,5 @@ export function useEditorNota({ nota, origen, esperaMs = 0 }: Opciones) {
     }
   };
 
-  return { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar };
+  return { nav, borrador, estado, puedeGuardar, cambiar, alternarEtiqueta, guardar, aviso: { visible: salida !== null, onSeguir: seguir, onSalir: salir } };
 }

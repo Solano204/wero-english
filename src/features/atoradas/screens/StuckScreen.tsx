@@ -68,7 +68,7 @@ export function StuckScreen() {
   }
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} style={styles.pantalla}>
       <View style={styles.head}>
         <Header
           onBack={() => nav.goBack()}
@@ -107,6 +107,8 @@ function Separador() {
 }
 
 const styles = StyleSheet.create({
+  // La lista llega hasta abajo: el respiro va en su contenido.
+  pantalla: { paddingBottom: 0 },
   head: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
   list: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl },
   sep: { height: space.md },
