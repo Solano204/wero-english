@@ -12,12 +12,13 @@ import { Directory, File, Paths } from 'expo-file-system';
 const carpeta = (): Directory => new Directory(Paths.document, 'voz');
 const archivo = (nombre: string): File => new File(carpeta(), `${nombre}.json`);
 
-export function guardarVoz(nombre: string, valor: unknown): void {
+/** `texto`: the value already as JSON, when whoever saves has a cheaper way to write it. */
+export function guardarVoz(nombre: string, valor: unknown, texto: string = JSON.stringify(valor)): void {
   const c = carpeta();
   if (!c.exists) c.create({ intermediates: true });
   const f = archivo(nombre);
   if (!f.exists) f.create();
-  f.write(JSON.stringify(valor));
+  f.write(texto);
 }
 
 /** What was kept under this name, or null. `llaveVieja`: where it used to live in AsyncStorage. */

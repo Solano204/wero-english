@@ -12,6 +12,9 @@ import { sinEsperar } from '@/services/fallas';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 
+/** Out of minutes by the phone's count: how long the Worker gets to send its last translation and say goodbye. */
+const ESPERA_DESPEDIDA_MS = 5000;
+
 export function useConversacionVoz() {
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
   const subDeLaCuenta = useAuthStore((s) => s.user?.google_sub ?? null);
@@ -45,30 +48,34 @@ export function useConversacionVoz() {
     };
   }, [usuarioId]);
 
-  /** Keeps the conversation going on now: at the end of each turn and when it ends, so nothing said is lost. */
-  const guardarConversacion = useCallback(() => {
+  /** Keeps the conversation going on now, at the end of each turn, so nothing said is lost. The screen lists it once it ends. */
+  const escribirConversacion = useCallback(() => {
     if (usuarioId === null || inicioAhora.current === null) return;
     const segundos = conectadoEn.current === null ? 0 : Math.round((Date.now() - conectadoEn.current) / 1000);
     const h = conConversacion(historialAhora.current, { inicio: inicioAhora.current, lineas: lineasAhora.current, segundos });
     historialAhora.current = h;
-    setHistorial(h);
     sinEsperar(guardarHistorialVoz(usuarioId, h), 'voz:historial');
   }, [usuarioId]);
+
+  /** It ended: it is kept and joins the list of conversations. */
+  const guardarConversacion = useCallback(() => {
+    escribirConversacion();
+    setHistorial(historialAhora.current);
+  }, [escribirConversacion]);
 
   const alSuceso = useCallback(
     (s: SucesoVoz) => {
       const l = lineasAhora.current;
-      const nuevas =
+      lineasAhora.current =
         s.tipo === 'texto' ? agregarTexto(l, s.quien, s.texto)
         : s.tipo === 'turno' ? cerrarTurno(l)
         : s.tipo === 'interrumpido' ? marcarInterrumpida(l)
         : s.tipo === 'traduccion' ? anotarTraduccion(l, s.dijo, s.es)
         : anotarRevision(l, s.turno, s.dijo, s.errores);
-      lineasAhora.current = nuevas;
-      setLineas(nuevas);
-      if (s.tipo === 'turno' || s.tipo === 'revision' || s.tipo === 'traduccion') guardarConversacion();
+      setLineas(lineasAhora.current);
+      if (s.tipo === 'turno' || s.tipo === 'revision' || s.tipo === 'traduccion') escribirConversacion();
     },
-    [guardarConversacion]
+    [escribirConversacion]
   );
   const cerrarConexion = useRef<(() => void) | null>(null);
   const ultimoCobro = useRef(0);
@@ -121,20 +128,31 @@ export function useConversacionVoz() {
     return s;
   }, [usuarioId, ponerSaldo]);
 
+  const despedida = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** Hangs up and keeps what was said. Without a call open there is nothing to do. */
+  const colgar = useCallback(() => {
+    clearTimeout(despedida.current);
+    if (!cerrarConexion.current) return;
+    cerrarConexion.current();
+    cerrarConexion.current = null;
+    guardarConversacion();
+  }, [guardarConversacion]);
+
   useEffect(() => {
     if (estado?.tipo !== 'hablando') return;
     const reloj = setInterval(() => {
       void cobrar().then((s) => {
         if (!s) return;
-        setEstado((e) => {
-          const sig = e ? trasDescontar(e, s) : e;
-          if (sig?.tipo === 'cerrada') cerrarConexion.current?.();
-          return sig;
-        });
+        setEstado((e) => (e ? trasDescontar(e, s) : e));
+        if (trasDescontar({ tipo: 'hablando' }, s).tipo !== 'cerrada' || !cerrarConexion.current) return;
+        // The Worker is the one that hangs up, after its last translation; the phone only if it never does.
+        guardarConversacion();
+        clearTimeout(despedida.current);
+        despedida.current = setTimeout(colgar, ESPERA_DESPEDIDA_MS);
       });
     }, VOZ.descuentoCadaSegundos * 1000);
     return () => clearInterval(reloj);
-  }, [estado?.tipo, cobrar]);
+  }, [estado?.tipo, cobrar, guardarConversacion, colgar]);
 
   /** After a conversation ends, by either side: charge what was spoken and ask the Worker what is really left. */
   const cuadrar = useCallback(async (): Promise<SaldoVoz | null> => {
@@ -146,6 +164,7 @@ export function useConversacionVoz() {
   const alTerminar = useCallback(
     (motivo: MotivoFin, detalleCierre: string) => {
       cerrarConexion.current = null;
+      clearTimeout(despedida.current);
       guardarConversacion();
       setAviso(avisoDeFin(motivo));
       setDetalle(detalleCierre);
@@ -183,19 +202,12 @@ export function useConversacionVoz() {
 
   const terminar = useCallback(async () => {
     if (estado?.tipo !== 'hablando') return;
-    cerrarConexion.current?.();
-    cerrarConexion.current = null;
-    guardarConversacion();
+    colgar();
     const s = await cuadrar();
     if (s) setEstado(estadoInicial(s, servicioConfigurado()));
-  }, [estado?.tipo, cuadrar, guardarConversacion]);
+  }, [estado?.tipo, cuadrar, colgar]);
 
-  useCortarAudioAlSalir(
-    useCallback(() => {
-      cerrarConexion.current?.();
-      cerrarConexion.current = null;
-    }, [])
-  );
+  useCortarAudioAlSalir(colgar);
 
   return { carga, saldo, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar };
 }

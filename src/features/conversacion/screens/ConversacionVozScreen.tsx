@@ -97,9 +97,10 @@ function BotonHablar({ hablando, disponible, enPanel, onPress }: { hablando: boo
 
 function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, terminar, nav }: ContenidoProps) {
   const hablando = estado.tipo === 'hablando';
-  const items = itemsDeVoz(historial, actual);
   const hayActual = (actual?.lineas.length ?? 0) > 0;
   const enCurso = hablando || estado.tipo === 'conectando';
+  // While talking only this conversation is drawn: the kept ones made each new piece of text slower to show.
+  const items = itemsDeVoz(enCurso ? [] : historial, actual);
   const ultima = historial[historial.length - 1];
   const verResumen = (inicio: number | undefined) => {
     if (inicio !== undefined) nav.navigate('ResumenVoz', { inicio });
@@ -140,7 +141,7 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
         <PanelVoz
           tipo={estado.tipo === 'hablando' ? 'hablando' : estado.tipo === 'conectando' ? 'conectando' : 'terminada'}
           ultima={actual?.lineas[actual.lineas.length - 1]}
-          frases={resumenDe(actual?.lineas ?? []).frases}
+          frases={enCurso ? 0 : resumenDe(actual?.lineas ?? []).frases}
           onResumen={() => verResumen(actual?.inicio)}
         >
           {boton(true)}

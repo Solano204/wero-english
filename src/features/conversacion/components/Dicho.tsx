@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import { etiquetaDia } from '@/domain/hablar';
 import type { ItemVoz } from '@/domain/historialVoz';
@@ -68,8 +68,8 @@ function NotaBien() {
   );
 }
 
-/** One line of the conversation: the person on the right, Wero on the left. */
-function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[] }) {
+/** One line of the conversation: the person on the right, Wero on the left. Only the lines that change are drawn again. */
+const Renglon = memo(function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[] }) {
   const mia = linea.quien === 'tu';
   const texto = textoVisible(linea);
   const errores = mia ? linea.errores : undefined;
@@ -94,7 +94,7 @@ function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[]
       {linea.interrumpida ? <Text style={styles.interrumpida}>Se interrumpió</Text> : null}
     </View>
   );
-}
+});
 
 const pintarItem = ({ item }: ListRenderItemInfo<ItemVoz>) =>
   item.tipo === 'fecha' ? (

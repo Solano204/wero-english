@@ -76,6 +76,24 @@ await prueba('la racha: abrir Estudiar y salir no la toca; contestar una sí la 
   await s().finish(1);
   assert.equal(racha().racha, 3, 'contestar, aunque sea mal, sí cuenta el día');
   s().reset();
+
+  // The app is closed in the middle of a session (26 dec 2026): what was answered had been saved already.
+  db.run('UPDATE sesion SET respuestas = 0, aciertos = 0, nuevas = 0;');
+  db.run('UPDATE progreso SET racha = 2, ultimo_dia = ? WHERE usuario_id = 1;', [dayKey(AYER)]);
+  const guardado = () => ({
+    ...consulta(db, 'SELECT SUM(respuestas) AS hoy, SUM(aciertos) AS bien, SUM(nuevas) AS nuevas FROM sesion;')[0],
+    ...consulta(db, 'SELECT total_sesiones, total_respuestas, total_aciertos FROM progreso WHERE usuario_id = 1;')[0],
+  });
+  const inicio = guardado();
+  await abrir();
+  await s().answer(1, true, 1000, false);
+  for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+  const contestada = { hoy: 1, bien: 1, nuevas: 1, total_sesiones: inicio.total_sesiones, total_respuestas: inicio.total_respuestas + 1, total_aciertos: inicio.total_aciertos + 1 };
+  assert.deepEqual(guardado(), contestada, 'la tarjeta contestada no cuenta para la meta hasta terminar la sesión');
+  assert.equal(racha().racha, 3, 'la racha tampoco');
+  await s().finish(1);
+  assert.deepEqual(guardado(), { ...contestada, total_sesiones: inicio.total_sesiones + 1 }, 'al terminar se contó dos veces la misma respuesta');
+  s().reset();
 });
 
 await prueba('una pantalla vacía tiene alto para su texto; Mi mazo y Se me atoran dicen qué son y cómo se llenan', () => {

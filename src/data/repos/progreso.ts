@@ -2,6 +2,7 @@ import { getDb } from '@/data/cliente';
 import { correr, type Parte } from './lote';
 import { consultaNuevasHoy } from './cola';
 import { dayKey, daysBetween } from '@/domain/fechas';
+import type { SessionSummary } from '@/types';
 
 export interface DayRecord {
   dia: string;
@@ -83,27 +84,41 @@ export async function startSession(
   return res.lastInsertRowId;
 }
 
+/** What a session has so far: answers, right ones and new phrases. */
+type AvanceSesion = Pick<SessionSummary, 'total' | 'correct' | 'newCards'>;
+
+type Db = Awaited<ReturnType<typeof getDb>>;
+
+/** Leaves the session with these totals and adds to the account only what was missing: saving twice adds nothing. */
+async function ponerAvance(db: Db, sesionId: number, usuarioId: number, data: AvanceSesion): Promise<void> {
+  await db.runAsync(
+    `UPDATE progreso SET
+       total_respuestas = total_respuestas + ? - COALESCE((SELECT respuestas FROM sesion WHERE id = ?), 0),
+       total_aciertos   = total_aciertos   + ? - COALESCE((SELECT aciertos FROM sesion WHERE id = ?), 0)
+     WHERE usuario_id = ?;`,
+    [data.total, sesionId, data.correct, sesionId, usuarioId]
+  );
+  await db.runAsync('UPDATE sesion SET respuestas = ?, aciertos = ?, nuevas = ? WHERE id = ?;', [data.total, data.correct, data.newCards, sesionId]);
+}
+
+/** After each answer: the day's goal and the streak count it even if the app is closed before the session ends. */
+export async function guardarAvance(sesionId: number, usuarioId: number, data: AvanceSesion): Promise<void> {
+  const db = await getDb();
+  await db.withTransactionAsync(() => ponerAvance(db, sesionId, usuarioId, data));
+  await touchStreak(usuarioId);
+}
+
 export async function endSession(
   sesionId: number,
   usuarioId: number,
-  data: { respuestas: number; aciertos: number; nuevas: number },
+  data: AvanceSesion,
   now = Date.now()
 ): Promise<void> {
   const db = await getDb();
   await db.withTransactionAsync(async () => {
-    await db.runAsync(
-      `UPDATE sesion SET fin = ?, respuestas = ?, aciertos = ?, nuevas = ?
-         WHERE id = ?;`,
-      [now, data.respuestas, data.aciertos, data.nuevas, sesionId]
-    );
-    await db.runAsync(
-      `UPDATE progreso SET
-         total_sesiones   = total_sesiones + 1,
-         total_respuestas = total_respuestas + ?,
-         total_aciertos   = total_aciertos + ?
-       WHERE usuario_id = ?;`,
-      [data.respuestas, data.aciertos, usuarioId]
-    );
+    await ponerAvance(db, sesionId, usuarioId, data);
+    await db.runAsync('UPDATE sesion SET fin = ? WHERE id = ?;', [now, sesionId]);
+    await db.runAsync('UPDATE progreso SET total_sesiones = total_sesiones + 1 WHERE usuario_id = ?;', [usuarioId]);
   });
 }
 

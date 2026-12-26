@@ -132,7 +132,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/conversacion/components/Dicho.tsx:168` — notaTexto: fontSize sm = 13
 - `src/features/conversacion/components/Dicho.tsx:170` — traduccion: fontSize sm = 13
 - `src/features/conversacion/components/RelojVoz.tsx:32` — texto: fontSize sm = 13
-- `src/features/conversacion/screens/ConversacionVozScreen.tsx:202` — cierreCuerpo: fontSize sm = 13
+- `src/features/conversacion/screens/ConversacionVozScreen.tsx:203` — cierreCuerpo: fontSize sm = 13
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:115` — numeroTexto: fontSize sm = 13
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:120` — porque: fontSize sm = 13
 - `src/features/cuenta/components/ProgresoPerfil.tsx:55` — texto: fontSize xs = 12
@@ -221,7 +221,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 
 Archivos nuevos con 2 o más `primary` por verificar:
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:161` — :161 {estado === 'estres' ? 'secondary' : 'primary'}; :173 {estado === 'microfono' ? 'secondary' : 'primary'}; :206 "ghost"; :213 "ghost"
-- `src/features/conversacion/screens/ConversacionVozScreen.tsx:182` — :182 primary (por defecto); :183 {onResumen ? 'ghost' : 'primary'}
+- `src/features/conversacion/screens/ConversacionVozScreen.tsx:183` — :183 primary (por defecto); :184 {onResumen ? 'ghost' : 'primary'}
 
 Descartados tras leer el render (no son hallazgo):
 - `src/features/juegos/cazala/components/PieCaza.tsx` — `revisada ? Siguiente : Revisar`: el pie muestra uno u otro, nunca los dos
@@ -343,7 +343,7 @@ Otros 6 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 **Estado que se actualiza por intervalo, cuadro o scroll** (`setInterval`, `requestAnimationFrame`, `onScroll` con `setState`; solo el de una pantalla cuenta como hallazgo, el de un componente hoja es informativo):
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:45` — `setInterval` cada 500 ms con `setState`: repinta **toda la pantalla**
 - `src/features/conversacion/components/RelojVoz.tsx:15` — `setInterval` cada 1000 ms con `setState`: repinta un componente hoja
-- `src/features/conversacion/hooks/useConversacionVoz.ts:126` — `setInterval` cada ? ms con `setState`: repinta un componente hoja
+- `src/features/conversacion/hooks/useConversacionVoz.ts:143` — `setInterval` cada ? ms con `setState`: repinta un componente hoja
 
 **Solo informativo (no cuenta):** claves por índice en listas estáticas, que solo importan si la lista se reordena o se filtra:
 - `src/features/atoradas/components/MedidorAtasco.tsx:50` — key por índice

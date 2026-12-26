@@ -16,8 +16,16 @@ export async function leerHistorialVoz(usuarioId: number): Promise<ConversacionV
   }
 }
 
+/** Each conversation as JSON, written once: while talking only the one going on changes, and it is saved at every turn. */
+const escritas = new WeakMap<ConversacionVoz, string>();
+function comoTexto(c: ConversacionVoz): string {
+  const texto = escritas.get(c) ?? JSON.stringify(c);
+  escritas.set(c, texto);
+  return texto;
+}
+
 export async function guardarHistorialVoz(usuarioId: number, historial: readonly ConversacionVoz[]): Promise<void> {
-  guardarVoz(nombre(usuarioId), historial);
+  guardarVoz(nombre(usuarioId), historial, `[${historial.map(comoTexto).join(',')}]`);
 }
 
 export async function borrarHistorialVoz(usuarioId: number): Promise<void> {

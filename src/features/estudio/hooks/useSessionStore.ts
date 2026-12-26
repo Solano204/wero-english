@@ -3,7 +3,7 @@ import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinCon
 import { marcarRutinaHecha, nuevaRutina } from '@/data/repos/rutina';
 import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
-import { endSession, getNuevasHoy, getStreak, startSession, touchStreak } from '@/data/repos/progreso';
+import { endSession, getNuevasHoy, getStreak, guardarAvance, startSession, touchStreak } from '@/data/repos/progreso';
 import { nuevaSemilla } from '@/data/semilla/semillaAleatoria';
 import { MAX_REINSERCIONES, armarSesion, filtroEstudio, type RepasosApagados } from '@/domain/cola';
 import { StudySession, etiquetaRepaso, gradeFrom } from '@/domain/session';
@@ -89,6 +89,8 @@ let sesionId: number | null = null;
 let filtroSesion: ContentFilter | null = null;
 let rutinaDia: string | null = null;
 let terminandoSesion = false;
+/** Lo contestado se guarda aparte y en orden: la tarjeta no lo espera, el cierre sí. */
+let avance: Promise<void> = Promise.resolve();
 
 /**
  * Ventana en la que se ignoran toques repetidos de "Saltar"/"Siguiente".
@@ -294,6 +296,10 @@ export const useSessionStore = create<SessionState>((set, get) => {
 
     await upsertCardState(usuarioId, res.state);
 
+    // La meta del día y la racha cuentan esta respuesta desde ya, aunque la app se cierre a media sesión.
+    const [id, hasta] = [sesionId, engine?.summary(0)];
+    if (id !== null && hasta) avance = avance.then(() => guardarAvance(id, usuarioId, hasta)).catch((e: unknown) => registrarFalla(e, 'estudio:avance'));
+
     const p = engine.progress;
     set({
       feedback: {
@@ -333,19 +339,14 @@ export const useSessionStore = create<SessionState>((set, get) => {
       // aciertos sí vuelve a 1: la siguiente sesión empieza de cero.
       audio.stop();
       audio.reiniciaRacha();
+      await avance;
 
       // Opening a session and leaving is not studying: only an answer counts for the streak.
       if (engine.summary(0).total > 0) await touchStreak(usuarioId);
       const summary = engine.summary(await getStreak(usuarioId));
       const completa = engine.terminada;
 
-      if (sesionId !== null) {
-        await endSession(sesionId, usuarioId, {
-          respuestas: summary.total,
-          aciertos: summary.correct,
-          nuevas: summary.newCards,
-        });
-      }
+      if (sesionId !== null) await endSession(sesionId, usuarioId, summary);
 
       await guardarSinContestar(usuarioId, engine.nuevasSinContestar());
 

@@ -986,5 +986,36 @@ await prueba('traducción: sale en chico y en español debajo de la frase de Wer
   assert.equal(p.g.guardado.historial.at(-1).lineas[0].es, '¡Hola! ¿Cómo va tu día?', 'la traducción se pierde al volver a entrar');
 });
 
+// The screen felt stuck (26 dec 2026): every piece of text prepared again the twenty kept conversations.
+await prueba('durante la llamada solo se dibuja la plática de ahora; al terminar vuelven las guardadas, con la última traducción', async () => {
+  const vieja = { inicio: 5, lineas: [{ id: 1, quien: 'wero', texto: 'An old talk', cerrada: true }] };
+  const p = await pantallaDeVoz({ historial: [vieja] });
+  await hablando(p);
+  p.g.socket.onmessage({ data: binario(dijo('See you ')) });
+  p.g.socket.onmessage({ data: binario(dijo('soon!')) });
+  p.g.socket.onmessage({ data: binario({ wero: 'traduccion', dijo: 'See you soon!', es: '¡Nos vemos pronto!' }) });
+  const durante = p.textos(await p.dibujar());
+  assert.ok(durante.includes('See you soon!') && durante.includes('¡Nos vemos pronto!'), 'no se ve la plática de ahora completa');
+  assert.ok(!durante.includes('An old talk'), 'las pláticas guardadas se dibujan durante la llamada');
+  p.g.socket.onmessage({ data: binario({ wero: 'fin', motivo: 'sin_minutos' }) });
+  const despues = p.textos(await p.dibujar());
+  for (const texto of ['An old talk', 'See you soon!', '¡Nos vemos pronto!']) assert.ok(despues.includes(texto), `al terminar falta «${texto}»`);
+  assert.deepEqual(p.g.guardado.historial.map((c) => c.lineas.at(-1).texto), ['An old talk', 'See you soon!']);
+});
+
+await prueba('historial: se escribe entero y válido aunque solo se convierta a texto la plática que cambió', async () => {
+  let escrito = '';
+  globalThis.__escribir = (texto) => { escrito = texto; };
+  const { guardarHistorialVoz } = await importarTs('src/services/historialVoz.ts', {
+    'src/services/guardadoVoz.ts': 'export const guardarVoz = (_n, _v, texto) => globalThis.__escribir(texto); export const leerVoz = async () => null; export const borrarVoz = async () => {};',
+  });
+  const de = (inicio, texto) => ({ inicio, lineas: [{ id: 1, quien: 'tu', texto, cerrada: true }] });
+  const vieja = de(1, 'Say “hi”, ok?');
+  for (const h of [[], [vieja], [vieja, de(2, 'Hi')], [vieja, de(2, 'Hi there')]]) {
+    await guardarHistorialVoz(1, h);
+    assert.deepEqual(JSON.parse(escrito), h);
+  }
+});
+
 console.log(`\ncheck:voz-en-vivo ${total} pruebas ok`);
 process.exit(0);
