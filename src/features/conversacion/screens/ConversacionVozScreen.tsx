@@ -8,12 +8,13 @@ import { itemsDeVoz, type ConversacionVoz } from '@/domain/historialVoz';
 import type { SaldoVoz } from '@/domain/minutosVoz';
 import { resumenDe } from '@/domain/resumenVoz';
 import type { LineaVoz } from '@/domain/transcripcionVoz';
+import { CierreVoz } from '@/features/conversacion/components/CierreVoz';
 import { LoDicho } from '@/features/conversacion/components/Dicho';
-import { InicioVoz, LetraWero } from '@/features/conversacion/components/InicioVoz';
+import { InicioVoz } from '@/features/conversacion/components/InicioVoz';
 import { PanelVoz } from '@/features/conversacion/components/PanelVoz';
 import { RelojVoz } from '@/features/conversacion/components/RelojVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
-import { Button, Card, Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
+import { Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { color, font, radius, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
@@ -111,16 +112,8 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
 
   return (
     <>
-      {estado.tipo === 'cerrada' ? (
-        <Cierre
-          {...textoCierre(estado.motivo, saldo, VOZ, Date.now())}
-          onResumen={ultima && resumenDe(ultima.lineas).frases > 0 ? () => verResumen(ultima.inicio) : undefined}
-          onVolver={() => nav.goBack()}
-        />
-      ) : null}
-
       {estado.tipo === 'cerrada' || enCurso || hayActual ? (
-        // The conversations stay readable with or without minutes left: the notice goes above, the history below.
+        // The conversations stay readable with or without minutes left: the history goes above, the notice below.
         items.length > 0 ? (
           <LoDicho items={items} />
         ) : (
@@ -136,6 +129,14 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
           {boton(false)}
         </InicioVoz>
       )}
+
+      {estado.tipo === 'cerrada' ? (
+        <CierreVoz
+          texto={textoCierre(estado.motivo, saldo, VOZ, Date.now())}
+          onPlanes={() => nav.navigate('Planes')}
+          onResumen={ultima && resumenDe(ultima.lineas).frases > 0 ? () => verResumen(ultima.inicio) : undefined}
+        />
+      ) : null}
 
       {estado.tipo !== 'cerrada' && (enCurso || hayActual) ? (
         <PanelVoz
@@ -167,25 +168,6 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
   );
 }
 
-/** Se acabaron los minutos (o el servicio descansa): por qué, el resumen de la última conversación y la salida. */
-function Cierre({ titulo, cuerpo, onResumen, onVolver }: { titulo: string; cuerpo: string; onResumen?: () => void; onVolver: () => void }) {
-  return (
-    <Card>
-      <View style={styles.cierreFila}>
-        <LetraWero lado={44} />
-        <View style={styles.cierreTextos}>
-          <Text style={styles.cierreTitulo} accessibilityRole="header">
-            {titulo}
-          </Text>
-          <Text style={styles.cierreCuerpo}>{cuerpo}</Text>
-        </View>
-      </View>
-      {onResumen ? <Button label="Ver mi resumen" onPress={onResumen} full /> : null}
-      <Button label="Volver" variant={onResumen ? 'ghost' : 'primary'} onPress={onVolver} full />
-    </Card>
-  );
-}
-
 const styles = StyleSheet.create({
   relleno: { flex: 1 },
   halo: { borderRadius: radius.pill, backgroundColor: color.accentSoft },
@@ -197,8 +179,4 @@ const styles = StyleSheet.create({
   aviso: { marginTop: space.md },
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, marginTop: space.xs },
-  cierreFila: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
-  cierreTextos: { flex: 1, gap: space.xs },
-  cierreTitulo: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  cierreCuerpo: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
 });

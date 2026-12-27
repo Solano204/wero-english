@@ -543,8 +543,14 @@ Pendientes apuntados por Javier (25 dic 2026), sin empezar:
 - **Las notas en el aviso y en Play:** decir que se guardan en el teléfono y, si está activado, en el respaldo de Google
   del usuario, y que se borran con la cuenta. Lo edita Javier.
 - **Aviso de privacidad y `docs/PLAY_SEGURIDAD_DATOS.md`:** todavía dicen que Wero no tiene servidor. Lo edita Javier.
+- **Worker de voz, precio viejo (Fase 7):** `wero-voz-worker/src/config.ts` todavía tiene `precioMensualMxn: 99`. No se usa;
+  hay que quitarlo en la Fase 7. Los precios de los tres planes están solo en `src/config/voz.ts` de la app (26 dic 2026).
 
 Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
 puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
 `check-shadowing:127` (`<Card elevated`), `check-ruleta:192` (`PhrasalVerbo` en TabNavigator). En la Fase 4, dos de `check-notas`:
 las notas de un tema viven en `nota` y son varias, y se guardan con «Guardar nota» en vez de solas.
+
+Planes (autorizado por Javier el 26 dic 2026; cada regla se rompió a propósito y detecta): `check-conversacion` y `check-minutos`
+piden los tres planes en vez de 99 pesos; `check-voz-en-vivo` pide el aviso «sin minutos» abajo de la conversación, no arriba;
+`check-perf` anota las dos listas de 3 de la pantalla Planes (la regla no cambia).

@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { crearMundo, cualquiera } from './lib/montar.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const require = createRequire(path.join(ROOT, 'package.json'));
@@ -65,9 +66,10 @@ async function prueba(nombre, fn) {
   console.log(`  ok  ${nombre}`);
 }
 
-await prueba('config: gemini-live-1, 99 pesos, 120 min al mes, 5 min de prueba una sola vez, tope de las pruebas gratis 20 USD', () => {
+await prueba('config: gemini-live-1, los tres planes (199, 349 y 499 pesos), 5 min de prueba una sola vez, tope de las pruebas gratis 20 USD', () => {
   assert.equal(VOZ.modelo, 'gemini-live-1');
-  assert.equal(VOZ.precioMensualMxn, 99);
+  assert.deepEqual(VOZ.planes.map((p) => [p.nombre, p.precioMxn, p.minutosMes]), [['Básico', 199, 120], ['Plus', 349, 210], ['Pro', 499, 300]]);
+  assert.equal('precioMensualMxn' in VOZ, false, 'quedó el precio viejo de un solo plan');
   assert.equal(VOZ.minutosIncluidosMes, 120);
   assert.equal(VOZ.minutosPrueba, 5);
   assert.equal(VOZ.topePruebasUsd, 20);
@@ -97,13 +99,16 @@ await prueba('minutos que quedan: minutos, segundos al final y «Sin minutos»',
   assert.equal(conv.textoPlan(saldo('prueba', 300), VOZ), 'Prueba gratis de 5 minutos, una sola vez');
 });
 
-await prueba('el cierre: prueba gastada ofrece 99 pesos y 120 minutos; suscriptor dice cuándo vuelven', () => {
+await prueba('el cierre: prueba gastada ofrece planes desde $199 y 120 minutos; suscriptor dice cuándo vuelven', () => {
   const prueba = conv.textoCierre('sin_minutos', saldo('prueba', 0), VOZ, DIC);
-  assert.match(prueba.cuerpo, /99 pesos al mes/);
-  assert.match(prueba.cuerpo, /120 minutos/);
+  assert.deepEqual(prueba.oferta, { precio: 'Planes desde $199', minutos: '120 minutos al mes' });
+  assert.equal(prueba.linea, 'Sin minutos');
   const sus = conv.textoCierre('sin_minutos', saldo('suscrito', 0, min.proximoReinicio(DIC, VOZ)), VOZ, DIC);
   assert.match(sus.cuerpo, /vuelven el 1 de enero/);
-  assert.match(conv.textoCierre('tope_global', saldo('prueba', 100), VOZ, DIC).cuerpo, /no se gastaron/);
+  const tope = conv.textoCierre('tope_global', saldo('prueba', 100), VOZ, DIC);
+  assert.match(tope.cuerpo, /no se gastaron/);
+  assert.doesNotMatch(tope.linea, /minutos/i, 'le quedan minutos: la línea no puede decir que no');
+  assert.deepEqual([sus.oferta, tope.oferta], [null, null], 'solo se ofrecen planes a quien gastó su prueba');
 });
 
 await prueba('hay Worker de voz, por https; en un teléfono sin el módulo de audio no se abre sesión (no gasta minutos)', async () => {
@@ -118,10 +123,75 @@ await prueba('la pantalla: minutos, botón de hablar con área grande, cierre, y
   assert.match(p, /textoCierre\(/);
   assert.match(p, /accessibilityLabel=\{hablando \? 'Terminar la conversación' : 'Hablar con Wero'\}/);
   assert.ok(Number(p.match(/const BOTON_HABLAR = (\d+)/)?.[1]) >= 44, 'el botón de hablar es tocable');
-  assert.doesNotMatch(p.replace(/BOTON_HABLAR = \d+/, ''), /\b(99|120|20)\b/, 'un número de negocio quedó escrito en la pantalla');
+  assert.doesNotMatch(p.replace(/BOTON_HABLAR = \d+/, ''), /\b(99|120|20|199|349|499|210|300)\b/, 'un número de negocio quedó escrito en la pantalla');
   const h = leer('src/features/conversacion/hooks/useConversacionVoz.ts');
   assert.match(h, /descontarMinutos\(/, 'lo hablado se descuenta de minutos_voz');
   assert.match(h, /VOZ\.descuentoCadaSegundos/);
+});
+
+const fuentes = (dir) => fs.readdirSync(path.join(ROOT, dir), { recursive: true }).filter((f) => /\.tsx?$/.test(f)).map((f) => path.join(dir, f).split(path.sep).join('/'));
+await prueba('los precios viven en un solo lugar: fuera de config/voz.ts ningún archivo de src los tiene escritos', () => {
+  const conPrecio = fuentes('src').filter((f) => f !== 'src/config/voz.ts' && /\$(199|349|499)\b|\b(199|349|499) pesos/.test(leer(f)));
+  assert.deepEqual(conPrecio, []);
+  for (const f of ['src/features/planes/screens/PlanesScreen.tsx', 'src/features/conversacion/components/CierreVoz.tsx']) assert.doesNotMatch(leer(f), /\b(99|199|349|499|120|210|300)\b/, f);
+});
+
+/** Mounts one real component; what is pressed is what a person would press. */
+function monta(archivo, nombre, props) {
+  const idas = [];
+  const mundo = crearMundo({
+    'src/theme/index.ts': new Proxy({}, { get: () => cualquiera() }),
+    '@react-navigation/native': { useNavigation: () => ({ goBack: () => idas.push('atras'), navigate: (a) => idas.push(a) }) },
+    'src/shared/ui/index.ts': {
+      Button: ({ label, onPress, disabled }) => mundo.jsx('Pressable', { accessibilityLabel: label, disabled: disabled === true, onPress, children: mundo.jsx('Text', { children: label }) }),
+      Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }),
+      Icon: (p) => mundo.jsx('Icon', p),
+      Header: ({ title }) => mundo.jsx('Text', { children: title }),
+      Screen: ({ children, footer }) => mundo.jsx('Screen', { children: [children, footer] }),
+    },
+  });
+  const Pieza = mundo.cargar(archivo)[nombre];
+  const arbol = () => mundo.aplanar(mundo.montar(mundo.jsx(Pieza, props)));
+  const boton = (etiqueta) => arbol().find((n) => n.type === 'Pressable' && n.props.accessibilityLabel.startsWith(etiqueta));
+  return { idas, boton, textos: () => arbol().filter((n) => n.texto).map((n) => n.texto), radios: () => arbol().filter((n) => n.props?.accessibilityRole === 'radio') };
+}
+const CIERRE = 'src/features/conversacion/components/CierreVoz.tsx';
+
+await prueba('el aviso sin minutos: precio, «Ver planes» y resumen; con la equis queda la línea «Sin minutos · Ver planes»', () => {
+  const idas = [];
+  const p = monta(CIERRE, 'CierreVoz', { texto: conv.textoCierre('sin_minutos', saldo('prueba', 0), VOZ, DIC), onPlanes: () => idas.push('planes'), onResumen: () => idas.push('resumen') });
+  for (const t of ['Se acabó tu prueba gratis', 'Planes desde $199', '120 minutos al mes']) assert.ok(p.textos().includes(t), `falta «${t}»`);
+  p.boton('Ver planes').props.onPress();
+  p.boton('Ver mi resumen').props.onPress();
+  p.boton('Cerrar el aviso').props.onPress();
+  assert.equal(p.textos().join(''), 'Sin minutos · Ver planes');
+  p.boton('Sin minutos. Ver planes').props.onPress();
+  assert.deepEqual(idas, ['planes', 'resumen', 'planes']);
+  // While the service rests there is nothing to sell, open or shrunk.
+  const tope = monta(CIERRE, 'CierreVoz', { texto: conv.textoCierre('tope_global', saldo('prueba', 100), VOZ, DIC), onPlanes: () => {} });
+  assert.equal(tope.boton('Ver planes'), undefined);
+  tope.boton('Cerrar el aviso').props.onPress();
+  assert.equal(tope.textos().join(''), 'Wero descansa por hoy');
+});
+
+await prueba('la pantalla: el aviso va abajo de la conversación y «Ver planes» abre Planes', () => {
+  const p = leer('src/features/conversacion/screens/ConversacionVozScreen.tsx');
+  assert.ok(p.indexOf('<CierreVoz') > p.indexOf('<LoDicho'), 'el aviso tapa o empuja la conversación desde arriba');
+  assert.match(p, /onPlanes=\{\(\) => nav\.navigate\('Planes'\)\}/);
+  assert.match(leer('src/app/navegacion/RootNavigator.tsx'), /name="Planes"/);
+});
+
+await prueba('Planes: los tres con su precio, Plus elegido y recomendado, se puede elegir otro, y comprar está apagado', () => {
+  const p = monta('src/features/planes/screens/PlanesScreen.tsx', 'PlanesScreen', {});
+  const t = p.textos();
+  for (const x of ['Básico', '$199', '120 minutos al mes · unos 4 al día', 'Plus', '$349', '210 minutos al mes · unos 7 al día', 'Pro', '$499', '300 minutos al mes · unos 10 al día']) assert.ok(t.includes(x), `falta «${x}»`);
+  assert.equal(t.filter((x) => x === 'Recomendado').length, 1);
+  const elegidos = () => p.radios().map((r) => r.props.accessibilityState.checked);
+  assert.deepEqual(elegidos(), [false, true, false]);
+  p.radios()[2].props.onPress();
+  assert.deepEqual(elegidos(), [false, false, true]);
+  assert.equal(p.boton('Muy pronto').props.disabled, true, 'el botón de comprar quedó prendido');
+  assert.ok(!t.join(' ').includes('con anuncios'), 'todavía no hay anuncios en la app');
 });
 
 console.log(`\ncheck:conversacion ${total} pruebas ok`);

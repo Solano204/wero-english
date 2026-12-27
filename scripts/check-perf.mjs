@@ -45,6 +45,7 @@ const MAP_EN_SCROLL = {
   'src/features/cuenta/screens/BorrarScreen.tsx': [1, 'lo que se borra (≤ 6 renglones)'],
   'src/features/gramatica/screens/GramaticaScreen.tsx': [1, '9 bloques; los temas solo del bloque abierto'],
   'src/features/gramatica/screens/GramaticaTemaScreen.tsx': [2, 'secciones y ejemplos de un tema (≤ 10)'],
+  'src/features/planes/screens/PlanesScreen.tsx': [2, 'los planes (3) y lo que incluyen (3)'],
   'src/features/practicar/screens/PracticeScreen.tsx': [1, 'grupos plegables de modos (≤ 6)'],
   'src/features/progreso/screens/ProgressScreen.tsx': [5, 'leyendas y filas de estadísticas (≤ 8 cada una)'],
   'src/features/vocabulario/screens/ExploreScreen.tsx': [1, '8 mundos'],

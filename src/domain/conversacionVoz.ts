@@ -14,7 +14,8 @@ export type EstadoConversacion =
   | { tipo: 'cerrada'; motivo: MotivoCierre };
 
 export interface PrecioVoz {
-  precioMensualMxn: number;
+  /** Del más barato al más caro. */
+  planes: readonly { precioMxn: number; minutosMes: number }[];
   minutosIncluidosMes: number;
   minutosPrueba: number;
 }
@@ -53,8 +54,10 @@ export function avisoDeFin(motivo: MotivoFin): string | null {
   return 'Se cortó la conversación. Puedes volver a empezar.';
 }
 
+const SIN_MINUTOS = 'Sin minutos';
+
 export function textoMinutos(saldo: SaldoVoz): string {
-  if (sinMinutos(saldo)) return 'Sin minutos';
+  if (sinMinutos(saldo)) return SIN_MINUTOS;
   if (saldo.disponiblesSeg < 60) return `Te quedan ${Math.ceil(saldo.disponiblesSeg)} s`;
   const min = minutosRestantes(saldo);
   return `Te quedan ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
@@ -64,18 +67,37 @@ export function textoPlan(saldo: SaldoVoz, p: PrecioVoz): string {
   return saldo.plan === 'suscrito' ? `${p.minutosIncluidosMes} minutos al mes` : `Prueba gratis de ${p.minutosPrueba} minutos, una sola vez`;
 }
 
-export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz, ahora: number): { titulo: string; cuerpo: string } {
+/** «unos 4 al día»: los minutos de un mes repartidos en sus días. */
+export const minutosAlDia = (minutosMes: number): number => Math.round(minutosMes / DIAS_MES);
+const DIAS_MES = 30;
+
+export interface TextoCierre {
+  titulo: string;
+  cuerpo: string;
+  /** Lo que queda escrito al encoger el aviso. */
+  linea: string;
+  /** Null: no hay plan que ofrecer (ya tiene uno, o el servicio descansa). */
+  oferta: { precio: string; minutos: string } | null;
+}
+
+export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz, ahora: number): TextoCierre {
   if (motivo === 'tope_global') {
-    return { titulo: 'Wero descansa por hoy', cuerpo: 'La conversación de voz no está disponible por ahora. Tus minutos no se gastaron.' };
+    const titulo = 'Wero descansa por hoy';
+    return { titulo, cuerpo: 'La conversación de voz no está disponible por ahora. Tus minutos no se gastaron.', linea: titulo, oferta: null };
   }
   if (saldo.plan === 'suscrito' && saldo.reinicioEn !== null) {
     return {
       titulo: 'Se acabaron tus minutos del mes',
       cuerpo: `Tus ${p.minutosIncluidosMes} minutos vuelven el ${etiquetaDia(saldo.reinicioEn, ahora)}.`,
+      linea: SIN_MINUTOS,
+      oferta: null,
     };
   }
+  const barato = p.planes[0];
   return {
     titulo: 'Se acabó tu prueba gratis',
-    cuerpo: `Con la suscripción de ${p.precioMensualMxn} pesos al mes tienes ${p.minutosIncluidosMes} minutos para hablar con Wero cada mes.`,
+    cuerpo: 'Con un plan tienes minutos para hablar con Wero cada mes.',
+    linea: SIN_MINUTOS,
+    oferta: barato ? { precio: `Planes desde $${barato.precioMxn}`, minutos: `${barato.minutosMes} minutos al mes` } : null,
   };
 }

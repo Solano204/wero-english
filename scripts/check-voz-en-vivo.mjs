@@ -808,7 +808,7 @@ await prueba('corrección en pantalla: una sugerencia va en un tercer color con 
   }
 });
 
-await prueba('historial: al quedarse sin minutos el aviso va arriba y la conversación sigue abajo, y al volver a entrar sigue ahí', async () => {
+await prueba('historial: al quedarse sin minutos la conversación sigue arriba y el aviso va abajo, y al volver a entrar sigue ahí', async () => {
   const guardado = { historial: [] };
   const p = await pantallaDeVoz(guardado);
   await hablando(p);
@@ -827,7 +827,9 @@ await prueba('historial: al quedarse sin minutos el aviso va arriba y la convers
   // Wero's line is drawn in pieces (the right form is marked), so it is found by its first piece.
   const iTexto = cerrada.indexOf('We say ');
   assert.ok(iAviso >= 0, 'no se avisa que se acabaron los minutos');
-  assert.ok(iTexto > iAviso, 'al acabarse los minutos se pierde de vista la conversación (debe seguir abajo del aviso)');
+  assert.ok(iTexto >= 0, 'al acabarse los minutos se pierde de vista la conversación');
+  // Design changed on purpose (26 dec 2026): the notice used to go above and pushed the conversation down.
+  assert.ok(iAviso > iTexto, 'el aviso quedó arriba de la conversación (debe ir abajo)');
 
   // Another day, another visit, no minutes left: what was said is still there to read.
   const otraVisita = await pantallaDeVoz(guardado, 0);

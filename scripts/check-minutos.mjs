@@ -78,9 +78,10 @@ const leer = (db, u) => consulta(db, sql.SQL_LEER_MINUTOS, [u]).map(sql.saldoDeF
 const guardar = (db, u, s, ahora = DIC) => db.run(sql.SQL_GUARDAR_MINUTOS, sql.paramsGuardarMinutos(u, s, ahora));
 const descontar = (db, u, seg, ahora = DIC) => db.run(sql.SQL_DESCONTAR_MINUTOS, sql.paramsDescontar(u, seg, ahora));
 
-await prueba('config: modelo, precio, minutos del mes, prueba única y tope que se acordaron', () => {
+await prueba('config: modelo, precio y minutos de los tres planes, prueba única y tope que se acordaron', () => {
   assert.equal(VOZ.modelo, 'gemini-live-1');
-  assert.equal(VOZ.precioMensualMxn, 99);
+  assert.deepEqual(VOZ.planes.map((p) => [p.nombre, p.precioMxn, p.minutosMes]), [['Básico', 199, 120], ['Plus', 349, 210], ['Pro', 499, 300]]);
+  assert.equal('precioMensualMxn' in VOZ, false, 'quedó el precio viejo de un solo plan');
   assert.equal(VOZ.minutosIncluidosMes, 120);
   assert.equal(VOZ.minutosPrueba, 5);
   assert.equal(VOZ.topePruebasUsd, 20);

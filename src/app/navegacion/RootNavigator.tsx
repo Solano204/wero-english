@@ -132,6 +132,7 @@ export function RootNavigator() {
       <Stack.Screen name="ConversacionVoz" getComponent={() => require('@/features/conversacion/screens/ConversacionVozScreen').ConversacionVozScreen} />
       <Stack.Screen name="ConversacionesVoz" getComponent={() => require('@/features/conversacion/screens/ConversacionesVozScreen').ConversacionesVozScreen} />
       <Stack.Screen name="ResumenVoz" getComponent={() => require('@/features/conversacion/screens/ResumenVozScreen').ResumenVozScreen} />
+      <Stack.Screen name="Planes" getComponent={() => require('@/features/planes/screens/PlanesScreen').PlanesScreen} />
       <Stack.Screen name="Aventura" getComponent={() => require('@/features/aventura/screens/AventuraScreen').AventuraScreen} />
       <Stack.Screen name="PerfilRacha" getComponent={() => require('@/features/progreso/screens/PerfilRachaScreen').PerfilRachaScreen} />
       <Stack.Screen name="Logros" getComponent={() => require('@/features/progreso/screens/LogrosScreen').LogrosScreen} />

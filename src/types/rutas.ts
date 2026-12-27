@@ -69,6 +69,8 @@ export type RootStackParams = {
   ConversacionesVoz: undefined;
   /** `inicio` es la identidad de la conversación en el historial. */
   ResumenVoz: { inicio: number };
+  /** Los planes de paga y sus precios. */
+  Planes: undefined;
   Aventura: { escenarioId?: string } | undefined;
   PerfilRacha: undefined;
   Logros: undefined;

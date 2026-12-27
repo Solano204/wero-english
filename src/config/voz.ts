@@ -1,12 +1,23 @@
 /**
+ * Los planes de paga (26 dic 2026), del más barato al más caro. Es el ÚNICO lugar de la app con sus precios y minutos.
+ * Todavía no se pueden comprar.
+ */
+const PLANES = [
+  { id: 'basico', nombre: 'Básico', precioMxn: 199, minutosMes: 120, recomendado: false },
+  { id: 'plus', nombre: 'Plus', precioMxn: 349, minutosMes: 210, recomendado: true },
+  { id: 'pro', nombre: 'Pro', precioMxn: 499, minutosMes: 300, recomendado: false },
+] as const;
+
+/**
  * La conversación de voz con Wero. Todos sus números viven aquí; el Worker intermediario
- * (wero-voz-worker/src/config.ts) lleva los mismos valores y es quien de verdad cobra y corta.
+ * (wero-voz-worker/src/config.ts) lleva sus propios límites y es quien de verdad cobra y corta.
  * La app solo los usa para mostrar y para no abrir una sesión que ya se sabe sin minutos.
  */
 export const VOZ = {
   modelo: 'gemini-live-1',
-  precioMensualMxn: 99,
-  minutosIncluidosMes: 120,
+  planes: PLANES,
+  /** Los de un suscriptor mientras el Worker no diga cuál de los planes tiene: los del Básico. */
+  minutosIncluidosMes: PLANES[0].minutosMes,
   /** Prueba gratis: UNA SOLA VEZ por cuenta, no diaria ni mensual. */
   minutosPrueba: 5,
   /**
