@@ -189,7 +189,7 @@ export function generar() {
   archivos[`${SALIDA_WEB}/index.html`] = pagina({
     titulo: 'Wero: textos legales',
     fecha: null,
-    cuerpo: `<p>Wero es una app para aprender inglés. Todo lo que guarda sobre ti vive solo en tu teléfono.</p>\n<ul>\n${DOCS.map((d) => `  <li><a href="${d.html}">${esc(TITULOS_WEB[d.id])}</a></li>`).join('\n')}\n</ul>`,
+    cuerpo: `<p>Wero es una app para aprender inglés. Tu avance vive en tu teléfono; «Hablar con Wero» usa internet, y aquí se explica cómo.</p>\n<ul>\n${DOCS.map((d) => `  <li><a href="${d.html}">${esc(TITULOS_WEB[d.id])}</a></li>`).join('\n')}\n</ul>`,
     actual: 'index.html',
   });
   return { textos, archivos };

@@ -4,7 +4,7 @@ y la página web (docs/web/terminos.html): después de editarlo, corre `npm run 
 No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-12-23 -->
+<!-- fecha: 2026-12-27 -->
 
 # Términos y condiciones
 
@@ -12,12 +12,12 @@ Estos términos son el acuerdo entre tú y Carlos Josué López Solano («nosotr
 
 ## Qué es Wero
 
-Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Entras con tu cuenta de Google, que se usa solo para identificarte.
+Wero es una app para aprender inglés de la calle: frases, audio, repasos, juegos y conversación con Wero, un maestro hecho con inteligencia artificial. Descargarla y estudiar es gratis. «Hablar con Wero» y «Practica una palabra» tienen unos minutos de prueba gratis, una sola vez por cuenta; los planes de paga todavía no se pueden comprar. Entras con tu cuenta de Google, que se usa solo para identificarte.
 
 ## Tu cuenta
 
 - Para usar la app entras con tu cuenta de Google.
-- Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
+- Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo está el tiempo que has hablado con Wero. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
 - Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal.
 
@@ -31,9 +31,15 @@ Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No 
 - Hacemos lo posible porque las traducciones y explicaciones sean correctas, pero pueden tener errores. Wero es para aprender, no para traducir documentos ni para decisiones importantes.
 - El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos.
 
+## Hablar con Wero
+
+- Wero contesta con inteligencia artificial: puede equivocarse, también al corregir o traducir. Úsalo para practicar, no para decisiones importantes, de salud ni legales.
+- No digas datos privados tuyos ni de otras personas, y no lo uses para molestar, engañar o hacer algo ilegal.
+- Los minutos de prueba no se renuevan, ni al borrar tu cuenta y volver a entrar.
+
 ## Funciones que dependen de otros
 
-La entrada con Google, el reconocimiento de voz, los clips y las descargas dependen de servicios de terceros (Google, YouTube y nuestro servicio de archivos). Los clips se ven con el reproductor de YouTube: al verlos aceptas los [Términos de YouTube](https://www.youtube.com/t/terms). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos.
+La entrada con Google, el reconocimiento de voz, la conversación con Wero, los clips y las descargas dependen de internet y de servicios de terceros (Google, YouTube y Cloudflare, donde están nuestros servidores). Los clips se ven con el reproductor de YouTube: al verlos aceptas los [Términos de YouTube](https://www.youtube.com/t/terms). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos.
 
 ## Privacidad
 
@@ -41,7 +47,7 @@ Cómo tratamos tus datos está en el Aviso de privacidad, que forma parte de est
 
 ## Garantías y responsabilidad
 
-Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor.
+Wero se ofrece tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor.
 
 ## Cambios a la app y a estos términos
 

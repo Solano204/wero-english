@@ -74,4 +74,15 @@ prueba('ningún texto dice que Wero no graba', () => {
   }
 });
 
+prueba('hablar con Wero tiene su propia hoja, y ningún texto niega el servidor de voz', () => {
+  const p = leer('src/features/conversacion/screens/ConversacionVozScreen.tsx');
+  assert.match(p, /if \(await pedir\('voz'\)\) await hablar\(\);/);
+  const { voz } = Object.fromEntries([...leer('src/config/consentimientos.ts').matchAll(/^ {2}(\w+): \{\s+titulo: [^\n]+\s+texto: '([^']+)'/gm)].map((m) => [m[1], m[2]]));
+  assert.match(voz, /internet.*Google/);
+  for (const f of ['docs/PRIVACIDAD.md', 'docs/TERMINOS.md', 'docs/ELIMINAR_CUENTA.md', 'src/features/cuenta/legal/textos.ts', 'docs/web/index.html', 'docs/web/privacidad.html', 'docs/web/eliminar-cuenta.html']) {
+    assert.doesNotMatch(leer(f), /no tenemos servidor|ningún servidor nuestro|vive solo en tu teléfono|no transfiere tus datos a nadie/i, f);
+  }
+  for (const dicho of [/Google Gemini/, /Cloudflare/, /traducirlo al español/, /tiempo que hablaste/, /Mis difíciles/, /AdMob/, /Google Play/]) assert.match(leer('docs/PRIVACIDAD.md'), dicho);
+});
+
 console.log(`\ncheck:privacidad ${total} pruebas ok`);

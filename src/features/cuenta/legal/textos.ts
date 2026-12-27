@@ -4,13 +4,13 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-27",
     "bloques": [
       {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero es una app para aprender inglés. La hicimos para que funcione sin mandar tu información a ningún servidor nuestro: no tenemos servidor ni base de datos en internet. Todo lo que la app guarda sobre ti vive en tu teléfono; Android puede respaldar tu avance en tu propia cuenta de Google, pero nunca tus grabaciones."
+            "texto": "Wero es una app para aprender inglés. Tu avance vive en tu teléfono; Android puede respaldarlo en tu propia cuenta de Google, pero nunca tus grabaciones. Solo «Hablar con Wero» necesita un servidor nuestro: por ahí pasa tu voz para que Wero te conteste, y no guardamos ni la grabación ni lo que dices."
           }
         ]
       },
@@ -91,7 +91,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu avance: repasos de tarjetas, rachas, metas, sesiones, partidas y niveles de los juegos, lecturas, práctica de pronunciación, frases guardadas en Mi mazo y frases que se te atoran."
+            "texto": "Tu avance: repasos de tarjetas, rachas, metas, sesiones, partidas y niveles de los juegos, lecturas, práctica de pronunciación, frases guardadas en Mi mazo, frases que se te atoran, tus notas y tus palabras de «Mis difíciles»."
           }
         ]
       },
@@ -152,7 +152,64 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué palabra dijiste, nunca para identificarte."
+            "texto": "Si usas «Hablar con Wero» o «Practica una palabra»:",
+            "negrita": true
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Tu voz, en vivo.",
+            "negrita": true
+          },
+          {
+            "texto": " Mientras dura la conversación, tu voz va por internet a nuestro servidor y de ahí a Google Gemini, la inteligencia artificial que le da la voz a Wero. No guardamos la grabación."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "El texto de la conversación.",
+            "negrita": true
+          },
+          {
+            "texto": " Lo que dices, junto con lo último que dijo Wero, se le manda a Google Gemini para corregirlo; y lo que dice Wero, para traducirlo al español. Nuestro servidor no guarda nada de eso. En tu teléfono queda el texto de tus conversaciones, tus correcciones y tu resumen."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "La palabra que practicas,",
+            "negrita": true
+          },
+          {
+            "texto": " que se manda para que Wero hable de ella y no se guarda en el servidor."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "El tiempo que hablaste.",
+            "negrita": true
+          },
+          {
+            "texto": " Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué dijiste y contestarte, nunca para identificarte. En las conversaciones, no digas datos privados tuyos ni de otras personas."
           }
         ]
       },
@@ -168,7 +225,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Todo se guarda en tu teléfono, dentro de la app. Wero no lo manda a ningún servidor nuestro. Si desinstalas la app, se borra del teléfono."
+            "texto": "Casi todo se guarda en tu teléfono, dentro de la app. Si desinstalas la app, se borra del teléfono. En nuestro servidor de voz (alojado en Cloudflare) solo queda el tiempo de «Hablar con Wero», como se explica arriba."
           }
         ]
       },
@@ -180,7 +237,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Si tienes activada la copia de seguridad de tu teléfono, Android guarda una copia de tu cuenta en Wero, tu avance, el texto de tus intentos y tus ajustes en tu cuenta de Google, para que no los pierdas al cambiar de teléfono. Nosotros no la recibimos ni podemos verla. Tus grabaciones de voz y los archivos descargados no entran en esa copia. La puedes apagar o borrar en los ajustes de tu teléfono y de tu cuenta de Google."
+            "texto": " Si tienes activada la copia de seguridad de tu teléfono, Android guarda una copia de tu cuenta en Wero, tu avance, tus notas, el texto de tus intentos y tus ajustes en tu cuenta de Google, para que no los pierdas al cambiar de teléfono. Nosotros no la recibimos ni podemos verla. Tus grabaciones de voz, tus conversaciones con Wero, tus palabras de «Mis difíciles» y los archivos descargados no entran en esa copia: se quedan solo en este teléfono. La puedes apagar o borrar en los ajustes de tu teléfono y de tu cuenta de Google."
           }
         ]
       },
@@ -236,6 +293,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
+            "texto": "Que Wero te conteste, te corrija y te traduzca mientras platicas."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Contar tus minutos de voz y no dar dos veces la prueba gratis."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
             "texto": "Mandarte los recordatorios que actives."
           }
         ]
@@ -260,7 +333,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Hay cinco momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
+            "texto": "Hay seis momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
           }
         ]
       },
@@ -272,7 +345,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Android te muestra tus cuentas de Google y Google le da a Wero tu nombre, correo, foto e identificador, con los permisos básicos «openid», «email» y «profile». Wero no recibe tu contraseña ni tiene acceso a tu correo, tus contactos o tus archivos. Para mostrar tu foto en Ajustes, la app la carga de los servidores de Google."
+            "texto": " Android te muestra tus cuentas de Google y Google le da a Wero tu nombre, correo, foto e identificador, con los permisos básicos «openid», «email» y «profile». Wero no recibe tu contraseña ni tiene acceso a tu correo, tus contactos o tus archivos. Para mostrar tu foto en Ajustes, la app la carga de los servidores de Google. Al entrar, la app le enseña a nuestro servidor de voz el comprobante que dio Google, para saber que eres tú sin volver a preguntarte; ese comprobante trae tu nombre y tu correo, pero el servidor no los guarda."
           }
         ]
       },
@@ -285,6 +358,25 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
           },
           {
             "texto": " Para entender lo que dices se usa el reconocimiento de voz de tu teléfono. Si puede hacerlo sin conexión (Android 13 o más nuevo, con el paquete de inglés instalado), tu voz no sale de él. Si no, el servicio de voz (normalmente el de Google) puede procesarla en sus servidores, bajo su propia política de privacidad. En los dos casos, el archivo de tu grabación se queda en tu teléfono."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Hablar con Wero.",
+            "negrita": true
+          },
+          {
+            "texto": " Tu voz y el texto de la conversación pasan por nuestro servidor (wero-voz.carlosjosuelopezsolano98.workers.dev, alojado en Cloudflare) y los procesa Google Gemini, bajo las "
+          },
+          {
+            "texto": "condiciones de su servicio para desarrolladores",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          },
+          {
+            "texto": ". Usamos su nivel de pago, en el que Google no usa lo que se le manda para mejorar sus productos; puede guardarlo un tiempo limitado, solo para detectar abusos o por obligación legal. Como en cualquier conexión, nuestro servidor ve tu dirección de internet (IP)."
           }
         ]
       },
@@ -358,7 +450,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no transfiere tus datos a nadie. Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad."
+            "texto": "Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad."
           }
         ]
       },
@@ -409,7 +501,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " tu consentimiento. Como todo vive en tu teléfono, casi todo lo puedes hacer tú mismo al momento, sin pedírnoslo:"
+            "texto": " tu consentimiento. Como tu avance vive en tu teléfono, casi todo lo puedes hacer tú mismo al momento, sin pedírnoslo:"
           }
         ]
       },
@@ -445,7 +537,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
+            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva solo el tiempo que usaste, con el identificador que no dice quién eres, para no dar dos veces la prueba gratis; las llaves con las que entraba tu teléfono dejan de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },
@@ -472,7 +564,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como no recibimos ni guardamos tus datos en ningún servidor nuestro, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
+            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
           }
         ]
       },
@@ -535,6 +627,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "h2",
         "partes": [
           {
+            "texto": "Próximamente: planes y anuncios"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play (nosotros no veremos tu tarjeta) y los anuncios del plan gratis serán de Google AdMob. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
             "texto": "Menores de edad"
           }
         ]
@@ -567,7 +675,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-27",
     "bloques": [
       {
         "t": "p",
@@ -589,7 +697,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero es una app para aprender inglés de la calle: frases, audio, repasos y juegos. Es gratis. Entras con tu cuenta de Google, que se usa solo para identificarte."
+            "texto": "Wero es una app para aprender inglés de la calle: frases, audio, repasos, juegos y conversación con Wero, un maestro hecho con inteligencia artificial. Descargarla y estudiar es gratis. «Hablar con Wero» y «Practica una palabra» tienen unos minutos de prueba gratis, una sola vez por cuenta; los planes de paga todavía no se pueden comprar. Entras con tu cuenta de Google, que se usa solo para identificarte."
           }
         ]
       },
@@ -613,7 +721,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google."
+            "texto": "Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo está el tiempo que has hablado con Wero. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google."
           }
         ]
       },
@@ -692,6 +800,38 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "h2",
         "partes": [
           {
+            "texto": "Hablar con Wero"
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Wero contesta con inteligencia artificial: puede equivocarse, también al corregir o traducir. Úsalo para practicar, no para decisiones importantes, de salud ni legales."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "No digas datos privados tuyos ni de otras personas, y no lo uses para molestar, engañar o hacer algo ilegal."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Los minutos de prueba no se renuevan, ni al borrar tu cuenta y volver a entrar."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
             "texto": "Funciones que dependen de otros"
           }
         ]
@@ -700,7 +840,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "La entrada con Google, el reconocimiento de voz, los clips y las descargas dependen de servicios de terceros (Google, YouTube y nuestro servicio de archivos). Los clips se ven con el reproductor de YouTube: al verlos aceptas los "
+            "texto": "La entrada con Google, el reconocimiento de voz, la conversación con Wero, los clips y las descargas dependen de internet y de servicios de terceros (Google, YouTube y Cloudflare, donde están nuestros servidores). Los clips se ven con el reproductor de YouTube: al verlos aceptas los "
           },
           {
             "texto": "Términos de YouTube",
@@ -739,7 +879,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero se ofrece gratis y tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
+            "texto": "Wero se ofrece tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
           }
         ]
       },
@@ -796,13 +936,13 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "eliminar": {
     "titulo": "Cómo eliminar tu cuenta de Wero",
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-27",
     "bloques": [
       {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero guarda todo tu avance en tu teléfono. No tenemos servidor ni base de datos en internet. La única otra copia posible es la de seguridad de Android, si la tienes activada: vive en tu cuenta de Google y nosotros no podemos verla."
+            "texto": "Wero guarda todo tu avance en tu teléfono. La única otra copia posible es la de seguridad de Android, si la tienes activada: vive en tu cuenta de Google y nosotros no podemos verla. Si hablaste con Wero, en nuestro servidor de voz está además el tiempo que usaste; abajo se explica qué pasa con él."
           }
         ]
       },
@@ -898,7 +1038,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "tu avance, tu racha, tu mazo, tus frases atoradas, tus niveles, tus lecturas y tus ajustes;"
+            "texto": "tu avance, tu racha, tu mazo, tus frases atoradas, tus notas, tus niveles, tus lecturas y tus ajustes;"
           }
         ]
       },
@@ -907,6 +1047,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "tus grabaciones de voz y el texto de tus intentos;"
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "tus conversaciones con Wero, tus correcciones y tus palabras de «Mis difíciles»;"
           }
         ]
       },
@@ -931,6 +1079,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo. También puedes borrarla tú en tu cuenta de Google."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Lo que se conserva"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Es para no dar dos veces la prueba gratis. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos."
           }
         ]
       },
@@ -961,7 +1125,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. No queda nada que tengamos que borrar de nuestro lado. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
+            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo queda el tiempo de voz que usaste, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
           }
         ]
       },

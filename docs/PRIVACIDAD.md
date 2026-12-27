@@ -4,11 +4,11 @@ Fuente del aviso de privacidad. De aquí salen el texto que se lee dentro de la 
 corre `npm run legal:generar`. Si cambia algo de fondo, sube VERSION_AVISO y FECHA_AVISO
 en src/config/legal.ts (la fecha de abajo tiene que ser la misma).
 -->
-<!-- fecha: 2026-12-23 -->
+<!-- fecha: 2026-12-27 -->
 
 # Aviso de privacidad
 
-Wero es una app para aprender inglés. La hicimos para que funcione sin mandar tu información a ningún servidor nuestro: no tenemos servidor ni base de datos en internet. Todo lo que la app guarda sobre ti vive en tu teléfono; Android puede respaldar tu avance en tu propia cuenta de Google, pero nunca tus grabaciones.
+Wero es una app para aprender inglés. Tu avance vive en tu teléfono; Android puede respaldarlo en tu propia cuenta de Google, pero nunca tus grabaciones. Solo «Hablar con Wero» necesita un servidor nuestro: por ahí pasa tu voz para que Wero te conteste, y no guardamos ni la grabación ni lo que dices.
 
 Este aviso cumple con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (publicada en el Diario Oficial de la Federación el 20 de marzo de 2025).
 
@@ -25,7 +25,7 @@ Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Frac
 
 **Si usas la app:**
 
-- Tu avance: repasos de tarjetas, rachas, metas, sesiones, partidas y niveles de los juegos, lecturas, práctica de pronunciación, frases guardadas en Mi mazo y frases que se te atoran.
+- Tu avance: repasos de tarjetas, rachas, metas, sesiones, partidas y niveles de los juegos, lecturas, práctica de pronunciación, frases guardadas en Mi mazo, frases que se te atoran, tus notas y tus palabras de «Mis difíciles».
 - Tus ajustes: modo limpio, dificultad, recordatorios y demás opciones.
 - Tus respuestas en estas hojas de consentimiento (qué aceptaste, cuándo y con qué versión de este aviso).
 
@@ -35,13 +35,20 @@ Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Frac
 - Wero no manda la grabación a ningún servidor. Tu avance sí entra en el respaldo de Android; tus grabaciones no, ni al cambiar de teléfono. Se borran con «Borrar todos mis datos», al borrar tu cuenta o al desinstalar la app.
 - En Shadowing, tu grabación es un archivo temporal para compararte con el original.
 
-Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué palabra dijiste, nunca para identificarte.
+**Si usas «Hablar con Wero» o «Practica una palabra»:**
+
+- **Tu voz, en vivo.** Mientras dura la conversación, tu voz va por internet a nuestro servidor y de ahí a Google Gemini, la inteligencia artificial que le da la voz a Wero. No guardamos la grabación.
+- **El texto de la conversación.** Lo que dices, junto con lo último que dijo Wero, se le manda a Google Gemini para corregirlo; y lo que dice Wero, para traducirlo al español. Nuestro servidor no guarda nada de eso. En tu teléfono queda el texto de tus conversaciones, tus correcciones y tu resumen.
+- **La palabra que practicas,** que se manda para que Wero hable de ella y no se guarda en el servidor.
+- **El tiempo que hablaste.** Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta.
+
+Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué dijiste y contestarte, nunca para identificarte. En las conversaciones, no digas datos privados tuyos ni de otras personas.
 
 ## Dónde se guardan
 
-Todo se guarda en tu teléfono, dentro de la app. Wero no lo manda a ningún servidor nuestro. Si desinstalas la app, se borra del teléfono.
+Casi todo se guarda en tu teléfono, dentro de la app. Si desinstalas la app, se borra del teléfono. En nuestro servidor de voz (alojado en Cloudflare) solo queda el tiempo de «Hablar con Wero», como se explica arriba.
 
-**El respaldo de Android.** Si tienes activada la copia de seguridad de tu teléfono, Android guarda una copia de tu cuenta en Wero, tu avance, el texto de tus intentos y tus ajustes en tu cuenta de Google, para que no los pierdas al cambiar de teléfono. Nosotros no la recibimos ni podemos verla. Tus grabaciones de voz y los archivos descargados no entran en esa copia. La puedes apagar o borrar en los ajustes de tu teléfono y de tu cuenta de Google.
+**El respaldo de Android.** Si tienes activada la copia de seguridad de tu teléfono, Android guarda una copia de tu cuenta en Wero, tu avance, tus notas, el texto de tus intentos y tus ajustes en tu cuenta de Google, para que no los pierdas al cambiar de teléfono. Nosotros no la recibimos ni podemos verla. Tus grabaciones de voz, tus conversaciones con Wero, tus palabras de «Mis difíciles» y los archivos descargados no entran en esa copia: se quedan solo en este teléfono. La puedes apagar o borrar en los ajustes de tu teléfono y de tu cuenta de Google.
 
 ## Para qué se usan
 
@@ -51,16 +58,19 @@ Estas finalidades son necesarias para que la app funcione:
 - Recordar lo que ya estudiaste y programarte los repasos.
 - Aplicar tus ajustes.
 - Saber qué palabra dijiste en «Di la palabra» y compararla con la que se pidió, y guardar tus grabaciones de práctica en tu teléfono.
+- Que Wero te conteste, te corrija y te traduzca mientras platicas.
+- Contar tus minutos de voz y no dar dos veces la prueba gratis.
 - Mandarte los recordatorios que actives.
 
 Wero no usa tus datos para publicidad, perfiles, analítica ni para entrenar modelos, y no los vende.
 
 ## Cuándo sale algo de tu teléfono
 
-Hay cinco momentos, y antes de cada uno la app te lo explica y te pide que aceptes:
+Hay seis momentos, y antes de cada uno la app te lo explica y te pide que aceptes:
 
-- **Entrar con Google.** Android te muestra tus cuentas de Google y Google le da a Wero tu nombre, correo, foto e identificador, con los permisos básicos «openid», «email» y «profile». Wero no recibe tu contraseña ni tiene acceso a tu correo, tus contactos o tus archivos. Para mostrar tu foto en Ajustes, la app la carga de los servidores de Google.
+- **Entrar con Google.** Android te muestra tus cuentas de Google y Google le da a Wero tu nombre, correo, foto e identificador, con los permisos básicos «openid», «email» y «profile». Wero no recibe tu contraseña ni tiene acceso a tu correo, tus contactos o tus archivos. Para mostrar tu foto en Ajustes, la app la carga de los servidores de Google. Al entrar, la app le enseña a nuestro servidor de voz el comprobante que dio Google, para saber que eres tú sin volver a preguntarte; ese comprobante trae tu nombre y tu correo, pero el servidor no los guarda.
 - **El micrófono.** Para entender lo que dices se usa el reconocimiento de voz de tu teléfono. Si puede hacerlo sin conexión (Android 13 o más nuevo, con el paquete de inglés instalado), tu voz no sale de él. Si no, el servicio de voz (normalmente el de Google) puede procesarla en sus servidores, bajo su propia política de privacidad. En los dos casos, el archivo de tu grabación se queda en tu teléfono.
+- **Hablar con Wero.** Tu voz y el texto de la conversación pasan por nuestro servidor (wero-voz.carlosjosuelopezsolano98.workers.dev, alojado en Cloudflare) y los procesa Google Gemini, bajo las [condiciones de su servicio para desarrolladores](https://ai.google.dev/gemini-api/terms). Usamos su nivel de pago, en el que Google no usa lo que se le manda para mejorar sus productos; puede guardarlo un tiempo limitado, solo para detectar abusos o por obligación legal. Como en cualquier conexión, nuestro servidor ve tu dirección de internet (IP).
 - **Descargar audio e imágenes.** Los archivos se piden a nuestro servicio de archivos (wero-medios.carlosjosuelopezsolano98.workers.dev, alojado en Cloudflare). Como en cualquier descarga, ese servicio ve tu dirección de internet (IP) y qué archivos pides. No le mandamos ningún dato tuyo ni de tu avance.
 - **Ver un clip.** Los clips son videos de YouTube que se ven dentro de Wero con el reproductor de YouTube. Al abrir uno se carga contenido de YouTube, y Google recibe datos tuyos: tu dirección de internet (IP), datos de tu teléfono, qué video ves y cómo usas el reproductor. YouTube puede usar cookies o tecnologías parecidas y mostrar anuncios. Wero no le manda tu nombre, tu correo ni tu avance, y no recibe lo que Google junta. Aplican los [Términos de YouTube](https://www.youtube.com/t/terms) y la [Política de privacidad de Google](https://policies.google.com/privacy). Si no abres ningún clip, nada de esto pasa.
 - **Compartir un error.** Si tocas «Compartir», el texto del error se manda a la app que tú elijas.
@@ -69,18 +79,18 @@ Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. S
 
 ## Transferencias
 
-Wero no transfiere tus datos a nadie. Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad.
+Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad.
 
 ## Tus derechos ARCO y cómo ejercerlos
 
-Tienes derecho a **acceder** a tus datos, **rectificarlos**, **cancelarlos** (borrarlos) y **oponerte** a su uso, y a **revocar** tu consentimiento. Como todo vive en tu teléfono, casi todo lo puedes hacer tú mismo al momento, sin pedírnoslo:
+Tienes derecho a **acceder** a tus datos, **rectificarlos**, **cancelarlos** (borrarlos) y **oponerte** a su uso, y a **revocar** tu consentimiento. Como tu avance vive en tu teléfono, casi todo lo puedes hacer tú mismo al momento, sin pedírnoslo:
 
 - **Acceder:** tu avance está en Progreso; tu cuenta y tus ajustes, en Ajustes.
 - **Rectificar:** tu nombre, correo y foto vienen de tu cuenta de Google y se actualizan cada vez que entras. Tus ajustes los cambias en Ajustes.
-- **Cancelar:** en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google.
+- **Cancelar:** en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva solo el tiempo que usaste, con el identificador que no dice quién eres, para no dar dos veces la prueba gratis; las llaves con las que entraba tu teléfono dejan de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google.
 - **Oponerte o revocar tu consentimiento:** apaga los recordatorios en Ajustes, quita el permiso del micrófono o de notificaciones en los ajustes de Android, cierra sesión, o borra tu cuenta.
 
-Si prefieres escribirnos, manda un correo a **darenow76iforja@gmail.com** con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como no recibimos ni guardamos tus datos en ningún servidor nuestro, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app.
+Si prefieres escribirnos, manda un correo a **darenow76iforja@gmail.com** con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app.
 
 Si crees que tus derechos no se respetaron, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, la autoridad en protección de datos personales.
 
@@ -92,6 +102,10 @@ Si crees que tus derechos no se respetaron, puedes acudir a la Secretaría Antic
 ## Cookies y rastreo
 
 Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube.
+
+## Próximamente: planes y anuncios
+
+Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play (nosotros no veremos tu tarjeta) y los anuncios del plan gratis serán de Google AdMob. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento.
 
 ## Menores de edad
 

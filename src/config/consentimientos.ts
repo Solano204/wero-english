@@ -21,6 +21,11 @@ export const CONSENTIMIENTOS: Record<TipoConsentimiento, TextoConsentimiento> = 
     texto: 'Te escuchamos mientras hablas para saber si lo dijiste bien. Tu última grabación se guarda solo en este teléfono.',
     boton: 'Activar micrófono',
   },
+  voz: {
+    titulo: '¿Hablar con Wero?',
+    texto: 'Tu voz va por internet a nuestro servidor y a Google, que le da la voz a Wero. No guardamos la grabación; el texto queda en este teléfono.',
+    boton: 'Hablar con Wero',
+  },
   notificaciones: {
     titulo: '¿Te mandamos frases durante el día?',
     texto: 'Frases cortas para repasar sin abrir la app. Lo cambias cuando quieras en Ajustes.',

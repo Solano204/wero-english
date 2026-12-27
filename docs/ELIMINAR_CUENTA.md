@@ -3,11 +3,11 @@ Fuente de la página «Cómo eliminar tu cuenta de Wero». Google Play pide este
 de la opción dentro de la app. De aquí sale docs/web/eliminar-cuenta.html: después de
 editarlo, corre `npm run legal:generar`.
 -->
-<!-- fecha: 2026-12-23 -->
+<!-- fecha: 2026-12-27 -->
 
 # Cómo eliminar tu cuenta de Wero
 
-Wero guarda todo tu avance en tu teléfono. No tenemos servidor ni base de datos en internet. La única otra copia posible es la de seguridad de Android, si la tienes activada: vive en tu cuenta de Google y nosotros no podemos verla.
+Wero guarda todo tu avance en tu teléfono. La única otra copia posible es la de seguridad de Android, si la tienes activada: vive en tu cuenta de Google y nosotros no podemos verla. Si hablaste con Wero, en nuestro servidor de voz está además el tiempo que usaste; abajo se explica qué pasa con él.
 
 ## Desde la app
 
@@ -19,19 +19,24 @@ Wero guarda todo tu avance en tu teléfono. No tenemos servidor ni base de datos
 Al confirmar se borra de tu teléfono, al momento:
 
 - tu cuenta en la app (si entraste con Google, se desvincula y se olvidan tu nombre, correo y foto);
-- tu avance, tu racha, tu mazo, tus frases atoradas, tus niveles, tus lecturas y tus ajustes;
+- tu avance, tu racha, tu mazo, tus frases atoradas, tus notas, tus niveles, tus lecturas y tus ajustes;
 - tus grabaciones de voz y el texto de tus intentos;
+- tus conversaciones con Wero, tus correcciones y tus palabras de «Mis difíciles»;
 - tus respuestas a las hojas de consentimiento y el registro de los paquetes que descargaste.
 
 También se cierra la sesión de Google dentro de Wero, para que la app no vuelva a entrar sola con esa cuenta. Los archivos de audio e imágenes descargados se borran si ninguna otra cuenta del teléfono los usa.
 
 Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo. También puedes borrarla tú en tu cuenta de Google.
 
+## Lo que se conserva
+
+Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Es para no dar dos veces la prueba gratis. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos.
+
 Si solo quieres empezar de cero sin cerrar tu sesión, usa **Borrar todos mis datos**, en el mismo lugar.
 
 ## Si ya no tienes la app instalada
 
-Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. No queda nada que tengamos que borrar de nuestro lado. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google.
+Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo queda el tiempo de voz que usaste, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google.
 
 ## Quitarle a Wero el acceso a tu cuenta de Google
 

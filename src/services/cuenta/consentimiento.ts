@@ -12,7 +12,7 @@ import type { TipoConsentimiento } from '@/types/consentimiento';
 
 export type { TipoConsentimiento };
 
-export const TIPOS_CONSENTIMIENTO: TipoConsentimiento[] = ['google', 'microfono', 'notificaciones', 'descargas', 'youtube'];
+export const TIPOS_CONSENTIMIENTO: TipoConsentimiento[] = ['google', 'microfono', 'voz', 'notificaciones', 'descargas', 'youtube'];
 
 export interface Consentimiento {
   tipo: TipoConsentimiento;

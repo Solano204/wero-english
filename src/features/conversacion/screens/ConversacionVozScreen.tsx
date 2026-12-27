@@ -35,9 +35,9 @@ export function ConversacionVozScreen({ route }: Partial<NativeStackScreenProps<
   const nav = useNavigation<Nav>();
   const { carga, saldo, saldoOtro, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar } = useConversacionVoz(palabra);
   const { pedir, hoja } = useConsentimiento();
-  // The microphone consent comes first: nothing is opened, and no minute is spent, without it.
+  // Its own consent comes first, since here the voice leaves the phone: nothing is opened, and no minute is spent, without it.
   const hablarConPermiso = async (): Promise<void> => {
-    if (await pedir('microfono')) await hablar();
+    if (await pedir('voz')) await hablar();
   };
 
   return (
@@ -148,7 +148,7 @@ function Contenido({ palabra, saldo, saldoOtro, estado, aviso, detalle, historia
           palabra={palabra}
           minutos={textoMinutos(saldo)}
           plan={textoPlan(saldo, VOZ)}
-          queda={saldo.disponiblesSeg / (60 * minutosDelPlan(saldo.plan, VOZ, modo))}
+          queda={saldo.disponiblesSeg / (60 * minutosDelPlan(saldo.plan, VOZ, modo, saldo.minutosMes))}
           onVerConversaciones={historial.length > 0 ? () => nav.navigate('ConversacionesVoz') : undefined}
         >
           {boton(false)}

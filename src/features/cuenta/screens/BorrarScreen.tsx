@@ -82,6 +82,7 @@ export function BorrarScreen() {
     'Tu avance y tu racha',
     'Tu mazo y tus frases atoradas',
     'Tus notas',
+    'Tus conversaciones con Wero y tus palabras de «Mis difíciles»',
     'Tus niveles de los juegos',
     'Tus ajustes y recordatorios',
   ];
@@ -98,7 +99,7 @@ export function BorrarScreen() {
       'Los paquetes de audio e imágenes que solo tú descargaste',
     ];
     seQueda = [
-      'Si hablaste con Wero: el tiempo que usaste se queda en nuestro servidor de voz después de borrar tu cuenta, ligado al identificador de tu cuenta de Google. Es para no dar dos veces la prueba gratis. Ahí no guardamos tu voz ni lo que dijiste',
+      'Si hablaste con Wero: el tiempo que usaste se queda en nuestro servidor de voz después de borrar tu cuenta, con un identificador que no dice quién eres. Es para no dar dos veces la prueba gratis. Ahí no guardamos tu voz ni lo que dijiste',
     ];
   } else {
     intro = 'Tu avance vuelve a cero, pero sigues dentro con tu sesión.';
