@@ -115,6 +115,15 @@ await prueba('guarda y lee el saldo tal cual; volver a guardar reemplaza (una fi
   assert.equal(consulta(db, 'SELECT COUNT(*) AS n FROM minutos_voz;', [])[0].n, 1);
 });
 
+await prueba('guarda cuántos minutos trae su plan, y al renovarse le tocan esos y no los del Básico', () => {
+  const db = base();
+  const pro = { plan: 'suscrito', usadosSeg: 0, disponiblesSeg: 60, reinicioEn: DIC, minutosMes: 300 };
+  guardar(db, 1, pro);
+  assert.deepEqual(leer(db, 1), pro);
+  assert.equal(dom.saldoAlDia(pro, DIC, VOZ).disponiblesSeg, 300 * 60);
+  assert.equal(dom.minutosDelPlan('suscrito', VOZ, 'palabra', 300), 300);
+});
+
 await prueba('descontar suma a usados y resta a disponibles, sin pasar de lo disponible ni bajar de cero', () => {
   const db = base();
   guardar(db, 1, dom.saldoInicial(VOZ));

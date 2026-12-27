@@ -155,7 +155,7 @@ type Credencial = { ok: true; token: string; guardada: boolean } | { ok: false; 
  * idToken from signing in a moment ago; and only then Android, which may show Google's account chooser. Whatever
  * Google token is used must be of the account the person signed in with, and is traded for a session to keep.
  */
-async function credencialDe(cuenta: CuentaDeVoz, piezas: PiezasVoz, sinGuardada = false): Promise<Credencial> {
+export async function credencialDe(cuenta: CuentaDeVoz, piezas: PiezasVoz, sinGuardada = false): Promise<Credencial> {
   const { sub } = cuenta;
   if (!sinGuardada) {
     const guardada = await piezas.sesion.leer(sub).catch(() => null);

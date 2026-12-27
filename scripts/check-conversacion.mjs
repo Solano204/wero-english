@@ -142,6 +142,8 @@ function monta(archivo, nombre, props) {
   const mundo = crearMundo({
     'src/theme/index.ts': new Proxy({}, { get: () => cualquiera() }),
     '@react-navigation/native': { useNavigation: () => ({ goBack: () => idas.push('atras'), navigate: (a) => idas.push(a) }) },
+    // What it does with payments on is check:cobros' job; here it is as it ships, with nothing to buy.
+    'src/features/planes/hooks/useCobros.ts': { useCobros: () => ({ precios: {}, miPlan: null, ocupado: false, aviso: null }) },
     'src/shared/ui/index.ts': {
       Button: ({ label, onPress, disabled }) => mundo.jsx('Pressable', { accessibilityLabel: label, disabled: disabled === true, onPress, children: mundo.jsx('Text', { children: label }) }),
       Presionable: ({ children, ...p }) => mundo.jsx('Pressable', { ...p, children }),

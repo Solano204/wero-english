@@ -218,6 +218,7 @@ function monta(archivo, nombre, props, extra) {
     'src/shared/ui/index.ts': new Proxy({}, { get: (_, k) => ui(mundo)[k] }),
     'src/shared/ui/SectionTitle.tsx': { SectionTitle: ({ title }) => mundo.jsx('Text', { children: title }) },
     'src/services/fallas.ts': { sinEsperar() {} },
+    'src/features/planes/hooks/useCobros.ts': { useCobros: () => ({ precios: {}, miPlan: null, ocupado: false, aviso: null }) },
     'src/estado/useAuthStore.ts': { useAuthStore: (sel) => sel({ user: { id: 1, google_sub: 's', email: 'e' } }) },
     ...extra,
   });

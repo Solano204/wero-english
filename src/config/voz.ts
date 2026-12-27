@@ -3,9 +3,9 @@
  * Todavía no se pueden comprar.
  */
 const PLANES = [
-  { id: 'basico', nombre: 'Básico', precioMxn: 199, minutosMes: 120, recomendado: false },
-  { id: 'plus', nombre: 'Plus', precioMxn: 349, minutosMes: 210, recomendado: true },
-  { id: 'pro', nombre: 'Pro', precioMxn: 499, minutosMes: 300, recomendado: false },
+  { id: 'basico', producto: 'wero_basico', nombre: 'Básico', precioMxn: 199, minutosMes: 120, recomendado: false },
+  { id: 'plus', producto: 'wero_plus', nombre: 'Plus', precioMxn: 349, minutosMes: 210, recomendado: true },
+  { id: 'pro', producto: 'wero_pro', nombre: 'Pro', precioMxn: 499, minutosMes: 300, recomendado: false },
 ] as const;
 
 /**

@@ -8,6 +8,7 @@ import { NOTIF_TARGETS, type RootStackParams } from '@/types/rutas';
 // primera vez que se abre (ver `diferida`), no en el arranque en frío.
 import { AuthScreen } from '@/features/cuenta/screens/AuthScreen';
 import { BootScreen } from '@/app/arranque/BootScreen';
+import { COBROS_ACTIVOS } from '@/config/monetizacion';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { precargarDistractores } from '@/data/repos/distractores';
@@ -42,7 +43,11 @@ export function RootNavigator() {
   // Ya dentro y con Inicio pintado, se prepara en segundo plano lo que Estudiar va a pedir.
   useEffect(() => {
     if (status !== 'signed') return;
-    const t = setTimeout(precargarDistractores, PRECARGA_MS);
+    const t = setTimeout(() => {
+      precargarDistractores();
+      const sub = useAuthStore.getState().user?.google_sub;
+      if (COBROS_ACTIVOS && sub) void import('@/services/cobros').then((c) => c.enviarPendientes(sub));
+    }, PRECARGA_MS);
     return () => clearTimeout(t);
   }, [status]);
 

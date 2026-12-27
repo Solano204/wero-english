@@ -69,7 +69,7 @@ export function textoMinutos(saldo: SaldoVoz): string {
 }
 
 export function textoPlan(saldo: SaldoVoz, p: PrecioVoz): string {
-  return saldo.plan === 'suscrito' ? `${p.minutosIncluidosMes} minutos al mes` : `Prueba gratis, una sola vez: ${p.minutosPrueba} min de plática libre y ${p.minutosPruebaPalabra} de palabra`;
+  return saldo.plan === 'suscrito' ? `${saldo.minutosMes ?? p.minutosIncluidosMes} minutos al mes` : `Prueba gratis, una sola vez: ${p.minutosPrueba} min de plática libre y ${p.minutosPruebaPalabra} de palabra`;
 }
 
 /** «unos 4 al día»: los minutos de un mes repartidos en sus días. */
@@ -93,9 +93,10 @@ export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz,
     return { titulo, cuerpo: 'La conversación de voz no está disponible por ahora. Tus minutos no se gastaron.', linea: titulo, oferta: null };
   }
   if (saldo.plan === 'suscrito' && saldo.reinicioEn !== null) {
+    const dia = etiquetaDia(saldo.reinicioEn, ahora);
     return {
       titulo: 'Se acabaron tus minutos del mes',
-      cuerpo: `Tus ${p.minutosIncluidosMes} minutos vuelven el ${etiquetaDia(saldo.reinicioEn, ahora)}.`,
+      cuerpo: saldo.renueva === false ? `Cancelaste tu plan y termina el ${dia}. Puedes reactivarlo en Google Play.` : `Tus ${saldo.minutosMes ?? p.minutosIncluidosMes} minutos vuelven el ${dia}.`,
       linea: SIN_MINUTOS,
       oferta: null,
     };

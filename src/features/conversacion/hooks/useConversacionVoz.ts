@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { COBROS_ACTIVOS } from '@/config/monetizacion';
 import { VOZ } from '@/config/voz';
 import { descontarMinutos, guardarMinutos, leerMinutos } from '@/data/repos/minutosVoz';
 import { avisoDeError, avisoDeFin, estadoInicial, otroModo, trasDescontar, trasFallar, type EstadoConversacion } from '@/domain/conversacionVoz';
@@ -115,6 +116,8 @@ export function useConversacionVoz(palabra = '') {
   // Sin cuenta (invitado) no hay minutos: la carga queda vacía.
   const carga = useCarga(() => (usuarioId === null ? Promise.resolve(null) : leerMinutos(usuarioId, modo)), [usuarioId, modo], {
     esVacio: (s) => s === null,
+    // Coming back from Planes, the minutes just bought are already saved on the phone.
+    alEnfocar: COBROS_ACTIVOS,
   });
   useEffect(() => {
     if (!carga.datos) return;

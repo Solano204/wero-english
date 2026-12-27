@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 20;
+export const SCHEMA_VERSION = 21;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -496,6 +496,15 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
       actualizado_en  INTEGER NOT NULL,
       FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
     );
+    `,
+  },
+
+  /* v21 · cuántos minutos trae el plan de paga de cada quien (120, 210 o 300). NULL: la prueba, o aún no se sabe. */
+  {
+    version: 21,
+    sql: `
+    ALTER TABLE minutos_voz ADD COLUMN minutos_mes INTEGER;
+    ALTER TABLE minutos_palabra ADD COLUMN minutos_mes INTEGER;
     `,
   },
 ];

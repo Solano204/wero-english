@@ -37,6 +37,10 @@ export interface SaldoServidor {
   /** Los de «Practica una palabra». Falta si el Worker es anterior a ese modo. */
   palabraSeg?: number;
   reinicioMs: number | null;
+  /** Con una compra de Google Play: cuál de los planes es, sus minutos y si se va a renovar. */
+  nivel?: string;
+  minutosMes?: number;
+  renueva?: boolean;
 }
 
 /** The same answer, with the seconds of that mode in `disponibleSeg`. Null: this Worker does not know the mode. */

@@ -5,14 +5,14 @@
 import type { ModoVoz, PlanVoz, SaldoVoz } from '@/domain/minutosVoz';
 
 export const SQL_LEER_MINUTOS =
-  'SELECT plan, usados_seg, disponibles_seg, reinicio_en FROM minutos_voz WHERE usuario_id = ?;';
+  'SELECT plan, usados_seg, disponibles_seg, reinicio_en, minutos_mes FROM minutos_voz WHERE usuario_id = ?;';
 
 /** El saldo completo (del Worker o el del reinicio del mes) reemplaza al que hubiera. */
-export const SQL_GUARDAR_MINUTOS = `INSERT INTO minutos_voz (usuario_id, plan, usados_seg, disponibles_seg, reinicio_en, actualizado_en)
-  VALUES (?, ?, ?, ?, ?, ?)
+export const SQL_GUARDAR_MINUTOS = `INSERT INTO minutos_voz (usuario_id, plan, usados_seg, disponibles_seg, reinicio_en, actualizado_en, minutos_mes)
+  VALUES (?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT (usuario_id) DO UPDATE SET
     plan = excluded.plan, usados_seg = excluded.usados_seg, disponibles_seg = excluded.disponibles_seg,
-    reinicio_en = excluded.reinicio_en, actualizado_en = excluded.actualizado_en;`;
+    reinicio_en = excluded.reinicio_en, actualizado_en = excluded.actualizado_en, minutos_mes = excluded.minutos_mes;`;
 
 /** Descuenta lo hablado sin pasar de lo disponible (SQLite evalúa cada SET con los valores de antes). */
 export const SQL_DESCONTAR_MINUTOS = `UPDATE minutos_voz
@@ -32,6 +32,7 @@ export interface FilaMinutos {
   usados_seg: number;
   disponibles_seg: number;
   reinicio_en: number | null;
+  minutos_mes: number | null;
 }
 
 export const saldoDeFila = (f: FilaMinutos): SaldoVoz => ({
@@ -39,6 +40,7 @@ export const saldoDeFila = (f: FilaMinutos): SaldoVoz => ({
   usadosSeg: f.usados_seg,
   disponiblesSeg: f.disponibles_seg,
   reinicioEn: f.reinicio_en,
+  ...(f.minutos_mes === null ? {} : { minutosMes: f.minutos_mes }),
 });
 
 export const paramsGuardarMinutos = (usuarioId: number, s: SaldoVoz, ahora: number): (string | number | null)[] => [
@@ -48,6 +50,7 @@ export const paramsGuardarMinutos = (usuarioId: number, s: SaldoVoz, ahora: numb
   Math.max(0, Math.round(s.disponiblesSeg)),
   s.reinicioEn,
   ahora,
+  s.minutosMes ?? null,
 ];
 
 /** The real seconds, as the Worker charges them: rounding each 10.003 s stretch up charged 11 and ended the trial 19 s early. */

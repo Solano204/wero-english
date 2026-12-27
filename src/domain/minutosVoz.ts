@@ -10,6 +10,10 @@ export interface SaldoVoz {
   disponiblesSeg: number;
   /** Cuándo se reinicia el mes (ms epoch). La prueba no se reinicia nunca: null. */
   reinicioEn: number | null;
+  /** Los minutos de su plan. Falta si el Worker todavía no los ha dicho: se toman los del Básico. */
+  minutosMes?: number;
+  /** false: canceló, y el plan se acaba en `reinicioEn` en vez de renovarse. */
+  renueva?: boolean;
 }
 
 export interface ReglasVoz {
@@ -28,8 +32,8 @@ export function proximoReinicio(ahora: number, r: ReglasVoz): number {
 }
 
 /** Cuántos minutos tiene en total: los del plan, o los de la prueba de ese modo. */
-export const minutosDelPlan = (plan: PlanVoz, r: ReglasVoz, modo: ModoVoz = 'libre'): number =>
-  plan === 'suscrito' ? r.minutosIncluidosMes : modo === 'palabra' ? r.minutosPruebaPalabra : r.minutosPrueba;
+export const minutosDelPlan = (plan: PlanVoz, r: ReglasVoz, modo: ModoVoz = 'libre', delPlan = r.minutosIncluidosMes): number =>
+  plan === 'suscrito' ? delPlan : modo === 'palabra' ? r.minutosPruebaPalabra : r.minutosPrueba;
 
 /** Quien nunca ha hablado: la prueba completa, una sola vez. */
 export function saldoInicial(r: ReglasVoz, modo: ModoVoz = 'libre'): SaldoVoz {
@@ -39,16 +43,19 @@ export function saldoInicial(r: ReglasVoz, modo: ModoVoz = 'libre'): SaldoVoz {
 /** Un suscriptor cuyo mes ya pasó vuelve a tener sus minutos del mes. La prueba no se renueva. */
 export function saldoAlDia(s: SaldoVoz, ahora: number, r: ReglasVoz): SaldoVoz {
   if (s.plan !== 'suscrito' || s.reinicioEn === null || ahora < s.reinicioEn) return s;
-  return { plan: 'suscrito', usadosSeg: 0, disponiblesSeg: r.minutosIncluidosMes * 60, reinicioEn: proximoReinicio(ahora, r) };
+  const { minutosMes = r.minutosIncluidosMes } = s;
+  return { ...s, usadosSeg: 0, disponiblesSeg: minutosMes * 60, reinicioEn: proximoReinicio(ahora, r) };
 }
 
 /** The Worker is who really charges: what it says is left replaces what the phone had written down. */
-export function conSaldoServidor(local: SaldoVoz, servidor: { plan: PlanVoz; disponibleSeg: number; reinicioMs: number | null }): SaldoVoz {
+export function conSaldoServidor(local: SaldoVoz, servidor: { plan: PlanVoz; disponibleSeg: number; reinicioMs: number | null; minutosMes?: number; renueva?: boolean }): SaldoVoz {
   return {
     plan: servidor.plan,
     usadosSeg: local.usadosSeg,
     disponiblesSeg: Math.max(0, Math.floor(servidor.disponibleSeg)),
     reinicioEn: servidor.reinicioMs,
+    ...(typeof servidor.minutosMes === 'number' ? { minutosMes: servidor.minutosMes } : {}),
+    ...(typeof servidor.renueva === 'boolean' ? { renueva: servidor.renueva } : {}),
   };
 }
 
