@@ -9,6 +9,7 @@ import { useAjustes } from '@/features/ajustes/hooks/useAjustes';
 import { todoIncluido } from '@/features/ajustes/hooks/useDescargas';
 import { resumenRespuestas } from '@/domain/perfilInicial';
 import { FilaLibre, Toggle } from '@/features/ajustes/components/ControlesAjustes';
+import { FilaPrivacidadAnuncios } from '@/features/ajustes/components/FilaPrivacidadAnuncios';
 import { Identidad } from '@/features/ajustes/components/Identidad';
 import { SeccionRecordatorios } from '@/features/ajustes/components/SeccionRecordatorios';
 import { SeccionSesion, SeccionSonido } from '@/features/ajustes/components/SeccionSesion';
@@ -99,6 +100,7 @@ export function SettingsScreen() {
         <ListaFilas>
           <Fila icono="shield" titulo="Aviso de privacidad" detalle="Qué datos usa Wero y tus derechos" onPress={() => nav.navigate('LegalDoc', { doc: 'privacidad' })} />
           <Fila icono="book" titulo="Términos y condiciones" detalle="Las reglas para usar la app" onPress={() => nav.navigate('LegalDoc', { doc: 'terminos' })} />
+          <FilaPrivacidadAnuncios />
           <Fila icono="share" titulo="Copiar reporte de errores" detalle={DETALLE_REPORTE[reporte]} onPress={() => void copiarReporte()} />
         </ListaFilas>
 

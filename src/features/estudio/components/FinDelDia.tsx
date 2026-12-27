@@ -1,7 +1,8 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AvisoApagados, Button } from '@/shared/ui';
+import { AnuncioNativo, AvisoApagados, Button, OfertaPremio } from '@/shared/ui';
+import { entreActividades } from '@/services/anuncios';
 import type { RepasosApagados } from '@/domain/cola';
 import type { ListaEstudio } from '@/types';
 import { etiquetaProximoRepaso } from '@/domain/session';
@@ -56,6 +57,8 @@ export function FinDelDia({
   onVolver,
 }: Props) {
   const reducido = useMovimientoReducido();
+  const [premio, setPremio] = useState(false);
+  const cerrarPremio = useCallback(() => setPremio(false), []);
   const quedan = pendientes > 0;
   const sinNuevas = nuevasCatalogo === 0;
   const linea = resumen && resumen.total > 0 ? (
@@ -63,17 +66,25 @@ export function FinDelDia({
       {`${conteo(resumen.total, 'frase repasada', 'frases repasadas')} · ${conteo(resumen.correct, 'acierto')} · racha de ${conteo(resumen.streak, 'día')}`}
     </Text>
   ) : null;
+  // Only after having practiced: opening Estudiar with nothing to review is not finishing an activity.
+  const anuncio = resumen ? <AnuncioNativo onPremio={() => setPremio(true)} /> : null;
+  const oferta = resumen ? <OfertaPremio visible={premio} onCerrar={cerrarPremio} /> : null;
+  const alSalir = (ir: () => void) => () => (resumen ? entreActividades(ir) : ir());
 
   if (lista) {
     return (
-      <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.raiz} accessibilityLiveRegion="polite">
+      <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.flex} accessibilityLiveRegion="polite">
+        <ScrollView contentContainerStyle={styles.raiz}>
         <View style={styles.textos}>
           <Text style={styles.titulo} accessibilityRole="header">
             {linea ? 'Sesión terminada' : 'No hay frases que repasar'}
           </Text>
           {linea}
         </View>
-        <Button label={lista === 'mazo' ? 'Volver a mi mazo' : 'Volver a Se me atoran'} onPress={onVolver} full size="lg" />
+        {anuncio}
+        <Button label={lista === 'mazo' ? 'Volver a mi mazo' : 'Volver a Se me atoran'} onPress={alSalir(onVolver)} full size="lg" />
+        </ScrollView>
+        {oferta}
       </Animated.View>
     );
   }
@@ -81,9 +92,10 @@ export function FinDelDia({
   return (
     <Animated.View
       entering={reducido ? undefined : aparecerSubiendo()}
-      style={styles.raiz}
+      style={styles.flex}
       accessibilityLiveRegion="polite"
     >
+      <ScrollView contentContainerStyle={styles.raiz}>
       <View style={styles.textos}>
         <Text style={styles.titulo} accessibilityRole="header">
           {quedan || dePack ? 'Sesión terminada' : 'Terminaste por hoy'}
@@ -101,24 +113,28 @@ export function FinDelDia({
         ) : null}
         <AvisoApagados apagados={apagadas} onAjustes={onAjustes} />
       </View>
+      {anuncio}
 
       <View style={styles.acciones}>
         {quedan ? (
-          <Button label={`Seguir repasando (${pendientes})`} onPress={onSeguirRepasando} full size="lg" />
+          <Button label={`Seguir repasando (${pendientes})`} onPress={alSalir(onSeguirRepasando)} full size="lg" />
         ) : sinNuevas ? (
-          <Button label="Frases sueltas" onPress={onFrasesSueltas} full size="lg" />
+          <Button label="Frases sueltas" onPress={alSalir(onFrasesSueltas)} full size="lg" />
         ) : (
-          <Button label="Aprender frases nuevas" onPress={onAprenderNuevas} full size="lg" />
+          <Button label="Aprender frases nuevas" onPress={alSalir(onAprenderNuevas)} full size="lg" />
         )}
-        <Button label="Jugar" variant="secondary" onPress={onJugar} full />
+        <Button label="Jugar" variant="secondary" onPress={alSalir(onJugar)} full />
         <Button label="Volver" variant="ghost" onPress={onVolver} full />
       </View>
+      </ScrollView>
+      {oferta}
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  raiz: { flex: 1, justifyContent: 'center', padding: space.xl, gap: space.xl },
+  flex: { flex: 1 },
+  raiz: { flexGrow: 1, justifyContent: 'center', padding: space.xl, gap: space.xl },
   textos: { gap: space.sm },
   titulo: {
     fontFamily: font.family.heading,

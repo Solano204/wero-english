@@ -16,6 +16,8 @@ interface Props {
   style?: ViewStyle;
   /** Contenido fijo abajo, fuera del scroll. */
   footer?: ReactNode;
+  /** El anuncio de una pantalla de lista, fijo hasta abajo. Solo fuera de las pestañas y sin footer: nunca junto a un botón. */
+  banner?: ReactNode;
   /**
    * Flota sobre el contenido, justo encima del footer, sin ocupar lugar: aparecer o irse no
    * mueve nada. Solo sus hijos reciben toques. Sin footer, se apoya en el borde de abajo.
@@ -82,6 +84,7 @@ export function Screen({
   edges = ['top', 'bottom'],
   style,
   footer,
+  banner,
   flotante,
   fondo,
   encabezado,
@@ -141,7 +144,7 @@ export function Screen({
   const huecoAbajo = footer
     ? space.lg
     : altoPestanas > 0
-      ? altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.xl
+      ? altoPestanas + insetAbajo + space.xl
       : space.xxxl;
   // Dentro de las pestañas el hueco va al final y ninguna pantalla lo puede pisar con su `style` (Phrasal lo ponía en 0
   // y su lista acababa debajo de la barra). Sin scroll propio, la lista de adentro ya trae su respiro y se corta justo en la barra. Fuera de las pestañas, un juego sí puede quitarlo (`paddingBottom: 0`).
@@ -205,7 +208,7 @@ export function Screen({
           style={[
             styles.footer,
             altoPestanas > 0
-              ? { paddingBottom: altoPestanas + (ANUNCIOS_ACTIVOS ? layout.adBar : 0) + insetAbajo + space.md }
+              ? { paddingBottom: altoPestanas + insetAbajo + space.md }
               : edges.includes('bottom')
                 ? // El vidrio baja hasta la orilla: sin esto el área segura quedaba como una franja de otro tono.
                   { marginBottom: -insetAbajo, paddingBottom: space.lg + insetAbajo }
@@ -217,6 +220,7 @@ export function Screen({
           {footer}
         </View>
       ) : null}
+      {ANUNCIOS_ACTIVOS ? banner : null}
       {flotante && (!footer || (inicioFooter !== null && altoRaiz > 0)) ? (
         <View
           style={[styles.flotante, { bottom: footer && inicioFooter !== null ? altoRaiz - inicioFooter : 0 }]}

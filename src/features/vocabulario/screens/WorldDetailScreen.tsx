@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Carga, Header, Screen } from '@/shared/ui';
+import { AnuncioBanner, Carga, Header, Screen } from '@/shared/ui';
 import { Hueso, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { TarjetaPack } from '@/features/vocabulario/components/TarjetaPack';
 import { packIncluido } from '@/services/media';
@@ -14,7 +14,7 @@ export function WorldDetailScreen() {
   const { nav, carga, mundo, packs } = useDetalleMundo();
 
   return (
-    <Screen scroll>
+    <Screen scroll banner={<AnuncioBanner />}>
       <Header onBack={() => nav.goBack()} title={mundo?.nombre ?? 'Mundo'} subtitle={mundo?.descripcion} />
 
       <Carga

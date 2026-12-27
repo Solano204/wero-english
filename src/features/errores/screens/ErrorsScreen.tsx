@@ -1,7 +1,7 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { EmptyState, FilaChips, Header, Presionable, Screen } from '@/shared/ui';
+import { AnuncioBanner, EmptyState, FilaChips, Header, Presionable, Screen } from '@/shared/ui';
 import { ConteoEncabezado } from '@/shared/ui/ConteoEncabezado';
 import { Marcador } from '@/shared/ui/fx/Marcador';
 import { TarjetaError } from '@/features/errores/components/TarjetaError';
@@ -50,7 +50,7 @@ export function ErrorsScreen() {
   }
 
   return (
-    <Screen padded={false} style={styles.pantalla}>
+    <Screen padded={false} style={styles.pantalla} banner={<AnuncioBanner />}>
       <View style={styles.tope}>
         <Header
           onBack={() => nav.goBack()}

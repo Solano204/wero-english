@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { claveDe, desbloquear, getDesbloqueos } from '@/data/repos/desbloqueos';
 import type { TipoDesbloqueo } from '@/types';
 import * as ads from '@/services/anuncios';
+import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 
 /**
@@ -44,7 +45,7 @@ export const useUnlockStore = create<UnlockState>((set, get) => ({
   // Interruptor de monetización: sin anuncios, todo lo que se cerraba por
   // anuncio queda abierto, sin escribir en la base (así no hay nada que
   // migrar cuando el interruptor vuelva a `true`).
-  abierto: (tipo, id) => !ANUNCIOS_ACTIVOS || get().claves.has(claveDe(tipo, id)),
+  abierto: (tipo, id) => !(ANUNCIOS_ACTIVOS && MUROS_ACTIVOS) || get().claves.has(claveDe(tipo, id)),
 
   abrir: async (usuarioId, tipo, id) => {
     const clave = claveDe(tipo, id);
@@ -52,8 +53,8 @@ export const useUnlockStore = create<UnlockState>((set, get) => ({
 
     // Si hay anuncio cargado se muestra. Si no lo hay, se sigue de largo:
     // el contenido no se rehén de que el SDK esté disponible.
-    if (ads.isAvailable()) {
-      await ads.showRewarded();
+    if (ads.premioListo()) {
+      await ads.verPremio();
     }
 
     set((s) => {

@@ -7,6 +7,7 @@ import { olvidarSemilla } from '@/data/semilla/semillaAleatoria';
 import * as downloads from '@/services/descargas';
 import * as consentimiento from './consentimiento';
 import { signOut } from './auth';
+import { CLAVE_ANUNCIOS } from '@/services/anuncios';
 import { borrarGrabaciones } from '@/services/audio/grabaciones';
 import { borrarHistorialVoz } from '@/services/historialVoz';
 import { borrarDificiles } from '@/services/palabrasDificiles';
@@ -41,6 +42,7 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).
     `wero:nuevas-sin-contestar:${usuarioId}`,
+    CLAVE_ANUNCIOS,
   ]);
 }
 

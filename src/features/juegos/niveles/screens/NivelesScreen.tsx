@@ -12,6 +12,7 @@ import { ICONO_MODO } from '@/shared/navegacion/iconosModo';
 import { MODOS } from '@/shared/navegacion/modos';
 import type { ModoId } from '@/types/modos';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
+import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { aparecer, color, desaparecer, font, radius, shadow, space } from '@/theme';
 import { RUTA, useNivelesJuego } from '@/features/juegos/niveles/hooks/useNivelesJuego';
@@ -103,7 +104,7 @@ export function NivelesScreen() {
                   ListFooterComponent={
                     <Text style={styles.pie}>
                       Terminar un nivel abre el siguiente, saques una estrella o tres.
-                      {ANUNCIOS_ACTIVOS
+                      {ANUNCIOS_ACTIVOS && MUROS_ACTIVOS
                         ? ' El que sigue del último también se abre con «Ver anuncio y abrir».'
                         : ''}
                       {' '}Rejugar nunca te baja lo que ya tenías.

@@ -13,7 +13,7 @@ import Animated, {
   withTiming } from 'react-native-reanimated';
 import { InicioScreen } from '@/features/inicio/screens/InicioScreen';
 import { color, font, shadow, space, motionDuration, motionEasing } from '@/theme';
-import { AdBar, Icon, Presionable, type IconName } from '@/shared/ui';
+import { Icon, Presionable, type IconName } from '@/shared/ui';
 import { PildoraLiquida } from '@/app/navegacion/PildoraLiquida';
 import * as haptics from '@/services/haptics';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -194,11 +194,6 @@ export function TabNavigator() {
         options={{ title: 'Notas' }}
       />
       </Tab.Navigator>
-
-      {/* La barra va DEBAJO del tab bar, nunca encima. Tapar la
-          navegación con un anuncio es de las formas más rápidas de
-          perder a alguien. */}
-      <AdBar bottomInset={insets.bottom} />
     </View>
   );
 }

@@ -1,11 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Buscador, EmptyState, Header, Screen } from '@/shared/ui';
+import { AnuncioBanner, Buscador, EmptyState, Header, Screen } from '@/shared/ui';
 import { AvanceTemas } from '@/features/gramatica/components/AvanceTemas';
 import { BloqueGramatica } from '@/features/gramatica/components/BloqueGramatica';
 import { RenglonTema } from '@/features/gramatica/components/RenglonTema';
 import { conteo } from '@/domain/texto';
+import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space, aparecerSubiendo, escalon } from '@/theme';
 import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
@@ -19,7 +20,7 @@ import { useGramatica } from '@/features/gramatica/hooks/useGramatica';
  *
  * Cada tema dice en su campo `gratis` si está abierto. El resto pide un
  * anuncio, una vez, y queda abierto para siempre (solo con
- * ANUNCIOS_ACTIVOS). El campo es del tema, no de su posición: reordenar
+ * MUROS_ACTIVOS). El campo es del tema, no de su posición: reordenar
  * un bloque no cambia qué es gratis.
  */
 
@@ -27,7 +28,7 @@ export function GramaticaScreen() {
   const { nav, reducido, gramatica, clavesVistas, conNota, vistos, totalVistos, esperando, consulta, setConsulta, buscando, abierto, setAbierto, niveles, bloques, abrirTema } = useGramatica();
 
   return (
-    <Screen scroll>
+    <Screen scroll banner={<AnuncioBanner />}>
       <Header title="Gramática" subtitle={conteo(gramatica.temas.length, 'tema')} onBack={() => nav.goBack()} />
 
       <View style={styles.tope}>
@@ -55,7 +56,7 @@ export function GramaticaScreen() {
                       key={tema.id}
                       tema={tema}
                       niveles={niveles}
-                      cerrado={ANUNCIOS_ACTIVOS && !tema.gratis && !clavesVistas.has(`gramatica:${tema.id}`)}
+                      cerrado={ANUNCIOS_ACTIVOS && MUROS_ACTIVOS && !tema.gratis && !clavesVistas.has(`gramatica:${tema.id}`)}
                       conNota={conNota.has(tema.id)}
                       visto={vistos.has(tema.id)}
                       primero={n === 0}

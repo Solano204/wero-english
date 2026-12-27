@@ -14,6 +14,7 @@ import { COLUMNAS, aplanar, armarTramos, indiceDeNivel, indicesEncabezado, medir
 import { DEMORA_ESQUELETO_MS, useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { loadContent } from '@/data/contenido';
+import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { escalon, layout, motionDuration, motionLogro } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -144,7 +145,7 @@ export function useNivelesJuego() {
   );
   const tramos = useMemo(() => {
     const t = armarTramos(bandas, { total: def?.total ?? 0, siguiente, pagados, estrellas });
-    if (ANUNCIOS_ACTIVOS) return t;
+    if (ANUNCIOS_ACTIVOS && MUROS_ACTIVOS) return t;
     // Interruptor de monetización: sin anuncios no se ofrece abrir un nivel
     // adelantado. La celda se ve bloqueada, como cualquier otra a la que
     // todavía no le toca; la progresión real (`siguiente`, `pagados`) no cambia.

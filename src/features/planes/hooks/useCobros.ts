@@ -7,6 +7,7 @@ import { avisoDeCobro, type PlanEnVenta } from '@/domain/cobros';
 import { conSaldoServidor, saldoInicial } from '@/domain/minutosVoz';
 import type { SaldoServidor } from '@/domain/vozEnVivo';
 import { useAuthStore } from '@/estado/useAuthStore';
+import { quitarAnuncios } from '@/services/anuncios';
 import { comprarPlan, preciosDePlanes, restaurarCompras, type ResultadoCobro } from '@/services/cobros';
 import { saldoServidor } from '@/services/conversacionVoz';
 import { sinEsperar } from '@/services/fallas';
@@ -29,6 +30,7 @@ export function useCobros() {
   const tomarSaldo = useCallback(
     (s: SaldoServidor) => {
       if (usuarioId !== null) sinEsperar(guardarMinutos(usuarioId, conSaldoServidor(saldoInicial(VOZ), s)), 'planes:saldo');
+      if (s.plan === 'suscrito') quitarAnuncios();
       if (vivo.current) setMiPlan(s.plan === 'suscrito' ? (s.nivel ?? null) : null);
     },
     [usuarioId]

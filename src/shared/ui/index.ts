@@ -10,8 +10,9 @@ export { EmptyState } from './EmptyState';
 export { Header } from './Header';
 export { ErrorBoundary } from './ErrorBoundary';
 export {
-  AdBar,
-  AdFullScreen,
+  AnuncioBanner,
+  AnuncioNativo,
+  OfertaPremio,
   pedirRecompensa,
   razonMuro,
   type ResultadoMuro,

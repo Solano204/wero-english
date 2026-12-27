@@ -3,15 +3,18 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { TabNavigator } from './TabNavigator';
 import { limitePorPantalla } from './limitePantalla';
 import { navigate, navigationRef, volverAPestana } from '@/shared/navegacion/navigationRef';
+import type { User } from '@/types';
 import { NOTIF_TARGETS, type RootStackParams } from '@/types/rutas';
 // Solo lo del arranque se importa aquí: el resto de las pantallas se evalúa la
 // primera vez que se abre (ver `diferida`), no en el arranque en frío.
 import { AuthScreen } from '@/features/cuenta/screens/AuthScreen';
 import { BootScreen } from '@/app/arranque/BootScreen';
-import { COBROS_ACTIVOS } from '@/config/monetizacion';
+import { ANUNCIOS_ACTIVOS, COBROS_ACTIVOS } from '@/config/monetizacion';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { precargarDistractores } from '@/data/repos/distractores';
+import { prepararAnuncios, quitarAnuncios } from '@/services/anuncios';
+import { sinEsperar } from '@/services/fallas';
 import * as notifications from '@/services/notificaciones';
 import { color, motionDuration } from '@/theme';
 import { listoParaDiferidos } from '@/services/trasArranque';
@@ -45,10 +48,16 @@ export function RootNavigator() {
     if (status !== 'signed') return;
     const t = setTimeout(() => {
       precargarDistractores();
-      const sub = useAuthStore.getState().user?.google_sub;
-      if (COBROS_ACTIVOS && sub) void import('@/services/cobros').then((c) => c.enviarPendientes(sub));
+      const user = useAuthStore.getState().user;
+      const sub = user?.google_sub;
+      // Paid, but it was left halfway: with its plan back, the ads go away.
+      if (COBROS_ACTIVOS && sub) void import('@/services/cobros').then((c) => c.enviarPendientes(sub)).then((s) => s && quitarAnuncios());
+      if (ANUNCIOS_ACTIVOS && user) sinEsperar(conAnuncios(user), 'entrada:anuncios');
     }, PRECARGA_MS);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      quitarAnuncios();
+    };
   }, [status]);
 
   if (status === 'booting') {
@@ -166,6 +175,11 @@ export function RootNavigator() {
       {__DEV__ ? <Stack.Screen name="ProbarVoz" getComponent={() => require('@/features/ajustes/screens/ProbarVozScreen').ProbarVozScreen} /> : null}
     </Stack.Navigator>
   );
+}
+
+async function conAnuncios({ id, google_sub: sub }: User): Promise<void> {
+  const [{ admob }, { tienePlan }] = await Promise.all([import('@/services/admob'), import('@/services/planActual')]);
+  await prepararAnuncios(async () => useAuthStore.getState().user?.id !== id || tienePlan(id, sub ?? null), admob);
 }
 
 /** Las pantallas que son un modo (sesión, juegos) entran desde abajo. */

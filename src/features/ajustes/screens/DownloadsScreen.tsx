@@ -2,6 +2,7 @@ import React from 'react';
 import { conteo } from '@/domain/texto';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Card, Carga, EmptyState, Header, Icon, ProgressBar, Screen } from '@/shared/ui';
+import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space } from '@/theme';
 import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescargas';
@@ -73,7 +74,7 @@ export function DownloadsScreen() {
                           />
                         ) : (
                           <Button
-                            label={ANUNCIOS_ACTIVOS ? 'Ver anuncio y descargar' : 'Descargar'}
+                            label={ANUNCIOS_ACTIVOS && MUROS_ACTIVOS ? 'Ver anuncio y descargar' : 'Descargar'}
                             variant="secondary"
                             onPress={() => void descargar(p.id)}
                           />

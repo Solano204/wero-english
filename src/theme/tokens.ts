@@ -221,7 +221,6 @@ export const layout = {
   etiqueta: 22,
   /** Cuadro del ícono de una fila. */
   ficha: 40,
-  adBar: 56,
   filaModo: 56,
 } as const;
 

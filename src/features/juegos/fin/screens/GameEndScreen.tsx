@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { conteo } from '@/domain/texto';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, Card, Header, Screen } from '@/shared/ui';
+import { AnuncioNativo, Button, Card, Header, OfertaPremio, Screen } from '@/shared/ui';
+import { entreActividades } from '@/services/anuncios';
 import { FilaEstrellas } from '@/features/juegos/comun/FilaEstrellas';
 import { Confetti } from '@/shared/ui/feedback/Confetti';
 import { color, font, space, aparecer, aparecerSubiendo, motionDuration } from '@/theme';
@@ -26,8 +27,11 @@ import { useFinJuego } from '@/features/juegos/fin/hooks/useFinJuego';
  */
 export function GameEndScreen() {
   const { nav, juego, rondas, aciertos, nivel, umbrales, estrellas, salir, pct, merece, perfecta, tresEstrellas } = useFinJuego();
+  const [premio, setPremio] = useState(false);
+  const cerrarPremio = useCallback(() => setPremio(false), []);
 
   return (
+    <View style={styles.raiz}>
     <Screen scroll edges={['top', 'bottom']}>
       <Header onBack={() => nav.popTo('Main')} />
       <Confetti active={merece} />
@@ -96,6 +100,8 @@ export function GameEndScreen() {
         </Animated.View>
       ) : null}
 
+      <AnuncioNativo onPremio={() => setPremio(true)} />
+
       <View style={styles.acciones}>
         {/* Terminar abre el siguiente, saques las estrellas que saques.
             Antes este botón solo salía con una estrella o más, que era
@@ -106,9 +112,11 @@ export function GameEndScreen() {
             icon="arrow-right"
             iconAlFinal
             onPress={() =>
-              nav.replace(RUTA_JUEGO[juego] ?? 'Main', {
-                nivel: nivel + 1,
-              } as never)
+              entreActividades(() =>
+                nav.replace(RUTA_JUEGO[juego] ?? 'Main', {
+                  nivel: nivel + 1,
+                } as never)
+              )
             }
             full
             size="lg"
@@ -128,7 +136,7 @@ export function GameEndScreen() {
         <Button
           label="Volver a Practicar"
           variant={nivel ? 'secondary' : 'primary'}
-          onPress={salir}
+          onPress={() => entreActividades(salir)}
           full
           size={nivel ? 'md' : 'lg'}
         />
@@ -140,8 +148,9 @@ export function GameEndScreen() {
           full
         />
       </View>
-
     </Screen>
+    <OfertaPremio visible={premio} onCerrar={cerrarPremio} />
+    </View>
   );
 }
 
@@ -163,6 +172,7 @@ const NOMBRE: Record<string, string> = {
 };
 
 const styles = StyleSheet.create({
+  raiz: { flex: 1 },
   headWrap: { marginBottom: space.lg },
   head: { alignItems: 'center', gap: space.xs },
   marcador: {
