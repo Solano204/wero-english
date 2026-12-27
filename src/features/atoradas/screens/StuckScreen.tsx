@@ -1,11 +1,12 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
-import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { HuesoTarjeta, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Desatorar } from '@/features/atoradas/components/Desatorar';
 import { TarjetaAtorada } from '@/features/atoradas/components/TarjetaAtorada';
 import { color, font, layout, space } from '@/theme';
 import { conteo } from '@/domain/texto';
+import { FRASES_POR_LISTA } from '@/config/aprendizaje';
 import { Atorada, useAtoradas } from '@/features/atoradas/hooks/useAtoradas';
 
 /** Cuántas tarjetas entran animadas al abrir la pantalla; el resto aparece directo. */
@@ -26,12 +27,12 @@ const LOTE = 4;
  *
  * Cada frase es una sola tarjeta con su medidor de atasco; las que tienen más fallos van arriba y más grandes. Al abrir se
  * compara con la última visita (`atoradasVistas` en ajustes): las frases que ya no están atoradas aparecen arriba un
- * momento («Ya no se te atora») y luego queda la lista de ahora, que es lo que se guarda para la próxima. No hay un botón
- * principal en el pie: «Corregir N errores» (el verbo de Hoy y de Progreso) lleva a esta misma pantalla, y no existe otra
- * sesión para corregirlas.
+ * momento («Ya no se te atora») y luego queda la lista de ahora, que es lo que se guarda para la próxima. Quien sí quiera
+ * ejercitarlas tiene «Practicar estas N» en el pie: una sesión de Estudio solo con las de más fallos.
  */
 export function StuckScreen() {
-  const { nav, carga, items, mostrando, retirar, abrir } = useAtoradas();
+  const { nav, carga, items, mostrando, retirar, abrir, practicar } = useAtoradas();
+  const cuantas = Math.min(items.length, FRASES_POR_LISTA);
 
   const renderItem = ({ item, index }: ListRenderItemInfo<Atorada>) => (
     <TarjetaAtorada entry={item.entry} fallos={item.fallos} indice={index} animar={index < ANIMADAS} onAbrir={abrir} />
@@ -96,6 +97,11 @@ export function StuckScreen() {
         removeClippedSubviews
         maxToRenderPerBatch={LOTE}
       />
+      {cuantas > 0 ? (
+        <View style={styles.pie}>
+          <Button label={cuantas === 1 ? 'Practicar esta' : `Practicar estas ${cuantas}`} onPress={practicar} full size="lg" />
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -110,8 +116,9 @@ const styles = StyleSheet.create({
   // La lista llega hasta abajo: el respiro va en su contenido.
   pantalla: { paddingBottom: 0 },
   head: { paddingHorizontal: layout.screenPad, paddingTop: layout.screenPad },
-  list: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl },
+  list: { paddingHorizontal: layout.screenPad, paddingBottom: space.lg },
   sep: { height: space.md },
+  pie: { paddingHorizontal: layout.screenPad, paddingVertical: space.md },
   vacio: { paddingVertical: space.xxl },
   intro: {
     fontFamily: font.family.body,

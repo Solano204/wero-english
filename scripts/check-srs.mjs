@@ -672,4 +672,58 @@ await prueba('las plantillas respetan las reglas de tono del propio JSON (sin "e
   for (const t of TODAS) assert.ok(!/estudi|deber/i.test(t.texto), `${t.id}: ${t.texto}`);
 });
 
+// ── «Repasar mi mazo» y «Practicar estas N» (27 dic 2026) ────────────────
+const lista = (db, cual, limite = 10, filtro = FILTRO, usuario = 1) => ids(correr(db, sql.consultaLista(usuario, cual, filtro, limite)));
+
+await prueba('Mi mazo: solo las guardadas, toquen hoy o no, con el filtro de su pantalla; la que más espera va primero', () => {
+  const db = base({ entradas: 12, nivelDe: (id) => (id === 5 ? 3 : 1), filas: [
+    { entry_id: 1, favorito: 1, intervalo: 9, vence_en: AHORA + 9 * DIA, ultimo_repaso: AHORA - DIA },
+    { entry_id: 2, favorito: 1, intervalo: 3, vence_en: AHORA - 2 * DIA, ultimo_repaso: AHORA - 5 * DIA },
+    { entry_id: 3, favorito: 1 }, // guardada sin estudiarse
+    { entry_id: 4, favorito: 0, intervalo: 1, vence_en: AHORA - DIA, ultimo_repaso: AHORA - 2 * DIA },
+    { entry_id: 5, favorito: 1, vence_en: 1 }, // de un nivel apagado
+    { entry_id: 6, favorito: 1, vence_en: 1 }, // una regla de pronunciación
+  ] });
+  db.run("UPDATE entrada SET tipo = 'regla_fonetica' WHERE id = 6");
+  assert.deepEqual(lista(db, 'mazo', 10, { modoLimpio: false, niveles: [1] }), [3, 2, 1]);
+  assert.deepEqual(lista(db, 'mazo', 2), [3, 5]);
+  assert.deepEqual(lista(db, 'mazo', 10, FILTRO, 2), [], 'las de otra persona no');
+});
+
+await prueba('Se me atoran: 3 fallos o más y sin dominar, primero las de más fallos, como en su pantalla', () => {
+  const db = base({ entradas: 6, filas: [
+    { entry_id: 1, fallos: 3 }, { entry_id: 2, fallos: 7 }, { entry_id: 3, fallos: 2 },
+    { entry_id: 4, fallos: 9, dominada: 1 }, { entry_id: 5, fallos: 3 },
+  ] });
+  assert.deepEqual(lista(db, 'atoradas'), [2, 1, 5]);
+  assert.deepEqual(lista(db, 'atoradas', 1), [2]);
+  // El mismo umbral que la lista que se ve: si uno cambia, el botón ya no practicaría «estas».
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/data/repos/frases.ts'), 'utf8'), /minFallos = 3,[\s\S]*?WHERE t\.fallos >= \? AND t\.dominada = 0/);
+});
+
+await prueba('practicar una frase antes de su turno: atinarle no la adelanta ni la domina; fallarla sí cuenta', () => {
+  const estado = { ...estadoDe({ id: 1 }), repeticiones: 3, intervalo: 10, vence_en: AHORA + 5 * DIA, ultimo_repaso: AHORA - 5 * DIA, aciertos: 3 };
+  const contesta = (state, bien) => new StudySession({ due: [{ entry: entrada(1), state }], fresh: [], meta: 10, distractorsFor: () => [] }, AHORA)
+    .answer({ grade: bien ? 4 : 1, correct: bien, elapsedMs: 5000, usedHint: false }, AHORA).state;
+  let s = estado;
+  for (let i = 0; i < 6; i++) s = contesta(s, true);
+  assert.deepEqual(s, { ...estado, aciertos: 9, ultimo_repaso: AHORA }, 'seis veces el mismo día');
+  const mal = contesta(estado, false);
+  assert.deepEqual([mal.fallos, mal.repeticiones, mal.intervalo], [1, 0, 0]);
+  const aTiempo = contesta({ ...estado, vence_en: AHORA - 1 }, true);
+  assert.equal(aTiempo.repeticiones, 4, 'la que ya tocaba avanza como siempre');
+  assert.equal(contesta({ ...estado, intervalo: 0, repeticiones: 0 }, true).repeticiones, 1, 'la recién fallada que vuelve en la sesión también');
+});
+
+await prueba('la sesión de una lista: trae solo esas, lleva su nombre y al terminar regresa a ella', () => {
+  const leer = (f) => fs.readFileSync(path.join(ROOT, 'src/features/estudio', f), 'utf8');
+  const store = leer('hooks/useSessionStore.ts');
+  assert.match(store, /else if \(lista\) \{[\s\S]*?getListCards\(usuarioId, lista, filter, FRASES_POR_LISTA\);\s*due = cartas\.filter\(\(c\) => c\.state\.ultimo_repaso !== null\);\s*fresh = cartas\.filter\(\(c\) => c\.state\.ultimo_repaso === null\);/);
+  assert.equal(leer('hooks/useSesionEstudio.ts').split('lista: params?.lista,').length, 3, 'al abrir y al reintentar');
+  const p = leer('screens/StudyScreen.tsx');
+  assert.match(p, /params\.lista === 'mazo' \? 'Mi mazo' : 'Se me atoran'/);
+  assert.match(p, /lista=\{params\?\.lista\}/);
+  assert.match(leer('components/FinDelDia.tsx'), /if \(lista\) \{[\s\S]*?onPress=\{onVolver\}/);
+});
+
 console.log(`check:srs ok (${total} pruebas)`);

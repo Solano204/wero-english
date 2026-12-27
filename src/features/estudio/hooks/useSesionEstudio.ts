@@ -149,6 +149,7 @@ export function useSesionEstudio() {
       soloNuevas: params?.modo === 'nuevas',
       rutina: params?.modo === 'rutina',
       packId: params?.packId,
+      lista: params?.lista,
     });
     return () => reset();
     // Se arranca una sola vez al montar: las dependencias completas
@@ -225,6 +226,7 @@ export function useSesionEstudio() {
       soloNuevas,
       rutina: !soloNuevas && params?.modo === 'rutina',
       packId: params?.packId,
+      lista: params?.lista,
     });
   };
   const seguirRepasando = () => otraSesion(false);

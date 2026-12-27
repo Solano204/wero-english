@@ -1,13 +1,14 @@
 import { create } from 'zustand';
 import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinContestar';
 import { marcarRutinaHecha, nuevaRutina } from '@/data/repos/rutina';
-import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
+import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getListCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
 import { endSession, getNuevasHoy, getStreak, guardarAvance, startSession, touchStreak } from '@/data/repos/progreso';
 import { nuevaSemilla } from '@/data/semilla/semillaAleatoria';
 import { MAX_REINSERCIONES, armarSesion, filtroEstudio, type RepasosApagados } from '@/domain/cola';
 import { StudySession, etiquetaRepaso, gradeFrom } from '@/domain/session';
-import type { ContentFilter, SessionSummary, StudyCard } from '@/types';
+import { FRASES_POR_LISTA } from '@/config/aprendizaje';
+import type { ContentFilter, ListaEstudio, SessionSummary, StudyCard } from '@/types';
 import * as audio from '@/services/audio';
 import * as haptics from '@/services/haptics';
 import { registrarFalla } from '@/services/fallas';
@@ -67,7 +68,7 @@ interface SessionState {
     filter: ContentFilter,
     meta: number,
     nuevasPorDia: number,
-    opciones?: { soloNuevas?: boolean; rutina?: boolean; packId?: string }
+    opciones?: OpcionesSesion
   ) => Promise<void>;
   answer: (
     usuarioId: number,
@@ -81,8 +82,33 @@ interface SessionState {
   reset: () => void;
 }
 
+/** De qué es la sesión. Sin nada, la normal: lo vencido y las nuevas de hoy. */
+interface OpcionesSesion {
+  soloNuevas?: boolean;
+  rutina?: boolean;
+  packId?: string;
+  lista?: ListaEstudio;
+}
+
 type Cierre = Pick<SessionState, 'proximoRepaso' | 'nuevasCatalogo' | 'apagadas'>;
 const SIN_CIERRE: Cierre = { proximoRepaso: null, nuevasCatalogo: 0, apagadas: [] };
+const SIN_SESION = {
+  phase: 'idle' as Phase,
+  card: null,
+  siguienteImagen: null,
+  feedback: null,
+  summary: null,
+  done: 0,
+  goal: 0,
+  remaining: 0,
+  pendientes: 0,
+  seguidas: 0,
+  aciertos: 0,
+  avanzando: false,
+  ...SIN_CIERRE,
+  soloNuevas: false,
+  enRutina: false,
+};
 
 let engine: StudySession | null = null;
 let sesionId: number | null = null;
@@ -167,13 +193,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
     filter: ContentFilter,
     meta: number,
     nuevasPorDia: number,
-    soloNuevas: boolean,
-    rutina: boolean,
+    { soloNuevas, rutina, lista }: OpcionesSesion,
     packId?: string
   ): Promise<void> {
     const filtro = filtroEstudio(filter, packId);
     // Quien pide solo nuevas o un pack lo pidió a propósito: el tope diario de nuevas no le cierra la puerta.
-    const sinTope = soloNuevas || packId !== undefined;
+    const sinTope = Boolean(soloNuevas) || packId !== undefined;
     filtroSesion = filtro;
 
     let due: Awaited<ReturnType<typeof getDueCards>>;
@@ -186,6 +211,12 @@ export const useSessionStore = create<SessionState>((set, get) => {
       fresh = r.fresh;
       rutinaDia = r.dia;
       metaSesion = due.length + fresh.length;
+    } else if (lista) {
+      rutinaDia = null;
+      const cartas = await getListCards(usuarioId, lista, filter, FRASES_POR_LISTA);
+      due = cartas.filter((c) => c.state.ultimo_repaso !== null);
+      fresh = cartas.filter((c) => c.state.ultimo_repaso === null);
+      metaSesion = cartas.length;
     } else {
       rutinaDia = null;
       const sal = nuevaSemilla();
@@ -239,22 +270,8 @@ export const useSessionStore = create<SessionState>((set, get) => {
   }
 
   return {
-  phase: 'idle',
-  card: null,
-  siguienteImagen: null,
-  feedback: null,
-  summary: null,
-  done: 0,
-  goal: 0,
-  remaining: 0,
+  ...SIN_SESION,
   dueCount: 0,
-  pendientes: 0,
-  seguidas: 0,
-  aciertos: 0,
-  avanzando: false,
-  ...SIN_CIERRE,
-  soloNuevas: false,
-  enRutina: false,
 
   refreshCounts: async (usuarioId, filter) => {
     const n = await countDue(usuarioId, filter);
@@ -266,7 +283,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     const rutina = Boolean(opciones?.rutina);
     set({ phase: 'loading', feedback: null, summary: null, pendientes: 0, soloNuevas, enRutina: rutina });
     try {
-      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, soloNuevas, rutina, opciones?.packId);
+      await armarYEmpezar(usuarioId, filter, meta, nuevasPorDia, { soloNuevas, rutina, lista: opciones?.lista }, opciones?.packId);
     } catch (err) {
       if (__DEV__) console.warn('[estudio] no se pudo armar la sesión', err);
       engine = null;
@@ -373,23 +390,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     limpiarAvanzarTimer();
     audio.stop();
     audio.reiniciaRacha();
-    set({
-      phase: 'idle',
-      card: null,
-      siguienteImagen: null,
-      feedback: null,
-      summary: null,
-      done: 0,
-      goal: 0,
-      remaining: 0,
-      pendientes: 0,
-      seguidas: 0,
-      aciertos: 0,
-      avanzando: false,
-      ...SIN_CIERRE,
-      soloNuevas: false,
-      enRutina: false,
-    });
+    set(SIN_SESION);
   },
   };
 });

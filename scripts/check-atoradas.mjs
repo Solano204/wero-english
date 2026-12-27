@@ -111,7 +111,11 @@ await prueba('lo que no se toca: `toggleFavorite`, el orden de `getFavorites` y 
   assert.match(q, /WHERE \$\{f\.sql\} AND t\.favorito = 1\s*ORDER BY t\.ultimo_repaso DESC NULLS LAST, e\.id ASC;/, 'el orden de siempre: aún no se guarda la fecha en que se guardó');
   assert.ok(!/guardada_en|fecha_guardado/.test(leer('src/data/esquema.ts')), 'no se agregó ninguna columna');
   const mazoScreen = sinComentarios(leer('src/features/mazo/screens/DeckScreen.tsx'));
-  assert.ok(!/upsertCardState|useSessionStore|calificar|Repasar/.test(mazoScreen), 'Mi mazo no toca SM-2 ni ofrece «Repasar»');
+  // 27 dic 2026 (autorizado por Javier): ya ofrece «Repasar mi mazo». La pantalla sigue sin tocar SM-2: eso lo hace Estudio.
+  assert.ok(!/upsertCardState|useSessionStore|calificar/.test(mazoScreen), 'Mi mazo no toca SM-2');
+  assert.match(mazoScreen, /const repasar = \(\) => nav\.navigate\('Study', \{ lista: 'mazo' \}\);/);
+  assert.match(mazoScreen, /items\.some\(\(e\) => e\.tipo !== 'regla_fonetica'\) \? \(\s*<View style=\{styles\.pie\}>\s*<Button label="Repasar mi mazo" onPress=\{repasar\}/, 'sin frases que se puedan repasar no hay botón');
+  assert.ok(mazoScreen.indexOf('<AvisoDeshacer') < mazoScreen.indexOf('<View style={styles.pie}>'), 'el aviso flota sobre la lista, no sobre el botón');
 });
 
 await prueba('el aviso dura 5 s, «Deshacer» regresa la frase y un fallo de la base la regresa sola', () => {
@@ -206,7 +210,12 @@ await prueba('qué cuenta como atorada no cambió (fallos >= 3 y no dominada) y 
   assert.match(sinComentarios(leer('src/features/atoradas/screens/StuckScreen.tsx')), /getStuckEntries\(user\.id, 3, 30\)/, 'el mismo umbral de siempre');
   const pantalla = sinComentarios(leer('src/features/atoradas/screens/StuckScreen.tsx'));
   assert.ok(!/upsertCardState|useSessionStore|calificar/.test(pantalla), 'Se me atoran no toca SM-2');
-  assert.ok(!/<Button\b[^>]*variant="primary"|Corregir/.test(pantalla), 'sin botón principal: «Corregir N errores» lleva a esta misma pantalla');
+  // 27 dic 2026 (autorizado por Javier): el único botón es «Practicar estas N», con las que caben en una sesión.
+  assert.ok(!/Corregir/.test(pantalla), '«Corregir N errores» lleva a esta misma pantalla');
+  assert.deepEqual(pantalla.match(/<Button\b/g), ['<Button'], 'un solo botón');
+  assert.match(pantalla, /const cuantas = Math\.min\(items\.length, FRASES_POR_LISTA\);/);
+  assert.match(pantalla, /cuantas > 0 \? \([\s\S]*cuantas === 1 \? 'Practicar esta' : `Practicar estas \$\{cuantas\}`\} onPress=\{practicar\}/);
+  assert.match(pantalla, /const practicar = \(\) => nav\.navigate\('Study', \{ lista: 'atoradas' \}\);/);
   const hoy = leer('src/features/practicar/logic/hoy.ts');
   assert.match(hoy, /if \(atoradas > 0\) return \{ modo: 'atoran', motivo: 'atoradas' \};/, 'hoy.ts manda a esta pantalla');
   assert.match(leer('src/shared/navegacion/modos.ts'), /ir: \(nav\) => nav\.navigate\('Stuck'\),/);

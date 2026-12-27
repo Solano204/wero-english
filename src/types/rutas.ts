@@ -1,5 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
-import type { Entry, JuegoId } from '@/types';
+import type { Entry, JuegoId, ListaEstudio } from '@/types';
 import type { DocLegal } from '@/types/legal';
 import type { OrigenNota } from '@/types/notas';
 
@@ -11,8 +11,8 @@ export type RootStackParams = {
   Onboarding: undefined;
   Main: NavigatorScreenParams<MainTabParams> | undefined;
 
-  /** `modo: 'nuevas'`: solo nuevas; `'rutina'`: rutina diaria de 10 frases. */
-  Study: { packId?: string; modo?: 'nuevas' | 'rutina' } | undefined;
+  /** `modo: 'nuevas'`: solo nuevas; `'rutina'`: rutina diaria de 10 frases; `lista`: solo las de Mi mazo o las atoradas. */
+  Study: { packId?: string; modo?: 'nuevas' | 'rutina'; lista?: ListaEstudio } | undefined;
 
   Detail: { entryId: number };
   PackDetail: { packId: string };

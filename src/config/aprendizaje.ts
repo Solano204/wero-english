@@ -13,3 +13,6 @@
 export type OrdenNuevas = 'aleatorio' | 'aleatorio_por_nivel';
 
 export const ORDEN_NUEVAS: OrdenNuevas = 'aleatorio';
+
+/** Cuántas frases trae como mucho una sesión de «Repasar mi mazo» o «Practicar estas»: corta, para terminarla de una vez. */
+export const FRASES_POR_LISTA = 10;

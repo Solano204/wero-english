@@ -43,7 +43,7 @@ await prueba('la racha: abrir Estudiar y salir no la toca; contestar una sí la 
     'src/data/repos/rutina.ts': nada(['marcarRutinaHecha', 'nuevaRutina']),
     'src/data/repos/tarjetas.ts': `${nada(['getProximoRepaso', 'upsertCardState'])}
       export const countDue = async () => 0; export const countNew = async () => 0;
-      export const getVencidasApagadas = async () => []; export const getDueCards = async () => [];
+      export const getVencidasApagadas = async () => []; export const getDueCards = async () => []; export const getListCards = async () => [];
       export const getNewCards = async () => globalThis.__nuevas;`,
     'src/data/repos/distractores.ts': 'export const precargarOpcionesSesion = async () => ({ distractorMap: new Map(), wordMap: new Map() });',
     'src/data/semilla/semillaAleatoria.ts': 'export const nuevaSemilla = () => 1;',

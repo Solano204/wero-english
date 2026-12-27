@@ -121,5 +121,7 @@ export function useMazo() {
 
   const abrir = (e: Entry) => nav.navigate('Detail', { entryId: e.id });
 
-  return { nav, reducido, carga, items, aviso, reinsertada, nombreMundo, quitar, deshacer, abrir };
+  const repasar = () => nav.navigate('Study', { lista: 'mazo' });
+
+  return { nav, reducido, carga, items, aviso, reinsertada, nombreMundo, quitar, deshacer, abrir, repasar };
 }

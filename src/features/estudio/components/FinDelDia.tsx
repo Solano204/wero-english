@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AvisoApagados, Button } from '@/shared/ui';
 import type { RepasosApagados } from '@/domain/cola';
+import type { ListaEstudio } from '@/types';
 import { etiquetaProximoRepaso } from '@/domain/session';
 import { aparecerSubiendo, color, font, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
@@ -21,6 +22,8 @@ interface Props {
   apagadas: readonly RepasosApagados[];
   /** La sesión fue de un solo pack: los conteos son de ese pack, no de todo el día. */
   dePack: boolean;
+  /** La sesión fue de una lista de la persona: solo se dice cómo le fue y se vuelve a ella. */
+  lista?: ListaEstudio;
   onAjustes: () => void;
   onSeguirRepasando: () => void;
   onAprenderNuevas: () => void;
@@ -44,6 +47,7 @@ export function FinDelDia({
   nuevasCatalogo,
   apagadas,
   dePack,
+  lista,
   onAjustes,
   onSeguirRepasando,
   onAprenderNuevas,
@@ -54,6 +58,25 @@ export function FinDelDia({
   const reducido = useMovimientoReducido();
   const quedan = pendientes > 0;
   const sinNuevas = nuevasCatalogo === 0;
+  const linea = resumen && resumen.total > 0 ? (
+    <Text style={styles.linea}>
+      {`${conteo(resumen.total, 'frase repasada', 'frases repasadas')} · ${conteo(resumen.correct, 'acierto')} · racha de ${conteo(resumen.streak, 'día')}`}
+    </Text>
+  ) : null;
+
+  if (lista) {
+    return (
+      <Animated.View entering={reducido ? undefined : aparecerSubiendo()} style={styles.raiz} accessibilityLiveRegion="polite">
+        <View style={styles.textos}>
+          <Text style={styles.titulo} accessibilityRole="header">
+            {linea ? 'Sesión terminada' : 'No hay frases que repasar'}
+          </Text>
+          {linea}
+        </View>
+        <Button label={lista === 'mazo' ? 'Volver a mi mazo' : 'Volver a Se me atoran'} onPress={onVolver} full size="lg" />
+      </Animated.View>
+    );
+  }
 
   return (
     <Animated.View
@@ -65,11 +88,7 @@ export function FinDelDia({
         <Text style={styles.titulo} accessibilityRole="header">
           {quedan || dePack ? 'Sesión terminada' : 'Terminaste por hoy'}
         </Text>
-        {resumen && resumen.total > 0 ? (
-          <Text style={styles.linea}>
-            {`${conteo(resumen.total, 'frase repasada', 'frases repasadas')} · ${conteo(resumen.correct, 'acierto')} · racha de ${conteo(resumen.streak, 'día')}`}
-          </Text>
-        ) : null}
+        {linea}
         {quedan ? (
           <Text style={styles.linea}>{`Te quedan ${conteo(pendientes, 'repaso', 'repasos')} ${dePack ? 'de este pack' : 'para hoy'}.`}</Text>
         ) : proximoRepaso !== null ? (

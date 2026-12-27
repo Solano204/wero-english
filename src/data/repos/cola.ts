@@ -1,5 +1,5 @@
 import { addDays, dayKey, startOfDay } from '@/domain/fechas';
-import type { CardState, ContentFilter } from '@/types';
+import type { CardState, ContentFilter, ListaEstudio } from '@/types';
 import { ORDEN_NUEVAS, type OrdenNuevas } from '@/config/aprendizaje';
 
 /**
@@ -271,6 +271,27 @@ export function consultaDominadas(usuarioId: number, filter: ContentFilter): Con
 export function consultaVencidas(usuarioId: number, filter: ContentFilter, limite: number, now: number): Consulta {
   const f = buildFilter(filter);
   return { sql: sqlVencidas(f.sql), params: [usuarioId, ...f.args, now, startOfDay(now), limite] };
+}
+
+/**
+ * Las frases de una lista de la persona, toquen hoy o no, hasta `limite`. El mazo respeta el filtro, como su pantalla, y
+ * empieza por la que lleva más tiempo esperando; las atoradas son las de `getStuckEntries`, las de más fallos primero.
+ */
+export function consultaLista(usuarioId: number, lista: ListaEstudio, filter: ContentFilter, limite: number): Consulta {
+  const f = buildFilter(filter);
+  const [donde, args, orden] =
+    lista === 'mazo' ? [`${f.sql} AND t.favorito = 1`, f.args, 't.vence_en ASC'] : ['t.fallos >= 3 AND t.dominada = 0', [], 't.fallos DESC'];
+  return {
+    sql: `SELECT e.*, t.repeticiones, t.intervalo, t.facilidad,
+            t.vence_en, t.ultimo_repaso, t.fallos, t.aciertos,
+            t.dominada, t.favorito
+       FROM entrada e
+       JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+      WHERE ${donde} AND ${SIN_REGLAS}
+      ORDER BY ${orden}, e.id ASC
+      LIMIT ?;`,
+    params: [usuarioId, ...args, limite],
+  };
 }
 
 /** Frases sin turno, hasta `limite`, en el orden propio del usuario (su `semilla`). */

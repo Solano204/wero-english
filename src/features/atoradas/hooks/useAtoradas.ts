@@ -81,5 +81,7 @@ export function useAtoradas() {
 
   const abrir = (e: Entry) => nav.navigate('Detail', { entryId: e.id });
 
-  return { nav, carga, items, mostrando, retirar, abrir };
+  const practicar = () => nav.navigate('Study', { lista: 'atoradas' });
+
+  return { nav, carga, items, mostrando, retirar, abrir, practicar };
 }

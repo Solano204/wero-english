@@ -15,6 +15,9 @@ export type ExerciseKind =
   | 'dictado'
   | 'escribir';
 
+/** Las sesiones de una lista de la persona: sus frases guardadas o las que se le atoran. */
+export type ListaEstudio = 'mazo' | 'atoradas';
+
 /** Cómo se responde cada ejercicio. Lo consume StudyCardView. */
 export type AnswerMode = 'choice' | 'tiles' | 'type';
 

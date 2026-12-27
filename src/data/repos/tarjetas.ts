@@ -1,10 +1,10 @@
 import { getDb } from '@/data/cliente';
 import { correr, type Parte } from './lote';
-import { consultaContarVencidas, consultaDiagnosticoCola, consultaNuevas, consultaContarNuevas, consultaProximoRepaso, semillaDeSesion, consultaVencidas, consultaVencidasPorNivel, paramsUpsertTarjeta, SQL_UPSERT_TARJETA } from './cola';
+import { consultaContarVencidas, consultaDiagnosticoCola, consultaLista, consultaNuevas, consultaContarNuevas, consultaProximoRepaso, semillaDeSesion, consultaVencidas, consultaVencidasPorNivel, paramsUpsertTarjeta, SQL_UPSERT_TARJETA } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
 import { semillaDe } from '@/data/semilla/semillaAleatoria';
 import type { RepasosApagados } from '@/domain/cola';
-import type { CardState, ContentFilter, Entry } from '@/types';
+import type { CardState, ContentFilter, Entry, ListaEstudio } from '@/types';
 
 /**
  * La cola de estudio y el estado SM-2 de cada tarjeta: qué toca hoy, qué es nuevo y cómo se guarda cada repaso.
@@ -53,6 +53,14 @@ export async function getDueCards(
 ): Promise<{ entry: Entry; state: CardState }[]> {
   const db = await getDb();
   const q = consultaVencidas(usuarioId, filter, limit, now);
+  const rows = await db.getAllAsync<QueueRow>(q.sql, q.params);
+  return rows.map((r) => ({ entry: toEntry(r), state: rowToState(r) }));
+}
+
+/** Las de Mi mazo o las atoradas, toquen hoy o no (ver `consultaLista`). */
+export async function getListCards(usuarioId: number, lista: ListaEstudio, filter: ContentFilter, limit: number): Promise<{ entry: Entry; state: CardState }[]> {
+  const db = await getDb();
+  const q = consultaLista(usuarioId, lista, filter, limit);
   const rows = await db.getAllAsync<QueueRow>(q.sql, q.params);
   return rows.map((r) => ({ entry: toEntry(r), state: rowToState(r) }));
 }

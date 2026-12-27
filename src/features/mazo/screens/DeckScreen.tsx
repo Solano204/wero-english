@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { Button, Carga, EmptyState, Header, Screen } from '@/shared/ui';
 import { HuesoTarjeta, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { ConteoEncabezado } from '@/shared/ui/ConteoEncabezado';
 import { Marcador } from '@/shared/ui/fx/Marcador';
@@ -26,15 +26,14 @@ const REACOMODO = reacomodarResorte();
 /**
  * P-17, mi mazo: las guardadas con estrella, cada una como una tarjeta con su karaoke y su grupo Inglés · Español. Bajo el
  * título, cuántas hay con el `Marcador`, que baja al quitar. El orden es el de siempre (lo último que repasaste primero): no se
- * guarda la fecha en que se guardó una frase. Aquí no hay «Repasar»: la sesión de estudio no recibe listas sin tocar SM-2
- * ni la cola del día.
+ * guarda la fecha en que se guardó una frase. «Repasar mi mazo» abre una sesión de Estudio solo con estas frases.
  *
  * Quitar: deslizar la tarjeta, mantenerla presionada o la acción del lector de pantalla. La tarjeta se va, las de abajo
  * suben con resorte y un aviso («Quitada de tu mazo · Deshacer») dura 5 s; «Deshacer» la regresa a su lugar. Hay un solo
  * pendiente: quitar otra confirma la anterior. La base se actualiza al quitar, no al vencer el aviso.
  */
 export function DeckScreen() {
-  const { nav, reducido, carga, items, aviso, reinsertada, nombreMundo, quitar, deshacer, abrir } = useMazo();
+  const { nav, reducido, carga, items, aviso, reinsertada, nombreMundo, quitar, deshacer, abrir, repasar } = useMazo();
 
   const renderItem = ({ item, index }: ListRenderItemInfo<Entry>) => (
     <TarjetaGuardada
@@ -91,36 +90,44 @@ export function DeckScreen() {
           }
         />
       </View>
-      {items.length === 0 ? (
-        <View style={styles.vacio}>{vacio}</View>
-      ) : (
-        <Animated.FlatList
-          data={items}
-          keyExtractor={claveEntrada}
-          renderItem={renderItem}
-          itemLayoutAnimation={reducido ? undefined : REACOMODO}
-          contentContainerStyle={styles.list}
-          ItemSeparatorComponent={Separador}
-          ListHeaderComponent={
-            <Text style={styles.intro}>
-              Las frases que marcaste con estrella. Para apuntes con tus palabras, usa{' '}
-              <Text style={styles.enlace} accessibilityRole="link" onPress={() => nav.popTo('Main', { screen: 'Notas' })}>
-                Mis notas
+      {/* El aviso flota sobre la lista, nunca sobre el botón de abajo. */}
+      <View style={styles.cuerpo}>
+        {items.length === 0 ? (
+          <View style={styles.vacio}>{vacio}</View>
+        ) : (
+          <Animated.FlatList
+            data={items}
+            keyExtractor={claveEntrada}
+            renderItem={renderItem}
+            itemLayoutAnimation={reducido ? undefined : REACOMODO}
+            contentContainerStyle={styles.list}
+            ItemSeparatorComponent={Separador}
+            ListHeaderComponent={
+              <Text style={styles.intro}>
+                Las frases que marcaste con estrella. Para apuntes con tus palabras, usa{' '}
+                <Text style={styles.enlace} accessibilityRole="link" onPress={() => nav.popTo('Main', { screen: 'Notas' })}>
+                  Mis notas
+                </Text>
+                .
               </Text>
-              .
-            </Text>
-          }
-          initialNumToRender={ANIMADAS}
-          windowSize={7}
-          maxToRenderPerBatch={LOTE}
-        />
-      )}
-      {aviso ? (
-        <AvisoDeshacer
-          key={aviso.id}
-          texto={aviso.tipo === 'quitada' ? 'Quitada de tu mazo' : 'No se pudo actualizar tu mazo. Intenta otra vez.'}
-          onDeshacer={aviso.tipo === 'quitada' ? deshacer : undefined}
-        />
+            }
+            initialNumToRender={ANIMADAS}
+            windowSize={7}
+            maxToRenderPerBatch={LOTE}
+          />
+        )}
+        {aviso ? (
+          <AvisoDeshacer
+            key={aviso.id}
+            texto={aviso.tipo === 'quitada' ? 'Quitada de tu mazo' : 'No se pudo actualizar tu mazo. Intenta otra vez.'}
+            onDeshacer={aviso.tipo === 'quitada' ? deshacer : undefined}
+          />
+        ) : null}
+      </View>
+      {items.some((e) => e.tipo !== 'regla_fonetica') ? (
+        <View style={styles.pie}>
+          <Button label="Repasar mi mazo" onPress={repasar} full size="lg" />
+        </View>
       ) : null}
     </Screen>
   );
@@ -144,7 +151,9 @@ const styles = StyleSheet.create({
     marginBottom: space.md,
   },
   enlace: { fontFamily: font.family.bodyStrong, color: color.accent },
+  cuerpo: { flex: 1 },
   vacio: { flex: 1, paddingHorizontal: layout.screenPad },
-  list: { paddingHorizontal: layout.screenPad, paddingBottom: space.xxxl },
+  list: { paddingHorizontal: layout.screenPad, paddingBottom: space.lg },
   sep: { height: space.md },
+  pie: { paddingHorizontal: layout.screenPad, paddingVertical: space.md },
 });

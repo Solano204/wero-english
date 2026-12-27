@@ -221,6 +221,13 @@ export class StudySession {
       state = { ...state, intervalo: 1, vence_en: startOfDay(addDays(now, 1)) };
     }
 
+    // Practicada antes de su turno (Mi mazo, Se me atoran): atinarle no la adelanta, o repasarla varias veces el mismo
+    // día la daría por dominada. Fallarla sí cuenta.
+    const previa = pending.card.state;
+    if (grade !== 1 && previa.ultimo_repaso !== null && previa.intervalo > 0 && previa.vence_en > now) {
+      state = { ...previa, aciertos: previa.aciertos + 1, ultimo_repaso: now };
+    }
+
     this.answered++;
     if (this.freshIds.has(pending.card.entry.id)) this.newSeen.add(pending.card.entry.id);
     if (result.correct) {
