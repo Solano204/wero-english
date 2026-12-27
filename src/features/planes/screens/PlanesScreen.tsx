@@ -23,7 +23,7 @@ export function PlanesScreen() {
       scroll
       footer={
         <View style={styles.pie}>
-          <Button label="Muy pronto" onPress={() => undefined} disabled full size="lg" />
+          <Button label="Muy pronto" variant="secondary" onPress={() => undefined} disabled full size="lg" style={styles.pronto} />
           <Text style={styles.letraChica}>Todavía no se puede comprar. Cuando esté listo, se renovará cada mes y podrás cancelar en Google Play.</Text>
         </View>
       }
@@ -52,7 +52,7 @@ export function PlanesScreen() {
         <View style={styles.gratis}>
           <Text style={styles.gratisTexto}>
             <Text style={styles.gratisFuerte}>Plan gratis:</Text>
-            {` toda la app${ANUNCIOS_ACTIVOS ? ' con anuncios' : ''} y ${VOZ.minutosPrueba} minutos de prueba de Hablar con Wero.`}
+            {` toda la app${ANUNCIOS_ACTIVOS ? ' con anuncios' : ''}, ${VOZ.minutosPrueba} minutos de plática libre y ${VOZ.minutosPruebaPalabra} de Practica una palabra, una sola vez.`}
           </Text>
         </View>
       </View>
@@ -130,5 +130,7 @@ const styles = StyleSheet.create({
   gratisTexto: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.45, color: color.textMuted },
   gratisFuerte: { fontFamily: font.family.bodyStrong, color: color.text },
   pie: { gap: space.sm },
+  // Solo aquí un botón apagado va sin transparencia: su texto tiene que leerse.
+  pronto: { opacity: 1, borderWidth: 0, backgroundColor: color.surfaceAlt },
   letraChica: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, textAlign: 'center' },
 });

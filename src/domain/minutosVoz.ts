@@ -1,6 +1,9 @@
 /** Los minutos de la conversación de voz de una persona, en segundos. Los números llegan de config/voz.ts. */
 export type PlanVoz = 'prueba' | 'suscrito';
 
+/** Plática libre o «Practica una palabra»: en la prueba gratis cada uno tiene su bolsa; un plan de paga las comparte. */
+export type ModoVoz = 'libre' | 'palabra';
+
 export interface SaldoVoz {
   plan: PlanVoz;
   usadosSeg: number;
@@ -12,6 +15,7 @@ export interface SaldoVoz {
 export interface ReglasVoz {
   minutosIncluidosMes: number;
   minutosPrueba: number;
+  minutosPruebaPalabra: number;
   zonaHorariaMinutos: number;
   avisoPocosSeg: number;
 }
@@ -23,9 +27,13 @@ export function proximoReinicio(ahora: number, r: ReglasVoz): number {
   return Date.UTC(local.getUTCFullYear(), local.getUTCMonth() + 1, 1) - offset;
 }
 
+/** Cuántos minutos tiene en total: los del plan, o los de la prueba de ese modo. */
+export const minutosDelPlan = (plan: PlanVoz, r: ReglasVoz, modo: ModoVoz = 'libre'): number =>
+  plan === 'suscrito' ? r.minutosIncluidosMes : modo === 'palabra' ? r.minutosPruebaPalabra : r.minutosPrueba;
+
 /** Quien nunca ha hablado: la prueba completa, una sola vez. */
-export function saldoInicial(r: ReglasVoz): SaldoVoz {
-  return { plan: 'prueba', usadosSeg: 0, disponiblesSeg: r.minutosPrueba * 60, reinicioEn: null };
+export function saldoInicial(r: ReglasVoz, modo: ModoVoz = 'libre'): SaldoVoz {
+  return { plan: 'prueba', usadosSeg: 0, disponiblesSeg: minutosDelPlan('prueba', r, modo) * 60, reinicioEn: null };
 }
 
 /** Un suscriptor cuyo mes ya pasó vuelve a tener sus minutos del mes. La prueba no se renueva. */

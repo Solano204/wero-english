@@ -21,10 +21,11 @@ export function guardarVoz(nombre: string, valor: unknown, texto: string = JSON.
   f.write(texto);
 }
 
-/** What was kept under this name, or null. `llaveVieja`: where it used to live in AsyncStorage. */
-export async function leerVoz(nombre: string, llaveVieja: string): Promise<unknown> {
+/** What was kept under this name, or null. `llaveVieja`: where it used to live in AsyncStorage, if it ever did. */
+export async function leerVoz(nombre: string, llaveVieja?: string): Promise<unknown> {
   const f = archivo(nombre);
   if (f.exists) return JSON.parse(await f.text());
+  if (llaveVieja === undefined) return null;
   const viejo = await AsyncStorage.getItem(llaveVieja);
   if (viejo === null) return null;
   const valor: unknown = JSON.parse(viejo);
@@ -33,8 +34,8 @@ export async function leerVoz(nombre: string, llaveVieja: string): Promise<unkno
   return valor;
 }
 
-export async function borrarVoz(nombre: string, llaveVieja: string): Promise<void> {
+export async function borrarVoz(nombre: string, llaveVieja?: string): Promise<void> {
   const f = archivo(nombre);
   if (f.exists) f.delete();
-  await AsyncStorage.removeItem(llaveVieja);
+  if (llaveVieja !== undefined) await AsyncStorage.removeItem(llaveVieja);
 }

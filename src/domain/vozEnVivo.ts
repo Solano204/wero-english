@@ -3,6 +3,7 @@
  * el modelo, sus instrucciones y la llave los pone el Worker. Aquí no hay red ni audio: solo qué se manda y qué
  * significa lo que llega.
  */
+import type { ModoVoz } from './minutosVoz';
 import type { ErrorVoz } from './transcripcionVoz';
 
 
@@ -33,7 +34,15 @@ export type EventoVoz =
 export interface SaldoServidor {
   plan: 'prueba' | 'suscrito';
   disponibleSeg: number;
+  /** Los de «Practica una palabra». Falta si el Worker es anterior a ese modo. */
+  palabraSeg?: number;
   reinicioMs: number | null;
+}
+
+/** The same answer, with the seconds of that mode in `disponibleSeg`. Null: this Worker does not know the mode. */
+export function saldoDelModo(s: SaldoServidor, modo: ModoVoz): SaldoServidor | null {
+  if (modo === 'libre') return s;
+  return typeof s.palabraSeg === 'number' && Number.isFinite(s.palabraSeg) ? { ...s, disponibleSeg: s.palabraSeg } : null;
 }
 
 const MOTIVOS: readonly MotivoFin[] = ['sin_minutos', 'tope_global', 'sesion_max', 'cerrada', 'error'];
@@ -194,9 +203,9 @@ export function errorDeApertura(mensaje: unknown): ErrorConexion {
   return 'red';
 }
 
-/** `https://…` del Worker → `wss://…/voz`. */
-export function urlDelSocket(workerUrl: string): string {
-  return `${workerUrl.replace(/^http/, 'ws').replace(/\/+$/, '')}/voz`;
+/** `https://…` del Worker → `wss://…/voz`; con la palabra que se va a practicar, si hay. */
+export function urlDelSocket(workerUrl: string, palabra = ''): string {
+  return `${workerUrl.replace(/^http/, 'ws').replace(/\/+$/, '')}/voz${palabra ? `?palabra=${encodeURIComponent(palabra)}` : ''}`;
 }
 
 /** The Worker's own voice session for an account: what the app keeps so it does not ask Google again. */

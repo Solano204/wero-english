@@ -517,8 +517,9 @@ no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos
 | 2 | Cinco pestañas, Inicio y Hablar nuevos (`check:inicio`) | hecho, con commit |
 | 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; verificado (78 de 78) y con capturas |
 | 4 | Mis notas (tabla v19, entra al respaldo de Google) | hecho, un commit por paso (`check:mis-notas`, `check:notas`); visto en el teléfono en la Fase 5 |
-| 5 | Verificación, build y capturas contra el diseño | 79 de 79, APK instalado sin borrar datos, 80 capturas en `capturas-fase5-25dic.zip`; falta el visto bueno a las diferencias |
-| 6, 7 y 8 | Modo principiante, planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
+| 5 | Verificación, build y capturas contra el diseño | 79 de 79, APK instalado sin borrar datos, 80 capturas en `capturas-fase5-25dic.zip` |
+| 6 | Modo principiante y «Practica una palabra» | modo principiante hecho, con commit; «Practica una palabra» programado (`check:palabra`); el Worker se despliega antes de instalar la app nueva |
+| 7 y 8 | Planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
 
 Navegación: cada pestaña es una sola pantalla. Todo lo demás vive en la pila de `RootNavigator`. Para volver a las
 pestañas se usa `popTo('Main')` o `volverAPestana`; `navigate('Main')` apilaría otra copia.
@@ -554,3 +555,8 @@ las notas de un tema viven en `nota` y son varias, y se guardan con «Guardar no
 Planes (autorizado por Javier el 26 dic 2026; cada regla se rompió a propósito y detecta): `check-conversacion` y `check-minutos`
 piden los tres planes en vez de 99 pesos; `check-voz-en-vivo` pide el aviso «sin minutos» abajo de la conversación, no arriba;
 `check-perf` anota las dos listas de 3 de la pantalla Planes (la regla no cambia).
+
+«Practica una palabra» (Fase 6; autorizado por Javier el 26 dic 2026; cada regla se rompió a propósito y detecta): en
+`check-conversacion` y `check-minutos` el tope de las pruebas gratis pasa de 20 a 50 USD, y en `check-conversacion` el texto de la
+prueba gratis dice las dos bolsas. Lo nuevo está en `check:palabra`. La bolsa de palabra vive en la tabla `minutos_palabra` (v20);
+«Mis difíciles», en `voz/`, fuera del respaldo. El Worker se despliega ANTES de instalar esta versión de la app.

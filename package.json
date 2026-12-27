@@ -67,6 +67,7 @@
     "check:shadowing": "node scripts/check-shadowing.mjs",
     "check:clips": "node scripts/check-clips.mjs",
     "check:conversacion": "node scripts/check-conversacion.mjs",
+    "check:palabra": "node scripts/check-palabra.mjs",
     "check:versiones": "node scripts/check-versiones.mjs",
     "check:login": "node scripts/check-login.mjs",
     "check:sesion-google": "node scripts/check-sesion-google.mjs",

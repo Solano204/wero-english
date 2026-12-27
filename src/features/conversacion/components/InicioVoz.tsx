@@ -4,6 +4,8 @@ import { Button } from '@/shared/ui';
 import { color, font, radius, space } from '@/theme';
 
 interface Props {
+  /** La que se va a practicar. Vacía: plática libre. */
+  palabra: string;
   /** Los minutos que quedan y de qué plan son, ya escritos. */
   minutos: string;
   plan: string;
@@ -16,15 +18,17 @@ interface Props {
 }
 
 /** Antes de la primera palabra: qué hace Wero, el botón y los minutos que quedan. */
-export function InicioVoz({ minutos, plan, queda, children, onVerConversaciones }: Props) {
+export function InicioVoz({ palabra, minutos, plan, queda, children, onVerConversaciones }: Props) {
   return (
     <View style={styles.todo}>
       <View style={styles.saludo}>
         <LetraWero lado={88} />
         <Text style={styles.titulo} accessibilityRole="header">
-          Platica conmigo en inglés
+          {palabra ? `Practiquemos «${palabra}»` : 'Platica conmigo en inglés'}
         </Text>
-        <Text style={styles.cuerpo}>Si te equivocas, te lo marco al momento y te explico por qué, en español.</Text>
+        <Text style={styles.cuerpo}>
+          {palabra ? 'Yo empiezo: te digo qué significa y te pido una oración con ella.' : 'Si te equivocas, te lo marco al momento y te explico por qué, en español.'}
+        </Text>
         {onVerConversaciones ? <Button label="Ver mis conversaciones" variant="ghost" onPress={onVerConversaciones} /> : null}
       </View>
       <View style={styles.accion}>

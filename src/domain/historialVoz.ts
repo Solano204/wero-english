@@ -10,6 +10,8 @@ export interface ConversacionVoz {
   lineas: LineaVoz[];
   /** How long it lasted. Missing in the ones kept before 25 dec 2026. */
   segundos?: number;
+  /** The word it was opened to practice. Missing in free talk. */
+  palabra?: string;
 }
 
 /** How many conversations are kept. The oldest go first. */
@@ -65,6 +67,7 @@ export function historialValido(crudo: unknown): ConversacionVoz[] {
       inicio: c.inicio,
       lineas: c.lineas.filter(esLinea),
       ...(typeof c.segundos === 'number' && c.segundos >= 0 ? { segundos: c.segundos } : {}),
+      ...(typeof c.palabra === 'string' && c.palabra !== '' ? { palabra: c.palabra } : {}),
     }))
     .filter((c) => tieneAlgo(c.lineas));
 }

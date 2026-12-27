@@ -6,8 +6,10 @@ import {
   esSaldo,
   leerMensaje,
   mensajeAudio,
+  saldoDelModo,
   urlDelSocket,
   type ErrorConexion,
+  type EventoVoz,
   type MotivoFin,
   sesionUtil,
   type SaldoServidor,
@@ -188,7 +190,9 @@ export async function abrirConversacion(
   alTerminar: (motivo: MotivoFin, detalle: string) => void = () => undefined,
   piezas: PiezasVoz = piezasReales,
   /** Text as it is said, the end of each turn, interruptions and corrections: what the screen draws. */
-  alSuceso: (suceso: SucesoVoz) => void = () => undefined
+  alSuceso: (suceso: SucesoVoz) => void = () => undefined,
+  /** The word to practice. Empty: free talk. */
+  palabra = ''
 ): Promise<ResultadoConexion> {
   if (!servicioConfigurado() || !piezas.audio.disponible) return { ok: false, error: 'no_disponible' };
   if (!cuenta?.sub) return { ok: false, error: 'sesion' };
@@ -212,7 +216,9 @@ export async function abrirConversacion(
   } catch {
     return { ok: false, error: 'red' };
   }
-  const errorSaldo = errorDeSaldo(saldo.status, saldo.cuerpo);
+  const delModo = esSaldo(saldo.cuerpo) ? saldoDelModo(saldo.cuerpo, palabra ? 'palabra' : 'libre') : saldo.cuerpo;
+  if (delModo === null) return { ok: false, error: 'no_disponible' };
+  const errorSaldo = errorDeSaldo(saldo.status, delModo);
   if (errorSaldo || !esSaldo(saldo.cuerpo)) return { ok: false, error: errorSaldo ?? 'red' };
   const saldoInicial = saldo.cuerpo;
   if (!(await piezas.permiso())) return { ok: false, error: 'microfono' };
@@ -262,10 +268,23 @@ export async function abrirConversacion(
         if (fase === 'hablando') socket.send(mensajeAudio(base64, VOZ.tasaMicrofonoHz));
       });
       resolver({ ok: true, saldo: saldoInicial, cerrar: () => fase !== 'terminada' && apagar() });
+      antesDeAbrir.splice(0).forEach(atender);
+    };
+
+    /** Practicing a word, Wero speaks first: what arrives while the microphone is still opening waits here. */
+    const antesDeAbrir: EventoVoz[] = [];
+    const atender = (e: EventoVoz): void => {
+      if (e.tipo === 'interrumpido') {
+        piezas.audio.vaciar();
+        alSuceso({ tipo: 'interrumpido' });
+      } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
+      else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
+      else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
+      else if (e.tipo === 'revision' || e.tipo === 'traduccion') alSuceso(e);
     };
 
     try {
-      socket = piezas.abrirSocket(urlDelSocket(VOZ.workerUrl), cabecerasDe(token));
+      socket = piezas.abrirSocket(urlDelSocket(VOZ.workerUrl, palabra), cabecerasDe(token));
     } catch {
       fase = 'terminada';
       cancelarEspera();
@@ -283,15 +302,8 @@ export async function abrirConversacion(
             pidioEmpezar = true;
             void empezar();
           }
-        } else if (fase === 'hablando') {
-          if (e.tipo === 'interrumpido') {
-            piezas.audio.vaciar();
-            alSuceso({ tipo: 'interrumpido' });
-          } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
-          else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
-          else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
-          else if (e.tipo === 'revision' || e.tipo === 'traduccion') alSuceso(e);
-        }
+        } else if (fase === 'hablando') atender(e);
+        else if (pidioEmpezar) antesDeAbrir.push(e);
       }
     };
     socket.onerror = (ev) => terminar('red', errorDeApertura(ev?.message), detalleDeCierre('conexión', undefined, typeof ev?.message === 'string' ? ev.message : ''));

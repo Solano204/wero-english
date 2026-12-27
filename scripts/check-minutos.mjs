@@ -84,7 +84,7 @@ await prueba('config: modelo, precio y minutos de los tres planes, prueba única
   assert.equal('precioMensualMxn' in VOZ, false, 'quedó el precio viejo de un solo plan');
   assert.equal(VOZ.minutosIncluidosMes, 120);
   assert.equal(VOZ.minutosPrueba, 5);
-  assert.equal(VOZ.topePruebasUsd, 20);
+  assert.equal(VOZ.topePruebasUsd, 50);
 });
 
 await prueba('la migración v16 crea minutos_voz (usados, disponibles, reinicio) y está aplicada', () => {

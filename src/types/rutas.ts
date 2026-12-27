@@ -65,7 +65,10 @@ export type RootStackParams = {
   Clips: { /** Abre este clip al entrar (con su permiso), en la línea donde se quedó. */ abrir: { clipId: string; linea: number } } | undefined;
   /** `linea` (desde 1): empieza ahí y no al principio. */
   Clip: { clipId: string; linea?: number };
-  ConversacionVoz: undefined;
+  /** `palabra`: la que se practica; sin ella, plática libre. */
+  ConversacionVoz: { palabra: string } | undefined;
+  /** Elegir la palabra o frase corta antes de practicarla con Wero. */
+  PracticaPalabra: undefined;
   ConversacionesVoz: undefined;
   /** `inicio` es la identidad de la conversación en el historial. */
   ResumenVoz: { inicio: number };

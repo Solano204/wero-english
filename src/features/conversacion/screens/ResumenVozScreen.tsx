@@ -46,7 +46,7 @@ export function ResumenVozScreen() {
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={
                   <View style={styles.cabeza}>
-                    <TituloGrande titulo="¡Buen trabajo!" subtitulo="Así te fue platicando con Wero en inglés." />
+                    <TituloGrande titulo="¡Buen trabajo!" subtitulo={conversacion.palabra ? `Practicaste: ${conversacion.palabra}` : 'Así te fue platicando con Wero en inglés.'} />
                     <View style={styles.datos}>
                       {conversacion.segundos ? <Dato valor={textoReloj(conversacion.segundos)} etiqueta="hablando" /> : null}
                       <Dato valor={String(frases)} etiqueta={frases === 1 ? 'frase' : 'frases'} />

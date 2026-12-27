@@ -1,5 +1,5 @@
 import { etiquetaDia } from './hablar';
-import { minutosRestantes, sinMinutos, type SaldoVoz } from './minutosVoz';
+import { minutosRestantes, sinMinutos, type ModoVoz, type SaldoVoz } from './minutosVoz';
 import type { ErrorConexion, MotivoFin } from './vozEnVivo';
 
 /** La conversación de voz con Wero: en qué punto está la pantalla y qué se le dice a la persona. */
@@ -18,7 +18,12 @@ export interface PrecioVoz {
   planes: readonly { precioMxn: number; minutosMes: number }[];
   minutosIncluidosMes: number;
   minutosPrueba: number;
+  minutosPruebaPalabra: number;
 }
+
+/** Cómo se llama cada modo en toda la app. */
+export const NOMBRE_MODO: Record<ModoVoz, string> = { libre: 'Plática libre', palabra: 'Practica una palabra' };
+export const otroModo = (modo: ModoVoz): ModoVoz => (modo === 'libre' ? 'palabra' : 'libre');
 
 /** Sin minutos manda sobre todo: aunque el servicio no esté listo, lo primero es decir que se acabaron. */
 export function estadoInicial(saldo: SaldoVoz, servicioListo: boolean): EstadoConversacion {
@@ -64,7 +69,7 @@ export function textoMinutos(saldo: SaldoVoz): string {
 }
 
 export function textoPlan(saldo: SaldoVoz, p: PrecioVoz): string {
-  return saldo.plan === 'suscrito' ? `${p.minutosIncluidosMes} minutos al mes` : `Prueba gratis de ${p.minutosPrueba} minutos, una sola vez`;
+  return saldo.plan === 'suscrito' ? `${p.minutosIncluidosMes} minutos al mes` : `Prueba gratis, una sola vez: ${p.minutosPrueba} min de plática libre y ${p.minutosPruebaPalabra} de palabra`;
 }
 
 /** «unos 4 al día»: los minutos de un mes repartidos en sus días. */
@@ -78,9 +83,11 @@ export interface TextoCierre {
   linea: string;
   /** Null: no hay plan que ofrecer (ya tiene uno, o el servicio descansa). */
   oferta: { precio: string; minutos: string } | null;
+  /** Se acabó una bolsa de la prueba, pero la del otro modo todavía tiene: el botón que lleva ahí. */
+  otroModo?: string;
 }
 
-export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz, ahora: number): TextoCierre {
+export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz, ahora: number, otro: { modo: ModoVoz; saldo: SaldoVoz } | null = null): TextoCierre {
   if (motivo === 'tope_global') {
     const titulo = 'Wero descansa por hoy';
     return { titulo, cuerpo: 'La conversación de voz no está disponible por ahora. Tus minutos no se gastaron.', linea: titulo, oferta: null };
@@ -94,10 +101,20 @@ export function textoCierre(motivo: MotivoCierre, saldo: SaldoVoz, p: PrecioVoz,
     };
   }
   const barato = p.planes[0];
+  const oferta = barato ? { precio: `Planes desde $${barato.precioMxn}`, minutos: `${barato.minutosMes} minutos al mes` } : null;
+  if (otro && !sinMinutos(otro.saldo)) {
+    return {
+      titulo: `Se acabó tu prueba de ${NOMBRE_MODO[otroModo(otro.modo)]}`,
+      cuerpo: `${textoMinutos(otro.saldo)} de prueba en ${NOMBRE_MODO[otro.modo]}.`,
+      linea: SIN_MINUTOS,
+      oferta,
+      otroModo: `Ir a ${NOMBRE_MODO[otro.modo]}`,
+    };
+  }
   return {
     titulo: 'Se acabó tu prueba gratis',
     cuerpo: 'Con un plan tienes minutos para hablar con Wero cada mes.',
     linea: SIN_MINUTOS,
-    oferta: barato ? { precio: `Planes desde $${barato.precioMxn}`, minutos: `${barato.minutosMes} minutos al mes` } : null,
+    oferta,
   };
 }

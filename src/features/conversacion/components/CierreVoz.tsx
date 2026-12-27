@@ -8,6 +8,8 @@ import { color, font, layout, radius, space } from '@/theme';
 interface Props {
   texto: TextoCierre;
   onPlanes: () => void;
+  /** Al otro modo, si su prueba gratis todavía tiene minutos. */
+  onOtroModo?: () => void;
   /** Solo si la última conversación tiene algo que resumir. */
   onResumen?: () => void;
 }
@@ -16,7 +18,7 @@ interface Props {
  * Abajo de la conversación cuando ya no se puede hablar: por qué, los planes y el resumen. Con la equis se encoge a una
  * línea, para leer la conversación completa.
  */
-export function CierreVoz({ texto, onPlanes, onResumen }: Props) {
+export function CierreVoz({ texto, onPlanes, onOtroModo, onResumen }: Props) {
   const [abierta, setAbierta] = useState(true);
   if (!abierta) return <Linea texto={texto} onPlanes={onPlanes} />;
   return (
@@ -39,7 +41,8 @@ export function CierreVoz({ texto, onPlanes, onResumen }: Props) {
           <Text style={styles.cuerpo}>{texto.oferta.minutos}</Text>
         </View>
       ) : null}
-      {texto.oferta ? <Button label="Ver planes" onPress={onPlanes} full /> : null}
+      {texto.otroModo && onOtroModo ? <Button label={texto.otroModo} onPress={onOtroModo} full /> : null}
+      {texto.oferta ? <Button label="Ver planes" variant={texto.otroModo ? 'secondary' : 'primary'} onPress={onPlanes} full /> : null}
       {onResumen ? <Button label="Ver mi resumen" variant={texto.oferta ? 'ghost' : 'secondary'} onPress={onResumen} full /> : null}
     </View>
   );

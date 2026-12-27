@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { VOZ } from '@/config/voz';
 import { descontarMinutos, guardarMinutos, leerMinutos } from '@/data/repos/minutosVoz';
-import { avisoDeError, avisoDeFin, estadoInicial, trasDescontar, trasFallar, type EstadoConversacion } from '@/domain/conversacionVoz';
-import { conSaldoServidor, type SaldoVoz } from '@/domain/minutosVoz';
+import { avisoDeError, avisoDeFin, estadoInicial, otroModo, trasDescontar, trasFallar, type EstadoConversacion } from '@/domain/conversacionVoz';
+import { conSaldoServidor, saldoInicial, type ModoVoz, type SaldoVoz } from '@/domain/minutosVoz';
+import { saldoDelModo } from '@/domain/vozEnVivo';
 import { conConversacion, type ConversacionVoz } from '@/domain/historialVoz';
 import { agregarTexto, anotarRevision, anotarTraduccion, cerrarTurno, marcarInterrumpida, type LineaVoz } from '@/domain/transcripcionVoz';
 import { useAuthStore } from '@/estado/useAuthStore';
@@ -15,11 +16,15 @@ import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 /** Out of minutes by the phone's count: how long the Worker gets to send its last translation and say goodbye. */
 const ESPERA_DESPEDIDA_MS = 5000;
 
-export function useConversacionVoz() {
+/** `palabra`: the one to practice. Empty: free talk. */
+export function useConversacionVoz(palabra = '') {
+  const modo: ModoVoz = palabra ? 'palabra' : 'libre';
   const usuarioId = useAuthStore((s) => s.user?.id ?? null);
   const subDeLaCuenta = useAuthStore((s) => s.user?.google_sub ?? null);
   const correoDeLaCuenta = useAuthStore((s) => s.user?.email ?? null);
   const [saldo, setSaldo] = useState<SaldoVoz | null>(null);
+  // The free trial of the other mode, once the Worker says it: at the end of this one, it is what can be offered.
+  const [saldoOtro, setSaldoOtro] = useState<SaldoVoz | null>(null);
   const [estado, setEstado] = useState<EstadoConversacion | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   // Who closed the last conversation and why, as it arrived: shown small, to tell a real problem from a hang-up.
@@ -52,10 +57,10 @@ export function useConversacionVoz() {
   const escribirConversacion = useCallback(() => {
     if (usuarioId === null || inicioAhora.current === null) return;
     const segundos = conectadoEn.current === null ? 0 : Math.round((Date.now() - conectadoEn.current) / 1000);
-    const h = conConversacion(historialAhora.current, { inicio: inicioAhora.current, lineas: lineasAhora.current, segundos });
+    const h = conConversacion(historialAhora.current, { inicio: inicioAhora.current, lineas: lineasAhora.current, segundos, ...(palabra ? { palabra } : {}) });
     historialAhora.current = h;
     sinEsperar(guardarHistorialVoz(usuarioId, h), 'voz:historial');
-  }, [usuarioId]);
+  }, [usuarioId, palabra]);
 
   /** It ended: it is kept and joins the list of conversations. */
   const guardarConversacion = useCallback(() => {
@@ -90,16 +95,25 @@ export function useConversacionVoz() {
   const alinear = useCallback(
     (servidor: SaldoServidor): SaldoVoz | null => {
       if (usuarioId === null || !saldoActual.current) return null;
-      const s = conSaldoServidor(saldoActual.current, servidor);
+      const delModo = saldoDelModo(servidor, modo);
+      if (!delModo) return null;
+      const s = conSaldoServidor(saldoActual.current, delModo);
       ponerSaldo(s);
-      sinEsperar(guardarMinutos(usuarioId, s), 'voz:saldo');
+      sinEsperar(guardarMinutos(usuarioId, s, modo), 'voz:saldo');
+      const otro = otroModo(modo);
+      const delOtro = servidor.plan === 'prueba' && servidor.palabraSeg !== undefined ? saldoDelModo(servidor, otro) : null;
+      if (delOtro) {
+        const o = conSaldoServidor(saldoInicial(VOZ, otro), delOtro);
+        setSaldoOtro(o);
+        sinEsperar(guardarMinutos(usuarioId, o, otro), 'voz:saldo');
+      }
       return s;
     },
-    [usuarioId, ponerSaldo]
+    [usuarioId, ponerSaldo, modo]
   );
 
   // Sin cuenta (invitado) no hay minutos: la carga queda vacía.
-  const carga = useCarga(() => (usuarioId === null ? Promise.resolve(null) : leerMinutos(usuarioId)), [usuarioId], {
+  const carga = useCarga(() => (usuarioId === null ? Promise.resolve(null) : leerMinutos(usuarioId, modo)), [usuarioId, modo], {
     esVacio: (s) => s === null,
   });
   useEffect(() => {
@@ -122,11 +136,11 @@ export function useConversacionVoz() {
   const cobrar = useCallback(async (): Promise<SaldoVoz | null> => {
     if (usuarioId === null) return null;
     const ahora = Date.now();
-    const s = await descontarMinutos(usuarioId, (ahora - ultimoCobro.current) / 1000, ahora);
+    const s = await descontarMinutos(usuarioId, (ahora - ultimoCobro.current) / 1000, modo, ahora);
     ultimoCobro.current = ahora;
     ponerSaldo(s);
     return s;
-  }, [usuarioId, ponerSaldo]);
+  }, [usuarioId, ponerSaldo, modo]);
 
   const despedida = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   /** Hangs up and keeps what was said. Without a call open there is nothing to do. */
@@ -187,7 +201,7 @@ export function useConversacionVoz() {
     conectadoEn.current = null;
     setEstado({ tipo: 'conectando' });
     const cuenta = subDeLaCuenta ? { sub: subDeLaCuenta, correo: correoDeLaCuenta } : null;
-    const r = await abrirConversacion(cuenta, alTerminar, undefined, alSuceso);
+    const r = await abrirConversacion(cuenta, alTerminar, undefined, alSuceso, palabra);
     if (!r.ok) {
       setAviso(avisoDeError(r.error));
       setEstado(trasFallar(r.error));
@@ -198,7 +212,7 @@ export function useConversacionVoz() {
     conectadoEn.current = ultimoCobro.current;
     alinear(r.saldo);
     setEstado({ tipo: 'hablando' });
-  }, [estado?.tipo, subDeLaCuenta, correoDeLaCuenta, alTerminar, alSuceso, alinear]);
+  }, [estado?.tipo, subDeLaCuenta, correoDeLaCuenta, alTerminar, alSuceso, alinear, palabra]);
 
   const terminar = useCallback(async () => {
     if (estado?.tipo !== 'hablando') return;
@@ -209,5 +223,5 @@ export function useConversacionVoz() {
 
   useCortarAudioAlSalir(colgar);
 
-  return { carga, saldo, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar };
+  return { carga, saldo, saldoOtro, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar };
 }

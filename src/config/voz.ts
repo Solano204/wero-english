@@ -20,11 +20,13 @@ export const VOZ = {
   minutosIncluidosMes: PLANES[0].minutosMes,
   /** Prueba gratis: UNA SOLA VEZ por cuenta, no diaria ni mensual. */
   minutosPrueba: 5,
+  /** «Practica una palabra» tiene su propia prueba gratis, aparte de la de arriba. Los planes de paga comparten sus minutos. */
+  minutosPruebaPalabra: 5,
   /**
    * Tope del mes, en USD, solo para las PRUEBAS GRATIS de todos juntos (topePruebasUsdMes en el Worker). Lo que habla un
    * suscriptor no sale de aquí: su bolsa crece con cada uno.
    */
-  topePruebasUsd: 20,
+  topePruebasUsd: 50,
   /** El mes de la cuenta se reinicia en la hora de la Ciudad de México (UTC−6, sin horario de verano). */
   zonaHorariaMinutos: -6 * 60,
   /** Cada cuánto se descuenta del saldo local mientras se habla (segundos). */

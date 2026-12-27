@@ -66,13 +66,13 @@ async function prueba(nombre, fn) {
   console.log(`  ok  ${nombre}`);
 }
 
-await prueba('config: gemini-live-1, los tres planes (199, 349 y 499 pesos), 5 min de prueba una sola vez, tope de las pruebas gratis 20 USD', () => {
+await prueba('config: gemini-live-1, los tres planes (199, 349 y 499 pesos), 5 min de prueba una sola vez, tope de las pruebas gratis 50 USD', () => {
   assert.equal(VOZ.modelo, 'gemini-live-1');
   assert.deepEqual(VOZ.planes.map((p) => [p.nombre, p.precioMxn, p.minutosMes]), [['Básico', 199, 120], ['Plus', 349, 210], ['Pro', 499, 300]]);
   assert.equal('precioMensualMxn' in VOZ, false, 'quedó el precio viejo de un solo plan');
   assert.equal(VOZ.minutosIncluidosMes, 120);
   assert.equal(VOZ.minutosPrueba, 5);
-  assert.equal(VOZ.topePruebasUsd, 20);
+  assert.equal(VOZ.topePruebasUsd, 50);
   assert.equal('topeGastoUsd' in VOZ, false, 'el tope es solo de las pruebas gratis: no se llama tope de gasto');
   assert.match(leer('src/config/voz.ts'), /UNA SOLA VEZ/);
 });
@@ -96,7 +96,7 @@ await prueba('minutos que quedan: minutos, segundos al final y «Sin minutos»',
   assert.equal(conv.textoMinutos(saldo('prueba', 45)), 'Te quedan 45 s');
   assert.equal(conv.textoMinutos(saldo('prueba', 0)), 'Sin minutos');
   assert.equal(conv.textoMinutos(saldo('prueba', 17.03)), 'Te quedan 18 s', 'los segundos se enseñan enteros');
-  assert.equal(conv.textoPlan(saldo('prueba', 300), VOZ), 'Prueba gratis de 5 minutos, una sola vez');
+  assert.equal(conv.textoPlan(saldo('prueba', 300), VOZ), 'Prueba gratis, una sola vez: 5 min de plática libre y 5 de palabra');
 });
 
 await prueba('el cierre: prueba gastada ofrece planes desde $199 y 120 minutos; suscriptor dice cuándo vuelven', () => {

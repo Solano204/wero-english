@@ -2,7 +2,7 @@
  * Los minutos de la voz como SQL puro, sin nada de Expo, para que la misma consulta que corre en el teléfono se pruebe
  * en Node contra SQLite (scripts/check-minutos.mjs). Lo ejecuta repos/minutosVoz.ts.
  */
-import type { PlanVoz, SaldoVoz } from '@/domain/minutosVoz';
+import type { ModoVoz, PlanVoz, SaldoVoz } from '@/domain/minutosVoz';
 
 export const SQL_LEER_MINUTOS =
   'SELECT plan, usados_seg, disponibles_seg, reinicio_en FROM minutos_voz WHERE usuario_id = ?;';
@@ -20,6 +20,12 @@ export const SQL_DESCONTAR_MINUTOS = `UPDATE minutos_voz
       disponibles_seg = MAX(0, disponibles_seg - ?),
       actualizado_en = ?
   WHERE usuario_id = ?;`;
+
+/** The same three queries on the bag of each mode. */
+export const sqlMinutos = (modo: ModoVoz): { leer: string; guardar: string; descontar: string } => {
+  const en = (sql: string): string => (modo === 'palabra' ? sql.replace('minutos_voz', 'minutos_palabra') : sql);
+  return { leer: en(SQL_LEER_MINUTOS), guardar: en(SQL_GUARDAR_MINUTOS), descontar: en(SQL_DESCONTAR_MINUTOS) };
+};
 
 export interface FilaMinutos {
   plan: string;

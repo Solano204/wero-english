@@ -9,6 +9,7 @@ import * as consentimiento from './consentimiento';
 import { signOut } from './auth';
 import { borrarGrabaciones } from '@/services/audio/grabaciones';
 import { borrarHistorialVoz } from '@/services/historialVoz';
+import { borrarDificiles } from '@/services/palabrasDificiles';
 import type { User } from '@/types';
 
 /**
@@ -34,6 +35,8 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
   borrarGrabaciones(usuarioId);
   // The text of the voice conversations with Wero.
   await borrarHistorialVoz(usuarioId);
+  // The words saved in «Practica una palabra».
+  await borrarDificiles(usuarioId);
   await AsyncStorage.multiRemove([
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).

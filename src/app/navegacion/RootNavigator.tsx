@@ -130,6 +130,7 @@ export function RootNavigator() {
       <Stack.Screen name="Clips" getComponent={() => require('@/features/clips/screens/ClipsScreen').ClipsScreen} />
       <Stack.Screen name="Clip" getComponent={() => require('@/features/clips/screens/ClipScreen').ClipScreen} />
       <Stack.Screen name="ConversacionVoz" getComponent={() => require('@/features/conversacion/screens/ConversacionVozScreen').ConversacionVozScreen} />
+      <Stack.Screen name="PracticaPalabra" getComponent={() => require('@/features/conversacion/screens/PracticaPalabraScreen').PracticaPalabraScreen} />
       <Stack.Screen name="ConversacionesVoz" getComponent={() => require('@/features/conversacion/screens/ConversacionesVozScreen').ConversacionesVozScreen} />
       <Stack.Screen name="ResumenVoz" getComponent={() => require('@/features/conversacion/screens/ResumenVozScreen').ResumenVozScreen} />
       <Stack.Screen name="Planes" getComponent={() => require('@/features/planes/screens/PlanesScreen').PlanesScreen} />

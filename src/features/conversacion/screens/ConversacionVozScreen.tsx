@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
 import { VOZ } from '@/config/voz';
-import { textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@/domain/conversacionVoz';
+import { NOMBRE_MODO, otroModo, textoCierre, textoMinutos, textoPlan, type EstadoConversacion } from '@/domain/conversacionVoz';
 import { itemsDeVoz, type ConversacionVoz } from '@/domain/historialVoz';
-import type { SaldoVoz } from '@/domain/minutosVoz';
+import { minutosDelPlan, type ModoVoz, type SaldoVoz } from '@/domain/minutosVoz';
 import { resumenDe } from '@/domain/resumenVoz';
 import type { LineaVoz } from '@/domain/transcripcionVoz';
 import { CierreVoz } from '@/features/conversacion/components/CierreVoz';
@@ -30,9 +30,10 @@ const HALO = 8;
  * Conversación de voz con Wero: la invitación a hablar, la conversación escrita con sus correcciones, y el aviso cuando
  * se acaban los minutos. Mientras el Worker de voz no esté conectado, el botón no se puede usar y no gasta nada.
  */
-export function ConversacionVozScreen() {
+export function ConversacionVozScreen({ route }: Partial<NativeStackScreenProps<RootStackParams, 'ConversacionVoz'>>) {
+  const palabra = route?.params?.palabra ?? '';
   const nav = useNavigation<Nav>();
-  const { carga, saldo, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar } = useConversacionVoz();
+  const { carga, saldo, saldoOtro, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar } = useConversacionVoz(palabra);
   const { pedir, hoja } = useConsentimiento();
   // The microphone consent comes first: nothing is opened, and no minute is spent, without it.
   const hablarConPermiso = async (): Promise<void> => {
@@ -41,12 +42,14 @@ export function ConversacionVozScreen() {
 
   return (
     <Screen>
-      <Header onBack={() => nav.goBack()} title="Hablar con Wero" right={saldo ? <RelojVoz key={saldo.disponiblesSeg} segundos={saldo.disponiblesSeg} corriendo={estado?.tipo === 'hablando'} /> : null} />
+      <Header onBack={() => nav.goBack()} title={palabra ? NOMBRE_MODO.palabra : 'Hablar con Wero'} right={saldo ? <RelojVoz key={saldo.disponiblesSeg} segundos={saldo.disponiblesSeg} corriendo={estado?.tipo === 'hablando'} /> : null} />
       <Carga carga={carga} style={styles.relleno} vacio={<NotaInfo>Inicia sesión para hablar con Wero.</NotaInfo>}>
         {() =>
           saldo && estado ? (
             <Contenido
+              palabra={palabra}
               saldo={saldo}
+              saldoOtro={saldoOtro}
               estado={estado}
               aviso={aviso}
               detalle={detalle}
@@ -65,7 +68,11 @@ export function ConversacionVozScreen() {
 }
 
 interface ContenidoProps {
+  /** La que se practica. Vacía: plática libre. */
+  palabra: string;
   saldo: SaldoVoz;
+  /** El de la prueba gratis del otro modo, si el Worker ya lo dijo. */
+  saldoOtro: SaldoVoz | null;
   estado: EstadoConversacion;
   aviso: string | null;
   detalle: string;
@@ -96,7 +103,21 @@ function BotonHablar({ hablando, disponible, enPanel, onPress }: { hablando: boo
   );
 }
 
-function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, terminar, nav }: ContenidoProps) {
+/** La palabra que se practica, siempre a la vista arriba de la plática. */
+function PalabraFija({ palabra }: { palabra: string }) {
+  return (
+    <View style={styles.fija} accessible accessibilityLabel={`Practicas: ${palabra}`}>
+      <Text style={styles.fijaEtiqueta}>Practicas</Text>
+      <Text style={styles.fijaPalabra} accessibilityLanguage="en-US">
+        {palabra}
+      </Text>
+    </View>
+  );
+}
+
+function Contenido({ palabra, saldo, saldoOtro, estado, aviso, detalle, historial, actual, hablar, terminar, nav }: ContenidoProps) {
+  const modo: ModoVoz = palabra ? 'palabra' : 'libre';
+  const otro = otroModo(modo);
   const hablando = estado.tipo === 'hablando';
   const hayActual = (actual?.lineas.length ?? 0) > 0;
   const enCurso = hablando || estado.tipo === 'conectando';
@@ -110,20 +131,24 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
     <BotonHablar hablando={hablando} disponible={estado.tipo === 'lista' || hablando} enPanel={enPanel} onPress={() => void (hablando ? terminar() : hablar())} />
   );
 
+  const enPlatica = estado.tipo === 'cerrada' || enCurso || hayActual;
+
   return (
     <>
-      {estado.tipo === 'cerrada' || enCurso || hayActual ? (
+      {palabra && enPlatica ? <PalabraFija palabra={palabra} /> : null}
+      {enPlatica ? (
         // The conversations stay readable with or without minutes left: the history goes above, the notice below.
         items.length > 0 ? (
           <LoDicho items={items} />
         ) : (
-          <View style={styles.vacio}>{enCurso ? <Text style={styles.invita}>Di algo en inglés para empezar.</Text> : null}</View>
+          <View style={styles.vacio}>{enCurso ? <Text style={styles.invita}>{palabra ? 'Wero empieza. Escúchalo.' : 'Di algo en inglés para empezar.'}</Text> : null}</View>
         )
       ) : (
         <InicioVoz
+          palabra={palabra}
           minutos={textoMinutos(saldo)}
           plan={textoPlan(saldo, VOZ)}
-          queda={saldo.disponiblesSeg / (60 * (saldo.plan === 'suscrito' ? VOZ.minutosIncluidosMes : VOZ.minutosPrueba))}
+          queda={saldo.disponiblesSeg / (60 * minutosDelPlan(saldo.plan, VOZ, modo))}
           onVerConversaciones={historial.length > 0 ? () => nav.navigate('ConversacionesVoz') : undefined}
         >
           {boton(false)}
@@ -132,7 +157,8 @@ function Contenido({ saldo, estado, aviso, detalle, historial, actual, hablar, t
 
       {estado.tipo === 'cerrada' ? (
         <CierreVoz
-          texto={textoCierre(estado.motivo, saldo, VOZ, Date.now())}
+          texto={textoCierre(estado.motivo, saldo, VOZ, Date.now(), saldoOtro && { modo: otro, saldo: saldoOtro })}
+          onOtroModo={() => (otro === 'palabra' ? nav.replace('PracticaPalabra') : nav.replace('ConversacionVoz'))}
           onPlanes={() => nav.navigate('Planes')}
           onResumen={ultima && resumenDe(ultima.lineas).frases > 0 ? () => verResumen(ultima.inicio) : undefined}
         />
@@ -176,6 +202,9 @@ const styles = StyleSheet.create({
   apagado: { opacity: 0.45 },
   vacio: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   invita: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted },
+  fija: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: space.sm, padding: space.md, marginBottom: space.sm, borderRadius: radius.lg, backgroundColor: color.accentSoft },
+  fijaEtiqueta: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
+  fijaPalabra: { flexShrink: 1, fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
   aviso: { marginTop: space.md },
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
   avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, marginTop: space.xs },

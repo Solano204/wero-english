@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 19;
+export const SCHEMA_VERSION = 20;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -479,6 +479,23 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     INSERT INTO nota (usuario_id, tipo, texto, creada_en, editada_en, origen, origen_id)
       SELECT usuario_id, 'regla', texto, editada_en, editada_en, 'tema', tema_id
         FROM nota_tema WHERE trim(texto) <> '';
+    `,
+  },
+
+  /* v20 · la prueba gratis de «Practica una palabra», aparte de la de minutos_voz y con sus mismas columnas. Con un
+     plan de paga no se usa: los dos modos gastan de minutos_voz. */
+  {
+    version: 20,
+    sql: `
+    CREATE TABLE IF NOT EXISTS minutos_palabra (
+      usuario_id      INTEGER PRIMARY KEY,
+      plan            TEXT    NOT NULL DEFAULT 'prueba' CHECK (plan IN ('prueba', 'suscrito')),
+      usados_seg      INTEGER NOT NULL DEFAULT 0 CHECK (usados_seg >= 0),
+      disponibles_seg INTEGER NOT NULL DEFAULT 0 CHECK (disponibles_seg >= 0),
+      reinicio_en     INTEGER,
+      actualizado_en  INTEGER NOT NULL,
+      FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+    );
     `,
   },
 ];
