@@ -518,8 +518,9 @@ no coinciden, manda el HTML. Los números del diseño son de ejemplo: solo datos
 | 3 | Pantallas por grupo | seis grupos hechos, un commit por grupo; sin agentes; verificado (78 de 78) y con capturas |
 | 4 | Mis notas (tabla v19, entra al respaldo de Google) | hecho, un commit por paso (`check:mis-notas`, `check:notas`); visto en el teléfono en la Fase 5 |
 | 5 | Verificación, build y capturas contra el diseño | 79 de 79, APK instalado sin borrar datos, 80 capturas en `capturas-fase5-25dic.zip` |
-| 6 | Modo principiante y «Practica una palabra» | modo principiante hecho, con commit; «Practica una palabra» programado (`check:palabra`); el Worker se despliega antes de instalar la app nueva |
-| 7 y 8 | Planes y cobro, anuncios | cada una empieza con un plan y su visto bueno |
+| 6 | Modo principiante y «Practica una palabra» | hecho, con commit (`9eca4`, `check:palabra`); el Worker se despliega antes de instalar la app nueva |
+| 7 | Planes y cobro (`check:cobros`) | código hecho y apagado (`COBROS_ACTIVOS`); falta Play Console: `GUIA-PLAY-CONSOLE.md` |
+| 8 | Anuncios (`check:publicidad`) | código hecho con anuncios de prueba y apagado (`ANUNCIOS_ACTIVOS`); falta AdMob: `GUIA-ADMOB.md` |
 
 Navegación: cada pestaña es una sola pantalla. Todo lo demás vive en la pila de `RootNavigator`. Para volver a las
 pestañas se usa `popTo('Main')` o `volverAPestana`; `navigate('Main')` apilaría otra copia.
@@ -534,18 +535,9 @@ Mis notas: todo está en la tabla `nota` (`src/data/repos/misNotas.ts`, `src/dom
 las de `nota_tema`, con su fecha y como Regla; esa tabla se conserva y la app ya no la usa. El ícono de nota (`BotonNota`)
 abre la hoja `NotaRapida`; desde un clip es una pantalla normal, porque nada se pinta encima del reproductor de YouTube.
 
-Pendientes apuntados por Javier (25 dic 2026), sin empezar:
-
-- **Worker de voz, borrar todo:** guardar solo una huella irreversible del identificador de Google. Así al borrar la
-  cuenta se podría eliminar el registro (y la entrada en `suscriptores`) sin regalar otra prueba. El deploy es de Javier.
-  Junto con eso, reintentar `POST /voz/olvidar` cuando se borra la cuenta sin internet.
-- **"Repasar mi mazo" y "Practicar estas 5":** piden que la sesión de estudio acepte una lista de frases sin mover las
-  fechas de repaso. Hoy `check-atoradas` prohíbe "Repasar" en Mi mazo: avisar antes de tocar esa regla.
-- **Las notas en el aviso y en Play:** decir que se guardan en el teléfono y, si está activado, en el respaldo de Google
-  del usuario, y que se borran con la cuenta. Lo edita Javier.
-- **Aviso de privacidad y `docs/PLAY_SEGURIDAD_DATOS.md`:** todavía dicen que Wero no tiene servidor. Lo edita Javier.
-- **Worker de voz, precio viejo (Fase 7):** `wero-voz-worker/src/config.ts` todavía tiene `precioMensualMxn: 99`. No se usa;
-  hay que quitarlo en la Fase 7. Los precios de los tres planes están solo en `src/config/voz.ts` de la app (26 dic 2026).
+Los pendientes apuntados el 25 dic 2026 quedaron hechos el 27: identificador irreversible y precio de $99 en el Worker,
+«Repasar mi mazo» y «Practicar estas 5», y los textos legales. El aviso público espera en la rama `privacidad-borrador`
+de `wero-legal`. Sigue abierto: reintentar `POST /voz/olvidar` cuando se borra la cuenta sin internet.
 
 Reglas viejas cambiadas por el diseño (autorizadas por Javier el 25 dic 2026; cada una se rompió a propósito y detecta): `check-color` COLOR-4 (blanco
 puro en `surface`), `check-voz-en-vivo:716` (`riskStrong` distinto de `wrong`), `check-errores:261` (`Badge small`),
@@ -560,3 +552,125 @@ piden los tres planes en vez de 99 pesos; `check-voz-en-vivo` pide el aviso «si
 `check-conversacion` y `check-minutos` el tope de las pruebas gratis pasa de 20 a 50 USD, y en `check-conversacion` el texto de la
 prueba gratis dice las dos bolsas. Lo nuevo está en `check:palabra`. La bolsa de palabra vive en la tabla `minutos_palabra` (v20);
 «Mis difíciles», en `voz/`, fuera del respaldo. El Worker se despliega ANTES de instalar esta versión de la app.
+
+## Resumen del día (27 dic 2026)
+
+### 1. Tabla de tareas
+
+| # | Tarea | Estado | Commits |
+|---|---|---|---|
+| 1 | «Practica una palabra» | ✅ | `9eca4`; la parte del Worker espera tu deploy |
+| 2 | Limpieza del Worker ($99 fuera, identificador irreversible) | ✅ | el Worker no está en Git; copia de antes en `respaldo_worker_voz_27dic` |
+| 3 | «Repasar mi mazo» y «Practicar estas 5» | ✅ | `03344` |
+| 4 | Textos legales dentro de la app | ✅ | `e596e` |
+| 5 | Google Play Billing (apagado) | ✅ | `790b4` y Worker |
+| 6 | AdMob con anuncios de prueba (apagado) | ✅ | `c7662` |
+| 7 | Aviso de privacidad (borrador) y `DATOS-PLAY.md` | ✅ | `wero-legal` rama `privacidad-borrador`, `c72ba`; `e596e` |
+| 8 | Inventario de Docker | ✅ | `wero-v7/DOCKER-INVENTARIO.md` |
+| 9 | Cierre | ✅ | último commit de esta rama |
+
+### 2. Pruebas
+
+- App, `verificar` completo: **82 de 82**, sin build en paralelo, con el código final.
+- Worker, `npm test`: **127 de 127**. También pasan los tipos y el ensayo de empaquetado (`wrangler deploy --dry-run`), sin desplegar.
+- Además rompí el código a propósito para ver que las pruebas lo notan. Los huecos que aparecieron se cerraron con pruebas nuevas.
+- Lo que ninguna prueba de aquí ve: la voz real, una compra real y un anuncio real. Eso es con teléfono y cuentas.
+
+### 3. Pruebas viejas cambiadas
+
+Cada una se rompió primero con el código nuevo, para confirmar que detecta, y luego se ajustó.
+
+| Prueba | Regla de antes | Regla nueva |
+|---|---|---|
+| `check-atoradas` | Mi mazo no ofrece «Repasar» | Sí lo ofrece, y la pantalla sigue sin tocar las fechas de repaso por su cuenta |
+| `check-atoradas` | Se me atoran no tiene botón principal | Tiene exactamente uno: «Practicar estas N» |
+| `check-conversacion`, `check-minutos` | Tope de las pruebas gratis: 20 USD | 50 USD |
+| `check-conversacion` | La prueba gratis es una bolsa de 5 minutos | Son dos: 5 de plática libre y 5 de palabra |
+| Worker, `logica.test.ts` | El precio viejo es 99 | Ese precio ya no existe |
+| Worker, `logica.test.ts` | Las cuentas se guardan y se listan con el `sub` de Google (varias pruebas) | Se guardan y se listan con el identificador irreversible |
+| Worker, `logica.test.ts` | El gasto se revisa con el `sub` | Se revisa con el identificador irreversible |
+
+En `check-detalles`, `check-conversacion` y `check-palabra` solo cambiaron piezas de mentira que la prueba necesita para montar la pantalla; sus reglas son las mismas.
+
+### 4. Saltado y bloqueos
+
+- Ninguna tarea quedó atorada. Lo que falta solo lo puedes hacer tú: deploy, secretos, Play Console, AdMob, publicar el aviso y probar en el teléfono.
+- **Sin red al borrar la cuenta:** si no hay internet, el aviso al Worker no se reintenta. No regala otra prueba, y lo que queda guardado ya no dice quién es la persona.
+- **Botón para reportar respuestas de Wero:** Google Play lo pide en las apps con chat de IA y la app no lo tiene. No estaba en el plan, así que no lo hice. Hay que decidirlo antes de publicar ([política de Google](https://support.google.com/googleplay/android-developer/answer/13985936?hl=en)).
+- **Diferencia con el diseño:** el anuncio a pantalla completa lo dibuja Google, así que ahí no cabe tu botón «Quitar anuncios». Sí está en el banner y en la tarjeta.
+- **`check:mis-notas` falló una vez anoche** (`ReferenceError: __DEV__ is not defined` al migrar la base). Fue error mío: agregué una migración sin subir el número de versión. Quedó corregido y `check:palabra` ahora lo vigila.
+
+### 5. Comandos para ti, en orden
+
+El Worker va **antes** de instalar la app nueva.
+
+```powershell
+cd C:\Users\GAMER\Downloads\wero-v7\wero-voz-worker
+# 1. Secreto nuevo. Pega un texto al azar de 32 caracteres o más.
+npx wrangler secret put CUENTA_SECRET
+# 2. Pruebas y deploy
+npm test
+npx wrangler deploy
+# 3. Pocas pruebas, para no gastar cuota
+Probar principiante @{palabra="take off"}
+Probar reponer @{sub="TU_SUB"; modo="palabra"}
+```
+
+- **Guarda `CUENTA_SECRET` en un lugar seguro y no lo cambies nunca.** Si se pierde, todas las cuentas parecen nuevas y reciben otra prueba gratis. Sin él, el Worker contesta 503 y no abre ninguna plática.
+- `principiante` debe contestar con Wero empezando: qué significa «take off» y te pide una oración con ella.
+- `reponer` debe contestar plan `prueba` y 300 segundos.
+- **No regreses al Worker de antes después del deploy:** no encontraría las cuentas ya mudadas y les daría otra prueba.
+- Más adelante, solo para cobrar: `Get-Content archivo.json -Raw | npx wrangler secret put PLAY_CUENTA_SERVICIO` (`GUIA-PLAY-CONSOLE.md`).
+- Con la llave de Gemini de paga: borra la temporal, pon `correctorPartir: true` y sube `textoLlamadasPorMinuto` en `config.ts`. Hace falta antes de publicar.
+
+### 6. Qué probar en el teléfono
+
+Después del deploy y de instalar el APK encima, sin borrar datos.
+
+1. **Abrir la app.** Entra a tu cuenta con tus datos. No sale ningún anuncio en ninguna pantalla.
+2. **Hablar.** Hay dos tarjetas: «Plática libre» y «Practica una palabra», cada una con sus minutos.
+3. **Practica una palabra, sin hablar.** Toca «Al azar»: aparece una palabra de tu Vocabulario. «Guardar en mi lista» la pone en «Mis difíciles», y la X la quita. Con el campo vacío o con números, «Practicar con Wero» avisa y no abre nada.
+4. **Practicar una palabra (plática real).** La primera vez pide permiso para mandar tu voz. Wero habla primero y la palabra queda fija arriba. Al terminar, el resumen dice «Practicaste: …».
+5. **Plática libre (plática real).** Sigue como antes y gasta de su propia bolsa: la de palabra no se mueve.
+6. **Mi mazo.** Abajo está «Repasar mi mazo». Abre una sesión de hasta 10 frases y al final regresa a Mi mazo.
+7. **Se me atoran.** Abajo está «Practicar estas N». Al final regresa a Se me atoran.
+8. **Planes.** $199, $349 y $499, con el botón «Muy pronto» apagado.
+9. **Ajustes, textos legales.** Hablan de la voz, Google Gemini y el tiempo que se conserva. Revisa que ningún texto salga cortado.
+
+### 7. Aviso de privacidad
+
+- El texto completo está en `C:\Users\GAMER\Downloads\wero-v7\wero-legal`, rama `privacidad-borrador` (ya en GitHub, sin merge): https://github.com/Solano204/wero-legal/tree/privacidad-borrador
+- Léelo y publícalo tú. Tiene que estar publicado antes de subir la app a Play.
+- Las respuestas para Play Console están en `DATOS-PLAY.md`.
+
+### 8. APK
+
+Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk` (27 dic, 11:56).
+
+- Versión 1.3.2, versionCode 10. Pesa 194 MB porque trae las 4 arquitecturas.
+- Compiló con Java 17 en 1 h 55 min; al principio Docker estaba abierto y la compu iba lenta.
+- Revisado en el manifest del APK: el id de AdMob es el de prueba de Google y no pide el permiso `AD_ID`.
+- Falta probarlo en el teléfono: nadie lo ha abierto todavía.
+- Pide `SYSTEM_ALERT_WINDOW` (mostrar encima de otras apps). Conviene revisar si hace falta antes de subir a Play.
+
+### 9. Autorrevisión
+
+Leí todo el cambio del día en la app (`c739c..HEAD`) y el Worker contra su respaldo, con la lista de la sección 7.
+
+Encontré y corregí:
+
+- **Anuncio a pantalla completa:** dos toques seguidos navegaban dos veces. Ahora el segundo no cuenta; y si Google nunca avisa que se cerró, otro toque a los 3 segundos sí deja seguir (`c7662`).
+- **Tarjeta de anuncio:** pintaba su propia superficie en vez de usar la tarjeta de la app (`c7662`).
+- **Pruebas flojas de anuncios:** cuatro cambios malos pasaban sin que nadie lo notara. Ya se detectan (`c7662`).
+- **Pruebas flojas de cobros en el Worker:** faltaba cubrir dos planes pagados a la vez y la renovación del permiso de Google. Ya están.
+
+Sin problemas: secretos en código o commits, textos hablados en los registros del Worker, instrucciones mandadas desde la app, bolsas de minutos, tope de 50 USD, doble prueba gratis, app vieja con Worker nuevo, «Mis difíciles» y su borrado, cobros y anuncios apagados.
+
+Queda a propósito: los candados viejos de contenido («ver anuncio y abrir») siguen en el código, apagados con `MUROS_ACTIVOS`.
+
+### 10. Segundo intento
+
+- **Docker (Tarea 8):** la primera vez el motor se apagó solo a los 8 minutos, con la máquina ocupada por las pruebas. La segunda vez lo abrí con la máquina libre y arrancó en unos 3 minutos. Lo cerré al terminar.
+- **Lo que explica la lentitud:** Docker Desktop tiene Kubernetes encendido. Si no lo usas, apágalo en Settings → Kubernetes.
+- **Lo que hay:** 74 GB de imágenes, 35 GB de datos y 21 GB de caché de construcción. La caché es lo más seguro de borrar. No borré nada.
+- Las demás tareas no necesitaron segundo intento.
