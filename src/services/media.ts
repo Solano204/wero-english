@@ -1,6 +1,5 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Asset } from 'expo-asset';
-import { NetworkStateType, addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
 import type { ImageSourcePropType } from 'react-native';
 import { PACKS_INCLUIDOS, bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
@@ -8,6 +7,8 @@ import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRem
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
 import { olvidarMedios, registrarMedio, rutasDescargadas } from '@/data/repos/medios';
 import { alGuardar, vigente } from '@/services/cuenta/consentimiento';
+import { esWifi, escucharRed, sinConexion, suscribirRed } from '@/services/conexion';
+import { avisarFalta } from '@/services/faltaAudio';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
@@ -156,6 +157,7 @@ export function hayArchivo(relPath: string | null): boolean {
   if (!relPath) return false;
   const out = estaLocal(relPath);
   if (!out && !enEspera.has(relPath) && !enfriando.has(relPath)) encolar([relPath], true);
+  if (!out && sinConexion() && relPath.startsWith('aud/')) avisarFalta();
   return out;
 }
 
@@ -307,39 +309,27 @@ function soltar(relPath: string, parte: File, fin: Exclude<Fin, 'ok'>): false {
 
 /** Hasta que llegan los ajustes del usuario se asume lo seguro: solo wifi. */
 let soloWifi = true;
-let tipoRed: NetworkStateType | undefined;
-let escuchando: Promise<void> | null = null;
 
-function redPermite(): boolean {
-  return !soloWifi || tipoRed === NetworkStateType.WIFI || tipoRed === NetworkStateType.ETHERNET;
+/** ¿Se puede bajar ahora? Con red, y con wifi si el ajuste lo pide. */
+export function redPermite(): boolean {
+  return !sinConexion() && (!soloWifi || esWifi());
 }
 
 /** Al abrirse la puerta (llega el wifi, o se apaga el ajuste), lo que faltaba se vuelve a pedir en el siguiente render. */
-function alCambiarRed(antes: boolean): void {
-  if (!antes && redPermite()) invalidate();
+let permitia = redPermite();
+function alCambiarRed(): void {
+  const antes = permitia;
+  permitia = redPermite();
+  if (antes || !permitia) return;
+  // Lo que falló sin red no cuenta como fallo del archivo: con la red de vuelta se pide otra vez.
+  fallidos.clear();
+  invalidate();
 }
-
-function escucharRed(): Promise<void> {
-  escuchando ??= (async () => {
-    try {
-      addNetworkStateListener((e) => {
-        const antes = redPermite();
-        tipoRed = e.type;
-        alCambiarRed(antes);
-      });
-      tipoRed = (await getNetworkStateAsync()).type;
-    } catch {
-      // Sin módulo de red (Expo Go) no se sabe qué red es: con solo wifi, no se baja nada.
-      tipoRed = undefined;
-    }
-  })();
-  return escuchando;
-}
+suscribirRed(alCambiarRed);
 
 export function setSoloWifi(valor: boolean): void {
-  const antes = redPermite();
   soloWifi = valor;
-  alCambiarRed(antes);
+  alCambiarRed();
 }
 
 /* ── Cola: precarga en segundo plano, pocas descargas a la vez ── */

@@ -4,14 +4,14 @@ import * as audio from '@/services/audio';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { Card, Icon, Presionable } from '@/shared/ui';
 import { Hueso } from '@/shared/ui/esqueleto';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { color, font, layout, radius, space } from '@/theme';
 import type { Entry } from '@/types';
 import { origenReduccion } from '@/features/sonidos/logic/origenReduccion';
 
 /** Un ejemplo que se toca y suena. Sin su archivo en el teléfono se lee, pero no se ofrece como botón. */
 function Ejemplo({ palabra, ruta }: { palabra: string; ruta: string }) {
-  const hay = useHayMedio(ruta);
+  const hay = useHaySonido(ruta);
   return (
     <Presionable
       onPress={() => void audio.play(ruta)}

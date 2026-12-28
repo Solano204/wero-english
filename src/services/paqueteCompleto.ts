@@ -1,0 +1,237 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { esRutaDeMedio, pesoEstimado } from '@/config/medios';
+import { loadContent } from '@/data/contenido';
+import { getEscenarios } from '@/data/escenarios';
+import { getMediosPorPack } from '@/data/repos/frases';
+import { rutasDescargadas } from '@/data/repos/medios';
+import { rutaImagenActo } from '@/domain/aventura';
+import { vigente } from './cuenta/consentimiento';
+import { registrarFalla } from './fallas';
+import * as media from './media';
+
+/**
+ * Descargar todo Wero: cada audio e imagen de la app, para usarla sin internet.
+ *
+ * No es otro camino de descarga: cada archivo baja por `media.descargar`, así que uno que ya está (o que otra pantalla
+ * está bajando) no se pide dos veces, y uno cortado a la mitad nunca pasa por bueno. Lo que se guarda es la intención
+ * («quiero todo»): si se cierra la app o se va la red, sigue solo donde iba.
+ */
+
+/** Sin empezar, bajando, en pausa por la persona, esperando red o wifi, sin poder seguir, o todo en el teléfono. */
+export type FasePaquete = 'quieto' | 'bajando' | 'pausado' | 'esperando' | 'fallo' | 'completo';
+
+export interface EstadoPaquete {
+  fase: FasePaquete;
+  /** Archivos del paquete que ya están en el teléfono, y cuántos son. */
+  hechos: number;
+  total: number;
+  /** Lo que pesa lo que falta, estimado (bytes). */
+  bytesFaltan: number;
+}
+
+const CLAVE = 'wero:paquete-completo';
+/** Descargas a la vez. La precarga de lo que se ve en pantalla lleva las suyas aparte. */
+const A_LA_VEZ = 4;
+/** Fallos seguidos con red para rendirse: el servidor no contesta, no es un archivo suelto. */
+const FALLOS_SEGUIDOS = 8;
+/** Cada cuánto se avisa el avance: no hace falta redibujar por archivo. */
+const AVISO_MS = 400;
+const DIA_MS = 86_400_000;
+/** Tras un «Ahora no», cuánto se espera para volver a ofrecerlo en Inicio. */
+const VOLVER_A_OFRECER_MS = 14 * DIA_MS;
+
+interface Guardado {
+  quiere: boolean;
+  /** Cuándo se dijo «Ahora no» (ms), o null si nunca. */
+  ofrecida: number | null;
+}
+
+let guardado: Guardado = { quiere: false, ofrecida: null };
+let leido: Promise<void> | null = null;
+
+function leerGuardado(): Promise<void> {
+  leido ??= AsyncStorage.getItem(CLAVE)
+    .then((crudo) => {
+      if (crudo) guardado = { ...guardado, ...(JSON.parse(crudo) as Partial<Guardado>) };
+    })
+    .catch((e: unknown) => registrarFalla(e, 'paquete:leer'));
+  return leido;
+}
+
+async function guardar(cambio: Partial<Guardado>): Promise<void> {
+  await leerGuardado();
+  guardado = { ...guardado, ...cambio };
+  await AsyncStorage.setItem(CLAVE, JSON.stringify(guardado)).catch((e: unknown) => registrarFalla(e, 'paquete:guardar'));
+}
+
+/* ── Estado ── */
+
+let estado: EstadoPaquete = { fase: 'quieto', hechos: 0, total: 0, bytesFaltan: 0 };
+const oyentes = new Set<() => void>();
+let ultimoAviso = 0;
+
+export function estadoPaquete(): EstadoPaquete {
+  return estado;
+}
+
+export function suscribirPaquete(oyente: () => void): () => void {
+  oyentes.add(oyente);
+  return () => {
+    oyentes.delete(oyente);
+  };
+}
+
+function poner(cambio: Partial<EstadoPaquete>, siempre = true): void {
+  const ahora = Date.now();
+  if (!siempre && ahora - ultimoAviso < AVISO_MS) return;
+  ultimoAviso = ahora;
+  estado = { ...estado, ...cambio };
+  for (const oyente of oyentes) oyente();
+}
+
+/* ── Qué lleva el paquete ── */
+
+function rutasEn(nodo: unknown, salida: Set<string>): void {
+  if (typeof nodo === 'string') {
+    if (esRutaDeMedio(nodo)) salida.add(nodo);
+    return;
+  }
+  if (nodo && typeof nodo === 'object') for (const hijo of Object.values(nodo)) rutasEn(hijo, salida);
+}
+
+/** Todas las rutas que la app puede pedir y no vienen en el APK. Primero los audios: con ellos ya se puede practicar. */
+export async function rutasDelPaquete(): Promise<string[]> {
+  const todas = new Set<string>();
+  for (const rutas of (await getMediosPorPack()).values()) for (const r of rutas) todas.add(r);
+  const c = loadContent();
+  for (const parte of [c.gramatica, c.phrasal, c.contracciones, c.cazalaEntradas, c.errores, c.fonemas, c.situaciones]) {
+    rutasEn(parte, todas);
+  }
+  for (const esc of getEscenarios()) {
+    rutasEn(esc, todas);
+    for (const acto of esc.actos) todas.add(rutaImagenActo(esc.id, acto.id));
+  }
+  // La ilustración de un fonema ya no se muestra en ninguna pantalla.
+  const lista = [...todas].filter((r) => !r.startsWith('img/fon/') && !media.isBundled(r));
+  return [...lista.filter((r) => r.startsWith('aud/')), ...lista.filter((r) => !r.startsWith('aud/'))];
+}
+
+/* ── La descarga ── */
+
+/** Cada corrida tiene su número: pausar o empezar otra lo cambia, y los que iban bajando se detienen al terminar su archivo. */
+let corrida = 0;
+let pendientes: string[] = [];
+let enMarcha = false;
+
+async function contarPendientes(): Promise<void> {
+  const [rutas, bajadas] = await Promise.all([rutasDelPaquete(), rutasDescargadas()]);
+  const yaEstan = new Set(bajadas);
+  pendientes = rutas.filter((r) => !yaEstan.has(r));
+  poner({
+    total: rutas.length,
+    hechos: rutas.length - pendientes.length,
+    bytesFaltan: pendientes.reduce((suma, r) => suma + pesoEstimado(r), 0),
+  });
+}
+
+async function bajarHasta(mia: number): Promise<void> {
+  let seguidos = 0;
+  let saltados = 0;
+  const trabajador = async () => {
+    while (mia === corrida && seguidos < FALLOS_SEGUIDOS) {
+      const ruta = pendientes.shift();
+      if (ruta === undefined) return;
+      estado = { ...estado, bytesFaltan: estado.bytesFaltan - pesoEstimado(ruta) };
+      const ok = await media.descargar(ruta);
+      if (ok) {
+        seguidos = 0;
+        poner({ hechos: estado.total - pendientes.length - saltados }, false);
+        continue;
+      }
+      if (!media.redPermite()) {
+        pendientes.unshift(ruta);
+        estado = { ...estado, bytesFaltan: estado.bytesFaltan + pesoEstimado(ruta) };
+        return;
+      }
+      seguidos += 1;
+      saltados += 1;
+    }
+  };
+  await Promise.all(Array.from({ length: A_LA_VEZ }, trabajador));
+  if (mia !== corrida) return;
+  if (!media.redPermite() && pendientes.length > 0) poner({ fase: 'esperando' });
+  else if (saltados > 0) poner({ fase: 'fallo', hechos: estado.total - pendientes.length - saltados });
+  else {
+    poner({ fase: 'completo', hechos: estado.total });
+    await guardar({ quiere: false });
+  }
+}
+
+/** Sigue la descarga si hay con qué. Nunca lanza ni corre dos veces. */
+async function correr(): Promise<void> {
+  if (enMarcha) return;
+  enMarcha = true;
+  const mia = ++corrida;
+  try {
+    if (!(await vigente('descargas'))) return poner({ fase: 'quieto' });
+    if (!media.redPermite()) return poner({ fase: 'esperando' });
+    poner({ fase: 'bajando' });
+    await contarPendientes();
+    if (mia === corrida) await bajarHasta(mia);
+  } catch (e) {
+    void registrarFalla(e, 'paquete:descargar');
+    if (mia === corrida) poner({ fase: 'fallo' });
+  } finally {
+    enMarcha = false;
+    // Se pidió otra vez mientras la corrida anterior terminaba su último archivo.
+    if (mia !== corrida && guardado.quiere && estado.fase === 'bajando') void correr();
+  }
+}
+
+/** Al volver la red (o al apagar «Solo con wifi»), lo que esperaba sigue. */
+media.suscribir(() => {
+  if (guardado.quiere && estado.fase === 'esperando' && media.redPermite()) void correr();
+});
+
+/** «Descargar todo» o «Seguir»: con red empieza ya; sin red queda anotado y empieza cuando haya. Pide el consentimiento antes. */
+export async function descargarTodo(): Promise<void> {
+  await guardar({ quiere: true });
+  if (enMarcha) return poner({ fase: 'bajando' });
+  await correr();
+}
+
+export async function pausarPaquete(): Promise<void> {
+  corrida += 1;
+  poner({ fase: 'pausado' });
+  await guardar({ quiere: false });
+}
+
+/** Al abrir la app: si la descarga quedó a medias, sigue sola. */
+export async function reanudarPaquete(): Promise<void> {
+  await leerGuardado();
+  if (guardado.quiere) await correr();
+}
+
+/** Cuenta lo que hay sin bajar nada (la pantalla Descargas). Mientras baja, el conteo ya está al día. */
+export async function revisarPaquete(): Promise<void> {
+  if (enMarcha) return;
+  await leerGuardado();
+  await contarPendientes();
+  if (enMarcha) return;
+  if (pendientes.length === 0) poner({ fase: 'completo' });
+  else if (guardado.quiere) poner({ fase: 'esperando' });
+  else if (estado.fase === 'completo') poner({ fase: 'quieto' });
+}
+
+/* ── El ofrecimiento de Inicio ── */
+
+/** ¿Se ofrece bajar todo? Nunca si ya se pidió, ni en los 14 días que siguen a un «Ahora no». */
+export async function tocaOfrecer(ahora = Date.now()): Promise<boolean> {
+  await leerGuardado();
+  if (guardado.quiere) return false;
+  return guardado.ofrecida === null || ahora - guardado.ofrecida >= VOLVER_A_OFRECER_MS;
+}
+
+export function ahoraNo(ahora = Date.now()): Promise<void> {
+  return guardar({ ofrecida: ahora });
+}

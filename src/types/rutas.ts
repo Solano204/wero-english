@@ -54,7 +54,7 @@ export type RootStackParams = {
 
   /** Se abre desde Inicio: la racha y el botón de la gráfica. */
   Progress: undefined;
-  Downloads: undefined;
+  Downloads: { /** Empieza «Descargar todo» al entrar (pidiendo el permiso si falta). */ descargar: true } | undefined;
   Settings: undefined;
   MiPerfil: undefined;
   AventuraMapa: undefined;

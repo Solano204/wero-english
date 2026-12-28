@@ -1,12 +1,14 @@
-import { useRef, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { pedirRecompensa, razonMuro } from '@/shared/ui';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { loadContent } from '@/data/contenido';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import * as downloads from '@/services/descargas';
+import { sinEsperar } from '@/services/fallas';
 import { packIncluido } from '@/services/media';
+import { descargarTodo, revisarPaquete } from '@/services/paqueteCompleto';
 import { useCarga } from '@/shared/hooks/useCarga';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -22,6 +24,7 @@ export function todoIncluido(): boolean {
  */
 export function useDescargas() {
   const nav = useNavigation<Nav>();
+  const { params } = useRoute<RouteProp<RootStackParams, 'Downloads'>>();
   const user = useAuthStore((s) => s.user);
   const content = loadContent();
 
@@ -32,6 +35,16 @@ export function useDescargas() {
   const carga = useCarga(downloads.packsEnTelefono, []);
   const cancel = useRef<Record<string, boolean>>({});
   const { pedir: pedirConsentimiento, hoja } = useConsentimiento();
+
+  const descargarPaquete = async () => {
+    if (await pedirConsentimiento('descargas')) await descargarTodo();
+  };
+
+  const alEntrar = useEffectEvent(async () => {
+    await revisarPaquete();
+    if (params?.descargar) await descargarPaquete();
+  });
+  useEffect(() => sinEsperar(alEntrar(), 'descargas:revisar'), []);
 
   const descargar = async (packId: string) => {
     if (!user) return;
@@ -96,5 +109,5 @@ export function useDescargas() {
   /** Completo en el teléfono, venga del APK o de una descarga. */
   const enTelefono = (packId: string) => packIncluido(packId) || Boolean(carga.datos?.has(packId));
 
-  return { nav, progress, errors, cancelar, hoja, descargar, packs, enTelefono, carga };
+  return { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga };
 }

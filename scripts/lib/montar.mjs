@@ -72,6 +72,8 @@ export function crearMundo(stubs = {}) {
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: FRAGMENTO },
     'react/compiler-runtime': { c: (n) => (actual.caches[actual.c++] ??= new Array(n).fill(CENTINELA)) },
     'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', FlatList: ({ data, renderItem, keyExtractor }) => (data ?? []).map((item, index) => ({ ...renderItem({ item, index }), key: keyExtractor ? keyExtractor(item, index) : index })), StyleSheet: { create: (x) => x, absoluteFill: {}, hairlineWidth: 1, flatten: (x) => x }, Platform: { OS: 'android', select: (o) => o.android ?? o.default }, AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) }, useWindowDimensions: () => ({ width: 360, height: 800 }) },
+    // Un teléfono sin texto a voz: quien prueba la voz del teléfono pone la suya.
+    'expo-speech': { getAvailableVoicesAsync: async () => [], speak() {}, stop: async () => {} },
     'react-native-reanimated': (() => {
       const A = { View: 'View', Text: 'Text', ScrollView: 'ScrollView', createAnimatedComponent: (c) => c };
       const paso = (v) => v;

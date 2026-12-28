@@ -11,7 +11,7 @@ import {
   ProgressBar,
   Screen,
 } from '@/shared/ui';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { Hueso, HuesoBoton, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { BloqueShadowing } from '@/features/aventura/components/BloqueShadowing';
 import { EscenaActo } from '@/features/aventura/components/EscenaActo';
@@ -231,7 +231,7 @@ export function AventuraScreen() {
 
 /** El aviso bajo la línea del personaje mientras su audio no está en el teléfono; se quita solo cuando termina de bajar. */
 function AvisoSinAudio({ ruta }: { ruta: string | null }) {
-  const hay = useHayMedio(ruta);
+  const hay = useHaySonido(ruta);
   if (hay) return null;
   return <Text style={styles.avisoAudio}>Audio pendiente de descarga · lee la línea y elige tu respuesta</Text>;
 }

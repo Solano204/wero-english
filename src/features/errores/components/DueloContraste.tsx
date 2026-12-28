@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Icon, Presionable } from '@/shared/ui';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
 import * as audio from '@/services/audio';
 import { color, font, motionDuration, motionEasing, radius, space } from '@/theme';
@@ -23,7 +23,7 @@ function Mitad({ tono, titulo, texto, ipa, ruta }: MitadProps) {
   const reducido = useMovimientoReducido();
   const voz = useVozEnVivo(ruta);
   const luz = useSharedValue(0);
-  const sinAudio = !useHayMedio(ruta);
+  const sinAudio = !useHaySonido(ruta);
   const tinte = tono === 'mal' ? color.wrong : color.correct;
 
   useEffect(() => {

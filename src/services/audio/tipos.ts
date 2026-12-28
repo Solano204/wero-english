@@ -44,6 +44,8 @@ export interface FabricaPlayers {
 
 /** Cuánto tarda como mucho un player en pasar de play() a playing=true. */
 export const ARRANQUE_TIMEOUT_MS = 1500;
+/** Cuánto se espera a que baje un audio que falta antes de que lo diga la voz del teléfono. */
+export const ESPERA_DESCARGA_MS = 1200;
 /** Colchón sobre la duración real, por si el reporte del player se queda corto. */
 export const FIN_MARGEN_MS = 2000;
 /** Si no se conoce la duración, tope duro razonable. */

@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from './Icon';
 import { Presionable } from './Presionable';
 import { color, font, layout, radius, space } from '@/theme';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 
 export interface ControlAudio {
   clave: string;
@@ -41,7 +41,7 @@ export function GrupoAudio({ controles, alSonar, alinear = 'inicio' }: Props) {
 
 /** Una píldora del grupo. Es componente aparte para suscribirse a su propio archivo: se enciende cuando termina de bajar. */
 function Control({ control: c, alSonar }: { control: ControlAudio; alSonar: Props['alSonar'] }) {
-  const sinAudio = !useHayMedio(c.ruta);
+  const sinAudio = !useHaySonido(c.ruta);
   return (
     <Presionable
       onPress={() => alSonar(c.ruta, c.lento)}

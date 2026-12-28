@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { conteo } from '@/domain/texto';
 import { Mosaico } from '@/features/inicio/components/Mosaico';
+import { OfertaDescarga } from '@/features/inicio/components/OfertaDescarga';
 import { RutinaHoy } from '@/features/inicio/components/RutinaHoy';
 import { TarjetaWero } from '@/features/inicio/components/TarjetaWero';
 import type { Pendientes } from '@/data/repos/seguir';
@@ -85,6 +86,8 @@ export function InicioScreen() {
           ) : null}
         </View>
       )}
+
+      <OfertaDescarga onVer={() => nav.navigate('Downloads')} />
 
       <View style={styles.mosaicos}>
         <Mosaico titulo="Clips" detalle="Escenas de series con subtítulos en los dos idiomas" icono="play" tinte="oscuro" oscuro onPress={() => nav.navigate('Clips')} />

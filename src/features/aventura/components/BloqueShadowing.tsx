@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Button, Card } from '@/shared/ui';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
 import { color, font, space } from '@/theme';
 
@@ -34,7 +34,7 @@ export function BloqueShadowing({
   onAlternar,
   onSiguiente,
 }: Props) {
-  const hayAudio = useHayMedio(audio);
+  const hayAudio = useHaySonido(audio);
 
   return (
     <Card style={styles.card}>

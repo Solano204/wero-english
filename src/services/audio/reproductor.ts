@@ -3,8 +3,12 @@ import * as pool from './pool';
 import { vigilarArranque } from './rearranque';
 import { arranco, fallo, pedida } from './registro';
 import { asegurarAudioListo } from './sesion';
+import { sinConexion } from '@/services/conexion';
+import { textoDeAudio } from './textoDeAudio';
+import * as telefono from './vozTelefono';
 import {
   ARRANQUE_TIMEOUT_MS,
+  ESPERA_DESCARGA_MS,
   FIN_MARGEN_MS,
   FIN_TIMEOUT_SIN_DURACION_MS,
   POLL_MS,
@@ -74,6 +78,7 @@ export function generacionActual(): number {
  */
 export function cancelar(): void {
   reproduccionId++;
+  telefono.callar();
   const r = pool.voz();
   if (!r.player) return;
   try {
@@ -82,6 +87,24 @@ export function cancelar(): void {
     /* sin consecuencia */
   }
   pool.marcar(r, { playing: false, arrancando: false });
+}
+
+type Fuente = NonNullable<Awaited<ReturnType<typeof media.resolve>>> | { kind: 'telefono'; texto: string; idioma: telefono.IdiomaVoz };
+
+/**
+ * De dónde sale la voz de una ruta: el archivo del teléfono, el que se baja en este momento (si llega pronto) o la voz
+ * del teléfono leyendo el mismo texto. La descarga sigue aunque la voz se adelante: la próxima vez suena la grabación.
+ */
+async function buscarFuente(relPath: string): Promise<Fuente | null> {
+  // Una grabación propia (Shadowing) ya es un archivo del teléfono: no pasa por el mapa de medios.
+  if (relPath.startsWith('file://')) return { kind: 'file', uri: relPath };
+  const archivo = media.resolve(relPath);
+  if (media.estaLocal(relPath)) return archivo;
+  const aTiempo = sinConexion() ? null : await conTope(archivo, ESPERA_DESCARGA_MS, null);
+  if (aTiempo) return aTiempo;
+  const idioma = await telefono.idiomaListo(relPath);
+  const texto = idioma ? await textoDeAudio(relPath) : null;
+  return idioma && texto ? { kind: 'telefono', texto, idioma } : archivo;
 }
 
 function reproducir(relPath: string | null, rate: number): Promise<boolean> {
@@ -104,11 +127,17 @@ function reproducir(relPath: string | null, rate: number): Promise<boolean> {
     try {
       if (!vigente()) return;
 
-      // Una grabación propia (Shadowing) ya es un archivo del teléfono: no pasa por el mapa de medios.
-      const resolved = relPath.startsWith('file://') ? { kind: 'file' as const, uri: relPath } : await media.resolve(relPath);
+      const resolved = await buscarFuente(relPath);
       if (!vigente()) return;
       if (!resolved) {
         fallo(relPath, 'media.resolve() no encontró el archivo');
+        return;
+      }
+      if (resolved.kind === 'telefono') {
+        telefono.hablar(resolved.texto, resolved.idioma, rate);
+        resultado = true;
+        arranco(relPath);
+        avisarReproduccion(relPath, rate);
         return;
       }
 
@@ -170,7 +199,7 @@ export function playSlow(relPath: string | null, rate = 0.7): Promise<boolean> {
  * hilo de JS hasta que contesta el de UI.
  */
 export function isPlaying(): boolean {
-  return pool.suena(pool.voz());
+  return telefono.hablando() || pool.suena(pool.voz());
 }
 
 /**
@@ -189,6 +218,7 @@ function pareceAPuntoDeArrancar(): boolean {
  */
 function topeFin(finTimeoutMs?: number): number {
   if (finTimeoutMs !== undefined) return finTimeoutMs;
+  if (telefono.hablando()) return telefono.topeMs();
   const r = pool.voz();
   if (r.duration <= 0) return FIN_TIMEOUT_SIN_DURACION_MS;
   return (r.duration * 1000) / r.rate + FIN_MARGEN_MS;
@@ -244,7 +274,7 @@ export async function playAndWait(relPath: string | null, opciones: OpcionesRepr
 
 /** Se resuelve cuando el audio actual termina de sonar: espera arranque real y luego fin real. */
 export async function waitUntilDone(timeoutMs?: number): Promise<void> {
-  if (!pool.voz().player) return;
+  if (!pool.voz().player && !telefono.hablando()) return;
   await conTope(
     esperaReproduccion(reproduccionId, ARRANQUE_TIMEOUT_MS, timeoutMs),
     topeEspera(ARRANQUE_TIMEOUT_MS, timeoutMs),
@@ -254,6 +284,7 @@ export async function waitUntilDone(timeoutMs?: number): Promise<void> {
 
 /** Pausa la voz sin cancelarla: NO toca el token, así que resumeFrase() sigue donde iba. */
 export function pauseFrase(): void {
+  telefono.pausar();
   const r = pool.voz();
   try {
     r.player?.pause();
@@ -265,6 +296,7 @@ export function pauseFrase(): void {
 
 /** Reanuda la voz pausada donde iba. Devuelve false si no hay player o si no pudo arrancar. */
 export function resumeFrase(): boolean {
+  if (telefono.reanudar()) return true;
   const r = pool.voz();
   if (!r.player) return false;
   const desde = pool.posicionDe(r);
@@ -286,6 +318,7 @@ export function resumeFrase(): boolean {
  * es el mismo audio, solo que desde otro punto. La usa la lectura acompañada al tocar una oración.
  */
 export async function saltarFrase(seg: number): Promise<boolean> {
+  if (telefono.ocupada()) return false;
   const r = pool.voz();
   if (!r.player) return false;
   try {
@@ -299,6 +332,7 @@ export async function saltarFrase(seg: number): Promise<boolean> {
 export function progresoFrase(): { pos: number; dur: number } {
   // La onda, el karaoke y la lectura la leen cada 50 ms: sale del último aviso del player más lo que
   // avanzó desde entonces, nunca de `currentTime`/`duration` (bloquean el hilo de JS).
+  if (telefono.ocupada()) return telefono.progreso();
   const r = pool.voz();
   return { pos: pool.posicionDe(r), dur: r.duration };
 }

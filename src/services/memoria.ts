@@ -1,5 +1,6 @@
 import { AppState } from 'react-native';
 import { vaciarDistractores } from '@/data/repos/distractores';
+import { olvidarTextos } from './audio/textoDeAudio';
 import * as media from './media';
 
 /**
@@ -10,6 +11,7 @@ import * as media from './media';
 export function vaciarCaches(): void {
   media.invalidate();
   vaciarDistractores();
+  olvidarTextos();
 }
 
 /** Vacía las cachés cuando el sistema avisa que falta memoria. Devuelve la baja. */

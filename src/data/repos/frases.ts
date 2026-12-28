@@ -228,3 +228,23 @@ export async function getRandomSpellable(
   );
   return rows.map(toEntry);
 }
+
+/** Lo que se dice en los audios de una frase, en cada idioma. Lo lee la voz del teléfono cuando falta el archivo. */
+export async function textosDeFrase(id: number): Promise<{ en: string; es: string } | null> {
+  const db = await getDb();
+  return db.getFirstAsync<{ en: string; es: string }>(
+    'SELECT phrase_tts AS en, spanish_main AS es FROM entrada WHERE id = ?;',
+    [id]
+  );
+}
+
+/** La palabra de práctica que suena en un audio de `aud/rules/`. */
+export async function textoDePalabra(ruta: string): Promise<string | null> {
+  const db = await getDb();
+  const fila = await db.getFirstAsync<Pick<EntryRow, 'palabras_practica'>>(
+    'SELECT palabras_practica FROM entrada WHERE instr(palabras_practica, ?) > 0;',
+    [`"${ruta}"`]
+  );
+  const palabras = fila ? (JSON.parse(fila.palabras_practica) as Entry['palabras_practica']) : [];
+  return palabras.find((p) => p.audio === ruta)?.palabra ?? null;
+}

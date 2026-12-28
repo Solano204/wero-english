@@ -5,6 +5,8 @@ import { Button, Card, Carga, EmptyState, Header, Icon, ProgressBar, Screen } fr
 import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space } from '@/theme';
+import { TarjetaPaquete } from '@/features/ajustes/components/TarjetaPaquete';
+import { sinEsperar } from '@/services/fallas';
 import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescargas';
 
 /**
@@ -14,7 +16,7 @@ import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescarga
  * espacio ocupan en el teléfono, no si se pagan.
  */
 export function DownloadsScreen() {
-  const { nav, progress, errors, cancelar, hoja, descargar, packs, enTelefono, carga } = useDescargas();
+  const { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga } = useDescargas();
   const incluido = todoIncluido();
   const totalMb = packs.reduce((sum, p) => sum + p.peso_mb, 0);
   const enTelefonoMb = packs.filter((p) => enTelefono(p.id)).reduce((sum, p) => sum + p.peso_mb, 0);
@@ -26,6 +28,8 @@ export function DownloadsScreen() {
         title="Descargas"
         subtitle="Audio e imágenes de cada pack"
       />
+
+      <TarjetaPaquete onDescargar={() => sinEsperar(descargarPaquete(), 'paquete:descargar')} />
 
       <Carga carga={carga}>
         {() => (

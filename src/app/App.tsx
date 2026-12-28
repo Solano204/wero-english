@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import * as SplashScreen from 'expo-splash-screen';
+import { AvisoActividad } from '@/app/AvisoActividad';
 import { RootNavigator } from '@/app/navegacion/RootNavigator';
 import { navTheme } from '@/app/navegacion/temaNavegacion';
 import { navigationRef } from '@/shared/navegacion/navigationRef';
@@ -18,6 +19,11 @@ import { color, tema } from '@/theme';
 import { marcar } from '@/shared/utils/marcasArranque';
 import { vaciarConMemoriaBaja } from '@/services/memoria';
 import { setSoloWifi } from '@/services/media';
+import { escucharRed } from '@/services/conexion';
+import { prepararVoces } from '@/services/audio/vozTelefono';
+import { reanudarPaquete } from '@/services/paqueteCompleto';
+import { trasArranque } from '@/services/trasArranque';
+import { AvisoVozTelefono } from '@/shared/ui/AvisoVozTelefono';
 import { instalarManejadoresDeFallas, setPantallaActual, sinEsperar } from '@/services/fallas';
 
 // Antes de cualquier render: un error sin atrapar o una promesa rechazada queda anotado en el teléfono.
@@ -57,8 +63,17 @@ export default function App() {
   useEffect(() => {
     const sub = AppState.addEventListener('change', (estado) => {
       if (estado === 'background') audio.detenerTodo();
+      // Pudo volver de instalar una voz en los ajustes de Android.
+      if (estado === 'active') void prepararVoces();
     });
     return () => sub.remove();
+  }, []);
+
+  // Sin internet la app sigue sonando: se sabe desde el principio si hay red y qué voces trae el teléfono.
+  useEffect(() => {
+    void escucharRed();
+    trasArranque(prepararVoces);
+    trasArranque(reanudarPaquete);
   }, []);
 
   // Con poca memoria se sueltan las cachés que se vuelven a armar solas (services/memoria.ts).
@@ -92,6 +107,8 @@ export default function App() {
           >
             <StatusBar hidden={OCULTAR_BARRA_ESTADO} style={tema.claro ? 'dark' : 'light'} />
             <RootNavigator />
+            <AvisoActividad />
+            <AvisoVozTelefono />
           </NavigationContainer>
         </ErrorBoundary>
       </SafeAreaProvider>

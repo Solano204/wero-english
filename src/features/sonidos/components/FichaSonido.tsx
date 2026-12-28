@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import * as audio from '@/services/audio';
 import { Badge, Button, Card } from '@/shared/ui';
-import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { sinBarras } from '@/domain/vocales';
 import { color, font, radius, space } from '@/theme';
@@ -24,7 +24,7 @@ export function FichaSonido({ fonema, onAbrir }: Props) {
   const caja = useRef<View>(null);
   // Sin sonido aislado todavía, se oye en su primera palabra de ejemplo.
   const ruta = fonema.audio_manual ? (fonema.ejemplos[0]?.audio ?? null) : fonema.audio;
-  const hay = useHayMedio(ruta);
+  const hay = useHaySonido(ruta);
   const abrir = () => caja.current?.measureInWindow((x, y, width, height) => onAbrir({ x, y, width, height }));
 
   return (

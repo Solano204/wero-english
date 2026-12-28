@@ -91,7 +91,7 @@ export function SettingsScreen() {
           <>
             <SectionTitle title="Descargas" variante="etiqueta" />
             <ListaFilas>
-              <Fila icono="arrow-down" titulo="Administrar packs" onPress={() => nav.navigate('Downloads')} />
+              <Fila icono="arrow-down" titulo="Descargar audios e imágenes" onPress={() => nav.navigate('Downloads')} />
             </ListaFilas>
           </>
         )}

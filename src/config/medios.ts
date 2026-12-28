@@ -76,6 +76,18 @@ export function rutaEscenario(nombre: string): string {
   return `aud/esc/${nombre}`;
 }
 
+/** Lo que pesa un medio en promedio (bytes), medido en el bucket el 27 dic 2026: para decir el tamaño antes de bajar. */
+const PESO_AUDIO = 8_400;
+const PESO_IMAGEN = 35_400;
+
+/** Lo que lleva «Descargar todo», para ofrecerlo sin recorrer el contenido. `check:sin-internet` lo compara con lo real. */
+export const PAQUETE_ARCHIVOS = 33_000;
+export const PAQUETE_MB = 370;
+
+export function pesoEstimado(ruta: string): number {
+  return ruta.startsWith('img/') ? PESO_IMAGEN : PESO_AUDIO;
+}
+
 export function urlDeMedio(ruta: string): string {
   return `${MEDIOS_URL_BASE}/${rutaRemota(ruta)}`;
 }
