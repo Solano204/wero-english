@@ -1053,11 +1053,22 @@ APK de 198.4 MB, instalado encima del 13 en el POCO, sin borrar datos y con la c
 
 ### Cázala y los diálogos (28 dic, para el siguiente APK)
 
-Sin APK nuevo y sin probar en el teléfono.
+Va en el APK 15 (sección siguiente).
 
 1. **Cázala:** sí, las opciones se barajaban en cada dibujado. El cambio del 30 de septiembre quitó la memorización a mano confiando en el React Compiler, pero el compilador no guarda ese cálculo porque hay otro hook en medio. Ahora las rondas se barajan una sola vez al entrar y cada una conserva su orden.
 2. **El mismo patrón en otros lados:** revisé toda la app. Estaba en otros dos lugares, donde el compilador sí lo guardaba y por eso no se veía: la felicitación al terminar un juego (`useFinJuego.ts`) y el confeti (`Confetti.tsx`). Corregidos igual. Rutina, Modo oído, Sonidos, Aventura, Dulces, Colmena, Caída y Pares están bien.
-3. **Diálogos:** entran en 320 ms, frenando al llegar, sin rebote. El cambio es en `Hoja`, así que también aplica a la pausa de Caída, la pregunta de Dulces y el aviso de actividad. La hoja de resultado de Cázala usa su propia animación y conserva el rebote.
+3. **Diálogos:** entran en 320 ms, frenando al llegar, sin rebote. El cambio es en `Hoja`, así que también aplica a la pausa de Caída, la pregunta de Dulces y el aviso de actividad. La hoja de resultado de Cázala, que usa su propia animación, quedó igual en el APK 15.
 
 - Pruebas: los 91 pasos en verde. Es nueva `check:orden-opciones` (3). Falló con el código anterior y detecta los 10 errores que metí a propósito. No edité ninguna prueba existente.
 - **Qué mirar en el siguiente APK:** una ronda de Cázala completa con audio repetido, un diálogo de notas, la pausa de Caída y la pregunta de Dulces.
+
+### Prueba en el teléfono (28 dic, versionCode 15) — EN PAUSA
+
+APK de 198.4 MB instalado encima del 14 en el POCO, sin borrar datos y con la cuenta intacta. Los 91 pasos de la verificación en verde antes de compilar. No se inició voz. La prueba se detuvo a las 13:37 porque alguien movió el volumen del teléfono.
+
+- **Cázala, bien:** 3 rondas con audio, repetición, «Lento», opción correcta e incorrecta. El orden no cambió en ninguna. Al revisar, el bloque entero sube un poco porque se quita la instrucción de arriba.
+- **Resultado de Cázala y pausa de Caída, bien:** entran suave y no se pasan de su lugar.
+- **Modo oído, bien.**
+- **Dulces:** no se puede abrir; se quitó de la app en el commit bd265. Su pregunta usa la misma `Hoja`.
+- **Falta:** diálogos de borrar descargas y de notas, aviso de actividad, animaciones de Sonidos y rutina.
+- **Detalle viejo:** en Cázala, el borde punteado de «Esta sí iba» sale cortado abajo. También estaba en el APK 14. Sin corregir.
