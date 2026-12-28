@@ -1016,7 +1016,7 @@ Posible causa común, sin confirmar: las dos piezas (`ProgressBar` y `Hoja`) se 
 
 ### Arreglos de la barra y del borrado (28 dic, para el siguiente APK)
 
-Sin APK nuevo y sin probar en el teléfono.
+Compilado y probado en el teléfono con el APK 14 (sección siguiente).
 
 **Causa de los dos fallos:** el cálculo no bajaba. Reanimated entrega a React el valor final de cada animación entre 1 y 2 segundos después de terminar; si el hilo de JS está ocupado en ese momento, lo borra sin entregarlo y el siguiente dibujo vuelve al valor anterior. Se ve en su código (`AnimatedPropsRegistry.cpp`) y coincide con las capturas: la barra volvía siempre al mismo punto, y el diálogo se fue al confirmar y reapareció al terminar de borrar.
 
@@ -1027,3 +1027,26 @@ Sin APK nuevo y sin probar en el teléfono.
 - **Ojo al probar el siguiente APK:** la opción de Reanimated es de toda la app y solo cambia al compilar. Hay que mirar las animaciones en general, no solo Descargas.
 - El cambio del diálogo aplica a todas las preguntas de la app que usan `Confirmacion`.
 - Pruebas: los 90 pasos en verde. Es nueva `check:borrar-descargas` (7), que detecta los 22 errores que metí a propósito. No edité ninguna prueba existente.
+
+### Prueba en el teléfono (28 dic, versionCode 14)
+
+APK de 198.4 MB, instalado encima del 13 en el POCO, sin borrar datos y con la cuenta intacta. No se inició voz. Capturas y videos en `Downloads/wero-v7/capturas-apk14-28dic.zip`.
+
+**Los dos arreglos funcionan:**
+
+- **Cancelar:** el diálogo se cierra y no se borra nada.
+- **Borrar:** el diálogo se cierra al momento, sale «Borrando… X de 33,684 archivos» en Ajustes y en Descargas, y termina en «Nada todavía». Tarda unos 2 min 40 s; antes tardaba cerca de 1 min, pero con la app congelada.
+- **Descargar todo con wifi:** unos 7 min 15 s, 367.9 MB. En 66 capturas ninguna barra retrocede.
+
+| Captura | Segundo | MB | Barra |
+|---|---|---|---|
+| 09 | 91 | 71.3 | 19 % |
+| 10 | 221 | 169.2 | 46 % (el APK 13 bajó a 32 % por aquí) |
+| 11 | 370 | 290.2 | 79 % |
+
+**Animaciones:** se revisaron rutina (tarjeta, acierto, error, «Siguiente» y barra), Cázala, Modo oído, pestañas, diálogo de notas y la pantalla de Hablar. Sin saltos, sin parpadeos y ninguna desaparecida. Las que no están en esta lista no se revisaron.
+
+**Pendiente de decidir:**
+
+- **Cázala, fallo viejo (30 sep, commit 41210):** las seis opciones cambian de lugar solas mientras suena el audio y después de cada toque, así que se puede tocar otra palabra. `useRondaCazala.ts` las revuelve en cada dibujo en vez de una vez por ronda. No es del APK 14. Sin corregir.
+- **Diálogos:** al abrir suben hasta el borde de arriba y rebotan a su lugar. Así está configurado el resorte de `Hoja`; no es un fallo nuevo.
