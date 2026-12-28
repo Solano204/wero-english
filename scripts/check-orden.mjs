@@ -58,9 +58,9 @@ const catalogo = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/catalog
 const entradas = catalogo.entries ?? catalogo;
 
 const db = new SQL.Database();
-db.run('CREATE TABLE entrada (id INTEGER PRIMARY KEY, tipo TEXT, is_canonical INT, revisar INT, vulgaridad INT, nivel INT, pack_final TEXT, mundo TEXT)');
+db.run('CREATE TABLE entrada (id INTEGER PRIMARY KEY, tipo TEXT, is_canonical INT, revisar INT, vulgaridad INT, nivel INT, pack_final TEXT, mundo TEXT, especializado TEXT, origen TEXT)');
 db.run(tarjeta);
-const ins = db.prepare('INSERT INTO entrada VALUES (?,?,?,?,?,?,?,?)');
+const ins = db.prepare('INSERT INTO entrada (id, tipo, is_canonical, revisar, vulgaridad, nivel, pack_final, mundo) VALUES (?,?,?,?,?,?,?,?)');
 for (const e of entradas) {
   ins.run([e.id, e.tipo, e.is_canonical ? 1 : 0, e.revisar ? 1 : 0, e.vulgaridad ?? 0, e.nivel, e.pack_final ?? null, e.mundo ?? null]);
 }

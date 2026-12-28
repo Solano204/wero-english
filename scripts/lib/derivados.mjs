@@ -56,7 +56,7 @@ export const COLUMNAS = [
   'pack_id', 'mundo', 'pack_final',
   'duplicate_of', 'is_canonical', 'revisar',
   'escena_imagen', 'completar_palabra', 'completar_distractores',
-  'regla_grupo', 'palabras_practica', 'audio_en', 'audio_es', 'imagen', 'distractores',
+  'regla_grupo', 'palabras_practica', 'audio_en', 'audio_es', 'imagen', 'especializado', 'distractores',
 ];
 
 /** Seeded PRNG (mulberry32): one fresh seed per build, recorded in meta. */
@@ -107,7 +107,7 @@ export function fila(e) {
     JSON.stringify(e.completar_distractores ?? []),
     e.regla_grupo,
     JSON.stringify(e.palabras_practica ?? []),
-    e.audio_en, e.audio_es, e.imagen,
+    e.audio_en, e.audio_es, e.imagen, e.especializado,
   ].map((v) => (v === undefined ? null : v));
 }
 

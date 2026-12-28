@@ -116,7 +116,7 @@ await prueba('«Estudiar este pack» trae solo ese pack, con la Dificultad de Aj
   const arranques = leer('src/features/estudio/hooks/useSesionEstudio.ts').match(/void start\([\s\S]*?\}\);/g);
   assert.equal(arranques.length, 2);
   for (const a of arranques) assert.match(a, /packId: params\?\.packId/);
-  assert.match(leer('src/features/vocabulario/screens/PackDetailScreen.tsx'), /navigate\('Study', \{ packId: params\.packId \}\)/);
+  assert.match(leer('src/features/vocabulario/hooks/useDetallePack.ts'), /navigate\('Study', \{ packId: params\.packId \}\)/);
 });
 
 console.log(`\ncheck:dificultad ${total} pruebas ok`);

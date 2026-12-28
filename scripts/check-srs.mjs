@@ -67,10 +67,10 @@ const tabla = (nombre) => {
 
 function base({ entradas = 100, filas = [], sesiones = [], nivelDe = () => 1 } = {}) {
   const db = new SQL.Database();
-  db.run('CREATE TABLE entrada (id INTEGER PRIMARY KEY, tipo TEXT, is_canonical INT, revisar INT, vulgaridad INT, nivel INT, pack_final TEXT, mundo TEXT)');
+  db.run('CREATE TABLE entrada (id INTEGER PRIMARY KEY, tipo TEXT, is_canonical INT, revisar INT, vulgaridad INT, nivel INT, pack_final TEXT, mundo TEXT, especializado TEXT, origen TEXT)');
   db.run(tabla('tarjeta'));
   db.run(tabla('sesion'));
-  for (let i = 1; i <= entradas; i++) db.run("INSERT INTO entrada VALUES (?, 'frase', 1, 0, 0, ?, NULL, NULL)", [i, nivelDe(i)]);
+  for (let i = 1; i <= entradas; i++) db.run("INSERT INTO entrada (id, tipo, is_canonical, revisar, vulgaridad, nivel) VALUES (?, 'frase', 1, 0, 0, ?)", [i, nivelDe(i)]);
   for (const f of filas) guardarFila(db, f);
   for (const s of sesiones) db.run('INSERT INTO sesion (usuario_id, dia, inicio, nuevas) VALUES (1, ?, ?, ?)', [s.dia, s.inicio ?? 0, s.nuevas]);
   return db;

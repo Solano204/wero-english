@@ -29,6 +29,12 @@ export function buildFilter(f: ContentFilter): Fragment {
     args.push(...f.packs);
   }
 
+  if (f.soloDiario) {
+    const pedidos = f.packsEstudiados ?? [];
+    parts.push(pedidos.length > 0 ? `(e.especializado IS NULL OR e.pack_final IN (${pedidos.map(() => '?').join(',')}))` : 'e.especializado IS NULL');
+    args.push(...pedidos);
+  }
+
   if (f.mundos && f.mundos.length > 0) {
     parts.push(`e.mundo IN (${f.mundos.map(() => '?').join(',')})`);
     args.push(...f.mundos);

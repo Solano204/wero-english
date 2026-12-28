@@ -1,6 +1,6 @@
 {
   "total": 3784,
-  "schema_version": 10,
+  "schema_version": 11,
   "entries": [
     {
       "id": 1,
@@ -1840,7 +1840,8 @@
       "audio_sha256": null,
       "imagen": "img/40.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 41,
@@ -1986,7 +1987,8 @@
       "audio_sha256": null,
       "imagen": "img/43.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 44,
@@ -3504,7 +3506,8 @@
       "audio_sha256": null,
       "imagen": "img/74.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 75,
@@ -5998,7 +6001,8 @@
       "audio_sha256": null,
       "imagen": "img/125.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 126,
@@ -6048,7 +6052,8 @@
       "audio_sha256": null,
       "imagen": "img/126.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 127,
@@ -8134,7 +8139,8 @@
       "audio_sha256": null,
       "imagen": "img/169.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 170,
@@ -8480,7 +8486,8 @@
       "audio_sha256": null,
       "imagen": "img/176.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 177,
@@ -10531,7 +10538,8 @@
       "audio_sha256": null,
       "imagen": "img/218.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 219,
@@ -11080,7 +11088,8 @@
       "audio_sha256": null,
       "imagen": "img/229.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 230,
@@ -11280,7 +11289,8 @@
       "audio_sha256": null,
       "imagen": "img/233.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 234,
@@ -16099,7 +16109,8 @@
       "audio_sha256": null,
       "imagen": "img/333.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 334,
@@ -16149,7 +16160,8 @@
       "audio_sha256": null,
       "imagen": "img/334.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 335,
@@ -16591,7 +16603,8 @@
       "audio_sha256": null,
       "imagen": "img/343.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 344,
@@ -20207,7 +20220,8 @@
       "audio_sha256": null,
       "imagen": "img/422.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 423,
@@ -20257,7 +20271,8 @@
       "audio_sha256": null,
       "imagen": "img/423.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 424,
@@ -20449,7 +20464,8 @@
       "audio_sha256": null,
       "imagen": "img/427.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 428,
@@ -20595,7 +20611,8 @@
       "audio_sha256": null,
       "imagen": "img/430.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 431,
@@ -31590,7 +31607,8 @@
       "audio_sha256": null,
       "imagen": "img/660.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 661,
@@ -31640,7 +31658,8 @@
       "audio_sha256": null,
       "imagen": "img/661.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 662,
@@ -31690,7 +31709,8 @@
       "audio_sha256": null,
       "imagen": "img/662.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 663,
@@ -31786,7 +31806,8 @@
       "audio_sha256": null,
       "imagen": "img/664.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 665,
@@ -31836,7 +31857,8 @@
       "audio_sha256": null,
       "imagen": "img/665.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 666,
@@ -31886,7 +31908,8 @@
       "audio_sha256": null,
       "imagen": "img/666.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 667,
@@ -32032,7 +32055,8 @@
       "audio_sha256": null,
       "imagen": "img/669.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 670,
@@ -32082,7 +32106,8 @@
       "audio_sha256": null,
       "imagen": "img/670.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 671,
@@ -32128,7 +32153,8 @@
       "audio_sha256": null,
       "imagen": "img/671.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 672,
@@ -32178,7 +32204,8 @@
       "audio_sha256": null,
       "imagen": "img/672.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 673,
@@ -32600,7 +32627,8 @@
       "audio_sha256": null,
       "imagen": "img/681.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 682,
@@ -32646,7 +32674,8 @@
       "audio_sha256": null,
       "imagen": "img/682.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 683,
@@ -32792,7 +32821,8 @@
       "audio_sha256": null,
       "imagen": "img/685.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 686,
@@ -32838,7 +32868,8 @@
       "audio_sha256": null,
       "imagen": "img/686.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 687,
@@ -32888,7 +32919,8 @@
       "audio_sha256": null,
       "imagen": "img/687.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 688,
@@ -32938,7 +32970,8 @@
       "audio_sha256": null,
       "imagen": "img/688.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 689,
@@ -32988,7 +33021,8 @@
       "audio_sha256": null,
       "imagen": "img/689.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 690,
@@ -33034,7 +33068,8 @@
       "audio_sha256": null,
       "imagen": "img/690.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 691,
@@ -33084,7 +33119,8 @@
       "audio_sha256": null,
       "imagen": "img/691.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 692,
@@ -33134,7 +33170,8 @@
       "audio_sha256": null,
       "imagen": "img/692.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 693,
@@ -33184,7 +33221,8 @@
       "audio_sha256": null,
       "imagen": "img/693.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 694,
@@ -33334,7 +33372,8 @@
       "audio_sha256": null,
       "imagen": "img/696.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 697,
@@ -33380,7 +33419,8 @@
       "audio_sha256": null,
       "imagen": "img/697.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 698,
@@ -33430,7 +33470,8 @@
       "audio_sha256": null,
       "imagen": "img/698.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 699,
@@ -33576,7 +33617,8 @@
       "audio_sha256": null,
       "imagen": "img/701.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 702,
@@ -33626,7 +33668,8 @@
       "audio_sha256": null,
       "imagen": "img/702.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 703,
@@ -33676,7 +33719,8 @@
       "audio_sha256": null,
       "imagen": "img/703.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 704,
@@ -33726,7 +33770,8 @@
       "audio_sha256": null,
       "imagen": "img/704.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 705,
@@ -33772,7 +33817,8 @@
       "audio_sha256": null,
       "imagen": "img/705.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 706,
@@ -33822,7 +33868,8 @@
       "audio_sha256": null,
       "imagen": "img/706.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 707,
@@ -33918,7 +33965,8 @@
       "audio_sha256": null,
       "imagen": "img/708.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 709,
@@ -33968,7 +34016,8 @@
       "audio_sha256": null,
       "imagen": "img/709.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 710,
@@ -34018,7 +34067,8 @@
       "audio_sha256": null,
       "imagen": "img/710.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 711,
@@ -34110,7 +34160,8 @@
       "audio_sha256": null,
       "imagen": "img/712.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 713,
@@ -34206,7 +34257,8 @@
       "audio_sha256": null,
       "imagen": "img/714.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 715,
@@ -34256,7 +34308,8 @@
       "audio_sha256": null,
       "imagen": "img/715.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 716,
@@ -34352,7 +34405,8 @@
       "audio_sha256": null,
       "imagen": "img/717.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 718,
@@ -34402,7 +34456,8 @@
       "audio_sha256": null,
       "imagen": "img/718.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 719,
@@ -34448,7 +34503,8 @@
       "audio_sha256": null,
       "imagen": "img/719.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 720,
@@ -34498,7 +34554,8 @@
       "audio_sha256": null,
       "imagen": "img/720.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 721,
@@ -34548,7 +34605,8 @@
       "audio_sha256": null,
       "imagen": "img/721.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 722,
@@ -34644,7 +34702,8 @@
       "audio_sha256": null,
       "imagen": "img/723.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 724,
@@ -34690,7 +34749,8 @@
       "audio_sha256": null,
       "imagen": "img/724.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 725,
@@ -34740,7 +34800,8 @@
       "audio_sha256": null,
       "imagen": "img/725.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 726,
@@ -34832,7 +34893,8 @@
       "audio_sha256": null,
       "imagen": "img/727.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 728,
@@ -34878,7 +34940,8 @@
       "audio_sha256": null,
       "imagen": "img/728.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 729,
@@ -34924,7 +34987,8 @@
       "audio_sha256": null,
       "imagen": "img/729.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 730,
@@ -34970,7 +35034,8 @@
       "audio_sha256": null,
       "imagen": "img/730.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 731,
@@ -35070,7 +35135,8 @@
       "audio_sha256": null,
       "imagen": "img/732.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 733,
@@ -35212,7 +35278,8 @@
       "audio_sha256": null,
       "imagen": "img/735.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 736,
@@ -35262,7 +35329,8 @@
       "audio_sha256": null,
       "imagen": "img/736.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 737,
@@ -35308,7 +35376,8 @@
       "audio_sha256": null,
       "imagen": "img/737.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 738,
@@ -35358,7 +35427,8 @@
       "audio_sha256": null,
       "imagen": "img/738.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 739,
@@ -35408,7 +35478,8 @@
       "audio_sha256": null,
       "imagen": "img/739.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 740,
@@ -35458,7 +35529,8 @@
       "audio_sha256": null,
       "imagen": "img/740.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 741,
@@ -35504,7 +35576,8 @@
       "audio_sha256": null,
       "imagen": "img/741.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 742,
@@ -35646,7 +35719,8 @@
       "audio_sha256": null,
       "imagen": "img/744.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 745,
@@ -35788,7 +35862,8 @@
       "audio_sha256": null,
       "imagen": "img/747.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 748,
@@ -35834,7 +35909,8 @@
       "audio_sha256": null,
       "imagen": "img/748.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 749,
@@ -35884,7 +35960,8 @@
       "audio_sha256": null,
       "imagen": "img/749.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 750,
@@ -35934,7 +36011,8 @@
       "audio_sha256": null,
       "imagen": "img/750.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 751,
@@ -35980,7 +36058,8 @@
       "audio_sha256": null,
       "imagen": "img/751.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 752,
@@ -36026,7 +36105,8 @@
       "audio_sha256": null,
       "imagen": "img/752.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 753,
@@ -36072,7 +36152,8 @@
       "audio_sha256": null,
       "imagen": "img/753.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 754,
@@ -36122,7 +36203,8 @@
       "audio_sha256": null,
       "imagen": "img/754.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 755,
@@ -36264,7 +36346,8 @@
       "audio_sha256": null,
       "imagen": "img/757.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 758,
@@ -36410,7 +36493,8 @@
       "audio_sha256": null,
       "imagen": "img/760.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 761,
@@ -36506,7 +36590,8 @@
       "audio_sha256": null,
       "imagen": "img/762.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 763,
@@ -36556,7 +36641,8 @@
       "audio_sha256": null,
       "imagen": "img/763.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 764,
@@ -36602,7 +36688,8 @@
       "audio_sha256": null,
       "imagen": "img/764.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 765,
@@ -36652,7 +36739,8 @@
       "audio_sha256": null,
       "imagen": "img/765.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 766,
@@ -36752,7 +36840,8 @@
       "audio_sha256": null,
       "imagen": "img/767.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 768,
@@ -36802,7 +36891,8 @@
       "audio_sha256": null,
       "imagen": "img/768.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 769,
@@ -36852,7 +36942,8 @@
       "audio_sha256": null,
       "imagen": "img/769.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 770,
@@ -36898,7 +36989,8 @@
       "audio_sha256": null,
       "imagen": "img/770.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 771,
@@ -40560,7 +40652,8 @@
       "audio_sha256": null,
       "imagen": "img/847.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 848,
@@ -40710,7 +40803,8 @@
       "audio_sha256": null,
       "imagen": "img/850.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 851,
@@ -40760,7 +40854,8 @@
       "audio_sha256": null,
       "imagen": "img/851.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 852,
@@ -40852,7 +40947,8 @@
       "audio_sha256": null,
       "imagen": "img/853.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 854,
@@ -40902,7 +40998,8 @@
       "audio_sha256": null,
       "imagen": "img/854.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 855,
@@ -40952,7 +41049,8 @@
       "audio_sha256": null,
       "imagen": "img/855.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 856,
@@ -40998,7 +41096,8 @@
       "audio_sha256": null,
       "imagen": "img/856.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 857,
@@ -41094,7 +41193,8 @@
       "audio_sha256": null,
       "imagen": "img/858.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 859,
@@ -41190,7 +41290,8 @@
       "audio_sha256": null,
       "imagen": "img/860.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 861,
@@ -41240,7 +41341,8 @@
       "audio_sha256": null,
       "imagen": "img/861.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 862,
@@ -41290,7 +41392,8 @@
       "audio_sha256": null,
       "imagen": "img/862.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 863,
@@ -41432,7 +41535,8 @@
       "audio_sha256": null,
       "imagen": "img/865.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 866,
@@ -41578,7 +41682,8 @@
       "audio_sha256": null,
       "imagen": "img/868.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 869,
@@ -41674,7 +41779,8 @@
       "audio_sha256": null,
       "imagen": "img/870.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 871,
@@ -41816,7 +41922,8 @@
       "audio_sha256": null,
       "imagen": "img/873.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 874,
@@ -41958,7 +42065,8 @@
       "audio_sha256": null,
       "imagen": "img/876.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 877,
@@ -42004,7 +42112,8 @@
       "audio_sha256": null,
       "imagen": "img/877.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 878,
@@ -42100,7 +42209,8 @@
       "audio_sha256": null,
       "imagen": "img/879.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 880,
@@ -42150,7 +42260,8 @@
       "audio_sha256": null,
       "imagen": "img/880.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 881,
@@ -42542,7 +42653,8 @@
       "audio_sha256": null,
       "imagen": "img/888.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 889,
@@ -42788,7 +42900,8 @@
       "audio_sha256": null,
       "imagen": "img/893.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 894,
@@ -42934,7 +43047,8 @@
       "audio_sha256": null,
       "imagen": "img/896.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 897,
@@ -42980,7 +43094,8 @@
       "audio_sha256": null,
       "imagen": "img/897.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 898,
@@ -43122,7 +43237,8 @@
       "audio_sha256": null,
       "imagen": "img/900.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 901,
@@ -43218,7 +43334,8 @@
       "audio_sha256": null,
       "imagen": "img/902.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 903,
@@ -43406,7 +43523,8 @@
       "audio_sha256": null,
       "imagen": "img/906.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 907,
@@ -43452,7 +43570,8 @@
       "audio_sha256": null,
       "imagen": "img/907.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 908,
@@ -43686,7 +43805,8 @@
       "audio_sha256": null,
       "imagen": "img/912.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 913,
@@ -43782,7 +43902,8 @@
       "audio_sha256": null,
       "imagen": "img/914.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 915,
@@ -44012,7 +44133,8 @@
       "audio_sha256": null,
       "imagen": "img/919.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 920,
@@ -44104,7 +44226,8 @@
       "audio_sha256": null,
       "imagen": "img/921.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 922,
@@ -44878,7 +45001,8 @@
       "audio_sha256": null,
       "imagen": "img/937.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 938,
@@ -45020,7 +45144,8 @@
       "audio_sha256": null,
       "imagen": "img/940.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 941,
@@ -45066,7 +45191,8 @@
       "audio_sha256": null,
       "imagen": "img/941.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 942,
@@ -45112,7 +45238,8 @@
       "audio_sha256": null,
       "imagen": "img/942.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 943,
@@ -45158,7 +45285,8 @@
       "audio_sha256": null,
       "imagen": "img/943.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 944,
@@ -45296,7 +45424,8 @@
       "audio_sha256": null,
       "imagen": "img/946.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 947,
@@ -45434,7 +45563,8 @@
       "audio_sha256": null,
       "imagen": "img/949.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 950,
@@ -45526,7 +45656,8 @@
       "audio_sha256": null,
       "imagen": "img/951.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 952,
@@ -45668,7 +45799,8 @@
       "audio_sha256": null,
       "imagen": "img/954.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 955,
@@ -45902,7 +46034,8 @@
       "audio_sha256": null,
       "imagen": "img/959.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 960,
@@ -45948,7 +46081,8 @@
       "audio_sha256": null,
       "imagen": "img/960.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 961,
@@ -45998,7 +46132,8 @@
       "audio_sha256": null,
       "imagen": "img/961.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 962,
@@ -46140,7 +46275,8 @@
       "audio_sha256": null,
       "imagen": "img/964.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 965,
@@ -46240,7 +46376,8 @@
       "audio_sha256": null,
       "imagen": "img/966.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 967,
@@ -46290,7 +46427,8 @@
       "audio_sha256": null,
       "imagen": "img/967.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 968,
@@ -46436,7 +46574,8 @@
       "audio_sha256": null,
       "imagen": "img/970.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 971,
@@ -46486,7 +46625,8 @@
       "audio_sha256": null,
       "imagen": "img/971.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 972,
@@ -46536,7 +46676,8 @@
       "audio_sha256": null,
       "imagen": "img/972.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 973,
@@ -46582,7 +46723,8 @@
       "audio_sha256": null,
       "imagen": "img/973.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 974,
@@ -46628,7 +46770,8 @@
       "audio_sha256": null,
       "imagen": "img/974.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 975,
@@ -46720,7 +46863,8 @@
       "audio_sha256": null,
       "imagen": "img/976.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 977,
@@ -46770,7 +46914,8 @@
       "audio_sha256": null,
       "imagen": "img/977.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 978,
@@ -46816,7 +46961,8 @@
       "audio_sha256": null,
       "imagen": "img/978.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 979,
@@ -46862,7 +47008,8 @@
       "audio_sha256": null,
       "imagen": "img/979.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 980,
@@ -46912,7 +47059,8 @@
       "audio_sha256": null,
       "imagen": "img/980.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 981,
@@ -47008,7 +47156,8 @@
       "audio_sha256": null,
       "imagen": "img/982.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 983,
@@ -47054,7 +47203,8 @@
       "audio_sha256": null,
       "imagen": "img/983.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 984,
@@ -47104,7 +47254,8 @@
       "audio_sha256": null,
       "imagen": "img/984.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 985,
@@ -47150,7 +47301,8 @@
       "audio_sha256": null,
       "imagen": "img/985.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 986,
@@ -47200,7 +47352,8 @@
       "audio_sha256": null,
       "imagen": "img/986.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 987,
@@ -47300,7 +47453,8 @@
       "audio_sha256": null,
       "imagen": "img/988.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 989,
@@ -47350,7 +47504,8 @@
       "audio_sha256": null,
       "imagen": "img/989.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 990,
@@ -47400,7 +47555,8 @@
       "audio_sha256": null,
       "imagen": "img/990.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 991,
@@ -47446,7 +47602,8 @@
       "audio_sha256": null,
       "imagen": "img/991.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 992,
@@ -47496,7 +47653,8 @@
       "audio_sha256": null,
       "imagen": "img/992.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 993,
@@ -58369,7 +58527,8 @@
       "audio_sha256": null,
       "imagen": "img/1194.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1195,
@@ -59099,7 +59258,8 @@
       "audio_sha256": null,
       "imagen": "img/1210.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1211,
@@ -59145,7 +59305,8 @@
       "audio_sha256": null,
       "imagen": "img/1211.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1212,
@@ -59195,7 +59356,8 @@
       "audio_sha256": null,
       "imagen": "img/1212.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1213,
@@ -59245,7 +59407,8 @@
       "audio_sha256": null,
       "imagen": "img/1213.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1214,
@@ -59291,7 +59454,8 @@
       "audio_sha256": null,
       "imagen": "img/1214.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1215,
@@ -59341,7 +59505,8 @@
       "audio_sha256": null,
       "imagen": "img/1215.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1216,
@@ -59441,7 +59606,8 @@
       "audio_sha256": null,
       "imagen": "img/1217.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1218,
@@ -59487,7 +59653,8 @@
       "audio_sha256": null,
       "imagen": "img/1218.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1219,
@@ -59537,7 +59704,8 @@
       "audio_sha256": null,
       "imagen": "img/1219.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1220,
@@ -59583,7 +59751,8 @@
       "audio_sha256": null,
       "imagen": "img/1220.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1221,
@@ -59629,7 +59798,8 @@
       "audio_sha256": null,
       "imagen": "img/1221.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1222,
@@ -59725,7 +59895,8 @@
       "audio_sha256": null,
       "imagen": "img/1223.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1224,
@@ -59959,7 +60130,8 @@
       "audio_sha256": null,
       "imagen": "img/1228.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1229,
@@ -60569,7 +60741,8 @@
       "audio_sha256": null,
       "imagen": "img/1241.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 1242,
@@ -61283,7 +61456,8 @@
       "audio_sha256": null,
       "imagen": "img/1256.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 1257,
@@ -62189,7 +62363,8 @@
       "audio_sha256": null,
       "imagen": "img/1275.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1276,
@@ -62239,7 +62414,8 @@
       "audio_sha256": null,
       "imagen": "img/1276.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Política"
     },
     {
       "id": 1277,
@@ -63891,7 +64067,8 @@
       "audio_sha256": null,
       "imagen": "img/1310.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1311,
@@ -64893,7 +65070,8 @@
       "audio_sha256": null,
       "imagen": "img/1331.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1332,
@@ -64943,7 +65121,8 @@
       "audio_sha256": null,
       "imagen": "img/1332.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1333,
@@ -64989,7 +65168,8 @@
       "audio_sha256": null,
       "imagen": "img/1333.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1334,
@@ -65131,7 +65311,8 @@
       "audio_sha256": null,
       "imagen": "img/1336.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Leyes"
     },
     {
       "id": 1337,
@@ -67177,7 +67358,8 @@
       "audio_sha256": null,
       "imagen": "img/1379.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 1380,
@@ -67561,7 +67743,8 @@
       "audio_sha256": null,
       "imagen": "img/1387.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Negocios técnicos"
     },
     {
       "id": 1388,
@@ -70725,7 +70908,8 @@
       "audio_sha256": null,
       "imagen": "img/1453.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 1454,
@@ -70771,7 +70955,8 @@
       "audio_sha256": null,
       "imagen": "img/1454.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Medicina técnica"
     },
     {
       "id": 1455,
@@ -71911,7 +72096,8 @@
       "audio_sha256": null,
       "imagen": "img/1478.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 1479,
@@ -71957,7 +72143,8 @@
       "audio_sha256": null,
       "imagen": "img/1479.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 1480,
@@ -72241,7 +72428,8 @@
       "audio_sha256": null,
       "imagen": "img/1485.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 1486,
@@ -72287,7 +72475,8 @@
       "audio_sha256": null,
       "imagen": "img/1486.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Jerga de oficio"
     },
     {
       "id": 1487,
@@ -72947,7 +73136,8 @@
       "audio_sha256": null,
       "imagen": "img/1500.webp",
       "imagen_bytes": null,
-      "imagen_sha256": null
+      "imagen_sha256": null,
+      "especializado": "Tecnología y programación"
     },
     {
       "id": 1501,

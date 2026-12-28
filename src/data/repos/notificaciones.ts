@@ -17,7 +17,7 @@ export async function fraseSegura(usuarioId: number, maxVulgaridad: number): Pro
   const row = await db.getFirstAsync<{ phrase: string }>(
     `SELECT e.phrase FROM entrada e
        JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
-      WHERE e.vulgaridad <= ? AND e.is_canonical = 1 AND e.revisar = 0
+      WHERE e.vulgaridad <= ? AND e.is_canonical = 1 AND e.revisar = 0 AND e.especializado IS NULL
         AND t.repeticiones >= 1
       ORDER BY RANDOM() LIMIT 1;`,
     [usuarioId, maxVulgaridad]

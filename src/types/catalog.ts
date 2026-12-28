@@ -69,6 +69,8 @@ export interface Entry {
   audio_en: string;
   audio_es: string | null;
   imagen: string | null;
+  /** El tema si la frase solo le sirve a quien trabaja o estudia eso (leyes, programación…). Sin él, vida diaria. */
+  especializado?: string | null;
 }
 
 export interface Catalog {
@@ -83,4 +85,9 @@ export interface ContentFilter {
   niveles: Nivel[];
   packs?: string[];
   mundos?: string[];
+  /** Ajustes: «Incluir temas especializados en mi rutina», y los packs que pidió con «Estudiar este pack». */
+  especializados?: boolean;
+  packsEstudiados?: string[];
+  /** Sin las especializadas, salvo las de `packsEstudiados`. Lo pone `filtroEstudio`: lo que se explora las trae todas. */
+  soloDiario?: boolean;
 }

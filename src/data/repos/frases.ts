@@ -2,6 +2,7 @@ import { mediosDeFrase } from '@/config/medios';
 import { getDb } from '@/data/cliente';
 import { buildFilter, consultaAtoradas } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
+import { filtroEstudio } from '@/domain/cola';
 import type { ContentFilter, Entry } from '@/types';
 
 /* ============================================================
@@ -178,7 +179,7 @@ export async function getRandomEntries(
   opciones: { maxWords?: number; maxLen?: number; conAudio?: boolean } = {}
 ): Promise<Entry[]> {
   const db = await getDb();
-  const f = buildFilter(filter);
+  const f = buildFilter(filtroEstudio(filter));
 
   const extra: string[] = [];
   const args: (string | number)[] = [...f.args];
@@ -213,7 +214,7 @@ export async function getRandomSpellable(
   limit: number
 ): Promise<Entry[]> {
   const db = await getDb();
-  const f = buildFilter(filter);
+  const f = buildFilter(filtroEstudio(filter));
   const rows = await db.getAllAsync<EntryRow>(
     `SELECT e.* FROM entrada e
       WHERE ${f.sql} AND e.tipo != 'regla_fonetica'

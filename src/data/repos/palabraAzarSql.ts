@@ -1,6 +1,6 @@
 /**
  * «Al azar» de «Practica una palabra», como SQL puro para probarlo en Node (scripts/check-palabra.mjs): palabras y
- * frases cortas del Vocabulario, primero las que ya se estudiaron y todavía no se dominan. Nunca groserías, aunque Modo
+ * frases cortas de vida diaria, primero las que ya se estudiaron y todavía no se dominan. Nunca groserías, aunque Modo
  * limpio esté apagado, ni «ain't».
  */
 import { PALABRA_MAX } from '@/domain/palabraVoz';
@@ -12,7 +12,7 @@ const MAX_PALABRAS = 3;
 const CANDIDATAS = 40;
 
 export function consultaAzar(usuarioId: number): { sql: string; params: (string | number)[] } {
-  const f = buildFilter({ modoLimpio: true, niveles: [] });
+  const f = buildFilter({ modoLimpio: true, niveles: [], soloDiario: true });
   return {
     sql: `SELECT e.phrase
             FROM entrada e

@@ -30,6 +30,7 @@ export function useAjustes() {
       horaNotificacion: st.horaNotificacion,
       metaDiaria: st.metaDiaria,
       modoLimpio: st.modoLimpio,
+      especializados: st.especializados,
       mostrarSeguidas: st.mostrarSeguidas,
       niveles: st.niveles,
       notifDesde: st.notifDesde,

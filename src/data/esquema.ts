@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 21;
+export const SCHEMA_VERSION = 22;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -505,6 +505,15 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     sql: `
     ALTER TABLE minutos_voz ADD COLUMN minutos_mes INTEGER;
     ALTER TABLE minutos_palabra ADD COLUMN minutos_mes INTEGER;
+    `,
+  },
+
+  /* v22 · el tema especializado de una frase (leyes, programación…), o NULL si es de vida diaria. Lo llena el catálogo
+     al resembrarse. No toca `tarjeta`: una especializada queda en pausa porque la rutina no la pide, con su avance igual. */
+  {
+    version: 22,
+    sql: `
+    ALTER TABLE entrada ADD COLUMN especializado TEXT;
     `,
   },
 ];

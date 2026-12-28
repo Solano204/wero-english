@@ -64,5 +64,14 @@ export function useDetallePack() {
 
   const abrir = (e: Entry) => nav.navigate('Detail', { entryId: e.id });
 
-  return { nav, params, carga, pack, abrir };
+  // Pedir un pack con frases especializadas las mete también a la rutina de cada día, no solo a esta sesión.
+  const estudiar = () => {
+    const { packsEstudiados, set } = useSettingsStore.getState();
+    if (user && !packsEstudiados.includes(params.packId) && frases?.some((e) => e.especializado)) {
+      void set(user.id, 'packsEstudiados', [...packsEstudiados, params.packId]);
+    }
+    nav.navigate('Study', { packId: params.packId });
+  };
+
+  return { nav, params, carga, pack, abrir, estudiar };
 }

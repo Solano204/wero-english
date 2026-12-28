@@ -66,6 +66,7 @@
     "check:detalles": "node scripts/check-detalles.mjs",
     "check:shadowing": "node scripts/check-shadowing.mjs",
     "check:limpieza": "node scripts/check-limpieza.mjs",
+    "check:especializados": "node scripts/check-especializados.mjs",
     "check:clips": "node scripts/check-clips.mjs",
     "check:conversacion": "node scripts/check-conversacion.mjs",
     "check:palabra": "node scripts/check-palabra.mjs",

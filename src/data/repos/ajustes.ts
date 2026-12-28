@@ -8,6 +8,10 @@ import type { Nivel } from '@/types';
 export interface Settings {
   modoLimpio: boolean;
   niveles: Nivel[];
+  /** Las frases de temas especializados (leyes, programación…) también salen en la rutina. */
+  especializados: boolean;
+  /** Packs con frases especializadas que pidió con «Estudiar este pack»: las suyas sí entran a la rutina. */
+  packsEstudiados: string[];
   /** Frases por sesión de estudio: vencidas primero, luego nuevas. */
   metaDiaria: number;
   /** Cuántas frases nuevas entran al día en Study. */
@@ -50,6 +54,8 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   modoLimpio: false,
   niveles: [1, 2, 3],
+  especializados: false,
+  packsEstudiados: [],
   metaDiaria: 20,
   nuevasPorDia: 10,
   autoAudio: true,

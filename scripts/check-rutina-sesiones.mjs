@@ -139,7 +139,7 @@ await prueba('mirar el estado no crea ni gasta frases, y hacer otra no borra el 
 });
 
 await prueba('la sesión de Estudio pide una rutina nueva, con el filtro del usuario sin abrir niveles', () => {
-  assert.match(leer('src/features/estudio/hooks/useSessionStore.ts'), /if \(rutina\) \{\s*const r = await nuevaRutina\(usuarioId, filter\);/);
+  assert.match(leer('src/features/estudio/hooks/useSessionStore.ts'), /if \(rutina\) \{\s*const r = await nuevaRutina\(usuarioId, filtro\);/);
 });
 
 console.log(`\ncheck:rutina-sesiones ${total} pruebas ok`);

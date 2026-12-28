@@ -206,7 +206,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
     let metaSesion = meta;
 
     if (rutina) {
-      const r = await nuevaRutina(usuarioId, filter);
+      const r = await nuevaRutina(usuarioId, filtro);
       due = r.due;
       fresh = r.fresh;
       rutinaDia = r.dia;

@@ -51,6 +51,12 @@ export function SettingsScreen() {
             value={s.modoLimpio}
             onChange={(v) => void cambiar('modoLimpio', v as never)}
           />
+          <Toggle
+            label="Incluir temas especializados en mi rutina"
+            hint="Leyes, programación, negocios y otros. Siempre están en Vocabulario"
+            value={s.especializados}
+            onChange={(v) => void cambiar('especializados', v as never)}
+          />
         </ListaFilas>
 
         <SeccionSonido s={s} cambiar={cambiar} />
