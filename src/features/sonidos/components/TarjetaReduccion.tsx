@@ -1,33 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import * as audio from '@/services/audio';
 import { AudioButton } from '@/shared/ui/AudioButton';
-import { Card, Icon, Presionable } from '@/shared/ui';
+import { Card } from '@/shared/ui';
 import { Hueso } from '@/shared/ui/esqueleto';
-import { useHaySonido } from '@/shared/hooks/useHaySonido';
+import { ChipPalabra } from '@/features/sonidos/components/ChipPalabra';
 import { color, font, layout, radius, space } from '@/theme';
 import type { Entry } from '@/types';
 import { origenReduccion } from '@/features/sonidos/logic/origenReduccion';
-
-/** Un ejemplo que se toca y suena. Sin su archivo en el teléfono se lee, pero no se ofrece como botón. */
-function Ejemplo({ palabra, ruta }: { palabra: string; ruta: string }) {
-  const hay = useHaySonido(ruta);
-  return (
-    <Presionable
-      onPress={() => void audio.play(ruta)}
-      disabled={!hay}
-      accessibilityRole="button"
-      accessibilityLabel={`Escuchar ${palabra}`}
-      accessibilityState={{ disabled: !hay }}
-      style={styles.toque}
-    >
-      <View style={styles.pildora}>
-        {hay ? <Icon name="play" size="sm" color={color.accentDeep} /> : null}
-        <Text style={styles.pildoraTexto}>{palabra}</Text>
-      </View>
-    </Presionable>
-  );
-}
 
 /** Una reducción: cómo se dice, de dónde viene, su IPA y ejemplos que se tocan para oírlos. */
 export function TarjetaReduccion({ entry }: { entry: Entry }) {
@@ -49,7 +28,7 @@ export function TarjetaReduccion({ entry }: { entry: Entry }) {
       {entry.palabras_practica.length > 0 ? (
         <View style={styles.ejemplos}>
           {entry.palabras_practica.map((p) => (
-            <Ejemplo key={p.palabra} palabra={p.palabra} ruta={p.audio} />
+            <ChipPalabra key={p.palabra} palabra={p.palabra} ruta={p.audio} />
           ))}
         </View>
       ) : null}
@@ -87,15 +66,4 @@ const styles = StyleSheet.create({
   ipa: { fontFamily: font.family.ipa },
   nota: { fontFamily: font.family.body, fontSize: font.size.nota, lineHeight: font.size.nota * 1.45, color: color.textMuted },
   ejemplos: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.sm },
-  toque: { minHeight: layout.tapMin, justifyContent: 'center' },
-  pildora: {
-    minHeight: layout.chip,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.xs,
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
-    backgroundColor: color.accentSoft,
-  },
-  pildoraTexto: { flexShrink: 1, fontFamily: font.family.bodyStrong, fontSize: font.size.sm, color: color.accentDeep },
 });

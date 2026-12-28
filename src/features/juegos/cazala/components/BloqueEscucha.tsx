@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedReaction,
@@ -8,7 +8,9 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { Card } from '@/shared/ui';
+import * as player from '@/services/audio';
+import { Button, Card } from '@/shared/ui';
+import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { type VozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
@@ -56,8 +58,6 @@ interface Props {
   /** La energía de la voz natural y la de la lenta (`analizar().envolvente`). */
   envolvente: number[];
   envolventeLenta: number[];
-  /** Teléfono de poco alto: la onda va al lado de los botones y la tarjeta se aprieta. */
-  compacta: boolean;
   /** La instrucción se va al revisar: ya no hace falta y el resultado necesita ese lugar. */
   conInstruccion: boolean;
   /** Solo al revisar: la onda marca el instante en que suena cada reducción correcta. */
@@ -65,9 +65,8 @@ interface Props {
 }
 
 /**
- * La tarjeta de audio de Cázala: la instrucción, Escuchar y Lento del mismo tamaño y la onda de la frase, que
- * sube con la voz que suena (la natural o la lenta) y se aplana al terminar. El audio lo reproducen los botones;
- * aquí solo se ve.
+ * La tarjeta de audio de Cázala: la instrucción, un botón grande de Escuchar (que pasa a «Otra vez»), Lento y la onda
+ * de la frase, que sube con la voz que suena (la natural o la lenta) y se aplana al terminar.
  */
 export function BloqueEscucha({
   audio,
@@ -76,14 +75,20 @@ export function BloqueEscucha({
   vozLenta,
   envolvente,
   envolventeLenta,
-  compacta,
   conInstruccion,
   caceria,
 }: Props) {
+  const hay = useHaySonido(audio);
+  // La frase que ya se oyó: la ronda siguiente trae otra y el botón vuelve a decir «Escuchar».
+  const [oida, setOida] = useState<string | null>(null);
+  const escuchar = () => {
+    setOida(audio);
+    void player.play(audio);
+  };
   const lenta = vozLenta.sonando;
   const onda = (
     <View
-      style={compacta ? styles.ondaLado : styles.onda}
+      style={styles.onda}
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
@@ -101,11 +106,17 @@ export function BloqueEscucha({
           </Animated.Text>
         ) : null}
         <View style={styles.fila}>
-          <AudioButton path={audio} size="md" label="Escuchar" />
+          <Button
+            label={!hay ? 'Escuchar · sin descargar' : oida === audio ? 'Otra vez' : 'Escuchar'}
+            icon="play"
+            variant="dark"
+            disabled={!hay}
+            onPress={escuchar}
+            style={styles.escuchar}
+          />
           <AudioButton path={audioLento} size="md" slow label="Lento" />
-          {compacta ? onda : null}
         </View>
-        {compacta ? null : onda}
+        {onda}
       </Card>
     </Animated.View>
   );
@@ -120,7 +131,7 @@ const styles = StyleSheet.create({
   },
   fila: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   onda: { height: ALTO_ONDA, alignSelf: 'stretch' },
-  ondaLado: { flex: 1, minWidth: 48, height: ALTO_ONDA },
+  escuchar: { flex: 1 },
   marca: {
     position: 'absolute',
     top: 0,

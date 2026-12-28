@@ -4,6 +4,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTimin
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Badge, Card, EmptyState, ErrorCarga, Header, Icon, IconButton, Presionable, ProgressBar, Screen } from '@/shared/ui';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
+import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
 import { color, desaparecer, font, fraseEntra, fraseSale, layout, motionDuration, motionEasing, radius, space } from '@/theme';
@@ -13,6 +14,8 @@ import { useModoOido } from '@/features/oido/hooks/useModoOido';
 /** El botón de reproducir: el círculo y el halo que lo rodea. */
 const LADO_PLAY = 84;
 const HALO_PLAY = 8;
+/** La imagen de la frase: grande, sin empujar la frase fuera de la pantalla. */
+const LADO_IMAGEN = 168;
 const LADO_BOTON = LADO_PLAY + HALO_PLAY * 2;
 
 // Copias locales: un worklet captura un texto, no el objeto de tema entero.
@@ -129,6 +132,9 @@ export function EarModeScreen() {
         <Card style={styles.tarjeta}>
           <Badge label={estado} tone={playing ? 'accent' : 'neutral'} />
           <Animated.View key={actual.id} entering={fraseEntra()} exiting={fraseSale()} style={styles.frase}>
+            <Animated.View style={estiloBrillo}>
+              <MarcoImagen path={actual.imagen} mundo={actual.mundo} ancho={LADO_IMAGEN} alto={LADO_IMAGEN} />
+            </Animated.View>
             {analisisEn ? <FraseKaraoke palabras={analisisEn.palabras} voz={vozEn} tamano="display" apagada={sonandoEs} /> : null}
             <Traduccion texto={actual.spanish_main} luz={sonandoEs} />
           </Animated.View>

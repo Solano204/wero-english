@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import * as audio from '@/services/audio';
-import { Badge, Button, Card } from '@/shared/ui';
+import { Button, Card } from '@/shared/ui';
+import { ChipPalabra } from '@/features/sonidos/components/ChipPalabra';
 import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import type { Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { sinBarras } from '@/domain/vocales';
@@ -43,7 +44,7 @@ export function FichaSonido({ fonema, onAbrir }: Props) {
       </View>
       <View style={styles.palabras}>
         {fonema.ejemplos.slice(0, EJEMPLOS).map((e) => (
-          <Badge key={e.palabra} label={e.palabra} />
+          <ChipPalabra key={e.palabra} palabra={e.palabra} ruta={e.audio} />
         ))}
       </View>
       <View style={styles.botones}>

@@ -80,7 +80,6 @@ export function CazalaScreen() {
           vozLenta={vozLenta}
           envolvente={analisis?.envolvente ?? []}
           envolventeLenta={analisisLento?.envolvente ?? []}
-          compacta={compacta}
           conInstruccion={!checked}
           caceria={checked ? { pos: posRevision, tiempos } : null}
         />

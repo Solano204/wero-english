@@ -20,7 +20,7 @@ import { sinEsperar } from '@/services/fallas';
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 
-/** Por debajo de este alto (dp) todo se aprieta: la onda va junto a los botones, filas de 48 y huecos de 4. */
+/** Por debajo de este alto (dp) todo se aprieta: filas de 48 y huecos de 4. */
 const ALTO_COMPACTO = 700;
 
 /** Cuánto se bloquea «Siguiente» tras tocarlo, para no procesar dos toques. */
