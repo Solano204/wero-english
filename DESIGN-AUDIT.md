@@ -81,7 +81,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipograf√≠a, jerarqu√
 - `src/shared/ui/esqueleto/Hueso.tsx:114`
 - `src/shared/ui/fx/CableTrazo.tsx:80`
 - `src/shared/ui/fx/OndaVoz.tsx:124`
-- `src/shared/ui/Hoja.tsx:110`
+- `src/shared/ui/Hoja.tsx:109`
 - `src/shared/ui/MarcoImagen.tsx:158`
 - `src/shared/ui/MuroDesbloqueo.tsx:73`
 

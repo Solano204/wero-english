@@ -1046,7 +1046,18 @@ APK de 198.4 MB, instalado encima del 13 en el POCO, sin borrar datos y con la c
 
 **Animaciones:** se revisaron rutina (tarjeta, acierto, error, «Siguiente» y barra), Cázala, Modo oído, pestañas, diálogo de notas y la pantalla de Hablar. Sin saltos, sin parpadeos y ninguna desaparecida. Las que no están en esta lista no se revisaron.
 
-**Pendiente de decidir:**
+**Lo que se encontró:**
 
-- **Cázala, fallo viejo (30 sep, commit 41210):** las seis opciones cambian de lugar solas mientras suena el audio y después de cada toque, así que se puede tocar otra palabra. `useRondaCazala.ts` las revuelve en cada dibujo en vez de una vez por ronda. No es del APK 14. Sin corregir.
-- **Diálogos:** al abrir suben hasta el borde de arriba y rebotan a su lugar. Así está configurado el resorte de `Hoja`; no es un fallo nuevo.
+- **Cázala, fallo viejo (30 sep, commit 41210):** las seis opciones cambian de lugar solas mientras suena el audio y después de cada toque, así que se puede tocar otra palabra. `useRondaCazala.ts` las revuelve en cada dibujo en vez de una vez por ronda. No es del APK 14. Corregido en la sección siguiente.
+- **Diálogos:** al abrir suben hasta el borde de arriba y rebotan a su lugar. Así está configurado el resorte de `Hoja`; no es un fallo nuevo. Corregido en la sección siguiente.
+
+### Cázala y los diálogos (28 dic, para el siguiente APK)
+
+Sin APK nuevo y sin probar en el teléfono.
+
+1. **Cázala:** sí, las opciones se barajaban en cada dibujado. El cambio del 30 de septiembre quitó la memorización a mano confiando en el React Compiler, pero el compilador no guarda ese cálculo porque hay otro hook en medio. Ahora las rondas se barajan una sola vez al entrar y cada una conserva su orden.
+2. **El mismo patrón en otros lados:** revisé toda la app. Estaba en otros dos lugares, donde el compilador sí lo guardaba y por eso no se veía: la felicitación al terminar un juego (`useFinJuego.ts`) y el confeti (`Confetti.tsx`). Corregidos igual. Rutina, Modo oído, Sonidos, Aventura, Dulces, Colmena, Caída y Pares están bien.
+3. **Diálogos:** entran en 320 ms, frenando al llegar, sin rebote. El cambio es en `Hoja`, así que también aplica a la pausa de Caída, la pregunta de Dulces y el aviso de actividad. La hoja de resultado de Cázala usa su propia animación y conserva el rebote.
+
+- Pruebas: los 91 pasos en verde. Es nueva `check:orden-opciones` (3). Falló con el código anterior y detecta los 10 errores que metí a propósito. No edité ninguna prueba existente.
+- **Qué mirar en el siguiente APK:** una ronda de Cázala completa con audio repetido, un diálogo de notas, la pausa de Caída y la pregunta de Dulces.
