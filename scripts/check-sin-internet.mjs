@@ -367,6 +367,27 @@ await prueba('sin red se queda anotada; con el servidor caído se rinde y lo dic
   await paquete.descargarTodo();
   assert.equal(paquete.estadoPaquete().fase, 'fallo');
   assert.ok(g.bajadas.length < 20, 'insistió con cada archivo contra un servidor caído');
+  await paquete.revisarPaquete();
+  assert.equal(paquete.estadoPaquete().fase, 'fallo', 'al volver a Descargas debe seguir ofreciendo «Volver a intentar», no decir que espera wifi');
+  sinRed(true);
+  await paquete.revisarPaquete();
+  assert.equal(paquete.estadoPaquete().fase, 'esperando');
+  sinRed(false);
+});
+
+await prueba('pausar justo al empezar la deja en pausa, no «bajando» sin bajar nada', async () => {
+  g.descargar = async (r) => (g.enTelefono.push(r), true);
+  g.bajadas = [];
+  await paquete.pausarPaquete();
+  const p = paquete.descargarTodo();
+  await Promise.resolve();
+  while (!g.guardado.get('wero:paquete-completo').includes('"quiere":true')) await Promise.resolve();
+  await Promise.resolve();
+  const pausa = paquete.pausarPaquete();
+  await Promise.all([p, pausa]);
+  await respiro(10);
+  assert.equal(paquete.estadoPaquete().fase, 'pausado');
+  assert.equal(g.bajadas.length, 0);
 });
 
 await prueba('se ofrece la primera vez, no tras «Ahora no», y otra vez a los 14 días', async () => {

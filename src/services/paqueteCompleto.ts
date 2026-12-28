@@ -173,7 +173,10 @@ async function correr(): Promise<void> {
   enMarcha = true;
   const mia = ++corrida;
   try {
-    if (!(await vigente('descargas'))) return poner({ fase: 'quieto' });
+    const permiso = await vigente('descargas');
+    // Se tocó «Pausar» mientras se preguntaba.
+    if (mia !== corrida || !guardado.quiere) return;
+    if (!permiso) return poner({ fase: 'quieto' });
     if (!media.redPermite()) return poner({ fase: 'esperando' });
     poner({ fase: 'bajando' });
     await contarPendientes();
@@ -219,7 +222,7 @@ export async function revisarPaquete(): Promise<void> {
   await contarPendientes();
   if (enMarcha) return;
   if (pendientes.length === 0) poner({ fase: 'completo' });
-  else if (guardado.quiere) poner({ fase: 'esperando' });
+  else if (guardado.quiere && !media.redPermite()) poner({ fase: 'esperando' });
   else if (estado.fase === 'completo') poner({ fase: 'quieto' });
 }
 
