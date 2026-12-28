@@ -5,6 +5,7 @@
  *   node scripts/polly.mjs --plan                 qué falta y cuánto cuesta
  *   node scripts/polly.mjs --grupo "Catálogo EN"  genera un grupo
  *   node scripts/polly.mjs --solo 18 8 1023       genera unos ids sueltos
+ *   node scripts/polly.mjs --archivos lista.txt  genera solo esas rutas (una por línea)
  *   node scripts/polly.mjs --todo                 genera todo lo que falte
  *   node scripts/polly.mjs --revisa               valida lo ya generado
  *
@@ -293,6 +294,13 @@ if (iSolo >= 0) {
   filas = filas.filter((f) => ids.has(String(f.recurso)));
 }
 
+// Solo los archivos de una lista (una ruta por línea): para frases corregidas, sin volver a pagar lo que ya vive en R2.
+const lista = valor("--archivos");
+if (lista) {
+  const pedidas = new Set((await readFile(lista, "utf8")).split(/\r?\n/).filter(Boolean));
+  filas = filas.filter((f) => pedidas.has(f.archivo));
+}
+
 // Los manuales nunca se piden a Polly: un TTS no pronuncia un fonema suelto.
 const manuales = filas.filter((f) => f.manual);
 filas = filas.filter((f) => !f.manual);
@@ -340,7 +348,7 @@ if (bandera("--marcas")) {
 const pendientes = [];
 for (const f of filas) if (!(await yaEsta(path.join(DIR_AUDIO, f.archivo), f.texto))) pendientes.push(f);
 
-if (bandera("--plan") || (!bandera("--todo") && !grupo && iSolo < 0 && !bandera("--revisa"))) {
+if (bandera("--plan") || (!bandera("--todo") && !grupo && !lista && iSolo < 0 && !bandera("--revisa"))) {
   const porGrupo = {};
   let chars = 0;
   let costo = 0;
