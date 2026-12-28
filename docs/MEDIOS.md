@@ -52,6 +52,7 @@ solo lo que falta. Se arman aquí y se suben a mano:
 
 ```
 npm run paquetes -- lista     # el comando para traer del bucket lo que hace falta a ../medios-r2
+npm run paquetes -- pesos     # mide lo que pesa todo y actualiza packs.json; avisa si PESOS (medios.ts) no cuadra
 npm run paquetes -- armar     # arma ../medios-paquetes e imprime los tres comandos para publicarlos
 ```
 

@@ -76,13 +76,32 @@ export function rutaEscenario(nombre: string): string {
   return `aud/esc/${nombre}`;
 }
 
-/** Lo que pesa un medio en promedio (bytes), medido en el bucket el 27 dic 2026: para decir el tamaño antes de bajar. */
-const PESO_AUDIO = 8_400;
-const PESO_IMAGEN = 35_400;
+/**
+ * Lo que pesa de verdad cada parte de «Descargar todo»: [archivos, bytes] del bucket. Es el único origen de los tamaños que
+ * se dicen de la descarga completa. Lo mide `npm run paquetes -- pesos`, y `armar` no sigue si no cuadra.
+ */
+export const PESOS = {
+  frases: [10_332, 74_797_839],
+  esc: [4_238, 49_714_167],
+  gram: [8_061, 65_826_033],
+  phrasal: [6_724, 58_620_017],
+  otros: [553, 2_880_789],
+  img: [3_776, 133_936_296],
+} as const;
+
+/** De qué parte es una ruta de la app. */
+export function parteDe(ruta: string): keyof typeof PESOS {
+  if (ruta.startsWith('img/')) return 'img';
+  const carpeta = /^aud\/(?:([a-z]+)\/)?/.exec(ruta)?.[1];
+  if (carpeta === undefined) return 'frases';
+  return carpeta === 'esc' || carpeta === 'gram' || carpeta === 'phrasal' ? carpeta : 'otros';
+}
+
+const sumaPesos = (i: 0 | 1): number => Object.values(PESOS).reduce((suma, p) => suma + p[i], 0);
 
 /** Lo que lleva «Descargar todo», para ofrecerlo sin recorrer el contenido. `check:sin-internet` lo compara con lo real. */
-export const PAQUETE_ARCHIVOS = 33_700;
-export const PAQUETE_MB = 372;
+export const PAQUETE_ARCHIVOS = sumaPesos(0);
+export const PAQUETE_MB = Math.round(sumaPesos(1) / 1_048_576);
 
 /** Los zips por sección de «Descargar todo» (scripts/paquetes.mjs). Mientras el manifest no exista, baja archivo por archivo. */
 export const RUTA_PAQUETES = 'paquetes/manifest.json';
@@ -93,8 +112,10 @@ export const PAQUETE_TIEMPO_MAXIMO_MS = 90_000;
 /** Con menos archivos por traer de un zip, se piden sueltos. */
 export const PAQUETE_MINIMO_ARCHIVOS = 60;
 
+/** El promedio de su parte: archivo por archivo se aproxima, y la suma de todos da el peso real. */
 export function pesoEstimado(ruta: string): number {
-  return ruta.startsWith('img/') ? PESO_IMAGEN : PESO_AUDIO;
+  const [archivos, bytes] = PESOS[parteDe(ruta)];
+  return bytes / archivos;
 }
 
 export function urlDeMedio(ruta: string): string {

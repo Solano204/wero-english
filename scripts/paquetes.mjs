@@ -3,6 +3,7 @@
  * Los zips por sección de «Descargar todo». Nunca sube ni borra nada en R2: imprime los comandos.
  *
  *   npm run paquetes -- lista           qué archivos necesita, y el comando para traerlos del bucket a ../medios-r2
+ *   npm run paquetes -- pesos           mide lo que pesa todo: compara PESOS (src/config/medios.ts) y pone el de cada pack en packs.json
  *   npm run paquetes -- armar           arma ../medios-paquetes/paquetes/ (zips + manifest.json) y dice cómo publicarlo
  *
  * Se vuelve a correr cuando cambian muchos medios. Lo que un zip todavía no traiga, la app lo baja suelto. Cada zip lleva su
@@ -19,7 +20,7 @@ const TOPE = 50 * 1_048_576;
 const MEDIOS = path.resolve(ROOT, process.env.PAQUETES_MEDIOS ?? '../medios-r2');
 const SALIDA = path.resolve(ROOT, process.env.PAQUETES_SALIDA ?? '../medios-paquetes');
 const { leerManifestPaquetes } = await importarTs('src/domain/paquetes.ts');
-const { RUTA_PAQUETES } = await importarTs('src/config/medios.ts');
+const { PESOS, RUTA_PAQUETES } = await importarTs('src/config/medios.ts');
 
 const enWsl = (p) => p.replace(/^([A-Za-z]):/, (_, d) => `/mnt/${d.toLowerCase()}`).replaceAll('\\', '/');
 const RCLONE = 'wsl -u root -- rclone';
@@ -70,9 +71,35 @@ function comandoTraer(rutas) {
   return `${RCLONE} copy r2:wero-medios "${enWsl(MEDIOS)}" --files-from "${enWsl(lista)}" --s3-no-check-bucket --transfers 32 --stats 30s --stats-one-line`;
 }
 
-function armar(rutas) {
+function exigirMedios(rutas) {
   const faltan = rutas.filter((r) => !fs.existsSync(path.join(MEDIOS, r)));
   if (faltan.length > 0) throw new Error(`faltan ${faltan.length} de ${rutas.length} archivos en ${MEDIOS} (${faltan[0]}…). Tráelos con:\n${comandoTraer(rutas)}`);
+}
+
+/** Los tamaños que dice la app tienen que ser los del bucket. */
+function pesos({ rutas, partes, packs }) {
+  exigirMedios(rutas);
+  const tamano = new Map(rutas.map((r) => [r, fs.statSync(path.join(MEDIOS, r)).size]));
+  const real = Object.fromEntries(Object.keys(PESOS).map((p) => [p, [0, 0]]));
+  for (const [r, parte] of partes) {
+    real[parte][0] += 1;
+    real[parte][1] += tamano.get(r);
+  }
+  const archivo = path.join(ROOT, 'assets/data/packs.json');
+  const antes = fs.readFileSync(archivo, 'utf8');
+  const datos = JSON.parse(antes);
+  const suma = (lista) => lista.reduce((s, r) => s + tamano.get(r), 0);
+  const nuevos = datos.packs.map((p) => ({ ...p, peso_mb: Math.round((suma(packs.get(p.id) ?? []) / 1_048_576) * 10) / 10 }));
+  // Solo los números, para no reescribir el resto del archivo.
+  let i = 0;
+  const despues = antes.replace(/"peso_mb": [\d.]+/g, () => `"peso_mb": ${nuevos[i++].peso_mb}`);
+  if (i !== nuevos.length) throw new Error(`packs.json trae ${i} peso_mb y ${nuevos.length} packs`);
+  if (despues !== antes) fs.writeFileSync(archivo, despues);
+  console.log(`${rutas.length} archivos, ${(suma(rutas) / 1_048_576).toFixed(1)} MB. Packs de frases: ${(suma([...new Set([...packs.values()].flat())]) / 1_048_576).toFixed(1)} MB`);
+  if (JSON.stringify(real) !== JSON.stringify(PESOS)) throw new Error(`PESOS (src/config/medios.ts) no cuadra con el bucket. Pon:\n${JSON.stringify(real, null, 2)}`);
+}
+
+function armar(rutas) {
   const carpeta = path.join(SALIDA, 'paquetes');
   fs.mkdirSync(carpeta, { recursive: true });
   const paquetes = [];
@@ -100,11 +127,15 @@ function armar(rutas) {
 }
 
 try {
-  const rutas = await rutasPaquete();
+  const todo = await rutasPaquete();
+  const { rutas } = todo;
   const orden = process.argv[2];
   if (orden === 'lista') console.log(`${rutas.length} archivos. Tráelos con:\n\n${comandoTraer(rutas)}`);
-  else if (orden === 'armar') armar(rutas);
-  else throw new Error('uso: npm run paquetes -- lista | armar');
+  else if (orden === 'pesos') pesos(todo);
+  else if (orden === 'armar') {
+    pesos(todo);
+    armar(rutas);
+  } else throw new Error('uso: npm run paquetes -- lista | pesos | armar');
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

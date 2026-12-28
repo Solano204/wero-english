@@ -142,7 +142,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 73,
       "archivos_imagen": 73,
-      "peso_mb": 5.7
+      "peso_mb": 3.3
     },
     {
       "id": "dia_a_dia_casa",
@@ -173,7 +173,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 108,
       "archivos_imagen": 108,
-      "peso_mb": 8.4
+      "peso_mb": 5.6
     },
     {
       "id": "dia_a_dia_conectores",
@@ -199,7 +199,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 81,
       "archivos_imagen": 81,
-      "peso_mb": 6.3
+      "peso_mb": 4.4
     },
     {
       "id": "calle_internet",
@@ -223,7 +223,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 75,
       "archivos_imagen": 75,
-      "peso_mb": 5.9
+      "peso_mb": 2
     },
     {
       "id": "calle_barrio",
@@ -249,7 +249,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 79,
       "archivos_imagen": 79,
-      "peso_mb": 6.2
+      "peso_mb": 2.9
     },
     {
       "id": "calle_pleito",
@@ -276,7 +276,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 96,
       "archivos_imagen": 96,
-      "peso_mb": 7.5
+      "peso_mb": 3.6
     },
     {
       "id": "dinero_billetes",
@@ -304,7 +304,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 104,
       "archivos_imagen": 104,
-      "peso_mb": 8.1
+      "peso_mb": 3.9
     },
     {
       "id": "dinero_oficina",
@@ -330,7 +330,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 96,
       "archivos_imagen": 96,
-      "peso_mb": 7.5
+      "peso_mb": 4.7
     },
     {
       "id": "dinero_emprender",
@@ -357,7 +357,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 89,
       "archivos_imagen": 89,
-      "peso_mb": 7.0
+      "peso_mb": 4.5
     },
     {
       "id": "gente_pareja",
@@ -385,7 +385,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 89,
       "archivos_imagen": 89,
-      "peso_mb": 7.0
+      "peso_mb": 5.1
     },
     {
       "id": "gente_animo",
@@ -411,7 +411,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 87,
       "archivos_imagen": 87,
-      "peso_mb": 6.8
+      "peso_mb": 4.7
     },
     {
       "id": "cultura_discutir",
@@ -438,7 +438,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 75,
       "archivos_imagen": 75,
-      "peso_mb": 5.9
+      "peso_mb": 2.9
     },
     {
       "id": "cultura_escuela",
@@ -465,7 +465,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 94,
       "archivos_imagen": 94,
-      "peso_mb": 7.3
+      "peso_mb": 4.4
     },
     {
       "id": "tech_ia",
@@ -490,7 +490,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 79,
       "archivos_imagen": 79,
-      "peso_mb": 6.2
+      "peso_mb": 5
     },
     {
       "id": "tech_servidores",
@@ -517,7 +517,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 103,
       "archivos_imagen": 103,
-      "peso_mb": 8.0
+      "peso_mb": 5.9
     },
     {
       "id": "legal_corte",
@@ -545,7 +545,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 121,
       "archivos_imagen": 121,
-      "peso_mb": 9.5
+      "peso_mb": 5.3
     },
     {
       "id": "fonetica_sonido",
@@ -592,7 +592,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 1492,
       "archivos_imagen": 746,
-      "peso_mb": 0
+      "peso_mb": 41.3
     },
     {
       "id": "dia_a_dia_phrasal",
@@ -613,7 +613,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 404,
       "archivos_imagen": 202,
-      "peso_mb": 0
+      "peso_mb": 10.3
     },
     {
       "id": "cultura_pantalla",
@@ -634,7 +634,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 110,
       "archivos_imagen": 55,
-      "peso_mb": 0
+      "peso_mb": 2.9
     },
     {
       "id": "cultura_gramatica",
@@ -655,7 +655,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 188,
       "archivos_imagen": 94,
-      "peso_mb": 0
+      "peso_mb": 5.4
     },
     {
       "id": "dinero_cortesia",
@@ -676,7 +676,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 254,
       "archivos_imagen": 127,
-      "peso_mb": 0
+      "peso_mb": 6.9
     },
     {
       "id": "dia_a_dia_frases",
@@ -697,7 +697,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 1094,
       "archivos_imagen": 547,
-      "peso_mb": 0
+      "peso_mb": 27.8
     },
     {
       "id": "gente_trato",
@@ -718,7 +718,7 @@
       "vulgaridad_2": 0,
       "archivos_audio": 938,
       "archivos_imagen": 469,
-      "peso_mb": 0
+      "peso_mb": 23.7
     }
   ]
 }
