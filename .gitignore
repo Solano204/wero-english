@@ -61,3 +61,6 @@ memoria.csv
 # Mockups de rediseño (nunca comitear)
 docs/mockups/
 WERO_MOCKUPS/
+
+# Lista de frases de la comunidad (scripts/comunidad.mjs): trae usuarios de personas, solo vive en este disco
+/comunidad/

@@ -14,6 +14,7 @@ import type {
 } from '@/types';
 
 import { ENTRADAS_CATALOGO } from '@/data/resumenContenido';
+import { NOMBRE_COMUNIDAD, PACK_COMUNIDAD } from '@/domain/comunidad';
 
 /* Los JSON se importan con require para que Metro los inline en el
    bundle. Con import estático y resolveJsonModule el tipado es peor
@@ -158,6 +159,11 @@ export function loadContent(): ContentBundle {
   }
   cache = bundle;
   return cache;
+}
+
+/** El nombre de un pack. El de la comunidad no está en packs.json: sus frases llegan desde internet. */
+export function nombreDePack(id: string): string | undefined {
+  return id === PACK_COMUNIDAD ? NOMBRE_COMUNIDAD : loadContent().packs.packs.find((p) => p.id === id)?.nombre;
 }
 
 /** Qué archivos están vacíos. Se muestra en la pantalla de diagnóstico. */

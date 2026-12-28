@@ -41,6 +41,8 @@ export interface EntryRow {
   audio_es: string | null;
   imagen: string | null;
   especializado: string | null;
+  credito: string | null;
+  fecha: string | null;
 }
 
 function parseArray<T>(raw: string, fallback: T[]): T[] {
@@ -96,6 +98,7 @@ export function toEntry(r: EntryRow): Entry {
     audio_es: r.audio_es,
     imagen: r.imagen,
     especializado: r.especializado,
+    credito: r.credito,
   };
 }
 

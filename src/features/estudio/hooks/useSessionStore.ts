@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { guardarSinContestar, leerSinContestar } from '@/data/local/nuevasSinContestar';
 import { marcarRutinaHecha, nuevaRutina } from '@/data/repos/rutina';
+import { comunidadContestadaHoy, tomarNuevasComunidad } from '@/data/repos/comunidad';
 import { countDue, countNew, getProximoRepaso, getVencidasApagadas, getDueCards, getListCards, getNewCards, upsertCardState } from '@/data/repos/tarjetas';
 import { precargarOpcionesSesion } from '@/data/repos/distractores';
 import { endSession, getNuevasHoy, getStreak, guardarAvance, startSession, touchStreak } from '@/data/repos/progreso';
@@ -224,14 +225,17 @@ export const useSessionStore = create<SessionState>((set, get) => {
       const armada = await armarSesion({
         size: meta,
         nuevasPorDia: sinTope ? meta : nuevasPorDia,
-        yaHoy: sinTope ? 0 : await getNuevasHoy(usuarioId),
+        yaHoy: sinTope ? 0 : Math.max(0, (await getNuevasHoy(usuarioId)) - (await comunidadContestadaHoy(usuarioId))),
         traerNuevas: (n) => getNewCards(usuarioId, filtro, n, sal),
         traerVencidas: soloNuevas ? async () => [] : (n) => getDueCards(usuarioId, filtro, n),
         excluir,
         idDe: (c) => c.entry.id,
       });
+      // Las nuevas de la comunidad se suman a la meta: no le quitan lugar a nada.
+      const comunidad = packId === undefined ? await tomarNuevasComunidad(usuarioId, filtro) : [];
       due = armada.due;
-      fresh = armada.fresh;
+      fresh = [...armada.fresh, ...comunidad];
+      metaSesion = meta + comunidad.length;
     }
 
     if (due.length + fresh.length === 0) {

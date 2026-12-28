@@ -11,7 +11,7 @@ import { DiffFrase } from '@/features/estudio/components/DiffFrase';
 import { StudyCardView } from '@/features/estudio/components/StudyCardView';
 import { Hueso, HuesoBoton, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { origenDeFrase } from '@/domain/notas';
-import { loadContent } from '@/data/contenido';
+import { nombreDePack } from '@/data/contenido';
 import { answerMode } from '@/domain/exercise';
 import { nivelSeguidas } from '@/domain/seguidas';
 import { aparecerSubiendo, color, font, radius, space } from '@/theme';
@@ -22,7 +22,7 @@ const lineaFinal = (c: Cierre) => `${c.aciertos} de ${c.total} ${plural(c.total,
 
 /** De qué es esta sesión, con el nombre que lleva donde se abrió: el pack, la lista, solo nuevas, la rutina al azar o la del día. */
 function tituloDe(params: RootStackParams['Study']): string {
-  if (params?.packId) return loadContent().packs.packs.find((p) => p.id === params.packId)?.nombre ?? 'Estudiar';
+  if (params?.packId) return nombreDePack(params.packId) ?? 'Estudiar';
   if (params?.lista) return params.lista === 'mazo' ? 'Mi mazo' : 'Se me atoran';
   if (params?.modo === 'nuevas') return 'Frases nuevas';
   return params?.modo === 'rutina' ? 'Rutina al azar' : 'Tu rutina de hoy';

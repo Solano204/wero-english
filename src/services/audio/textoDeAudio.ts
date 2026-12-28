@@ -89,7 +89,7 @@ export async function textoDeAudio(ruta: string): Promise<string | null> {
 
 async function buscar(ruta: string): Promise<string | null> {
   // `_b`: el audio que reemplazó al original cuando se corrigió la frase (docs/MEDIOS.md: un archivo nunca cambia de contenido).
-  const frase = /^aud\/(\d+)(?:_b)?_(en|es)(?:_lento)?\.mp3$/.exec(ruta);
+  const frase = /^aud\/(?:com\/)?(\d+)(?:_b|_v\d+)?_(en|es)(?:_lento)?\.mp3$/.exec(ruta);
   if (frase) return (await textosDeFrase(Number(frase[1])))?.[frase[2] as IdiomaVoz] ?? null;
   if (ruta.startsWith('aud/rules/')) return textoDePalabra(ruta);
   const escena = /^aud\/esc\/esc(\d+)_/.exec(ruta);

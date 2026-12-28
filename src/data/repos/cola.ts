@@ -1,6 +1,7 @@
 import { addDays, dayKey, startOfDay } from '@/domain/fechas';
 import type { CardState, ContentFilter, ListaEstudio } from '@/types';
 import { ORDEN_NUEVAS, type OrdenNuevas } from '@/config/aprendizaje';
+import { ID_COMUNIDAD } from '@/domain/comunidad';
 
 /**
  * La cola de repaso como SQL puro, sin nada de Expo, para que la misma
@@ -314,6 +315,28 @@ export function consultaAtoradas(usuarioId: number, filter: ContentFilter, minFa
   };
 }
 
+/** Las nuevas de la comunidad van aparte, con su tope del día: aquí solo entran si se pidió un pack. */
+function filtroNuevas(filter: ContentFilter): Fragment {
+  const f = buildFilter(filter);
+  return filter.packs?.length ? f : { ...f, sql: `${f.sql} AND e.id < ${ID_COMUNIDAD}` };
+}
+
+/**
+ * Nuevas de la comunidad: primero las de `salieronHoy` que siguen sin contestar y luego de la más nueva a la más vieja.
+ * Trae `porDia` además de las de hoy; cuántas entran lo decide `elegirComunidad`.
+ */
+export function consultaNuevasComunidad(usuarioId: number, filter: ContentFilter, salieronHoy: readonly number[], porDia: number): Consulta {
+  const f = buildFilter(filter);
+  return {
+    sql: `SELECT e.* FROM entrada e
+            LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+           WHERE ${f.sql} AND e.id >= ${ID_COMUNIDAD} AND t.ultimo_repaso IS NULL
+           ORDER BY e.id IN (SELECT value FROM json_each(?)) DESC, e.fecha DESC, e.id DESC
+           LIMIT ?;`,
+    params: [usuarioId, ...f.args, JSON.stringify(salieronHoy), salieronHoy.length + porDia],
+  };
+}
+
 /** Frases sin turno, hasta `limite`, en el orden propio del usuario (su `semilla`). */
 export function consultaNuevas(
   usuarioId: number,
@@ -322,7 +345,7 @@ export function consultaNuevas(
   limite: number,
   orden: OrdenNuevas = ORDEN_NUEVAS
 ): Consulta {
-  const f = buildFilter(filter);
+  const f = filtroNuevas(filter);
   const { m, c } = ordenDeSemilla(semilla);
   return { sql: sqlNuevas(f.sql, orden), params: [m, c, usuarioId, ...f.args, limite] };
 }
@@ -332,7 +355,7 @@ export function consultaNuevas(
  * «ya viste todas» cuando es cierto y no ofrecer aprender nuevas si no hay.
  */
 export function consultaContarNuevas(usuarioId: number, filter: ContentFilter): Consulta {
-  const f = buildFilter(filter);
+  const f = filtroNuevas(filter);
   return {
     sql: `SELECT COUNT(*) AS n
             FROM entrada e

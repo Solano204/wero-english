@@ -16,7 +16,7 @@ import { useDetallePack } from '@/features/vocabulario/hooks/useDetallePack';
  * renglones y renderizarlos todos de golpe se siente al abrir.
  */
 export function PackDetailScreen() {
-  const { nav, carga, pack, abrir, estudiar } = useDetallePack();
+  const { nav, carga, nombre, abrir, estudiar } = useDetallePack();
 
   return (
     <Screen
@@ -26,7 +26,7 @@ export function PackDetailScreen() {
       <View style={styles.cabeza}>
         <Header
           onBack={() => nav.goBack()}
-          title={pack?.nombre ?? 'Pack'}
+          title={nombre ?? 'Pack'}
           subtitle={carga.datos ? conteo(carga.datos.frases.length, 'frase') : undefined}
         />
       </View>

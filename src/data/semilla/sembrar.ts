@@ -1,10 +1,10 @@
 import { Asset } from 'expo-asset';
 import { getDb } from '@/data/cliente';
 import { getAppMeta, setAppMeta } from '@/data/repos/ajustes';
+import { CLAVE_CATALOGO, reaplicarCorrecciones } from '@/data/repos/comunidad';
 import { vaciarDistractores } from '@/data/repos/distractores';
+import { ID_COMUNIDAD } from '@/domain/comunidad';
 import { ENTRADAS_CATALOGO, HUELLA_CATALOGO } from '@/data/resumenContenido';
-
-const CATALOG_VERSION_KEY = 'catalog_version';
 
 export interface SeedProgress {
   done: number;
@@ -20,16 +20,17 @@ export interface SeedProgress {
  * una sola transacción. Es un upsert, nunca un DELETE de lo que ya estaba: `tarjeta` apunta a `entrada`
  * con ON DELETE CASCADE, y borrar el catálogo para resembrarlo borraba también el avance de cada frase.
  * Solo se borran las entradas que el catálogo nuevo ya no trae (y con ellas sus tarjetas, que ya no
- * tienen frase).
+ * tienen frase). Las de la comunidad (id desde ID_COMUNIDAD) no son del catálogo: ni se cuentan ni se borran, y sus
+ * correcciones a frases del catálogo se vuelven a poner encima.
  */
 export async function seedCatalog(
   onProgress?: (p: SeedProgress) => void
 ): Promise<{ inserted: number; skipped: boolean }> {
   const db = await getDb();
 
-  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM entrada;');
+  const row = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM entrada WHERE id < ?;', [ID_COMUNIDAD]);
   const existing = row?.n ?? 0;
-  const storedVersion = await getAppMeta(CATALOG_VERSION_KEY);
+  const storedVersion = await getAppMeta(CLAVE_CATALOGO);
   const countMatches = existing === ENTRADAS_CATALOGO;
 
   // Solo se consulta si falta audio cuando el conteo ya coincide: si no coincide, de todas formas se
@@ -37,7 +38,8 @@ export async function seedCatalog(
   const missingAudio =
     countMatches && existing > 0
       ? ((await db.getFirstAsync<{ n: number }>(
-          "SELECT COUNT(*) AS n FROM entrada WHERE audio_en IS NULL OR audio_en = '';"
+          "SELECT COUNT(*) AS n FROM entrada WHERE id < ? AND (audio_en IS NULL OR audio_en = '');",
+          [ID_COMUNIDAD]
         ))?.n ?? 0) > 0
       : false;
 
@@ -62,8 +64,9 @@ export async function seedCatalog(
            SELECT ${columnas.join(',')} FROM semilla.entrada WHERE true
            ON CONFLICT(id) DO UPDATE SET ${actualizar.join(', ')};`
       );
-      await db.execAsync('DELETE FROM entrada WHERE id NOT IN (SELECT id FROM semilla.entrada);');
-      await setAppMeta(CATALOG_VERSION_KEY, HUELLA_CATALOGO);
+      await db.execAsync(`DELETE FROM entrada WHERE id < ${ID_COMUNIDAD} AND id NOT IN (SELECT id FROM semilla.entrada);`);
+      await reaplicarCorrecciones(db);
+      await setAppMeta(CLAVE_CATALOGO, HUELLA_CATALOGO);
     });
   } finally {
     await db.execAsync('DETACH DATABASE semilla;');

@@ -7,7 +7,7 @@ import { getCardStates, getDueCards } from '@/data/repos/tarjetas';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
-import { loadContent } from '@/data/contenido';
+import { nombreDePack } from '@/data/contenido';
 import type { ContentFilter, Entry } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -48,13 +48,12 @@ export function useDetallePack() {
   const { params } = useRoute<Rt>();
   const user = useAuthStore((s) => s.user);
   const filter = useSettingsStore((s) => s.filter);
-  const content = loadContent();
 
   const carga = useCarga(() => leerPack(user?.id, params.packId, filter()), [user, params.packId, filter], {
     alEnfocar: true,
   });
 
-  const pack = content.packs.packs.find((p) => p.id === params.packId);
+  const nombre = nombreDePack(params.packId);
 
   // Al entrar al pack se van bajando en segundo plano los medios que falten de sus frases.
   const frases = carga.datos?.frases;
@@ -73,5 +72,5 @@ export function useDetallePack() {
     nav.navigate('Study', { packId: params.packId });
   };
 
-  return { nav, params, carga, pack, abrir, estudiar };
+  return { nav, params, carga, nombre, abrir, estudiar };
 }

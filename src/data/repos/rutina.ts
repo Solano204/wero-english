@@ -1,6 +1,8 @@
 import { esTablaInexistente, getDb } from '@/data/cliente';
 import { toEntry } from '@/data/filas';
 import { buildFilter } from './cola';
+import { tomarNuevasComunidad } from './comunidad';
+import { ID_COMUNIDAD } from '@/domain/comunidad';
 import { rowToState, type QueueRow } from './tarjetas';
 import { dayKey } from '@/domain/fechas';
 import { TOTAL_RUTINA, armarRutina } from '@/domain/rutina';
@@ -21,6 +23,9 @@ export interface RutinaCargada {
   due: Candidata[];
   fresh: Candidata[];
 }
+
+/** Una de la comunidad que no se ha estudiado no entra con las demás: se suma aparte, con su tope del día. */
+const SIN_COMUNIDAD_NUEVA = `(e.id < ${ID_COMUNIDAD} OR t.ultimo_repaso IS NOT NULL)`;
 
 /** Respeta los niveles de Ajustes. Con las nuevas del nivel agotadas siguen las vistas por dominar y luego las dominadas. */
 async function consultarCandidatas(
@@ -44,6 +49,7 @@ async function consultarCandidatas(
          LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
         WHERE ${f.sql}
           AND e.tipo != 'regla_fonetica'
+          AND ${SIN_COMUNIDAD_NUEVA}
           AND ${soloSinVer ? 't.ultimo_repaso IS NULL' : '(t.dominada IS NULL OR t.dominada = 0)'}
         ORDER BY ${ORDEN_NO_RECIENTES}
         LIMIT ?;`,
@@ -83,6 +89,7 @@ async function consultarCandidatas(
          LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
         WHERE ${f.sql}
           AND e.tipo != 'regla_fonetica'
+          AND ${SIN_COMUNIDAD_NUEVA}
         ORDER BY ${ORDEN_NO_RECIENTES}
         LIMIT ?;`,
       [usuarioId, ...f.args, recientesJson, TOTAL_RUTINA * 3]
@@ -113,12 +120,13 @@ export async function getEstadoRutinaHoy(usuarioId: number, now = Date.now()): P
 
 /**
  * Arma una rutina NUEVA cada vez que se llama (una por sesión, también dentro del mismo día), separada en `due`
- * (repaso) y `fresh` (nuevas), y suma sus frases a las del día para que las siguientes no las repitan.
+ * (repaso) y `fresh` (nuevas), y suma sus frases a las del día para que las siguientes no las repitan. Las nuevas de la
+ * comunidad se suman a las 10, no quitan lugar.
  */
 export async function nuevaRutina(usuarioId: number, filter: ContentFilter, now = Date.now()): Promise<RutinaCargada> {
   const db = await getDb();
   const dia = dayKey(now);
-  const elegidas = await consultarCandidatas(usuarioId, filter, now);
+  const elegidas = [...(await consultarCandidatas(usuarioId, filter, now)), ...(await tomarNuevasComunidad(usuarioId, filter, now))];
   if (elegidas.length > 0) {
     await db.runAsync(SQL_SUMAR_AL_DIA, [usuarioId, dia, JSON.stringify(elegidas.map((c) => c.entry.id))]);
   }

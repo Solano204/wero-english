@@ -1,8 +1,13 @@
 import React from 'react';
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { nombreDePack } from '@/data/contenido';
+import { CORREO_COMUNIDAD } from '@/config/legal';
+import { enlaceQuitar, esComunidad } from '@/domain/comunidad';
+import { sinEsperar } from '@/services/fallas';
+import type { Entry } from '@/types';
 import { origenDeFrase } from '@/domain/notas';
-import { Badge, BotonNota, Card, Carga, EmptyState, Header, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
+import { Badge, BotonNota, Button, Card, Carga, EmptyState, Header, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
 import { Hueso, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Aparece } from '@/features/detalle/components/Aparece';
 import { BotonGuardar } from '@/shared/ui/BotonGuardar';
@@ -22,6 +27,10 @@ function dividirVariantes(texto: string): string[] {
     .filter(Boolean);
 }
 
+function pedirQuitar(e: Entry): void {
+  if (CORREO_COMUNIDAD) sinEsperar(Linking.openURL(enlaceQuitar(CORREO_COMUNIDAD, e.id, e.phrase)), 'comunidad:quitar');
+}
+
 /**
  * P-12, la ficha completa de una frase: la tarjeta con la frase y sus audios, el registro y dónde vive, y debajo lo
  * que haya de ella (cuándo no decirla, nota, otras traducciones, versión neutra). «Guardar» va fijo abajo.
@@ -39,7 +48,6 @@ export function DetailScreen() {
     modoLimpio,
     alternarModoLimpio,
     mundosCatalogo,
-    packsCatalogo,
   } = useDetalleFrase();
 
   if (!entry) {
@@ -75,7 +83,6 @@ export function DetailScreen() {
   const tieneNeutro =
     entry.vulgaridad > 0 && !mismoTexto(entry.es_neutro, entry.spanish_main);
   const mundo = mundosCatalogo().find((m) => m.id === entry.mundo);
-  const pack = packsCatalogo().find((p) => p.id === entry.pack_final);
   const tieneAvisos = entry.vigencia === 'efimera' || entry.vulgaridad === 1;
 
   return (
@@ -86,8 +93,16 @@ export function DetailScreen() {
         scrollY={scrollY}
         footer={<BotonGuardar guardada={fav} pulso={pulso} onPress={alternar} />}
       >
-        <Header onBack={() => nav.goBack()} title="Frase" subtitle={pack?.nombre} right={<BotonNota origen={origenDeFrase(entry)} tono="claro" />} />
+        <Header onBack={() => nav.goBack()} title="Frase" subtitle={nombreDePack(entry.pack_final)} right={<BotonNota origen={origenDeFrase(entry)} tono="claro" />} />
         <HeroeFrase entry={entry} scrollY={scrollY} />
+        {CORREO_COMUNIDAD && esComunidad(entry.id) ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            label="¿Es tu frase? Pide que la quitemos"
+            onPress={() => pedirQuitar(entry)}
+          />
+        ) : null}
 
         <Aparece scrollY={scrollY} retraso={motionEntrada.detalleRegistro}>
           <Card>

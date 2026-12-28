@@ -30,7 +30,9 @@ export async function rutasDescargadas(): Promise<string[]> {
   return rows.map((r) => r.ruta);
 }
 
-export async function olvidarMedios(): Promise<void> {
+/** Todos, o solo los de `rutas`. */
+export async function olvidarMedios(rutas?: readonly string[]): Promise<void> {
   const db = await getDb();
-  await db.runAsync('DELETE FROM medio_descargado;');
+  if (rutas) await db.runAsync('DELETE FROM medio_descargado WHERE ruta IN (SELECT value FROM json_each(?));', [JSON.stringify(rutas)]);
+  else await db.runAsync('DELETE FROM medio_descargado;');
 }

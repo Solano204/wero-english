@@ -4,7 +4,7 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-12-27",
+    "fecha": "2026-12-28",
     "bloques": [
       {
         "t": "p",
@@ -145,6 +145,23 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "En Shadowing, tu grabación es un archivo temporal para compararte con el original."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Si nos mandas una frase para la comunidad (en un comentario de nuestros videos):",
+            "negrita": true
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Tu frase y tu @usuario, que es lo único tuyo que se muestra en Wero. No guardamos tu nombre, tu foto ni nada más de tu cuenta, y puedes pedir que quitemos la frase o tu usuario cuando quieras."
           }
         ]
       },
@@ -675,7 +692,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-12-27",
+    "fecha": "2026-12-28",
     "bloques": [
       {
         "t": "p",
@@ -793,6 +810,30 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Frases de la comunidad"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Al mandar tu frase, nos das permiso de usarla, editarla y mostrarla en Wero con tu usuario como crédito. Puedes pedir que la quitemos cuando quieras."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "De ti solo se muestra tu @usuario, como lo escribiste en el video o la red donde nos la mandaste: ni tu nombre, ni tu foto, ni nada más de tu cuenta. Cuando nos pides quitarla, sale de la app junto con tu crédito la siguiente vez que cada teléfono se conecte."
           }
         ]
       },

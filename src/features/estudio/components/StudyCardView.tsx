@@ -5,6 +5,7 @@ import { BloqueVoz } from './BloqueVoz';
 import { BotonesFrase } from './BotonesFrase';
 import { FilaImagen } from './FilaImagen';
 import { FraseHueco } from './FraseHueco';
+import { Credito } from '@/shared/ui/Credito';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { PrecargaImagen } from '@/shared/ui/PrecargaImagen';
 import { OptionButton, type OptionState } from '@/shared/ui/OptionButton';
@@ -267,6 +268,7 @@ export function StudyCardView({
             <BloqueVoz entry={card.entry} variante="frase" imagen={imagen} />
           )}
         </View>
+        <Credito usuario={card.entry.credito} />
       </View>
       {/* Dentro del marco la imagen mide 1 dp menos por lado (su borde): la precarga usa ese tamaño. */}
       <PrecargaImagen path={siguienteImagen} ancho={LADO_IMAGEN - 2} alto={LADO_IMAGEN - 2} />

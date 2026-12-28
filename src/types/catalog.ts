@@ -71,6 +71,8 @@ export interface Entry {
   imagen: string | null;
   /** El tema si la frase solo le sirve a quien trabaja o estudia eso (leyes, programación…). Sin él, vida diaria. */
   especializado?: string | null;
+  /** «@usuario» de quien mandó la frase, si es de la comunidad y no pidió quitarlo. */
+  credito?: string | null;
 }
 
 export interface Catalog {

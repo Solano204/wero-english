@@ -4,7 +4,7 @@ Fuente del aviso de privacidad. De aquí salen el texto que se lee dentro de la 
 corre `npm run legal:generar`. Si cambia algo de fondo, sube VERSION_AVISO y FECHA_AVISO
 en src/config/legal.ts (la fecha de abajo tiene que ser la misma).
 -->
-<!-- fecha: 2026-12-27 -->
+<!-- fecha: 2026-12-28 -->
 
 # Aviso de privacidad
 
@@ -34,6 +34,10 @@ Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Frac
 - **Tu voz.** En «Di la palabra» y en Hablar, Wero sí graba lo que dices. La grabación se guarda solo en tu teléfono, en el espacio privado de la app. De cada ejercicio se conserva una sola: al guardarse la nueva se borra la anterior. También se guarda el texto que se entendió y si acertaste.
 - Wero no manda la grabación a ningún servidor. Tu avance sí entra en el respaldo de Android; tus grabaciones no, ni al cambiar de teléfono. Se borran con «Borrar todos mis datos», al borrar tu cuenta o al desinstalar la app.
 - En Shadowing, tu grabación es un archivo temporal para compararte con el original.
+
+**Si nos mandas una frase para la comunidad (en un comentario de nuestros videos):**
+
+- Tu frase y tu @usuario, que es lo único tuyo que se muestra en Wero. No guardamos tu nombre, tu foto ni nada más de tu cuenta, y puedes pedir que quitemos la frase o tu usuario cuando quieras.
 
 **Si usas «Hablar con Wero» o «Practica una palabra»:**
 

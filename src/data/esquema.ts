@@ -3,7 +3,7 @@
  * NUNCA edites una migración ya publicada: agrega una nueva al final.
  */
 
-export const SCHEMA_VERSION = 22;
+export const SCHEMA_VERSION = 23;
 
 export const MIGRATIONS: { version: number; sql: string }[] = [
   {
@@ -514,6 +514,16 @@ export const MIGRATIONS: { version: number; sql: string }[] = [
     version: 22,
     sql: `
     ALTER TABLE entrada ADD COLUMN especializado TEXT;
+    `,
+  },
+
+  /* v23 · «Frases de la comunidad»: quién la mandó (@usuario) y cuándo entró. Viven en `entrada` con id desde 1 000 000
+     (ID_COMUNIDAD); las del catálogo llevan NULL. */
+  {
+    version: 23,
+    sql: `
+    ALTER TABLE entrada ADD COLUMN credito TEXT;
+    ALTER TABLE entrada ADD COLUMN fecha TEXT;
     `,
   },
 ];

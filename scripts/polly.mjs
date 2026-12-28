@@ -39,7 +39,9 @@ import { vozPolly } from "./lib/vocesEscenario.mjs";
 
 const ejecuta = promisify(execFile);
 const RAIZ = path.resolve(import.meta.dirname, "..");
-const MANIFIESTO = path.join(RAIZ, "assets", "medios.json");
+// POLLY_MANIFIESTO: otra lista de filas (la de scripts/comunidad.mjs); con ella no entran los escenarios.
+const OTRA_LISTA = process.env.POLLY_MANIFIESTO;
+const MANIFIESTO = OTRA_LISTA ? path.resolve(OTRA_LISTA) : path.join(RAIZ, "assets", "medios.json");
 const REGISTRO = path.join(RAIZ, ".polly-log.json");
 // POLLY_SALIDA: carpeta que hace de assets/ para los mp3 (no toca assets/aud).
 const DIR_AUDIO = process.env.POLLY_SALIDA ? path.resolve(process.env.POLLY_SALIDA) : path.join(RAIZ, "assets");
@@ -204,6 +206,7 @@ function lentosDelCatalogo(manifiesto) {
 /** Los audios de los escenarios: `texto_audio` cuando la frase trae anotaciones, `texto` cuando no. */
 async function filasEscenarios() {
   const filas = [];
+  if (OTRA_LISTA) return filas;
   for (const nombre of (await readdir(DIR_ESCENARIOS)).filter((n) => n.endsWith(".json")).sort()) {
     const esc = JSON.parse(await readFile(path.join(DIR_ESCENARIOS, nombre), "utf8"));
     for (const f of filasAudioEscenario(esc)) {

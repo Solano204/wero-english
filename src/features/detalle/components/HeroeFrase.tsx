@@ -4,10 +4,12 @@ import type { SharedValue } from 'react-native-reanimated';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
+import { Credito } from '@/shared/ui/Credito';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { esComunidad } from '@/domain/comunidad';
 import { analizar } from '@/domain/marcas';
 import { marcasDe } from '@/services/marcas';
 import { color, font, space } from '@/theme';
@@ -34,7 +36,8 @@ export function HeroeFrase({ entry, scrollY }: Props) {
 
   return (
     <Card>
-      {entry.imagen && hayImagen ? (
+      {/* Una de la comunidad sin imagen lleva la ilustración de Wero. */}
+      {(entry.imagen && hayImagen) || esComunidad(entry.id) ? (
         <MarcoImagen path={entry.imagen} mundo={entry.mundo} razon={RAZON_IMAGEN} scrollY={scrollY} zoomEntrada />
       ) : null}
       {entry.vulgaridad > 0 ? <Badge label="Muy coloquial" tone="warn" /> : null}
@@ -43,6 +46,7 @@ export function HeroeFrase({ entry, scrollY }: Props) {
         <FraseKaraoke palabras={palabras} voz={vozEn} tamano="lg" alinear="inicio" />
         {entry.ipa ? <Text style={styles.ipa}>{entry.ipa}</Text> : null}
         <Text style={styles.traduccion}>{entry.spanish_main}</Text>
+        <Credito usuario={entry.credito} />
       </View>
 
       <View style={styles.audios}>

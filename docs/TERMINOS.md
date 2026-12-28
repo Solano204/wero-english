@@ -4,7 +4,7 @@ y la página web (docs/web/terminos.html): después de editarlo, corre `npm run 
 No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-12-27 -->
+<!-- fecha: 2026-12-28 -->
 
 # Términos y condiciones
 
@@ -30,6 +30,12 @@ Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No 
 - Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más atrevidas van marcadas y el **modo limpio** las esconde.
 - Hacemos lo posible porque las traducciones y explicaciones sean correctas, pero pueden tener errores. Wero es para aprender, no para traducir documentos ni para decisiones importantes.
 - El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos.
+
+## Frases de la comunidad
+
+Al mandar tu frase, nos das permiso de usarla, editarla y mostrarla en Wero con tu usuario como crédito. Puedes pedir que la quitemos cuando quieras.
+
+De ti solo se muestra tu @usuario, como lo escribiste en el video o la red donde nos la mandaste: ni tu nombre, ni tu foto, ni nada más de tu cuenta. Cuando nos pides quitarla, sale de la app junto con tu crédito la siguiente vez que cada teléfono se conecte.
 
 ## Hablar con Wero
 

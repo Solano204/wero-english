@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { Badge, Presionable, RiskBadge } from '@/shared/ui';
 import { aparecerSubiendo, color, escalon, font, motionEscalon, space } from '@/theme';
+import { Credito } from '@/shared/ui/Credito';
 import type { Entry } from '@/types';
 
 interface Props {
@@ -39,6 +40,7 @@ export const EntryRow = memo(function EntryRow({ entry, onPress, dominada = fals
         <View style={styles.textos}>
           <Text style={styles.frase}>{entry.phrase}</Text>
           <Text style={styles.traduccion}>{entry.spanish_main}</Text>
+          <Credito usuario={entry.credito} />
           {estado || entry.vulgaridad > 0 ? (
             <View style={styles.etiquetas}>
               {estado ? <Badge label={estado} tone={porRepasar ? 'warn' : 'good'} /> : null}

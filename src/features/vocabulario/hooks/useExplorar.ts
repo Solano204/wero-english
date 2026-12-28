@@ -2,6 +2,7 @@ import { startTransition, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getDominadas, getWorldCounts, type Dominadas } from '@/data/repos/estadisticas';
+import { contarComunidad } from '@/data/repos/comunidad';
 import { searchEntries } from '@/data/repos/frases';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
@@ -18,6 +19,7 @@ const ESPERA_BUSQUEDA_MS = 150;
 interface DatosMundos {
   dominadas: Dominadas;
   porMundo: Record<string, { total: number; vistas: number; dominadas: number }>;
+  comunidad: { total: number; vistas: number };
 }
 
 /**
@@ -34,9 +36,13 @@ export function useExplorar() {
 
   const cargaMundos = useCarga(
     async (): Promise<DatosMundos> => {
-      if (!user) return { dominadas: { dominadas: 0, total: 0 }, porMundo: {} };
-      const [dominadas, porMundo] = await Promise.all([getDominadas(user.id, filter()), getWorldCounts(user.id, filter())]);
-      return { dominadas, porMundo };
+      if (!user) return { dominadas: { dominadas: 0, total: 0 }, porMundo: {}, comunidad: { total: 0, vistas: 0 } };
+      const [dominadas, porMundo, comunidad] = await Promise.all([
+        getDominadas(user.id, filter()),
+        getWorldCounts(user.id, filter()),
+        contarComunidad(user.id, filter()),
+      ]);
+      return { dominadas, porMundo, comunidad };
     },
     [user, filter],
     { alEnfocar: true }

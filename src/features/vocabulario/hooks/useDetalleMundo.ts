@@ -5,7 +5,11 @@ import { useCarga } from '@/shared/hooks/useCarga';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { loadContent } from '@/data/contenido';
+import { DESCRIPCION_COMUNIDAD, MUNDO_COMUNIDAD, NOMBRE_COMUNIDAD, PACK_COMUNIDAD } from '@/domain/comunidad';
+import type { Pack } from '@/types';
 import type { RootStackParams } from '@/types/rutas';
+
+type PackListado = Pick<Pack, 'id' | 'nombre' | 'descripcion' | 'total_entradas'>;
 
 type Nav = NativeStackNavigationProp<RootStackParams>;
 
@@ -29,9 +33,15 @@ export function useDetalleMundo() {
   );
 
   const mundo = content.packs.mundos.find((m) => m.id === params.worldId);
-  const packs = content.packs.packs
+  const delCatalogo = content.packs.packs
     .filter((p) => p.mundo === params.worldId)
     .sort((a, b) => a.orden - b.orden);
+  // El de la comunidad aparece cuando ya llegaron sus frases.
+  const deLaComunidad = params.worldId === MUNDO_COMUNIDAD ? carga.datos?.[PACK_COMUNIDAD]?.total ?? 0 : 0;
+  const packs: PackListado[] =
+    deLaComunidad > 0
+      ? [...delCatalogo, { id: PACK_COMUNIDAD, nombre: NOMBRE_COMUNIDAD, descripcion: DESCRIPCION_COMUNIDAD, total_entradas: deLaComunidad }]
+      : delCatalogo;
 
   return { nav, carga, mundo, packs };
 }

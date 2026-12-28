@@ -78,6 +78,7 @@ await prueba('la migración y el catálogo nuevo no tocan ni una tarjeta', () =>
   const v22 = MIGRATIONS.find((m) => m.version === 22).sql;
   assert.doesNotMatch(v22, /\b(DELETE|UPDATE|DROP)\b/);
   db.exec(v22);
+  for (const m of MIGRATIONS.filter((x) => x.version > 22)) db.exec(m.sql);
   assert.deepEqual(avance(), antes);
   db.exec('UPDATE entrada SET especializado = (SELECT especializado FROM s.entrada x WHERE x.id = entrada.id);');
   assert.deepEqual(avance(), antes);

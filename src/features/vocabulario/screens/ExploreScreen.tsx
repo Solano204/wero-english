@@ -8,6 +8,7 @@ import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { ResultadosBusqueda } from '@/features/vocabulario/components/ResultadosBusqueda';
 import { ResumenDominadas } from '@/features/vocabulario/components/ResumenDominadas';
 import { TarjetaMundo } from '@/features/vocabulario/components/TarjetaMundo';
+import { DESCRIPCION_COMUNIDAD, MUNDO_COMUNIDAD, NOMBRE_COMUNIDAD, PACK_COMUNIDAD } from '@/domain/comunidad';
 import { conteo } from '@/domain/texto';
 import { color, radius, space } from '@/theme';
 import { useExplorar } from '@/features/vocabulario/hooks/useExplorar';
@@ -44,13 +45,23 @@ export function ExploreScreen() {
               </ProveedorEsqueleto>
             }
           >
-            {({ dominadas, porMundo }) => (
+            {({ dominadas, porMundo, comunidad }) => (
               <View style={styles.lista}>
                 <ResumenDominadas
                   dominadas={dominadas.dominadas}
                   total={dominadas.total}
                   onEstudiar={() => nav.navigate('Study')}
                 />
+                {comunidad.total > 0 ? (
+                  <TarjetaMundo
+                    mundo={MUNDO_COMUNIDAD}
+                    nombre={NOMBRE_COMUNIDAD}
+                    descripcion={DESCRIPCION_COMUNIDAD}
+                    vistas={comunidad.vistas}
+                    total={comunidad.total}
+                    onPress={() => nav.navigate('PackDetail', { packId: PACK_COMUNIDAD })}
+                  />
+                ) : null}
                 <SectionTitle title="Mundos" variante="etiqueta" />
                 {mundos.map((m) => {
                   const { vistas, total } = porMundo[m.id] ?? SIN_AVANCE;

@@ -3,6 +3,7 @@ import { getDb } from '@/data/cliente';
 import { buildFilter, consultaAtoradas } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
 import { filtroEstudio } from '@/domain/cola';
+import { ID_COMUNIDAD } from '@/domain/comunidad';
 import type { ContentFilter, Entry } from '@/types';
 
 /* ============================================================
@@ -21,7 +22,8 @@ import type { ContentFilter, Entry } from '@/types';
 export async function getEntry(id: number): Promise<Entry | null> {
   const db = await getDb();
   const row = await db.getFirstAsync<EntryRow>(
-    'SELECT * FROM entrada WHERE id = ?;',
+    // Una de la comunidad que se retiró no se abre ni desde una nota: ya no tiene texto.
+    `SELECT * FROM entrada WHERE id = ? AND NOT (id >= ${ID_COMUNIDAD} AND revisar = 1);`,
     [id]
   );
   return row ? toEntry(row) : null;
@@ -45,7 +47,7 @@ export async function getPackEntries(
   const db = await getDb();
   const f = buildFilter({ ...filter, packs: [packId] });
   const rows = await db.getAllAsync<EntryRow>(
-    `SELECT * FROM entrada e WHERE ${f.sql} ORDER BY e.nivel ASC, e.id ASC;`,
+    `SELECT * FROM entrada e WHERE ${f.sql} ORDER BY e.fecha DESC, e.nivel ASC, e.id ASC;`,
     f.args
   );
   return rows.map(toEntry);
@@ -201,7 +203,7 @@ export async function getRandomEntries(
 
   const rows = await db.getAllAsync<EntryRow>(
     `SELECT e.* FROM entrada e
-      WHERE ${f.sql} AND e.tipo != 'regla_fonetica'${cond}
+      WHERE ${f.sql} AND e.tipo != 'regla_fonetica' AND e.id < ${ID_COMUNIDAD}${cond}
       ORDER BY RANDOM() LIMIT ?;`,
     args
   );
@@ -217,7 +219,7 @@ export async function getRandomSpellable(
   const f = buildFilter(filtroEstudio(filter));
   const rows = await db.getAllAsync<EntryRow>(
     `SELECT e.* FROM entrada e
-      WHERE ${f.sql} AND e.tipo != 'regla_fonetica'
+      WHERE ${f.sql} AND e.tipo != 'regla_fonetica' AND e.id < ${ID_COMUNIDAD}
         AND e.word_count BETWEEN 2 AND 6
         AND LENGTH(e.phrase_tts) <= 34
       ORDER BY RANDOM() LIMIT ?;`,

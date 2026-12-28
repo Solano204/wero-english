@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import * as SplashScreen from 'expo-splash-screen';
 import { AvisoActividad } from '@/app/AvisoActividad';
+import { AvisoComunidad } from '@/app/AvisoComunidad';
 import { RootNavigator } from '@/app/navegacion/RootNavigator';
 import { navTheme } from '@/app/navegacion/temaNavegacion';
 import { navigationRef } from '@/shared/navegacion/navigationRef';
@@ -22,6 +23,7 @@ import { setSoloWifi } from '@/services/media';
 import { escucharRed } from '@/services/conexion';
 import { prepararVoces } from '@/services/audio/vozTelefono';
 import { reanudarPaquete } from '@/services/paqueteCompleto';
+import { revisarComunidad } from '@/services/comunidad';
 import { trasArranque } from '@/services/trasArranque';
 import { AvisoVozTelefono } from '@/shared/ui/AvisoVozTelefono';
 import { instalarManejadoresDeFallas, setPantallaActual, sinEsperar } from '@/services/fallas';
@@ -64,7 +66,10 @@ export default function App() {
     const sub = AppState.addEventListener('change', (estado) => {
       if (estado === 'background') audio.detenerTodo();
       // Pudo volver de instalar una voz en los ajustes de Android.
-      if (estado === 'active') void prepararVoces();
+      if (estado === 'active') {
+        void prepararVoces();
+        void revisarComunidad();
+      }
     });
     return () => sub.remove();
   }, []);
@@ -74,6 +79,7 @@ export default function App() {
     void escucharRed();
     trasArranque(prepararVoces);
     trasArranque(reanudarPaquete);
+    trasArranque(revisarComunidad);
   }, []);
 
   // Con poca memoria se sueltan las cachés que se vuelven a armar solas (services/memoria.ts).
@@ -109,6 +115,7 @@ export default function App() {
             <RootNavigator />
             <AvisoActividad />
             <AvisoVozTelefono />
+            <AvisoComunidad />
           </NavigationContainer>
         </ErrorBoundary>
       </SafeAreaProvider>

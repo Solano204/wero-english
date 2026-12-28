@@ -7,13 +7,19 @@
  * consentimiento guardado con una versión anterior se vuelve a pedir en su siguiente uso.
  */
 export const VERSION_AVISO = 4;
-export const FECHA_AVISO = '2026-12-27';
+export const FECHA_AVISO = '2026-12-28';
 
 // Las páginas públicas (GitHub Pages, ver docs/web/LEEME.md). Con URLs reales, cada texto legal de
 // la app ofrece «Ver en la web».
 export const URL_PRIVACIDAD = 'https://solano204.github.io/wero-legal/privacidad/';
 export const URL_TERMINOS = 'https://solano204.github.io/wero-legal/terminos/';
 export const URL_ELIMINAR_CUENTA = 'https://solano204.github.io/wero-legal/borrar-cuenta/';
+
+/**
+ * El correo al que se pide quitar una frase de la comunidad. PENDIENTE: lo da Javier. Mientras sea null, el botón
+ * «¿Es tu frase? Pide que la quitemos» no se dibuja.
+ */
+export const CORREO_COMUNIDAD: string | null = null;
 
 /** false para una URL de ejemplo (`.invalid`): la app no ofrece abrir algo que no existe. */
 export function esUrlReal(url: string): boolean {

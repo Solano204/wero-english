@@ -83,7 +83,6 @@ export function useDetalleFrase() {
 
   // Los mundos y packs del catálogo se leen cuando la pantalla los pide (loadContent es perezoso por archivo).
   const mundosCatalogo = () => loadContent().packs.mundos;
-  const packsCatalogo = () => loadContent().packs.packs;
 
   return {
     nav,
@@ -97,6 +96,5 @@ export function useDetalleFrase() {
     modoLimpio,
     alternarModoLimpio,
     mundosCatalogo,
-    packsCatalogo,
   };
 }

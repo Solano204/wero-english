@@ -101,6 +101,8 @@
     "check:medio-vivo": "node scripts/check-medio-vivo.mjs",
     "check:onboarding": "node scripts/check-onboarding.mjs",
     "check:phrasal-usos": "node scripts/check-phrasal-usos.mjs",
+    "check:comunidad": "node --no-warnings scripts/check-comunidad.mjs",
+    "comunidad": "node --no-warnings scripts/comunidad.mjs",
     "presupuesto": "node scripts/presupuesto.mjs",
     "verificar": "node scripts/verificar.mjs"
   },
