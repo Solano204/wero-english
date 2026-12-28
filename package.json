@@ -82,6 +82,7 @@
     "check:rutina-sesiones": "node scripts/check-rutina-sesiones.mjs",
     "check:dificultad": "node scripts/check-dificultad.mjs",
     "check:packs-incluidos": "node scripts/check-packs-incluidos.mjs",
+    "check:descarga-pantalla": "node --no-warnings scripts/check-descarga-pantalla.mjs",
     "check:descargas": "node scripts/check-descargas.mjs",
     "check:escenarios-audio": "node scripts/check-escenarios-audio.mjs",
     "check:sin-internet": "node scripts/check-sin-internet.mjs",

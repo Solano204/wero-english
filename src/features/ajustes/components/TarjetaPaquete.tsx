@@ -2,20 +2,22 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { usePaquete } from '@/shared/hooks/usePaquete';
-import { pausarPaquete, type FasePaquete } from '@/services/paqueteCompleto';
+import { pausarPaquete, type EstadoPaquete } from '@/services/paqueteCompleto';
 import { sinEsperar } from '@/services/fallas';
 import { Button, Card, Icon, ProgressBar } from '@/shared/ui';
+import { enMb, textoMb } from '@/domain/tamano';
 import { color, font, space } from '@/theme';
 
-const BYTES_POR_MB = 1_048_576;
+/** Para no decir que faltan 0 MB cuando todavía falta algo. */
+const MB_MINIMO = 0.1;
 
-function detalle(fase: FasePaquete, sinRed: boolean, mbFaltan: number): string {
-  const peso = `Faltan unos ${mbFaltan} MB.`;
+function detalle({ fase, bytesFaltan, preparando }: EstadoPaquete, sinRed: boolean): string {
+  const peso = `Faltan unos ${textoMb(Math.max(MB_MINIMO, enMb(bytesFaltan)))}.`;
   switch (fase) {
     case 'completo':
       return 'Todos los audios y las imágenes ya están en tu teléfono. Wero funciona sin internet.';
     case 'bajando':
-      return `${peso} Puedes seguir usando la app; deja Wero abierto para que avance.`;
+      return `${preparando ? `Preparando archivos… (pack ${preparando.paquete} de ${preparando.de}). ` : ''}${peso} Puedes seguir usando la app; deja Wero abierto para que avance.`;
     case 'pausado':
       return `En pausa. ${peso}`;
     case 'esperando':
@@ -36,11 +38,11 @@ interface Props {
 
 /** «Todo Wero sin internet»: lo que pesa, cuánto va, y descargar, pausar o seguir. */
 export function TarjetaPaquete({ onDescargar }: Props) {
-  const { fase, hechos, total, bytesFaltan } = usePaquete();
+  const paquete = usePaquete();
+  const { fase, hechos, total } = paquete;
   const sinRed = useSinConexion();
   if (total === 0 && fase !== 'esperando') return null;
   const enMarcha = fase === 'bajando' || fase === 'esperando';
-  const mbFaltan = Math.max(1, Math.round(bytesFaltan / BYTES_POR_MB));
 
   return (
     <Card style={styles.tarjeta}>
@@ -48,7 +50,7 @@ export function TarjetaPaquete({ onDescargar }: Props) {
         <Text style={styles.titulo}>Todo Wero sin internet</Text>
         {fase === 'completo' ? <Icon name="check" size="md" color={color.accent} /> : null}
       </View>
-      <Text style={styles.texto} accessibilityLiveRegion="polite">{detalle(fase, sinRed, mbFaltan)}</Text>
+      <Text style={styles.texto} accessibilityLiveRegion="polite">{detalle(paquete, sinRed)}</Text>
       {fase === 'completo' ? null : (
         <>
           <ProgressBar value={hechos} total={Math.max(1, total)} height={6} />

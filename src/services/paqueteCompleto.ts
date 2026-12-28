@@ -25,11 +25,14 @@ export type FasePaquete = 'quieto' | 'bajando' | 'pausado' | 'esperando' | 'fall
 
 export interface EstadoPaquete {
   fase: FasePaquete;
-  /** Archivos del paquete que ya están en el teléfono, y cuántos son. */
+  /** Cuánto va, en archivos, y cuántos son. Los de un zip cuentan mitad al bajarlo y mitad al sacarlos: la barra no se detiene. */
   hechos: number;
   total: number;
-  /** Lo que pesa lo que falta, estimado (bytes). */
+  /** Lo que falta bajar y lo que pesa todo Wero (bytes). Lo que ya está en el teléfono es la resta. */
   bytesFaltan: number;
+  bytesTotal: number;
+  /** El zip del que se están sacando los archivos: el número `paquete` de `de`. */
+  preparando: { paquete: number; de: number } | null;
 }
 
 const CLAVE = 'wero:paquete-completo';
@@ -69,7 +72,7 @@ async function guardar(cambio: Partial<Guardado>): Promise<void> {
 
 /* ── Estado ── */
 
-let estado: EstadoPaquete = { fase: 'quieto', hechos: 0, total: 0, bytesFaltan: 0 };
+let estado: EstadoPaquete = { fase: 'quieto', hechos: 0, total: 0, bytesFaltan: 0, bytesTotal: 0, preparando: null };
 const oyentes = new Set<() => void>();
 let ultimoAviso = 0;
 
@@ -134,22 +137,24 @@ async function contarPendientes(): Promise<void> {
     total: rutas.length,
     hechos: rutas.length - pendientes.length,
     bytesFaltan: peso(pendientes),
+    bytesTotal: peso(rutas),
   });
 }
 
 const peso = (rutas: readonly string[]): number => rutas.reduce((suma, r) => suma + pesoEstimado(r), 0);
 
 /** Baja un paquete y saca lo que falta. Uno dañado se baja otra vez, una sola. */
-async function traerPaquete({ paquete, faltan }: PlanPaquete, mia: number): Promise<boolean> {
+async function traerPaquete({ paquete, faltan }: PlanPaquete, preparando: EstadoPaquete['preparando'], mia: number): Promise<boolean> {
   const seguir = () => mia === corrida && media.redPermite();
   const porRemota = new Map(pendientes.map((r) => [rutaRemota(r), r]));
   const enPaquete = new Set(faltan.map((r) => porRemota.get(r)));
   const base = estado.total - pendientes.length;
   const pesoResto = peso(pendientes.filter((r) => !enPaquete.has(r)));
+  const pesoSuyo = peso(pendientes) - pesoResto;
   const alAvanzar = (bytes: number) => {
-    // Mientras baja, la barra avanza con los bytes; al sacarlos, ya cuentan de verdad.
     if (mia !== corrida) return;
-    poner({ hechos: base + Math.floor((faltan.length * bytes) / paquete.bytes), bytesFaltan: pesoResto + paquete.bytes - bytes });
+    const bajado = bytes / paquete.bytes;
+    poner({ hechos: base + Math.floor((faltan.length * bajado) / 2), bytesFaltan: pesoResto + pesoSuyo * (1 - bajado) });
   };
   let fin = await bajarPaquete(paquete, seguir, alAvanzar);
   if (fin === 'danado') fin = await bajarPaquete(paquete, seguir, alAvanzar);
@@ -159,16 +164,18 @@ async function traerPaquete({ paquete, faltan }: PlanPaquete, mia: number): Prom
   }
   const destinos = new Map(faltan.map((r) => [r, media.fileFor(porRemota.get(r) as string)]));
   const sacados = new Set<string>();
+  if (mia === corrida) poner({ preparando });
   // Ya está en el teléfono: sacarlo no necesita red.
   const acabo = await sacarPaquete(paquete, destinos, () => mia === corrida, async (remotas) => {
     const rutas = remotas.map((r) => porRemota.get(r) as string);
     await media.anotarDescargados(rutas);
     for (const r of rutas) sacados.add(r);
+    if (mia === corrida) poner({ hechos: base + Math.floor((faltan.length + sacados.size) / 2) }, false);
   });
   pendientes = pendientes.filter((r) => !sacados.has(r));
   // Lo que se está viendo y no tenía archivo se vuelve a dibujar.
   media.invalidate();
-  if (mia === corrida) poner({ hechos: estado.total - pendientes.length, bytesFaltan: peso(pendientes) });
+  if (mia === corrida) poner({ hechos: estado.total - pendientes.length, bytesFaltan: peso(pendientes), preparando: null });
   return acabo;
 }
 
@@ -181,7 +188,7 @@ async function bajarPaquetes(mia: number): Promise<boolean> {
   let bien = Array.isArray(publicados);
   if (Array.isArray(publicados)) {
     for (const plan of elegirPaquetes(publicados, new Set(pendientes.map(rutaRemota)), PAQUETE_MINIMO_ARCHIVOS)) {
-      bien = await traerPaquete(plan, mia);
+      bien = await traerPaquete(plan, { paquete: publicados.indexOf(plan.paquete) + 1, de: publicados.length }, mia);
       if (!bien) break;
     }
   }
@@ -191,7 +198,7 @@ async function bajarPaquetes(mia: number): Promise<boolean> {
 
 async function bajarHasta(mia: number): Promise<void> {
   let seguidos = 0;
-  let saltados = 0;
+  const saltados: string[] = [];
   const trabajador = async () => {
     while (mia === corrida && seguidos < FALLOS_SEGUIDOS) {
       const ruta = pendientes.shift();
@@ -200,7 +207,7 @@ async function bajarHasta(mia: number): Promise<void> {
       const ok = await media.descargar(ruta);
       if (ok) {
         seguidos = 0;
-        poner({ hechos: estado.total - pendientes.length - saltados }, false);
+        poner({ hechos: estado.total - pendientes.length - saltados.length }, false);
         continue;
       }
       if (!media.redPermite()) {
@@ -209,15 +216,17 @@ async function bajarHasta(mia: number): Promise<void> {
         return;
       }
       seguidos += 1;
-      saltados += 1;
+      saltados.push(ruta);
     }
   };
   await Promise.all(Array.from({ length: A_LA_VEZ }, trabajador));
   if (mia !== corrida) return;
   if (!media.redPermite() && pendientes.length > 0) poner({ fase: 'esperando' });
-  else if (saltados > 0) poner({ fase: 'fallo', hechos: estado.total - pendientes.length - saltados });
-  else {
-    poner({ fase: 'completo', hechos: estado.total });
+  else if (saltados.length > 0) {
+    pendientes = [...saltados, ...pendientes];
+    poner({ fase: 'fallo', hechos: estado.total - pendientes.length, bytesFaltan: peso(pendientes) });
+  } else {
+    poner({ fase: 'completo', hechos: estado.total, bytesFaltan: 0 });
     await guardar({ quiere: false });
   }
 }
@@ -233,7 +242,7 @@ async function correr(): Promise<void> {
     if (mia !== corrida || !guardado.quiere) return;
     if (!permiso) return poner({ fase: 'quieto' });
     if (!media.redPermite()) return poner({ fase: 'esperando' });
-    poner({ fase: 'bajando' });
+    poner({ fase: 'bajando', preparando: null });
     await contarPendientes();
     if (mia === corrida && (await bajarPaquetes(mia)) && mia === corrida) await bajarHasta(mia);
   } catch (e) {

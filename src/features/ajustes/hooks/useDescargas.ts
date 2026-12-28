@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { pedirRecompensa, razonMuro } from '@/shared/ui';
@@ -8,7 +8,7 @@ import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import * as downloads from '@/services/descargas';
 import { sinEsperar } from '@/services/fallas';
 import { packIncluido } from '@/services/media';
-import { descargarTodo, revisarPaquete } from '@/services/paqueteCompleto';
+import { descargarTodo, estadoPaquete, revisarPaquete, suscribirPaquete } from '@/services/paqueteCompleto';
 import { useCarga } from '@/shared/hooks/useCarga';
 import type { RootStackParams } from '@/types/rutas';
 
@@ -17,6 +17,12 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 /** Todos los packs vienen completos en el APK: no queda nada por descargar. */
 export function todoIncluido(): boolean {
   return loadContent().packs.packs.every((p) => packIncluido(p.id));
+}
+
+/** Cambia al terminar cada zip y al terminar todo: cuando un pack pudo quedar completo. No con cada avance de la barra. */
+function tramoDeDescarga(): string {
+  const { fase, preparando } = estadoPaquete();
+  return `${fase} ${preparando?.paquete ?? ''}`;
 }
 
 /**
@@ -33,6 +39,8 @@ export function useDescargas() {
   >({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const carga = useCarga(downloads.packsEnTelefono, []);
+  const tramo = useSyncExternalStore(suscribirPaquete, tramoDeDescarga);
+  const tramoVisto = useRef(tramo);
   const cancel = useRef<Record<string, boolean>>({});
   const { pedir: pedirConsentimiento, hoja } = useConsentimiento();
 
@@ -45,6 +53,13 @@ export function useDescargas() {
     if (params?.descargar) await descargarPaquete();
   });
   useEffect(() => sinEsperar(alEntrar(), 'descargas:revisar'), []);
+
+  const { refrescar } = carga;
+  useEffect(() => {
+    if (tramoVisto.current === tramo) return;
+    tramoVisto.current = tramo;
+    sinEsperar(refrescar(), 'descargas:packs');
+  }, [tramo, refrescar]);
 
   const descargar = async (packId: string) => {
     if (!user) return;
@@ -94,7 +109,7 @@ export function useDescargas() {
       delete next[packId];
       return next;
     });
-    await carga.refrescar();
+    await Promise.all([refrescar(), revisarPaquete()]);
   };
 
   const packs = [...content.packs.packs].sort(

@@ -5,6 +5,7 @@ import { Button, Card, Carga, EmptyState, Header, Icon, ProgressBar, Screen } fr
 import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space } from '@/theme';
+import { ContadorDescarga } from '@/features/ajustes/components/ContadorDescarga';
 import { TarjetaPaquete } from '@/features/ajustes/components/TarjetaPaquete';
 import { sinEsperar } from '@/services/fallas';
 import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescargas';
@@ -18,8 +19,6 @@ import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescarga
 export function DownloadsScreen() {
   const { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga } = useDescargas();
   const incluido = todoIncluido();
-  const totalMb = packs.reduce((sum, p) => sum + p.peso_mb, 0);
-  const enTelefonoMb = packs.filter((p) => enTelefono(p.id)).reduce((sum, p) => sum + p.peso_mb, 0);
 
   return (
     <Screen scroll>
@@ -34,15 +33,7 @@ export function DownloadsScreen() {
       <Carga carga={carga}>
         {() => (
           <>
-            {packs.length > 0 ? (
-              <Card compacta style={styles.resumenCard}>
-                <View style={styles.resumenFila}>
-                  <Text style={styles.resumenValor}>{enTelefonoMb.toFixed(1)} MB</Text>
-                  <Text style={styles.resumenTotal}>de {totalMb.toFixed(1)} MB en tu teléfono</Text>
-                </View>
-                <ProgressBar value={enTelefonoMb} total={Math.max(totalMb, 1)} height={6} />
-              </Card>
-            ) : null}
+            <ContadorDescarga />
 
             <Text style={styles.intro}>
               {incluido
@@ -109,10 +100,6 @@ export function DownloadsScreen() {
 }
 
 const styles = StyleSheet.create({
-  resumenCard: { gap: space.sm, marginBottom: space.md },
-  resumenFila: { flexDirection: 'row', alignItems: 'baseline', gap: space.xs },
-  resumenValor: { fontFamily: font.family.heading, fontSize: font.size.lg, color: color.text },
-  resumenTotal: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   intro: {
     fontFamily: font.family.body,
     fontSize: font.size.md,
