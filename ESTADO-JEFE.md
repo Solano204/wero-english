@@ -674,3 +674,134 @@ Queda a propósito: los candados viejos de contenido («ver anuncio y abrir») s
 - **Lo que explica la lentitud:** Docker Desktop tiene Kubernetes encendido. Si no lo usas, apágalo en Settings → Kubernetes.
 - **Lo que hay:** 74 GB de imágenes, 35 GB de datos y 21 GB de caché de construcción. La caché es lo más seguro de borrar. No borré nada.
 - Las demás tareas no necesitaron segundo intento.
+
+## Arreglos sin internet (28 dic 2026)
+
+### 1. Tabla de arreglos
+
+| # | Arreglo | Estado | Commits |
+|---|---|---|---|
+| A1 | «Descargar todo»: una descarga que se pausa, sigue sola y se ofrece en Inicio | ✅ | `9271290`, `d5a83` |
+| A2 | Voz del teléfono cuando falta la grabación | ✅ | `9271290` |
+| A3 | Rutina y Repaso: frase, traducción, explicación y audios al contestar; imagen desde el inicio | ✅ | `4b159` |
+| A4 | Aventura: el inglés con su español debajo, y la respuesta con audio | ✅ | `ecc99` |
+| A5 | Gramática: audio, pronunciación de palabras difíciles y español de las frases citadas | ✅ | `b8f13` |
+| A6 | Cázala, Modo oído y Sonidos | ✅ | `2db5c` |
+| A7 | Ningún error técnico en pantalla | 🟡 | `51a5c`; en la app está completo, faltan dos códigos del Worker (punto 7) |
+| A8 | Cada pantalla que necesita internet lo dice | ✅ | `af7a4` |
+
+Nadie ha abierto todavía esta versión en un teléfono: todo lo de aquí está probado con la red apagada de mentira.
+
+### 2. Pruebas
+
+- App, `verificar` completo: **84 de 84**, sin build en paralelo.
+- Worker, `npm test`: **127 de 127**, y pasan los tipos.
+- Pruebas nuevas: `check:sin-internet` (32) y `check:errores-pantalla` (7).
+
+### 3. Pruebas viejas cambiadas
+
+Solo una cambió de regla. Se rompió primero con el código nuevo, para confirmar que detecta, y luego se ajustó.
+
+| Prueba | Regla de antes | Regla nueva |
+|---|---|---|
+| `check-estudio-marco` | En «¿Qué significa?» y «Escucha y elige» la imagen se tapa hasta contestar | En los seis ejercicios se ve desde el inicio (aprobado en A3.4) |
+
+`check-media` ahora también cuenta los audios nuevos de Gramática. En `importarTs` y `montar` solo se agregaron piezas de mentira para montar pantallas. `check-aventura` solo ganó pruebas.
+
+### 4. Pantallas sin red
+
+«Voz» es la voz del teléfono. Con el paquete descargado suena la grabación y se ven las imágenes.
+
+| Pantalla | ¿Funciona sin red? | Qué ve el usuario |
+|---|---|---|
+| Rutina, Repaso, Mi mazo, Se me atoran | Sí | Todo. Lo no descargado suena con voz; la imagen dice «Imagen sin descargar» |
+| Vocabulario, Detalle, Frases sueltas | Sí | Igual |
+| Aventura | Sí | Igual, con el español debajo |
+| Gramática, Phrasal verbs, Errores | Sí | Igual |
+| Cázala, Modo oído y demás juegos | Sí | Igual |
+| Sonidos y pares mínimos | Sí | Los sonidos sueltos vienen en la app; las palabras suenan con voz. Para calificar tu voz hace falta el inglés del teléfono, y si falta lo dice |
+| Hablar (repetir frases) | Depende del teléfono | Si no reconoce inglés sin conexión, un aviso lo dice |
+| Notas, Progreso, Ajustes | Sí | Todo |
+| Descargas | Espera | «No hay conexión. Empieza sola en cuanto tengas internet.» |
+| Hablar con Wero | No | Aviso y micrófono apagado. No gasta minutos |
+| Practica una palabra | No, pero deja guardar palabras | Aviso y botón apagado |
+| Clips | No | La lista se ve. El video dice «Este video necesita internet» |
+| Planes | Se ve, no se compra | Aviso y botones apagados |
+| Iniciar sesión | No | «No hay conexión», sin códigos |
+
+### 5. Explicaciones (`REPORTE-EXPLICACIONES.md`)
+
+- Revisadas: 3,746 frases.
+- Corregidas: 314 avisos que no correspondían a su frase y 32 traducciones que traían la explicación pegada.
+- Sospechosas, sin tocar: 36 avisos dudosos, 41 traducciones muy largas y 3 con una explicación corta pegada. **Te toca revisarlas.**
+- El audio en español de esas 32 frases todavía dice la versión larga.
+
+### 6. Audios de gramática
+
+- Generados con Polly: **1,784**, sin fallas. Fueron 51,246 letras, unos **1.54 USD**.
+- Ya están en R2 (`aud/v2/gram/`): los 1,784 comparados contra los de la compu, sin diferencias. La lista está en `GRAMATICA-AUDIOS.csv`.
+- 15 renglones de tablas y reglas no llevan botón porque su texto está en español o es un esquema.
+- Dos audios de antes leen texto en español con voz en inglés: «dígito por dígito» (`g_113`) y «clima, fin de semana…» (`g_58`). No los toqué: lo correcto es cambiar el ejemplo por uno en inglés, y eso lo decides tú.
+
+### 7. Worker
+
+Tres respuestas de error ahora dicen solo `no_disponible`. La copia de antes está en `respaldo_worker_voz_27dic_b`.
+
+El deploy es el mismo que quedó pendiente ayer, una sola vez para todo:
+
+```powershell
+cd C:\Users\GAMER\Downloads\wero-v7\wero-voz-worker
+# Solo si no lo pusiste ayer. Pega un texto al azar de 32 caracteres o más, y guárdalo.
+npx wrangler secret put CUENTA_SECRET
+npm test
+npx wrangler deploy
+```
+
+**Saltado, necesita tu OK:** el Worker todavía contesta `sin_configurar` y `sin_cobros`, y el motivo técnico al colgar una plática. Las pruebas viejas del Worker exigen esos textos y el cambio no venía aprobado. La app ya no enseña ninguno.
+
+**Ojo con el plan gratis de Cloudflare:** bajar el paquete completo son unas 34,400 peticiones, y el plan gratis da 100,000 al día. Alcanza para 2 o 3 descargas completas diarias. Hay que resolverlo antes de publicar.
+
+### 8. Autorrevisión y segundo intento
+
+Encontré y corregí dos fallas en la descarga completa (`d5a83`):
+
+- Si fallaba y volvías a Descargas, decía «Esperando wifi» aunque hubiera red, y ya no avanzaba.
+- «Pausar» justo al empezar podía no respetarse.
+
+Segundo intento: lo único a medias es lo del Worker del punto 7, y sigue detenido porque necesita tu OK.
+
+### 9. Qué probar en el teléfono
+
+Instala el APK encima, sin borrar datos.
+
+**Primero, con wifi:**
+
+1. En Inicio, «Lleva Wero sin internet» → «Ver descarga». También está en Ajustes → «Descargar audios e imágenes».
+2. Toca «Descargar todo» (unos 390 MB, 34,500 archivos). Pausa, sigue, cierra la app y ábrela: debe continuar donde iba.
+3. **Antes de que termine**, pausa y pon modo avión: así pruebas la voz del teléfono en lo que falta. Debe salir la marca «Voz del teléfono».
+4. Quita el modo avión, deja que termine y cierra la app.
+
+**Después, en modo avión, abre la app y revisa cada captura:**
+
+| Captura | Qué debe pasar |
+|---|---|
+| 01, 02 | Repaso: al contestar se ven la frase en inglés, su español y los botones Escuchar, Lento y Español |
+| 03 | La explicación corresponde a la frase y se puede oír |
+| 04 | La tarjeta nueva trae imagen y botones desde el inicio |
+| 05, 06 | Aventura: español debajo de cada línea, y la respuesta suena |
+| 07, 08 | Gramática, «So / neither»: botón en cada renglón y cómo se pronuncia «neither» |
+| 09, 10 | Gramática, voz pasiva: suenan afirmativa y negativa |
+| 11 | Cázala: botón grande «Escuchar», que pasa a «Otra vez» |
+| 12 | Modo oído: suena y se ve la imagen |
+| 13 | Sonidos: cada palabra (gotta, wanna…) suena al tocarla |
+| 14 | Iniciar sesión sin red: «No hay conexión». **Déjala al final o sáltala: hay que cerrar sesión** |
+
+También en modo avión: Hablar con Wero, Clips y Planes deben avisar, no quedarse en blanco.
+
+### 10. APK
+
+Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk` (28 dic, 02:56).
+
+- Versión 1.3.2, **versionCode 11**. Pesa 195 MB porque trae las 4 arquitecturas.
+- Compiló con Java 17 en 20 min. La firma es válida.
+- No pide el permiso `AD_ID`. Sigue pidiendo `SYSTEM_ALERT_WINDOW`, pendiente de revisar antes de Play.
