@@ -687,7 +687,7 @@ Queda a propósito: los candados viejos de contenido («ver anuncio y abrir») s
 | A4 | Aventura: el inglés con su español debajo, y la respuesta con audio | ✅ | `ecc99` |
 | A5 | Gramática: audio, pronunciación de palabras difíciles y español de las frases citadas | ✅ | `b8f13` |
 | A6 | Cázala, Modo oído y Sonidos | ✅ | `2db5c` |
-| A7 | Ningún error técnico en pantalla | 🟡 | `51a5c`; en la app está completo, faltan dos códigos del Worker (punto 7) |
+| A7 | Ningún error técnico en pantalla | ✅ | `51a5c`; el Worker espera tu deploy (punto 7) |
 | A8 | Cada pantalla que necesita internet lo dice | ✅ | `af7a4` |
 
 Nadie ha abierto todavía esta versión en un teléfono: todo lo de aquí está probado con la red apagada de mentira.
@@ -745,7 +745,7 @@ Solo una cambió de regla. Se rompió primero con el código nuevo, para confirm
 
 ### 7. Worker
 
-Tres respuestas de error ahora dicen solo `no_disponible`. La copia de antes está en `respaldo_worker_voz_27dic_b`.
+Las rutas públicas ya no dicen qué falta por dentro: `sin_configurar`, `sin_cobros`, `google_no_disponible`, `sin_sesiones` y `modelo_no_disponible` ahora son `no_disponible`. Al colgar una plática la app recibe solo el motivo general; quién colgó, el código y la razón se quedan en los registros. `/voz/admin/*` conserva el detalle. Copias de antes: `respaldo_worker_voz_27dic_b` y `respaldo_worker_voz_28dic`.
 
 El deploy es el mismo que quedó pendiente ayer, una sola vez para todo:
 
@@ -757,11 +757,18 @@ npm test
 npx wrangler deploy
 ```
 
-**Saltado, necesita tu OK:** el Worker todavía contesta `sin_configurar` y `sin_cobros`, y el motivo técnico al colgar una plática. Las pruebas viejas del Worker exigen esos textos y el cambio no venía aprobado. La app ya no enseña ninguno.
+**Pruebas viejas del Worker cambiadas (con tu OK del 28 dic).** Se corrieron primero sin tocarlas, con el código nuevo: fallaron estas 4 y ninguna otra. Ya ajustadas pasan 127 de 127.
 
-**Ojo con el plan gratis de Cloudflare:** bajar el paquete completo son unas 34,400 peticiones, y el plan gratis da 100,000 al día. Alcanza para 2 o 3 descargas completas diarias. Hay que resolverlo antes de publicar.
+| Prueba (`logica.test.ts`) | Regla de antes | Regla nueva |
+|---|---|---|
+| Conversación: cuando cuelga un lado | La app recibe quién colgó, el código y la razón | La app recibe solo `motivo`; el detalle se sigue exigiendo en el registro |
+| Entrada: abrir la conversación | Sin llave del modelo contesta `sin_configurar` | `no_disponible` |
+| Identidad: sin `CUENTA_SECRET` | `/voz` y `/voz/saldo` contestan `sin_configurar` | `no_disponible`; `/voz/admin/reponer` sigue diciendo `sin_configurar` |
+| Compras: sin la cuenta de servicio | `sin_cobros` | `no_disponible` |
 
-**No despliegues `wero-medios` como está:** su código nuevo limita a 120 archivos por minuto por conexión, y con eso el paquete completo tardaría casi 5 horas. Se escribió antes de que existiera «Descargar todo». Primero hay que decidir el límite nuevo (está en `src/config.ts` y `wrangler.toml`, los dos iguales). El Worker de medios que está en línea hoy no lo toqué.
+**Pendiente antes de publicar: empaquetar los medios.** Hoy «Descargar todo» son unas 34,400 peticiones por persona. El plan gratis de Cloudflare da 100,000 al día: alcanza para 2 o 3 descargas completas. Decisión de Javier (28 dic): juntar los medios en pocos archivos grandes (por ejemplo, zips de unos 50 MB por sección) para que la descarga completa sean pocas peticiones. No se quita el límite de `wero-medios` ni se paga por peticiones.
+
+**No despliegues `wero-medios` antes de empaquetar los medios:** su límite de 120 archivos por minuto por conexión haría que el paquete completo tarde casi 5 horas. El Worker de medios que está en línea hoy no lo toqué.
 
 ### 8. Autorrevisión y segundo intento
 
@@ -770,7 +777,7 @@ Encontré y corregí dos fallas en la descarga completa (`d5a83`):
 - Si fallaba y volvías a Descargas, decía «Esperando wifi» aunque hubiera red, y ya no avanzaba.
 - «Pausar» justo al empezar podía no respetarse.
 
-Segundo intento: lo único a medias es lo del Worker del punto 7, y sigue detenido porque necesita tu OK.
+Segundo intento: lo único a medias eran los textos del Worker del punto 7, y ya quedaron.
 
 ### 9. Qué probar en el teléfono
 
