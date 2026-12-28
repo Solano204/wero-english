@@ -5,7 +5,7 @@ import { toEntry, type EntryRow } from '@/data/filas';
 import { ID_COMUNIDAD, elegirComunidad, filaDeFrase, paqueteDeTexto, type PaqueteComunidad } from '@/domain/comunidad';
 import { dayKey } from '@/domain/fechas';
 import { newCardState } from '@/domain/sm2';
-import { buildFilter, consultaNuevasComunidad } from './cola';
+import { buildFilter, type Consulta } from './cola';
 import type { CardState, ContentFilter, Entry } from '@/types';
 
 /**
@@ -127,6 +127,22 @@ export async function contarComunidad(usuarioId: number, filter: ContentFilter):
     [usuarioId, ...f.args, ID_COMUNIDAD]
   );
   return fila ?? { total: 0, vistas: 0, dominadas: 0 };
+}
+
+/**
+ * Nuevas de la comunidad: primero las de `salieronHoy` que siguen sin contestar y luego de la más nueva a la más vieja.
+ * Trae `porDia` además de las de hoy; cuántas entran lo decide `elegirComunidad`.
+ */
+function consultaNuevasComunidad(usuarioId: number, filter: ContentFilter, salieronHoy: readonly number[], porDia: number): Consulta {
+  const f = buildFilter(filter);
+  return {
+    sql: `SELECT e.* FROM entrada e
+            LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+           WHERE ${f.sql} AND e.id >= ${ID_COMUNIDAD} AND t.ultimo_repaso IS NULL
+           ORDER BY e.id IN (SELECT value FROM json_each(?)) DESC, e.fecha DESC, e.id DESC
+           LIMIT ?;`,
+    params: [usuarioId, ...f.args, JSON.stringify(salieronHoy), salieronHoy.length + porDia],
+  };
 }
 
 /** Las que ya salieron hoy como nuevas (rutina o Estudiar), por usuario: `{ dia, ids }` en `ajuste`. */

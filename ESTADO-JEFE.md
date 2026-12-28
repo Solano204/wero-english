@@ -814,3 +814,94 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 - Versión 1.3.2, **versionCode 11**. Pesa 195 MB porque trae las 4 arquitecturas.
 - Compiló con Java 17 en 20 min. La firma es válida.
 - No pide el permiso `AD_ID`. Sigue pidiendo `SYSTEM_ALERT_WINDOW`, pendiente de revisar antes de Play.
+
+## Groserías, temas especializados y comunidad (28 dic 2026)
+
+Los 6 pasos están hechos y subidos a `rediseno-claro`. Nada se desplegó ni se subió a R2, y no hice APK nuevo.
+
+### 1. Lo que necesito de ti
+
+1. **Revisa el aviso de inicio de sesión** (ya está en la app):
+   > Wero enseña inglés coloquial, como se habla de verdad. Algunas expresiones son informales; puedes esconderlas con el Modo limpio. Para mayores de 16 años.
+2. **Decide la edad: 13 o 16.** Ese aviso dice 16 desde antes, pero la privacidad y los términos publicados dicen 13. Tiene que ser la misma, y también en Google Play.
+3. **Revisa las respuestas para Google Play** (sección 2).
+4. **Pásame el correo de la comunidad.** El botón «¿Es tu frase? Pide que la quitemos» está hecho y escondido hasta tenerlo. No usé el correo de tu aviso de privacidad sin preguntarte.
+5. **Decide el límite de `wero-medios`.** La comunidad no funciona hasta que publiques ese Worker, y publicarlo como está hace que «Descargar todo» tarde casi 5 horas. Hay dos caminos: empaquetar antes los medios, como ya habías decidido, o subir el límite mientras tanto.
+
+### 2. Google Play: clasificación de contenido (propuesta)
+
+La redacción de Play puede variar.
+
+| Pregunta | Respuesta | Por qué |
+|---|---|---|
+| Lenguaje grosero | Sí, leve y poco frecuente | Quedan «pathetic» y «loser», y clips con «stupid» o «idiot» |
+| Contenido sexual o desnudos | No | Solo se menciona una infidelidad («having an affair») |
+| Violencia | Sí, leve | Clips de películas y caricaturas |
+| Drogas | No | |
+| Alcohol o tabaco | Sí, solo menciones | «tipsy», «hungover» y dos imágenes sobre dejar de fumar |
+| Apuestas | No | Antes hay que cambiar las imágenes de póker de las frases 118 y 1968 |
+| Los usuarios hablan entre sí | No | Las frases de la comunidad las eliges y publicas tú |
+| Muestra contenido enviado por usuarios | Sí, cuando publiques la primera frase | Sale con su @usuario |
+| Contenido generado con IA | Sí | Hablar con Wero |
+| Compras dentro de la app | Sí, si los planes ya están activos | Hoy todavía no |
+
+### 3. Groserías
+
+- **119 frases** salieron de la app y entraron 33 nuevas; las demás marcadas se suavizaron. Incluye la 1735 (letra de canción) y las 28 cuyo sustituto no conservaba el sentido.
+- También se limpiaron phrasal verbs, errores, escenarios, situaciones, clips y avisos.
+- Nadie pierde avance: la frase retirada se esconde, pero su avance se queda. Los teléfonos que ya tienen la app reciben los cambios al actualizarla.
+- El **Modo limpio** ahora esconde todo lo marcado en rutina, listas, Shadowing, Phrasal, opciones de respuesta y avisos. Quedan 24 frases marcadas, que solo se ven con él apagado.
+- **Audio:** 322 archivos nuevos con las voces de siempre. Están solo en este disco (`assets/aud` no va a Git) y viajan en el siguiente APK. **Compila en esta computadora**, o esas frases sonarán con la voz del teléfono.
+- **Worker de voz:** Wero ya no dice groserías, ni aunque se lo pidan, y no las repite al corregir o traducir. Pasan 128 pruebas con simulaciones; no lo probé contra el modelo real. Copia de antes: `respaldo_worker_voz_28dic_b`.
+
+### 4. Temas especializados
+
+- **189 frases** salieron de la rutina: tecnología 125, negocios 26, leyes 13, política 13, jerga de oficio 6 y medicina 6. Quedan 3,464 de vida diaria.
+- Tampoco salen en Al azar, juegos, Shadowing ni avisos. Siguen en Vocabulario, el buscador, Mi mazo y Se me atoran.
+- Vuelven de dos formas: al tocar «Estudiar este pack», o con el ajuste «Incluir temas especializados en mi rutina» (apagado).
+- **Ojo:** a quien ya las estudiaba se le pausan todas, con su avance guardado, hasta que haga una de esas dos cosas.
+
+### 5. Frases de la comunidad
+
+- La guía completa está en `COMUNIDAD-GUIA.md`: texto para tus videos, comentario fijado, cómo aprobar, publicar y quitar.
+- La app pregunta al abrirse, máximo cada 6 horas. Baja todo, cambia de paquete de un solo paso y avisa «🎉 N frases nuevas de la comunidad».
+- Se suman hasta 2 al día a las 10 de la rutina. Tienen su sección en Vocabulario, de la más nueva a la más vieja, y no salen en los juegos.
+- El mismo canal corrige la traducción o la explicación de una frase normal de Wero sin APK nuevo.
+- El script rechaza groserías, repetidas, usuarios mal escritos y datos personales. **No puede saber si algo es letra de canción, película o de un famoso:** eso lo confirmas tú en la columna `revisada`.
+- **`comunidad/` vive solo en tu disco.** Haz copia cada vez que publiques.
+- La cláusula de permiso está en los términos de la app y en `wero-legal`, rama `privacidad-borrador`. El commit de `wero-legal` está solo en tu disco: falta subirlo y publicarlo.
+
+### 6. Comandos para ti
+
+```powershell
+# Worker de voz (incluye lo pendiente de ayer). Va antes de instalar la app nueva.
+cd C:\Users\GAMER\Downloads\wero-v7\wero-voz-worker
+# Solo si aún no lo pones. Texto al azar de 32 caracteres o más; guárdalo y no lo cambies nunca.
+npx wrangler secret put CUENTA_SECRET
+npm test
+npx wrangler deploy
+
+# Worker de medios: SOLO después de decidir lo del límite (punto 5 de arriba).
+cd C:\Users\GAMER\Downloads\wero-v7\wero-medios
+npm test
+npx wrangler deploy
+```
+
+### 7. Pruebas
+
+| Qué | Resultado |
+|---|---|
+| Pruebas de la app (tipos, lint y todas las `check:`) | Todas pasan |
+| Worker de voz | 128 de 128 |
+| Worker de medios, con la prueba del límite real | 24 de 24 |
+
+- **Pruebas nuevas:** `check:limpieza` (7), `check:especializados` (7) y `check:comunidad` (12). Las tres se probaron rompiendo el código a propósito, y lo detectan.
+- **Pruebas viejas ajustadas**, vistas fallar antes con el código nuevo: 8 por las groserías, 3 por los temas (`orden`, `srs`, `rutina-sesiones`) y 5 del Worker de voz. La comunidad no obligó a cambiar ninguna.
+- **No corrí** `presupuesto` ni `audit:diseno`.
+
+### 8. Pendiente o saltado
+
+- **Imágenes por hacer:** 118 y 1968 (salen cartas de póker), 1150, los errores 002, 157, 158 y 159, y la situación `bar_amigos`.
+- **210 audios que ya nadie usa** siguen en R2. La lista está en `preparacion\AUDIOS-SIN-USO.txt`; no borré ninguno.
+- **Términos en la web:** todavía dicen «expresiones fuertes o vulgares». Conviene suavizarlo; no lo cambié porque no estaba aprobado.
+- **Nada de esto se ha visto en un teléfono.** Revisa: la rutina, el ajuste nuevo, el pack de tecnología y, ya con un paquete publicado, la sección de la comunidad.

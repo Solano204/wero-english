@@ -231,8 +231,7 @@ export const useSessionStore = create<SessionState>((set, get) => {
         excluir,
         idDe: (c) => c.entry.id,
       });
-      // Las nuevas de la comunidad se suman a la meta: no le quitan lugar a nada.
-      const comunidad = packId === undefined ? await tomarNuevasComunidad(usuarioId, filtro) : [];
+      const comunidad = packId === undefined ? await tomarNuevasComunidad(usuarioId, filtro) : []; // se suman a la meta
       due = armada.due;
       fresh = [...armada.fresh, ...comunidad];
       metaSesion = meta + comunidad.length;

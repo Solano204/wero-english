@@ -321,22 +321,6 @@ function filtroNuevas(filter: ContentFilter): Fragment {
   return filter.packs?.length ? f : { ...f, sql: `${f.sql} AND e.id < ${ID_COMUNIDAD}` };
 }
 
-/**
- * Nuevas de la comunidad: primero las de `salieronHoy` que siguen sin contestar y luego de la más nueva a la más vieja.
- * Trae `porDia` además de las de hoy; cuántas entran lo decide `elegirComunidad`.
- */
-export function consultaNuevasComunidad(usuarioId: number, filter: ContentFilter, salieronHoy: readonly number[], porDia: number): Consulta {
-  const f = buildFilter(filter);
-  return {
-    sql: `SELECT e.* FROM entrada e
-            LEFT JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
-           WHERE ${f.sql} AND e.id >= ${ID_COMUNIDAD} AND t.ultimo_repaso IS NULL
-           ORDER BY e.id IN (SELECT value FROM json_each(?)) DESC, e.fecha DESC, e.id DESC
-           LIMIT ?;`,
-    params: [usuarioId, ...f.args, JSON.stringify(salieronHoy), salieronHoy.length + porDia],
-  };
-}
-
 /** Frases sin turno, hasta `limite`, en el orden propio del usuario (su `semilla`). */
 export function consultaNuevas(
   usuarioId: number,
