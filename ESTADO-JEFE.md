@@ -979,7 +979,7 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 
 ### Arreglos de la descarga (28 dic, para el siguiente APK)
 
-Sin APK nuevo y sin probar en el teléfono.
+Probados en el teléfono con el versionCode 13: ver la sección siguiente.
 
 1. **La barra ya no se queda quieta.** Los archivos de cada zip cuentan mitad al bajarlo y mitad al sacarlos, y mientras se sacan dice «Preparando archivos… (pack X de 11)».
 2. **Los packs se ponen al día solos**, al terminar cada zip y al terminar todo.
@@ -998,3 +998,18 @@ De dónde salía cada número:
 - Si se pausa a medio zip y se sale de la pantalla, el contador no incluye ese pedazo hasta seguir. No se vuelve a bajar.
 - `npm run paquetes -- pesos` mide los tamaños, y `armar` ya no sigue si no cuadran con los de la app.
 - Pruebas: los 89 pasos en verde. Es nueva `check:descarga-pantalla` (5), que detecta los 8 errores que metí a propósito. No edité ninguna prueba existente.
+
+### Prueba en el teléfono (28 dic, versionCode 13)
+
+- Instalado encima, sin borrar los datos de la app. Lo descargado se borró con «Borrar», en Ajustes › Audio e imágenes. Sin voz y sin tocar cuentas.
+- **«Descargar todo» desde cero terminó bien en unos 6 min 10 s:** 33,684 archivos, 367.9 MB.
+- **Bien:** la barra de arriba avanzó en todas las capturas (una cada 7 s, desde el segundo 53); salió «Preparando archivos… (pack X de 11)»; en las capturas revisadas, «X MB» más «Faltan unos N MB» suma 367.9; y todos los packs quedaron con palomita sin salir de la pantalla.
+- **Sin comprobar en pantalla:** los 368 MB de Inicio. La tarjeta no salió porque ya se había ofrecido en este teléfono y espera 14 días. En el código sale del mismo total (367.9, redondeado).
+- Capturas: `capturas-apk13-28dic.zip`.
+
+Fallos encontrados, sin arreglar:
+
+1. **La barra de abajo («X MB de 367.9 MB») retrocede.** Con 159.1 MB marcaba 43 % y con 169.2 MB bajó a 32 % durante unos 50 s; luego pasó de 59 % a 49 %. El número siempre fue correcto y al final llegó a 100 %.
+2. **El diálogo «¿Borrar lo descargado?» se queda pintado** después de borrar, y «Cancelar» no lo quita. Se sale con el botón atrás del teléfono. Además, el borrado tarda alrededor de un minuto sin ningún aviso visible.
+
+Posible causa común, sin confirmar: las dos piezas (`ProgressBar` y `Hoja`) se mueven con Reanimated, y la pantalla vuelve a un valor viejo de la animación aunque la app ya tenga el nuevo.
