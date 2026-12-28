@@ -199,7 +199,7 @@ async function cargarServicios() {
         multiRemove: async (ks) => ks.forEach((k) => g.guardado.delete(k)),
       };`,
     'src/assets/bundled.ts': 'export const PACKS_INCLUIDOS = []; export const bundledModule = () => null; export const BUNDLED_COUNT = 0; export const isBundled = () => false;',
-    'src/data/repos/medios.ts': 'export const registrarMedio = async () => {}; export const olvidarMedios = async () => {}; export const rutasDescargadas = async () => [];',
+    'src/data/repos/medios.ts': 'export const registrarMedio = async () => {}; export const registrarMedios = async () => {}; export const olvidarMedios = async () => {}; export const rutasDescargadas = async () => [];',
     'src/services/bajarMedio.ts': `const g = globalThis.__medio;
       export const concurrenciaPermitida = () => 3;
       export const bajarConReintentos = async (url, parte) => {

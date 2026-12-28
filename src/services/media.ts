@@ -280,12 +280,7 @@ async function bajar(relPath: string): Promise<boolean> {
 
 /** Los que ya puso en su lugar un paquete (paquetesZip.ts): entran a la cuenta y dejan de contar como fallidos. */
 export async function anotarDescargados(rutas: readonly string[]): Promise<void> {
-  for (const r of rutas) {
-    cache.delete(r);
-    existe.delete(r);
-    fallidos.delete(r);
-    enfriando.delete(r);
-  }
+  for (const memoria of [cache, existe, fallidos, enfriando]) for (const r of rutas) memoria.delete(r);
   await registrarMedios(rutas.map((ruta) => ({ ruta, bytes: fileFor(ruta).size ?? 0 })));
 }
 
