@@ -761,6 +761,8 @@ npx wrangler deploy
 
 **Ojo con el plan gratis de Cloudflare:** bajar el paquete completo son unas 34,400 peticiones, y el plan gratis da 100,000 al día. Alcanza para 2 o 3 descargas completas diarias. Hay que resolverlo antes de publicar.
 
+**No despliegues `wero-medios` como está:** su código nuevo limita a 120 archivos por minuto por conexión, y con eso el paquete completo tardaría casi 5 horas. Se escribió antes de que existiera «Descargar todo». Primero hay que decidir el límite nuevo (está en `src/config.ts` y `wrangler.toml`, los dos iguales). El Worker de medios que está en línea hoy no lo toqué.
+
 ### 8. Autorrevisión y segundo intento
 
 Encontré y corregí dos fallas en la descarga completa (`d5a83`):
