@@ -1079,9 +1079,23 @@ Capturas: `Downloads\wero-v7\capturas-apk15-28dic.zip` (fuera del repo).
 
 ### Cázala: borde, salto y opciones encimadas (28 dic, para el siguiente APK)
 
-Solo en código: falta verlo en el teléfono.
+Compilado en el APK 16 y probado en el POCO (sección siguiente).
 
 - **Borde punteado de «Esta sí iba»:** `BordePunteado` usaba las medidas de afuera del renglón, sin descontar su borde. Ahora mide su propio lugar. Con eso se corrige también la celda de Niveles que se abre con un anuncio, que tenía el mismo error.
 - **Salto al tocar «Revisar»:** la instrucción se apaga pero guarda su lugar. Botones y opciones ya no suben.
 - **Opciones encimadas:** se quitó la animación de acomodo (`layout`) de la tarjeta y de la lista. Es la causa probable: el fallo no se pudo repetir a voluntad.
 - **Pruebas:** dos nuevas en `check:orden-opciones`. Fallan con el código anterior y con los cambios rotos a propósito. Verificación completa en verde: 91 de 91, sin compilar.
+
+### Prueba en el teléfono (28 dic, versionCode 16)
+
+APK de 198.4 MB instalado encima del 15 en el POCO, sin borrar datos ni tocar cuentas. No se inició voz.
+
+- **Borde de «Esta sí iba», bien:** completo por los cuatro lados.
+- **Tocar «Revisar», bien:** nada sube. Los renglones que quedan debajo de «Esta sí iba» bajan alrededor de 1 dp, porque ese renglón lleva una línea más.
+- **Celda del anuncio en Niveles, no se puede ver:** con los anuncios apagados se dibuja como nivel bloqueado normal (`useNivelesJuego`). El arreglo solo está cubierto por `check:orden-opciones`.
+- **Cázala sin descargas y sin red, 3 entradas grabadas:** las opciones nunca quedaron encima del audio.
+- **Visto en la primera de esas 3 entradas, SIN CORREGIR:** la pantalla completa apareció unas 110 px más arriba, con el encabezado metido bajo la barra de estado, y a los 2.4 s bajó sola a su lugar. En las otras dos y en la entrada con internet no pasó. Parece que la pantalla se dibuja antes de recibir el margen de la barra de estado (`SafeAreaView` en `Screen.tsx`). Es probable que sea el origen del fallo del APK 15: ahí todo bajó menos la lista, porque su animación de acomodo se quedó a medias. Falta confirmarlo; podría pasar en otras pantallas.
+- **Red:** wifi y datos apagados 55 s (15:29:43 a 15:30:38) y prendidos de nuevo.
+- **Descarga completa:** 367.9 de 367.9 MB en unos 7 min (15:31:41 a 15:38:36).
+
+Capturas: `Downloads\wero-v7\capturas-apk16-28dic.zip` (fuera del repo).
