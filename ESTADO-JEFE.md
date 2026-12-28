@@ -970,3 +970,14 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 
 - Paquetes y manifest en R2 (`0 differences`), `wero-medios` (1480acbd) y Worker de voz (01edf3da). Comprobado en línea: el manifest responde y los zips aceptan descargas por pedazos.
 - **Pendiente:** agregar `preview_urls = false` al `wrangler.toml` de `wero-medios` y volver a publicarlo.
+
+### Prueba en el teléfono (28 dic, versionCode 12)
+
+- Instalado encima, sin borrar datos. Entró con la cuenta de «Brayan», que se eligió a mano en el teléfono, y pidió la bienvenida porque los datos de Wero se habían borrado el 27 dic a las 15:35 desde los Ajustes de Android.
+- **«Descargar todo» terminó bien en unos 6 min 15 s:** 33,684 archivos, 367.9 MB. Cada zip baja en segundos; casi todo el tiempo se va en sacar los archivos.
+- Capturas: `capturas-apk12-28dic.zip`.
+
+Pendiente, sin corregir:
+
+- La barra se queda quieta hasta unos 40 s mientras la app saca los archivos de cada zip, y parece trabada. Falta decir algo como «Guardando…».
+- Al terminar, la lista de packs sigue en «0.0 MB» y «Descargar» hasta salir y volver a entrar a Descargas.
