@@ -32,7 +32,7 @@ export function usePhrasal() {
     const mapa = new Map<number, PhrasalVerb>(
       content.phrasal.verbos.map((v) => [v.id, v])
     );
-    // El modo limpio esconde los fuertes aquí igual que en el catálogo.
+    // El modo limpio esconde los marcados aquí igual que en el catálogo.
     // Si un verbo se queda sin ninguno, el grupo desaparece entero en
     // vez de mostrarse vacío.
     const gs = content.phrasal.grupos
@@ -40,7 +40,7 @@ export function usePhrasal() {
         ...g,
         ids: g.ids.filter((id) => {
           const v = mapa.get(id);
-          return v ? !(modoLimpio && v.vulgaridad === 2) : false;
+          return v ? !(modoLimpio && v.vulgaridad > 0) : false;
         }),
       }))
       .filter((g) => g.ids.length > 0);

@@ -52,14 +52,14 @@ export function usePhrasalVerbo() {
   );
   const volando = viaje !== null;
 
-  // Las formas del verbo, con el mismo filtro que la lista: el modo limpio esconde las fuertes.
+  // Las formas del verbo, con el mismo filtro que la lista: el modo limpio esconde las marcadas.
   const formas = useMemo(() => {
     const grupo = content.phrasal.grupos.find((g) => g.verbo === params.verbo);
     if (!grupo) return [];
     const porId = new Map<number, PhrasalVerb>(content.phrasal.verbos.map((v) => [v.id, v]));
     return grupo.ids
       .map((id) => porId.get(id))
-      .filter((v): v is PhrasalVerb => v !== undefined && !(modoLimpio && v.vulgaridad === 2));
+      .filter((v): v is PhrasalVerb => v !== undefined && !(modoLimpio && v.vulgaridad > 0));
   }, [content, params.verbo, modoLimpio]);
   const etiquetas = etiquetasParticulas(formas.map((f) => f.particula));
   const n = formas.length;

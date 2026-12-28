@@ -20,7 +20,7 @@ export interface EntradaShadowing {
   vulgaridad: number;
 }
 
-/** Las frases con inglés, español y audio. Con Modo Limpio se van las de vulgaridad 2. */
+/** Las frases con inglés, español y audio. Con Modo Limpio se van todas las marcadas. */
 export function frasesShadowing(
   entradas: readonly EntradaShadowing[],
   modoLimpio: boolean,
@@ -28,7 +28,7 @@ export function frasesShadowing(
 ): FraseShadowing[] {
   return entradas
     .filter((e) => e.phrase && e.spanish_main && e.audio_en)
-    .filter((e) => !(modoLimpio && e.vulgaridad === 2))
+    .filter((e) => !(modoLimpio && e.vulgaridad > 0))
     .map((e) => ({ id: e.id, en: e.phrase, es: e.spanish_main, audio: e.audio_en!, audioLento: rutaLenta(e.audio_en!) }));
 }
 

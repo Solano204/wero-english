@@ -19,7 +19,7 @@ import type { ContentFilter, NotificacionesFile, NotifPlantilla } from '@/types'
  * en código, no solo como comentario:
  *   - una por día como máximo
  *   - nunca fuera de la ventana horaria
- *   - nunca una entrada de vulgaridad 2
+ *   - nunca una entrada marcada, esté como esté el Modo limpio
  *   - nunca mencionar que se rompió la racha
  *   - silencio total después de la de 14 días
  *
@@ -239,7 +239,7 @@ async function composeBody(
   // Misma definición y mismo filtro que la sesión de Study: lo que dice la
   // notificación es lo que la sesión va a servir.
   const due = await countDue(ctx.usuarioId, filtroEstudio(ctx.filter));
-  const stuck = await getStuckEntries(ctx.usuarioId, 3, 1);
+  const stuck = await getStuckEntries(ctx.usuarioId, { ...ctx.filter, modoLimpio: true }, 3, 1);
   const recientes = await plantillasRecientes(
     ctx.usuarioId,
     ctx.config.reglas.no_repetir_en_dias

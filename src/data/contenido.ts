@@ -76,7 +76,7 @@ const EMPTY: ContentBundle = {
   notificaciones: {
     version: 0,
     reglas: {
-      max_vulgaridad: 1,
+      max_vulgaridad: 0,
       solo_entradas_descargadas: true,
       no_repetir_en_dias: 14,
       max_por_dia: 1,

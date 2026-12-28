@@ -278,19 +278,33 @@ export function consultaVencidas(usuarioId: number, filter: ContentFilter, limit
  * empieza por la que lleva más tiempo esperando; las atoradas son las de `getStuckEntries`, las de más fallos primero.
  */
 export function consultaLista(usuarioId: number, lista: ListaEstudio, filter: ContentFilter, limite: number): Consulta {
-  const f = buildFilter(filter);
-  const [donde, args, orden] =
-    lista === 'mazo' ? [`${f.sql} AND t.favorito = 1`, f.args, 't.vence_en ASC'] : ['t.fallos >= 3 AND t.dominada = 0', [], 't.fallos DESC'];
+  const f = buildFilter(lista === 'mazo' ? filter : filtroAtoradas(filter));
+  const [donde, orden] = lista === 'mazo' ? ['t.favorito = 1', 't.vence_en ASC'] : ['t.fallos >= 3 AND t.dominada = 0', 't.fallos DESC'];
   return {
     sql: `SELECT e.*, t.repeticiones, t.intervalo, t.facilidad,
             t.vence_en, t.ultimo_repaso, t.fallos, t.aciertos,
             t.dominada, t.favorito
        FROM entrada e
        JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
-      WHERE ${donde} AND ${SIN_REGLAS}
+      WHERE ${f.sql} AND ${donde} AND ${SIN_REGLAS}
       ORDER BY ${orden}, e.id ASC
       LIMIT ?;`,
-    params: [usuarioId, ...args, limite],
+    params: [usuarioId, ...f.args, limite],
+  };
+}
+
+/** Las atoradas respetan el Modo limpio y las frases retiradas, pero no los niveles: ya se empezaron a estudiar. */
+const filtroAtoradas = (f: ContentFilter): ContentFilter => ({ modoLimpio: f.modoLimpio, niveles: [] });
+
+/** Las que más se atoran, de más a menos fallos. */
+export function consultaAtoradas(usuarioId: number, filter: ContentFilter, minFallos: number, limite: number): Consulta {
+  const f = buildFilter(filtroAtoradas(filter));
+  return {
+    sql: `SELECT e.*, t.fallos FROM entrada e
+       JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
+      WHERE ${f.sql} AND t.fallos >= ? AND t.dominada = 0
+      ORDER BY t.fallos DESC LIMIT ?;`,
+    params: [usuarioId, ...f.args, minFallos, limite],
   };
 }
 

@@ -49,7 +49,8 @@ const { rutaLenta } = await importar('src/config/medios.ts');
 const { SQL_ENTRADAS_SHADOWING } = await importar('src/data/repos/shadowingSql.ts');
 const { entries } = JSON.parse(leer('assets/data/catalogo.json'));
 const medios = new Map(JSON.parse(leer('assets/medios.json')).map((f) => [f.archivo, f]));
-const frasesDe = (modoLimpio) => dom.frasesShadowing(entries, modoLimpio, rutaLenta);
+const activas = entries.filter((e) => e.is_canonical && !e.revisar);
+const frasesDe = (modoLimpio) => dom.frasesShadowing(activas, modoLimpio, rutaLenta);
 
 let total = 0;
 async function prueba(nombre, fn) {
@@ -60,7 +61,7 @@ async function prueba(nombre, fn) {
 
 await prueba('todas las frases del catálogo, con inglés, español, su audio en medios.json y el lento de rutaLenta', () => {
   const frases = frasesDe(false);
-  assert.equal(frases.length, entries.length);
+  assert.equal(frases.length, activas.length);
   const porId = new Map(entries.map((e) => [e.id, e]));
   for (const f of frases) {
     assert.ok(f.en && f.es, `frase ${f.id} sin texto`);
@@ -68,7 +69,7 @@ await prueba('todas las frases del catálogo, con inglés, español, su audio en
     assert.equal(f.es, porId.get(f.id).spanish_main);
     assert.equal(medios.get(f.audio)?.grupo, 'Catálogo EN', `${f.audio} no es audio del catálogo en inglés`);
     assert.equal(f.audioLento, rutaLenta(f.audio));
-    assert.match(f.audioLento, /^aud\/\d+_en_lento\.mp3$/);
+    assert.match(f.audioLento, /^aud\/\d+(_b)?_en_lento\.mp3$/);
   }
   const h = leer('src/features/shadowing/hooks/useShadowing.ts');
   assert.match(h, /import \{ rutaLenta \} from '@\/config\/medios';/);
@@ -81,24 +82,26 @@ await prueba('el SQL trae del catálogo solo las entradas con audio', async () =
   const { baseConMigraciones, consulta } = await import('./lib/importarTs.mjs');
   const db = await baseConMigraciones();
   const cols = consulta(db, 'PRAGMA table_info(entrada);');
-  const fila = (id, audio) => {
+  const fila = (id, audio, mas = {}) => {
     const v = Object.fromEntries(cols.map((c) => [c.name, c.notnull ? (c.type === 'INTEGER' ? 0 : '') : null]));
-    Object.assign(v, { id, phrase: `p${id}`, spanish_main: `e${id}`, audio_en: audio, vulgaridad: 1 });
+    Object.assign(v, { id, phrase: `p${id}`, spanish_main: `e${id}`, audio_en: audio, vulgaridad: 1, is_canonical: 1, revisar: 0, ...mas });
     db.run(`INSERT INTO entrada (${Object.keys(v).join(',')}) VALUES (${Object.keys(v).map(() => '?').join(',')});`, Object.values(v));
   };
   fila(1, 'aud/1_en.mp3');
   fila(2, null);
   fila(3, 'aud/3_en.mp3');
+  fila(4, 'aud/4_en.mp3', { revisar: 1 });
+  fila(5, 'aud/5_en.mp3', { is_canonical: 0 });
   const r = consulta(db, SQL_ENTRADAS_SHADOWING);
   assert.deepEqual(r.map((x) => x.id).sort(), [1, 3]);
   assert.deepEqual(Object.keys(r[0]).sort(), ['audio_en', 'id', 'phrase', 'spanish_main', 'vulgaridad']);
 });
 
-await prueba('Modo Limpio quita las de vulgaridad 2 y deja las demás', () => {
-  const fuertes = new Set(entries.filter((e) => e.vulgaridad === 2).map((e) => e.id));
+await prueba('Modo Limpio quita todas las marcadas y deja las demás', () => {
+  const fuertes = new Set(activas.filter((e) => e.vulgaridad > 0).map((e) => e.id));
   assert.ok(fuertes.size > 0);
   const limpio = frasesDe(true).map((f) => f.id);
-  for (const id of limpio) assert.ok(!fuertes.has(id), `la ${id} es fuerte y sigue en Modo Limpio`);
+  for (const id of limpio) assert.ok(!fuertes.has(id), `la ${id} está marcada y sigue en Modo Limpio`);
   assert.equal(limpio.length + fuertes.size, frasesDe(false).length);
 });
 

@@ -205,9 +205,10 @@ await prueba('las más atoradas van arriba y más grandes; a igual número, por 
 });
 
 await prueba('qué cuenta como atorada no cambió (fallos >= 3 y no dominada) y la pantalla no toca SM-2', () => {
-  const q = leer('src/data/repos/frases.ts');
-  assert.match(q, /WHERE t\.fallos >= \? AND t\.dominada = 0\s*ORDER BY t\.fallos DESC LIMIT \?;/);
-  assert.match(sinComentarios(leer('src/features/atoradas/screens/StuckScreen.tsx')), /getStuckEntries\(user\.id, 3, 30\)/, 'el mismo umbral de siempre');
+  // 28 dic 2026 (autorizado por Javier): la consulta pasa por el Modo limpio; el umbral es el mismo.
+  const q = leer('src/data/repos/cola.ts');
+  assert.match(q, /WHERE \$\{f\.sql\} AND t\.fallos >= \? AND t\.dominada = 0\s*ORDER BY t\.fallos DESC LIMIT \?;/);
+  assert.match(sinComentarios(leer('src/features/atoradas/screens/StuckScreen.tsx')), /getStuckEntries\(user\.id, filter\(\), 3, 30\)/, 'el mismo umbral de siempre');
   const pantalla = sinComentarios(leer('src/features/atoradas/screens/StuckScreen.tsx'));
   assert.ok(!/upsertCardState|useSessionStore|calificar/.test(pantalla), 'Se me atoran no toca SM-2');
   // 27 dic 2026 (autorizado por Javier): el único botón es «Practicar estas N», con las que caben en una sesión.

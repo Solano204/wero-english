@@ -698,7 +698,7 @@ await prueba('Se me atoran: 3 fallos o más y sin dominar, primero las de más f
   assert.deepEqual(lista(db, 'atoradas'), [2, 1, 5]);
   assert.deepEqual(lista(db, 'atoradas', 1), [2]);
   // El mismo umbral que la lista que se ve: si uno cambia, el botón ya no practicaría «estas».
-  assert.match(fs.readFileSync(path.join(ROOT, 'src/data/repos/frases.ts'), 'utf8'), /minFallos = 3,[\s\S]*?WHERE t\.fallos >= \? AND t\.dominada = 0/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/data/repos/frases.ts'), 'utf8'), /minFallos = 3,[\s\S]*?consultaAtoradas\(usuarioId, filter, minFallos, limit\)/);
 });
 
 await prueba('practicar una frase antes de su turno: atinarle no la adelanta ni la domina; fallarla sí cuenta', () => {

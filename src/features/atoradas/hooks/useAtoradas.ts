@@ -34,10 +34,11 @@ export function useAtoradas() {
   const nav = useNavigation<Nav>();
   const user = useAuthStore((s) => s.user);
   const guardarAjuste = useSettingsStore((s) => s.set);
+  const filter = useSettingsStore((s) => s.filter);
   const carga = useCarga<Datos>(
     async () => {
       if (!user) return { atoradas: [], desatoradas: [], previas: [] };
-      const atoradas = await getStuckEntries(user.id, 3, 30);
+      const atoradas = await getStuckEntries(user.id, filter(), 3, 30);
       const previas = normalizarVistas(useSettingsStore.getState().atoradasVistas);
       // Una que solo salió de la lista por el tope de 30 sigue atorada: se le pregunta a la base si de verdad se destrabó.
       const candidatas = candidatasDestrabadas(previas, atoradas.map((a) => a.entry.id));
@@ -48,11 +49,11 @@ export function useAtoradas() {
       const porId = new Map(entradas.map((e) => [e.id, e]));
       const desatoradas = ganadas.flatMap((g) => {
         const entry = porId.get(g.id);
-        return entry ? [{ entry, fallos: g.fallos }] : [];
+        return entry && !entry.revisar && !(filter().modoLimpio && entry.vulgaridad > 0) ? [{ entry, fallos: g.fallos }] : [];
       });
       return { atoradas, desatoradas, previas };
     },
-    [user],
+    [user, filter],
     { alEnfocar: true, esVacio: (d) => d.atoradas.length === 0 && d.desatoradas.length === 0 }
   );
   const items = ordenarAtoradas(carga.datos?.atoradas ?? []);

@@ -36,7 +36,7 @@ function cargarPoolDistractores(): Promise<PoolDistractores> {
         mundo: string;
       }>(
         `SELECT id, phrase, spanish_main, word_count, pack_final, mundo FROM entrada
-          WHERE is_canonical = 1 AND revisar = 0;`
+          WHERE is_canonical = 1 AND revisar = 0 AND vulgaridad = 0;`
       );
       const todos = prepararPool(
         filas.map((f) => ({
@@ -125,7 +125,7 @@ export async function getWordDecoys(
   const rows = await db.getAllAsync<{ phrase_tts: string }>(
     `SELECT phrase_tts FROM entrada
       WHERE pack_final = ? AND id != ?
-        AND is_canonical = 1 AND revisar = 0
+        AND is_canonical = 1 AND revisar = 0 AND vulgaridad = 0
         AND word_count BETWEEN 2 AND 12
       ORDER BY RANDOM() LIMIT 14;`,
     [entry.pack_final, entry.id]

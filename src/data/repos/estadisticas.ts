@@ -16,9 +16,10 @@ export function parteStats(usuarioId: number): Parte<Stats> {
                  p.racha, p.racha_max, p.total_respuestas, p.total_aciertos
             FROM (SELECT COUNT(*) AS vistas,
                          SUM(dominada) AS dominadas,
-                         SUM(favorito) AS favoritas,
-                         SUM(CASE WHEN fallos >= 3 AND dominada = 0 THEN 1 ELSE 0 END) AS atoradas
-                    FROM tarjeta WHERE usuario_id = ?) AS t
+                         SUM(CASE WHEN favorito = 1 AND e.is_canonical = 1 AND e.revisar = 0 THEN 1 ELSE 0 END) AS favoritas,
+                         SUM(CASE WHEN fallos >= 3 AND dominada = 0 AND e.is_canonical = 1 AND e.revisar = 0
+                                  THEN 1 ELSE 0 END) AS atoradas
+                    FROM tarjeta LEFT JOIN entrada e ON e.id = entry_id WHERE usuario_id = ?) AS t
             LEFT JOIN progreso p ON p.usuario_id = ?`,
     params: [usuarioId, usuarioId],
     columnas: ['vistas', 'dominadas', 'favoritas', 'atoradas', 'total', 'racha', 'racha_max', 'total_respuestas', 'total_aciertos'],

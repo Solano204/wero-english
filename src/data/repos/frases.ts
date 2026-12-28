@@ -1,6 +1,6 @@
 import { mediosDeFrase } from '@/config/medios';
 import { getDb } from '@/data/cliente';
-import { buildFilter } from './cola';
+import { buildFilter, consultaAtoradas } from './cola';
 import { toEntry, type EntryRow } from '@/data/filas';
 import type { ContentFilter, Entry } from '@/types';
 
@@ -10,7 +10,7 @@ import type { ContentFilter, Entry } from '@/types';
    Todas las consultas de contenido pasan por buildFilter para que
    el Modo Limpio y el filtro de nivel se apliquen en UN solo lugar.
    Si se replican por pantalla, tarde o temprano una se olvida y
-   aparece una frase de vulgaridad 2 con el modo limpio encendido.
+   aparece una frase marcada con el modo limpio encendido.
    ============================================================ */
 
 /* ============================================================
@@ -119,17 +119,13 @@ export async function getFavorites(
 /** Las que más se atoran. Alimenta P-14 y la notificación not_atorada. */
 export async function getStuckEntries(
   usuarioId: number,
+  filter: ContentFilter,
   minFallos = 3,
   limit = 20
 ): Promise<{ entry: Entry; fallos: number }[]> {
   const db = await getDb();
-  const rows = await db.getAllAsync<EntryRow & { fallos: number }>(
-    `SELECT e.*, t.fallos FROM entrada e
-       JOIN tarjeta t ON t.entry_id = e.id AND t.usuario_id = ?
-      WHERE t.fallos >= ? AND t.dominada = 0
-      ORDER BY t.fallos DESC LIMIT ?;`,
-    [usuarioId, minFallos, limit]
-  );
+  const { sql, params } = consultaAtoradas(usuarioId, filter, minFallos, limit);
+  const rows = await db.getAllAsync<EntryRow & { fallos: number }>(sql, params);
   return rows.map((r) => ({ entry: toEntry(r), fallos: r.fallos }));
 }
 
