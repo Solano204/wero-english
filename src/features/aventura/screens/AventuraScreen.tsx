@@ -11,11 +11,11 @@ import {
   ProgressBar,
   Screen,
 } from '@/shared/ui';
-import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { Hueso, HuesoBoton, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { BloqueShadowing } from '@/features/aventura/components/BloqueShadowing';
 import { EscenaActo } from '@/features/aventura/components/EscenaActo';
 import { OpcionesNodo } from '@/features/aventura/components/OpcionesNodo';
+import { Traduccion } from '@/features/aventura/components/Traduccion';
 import { VistaFinalAventura } from '@/features/aventura/components/VistaFinalAventura';
 import { useAventura } from '@/features/aventura/hooks/useAventura';
 import { TOTAL_PASOS_ESCENARIO, numeroActo } from '@/domain/aventura';
@@ -160,7 +160,7 @@ export function AventuraScreen() {
                   />
                 </View>
                 <Text style={styles.dialogoTexto}>{nodo.texto}</Text>
-                <AvisoSinAudio ruta={nodo.audio} />
+                <Traduccion texto={nodo.texto_es} />
               </Card>
 
               {fase === 'personaje' ? (
@@ -194,6 +194,7 @@ export function AventuraScreen() {
                           />
                         </View>
                         <Text style={styles.respuestaTexto}>{eleccion.opcion.respuesta_texto}</Text>
+                        <Traduccion texto={eleccion.opcion.respuesta_es} />
                         {fase === 'respuesta' ? (
                           <Button
                             label="Repetir mi frase"
@@ -211,6 +212,7 @@ export function AventuraScreen() {
               {fase === 'shadowing' && eleccion ? (
                 <BloqueShadowing
                   opcionTexto={eleccion.opcion.texto}
+                  traduccion={eleccion.opcion.texto_es}
                   audio={eleccion.opcion.audio}
                   oyendo={oyendo}
                   ronda={rondaShadow}
@@ -227,13 +229,6 @@ export function AventuraScreen() {
       </Carga>
     </Screen>
   );
-}
-
-/** El aviso bajo la línea del personaje mientras su audio no está en el teléfono; se quita solo cuando termina de bajar. */
-function AvisoSinAudio({ ruta }: { ruta: string | null }) {
-  const hay = useHaySonido(ruta);
-  if (hay) return null;
-  return <Text style={styles.avisoAudio}>Audio pendiente de descarga · lee la línea y elige tu respuesta</Text>;
 }
 
 const styles = StyleSheet.create({
@@ -266,7 +261,6 @@ const styles = StyleSheet.create({
     color: color.text,
     lineHeight: font.size.lg * 1.4,
   },
-  avisoAudio: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
   estadoCard: { gap: space.sm },
   estadoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.textMuted, textAlign: 'center' },
   respuestaCard: { gap: space.sm },

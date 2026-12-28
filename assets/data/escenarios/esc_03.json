@@ -20,27 +20,34 @@
           "id": "a1n1",
           "audio": "esc03_a1n1.mp3",
           "texto": "Why are you looking at my phone like that?",
+          "texto_es": "¿Por qué ves así mi celular?",
           "opciones": [
             {
               "texto": "Because it lit up and I read it. Who's Alex?",
+              "texto_es": "Porque se prendió y lo leí. ¿Quién es Alex?",
               "audio": "esc03_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n1_a.mp3",
-              "respuesta_texto": "A guy from work. That's it."
+              "respuesta_texto": "A guy from work. That's it.",
+              "respuesta_es": "Uno del trabajo. Nada más."
             },
             {
               "texto": "I wasn't looking at anything.",
+              "texto_es": "No estaba viendo nada.",
               "audio": "esc03_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n1_b.mp3",
-              "respuesta_texto": "You were. I watched your face change."
+              "respuesta_texto": "You were. I watched your face change.",
+              "respuesta_es": "Sí estabas. Vi cómo te cambió la cara."
             },
             {
               "texto": "You tell me why I'm looking at it.",
+              "texto_es": "Dime tú por qué lo estoy viendo.",
               "audio": "esc03_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n1_c.mp3",
-              "respuesta_texto": "Don't do the thing where you make me guess."
+              "respuesta_texto": "Don't do the thing where you make me guess.",
+              "respuesta_es": "No me hagas eso de ponerme a adivinar."
             }
           ]
         },
@@ -48,27 +55,34 @@
           "id": "a1n2",
           "audio": "esc03_a1n2.mp3",
           "texto": "It's not what you think. Can I just say that first?",
+          "texto_es": "No es lo que piensas. ¿Puedo decir eso primero?",
           "opciones": [
             {
               "texto": "You don't know what I think. Tell me what it is.",
+              "texto_es": "No sabes lo que pienso. Dime qué es.",
               "audio": "esc03_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n2_a.mp3",
-              "respuesta_texto": "Fine. Ask me whatever you want."
+              "respuesta_texto": "Fine. Ask me whatever you want.",
+              "respuesta_es": "Está bien. Pregúntame lo que quieras."
             },
             {
               "texto": "Okay. Say it then.",
+              "texto_es": "Bueno. Entonces dilo.",
               "audio": "esc03_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n2_b.mp3",
-              "respuesta_texto": "He's a coworker. We had a thing Saturday with the team."
+              "respuesta_texto": "He's a coworker. We had a thing Saturday with the team.",
+              "respuesta_es": "Es un compañero. El sábado tuvimos algo con el equipo."
             },
             {
               "texto": "It's never what I think. Ever.",
+              "texto_es": "Nunca es lo que pienso. Nunca.",
               "audio": "esc03_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n2_c.mp3",
-              "respuesta_texto": "Wow. Okay. So we're doing this."
+              "respuesta_texto": "Wow. Okay. So we're doing this.",
+              "respuesta_es": "Órale. Está bien. Así que vamos a hacer esto."
             }
           ]
         },
@@ -76,27 +90,34 @@
           "id": "a1n3",
           "audio": "esc03_a1n3.mp3",
           "texto": "I was gonna tell you about Saturday. I just didn't get to it.",
+          "texto_es": "Te iba a contar lo del sábado. Nada más no se dio.",
           "opciones": [
             {
               "texto": "It's Wednesday. You had four days.",
+              "texto_es": "Es miércoles. Tuviste cuatro días.",
               "audio": "esc03_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n3_a.mp3",
-              "respuesta_texto": "I know how many days it's been."
+              "respuesta_texto": "I know how many days it's been.",
+              "respuesta_es": "Ya sé cuántos días han pasado."
             },
             {
               "texto": "What was Saturday?",
+              "texto_es": "¿Qué hubo el sábado?",
               "audio": "esc03_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n3_b.mp3",
-              "respuesta_texto": "A few of us went out after the launch thing."
+              "respuesta_texto": "A few of us went out after the launch thing.",
+              "respuesta_es": "Unos cuantos salimos después del evento de lanzamiento."
             },
             {
               "texto": "Sure you were.",
+              "texto_es": "Sí, cómo no.",
               "audio": "esc03_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n3_c.mp3",
-              "respuesta_texto": "You don't get to decide what I was gonna do."
+              "respuesta_texto": "You don't get to decide what I was gonna do.",
+              "respuesta_es": "Tú no decides lo que yo iba a hacer."
             }
           ]
         },
@@ -104,27 +125,34 @@
           "id": "a1n4",
           "audio": "esc03_a1n4.mp3",
           "texto": "Do you want to read the whole thread? Here. Take it.",
+          "texto_es": "¿Quieres leer toda la conversación? Ten. Agárralo.",
           "opciones": [
             {
               "texto": "No. I want you to tell me. Reading it doesn't fix anything.",
+              "texto_es": "No. Quiero que me lo digas tú. Leerlo no arregla nada.",
               "audio": "esc03_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n4_a.mp3",
-              "respuesta_texto": "...That's a worse answer for me than yes."
+              "respuesta_texto": "...That's a worse answer for me than yes.",
+              "respuesta_es": "...Esa respuesta es peor para mí que un sí."
             },
             {
               "texto": "Yeah, actually. Unlock it.",
+              "texto_es": "Sí, la verdad. Desbloquéalo.",
               "audio": "esc03_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n4_b.mp3",
-              "respuesta_texto": "Here. Scroll as far back as you want."
+              "respuesta_texto": "Here. Scroll as far back as you want.",
+              "respuesta_es": "Ten. Súbele hasta donde quieras."
             },
             {
               "texto": "I don't need to. I already know.",
+              "texto_es": "No me hace falta. Ya sé.",
               "audio": "esc03_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n4_c.mp3",
-              "respuesta_texto": "You know nothing. You know nine words."
+              "respuesta_texto": "You know nothing. You know nine words.",
+              "respuesta_es": "No sabes nada. Sabes nueve palabras."
             }
           ]
         },
@@ -132,27 +160,34 @@
           "id": "a1n5",
           "audio": "esc03_a1n5.mp3",
           "texto": "Nothing happened. I need you to hear that part.",
+          "texto_es": "No pasó nada. Necesito que oigas esa parte.",
           "opciones": [
             {
               "texto": "Then why does he write to you like that?",
+              "texto_es": "¿Entonces por qué te escribe así?",
               "audio": "esc03_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n5_a.mp3",
-              "respuesta_texto": "Because he's like that. And I let him be like that."
+              "respuesta_texto": "Because he's like that. And I let him be like that.",
+              "respuesta_es": "Porque él es así. Y yo lo dejo ser así."
             },
             {
               "texto": "I hear you. I'm just trying to catch up.",
+              "texto_es": "Te escucho. Nada más estoy tratando de entender.",
               "audio": "esc03_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n5_b.mp3",
-              "respuesta_texto": "Take your time. I'm not going anywhere."
+              "respuesta_texto": "Take your time. I'm not going anywhere.",
+              "respuesta_es": "Tómate tu tiempo. No me voy a ningún lado."
             },
             {
               "texto": "People always say that right before the part where it did.",
+              "texto_es": "Siempre dicen eso justo antes de la parte en que sí pasó.",
               "audio": "esc03_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n5_c.mp3",
-              "respuesta_texto": "Is that what you think I am?"
+              "respuesta_texto": "Is that what you think I am?",
+              "respuesta_es": "¿Eso crees que soy?"
             }
           ]
         },
@@ -160,27 +195,34 @@
           "id": "a1n6",
           "audio": "esc03_a1n6.mp3",
           "texto": "Have I ever lied to you? In five years, once?",
+          "texto_es": "¿Alguna vez te he mentido? En cinco años, ¿una vez?",
           "opciones": [
             {
               "texto": "Not that I know of. That's why tonight is so loud.",
+              "texto_es": "Que yo sepa, no. Por eso lo de hoy hace tanto ruido.",
               "audio": "esc03_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n6_a.mp3",
-              "respuesta_texto": "Loud. Yeah. That's the right word."
+              "respuesta_texto": "Loud. Yeah. That's the right word.",
+              "respuesta_es": "Ruido. Sí. Esa es la palabra."
             },
             {
               "texto": "No. Not that I know of.",
+              "texto_es": "No. Que yo sepa, no.",
               "audio": "esc03_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n6_b.mp3",
-              "respuesta_texto": "Then give me that much."
+              "respuesta_texto": "Then give me that much.",
+              "respuesta_es": "Entonces concédeme eso."
             },
             {
               "texto": "How would I know if you had?",
+              "texto_es": "¿Y cómo sabría si me mentiste?",
               "audio": "esc03_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n6_c.mp3",
-              "respuesta_texto": "That's not a question, that's a trap."
+              "respuesta_texto": "That's not a question, that's a trap.",
+              "respuesta_es": "Eso no es una pregunta, es una trampa."
             }
           ]
         },
@@ -188,27 +230,34 @@
           "id": "a1n7",
           "audio": "esc03_a1n7.mp3",
           "texto": "Ask me the real question. The one you're circling.",
+          "texto_es": "Hazme la pregunta de verdad. A la que le estás dando vueltas.",
           "opciones": [
             {
               "texto": "Do you want something to happen with him?",
+              "texto_es": "¿Quieres que pase algo con él?",
               "audio": "esc03_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n7_a.mp3",
-              "respuesta_texto": "...I don't know. And that's the honest answer."
+              "respuesta_texto": "...I don't know. And that's the honest answer.",
+              "respuesta_es": "...No sé. Y esa es la respuesta honesta."
             },
             {
               "texto": "Is there something between you two?",
+              "texto_es": "¿Hay algo entre ustedes dos?",
               "audio": "esc03_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n7_b.mp3",
-              "respuesta_texto": "There's something he wants. That's not the same thing."
+              "respuesta_texto": "There's something he wants. That's not the same thing.",
+              "respuesta_es": "Hay algo que él quiere. No es lo mismo."
             },
             {
               "texto": "Are you sleeping with him?",
+              "texto_es": "¿Te estás acostando con él?",
               "audio": "esc03_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n7_c.mp3",
-              "respuesta_texto": "No. And now I'm the one who's insulted."
+              "respuesta_texto": "No. And now I'm the one who's insulted.",
+              "respuesta_es": "No. Y ahora la ofendida soy yo."
             }
           ]
         },
@@ -216,27 +265,34 @@
           "id": "a1n8",
           "audio": "esc03_a1n8.mp3",
           "texto": "So what now? Do you want me to go sleep somewhere else?",
+          "texto_es": "¿Y ahora qué? ¿Quieres que me vaya a dormir a otro lado?",
           "opciones": [
             {
               "texto": "No. I want you here and I want the rest of it tonight.",
+              "texto_es": "No. Te quiero aquí y quiero oír el resto hoy mismo.",
               "audio": "esc03_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a1n8_a.mp3",
-              "respuesta_texto": "Okay. Then put your fork down and I'll start over."
+              "respuesta_texto": "Okay. Then put your fork down and I'll start over.",
+              "respuesta_es": "Está bien. Entonces deja el tenedor y empiezo de nuevo."
             },
             {
               "texto": "I don't know what I want right now.",
+              "texto_es": "Ahorita no sé qué quiero.",
               "audio": "esc03_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a1n8_b.mp3",
-              "respuesta_texto": "Then I'll be in the other room when you figure it out."
+              "respuesta_texto": "Then I'll be in the other room when you figure it out.",
+              "respuesta_es": "Entonces voy a estar en el otro cuarto para cuando lo sepas."
             },
             {
               "texto": "Do whatever you want. You already do.",
+              "texto_es": "Haz lo que quieras. De todos modos ya lo haces.",
               "audio": "esc03_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n8_c.mp3",
-              "respuesta_texto": "That's the meanest thing you've said in five years."
+              "respuesta_texto": "That's the meanest thing you've said in five years.",
+              "respuesta_es": "Es lo más feo que me has dicho en cinco años."
             }
           ]
         }
@@ -258,27 +314,34 @@
           "id": "a2an1",
           "audio": "esc03_a2an1.mp3",
           "texto": "He started texting me in August. At first it was all work.",
+          "texto_es": "Me empezó a escribir en agosto. Al principio todo era de trabajo.",
           "opciones": [
             {
               "texto": "And when did it stop being work?",
+              "texto_es": "¿Y cuándo dejó de ser trabajo?",
               "audio": "esc03_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an1_a.mp3",
-              "respuesta_texto": "October. There was a night I stayed late."
+              "respuesta_texto": "October. There was a night I stayed late.",
+              "respuesta_es": "En octubre. Hubo una noche en que me quedé hasta tarde."
             },
             {
               "texto": "Okay. Keep going.",
+              "texto_es": "Está bien. Síguele.",
               "audio": "esc03_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an1_b.mp3",
-              "respuesta_texto": "Then it was work plus one personal thing. Then two."
+              "respuesta_texto": "Then it was work plus one personal thing. Then two.",
+              "respuesta_es": "Luego era trabajo y una cosa personal. Luego dos."
             },
             {
               "texto": "August. So four months.",
+              "texto_es": "Agosto. O sea, cuatro meses.",
               "audio": "esc03_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an1_c.mp3",
-              "respuesta_texto": "Yes. Four months. Let me finish."
+              "respuesta_texto": "Yes. Four months. Let me finish.",
+              "respuesta_es": "Sí. Cuatro meses. Déjame terminar."
             }
           ]
         },
@@ -286,27 +349,34 @@
           "id": "a2an2",
           "audio": "esc03_a2an2.mp3",
           "texto": "I liked it. I'm not gonna sit here and tell you I didn't.",
+          "texto_es": "Me gustó. No me voy a sentar aquí a decirte que no.",
           "opciones": [
             {
               "texto": "Thank you for saying that. It helps more than a denial.",
+              "texto_es": "Gracias por decirlo. Ayuda más que negarlo.",
               "audio": "esc03_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an2_a.mp3",
-              "respuesta_texto": "It doesn't feel like it helps."
+              "respuesta_texto": "It doesn't feel like it helps.",
+              "respuesta_es": "No se siente como que ayude."
             },
             {
               "texto": "Liked what, exactly?",
+              "texto_es": "¿Qué te gustó, exactamente?",
               "audio": "esc03_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an2_b.mp3",
-              "respuesta_texto": "Being somebody's new thing. You stop being that after a while."
+              "respuesta_texto": "Being somebody's new thing. You stop being that after a while.",
+              "respuesta_es": "Ser la novedad de alguien. Después de un tiempo dejas de serlo."
             },
             {
               "texto": "You liked it. Great.",
+              "texto_es": "Te gustó. Qué bien.",
               "audio": "esc03_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an2_c.mp3",
-              "respuesta_texto": "You asked for honest. This is what honest sounds like."
+              "respuesta_texto": "You asked for honest. This is what honest sounds like.",
+              "respuesta_es": "Me pediste honestidad. Así suena la honestidad."
             }
           ]
         },
@@ -314,27 +384,34 @@
           "id": "a2an3",
           "audio": "esc03_a2an3.mp3",
           "texto": "Saturday he walked me to my car and he tried to kiss me.",
+          "texto_es": "El sábado me acompañó a mi carro y me quiso besar.",
           "opciones": [
             {
               "texto": "And what did you do?",
+              "texto_es": "¿Y tú qué hiciste?",
               "audio": "esc03_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an3_a.mp3",
-              "respuesta_texto": "I turned my head. And then I sat in my car for twenty minutes."
+              "respuesta_texto": "I turned my head. And then I sat in my car for twenty minutes.",
+              "respuesta_es": "Volteé la cara. Y luego me quedé veinte minutos sentada en el carro."
             },
             {
               "texto": "Did you let him?",
+              "texto_es": "¿Lo dejaste?",
               "audio": "esc03_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an3_b.mp3",
-              "respuesta_texto": "No. But I didn't leave either."
+              "respuesta_texto": "No. But I didn't leave either.",
+              "respuesta_es": "No. Pero tampoco me fui."
             },
             {
               "texto": "I knew it. I knew it was Saturday.",
+              "texto_es": "Lo sabía. Sabía que había sido el sábado.",
               "audio": "esc03_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an3_c.mp3",
-              "respuesta_texto": "Do you want to be right, or do you want to know what happened?"
+              "respuesta_texto": "Do you want to be right, or do you want to know what happened?",
+              "respuesta_es": "¿Quieres tener la razón o quieres saber qué pasó?"
             }
           ]
         },
@@ -342,27 +419,34 @@
           "id": "a2an4",
           "audio": "esc03_a2an4.mp3",
           "texto": "I've thought about telling you every day since.",
+          "texto_es": "Desde entonces he pensado en decírtelo todos los días.",
           "opciones": [
             {
               "texto": "Every day you didn't is a day I was somewhere else in my head.",
+              "texto_es": "Cada día que no me dijiste, yo andaba en otro lado en mi cabeza.",
               "audio": "esc03_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an4_a.mp3",
-              "respuesta_texto": "That's fair."
+              "respuesta_texto": "That's fair.",
+              "respuesta_es": "Tienes razón."
             },
             {
               "texto": "So why didn't you?",
+              "texto_es": "¿Entonces por qué no me dijiste?",
               "audio": "esc03_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an4_b.mp3",
-              "respuesta_texto": "Because the second I say it out loud, it's a real thing."
+              "respuesta_texto": "Because the second I say it out loud, it's a real thing.",
+              "respuesta_es": "Porque en el momento en que lo digo en voz alta, se vuelve real."
             },
             {
               "texto": "But you didn't. So that's just a thing you say.",
+              "texto_es": "Pero no lo hiciste. Así que nada más es algo que dices.",
               "audio": "esc03_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an4_c.mp3",
-              "respuesta_texto": "Okay, so nothing I say tonight counts."
+              "respuesta_texto": "Okay, so nothing I say tonight counts.",
+              "respuesta_es": "Bueno, entonces nada de lo que diga hoy cuenta."
             }
           ]
         },
@@ -370,27 +454,34 @@
           "id": "a2an5",
           "audio": "esc03_a2an5.mp3",
           "texto": "Do you want me to quit? Because I'll quit. Say the word.",
+          "texto_es": "¿Quieres que renuncie? Porque renuncio. Tú dime.",
           "opciones": [
             {
               "texto": "I don't want to be the reason you lose a job. I want you to block him.",
+              "texto_es": "No quiero ser la razón por la que pierdas un trabajo. Quiero que lo bloquees.",
               "audio": "esc03_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an5_a.mp3",
-              "respuesta_texto": "Blocked. Watch me do it."
+              "respuesta_texto": "Blocked. Watch me do it.",
+              "respuesta_es": "Bloqueado. Mira cómo lo hago."
             },
             {
               "texto": "Would quitting fix the part that's actually broken?",
+              "texto_es": "¿Renunciar arreglaría lo que de verdad está roto?",
               "audio": "esc03_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an5_b.mp3",
-              "respuesta_texto": "...No. Probably not."
+              "respuesta_texto": "...No. Probably not.",
+              "respuesta_es": "...No. Seguro que no."
             },
             {
               "texto": "Yeah. Quit. Tomorrow.",
+              "texto_es": "Sí. Renuncia. Mañana.",
               "audio": "esc03_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an5_c.mp3",
-              "respuesta_texto": "You don't want a fix, you want a punishment."
+              "respuesta_texto": "You don't want a fix, you want a punishment.",
+              "respuesta_es": "Tú no quieres arreglarlo, quieres un castigo."
             }
           ]
         },
@@ -398,27 +489,34 @@
           "id": "a2an6",
           "audio": "esc03_a2an6.mp3",
           "texto": "What I really need to know is if you can look at me the same way.",
+          "texto_es": "Lo que de verdad necesito saber es si me puedes ver igual que antes.",
           "opciones": [
             {
               "texto": "Not tonight. But I'm not walking out of this room.",
+              "texto_es": "Hoy no. Pero no me voy a salir de este cuarto.",
               "audio": "esc03_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an6_a.mp3",
-              "respuesta_texto": "I'll take not walking out."
+              "respuesta_texto": "I'll take not walking out.",
+              "respuesta_es": "Me conformo con que no te salgas."
             },
             {
               "texto": "I don't know yet. Ask me in a week.",
+              "texto_es": "Todavía no sé. Pregúntame en una semana.",
               "audio": "esc03_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an6_b.mp3",
-              "respuesta_texto": "A week. Okay. I can wait a week."
+              "respuesta_texto": "A week. Okay. I can wait a week.",
+              "respuesta_es": "Una semana. Está bien. Puedo esperar una semana."
             },
             {
               "texto": "Honestly? No.",
+              "texto_es": "¿La verdad? No.",
               "audio": "esc03_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an6_c.mp3",
-              "respuesta_texto": "Then tell me now so I can stop trying."
+              "respuesta_texto": "Then tell me now so I can stop trying.",
+              "respuesta_es": "Entonces dímelo ya para dejar de intentarlo."
             }
           ]
         },
@@ -426,27 +524,34 @@
           "id": "a2an7",
           "audio": "esc03_a2an7.mp3",
           "texto": "I'm not asking you to forget it. I'm asking you not to use it.",
+          "texto_es": "No te pido que lo olvides. Te pido que no lo uses.",
           "opciones": [
             {
               "texto": "I won't throw it at you in a fight. That's a promise I can keep.",
+              "texto_es": "No te lo voy a echar en cara en una pelea. Esa promesa sí la puedo cumplir.",
               "audio": "esc03_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an7_a.mp3",
-              "respuesta_texto": "That's the one I was scared about."
+              "respuesta_texto": "That's the one I was scared about.",
+              "respuesta_es": "Esa era la que me daba miedo."
             },
             {
               "texto": "I'll try. I can't promise what I'll say when I'm angry.",
+              "texto_es": "Lo voy a intentar. No puedo prometer lo que diga cuando esté enojado.",
               "audio": "esc03_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an7_b.mp3",
-              "respuesta_texto": "At least that's honest."
+              "respuesta_texto": "At least that's honest.",
+              "respuesta_es": "Por lo menos eso es honesto."
             },
             {
               "texto": "I'm gonna remember this forever and you know it.",
+              "texto_es": "Me voy a acordar de esto para siempre y lo sabes.",
               "audio": "esc03_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an7_c.mp3",
-              "respuesta_texto": "Then we're already done, we're just sitting here."
+              "respuesta_texto": "Then we're already done, we're just sitting here.",
+              "respuesta_es": "Entonces ya terminamos, nada más estamos aquí sentados."
             }
           ]
         },
@@ -454,27 +559,34 @@
           "id": "a2an8",
           "audio": "esc03_a2an8.mp3",
           "texto": "Come here. Or tell me to go. One or the other, but pick.",
+          "texto_es": "Ven. O dime que me vaya. Una u otra, pero escoge.",
           "opciones": [
             {
               "texto": "Come here. We're not finished, but come here.",
+              "texto_es": "Ven. No hemos terminado, pero ven.",
               "audio": "esc03_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2an8_a.mp3",
-              "respuesta_texto": "Okay. Okay."
+              "respuesta_texto": "Okay. Okay.",
+              "respuesta_es": "Está bien. Está bien."
             },
             {
               "texto": "Give me a minute and then come here.",
+              "texto_es": "Dame un minuto y luego ven.",
               "audio": "esc03_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2an8_b.mp3",
-              "respuesta_texto": "A minute. I'm counting."
+              "respuesta_texto": "A minute. I'm counting.",
+              "respuesta_es": "Un minuto. Lo estoy contando."
             },
             {
               "texto": "Go.",
+              "texto_es": "Vete.",
               "audio": "esc03_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2an8_c.mp3",
-              "respuesta_texto": "Alright."
+              "respuesta_texto": "Alright.",
+              "respuesta_es": "Está bien."
             }
           ]
         }
@@ -496,27 +608,34 @@
           "id": "a2bn1",
           "audio": "esc03_a2bn1.mp3",
           "texto": "Were you on my phone last night? Don't lie, the app shows me.",
+          "texto_es": "¿Anoche te metiste a mi celular? No mientas, la app me lo enseña.",
           "opciones": [
             {
               "texto": "Yes. I read everything. I shouldn't have and I did.",
+              "texto_es": "Sí. Leí todo. No debí hacerlo y lo hice.",
               "audio": "esc03_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn1_a.mp3",
-              "respuesta_texto": "At least you said it fast."
+              "respuesta_texto": "At least you said it fast.",
+              "respuesta_es": "Por lo menos lo dijiste rápido."
             },
             {
               "texto": "I looked at it. I didn't go through everything.",
+              "texto_es": "Lo vi. No revisé todo.",
               "audio": "esc03_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn1_b.mp3",
-              "respuesta_texto": "You were in it for forty minutes."
+              "respuesta_texto": "You were in it for forty minutes.",
+              "respuesta_es": "Estuviste ahí cuarenta minutos."
             },
             {
               "texto": "You left it out. That's on you.",
+              "texto_es": "Tú lo dejaste afuera. Eso es cosa tuya.",
               "audio": "esc03_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn1_c.mp3",
-              "respuesta_texto": "That's your defense? Really?"
+              "respuesta_texto": "That's your defense? Really?",
+              "respuesta_es": "¿Esa es tu defensa? ¿En serio?"
             }
           ]
         },
@@ -524,27 +643,34 @@
           "id": "a2bn2",
           "audio": "esc03_a2bn2.mp3",
           "texto": "So you know everything and you still said nothing at dinner.",
+          "texto_es": "Entonces sabes todo y de todos modos no dijiste nada en la cena.",
           "opciones": [
             {
               "texto": "I was scared of the answer, so I took it instead of asking.",
+              "texto_es": "Me dio miedo la respuesta, así que la tomé en vez de preguntar.",
               "audio": "esc03_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn2_a.mp3",
-              "respuesta_texto": "You were scared. I was asleep next to you."
+              "respuesta_texto": "You were scared. I was asleep next to you.",
+              "respuesta_es": "Te dio miedo. Yo estaba dormida junto a ti."
             },
             {
               "texto": "I didn't know how to bring it up.",
+              "texto_es": "No supe cómo sacar el tema.",
               "audio": "esc03_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn2_b.mp3",
-              "respuesta_texto": "You bring it up by opening your mouth."
+              "respuesta_texto": "You bring it up by opening your mouth.",
+              "respuesta_es": "Se saca abriendo la boca."
             },
             {
               "texto": "I wanted proof before you could lie to me.",
+              "texto_es": "Quería pruebas antes de que me pudieras mentir.",
               "audio": "esc03_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn2_c.mp3",
-              "respuesta_texto": "Proof. Like I'm a case."
+              "respuesta_texto": "Proof. Like I'm a case.",
+              "respuesta_es": "Pruebas. Como si yo fuera un caso."
             }
           ]
         },
@@ -552,27 +678,34 @@
           "id": "a2bn3",
           "audio": "esc03_a2bn3.mp3",
           "texto": "What exactly do you think you found? Say it out loud.",
+          "texto_es": "¿Qué crees que encontraste, exactamente? Dilo en voz alta.",
           "opciones": [
             {
               "texto": "I found that he tried and you didn't tell me. That's enough.",
+              "texto_es": "Encontré que él lo intentó y que no me dijiste. Con eso basta.",
               "audio": "esc03_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn3_a.mp3",
-              "respuesta_texto": "Yes. That's what's there."
+              "respuesta_texto": "Yes. That's what's there.",
+              "respuesta_es": "Sí. Eso es lo que hay."
             },
             {
               "texto": "I found four months of messages.",
+              "texto_es": "Encontré cuatro meses de mensajes.",
               "audio": "esc03_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn3_b.mp3",
-              "respuesta_texto": "Four months of mostly nothing. But yes."
+              "respuesta_texto": "Four months of mostly nothing. But yes.",
+              "respuesta_es": "Cuatro meses de casi nada. Pero sí."
             },
             {
               "texto": "I found enough.",
+              "texto_es": "Encontré suficiente.",
               "audio": "esc03_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn3_c.mp3",
-              "respuesta_texto": "No. Say it. You've been rehearsing since two a.m."
+              "respuesta_texto": "No. Say it. You've been rehearsing since two a.m.",
+              "respuesta_es": "No. Dilo. Lo llevas ensayando desde las dos de la mañana."
             }
           ]
         },
@@ -580,27 +713,34 @@
           "id": "a2bn4",
           "audio": "esc03_a2bn4.mp3",
           "texto": "Now I can't tell you anything, because you already decided.",
+          "texto_es": "Ahora ya no te puedo decir nada, porque ya decidiste.",
           "opciones": [
             {
               "texto": "Then tell me the part I got wrong. I'll shut up and listen.",
+              "texto_es": "Entonces dime en qué me equivoqué. Me callo y te escucho.",
               "audio": "esc03_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn4_a.mp3",
-              "respuesta_texto": "Sit down then. This takes a while."
+              "respuesta_texto": "Sit down then. This takes a while.",
+              "respuesta_es": "Entonces siéntate. Esto va para largo."
             },
             {
               "texto": "I haven't decided anything.",
+              "texto_es": "Yo no he decidido nada.",
               "audio": "esc03_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn4_b.mp3",
-              "respuesta_texto": "You read it at two in the morning. You decided at two-fifteen."
+              "respuesta_texto": "You read it at two in the morning. You decided at two-fifteen.",
+              "respuesta_es": "Lo leíste a las dos de la mañana. A las dos y cuarto ya habías decidido."
             },
             {
               "texto": "There's nothing to get wrong. I read it.",
+              "texto_es": "No hay nada en qué equivocarse. Lo leí.",
               "audio": "esc03_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn4_c.mp3",
-              "respuesta_texto": "Reading isn't knowing. You of all people."
+              "respuesta_texto": "Reading isn't knowing. You of all people.",
+              "respuesta_es": "Leer no es saber. Y tú más que nadie lo sabes."
             }
           ]
         },
@@ -608,27 +748,34 @@
           "id": "a2bn5",
           "audio": "esc03_a2bn5.mp3",
           "texto": "Five years and you went through my phone like a stranger.",
+          "texto_es": "Cinco años y revisaste mi celular como si fueras un extraño.",
           "opciones": [
             {
               "texto": "I know. That's mine to carry, separate from whatever you did.",
+              "texto_es": "Ya sé. Eso me toca cargarlo a mí, aparte de lo que hayas hecho tú.",
               "audio": "esc03_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn5_a.mp3",
-              "respuesta_texto": "Separate. Okay. I'll give you that."
+              "respuesta_texto": "Separate. Okay. I'll give you that.",
+              "respuesta_es": "Aparte. Está bien. Eso te lo reconozco."
             },
             {
               "texto": "I was wrong to do it. You were wrong first.",
+              "texto_es": "Hice mal. Tú hiciste mal primero.",
               "audio": "esc03_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn5_b.mp3",
-              "respuesta_texto": "So we're keeping score."
+              "respuesta_texto": "So we're keeping score.",
+              "respuesta_es": "Entonces llevamos la cuenta."
             },
             {
               "texto": "Don't make this about the phone.",
+              "texto_es": "No hagas que esto sea por el celular.",
               "audio": "esc03_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn5_c.mp3",
-              "respuesta_texto": "It became about the phone when you picked it up."
+              "respuesta_texto": "It became about the phone when you picked it up.",
+              "respuesta_es": "Se volvió por el celular cuando lo agarraste."
             }
           ]
         },
@@ -636,27 +783,34 @@
           "id": "a2bn6",
           "audio": "esc03_a2bn6.mp3",
           "texto": "Do you even want to be here? Because this doesn't look like wanting.",
+          "texto_es": "¿Tú siquiera quieres estar aquí? Porque esto no parece querer.",
           "opciones": [
             {
               "texto": "I do. I handled it like someone who doesn't, but I do.",
+              "texto_es": "Sí quiero. Lo manejé como alguien que no quiere, pero sí quiero.",
               "audio": "esc03_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn6_a.mp3",
-              "respuesta_texto": "Then act like it starting now."
+              "respuesta_texto": "Then act like it starting now.",
+              "respuesta_es": "Entonces demuéstralo desde ahorita."
             },
             {
               "texto": "I want to be here. I just don't trust it right now.",
+              "texto_es": "Quiero estar aquí. Nada más que ahorita no confío.",
               "audio": "esc03_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn6_b.mp3",
-              "respuesta_texto": "Neither do I. That's where we are."
+              "respuesta_texto": "Neither do I. That's where we are.",
+              "respuesta_es": "Yo tampoco. Así estamos."
             },
             {
               "texto": "I wanted to be here before August.",
+              "texto_es": "Yo quería estar aquí antes de agosto.",
               "audio": "esc03_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn6_c.mp3",
-              "respuesta_texto": "Then go find August. I can't give it to you."
+              "respuesta_texto": "Then go find August. I can't give it to you.",
+              "respuesta_es": "Entonces ve a buscar agosto. Yo no te lo puedo dar."
             }
           ]
         },
@@ -664,27 +818,34 @@
           "id": "a2bn7",
           "audio": "esc03_a2bn7.mp3",
           "texto": "I'm gonna ask one thing. Give me the phone back and never do it again.",
+          "texto_es": "Te voy a pedir una cosa. Devuélveme el celular y no lo vuelvas a hacer nunca.",
           "opciones": [
             {
               "texto": "Here. And you have my word, and I know what that's worth today.",
+              "texto_es": "Ten. Y tienes mi palabra, y sé lo que vale hoy.",
               "audio": "esc03_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn7_a.mp3",
-              "respuesta_texto": "It's worth something. Not much, but something."
+              "respuesta_texto": "It's worth something. Not much, but something.",
+              "respuesta_es": "Algo vale. No mucho, pero algo."
             },
             {
               "texto": "Okay. I won't do it again.",
+              "texto_es": "Está bien. No lo vuelvo a hacer.",
               "audio": "esc03_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn7_b.mp3",
-              "respuesta_texto": "Say it like a promise, not like a plea deal."
+              "respuesta_texto": "Say it like a promise, not like a plea deal.",
+              "respuesta_es": "Dilo como una promesa, no como un trato con el juez."
             },
             {
               "texto": "I'll give it back when I'm done.",
+              "texto_es": "Te lo devuelvo cuando termine.",
               "audio": "esc03_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn7_c.mp3",
-              "respuesta_texto": "Then keep it. And keep the apartment too."
+              "respuesta_texto": "Then keep it. And keep the apartment too.",
+              "respuesta_es": "Entonces quédatelo. Y quédate también con el departamento."
             }
           ]
         },
@@ -692,27 +853,34 @@
           "id": "a2bn8",
           "audio": "esc03_a2bn8.mp3",
           "texto": "Tell me what you want. Not what you're afraid of. What you want.",
+          "texto_es": "Dime qué quieres. No de qué tienes miedo. Qué quieres.",
           "opciones": [
             {
               "texto": "I want to start over tonight, with you talking and me not looking.",
+              "texto_es": "Quiero empezar de nuevo hoy, contigo hablando y yo sin revisar.",
               "audio": "esc03_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a2bn8_a.mp3",
-              "respuesta_texto": "That I can do."
+              "respuesta_texto": "That I can do.",
+              "respuesta_es": "Eso sí lo puedo hacer."
             },
             {
               "texto": "I want to not feel like this.",
+              "texto_es": "Quiero no sentirme así.",
               "audio": "esc03_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a2bn8_b.mp3",
-              "respuesta_texto": "That's a feeling, not a want."
+              "respuesta_texto": "That's a feeling, not a want.",
+              "respuesta_es": "Eso es un sentimiento, no algo que quieres."
             },
             {
               "texto": "I want to go back to Thursday.",
+              "texto_es": "Quiero regresar al jueves.",
               "audio": "esc03_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a2bn8_c.mp3",
-              "respuesta_texto": "Nobody's getting Thursday."
+              "respuesta_texto": "Nobody's getting Thursday.",
+              "respuesta_es": "Nadie va a recuperar el jueves."
             }
           ]
         }
@@ -734,27 +902,34 @@
           "id": "a3an1",
           "audio": "esc03_a3an1.mp3",
           "texto": "This is the first week in months I haven't checked my phone at dinner.",
+          "texto_es": "Es la primera semana en meses que no reviso el celular en la cena.",
           "opciones": [
             {
               "texto": "I noticed. I didn't want to say it in case it jinxed it.",
+              "texto_es": "Me di cuenta. No quise decirlo para no echarle la sal.",
               "audio": "esc03_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an1_a.mp3",
-              "respuesta_texto": "You can say it. It's allowed."
+              "respuesta_texto": "You can say it. It's allowed.",
+              "respuesta_es": "Puedes decirlo. Se vale."
             },
             {
               "texto": "Has it been hard?",
+              "texto_es": "¿Ha sido difícil?",
               "audio": "esc03_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an1_b.mp3",
-              "respuesta_texto": "The first two days. Then it was just quiet."
+              "respuesta_texto": "The first two days. Then it was just quiet.",
+              "respuesta_es": "Los dos primeros días. Después nada más hubo silencio."
             },
             {
               "texto": "Good. That's the minimum, honestly.",
+              "texto_es": "Qué bueno. Es lo mínimo, la verdad.",
               "audio": "esc03_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an1_c.mp3",
-              "respuesta_texto": "The minimum. Great."
+              "respuesta_texto": "The minimum. Great.",
+              "respuesta_es": "Lo mínimo. Genial."
             }
           ]
         },
@@ -762,27 +937,34 @@
           "id": "a3an2",
           "audio": "esc03_a3an2.mp3",
           "texto": "He messaged my work email. I forwarded it to HR and didn't answer.",
+          "texto_es": "Me escribió al correo del trabajo. Se lo reenvié a Recursos Humanos y no contesté.",
           "opciones": [
             {
               "texto": "You told me before I found out. That's the whole thing, right there.",
+              "texto_es": "Me lo dijiste antes de que me enterara. Eso es todo, justo eso.",
               "audio": "esc03_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an2_a.mp3",
-              "respuesta_texto": "That's what I was going for."
+              "respuesta_texto": "That's what I was going for.",
+              "respuesta_es": "Eso era lo que buscaba."
             },
             {
               "texto": "What did it say?",
+              "texto_es": "¿Qué decía?",
               "audio": "esc03_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an2_b.mp3",
-              "respuesta_texto": "Three lines. I read one and stopped."
+              "respuesta_texto": "Three lines. I read one and stopped.",
+              "respuesta_es": "Tres renglones. Leí uno y le paré."
             },
             {
               "texto": "And I'm supposed to be impressed?",
+              "texto_es": "¿Y se supone que me impresione?",
               "audio": "esc03_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an2_c.mp3",
-              "respuesta_texto": "No. You're supposed to notice."
+              "respuesta_texto": "No. You're supposed to notice.",
+              "respuesta_es": "No. Se supone que te des cuenta."
             }
           ]
         },
@@ -790,27 +972,34 @@
           "id": "a3an3",
           "audio": "esc03_a3an3.mp3",
           "texto": "Can I ask you something? Do you still check up on me?",
+          "texto_es": "¿Te puedo preguntar algo? ¿Todavía me revisas?",
           "opciones": [
             {
               "texto": "No. I decided I'd rather be surprised than be a detective.",
+              "texto_es": "No. Decidí que prefiero que me sorprendas a ser detective.",
               "audio": "esc03_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an3_a.mp3",
-              "respuesta_texto": "That must be hard."
+              "respuesta_texto": "That must be hard.",
+              "respuesta_es": "Ha de ser difícil."
             },
             {
               "texto": "Sometimes I want to. I haven't.",
+              "texto_es": "A veces me dan ganas. No lo he hecho.",
               "audio": "esc03_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an3_b.mp3",
-              "respuesta_texto": "Wanting to and not doing it is the part that counts."
+              "respuesta_texto": "Wanting to and not doing it is the part that counts.",
+              "respuesta_es": "Tener ganas y no hacerlo es la parte que cuenta."
             },
             {
               "texto": "Every day.",
+              "texto_es": "Todos los días.",
               "audio": "esc03_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an3_c.mp3",
-              "respuesta_texto": "Then nothing changed. It just got quieter."
+              "respuesta_texto": "Then nothing changed. It just got quieter.",
+              "respuesta_es": "Entonces no cambió nada. Nada más se volvió más callado."
             }
           ]
         },
@@ -818,27 +1007,34 @@
           "id": "a3an4",
           "audio": "esc03_a3an4.mp3",
           "texto": "What was the worst night? For you. I know mine.",
+          "texto_es": "¿Cuál fue la peor noche? Para ti. Yo ya sé cuál fue la mía.",
           "opciones": [
             {
               "texto": "The second one. The first one I was angry. The second one I was sad.",
+              "texto_es": "La segunda. La primera estaba enojado. La segunda estaba triste.",
               "audio": "esc03_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an4_a.mp3",
-              "respuesta_texto": "Mine was the fourth. You were nice to me and I couldn't take it."
+              "respuesta_texto": "Mine was the fourth. You were nice to me and I couldn't take it.",
+              "respuesta_es": "La mía fue la cuarta. Fuiste bueno conmigo y no lo aguanté."
             },
             {
               "texto": "Probably the first one.",
+              "texto_es": "Seguro la primera.",
               "audio": "esc03_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an4_b.mp3",
-              "respuesta_texto": "The first one is the easy one, weirdly."
+              "respuesta_texto": "The first one is the easy one, weirdly.",
+              "respuesta_es": "La primera es la fácil, aunque suene raro."
             },
             {
               "texto": "They were all the same.",
+              "texto_es": "Todas fueron iguales.",
               "audio": "esc03_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an4_c.mp3",
-              "respuesta_texto": "Don't flatten it. I'm trying to talk to you."
+              "respuesta_texto": "Don't flatten it. I'm trying to talk to you.",
+              "respuesta_es": "No lo hagas ver tan simple. Estoy tratando de hablar contigo."
             }
           ]
         },
@@ -846,27 +1042,34 @@
           "id": "a3an5",
           "audio": "esc03_a3an5.mp3",
           "texto": "I don't want to spend a year apologizing. I want to spend it doing better.",
+          "texto_es": "No quiero pasarme un año pidiendo perdón. Quiero pasármelo haciéndolo mejor.",
           "opciones": [
             {
               "texto": "Then let's stop doing the speech and start doing the Tuesdays.",
+              "texto_es": "Entonces dejemos el discurso y empecemos con los martes normales.",
               "audio": "esc03_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an5_a.mp3",
-              "respuesta_texto": "The Tuesdays. Yeah."
+              "respuesta_texto": "The Tuesdays. Yeah.",
+              "respuesta_es": "Los martes. Sí."
             },
             {
               "texto": "I'd rather have that too.",
+              "texto_es": "Yo también prefiero eso.",
               "audio": "esc03_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an5_b.mp3",
-              "respuesta_texto": "Okay. Deal."
+              "respuesta_texto": "Okay. Deal.",
+              "respuesta_es": "Bueno. Trato hecho."
             },
             {
               "texto": "You don't get to decide when the apologizing stops.",
+              "texto_es": "Tú no decides cuándo se acaban las disculpas.",
               "audio": "esc03_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an5_c.mp3",
-              "respuesta_texto": "Then tell me the date and I'll put it in the calendar."
+              "respuesta_texto": "Then tell me the date and I'll put it in the calendar.",
+              "respuesta_es": "Entonces dime la fecha y la pongo en el calendario."
             }
           ]
         },
@@ -874,27 +1077,34 @@
           "id": "a3an6",
           "audio": "esc03_a3an6.mp3",
           "texto": "Are you still in this because you want to be, or because leaving is hard?",
+          "texto_es": "¿Sigues en esto porque quieres, o porque irte es difícil?",
           "opciones": [
             {
               "texto": "Because I want to be. Leaving was actually the easy option.",
+              "texto_es": "Porque quiero. Irme era la opción fácil, la verdad.",
               "audio": "esc03_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an6_a.mp3",
-              "respuesta_texto": "I needed to hear that specific sentence."
+              "respuesta_texto": "I needed to hear that specific sentence.",
+              "respuesta_es": "Necesitaba oír justo esa frase."
             },
             {
               "texto": "I think both, if I'm honest.",
+              "texto_es": "Creo que las dos cosas, si soy honesto.",
               "audio": "esc03_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an6_b.mp3",
-              "respuesta_texto": "Both is okay for now. Not forever."
+              "respuesta_texto": "Both is okay for now. Not forever.",
+              "respuesta_es": "Las dos cosas está bien por ahora. No para siempre."
             },
             {
               "texto": "Leaving is hard. Let's go with that.",
+              "texto_es": "Irse es difícil. Dejémoslo en eso.",
               "audio": "esc03_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an6_c.mp3",
-              "respuesta_texto": "Then don't make me the one who ends it."
+              "respuesta_texto": "Then don't make me the one who ends it.",
+              "respuesta_es": "Entonces no hagas que yo sea la que lo termine."
             }
           ]
         },
@@ -902,27 +1112,34 @@
           "id": "a3an7",
           "audio": "esc03_a3an7.mp3",
           "texto": "My sister asked why I looked tired. I didn't tell her anything.",
+          "texto_es": "Mi hermana me preguntó por qué me veía cansada. No le dije nada.",
           "opciones": [
             {
               "texto": "You can tell her. I'd rather you have somebody than carry it alone.",
+              "texto_es": "Le puedes decir. Prefiero que tengas a alguien a que cargues con esto sola.",
               "audio": "esc03_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an7_a.mp3",
-              "respuesta_texto": "You'd really be okay with that?"
+              "respuesta_texto": "You'd really be okay with that?",
+              "respuesta_es": "¿De verdad estarías bien con eso?"
             },
             {
               "texto": "That's up to you. It's your sister.",
+              "texto_es": "Eso es cosa tuya. Es tu hermana.",
               "audio": "esc03_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an7_b.mp3",
-              "respuesta_texto": "I know it's up to me. I'm asking what you'd want."
+              "respuesta_texto": "I know it's up to me. I'm asking what you'd want.",
+              "respuesta_es": "Ya sé que es cosa mía. Te pregunto qué quisieras tú."
             },
             {
               "texto": "Don't tell anybody. Please.",
+              "texto_es": "No le digas a nadie. Por favor.",
               "audio": "esc03_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an7_c.mp3",
-              "respuesta_texto": "So I get to be alone in it."
+              "respuesta_texto": "So I get to be alone in it.",
+              "respuesta_es": "Entonces me toca estar sola en esto."
             }
           ]
         },
@@ -930,27 +1147,34 @@
           "id": "a3an8",
           "audio": "esc03_a3an8.mp3",
           "texto": "Say something good. One thing. We've had nine days of hard.",
+          "texto_es": "Di algo bueno. Una cosa. Llevamos nueve días difíciles.",
           "opciones": [
             {
               "texto": "You told me the truth when nothing was forcing you to. That's new.",
+              "texto_es": "Me dijiste la verdad cuando nada te obligaba. Eso es nuevo.",
               "audio": "esc03_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3an8_a.mp3",
-              "respuesta_texto": "Okay. That's a good one."
+              "respuesta_texto": "Okay. That's a good one.",
+              "respuesta_es": "Bueno. Esa estuvo buena."
             },
             {
               "texto": "We're still walking next to each other.",
+              "texto_es": "Seguimos caminando uno al lado del otro.",
               "audio": "esc03_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3an8_b.mp3",
-              "respuesta_texto": "That'll do for today."
+              "respuesta_texto": "That'll do for today.",
+              "respuesta_es": "Con eso me basta por hoy."
             },
             {
               "texto": "Ask me in a month.",
+              "texto_es": "Pregúntame en un mes.",
               "audio": "esc03_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3an8_c.mp3",
-              "respuesta_texto": "I asked you now."
+              "respuesta_texto": "I asked you now.",
+              "respuesta_es": "Te pregunté ahorita."
             }
           ]
         }
@@ -968,27 +1192,34 @@
           "id": "a3bn1",
           "audio": "esc03_a3bn1.mp3",
           "texto": "Put that down. That's not what you think either.",
+          "texto_es": "Suelta eso. Tampoco es lo que piensas.",
           "opciones": [
             {
               "texto": "Then tell me whose it is, right now, in one sentence.",
+              "texto_es": "Entonces dime de quién es, ahorita, en una sola frase.",
               "audio": "esc03_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn1_a.mp3",
-              "respuesta_texto": "It's my old one. I kept the line because of him."
+              "respuesta_texto": "It's my old one. I kept the line because of him.",
+              "respuesta_es": "Es el mío viejo. Dejé la línea por él."
             },
             {
               "texto": "Whose is it?",
+              "texto_es": "¿De quién es?",
               "audio": "esc03_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn1_b.mp3",
-              "respuesta_texto": "Mine. From before. Give it to me."
+              "respuesta_texto": "Mine. From before. Give it to me.",
+              "respuesta_es": "Mío. De antes. Dámelo."
             },
             {
               "texto": "You said that last week too.",
+              "texto_es": "Eso también dijiste la semana pasada.",
               "audio": "esc03_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn1_c.mp3",
-              "respuesta_texto": "And I was telling the truth last week."
+              "respuesta_texto": "And I was telling the truth last week.",
+              "respuesta_es": "Y la semana pasada decía la verdad."
             }
           ]
         },
@@ -996,27 +1227,34 @@
           "id": "a3bn2",
           "audio": "esc03_a3bn2.mp3",
           "texto": "I kept it so he'd stop writing to the phone you can see.",
+          "texto_es": "Lo guardé para que dejara de escribir al celular que tú puedes ver.",
           "opciones": [
             {
               "texto": "So you solved my problem instead of yours.",
+              "texto_es": "Entonces resolviste mi problema en vez del tuyo.",
               "audio": "esc03_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn2_a.mp3",
-              "respuesta_texto": "...Yes. That's exactly what I did."
+              "respuesta_texto": "...Yes. That's exactly what I did.",
+              "respuesta_es": "...Sí. Eso es exactamente lo que hice."
             },
             {
               "texto": "And did he stop?",
+              "texto_es": "¿Y dejó de escribir?",
               "audio": "esc03_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn2_b.mp3",
-              "respuesta_texto": "No. He just moved."
+              "respuesta_texto": "No. He just moved.",
+              "respuesta_es": "No. Nada más se cambió de lugar."
             },
             {
               "texto": "That is the worst sentence I've ever heard.",
+              "texto_es": "Es la peor frase que he oído en mi vida.",
               "audio": "esc03_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn2_c.mp3",
-              "respuesta_texto": "I know how it sounds."
+              "respuesta_texto": "I know how it sounds.",
+              "respuesta_es": "Ya sé cómo suena."
             }
           ]
         },
@@ -1024,27 +1262,34 @@
           "id": "a3bn3",
           "audio": "esc03_a3bn3.mp3",
           "texto": "Nothing on there is what you're imagining. Read it.",
+          "texto_es": "Ahí no hay nada de lo que te imaginas. Léelo.",
           "opciones": [
             {
               "texto": "I don't want to read it. I want you to tell me why it exists.",
+              "texto_es": "No quiero leerlo. Quiero que me digas por qué existe.",
               "audio": "esc03_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn3_a.mp3",
-              "respuesta_texto": "Because I wasn't ready to lose either of you."
+              "respuesta_texto": "Because I wasn't ready to lose either of you.",
+              "respuesta_es": "Porque no estaba lista para perder a ninguno de los dos."
             },
             {
               "texto": "Then unlock it and sit here with me.",
+              "texto_es": "Entonces desbloquéalo y siéntate aquí conmigo.",
               "audio": "esc03_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn3_b.mp3",
-              "respuesta_texto": "Fine. Sit."
+              "respuesta_texto": "Fine. Sit.",
+              "respuesta_es": "Está bien. Siéntate."
             },
             {
               "texto": "I don't need to imagine. There's a second phone.",
+              "texto_es": "No necesito imaginar. Hay un segundo celular.",
               "audio": "esc03_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn3_c.mp3",
-              "respuesta_texto": "Right. The object is the crime."
+              "respuesta_texto": "Right. The object is the crime.",
+              "respuesta_es": "Claro. El objeto es el crimen."
             }
           ]
         },
@@ -1052,27 +1297,34 @@
           "id": "a3bn4",
           "audio": "esc03_a3bn4.mp3",
           "texto": "I know how this looks. I know exactly how this looks.",
+          "texto_es": "Ya sé cómo se ve esto. Sé exactamente cómo se ve.",
           "opciones": [
             {
               "texto": "It looks like last week was a performance. Was it?",
+              "texto_es": "Parece que lo de la semana pasada fue actuado. ¿Lo fue?",
               "audio": "esc03_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn4_a.mp3",
-              "respuesta_texto": "No. The week was real. The drawer was also real."
+              "respuesta_texto": "No. The week was real. The drawer was also real.",
+              "respuesta_es": "No. La semana fue real. El cajón también era real."
             },
             {
               "texto": "Then why keep it in the house?",
+              "texto_es": "¿Entonces por qué tenerlo en la casa?",
               "audio": "esc03_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn4_b.mp3",
-              "respuesta_texto": "Because throwing it away felt like a decision."
+              "respuesta_texto": "Because throwing it away felt like a decision.",
+              "respuesta_es": "Porque tirarlo se sentía como una decisión."
             },
             {
               "texto": "It looks like what it is.",
+              "texto_es": "Parece lo que es.",
               "audio": "esc03_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn4_c.mp3",
-              "respuesta_texto": "You don't get to skip to the verdict."
+              "respuesta_texto": "You don't get to skip to the verdict.",
+              "respuesta_es": "No te puedes brincar hasta el veredicto."
             }
           ]
         },
@@ -1080,27 +1332,34 @@
           "id": "a3bn5",
           "audio": "esc03_a3bn5.mp3",
           "texto": "You're gonna leave. I can see you leaving while you're standing there.",
+          "texto_es": "Te vas a ir. Te veo yéndote mientras estás ahí parado.",
           "opciones": [
             {
               "texto": "I'm not leaving tonight. But I'm not pretending either.",
+              "texto_es": "Hoy no me voy. Pero tampoco voy a fingir.",
               "audio": "esc03_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn5_a.mp3",
-              "respuesta_texto": "Not tonight. Okay."
+              "respuesta_texto": "Not tonight. Okay.",
+              "respuesta_es": "Hoy no. Está bien."
             },
             {
               "texto": "I don't know what I'm doing yet.",
+              "texto_es": "Todavía no sé qué voy a hacer.",
               "audio": "esc03_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn5_b.mp3",
-              "respuesta_texto": "Then stand there a while longer."
+              "respuesta_texto": "Then stand there a while longer.",
+              "respuesta_es": "Entonces quédate ahí parado un rato más."
             },
             {
               "texto": "Yeah. I am.",
+              "texto_es": "Sí. Me voy.",
               "audio": "esc03_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn5_c.mp3",
-              "respuesta_texto": "Then go. Don't narrate it."
+              "respuesta_texto": "Then go. Don't narrate it.",
+              "respuesta_es": "Entonces vete. No lo vayas narrando."
             }
           ]
         },
@@ -1108,27 +1367,34 @@
           "id": "a3bn6",
           "audio": "esc03_a3bn6.mp3",
           "texto": "If I smash it right now, does that fix anything? Tell me honestly.",
+          "texto_es": "Si lo rompo ahorita, ¿eso arregla algo? Dime la verdad.",
           "opciones": [
             {
               "texto": "No. The phone was never the problem, it was the drawer being a secret.",
+              "texto_es": "No. El celular nunca fue el problema, fue que el cajón era un secreto.",
               "audio": "esc03_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn6_a.mp3",
-              "respuesta_texto": "The drawer being a secret. Yeah."
+              "respuesta_texto": "The drawer being a secret. Yeah.",
+              "respuesta_es": "Que el cajón era un secreto. Sí."
             },
             {
               "texto": "It'd be a start.",
+              "texto_es": "Sería un comienzo.",
               "audio": "esc03_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn6_b.mp3",
-              "respuesta_texto": "A start is something."
+              "respuesta_texto": "A start is something.",
+              "respuesta_es": "Un comienzo ya es algo."
             },
             {
               "texto": "Nothing fixes this.",
+              "texto_es": "Esto no lo arregla nada.",
               "audio": "esc03_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn6_c.mp3",
-              "respuesta_texto": "Then why are we still talking?"
+              "respuesta_texto": "Then why are we still talking?",
+              "respuesta_es": "¿Entonces por qué seguimos hablando?"
             }
           ]
         },
@@ -1136,27 +1402,34 @@
           "id": "a3bn7",
           "audio": "esc03_a3bn7.mp3",
           "texto": "I'm not a liar. I'm a coward. Those are different and it matters to me.",
+          "texto_es": "No soy mentirosa. Soy cobarde. Son cosas distintas y a mí me importa.",
           "opciones": [
             {
               "texto": "They're different. And the cowardice is the part I can maybe live with.",
+              "texto_es": "Son distintas. Y con la cobardía a lo mejor sí puedo vivir.",
               "audio": "esc03_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn7_a.mp3",
-              "respuesta_texto": "Maybe. I'll work with maybe."
+              "respuesta_texto": "Maybe. I'll work with maybe.",
+              "respuesta_es": "A lo mejor. Con un «a lo mejor» trabajo."
             },
             {
               "texto": "Right now they feel the same from where I'm standing.",
+              "texto_es": "Ahorita se sienten igual desde donde estoy.",
               "audio": "esc03_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn7_b.mp3",
-              "respuesta_texto": "I know they do. Just remember I said it."
+              "respuesta_texto": "I know they do. Just remember I said it.",
+              "respuesta_es": "Ya sé que sí. Nada más acuérdate de que lo dije."
             },
             {
               "texto": "From out here, there's no difference.",
+              "texto_es": "Desde acá afuera no hay diferencia.",
               "audio": "esc03_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn7_c.mp3",
-              "respuesta_texto": "Then you've already decided who I am."
+              "respuesta_texto": "Then you've already decided who I am.",
+              "respuesta_es": "Entonces ya decidiste quién soy."
             }
           ]
         },
@@ -1164,27 +1437,34 @@
           "id": "a3bn8",
           "audio": "esc03_a3bn8.mp3",
           "texto": "Ask me for one thing. Anything. And I'll do it tonight.",
+          "texto_es": "Pídeme una cosa. La que sea. Y la hago hoy mismo.",
           "opciones": [
             {
               "texto": "Cancel the line in front of me. Then sit down and tell me all of it.",
+              "texto_es": "Cancela la línea enfrente de mí. Luego siéntate y cuéntame todo.",
               "audio": "esc03_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc03_a3bn8_a.mp3",
-              "respuesta_texto": "Give me the laptop."
+              "respuesta_texto": "Give me the laptop.",
+              "respuesta_es": "Pásame la laptop."
             },
             {
               "texto": "Just give me the phone and go to bed.",
+              "texto_es": "Nada más dame el celular y vete a dormir.",
               "audio": "esc03_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc03_a3bn8_b.mp3",
-              "respuesta_texto": "That's not a thing, that's a postponement."
+              "respuesta_texto": "That's not a thing, that's a postponement.",
+              "respuesta_es": "Eso no es una petición, es dejarlo para después."
             },
             {
               "texto": "There's nothing I want from you tonight.",
+              "texto_es": "Hoy no quiero nada de ti.",
               "audio": "esc03_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a3bn8_c.mp3",
-              "respuesta_texto": "That's the answer I was most afraid of."
+              "respuesta_texto": "That's the answer I was most afraid of.",
+              "respuesta_es": "Esa era la respuesta que más miedo me daba."
             }
           ]
         }
@@ -1198,6 +1478,7 @@
       "min": 25,
       "audio": "esc03_fin_bueno.mp3",
       "texto": "We're still here. It's not the same and I don't think it goes back to the same. But she tells me things now before I find them, and that turned out to be the thing I actually wanted.",
+      "texto_es": "Seguimos aquí. No es igual y no creo que vuelva a serlo. Pero ahora me cuenta las cosas antes de que yo las encuentre, y resultó que eso era lo que de verdad quería.",
       "aprendizaje": "Preguntar directo da miedo y funciona. En inglés practicaste preguntar sin acusar, que es la diferencia entre una pelea y una conversación."
     },
     {
@@ -1205,6 +1486,7 @@
       "min": 6,
       "audio": "esc03_fin_triste.mp3",
       "texto": "She moved out in May. We were kind to each other the whole time, which somehow made it worse. I still don't know if I asked too late or just too quietly.",
+      "texto_es": "Se mudó en mayo. Fuimos amables el uno con el otro todo el tiempo, y de alguna forma eso lo hizo peor. Todavía no sé si pregunté muy tarde o nada más muy bajito.",
       "aprendizaje": "A veces la verdad llega y no alcanza. Esquivar en el momento cuesta después."
     },
     {
@@ -1212,6 +1494,7 @@
       "min": -40,
       "audio": "esc03_fin_malo.mp3",
       "texto": "I read everything and I was right about all of it, and it didn't help once. She left in March and told her sister I'd gone through her phone. That's the part people remember.",
+      "texto_es": "Leí todo y tuve razón en todo, y no me sirvió ni una vez. Se fue en marzo y le contó a su hermana que yo le había revisado el celular. Esa es la parte de la que se acuerda la gente.",
       "aprendizaje": "Tener razón no es lo mismo que resolver. Acusar y espiar te quitan el lugar desde donde podías reclamar."
     }
   ]

@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Button, Card, Icon } from '@/shared/ui';
+import { Traduccion } from '@/features/aventura/components/Traduccion';
 import { acento, color, font, radius, space } from '@/theme';
 import type { EscenarioFinal, FinalCual } from '@/types/aventura';
 
@@ -47,6 +48,7 @@ export function VistaFinalAventura({
 
         <Text style={styles.titulo}>{tituloEscenario}</Text>
         <Text style={styles.narracion}>{finalElegido.texto}</Text>
+        <Traduccion texto={finalElegido.texto_es} />
 
         <AudioButton
           path={finalElegido.audio}

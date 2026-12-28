@@ -20,27 +20,34 @@
           "id": "a1n1",
           "audio": "esc04_a1n1.mp3",
           "texto": "You don't know me. But I think we have the same father.",
+          "texto_es": "No me conoces. Pero creo que tenemos el mismo papá.",
           "opciones": [
             {
               "texto": "Okay. Sit down and say that again slowly.",
+              "texto_es": "Está bien. Siéntate y dime eso otra vez, despacio.",
               "audio": "esc04_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n1_a.mp3",
-              "respuesta_texto": "Thanks. I've been rehearsing this in the parking lot for an hour."
+              "respuesta_texto": "Thanks. I've been rehearsing this in the parking lot for an hour.",
+              "respuesta_es": "Gracias. Llevo una hora ensayando esto en el estacionamiento."
             },
             {
               "texto": "Who told you that?",
+              "texto_es": "¿Quién te dijo eso?",
               "audio": "esc04_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n1_b.mp3",
-              "respuesta_texto": "My mother. Three weeks ago. When she heard he was sick."
+              "respuesta_texto": "My mother. Three weeks ago. When she heard he was sick.",
+              "respuesta_es": "Mi mamá. Hace tres semanas. Cuando supo que estaba enfermo."
             },
             {
               "texto": "No. You've got the wrong guy.",
+              "texto_es": "No. Te equivocaste de persona.",
               "audio": "esc04_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n1_c.mp3",
-              "respuesta_texto": "Your name is on the same line as mine on this paper."
+              "respuesta_texto": "Your name is on the same line as mine on this paper.",
+              "respuesta_es": "Tu nombre está en el mismo renglón que el mío en este papel."
             }
           ]
         },
@@ -48,27 +55,34 @@
           "id": "a1n2",
           "audio": "esc04_a1n2.mp3",
           "texto": "I'm thirty-four. I was born in Puebla. He was there until I was nine.",
+          "texto_es": "Tengo treinta y cuatro. Nací en Puebla. Él estuvo ahí hasta que cumplí nueve.",
           "opciones": [
             {
               "texto": "I'm thirty-six. He was here until I was nineteen. So at the same time.",
+              "texto_es": "Yo tengo treinta y seis. Él estuvo aquí hasta que cumplí diecinueve. O sea, al mismo tiempo.",
               "audio": "esc04_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n2_a.mp3",
-              "respuesta_texto": "Yeah. That's the math I did on the drive."
+              "respuesta_texto": "Yeah. That's the math I did on the drive.",
+              "respuesta_es": "Sí. Esa cuenta hice yo en el camino."
             },
             {
               "texto": "What was he doing in Puebla?",
+              "texto_es": "¿Qué hacía él en Puebla?",
               "audio": "esc04_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n2_b.mp3",
-              "respuesta_texto": "Working. That's what he told both houses, I guess."
+              "respuesta_texto": "Working. That's what he told both houses, I guess.",
+              "respuesta_es": "Trabajar. Eso les decía a las dos casas, supongo."
             },
             {
               "texto": "That's not possible.",
+              "texto_es": "Eso no es posible.",
               "audio": "esc04_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n2_c.mp3",
-              "respuesta_texto": "It is. It's just ugly."
+              "respuesta_texto": "It is. It's just ugly.",
+              "respuesta_es": "Sí es. Nada más es feo."
             }
           ]
         },
@@ -76,27 +90,34 @@
           "id": "a1n3",
           "audio": "esc04_a1n3.mp3",
           "texto": "Is he awake? Can he talk? Nobody will tell me anything.",
+          "texto_es": "¿Está despierto? ¿Puede hablar? Nadie me quiere decir nada.",
           "opciones": [
             {
               "texto": "He wakes up for a few minutes at a time. He can't really talk yet.",
+              "texto_es": "Despierta unos minutos a la vez. Todavía no puede hablar bien.",
               "audio": "esc04_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n3_a.mp3",
-              "respuesta_texto": "Okay. Okay. There's still time, then."
+              "respuesta_texto": "Okay. Okay. There's still time, then.",
+              "respuesta_es": "Bueno. Bueno. Entonces todavía hay tiempo."
             },
             {
               "texto": "Why do you want to know?",
+              "texto_es": "¿Por qué quieres saber?",
               "audio": "esc04_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n3_b.mp3",
-              "respuesta_texto": "Because I have one question and I've had it since I was nine."
+              "respuesta_texto": "Because I have one question and I've had it since I was nine.",
+              "respuesta_es": "Porque tengo una pregunta, y la tengo desde los nueve años."
             },
             {
               "texto": "You're not family. They don't have to tell you.",
+              "texto_es": "No eres familia. No tienen por qué decirte.",
               "audio": "esc04_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n3_c.mp3",
-              "respuesta_texto": "Say that again and look at my face while you do it."
+              "respuesta_texto": "Say that again and look at my face while you do it.",
+              "respuesta_es": "Dilo otra vez y mírame a la cara mientras lo dices."
             }
           ]
         },
@@ -104,27 +125,34 @@
           "id": "a1n4",
           "audio": "esc04_a1n4.mp3",
           "texto": "I'm not here for money. I want you to know that up front.",
+          "texto_es": "No vengo por dinero. Quiero que lo sepas desde el principio.",
           "opciones": [
             {
               "texto": "I believe you. And honestly it hadn't crossed my mind yet.",
+              "texto_es": "Te creo. Y la verdad ni se me había ocurrido.",
               "audio": "esc04_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n4_a.mp3",
-              "respuesta_texto": "It will. Someone will put it in your head by Friday."
+              "respuesta_texto": "It will. Someone will put it in your head by Friday.",
+              "respuesta_es": "Se te va a ocurrir. Para el viernes alguien te lo va a meter en la cabeza."
             },
             {
               "texto": "Okay. So what are you here for?",
+              "texto_es": "Está bien. ¿Entonces a qué vienes?",
               "audio": "esc04_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n4_b.mp3",
-              "respuesta_texto": "To stand in the room once. That's the whole list."
+              "respuesta_texto": "To stand in the room once. That's the whole list.",
+              "respuesta_es": "A estar en el cuarto una vez. Esa es toda la lista."
             },
             {
               "texto": "Everybody says that.",
+              "texto_es": "Todos dicen eso.",
               "audio": "esc04_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n4_c.mp3",
-              "respuesta_texto": "Then I'll say it a different way: keep the money."
+              "respuesta_texto": "Then I'll say it a different way: keep the money.",
+              "respuesta_es": "Entonces lo digo de otra forma: quédense con el dinero."
             }
           ]
         },
@@ -132,27 +160,34 @@
           "id": "a1n5",
           "audio": "esc04_a1n5.mp3",
           "texto": "Do I look like him? I only have two pictures.",
+          "texto_es": "¿Me parezco a él? Solo tengo dos fotos.",
           "opciones": [
             {
               "texto": "You look like him when he's listening. It's the same face.",
+              "texto_es": "Te pareces a él cuando escucha. Es la misma cara.",
               "audio": "esc04_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n5_a.mp3",
-              "respuesta_texto": "...Don't do that to me in a cafeteria."
+              "respuesta_texto": "...Don't do that to me in a cafeteria.",
+              "respuesta_es": "...No me hagas eso en una cafetería."
             },
             {
               "texto": "A little. Around the eyes.",
+              "texto_es": "Un poco. En los ojos.",
               "audio": "esc04_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n5_b.mp3",
-              "respuesta_texto": "A little is more than I had this morning."
+              "respuesta_texto": "A little is more than I had this morning.",
+              "respuesta_es": "Un poco es más de lo que tenía en la mañana."
             },
             {
               "texto": "I'd rather not do this part.",
+              "texto_es": "Prefiero no hacer esta parte.",
               "audio": "esc04_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n5_c.mp3",
-              "respuesta_texto": "It's a photo question. It's not a big ask."
+              "respuesta_texto": "It's a photo question. It's not a big ask.",
+              "respuesta_es": "Es una pregunta sobre una foto. No es pedir mucho."
             }
           ]
         },
@@ -160,27 +195,34 @@
           "id": "a1n6",
           "audio": "esc04_a1n6.mp3",
           "texto": "Does your mom know about us? About me?",
+          "texto_es": "¿Tu mamá sabe de nosotros? ¿De mí?",
           "opciones": [
             {
               "texto": "I don't think so. And that's the thing I'm most scared of today.",
+              "texto_es": "No creo. Y eso es lo que más miedo me da hoy.",
               "audio": "esc04_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n6_a.mp3",
-              "respuesta_texto": "Then I won't go near her. I mean that."
+              "respuesta_texto": "Then I won't go near her. I mean that.",
+              "respuesta_es": "Entonces no me voy a acercar a ella. Lo digo en serio."
             },
             {
               "texto": "I have no idea. We've never talked about anything like this.",
+              "texto_es": "No tengo idea. Nunca hemos hablado de nada así.",
               "audio": "esc04_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n6_b.mp3",
-              "respuesta_texto": "Families are good at that."
+              "respuesta_texto": "Families are good at that.",
+              "respuesta_es": "Las familias son buenas para eso."
             },
             {
               "texto": "She's not part of this conversation.",
+              "texto_es": "Ella no es parte de esta conversación.",
               "audio": "esc04_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n6_c.mp3",
-              "respuesta_texto": "She's going to be. One way or another."
+              "respuesta_texto": "She's going to be. One way or another.",
+              "respuesta_es": "Lo va a ser. De una forma o de otra."
             }
           ]
         },
@@ -188,27 +230,34 @@
           "id": "a1n7",
           "audio": "esc04_a1n7.mp3",
           "texto": "I have a sister too. She didn't want to come.",
+          "texto_es": "También tengo una hermana. No quiso venir.",
           "opciones": [
             {
               "texto": "So I have a sister. I need a second with that one.",
+              "texto_es": "Entonces tengo una hermana. Con esa necesito un segundo.",
               "audio": "esc04_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n7_a.mp3",
-              "respuesta_texto": "Take the second. I've had three weeks."
+              "respuesta_texto": "Take the second. I've had three weeks.",
+              "respuesta_es": "Tómate el segundo. Yo tuve tres semanas."
             },
             {
               "texto": "Why didn't she want to come?",
+              "texto_es": "¿Por qué no quiso venir?",
               "audio": "esc04_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n7_b.mp3",
-              "respuesta_texto": "She said he made his choice and she's making hers."
+              "respuesta_texto": "She said he made his choice and she's making hers.",
+              "respuesta_es": "Dijo que él tomó su decisión y ella está tomando la suya."
             },
             {
               "texto": "Good. One of you is reasonable.",
+              "texto_es": "Qué bueno. Por lo menos uno de ustedes es razonable.",
               "audio": "esc04_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n7_c.mp3",
-              "respuesta_texto": "That was a cheap thing to say."
+              "respuesta_texto": "That was a cheap thing to say.",
+              "respuesta_es": "Eso fue un golpe bajo."
             }
           ]
         },
@@ -216,27 +265,34 @@
           "id": "a1n8",
           "audio": "esc04_a1n8.mp3",
           "texto": "I'll leave if you want. Just tell me now instead of later.",
+          "texto_es": "Si quieres me voy. Nada más dímelo ahorita y no después.",
           "opciones": [
             {
               "texto": "Don't leave. Give me your number and let me talk to the doctor first.",
+              "texto_es": "No te vayas. Dame tu número y déjame hablar primero con el doctor.",
               "audio": "esc04_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a1n8_a.mp3",
-              "respuesta_texto": "That's more than I expected walking in here."
+              "respuesta_texto": "That's more than I expected walking in here.",
+              "respuesta_es": "Es más de lo que esperaba al entrar aquí."
             },
             {
               "texto": "Give me the day. I'll call you tonight.",
+              "texto_es": "Dame el día. Te llamo en la noche.",
               "audio": "esc04_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a1n8_b.mp3",
-              "respuesta_texto": "Tonight. I'll keep the phone on me."
+              "respuesta_texto": "Tonight. I'll keep the phone on me.",
+              "respuesta_es": "En la noche. Voy a traer el celular conmigo."
             },
             {
               "texto": "Yeah. I think you should go.",
+              "texto_es": "Sí. Creo que deberías irte.",
               "audio": "esc04_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a1n8_c.mp3",
-              "respuesta_texto": "Okay. I drove six hours, but okay."
+              "respuesta_texto": "Okay. I drove six hours, but okay.",
+              "respuesta_es": "Bueno. Manejé seis horas, pero bueno."
             }
           ]
         }
@@ -258,27 +314,34 @@
           "id": "a2an1",
           "audio": "esc04_a2an1.mp3",
           "texto": "He taught me to drive in a parking lot behind a church. You?",
+          "texto_es": "Me enseñó a manejar en un estacionamiento atrás de una iglesia. ¿A ti?",
           "opciones": [
             {
               "texto": "Same thing, different church. He had a system, didn't he?",
+              "texto_es": "Lo mismo, otra iglesia. Tenía su método, ¿verdad?",
               "audio": "esc04_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an1_a.mp3",
-              "respuesta_texto": "Mirrors first. Always mirrors first."
+              "respuesta_texto": "Mirrors first. Always mirrors first.",
+              "respuesta_es": "Primero los espejos. Siempre primero los espejos."
             },
             {
               "texto": "My uncle taught me. He was traveling that year.",
+              "texto_es": "A mí me enseñó mi tío. Él andaba de viaje ese año.",
               "audio": "esc04_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an1_b.mp3",
-              "respuesta_texto": "Traveling. Right. That word's doing a lot of work."
+              "respuesta_texto": "Traveling. Right. That word's doing a lot of work.",
+              "respuesta_es": "De viaje. Claro. Cuánto esconde esa palabra."
             },
             {
               "texto": "I don't really want to compare childhoods.",
+              "texto_es": "La verdad no quiero comparar infancias.",
               "audio": "esc04_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an1_c.mp3",
-              "respuesta_texto": "It's not a competition. It's the only thing we both have."
+              "respuesta_texto": "It's not a competition. It's the only thing we both have.",
+              "respuesta_es": "No es una competencia. Es lo único que tenemos los dos."
             }
           ]
         },
@@ -286,27 +349,34 @@
           "id": "a2an2",
           "audio": "esc04_a2an2.mp3",
           "texto": "Was he good to you? I need to know if he was good to somebody.",
+          "texto_es": "¿Fue bueno contigo? Necesito saber si fue bueno con alguien.",
           "opciones": [
             {
               "texto": "He was. That's the part that's hardest to hold right now.",
+              "texto_es": "Sí. Eso es lo que más me cuesta cargar ahorita.",
               "audio": "esc04_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an2_a.mp3",
-              "respuesta_texto": "Good. I'm glad. I'm actually glad."
+              "respuesta_texto": "Good. I'm glad. I'm actually glad.",
+              "respuesta_es": "Qué bueno. Me alegra. De verdad me alegra."
             },
             {
               "texto": "He was good some years and gone others.",
+              "texto_es": "Fue bueno unos años y otros no estuvo.",
               "audio": "esc04_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an2_b.mp3",
-              "respuesta_texto": "Gone. Yeah, I know the gone years."
+              "respuesta_texto": "Gone. Yeah, I know the gone years.",
+              "respuesta_es": "No estuvo. Sí, conozco esos años."
             },
             {
               "texto": "That's between him and me.",
+              "texto_es": "Eso es entre él y yo.",
               "audio": "esc04_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an2_c.mp3",
-              "respuesta_texto": "Everything is between him and somebody. That's the whole problem."
+              "respuesta_texto": "Everything is between him and somebody. That's the whole problem.",
+              "respuesta_es": "Todo es entre él y alguien. Ese es todo el problema."
             }
           ]
         },
@@ -314,27 +384,34 @@
           "id": "a2an3",
           "audio": "esc04_a2an3.mp3",
           "texto": "My mother never said a bad word about him. Not once in twenty-five years.",
+          "texto_es": "Mi mamá nunca habló mal de él. Ni una vez en veinticinco años.",
           "opciones": [
             {
               "texto": "That's either love or pride and I can't tell which from here.",
+              "texto_es": "Eso es amor o es orgullo, y desde aquí no sé cuál.",
               "audio": "esc04_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an3_a.mp3",
-              "respuesta_texto": "Both. I asked her once."
+              "respuesta_texto": "Both. I asked her once.",
+              "respuesta_es": "Los dos. Una vez le pregunté."
             },
             {
               "texto": "Did she ever try to find him?",
+              "texto_es": "¿Alguna vez lo buscó?",
               "audio": "esc04_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an3_b.mp3",
-              "respuesta_texto": "She knew where he was the whole time. That's the part I can't carry."
+              "respuesta_texto": "She knew where he was the whole time. That's the part I can't carry.",
+              "respuesta_es": "Siempre supo dónde estaba. Eso es lo que no puedo cargar."
             },
             {
               "texto": "She should have. Somebody should have.",
+              "texto_es": "Debió hacerlo. Alguien debió hacerlo.",
               "audio": "esc04_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an3_c.mp3",
-              "respuesta_texto": "Don't tell me what my mother should have done."
+              "respuesta_texto": "Don't tell me what my mother should have done.",
+              "respuesta_es": "No me digas lo que mi mamá debió hacer."
             }
           ]
         },
@@ -342,27 +419,34 @@
           "id": "a2an4",
           "audio": "esc04_a2an4.mp3",
           "texto": "Do you hate him? I keep trying to and it won't stick.",
+          "texto_es": "¿Lo odias? Yo lo intento y no se me queda.",
           "opciones": [
             {
               "texto": "Not yet. Give me until Thursday, I might get there.",
+              "texto_es": "Todavía no. Dame hasta el jueves, a lo mejor llego.",
               "audio": "esc04_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an4_a.mp3",
-              "respuesta_texto": "Thursday. I'll check in."
+              "respuesta_texto": "Thursday. I'll check in.",
+              "respuesta_es": "El jueves. Ahí te pregunto."
             },
             {
               "texto": "I don't know what I feel about him today.",
+              "texto_es": "No sé qué siento por él hoy.",
               "audio": "esc04_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an4_b.mp3",
-              "respuesta_texto": "Today doesn't count. Today's a hospital."
+              "respuesta_texto": "Today doesn't count. Today's a hospital.",
+              "respuesta_es": "Hoy no cuenta. Hoy es un hospital."
             },
             {
               "texto": "No. And I'm not going to start because you showed up.",
+              "texto_es": "No. Y no voy a empezar porque apareciste tú.",
               "audio": "esc04_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an4_c.mp3",
-              "respuesta_texto": "I didn't come here to make you hate your father."
+              "respuesta_texto": "I didn't come here to make you hate your father.",
+              "respuesta_es": "No vine a hacer que odies a tu papá."
             }
           ]
         },
@@ -370,27 +454,34 @@
           "id": "a2an5",
           "audio": "esc04_a2an5.mp3",
           "texto": "If he wakes up and he only gets to see one of us, who should it be?",
+          "texto_es": "Si despierta y solo puede ver a uno de los dos, ¿quién debería ser?",
           "opciones": [
             {
               "texto": "You. I've had thirty-six years of him. You've had nine.",
+              "texto_es": "Tú. Yo lo tuve treinta y seis años. Tú, nueve.",
               "audio": "esc04_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an5_a.mp3",
-              "respuesta_texto": "...You can't just say that to somebody."
+              "respuesta_texto": "...You can't just say that to somebody.",
+              "respuesta_es": "...No le puedes decir eso a alguien así nada más."
             },
             {
               "texto": "Both of us. I'm not choosing that.",
+              "texto_es": "Los dos. Yo no voy a escoger eso.",
               "audio": "esc04_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an5_b.mp3",
-              "respuesta_texto": "Somebody will choose it for us if we don't."
+              "respuesta_texto": "Somebody will choose it for us if we don't.",
+              "respuesta_es": "Alguien va a escoger por nosotros si no lo hacemos."
             },
             {
               "texto": "Me. I'm his son on the paperwork.",
+              "texto_es": "Yo. Soy su hijo en los papeles.",
               "audio": "esc04_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an5_c.mp3",
-              "respuesta_texto": "So am I. That's the paper in the folder."
+              "respuesta_texto": "So am I. That's the paper in the folder.",
+              "respuesta_es": "Yo también. Ese es el papel de la carpeta."
             }
           ]
         },
@@ -398,27 +489,34 @@
           "id": "a2an6",
           "audio": "esc04_a2an6.mp3",
           "texto": "What do I even call you? Brother sounds like a lie right now.",
+          "texto_es": "¿Y cómo te digo? «Hermano» ahorita suena a mentira.",
           "opciones": [
             {
               "texto": "Call me by my name. We'll see about the other word later.",
+              "texto_es": "Dime por mi nombre. Lo de la otra palabra lo vemos después.",
               "audio": "esc04_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an6_a.mp3",
-              "respuesta_texto": "Deal."
+              "respuesta_texto": "Deal.",
+              "respuesta_es": "Trato hecho."
             },
             {
               "texto": "Whatever feels normal. Nothing feels normal.",
+              "texto_es": "Como se sienta normal. Nada se siente normal.",
               "audio": "esc04_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an6_b.mp3",
-              "respuesta_texto": "Nothing does. I'll figure it out."
+              "respuesta_texto": "Nothing does. I'll figure it out.",
+              "respuesta_es": "Nada. Ya se me ocurrirá."
             },
             {
               "texto": "You don't have to call me anything.",
+              "texto_es": "No tienes que decirme de ninguna manera.",
               "audio": "esc04_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an6_c.mp3",
-              "respuesta_texto": "That's a door closing and you know it."
+              "respuesta_texto": "That's a door closing and you know it.",
+              "respuesta_es": "Eso es una puerta que se cierra, y lo sabes."
             }
           ]
         },
@@ -426,27 +524,34 @@
           "id": "a2an7",
           "audio": "esc04_a2an7.mp3",
           "texto": "Can I show you one picture? It's him at my graduation.",
+          "texto_es": "¿Te puedo enseñar una foto? Es él en mi graduación.",
           "opciones": [
             {
               "texto": "Yes. And then I'll show you one of him at mine.",
+              "texto_es": "Sí. Y luego te enseño una de él en la mía.",
               "audio": "esc04_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an7_a.mp3",
-              "respuesta_texto": "Same jacket. He's wearing the same jacket."
+              "respuesta_texto": "Same jacket. He's wearing the same jacket.",
+              "respuesta_es": "El mismo saco. Trae el mismo saco."
             },
             {
               "texto": "Okay. Show me.",
+              "texto_es": "Bueno. Enséñame.",
               "audio": "esc04_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an7_b.mp3",
-              "respuesta_texto": "He's in the second row. Blue shirt."
+              "respuesta_texto": "He's in the second row. Blue shirt.",
+              "respuesta_es": "Está en la segunda fila. Camisa azul."
             },
             {
               "texto": "I don't think I can look at that today.",
+              "texto_es": "Creo que hoy no puedo ver eso.",
               "audio": "esc04_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an7_c.mp3",
-              "respuesta_texto": "Alright. I'll put it away."
+              "respuesta_texto": "Alright. I'll put it away.",
+              "respuesta_es": "Está bien. La guardo."
             }
           ]
         },
@@ -454,27 +559,34 @@
           "id": "a2an8",
           "audio": "esc04_a2an8.mp3",
           "texto": "Thank you for not making me beg. I was ready to beg.",
+          "texto_es": "Gracias por no hacerme rogar. Venía listo para rogar.",
           "opciones": [
             {
               "texto": "You shouldn't have had to drive six hours to not beg. I'm sorry.",
+              "texto_es": "No tenías por qué manejar seis horas para eso. Perdón.",
               "audio": "esc04_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2an8_a.mp3",
-              "respuesta_texto": "That's the first apology anybody's given my family."
+              "respuesta_texto": "That's the first apology anybody's given my family.",
+              "respuesta_es": "Es la primera disculpa que alguien le da a mi familia."
             },
             {
               "texto": "You didn't have to beg. You just had to show up.",
+              "texto_es": "No tenías que rogar. Nada más tenías que venir.",
               "audio": "esc04_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2an8_b.mp3",
-              "respuesta_texto": "That's not nothing."
+              "respuesta_texto": "That's not nothing.",
+              "respuesta_es": "Eso ya es algo."
             },
             {
               "texto": "Don't thank me yet. Tomorrow's a different day.",
+              "texto_es": "No me agradezcas todavía. Mañana es otro día.",
               "audio": "esc04_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2an8_c.mp3",
-              "respuesta_texto": "Right. I'll wait for tomorrow's version of you."
+              "respuesta_texto": "Right. I'll wait for tomorrow's version of you.",
+              "respuesta_es": "Claro. Voy a esperar a ver cómo amaneces."
             }
           ]
         }
@@ -496,27 +608,34 @@
           "id": "a2bn1",
           "audio": "esc04_a2bn1.mp3",
           "texto": "You told them I'm not family. The nurse said it to my face.",
+          "texto_es": "Les dijiste que no soy familia. La enfermera me lo dijo en la cara.",
           "opciones": [
             {
               "texto": "I did. It was the wrong call and I made it in four seconds.",
+              "texto_es": "Sí. Fue una mala decisión y la tomé en cuatro segundos.",
               "audio": "esc04_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn1_a.mp3",
-              "respuesta_texto": "Four seconds. That's all it takes, huh."
+              "respuesta_texto": "Four seconds. That's all it takes, huh.",
+              "respuesta_es": "Cuatro segundos. Con eso basta, ¿no?"
             },
             {
               "texto": "I told them what the paperwork says.",
+              "texto_es": "Les dije lo que dicen los papeles.",
               "audio": "esc04_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn1_b.mp3",
-              "respuesta_texto": "The paperwork was written by the same man."
+              "respuesta_texto": "The paperwork was written by the same man.",
+              "respuesta_es": "Los papeles los hizo el mismo hombre."
             },
             {
               "texto": "You're not. Not legally.",
+              "texto_es": "No lo eres. Legalmente, no.",
               "audio": "esc04_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn1_c.mp3",
-              "respuesta_texto": "Legally. In a hospital hallway. Great word."
+              "respuesta_texto": "Legally. In a hospital hallway. Great word.",
+              "respuesta_es": "Legalmente. En el pasillo de un hospital. Qué palabra."
             }
           ]
         },
@@ -524,27 +643,34 @@
           "id": "a2bn2",
           "audio": "esc04_a2bn2.mp3",
           "texto": "What are you protecting? He's unconscious. He can't be upset.",
+          "texto_es": "¿Qué estás protegiendo? Está inconsciente. No se puede alterar.",
           "opciones": [
             {
               "texto": "My mother. She's upstairs and she doesn't know you exist.",
+              "texto_es": "A mi mamá. Está arriba y no sabe que existes.",
               "audio": "esc04_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn2_a.mp3",
-              "respuesta_texto": "Okay. That one I'll accept. For today."
+              "respuesta_texto": "Okay. That one I'll accept. For today.",
+              "respuesta_es": "Bueno. Esa sí te la acepto. Por hoy."
             },
             {
               "texto": "I don't know. I'm just trying to keep today small.",
+              "texto_es": "No sé. Nada más quiero que hoy no se haga más grande.",
               "audio": "esc04_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn2_b.mp3",
-              "respuesta_texto": "Today's not small. Today's the day I found my father."
+              "respuesta_texto": "Today's not small. Today's the day I found my father.",
+              "respuesta_es": "Hoy ya es grande. Hoy es el día en que encontré a mi papá."
             },
             {
               "texto": "I'm protecting my family.",
+              "texto_es": "Estoy protegiendo a mi familia.",
               "audio": "esc04_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn2_c.mp3",
-              "respuesta_texto": "Say 'my' one more time."
+              "respuesta_texto": "Say 'my' one more time.",
+              "respuesta_es": "Di «mi» una vez más."
             }
           ]
         },
@@ -552,27 +678,34 @@
           "id": "a2bn3",
           "audio": "esc04_a2bn3.mp3",
           "texto": "I've got his name. I've got his nose. What else do you want from me?",
+          "texto_es": "Tengo su apellido. Tengo su nariz. ¿Qué más quieres de mí?",
           "opciones": [
             {
               "texto": "Nothing. You don't have to prove anything to me.",
+              "texto_es": "Nada. No tienes que demostrarme nada.",
               "audio": "esc04_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn3_a.mp3",
-              "respuesta_texto": "Then why am I standing in a hallway?"
+              "respuesta_texto": "Then why am I standing in a hallway?",
+              "respuesta_es": "¿Entonces por qué estoy parado en un pasillo?"
             },
             {
               "texto": "I asked you for a day. It's been six hours.",
+              "texto_es": "Te pedí un día. Van seis horas.",
               "audio": "esc04_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn3_b.mp3",
-              "respuesta_texto": "He might not have a day."
+              "respuesta_texto": "He might not have a day.",
+              "respuesta_es": "A lo mejor él no tiene un día."
             },
             {
               "texto": "A birth certificate with his signature on it.",
+              "texto_es": "Un acta de nacimiento con su firma.",
               "audio": "esc04_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn3_c.mp3",
-              "respuesta_texto": "He never signed mine. That's the whole story."
+              "respuesta_texto": "He never signed mine. That's the whole story.",
+              "respuesta_es": "La mía nunca la firmó. Esa es toda la historia."
             }
           ]
         },
@@ -580,27 +713,34 @@
           "id": "a2bn4",
           "audio": "esc04_a2bn4.mp3",
           "texto": "If he dies tonight, I never meet him. Do you understand that part?",
+          "texto_es": "Si se muere hoy, nunca lo voy a conocer. ¿Entiendes esa parte?",
           "opciones": [
             {
               "texto": "I do. And I'd be the one who did that. Come in with me.",
+              "texto_es": "Sí. Y yo sería quien hizo eso. Entra conmigo.",
               "audio": "esc04_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn4_a.mp3",
-              "respuesta_texto": "Right now?"
+              "respuesta_texto": "Right now?",
+              "respuesta_es": "¿Ahorita?"
             },
             {
               "texto": "I understand it. I still need to handle my mother first.",
+              "texto_es": "Lo entiendo. Pero primero tengo que hablar con mi mamá.",
               "audio": "esc04_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn4_b.mp3",
-              "respuesta_texto": "Handle her fast."
+              "respuesta_texto": "Handle her fast.",
+              "respuesta_es": "Hazlo rápido."
             },
             {
               "texto": "That's not my fault.",
+              "texto_es": "Eso no es culpa mía.",
               "audio": "esc04_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn4_c.mp3",
-              "respuesta_texto": "No. But it'd be your doing."
+              "respuesta_texto": "No. But it'd be your doing.",
+              "respuesta_es": "No. Pero sería por lo que hiciste."
             }
           ]
         },
@@ -608,27 +748,34 @@
           "id": "a2bn5",
           "audio": "esc04_a2bn5.mp3",
           "texto": "My sister told me not to come. She said this exact thing would happen.",
+          "texto_es": "Mi hermana me dijo que no viniera. Dijo que iba a pasar justo esto.",
           "opciones": [
             {
               "texto": "Then let's make her wrong. Wait ten minutes and I'll come get you.",
+              "texto_es": "Entonces hagamos que se equivoque. Espera diez minutos y vengo por ti.",
               "audio": "esc04_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn5_a.mp3",
-              "respuesta_texto": "Ten minutes. I'll be right here."
+              "respuesta_texto": "Ten minutes. I'll be right here.",
+              "respuesta_es": "Diez minutos. Aquí voy a estar."
             },
             {
               "texto": "She might've been right.",
+              "texto_es": "A lo mejor tenía razón.",
               "audio": "esc04_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn5_b.mp3",
-              "respuesta_texto": "Don't tell me she was right. Not while I'm standing here."
+              "respuesta_texto": "Don't tell me she was right. Not while I'm standing here.",
+              "respuesta_es": "No me digas que tenía razón. No mientras estoy aquí parado."
             },
             {
               "texto": "Your sister sounds smart.",
+              "texto_es": "Tu hermana suena inteligente.",
               "audio": "esc04_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn5_c.mp3",
-              "respuesta_texto": "That's a hell of a thing to say to me today."
+              "respuesta_texto": "That's a hell of a thing to say to me today.",
+              "respuesta_es": "Qué cosa para decirme justo hoy."
             }
           ]
         },
@@ -636,27 +783,34 @@
           "id": "a2bn6",
           "audio": "esc04_a2bn6.mp3",
           "texto": "I'm not gonna fight you in a hospital. I'm just gonna remember it.",
+          "texto_es": "No me voy a pelear contigo en un hospital. Nada más me voy a acordar.",
           "opciones": [
             {
               "texto": "I'd rather you fight me. Remembering is worse for both of us.",
+              "texto_es": "Prefiero que te pelees. Acordarte es peor para los dos.",
               "audio": "esc04_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn6_a.mp3",
-              "respuesta_texto": "Yeah, well. I'm tired."
+              "respuesta_texto": "Yeah, well. I'm tired.",
+              "respuesta_es": "Sí, pues. Estoy cansado."
             },
             {
               "texto": "That's fair. I'd remember it too.",
+              "texto_es": "Tienes razón. Yo también me acordaría.",
               "audio": "esc04_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn6_b.mp3",
-              "respuesta_texto": "Okay then."
+              "respuesta_texto": "Okay then.",
+              "respuesta_es": "Está bien, pues."
             },
             {
               "texto": "Remember whatever you want.",
+              "texto_es": "Acuérdate de lo que quieras.",
               "audio": "esc04_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn6_c.mp3",
-              "respuesta_texto": "I will."
+              "respuesta_texto": "I will.",
+              "respuesta_es": "Eso voy a hacer."
             }
           ]
         },
@@ -664,27 +818,34 @@
           "id": "a2bn7",
           "audio": "esc04_a2bn7.mp3",
           "texto": "One question and I'll go. Did he ever say my name? Ever?",
+          "texto_es": "Una pregunta y me voy. ¿Alguna vez dijo mi nombre? ¿Alguna?",
           "opciones": [
             {
               "texto": "I don't know. If he did, I wasn't listening. I'm sorry.",
+              "texto_es": "No sé. Si lo dijo, no estaba poniendo atención. Perdón.",
               "audio": "esc04_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn7_a.mp3",
-              "respuesta_texto": "That's the most honest thing anyone's said to me here."
+              "respuesta_texto": "That's the most honest thing anyone's said to me here.",
+              "respuesta_es": "Es lo más honesto que me han dicho aquí."
             },
             {
               "texto": "Not that I heard.",
+              "texto_es": "Que yo haya oído, no.",
               "audio": "esc04_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn7_b.mp3",
-              "respuesta_texto": "Okay. That's an answer."
+              "respuesta_texto": "Okay. That's an answer.",
+              "respuesta_es": "Bueno. Esa es una respuesta."
             },
             {
               "texto": "No. Never. Not once.",
+              "texto_es": "No. Nunca. Ni una vez.",
               "audio": "esc04_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn7_c.mp3",
-              "respuesta_texto": "You said that too fast to have thought about it."
+              "respuesta_texto": "You said that too fast to have thought about it.",
+              "respuesta_es": "Lo dijiste demasiado rápido como para haberlo pensado."
             }
           ]
         },
@@ -692,27 +853,34 @@
           "id": "a2bn8",
           "audio": "esc04_a2bn8.mp3",
           "texto": "I'm leaving. Tell me if something changes tonight, or don't.",
+          "texto_es": "Ya me voy. Avísame si algo cambia hoy, o no me avises.",
           "opciones": [
             {
               "texto": "I'll call you either way. Tonight. Whatever happens.",
+              "texto_es": "Te llamo de todos modos. Hoy. Pase lo que pase.",
               "audio": "esc04_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a2bn8_a.mp3",
-              "respuesta_texto": "Alright. I'll answer."
+              "respuesta_texto": "Alright. I'll answer.",
+              "respuesta_es": "Está bien. Te voy a contestar."
             },
             {
               "texto": "I'll let you know.",
+              "texto_es": "Yo te aviso.",
               "audio": "esc04_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a2bn8_b.mp3",
-              "respuesta_texto": "That's not the same as 'I'll call you'."
+              "respuesta_texto": "That's not the same as 'I'll call you'.",
+              "respuesta_es": "No es lo mismo que «yo te llamo»."
             },
             {
               "texto": "I'll see what the family decides.",
+              "texto_es": "A ver qué decide la familia.",
               "audio": "esc04_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a2bn8_c.mp3",
-              "respuesta_texto": "The family. Right. Drive safe, I guess."
+              "respuesta_texto": "The family. Right. Drive safe, I guess.",
+              "respuesta_es": "La familia. Claro. Pues que te vaya bien."
             }
           ]
         }
@@ -734,27 +902,34 @@
           "id": "a3an1",
           "audio": "esc04_a3an1.mp3",
           "texto": "You've got that face. The one from when you were twelve. What is it?",
+          "texto_es": "Traes esa cara. La de cuando tenías doce. ¿Qué pasa?",
           "opciones": [
             {
               "texto": "Sit down with me. There's someone I met downstairs.",
+              "texto_es": "Siéntate conmigo. Conocí a alguien allá abajo.",
               "audio": "esc04_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an1_a.mp3",
-              "respuesta_texto": "Someone. Okay. I'm sitting."
+              "respuesta_texto": "Someone. Okay. I'm sitting.",
+              "respuesta_es": "A alguien. Bueno. Ya me senté."
             },
             {
               "texto": "It's about Dad. Not about the stroke.",
+              "texto_es": "Es sobre mi papá. No sobre el derrame.",
               "audio": "esc04_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an1_b.mp3",
-              "respuesta_texto": "There's a 'not about the stroke'?"
+              "respuesta_texto": "There's a 'not about the stroke'?",
+              "respuesta_es": "¿Hay algo que no sea sobre el derrame?"
             },
             {
               "texto": "It's nothing. Just tired.",
+              "texto_es": "No es nada. Nada más estoy cansado.",
               "audio": "esc04_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an1_c.mp3",
-              "respuesta_texto": "Don't do that. I raised you, I can see it."
+              "respuesta_texto": "Don't do that. I raised you, I can see it.",
+              "respuesta_es": "No hagas eso. Yo te crié, se te nota."
             }
           ]
         },
@@ -762,27 +937,34 @@
           "id": "a3an2",
           "audio": "esc04_a3an2.mp3",
           "texto": "Just say the sentence. Whatever it is, I've had a long two days.",
+          "texto_es": "Dilo ya. Lo que sea; llevo dos días muy largos.",
           "opciones": [
             {
               "texto": "Dad has another son. He's thirty-four and he's downstairs.",
+              "texto_es": "Mi papá tiene otro hijo. Tiene treinta y cuatro y está allá abajo.",
               "audio": "esc04_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an2_a.mp3",
-              "respuesta_texto": "...Thirty-four."
+              "respuesta_texto": "...Thirty-four.",
+              "respuesta_es": "...Treinta y cuatro."
             },
             {
               "texto": "There's a man here who says he's Dad's son.",
+              "texto_es": "Hay un hombre aquí que dice que es hijo de mi papá.",
               "audio": "esc04_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an2_b.mp3",
-              "respuesta_texto": "Says. Or is?"
+              "respuesta_texto": "Says. Or is?",
+              "respuesta_es": "¿Dice? ¿O es?"
             },
             {
               "texto": "Somebody's making a claim about Dad.",
+              "texto_es": "Alguien está afirmando algo sobre mi papá.",
               "audio": "esc04_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an2_c.mp3",
-              "respuesta_texto": "Don't lawyer me. Say it like my son."
+              "respuesta_texto": "Don't lawyer me. Say it like my son.",
+              "respuesta_es": "No me hables como abogado. Dímelo como mi hijo."
             }
           ]
         },
@@ -790,27 +972,34 @@
           "id": "a3an3",
           "audio": "esc04_a3an3.mp3",
           "texto": "Thirty-four. So he was two when I was pregnant with your sister.",
+          "texto_es": "Treinta y cuatro. Entonces tenía dos cuando yo estaba embarazada de tu hermana.",
           "opciones": [
             {
               "texto": "Yeah. I did that math too and I wish I hadn't.",
+              "texto_es": "Sí. Yo también hice esa cuenta y ojalá no la hubiera hecho.",
               "audio": "esc04_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an3_a.mp3",
-              "respuesta_texto": "No, do the math. I'd rather know the shape of it."
+              "respuesta_texto": "No, do the math. I'd rather know the shape of it.",
+              "respuesta_es": "No, haz la cuenta. Prefiero saber qué forma tiene."
             },
             {
               "texto": "I don't know the exact years.",
+              "texto_es": "No sé los años exactos.",
               "audio": "esc04_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an3_b.mp3",
-              "respuesta_texto": "I do. I know every year of my own marriage."
+              "respuesta_texto": "I do. I know every year of my own marriage.",
+              "respuesta_es": "Yo sí. Me sé todos los años de mi propio matrimonio."
             },
             {
               "texto": "Does that part matter right now?",
+              "texto_es": "¿Ahorita importa esa parte?",
               "audio": "esc04_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an3_c.mp3",
-              "respuesta_texto": "It's the only part that's mine."
+              "respuesta_texto": "It's the only part that's mine.",
+              "respuesta_es": "Es la única parte que es mía."
             }
           ]
         },
@@ -818,27 +1007,34 @@
           "id": "a3an4",
           "audio": "esc04_a3an4.mp3",
           "texto": "Did you know? Be careful how you answer me.",
+          "texto_es": "¿Tú sabías? Fíjate bien cómo me contestas.",
           "opciones": [
             {
               "texto": "I found out at four o'clock today, in the cafeteria, from him.",
+              "texto_es": "Me enteré hoy a las cuatro, en la cafetería, por él.",
               "audio": "esc04_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an4_a.mp3",
-              "respuesta_texto": "Okay. I believe you."
+              "respuesta_texto": "Okay. I believe you.",
+              "respuesta_es": "Está bien. Te creo."
             },
             {
               "texto": "No. I swear I didn't.",
+              "texto_es": "No. Te juro que no.",
               "audio": "esc04_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an4_b.mp3",
-              "respuesta_texto": "Alright. I'll take that."
+              "respuesta_texto": "Alright. I'll take that.",
+              "respuesta_es": "Bueno. Te lo acepto."
             },
             {
               "texto": "I had a feeling once, years ago.",
+              "texto_es": "Una vez tuve un presentimiento, hace años.",
               "audio": "esc04_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an4_c.mp3",
-              "respuesta_texto": "A feeling. And you let me sit here for years."
+              "respuesta_texto": "A feeling. And you let me sit here for years.",
+              "respuesta_es": "Un presentimiento. Y me dejaste aquí sentada años."
             }
           ]
         },
@@ -846,27 +1042,34 @@
           "id": "a3an5",
           "audio": "esc04_a3an5.mp3",
           "texto": "What is he like? I want to know and I don't want to know.",
+          "texto_es": "¿Cómo es él? Quiero saber y no quiero saber.",
           "opciones": [
             {
               "texto": "He's careful. He drove six hours and asked permission to stand in a room.",
+              "texto_es": "Es cuidadoso. Manejó seis horas y pidió permiso para estar en un cuarto.",
               "audio": "esc04_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an5_a.mp3",
-              "respuesta_texto": "Permission. He asked permission."
+              "respuesta_texto": "Permission. He asked permission.",
+              "respuesta_es": "Permiso. Pidió permiso."
             },
             {
               "texto": "He seems decent. Nervous.",
+              "texto_es": "Parece buena persona. Está nervioso.",
               "audio": "esc04_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an5_b.mp3",
-              "respuesta_texto": "Nervous is good. Nervous means he knows what this is."
+              "respuesta_texto": "Nervous is good. Nervous means he knows what this is.",
+              "respuesta_es": "Nervioso está bien. Nervioso quiere decir que sabe lo que es esto."
             },
             {
               "texto": "I'd rather not describe him to you.",
+              "texto_es": "Prefiero no describírtelo.",
               "audio": "esc04_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an5_c.mp3",
-              "respuesta_texto": "Then why did you tell me at all?"
+              "respuesta_texto": "Then why did you tell me at all?",
+              "respuesta_es": "¿Entonces para qué me lo dijiste?"
             }
           ]
         },
@@ -874,27 +1077,34 @@
           "id": "a3an6",
           "audio": "esc04_a3an6.mp3",
           "texto": "Does he want something? There's always something.",
+          "texto_es": "¿Quiere algo? Siempre hay algo.",
           "opciones": [
             {
               "texto": "He said no money. He wants to stand in the room once.",
+              "texto_es": "Dijo que dinero no. Quiere estar en el cuarto una vez.",
               "audio": "esc04_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an6_a.mp3",
-              "respuesta_texto": "Once. Hm."
+              "respuesta_texto": "Once. Hm.",
+              "respuesta_es": "Una vez. Mm."
             },
             {
               "texto": "He says he doesn't.",
+              "texto_es": "Dice que no.",
               "audio": "esc04_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an6_b.mp3",
-              "respuesta_texto": "We'll see in a month."
+              "respuesta_texto": "We'll see in a month.",
+              "respuesta_es": "Ya veremos en un mes."
             },
             {
               "texto": "Everyone wants something, so probably.",
+              "texto_es": "Todos quieren algo, así que seguro que sí.",
               "audio": "esc04_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an6_c.mp3",
-              "respuesta_texto": "Then you shouldn't have brought him into my waiting room."
+              "respuesta_texto": "Then you shouldn't have brought him into my waiting room.",
+              "respuesta_es": "Entonces no debiste traerlo a mi sala de espera."
             }
           ]
         },
@@ -902,27 +1112,34 @@
           "id": "a3an7",
           "audio": "esc04_a3an7.mp3",
           "texto": "If I say no, if I say I can't have him here today, what do you do?",
+          "texto_es": "Si digo que no, si digo que hoy no puedo tenerlo aquí, ¿qué haces?",
           "opciones": [
             {
               "texto": "I'd tell him today's yours, and I'd meet him outside tomorrow.",
+              "texto_es": "Le diría que hoy es tuyo, y lo vería afuera mañana.",
               "audio": "esc04_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an7_a.mp3",
-              "respuesta_texto": "...That's a good answer. I hate it, but it's good."
+              "respuesta_texto": "...That's a good answer. I hate it, but it's good.",
+              "respuesta_es": "...Es una buena respuesta. La odio, pero es buena."
             },
             {
               "texto": "I'd do what you asked and feel terrible about it.",
+              "texto_es": "Haría lo que me pidas y me sentiría fatal.",
               "audio": "esc04_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an7_b.mp3",
-              "respuesta_texto": "Don't put that on me."
+              "respuesta_texto": "Don't put that on me.",
+              "respuesta_es": "No me eches eso a mí."
             },
             {
               "texto": "I'd bring him in anyway.",
+              "texto_es": "Lo traería de todos modos.",
               "audio": "esc04_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an7_c.mp3",
-              "respuesta_texto": "Then you weren't asking me. You were informing me."
+              "respuesta_texto": "Then you weren't asking me. You were informing me.",
+              "respuesta_es": "Entonces no me estabas preguntando. Me estabas avisando."
             }
           ]
         },
@@ -930,27 +1147,34 @@
           "id": "a3an8",
           "audio": "esc04_a3an8.mp3",
           "texto": "Go get him. I want to see his face before I decide anything.",
+          "texto_es": "Ve por él. Quiero verle la cara antes de decidir nada.",
           "opciones": [
             {
               "texto": "I'll get him. And I'll be standing right next to you.",
+              "texto_es": "Voy por él. Y voy a estar parado junto a ti.",
               "audio": "esc04_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3an8_a.mp3",
-              "respuesta_texto": "Yes. Right next to me."
+              "respuesta_texto": "Yes. Right next to me.",
+              "respuesta_es": "Sí. Junto a mí."
             },
             {
               "texto": "Are you sure? We can wait until tomorrow.",
+              "texto_es": "¿Segura? Podemos esperar a mañana.",
               "audio": "esc04_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3an8_b.mp3",
-              "respuesta_texto": "I've waited thirty-four years without knowing. Go."
+              "respuesta_texto": "I've waited thirty-four years without knowing. Go.",
+              "respuesta_es": "Esperé treinta y cuatro años sin saberlo. Ve."
             },
             {
               "texto": "Maybe that's not a good idea today.",
+              "texto_es": "A lo mejor hoy no es buena idea.",
               "audio": "esc04_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3an8_c.mp3",
-              "respuesta_texto": "I just gave you permission. Don't take it back for me."
+              "respuesta_texto": "I just gave you permission. Don't take it back for me.",
+              "respuesta_es": "Acabo de darte permiso. No me lo quites tú."
             }
           ]
         }
@@ -968,27 +1192,34 @@
           "id": "a3bn1",
           "audio": "esc04_a3bn1.mp3",
           "texto": "I know who that is. Don't tell me a story. I know what I'm looking at.",
+          "texto_es": "Ya sé quién es ese. No me cuentes cuentos. Sé lo que estoy viendo.",
           "opciones": [
             {
               "texto": "Then I'm not going to tell you one. Sit down, I'll say all of it.",
+              "texto_es": "Entonces no te voy a contar ninguno. Siéntate, te digo todo.",
               "audio": "esc04_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn1_a.mp3",
-              "respuesta_texto": "Stand. I'd rather stand for this."
+              "respuesta_texto": "Stand. I'd rather stand for this.",
+              "respuesta_es": "Parada. Esto prefiero oírlo parada."
             },
             {
               "texto": "Mom, let's go somewhere else to talk.",
+              "texto_es": "Mamá, vamos a otro lado a hablar.",
               "audio": "esc04_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn1_b.mp3",
-              "respuesta_texto": "No. Here. Where I found out."
+              "respuesta_texto": "No. Here. Where I found out.",
+              "respuesta_es": "No. Aquí. Donde me enteré."
             },
             {
               "texto": "You don't know anything yet.",
+              "texto_es": "Todavía no sabes nada.",
               "audio": "esc04_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn1_c.mp3",
-              "respuesta_texto": "I have eyes. He has your father's face."
+              "respuesta_texto": "I have eyes. He has your father's face.",
+              "respuesta_es": "Tengo ojos. Tiene la cara de tu papá."
             }
           ]
         },
@@ -996,27 +1227,34 @@
           "id": "a3bn2",
           "audio": "esc04_a3bn2.mp3",
           "texto": "How long have you known? Hours? Days?",
+          "texto_es": "¿Desde cuándo sabes? ¿Horas? ¿Días?",
           "opciones": [
             {
               "texto": "Since yesterday afternoon. And I should have come straight to you.",
+              "texto_es": "Desde ayer en la tarde. Y debí ir directo contigo.",
               "audio": "esc04_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn2_a.mp3",
-              "respuesta_texto": "Yesterday. So I was the last one."
+              "respuesta_texto": "Yesterday. So I was the last one.",
+              "respuesta_es": "Ayer. Entonces fui la última."
             },
             {
               "texto": "Not long. Yesterday.",
+              "texto_es": "No hace mucho. Ayer.",
               "audio": "esc04_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn2_b.mp3",
-              "respuesta_texto": "Long enough to decide not to tell me."
+              "respuesta_texto": "Long enough to decide not to tell me.",
+              "respuesta_es": "Lo suficiente para decidir no decirme."
             },
             {
               "texto": "I was going to tell you when things calmed down.",
+              "texto_es": "Te iba a decir cuando se calmaran las cosas.",
               "audio": "esc04_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn2_c.mp3",
-              "respuesta_texto": "Nothing is going to calm down ever again."
+              "respuesta_texto": "Nothing is going to calm down ever again.",
+              "respuesta_es": "Nada se va a volver a calmar nunca."
             }
           ]
         },
@@ -1024,27 +1262,34 @@
           "id": "a3bn3",
           "audio": "esc04_a3bn3.mp3",
           "texto": "You two were talking like friends. In front of his room.",
+          "texto_es": "Estaban platicando como amigos. Afuera de su cuarto.",
           "opciones": [
             {
               "texto": "We weren't friends. We were two people who found out the same week.",
+              "texto_es": "No éramos amigos. Éramos dos personas que se enteraron la misma semana.",
               "audio": "esc04_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn3_a.mp3",
-              "respuesta_texto": "That's a kinder version than what I saw."
+              "respuesta_texto": "That's a kinder version than what I saw.",
+              "respuesta_es": "Es una versión más amable de lo que vi."
             },
             {
               "texto": "We were figuring out what to do.",
+              "texto_es": "Estábamos viendo qué hacer.",
               "audio": "esc04_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn3_b.mp3",
-              "respuesta_texto": "Without me. You were figuring it out without me."
+              "respuesta_texto": "Without me. You were figuring it out without me.",
+              "respuesta_es": "Sin mí. Lo estaban viendo sin mí."
             },
             {
               "texto": "We were just talking.",
+              "texto_es": "Nada más platicábamos.",
               "audio": "esc04_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn3_c.mp3",
-              "respuesta_texto": "Just talking. In my husband's hallway."
+              "respuesta_texto": "Just talking. In my husband's hallway.",
+              "respuesta_es": "Nada más platicaban. En el pasillo de mi esposo."
             }
           ]
         },
@@ -1052,27 +1297,34 @@
           "id": "a3bn4",
           "audio": "esc04_a3bn4.mp3",
           "texto": "Forty-one years. I want you to say that number back to me.",
+          "texto_es": "Cuarenta y un años. Quiero que me repitas ese número.",
           "opciones": [
             {
               "texto": "Forty-one years. And you found out in a hallway because of me.",
+              "texto_es": "Cuarenta y un años. Y te enteraste en un pasillo por mi culpa.",
               "audio": "esc04_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn4_a.mp3",
-              "respuesta_texto": "Because of him. But you helped."
+              "respuesta_texto": "Because of him. But you helped.",
+              "respuesta_es": "Por culpa de él. Pero tú ayudaste."
             },
             {
               "texto": "Forty-one years.",
+              "texto_es": "Cuarenta y un años.",
               "audio": "esc04_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn4_b.mp3",
-              "respuesta_texto": "Good. Hold onto it."
+              "respuesta_texto": "Good. Hold onto it.",
+              "respuesta_es": "Bien. Que no se te olvide."
             },
             {
               "texto": "I know how long you were married.",
+              "texto_es": "Ya sé cuánto tiempo llevas casada.",
               "audio": "esc04_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn4_c.mp3",
-              "respuesta_texto": "Then act like it."
+              "respuesta_texto": "Then act like it.",
+              "respuesta_es": "Entonces que se note."
             }
           ]
         },
@@ -1080,27 +1332,34 @@
           "id": "a3bn5",
           "audio": "esc04_a3bn5.mp3",
           "texto": "Is there a sister? Tell me now, I'm not doing this twice.",
+          "texto_es": "¿Hay una hermana? Dímelo ahorita, no voy a pasar por esto dos veces.",
           "opciones": [
             {
               "texto": "Yes. She's thirty-one and she didn't want to come. That's everything I know.",
+              "texto_es": "Sí. Tiene treinta y uno y no quiso venir. Es todo lo que sé.",
               "audio": "esc04_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn5_a.mp3",
-              "respuesta_texto": "Thank you for giving me all of it at once."
+              "respuesta_texto": "Thank you for giving me all of it at once.",
+              "respuesta_es": "Gracias por decírmelo todo de una vez."
             },
             {
               "texto": "There's a sister. I haven't met her.",
+              "texto_es": "Hay una hermana. No la conozco.",
               "audio": "esc04_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn5_b.mp3",
-              "respuesta_texto": "A sister. Okay. Okay."
+              "respuesta_texto": "A sister. Okay. Okay.",
+              "respuesta_es": "Una hermana. Bueno. Bueno."
             },
             {
               "texto": "I don't want to get into that right now.",
+              "texto_es": "Ahorita no quiero entrar en eso.",
               "audio": "esc04_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn5_c.mp3",
-              "respuesta_texto": "There's more and you're still rationing it."
+              "respuesta_texto": "There's more and you're still rationing it.",
+              "respuesta_es": "Hay más y me lo sigues dando a cucharadas."
             }
           ]
         },
@@ -1108,27 +1367,34 @@
           "id": "a3bn6",
           "audio": "esc04_a3bn6.mp3",
           "texto": "Are you going to have a relationship with them? Say it honestly.",
+          "texto_es": "¿Vas a tener relación con ellos? Dilo con honestidad.",
           "opciones": [
             {
               "texto": "I think I am. And I'll never do it behind your back again.",
+              "texto_es": "Creo que sí. Y nunca más lo voy a hacer a tus espaldas.",
               "audio": "esc04_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn6_a.mp3",
-              "respuesta_texto": "Not behind my back. That's the condition."
+              "respuesta_texto": "Not behind my back. That's the condition.",
+              "respuesta_es": "A mis espaldas no. Esa es la condición."
             },
             {
               "texto": "I don't know yet. Probably.",
+              "texto_es": "Todavía no sé. Seguramente.",
               "audio": "esc04_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn6_b.mp3",
-              "respuesta_texto": "Probably means yes. I speak your language."
+              "respuesta_texto": "Probably means yes. I speak your language.",
+              "respuesta_es": "Seguramente quiere decir que sí. Hablo tu idioma."
             },
             {
               "texto": "No. Not if it hurts you.",
+              "texto_es": "No. No si te lastima.",
               "audio": "esc04_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn6_c.mp3",
-              "respuesta_texto": "Don't lie to make today easier. I'll find out in a year."
+              "respuesta_texto": "Don't lie to make today easier. I'll find out in a year.",
+              "respuesta_es": "No mientas para que hoy sea más fácil. En un año me voy a enterar."
             }
           ]
         },
@@ -1136,27 +1402,34 @@
           "id": "a3bn7",
           "audio": "esc04_a3bn7.mp3",
           "texto": "I'm not going back in that room today. You can tell him why or not.",
+          "texto_es": "Hoy no vuelvo a entrar a ese cuarto. Dile por qué, o no le digas.",
           "opciones": [
             {
               "texto": "I'll sit with him so he's not alone, and I'll tell you everything.",
+              "texto_es": "Me quedo con él para que no esté solo, y te cuento todo.",
               "audio": "esc04_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn7_a.mp3",
-              "respuesta_texto": "Everything. That's the new rule, then."
+              "respuesta_texto": "Everything. That's the new rule, then.",
+              "respuesta_es": "Todo. Entonces esa es la nueva regla."
             },
             {
               "texto": "Okay. I'll stay with him.",
+              "texto_es": "Está bien. Me quedo con él.",
               "audio": "esc04_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn7_b.mp3",
-              "respuesta_texto": "Fine."
+              "respuesta_texto": "Fine.",
+              "respuesta_es": "Bueno."
             },
             {
               "texto": "You should go back in. You'll regret it.",
+              "texto_es": "Deberías volver a entrar. Te vas a arrepentir.",
               "audio": "esc04_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn7_c.mp3",
-              "respuesta_texto": "Don't tell me what I'll regret. You've had one day of this."
+              "respuesta_texto": "Don't tell me what I'll regret. You've had one day of this.",
+              "respuesta_es": "No me digas de qué me voy a arrepentir. Tú llevas un día en esto."
             }
           ]
         },
@@ -1164,27 +1437,34 @@
           "id": "a3bn8",
           "audio": "esc04_a3bn8.mp3",
           "texto": "Drive me home. And don't talk about it in the car.",
+          "texto_es": "Llévame a la casa. Y no hables de esto en el carro.",
           "opciones": [
             {
               "texto": "I'll drive you home and I won't say a word until you do.",
+              "texto_es": "Te llevo a la casa y no digo una palabra hasta que tú hables.",
               "audio": "esc04_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc04_a3bn8_a.mp3",
-              "respuesta_texto": "Good. Get my coat."
+              "respuesta_texto": "Good. Get my coat.",
+              "respuesta_es": "Bien. Tráeme mi abrigo."
             },
             {
               "texto": "Okay. Let's go.",
+              "texto_es": "Está bien. Vámonos.",
               "audio": "esc04_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc04_a3bn8_b.mp3",
-              "respuesta_texto": "Thank you."
+              "respuesta_texto": "Thank you.",
+              "respuesta_es": "Gracias."
             },
             {
               "texto": "We should really finish this conversation.",
+              "texto_es": "De verdad deberíamos terminar esta conversación.",
               "audio": "esc04_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc04_a3bn8_c.mp3",
-              "respuesta_texto": "I finished it. You just kept going."
+              "respuesta_texto": "I finished it. You just kept going.",
+              "respuesta_es": "Yo ya la terminé. Tú nada más le seguiste."
             }
           ]
         }
@@ -1198,6 +1478,7 @@
       "min": 25,
       "audio": "esc04_fin_bueno.mp3",
       "texto": "He woke up for eleven minutes on Thursday and we were both in the room. He looked at Ivan for a long time. We still don't know if he recognized him. Ivan comes up twice a year now, and my mother sets a place for him.",
+      "texto_es": "Despertó once minutos el jueves y los dos estábamos en el cuarto. Miró a Iván un buen rato. Todavía no sabemos si lo reconoció. Iván viene ahora dos veces al año, y mi mamá le pone un lugar en la mesa.",
       "aprendizaje": "Preguntar en vez de defender abre puertas que no se vuelven a abrir. En inglés practicaste presentarte, preguntar por una familia y aceptar algo difícil."
     },
     {
@@ -1205,6 +1486,7 @@
       "min": 6,
       "audio": "esc04_fin_triste.mp3",
       "texto": "He died on a Sunday. Ivan came to the service and stood in the back. We shook hands outside. He texts me on my birthday and I always mean to call him back.",
+      "texto_es": "Murió un domingo. Iván vino al funeral y se quedó atrás. Nos dimos la mano afuera. Me manda mensaje en mi cumpleaños y siempre digo que le voy a regresar la llamada.",
       "aprendizaje": "No cerrar la puerta no es lo mismo que abrirla. Quedarse en medio deja todo igual."
     },
     {
@@ -1212,6 +1494,7 @@
       "min": -40,
       "audio": "esc04_fin_malo.mp3",
       "texto": "I kept him in the hallway and my father died at four in the morning. Ivan blocked my number in June. My mother found out from an aunt at the funeral, and she hasn't really spoken to me since.",
+      "texto_es": "Lo dejé en el pasillo y mi papá murió a las cuatro de la mañana. Iván me bloqueó en junio. Mi mamá se enteró por una tía en el funeral, y desde entonces casi no me habla.",
       "aprendizaje": "Proteger a todos escondiendo todo termina costando más. En inglés practicaste rechazar, poner reglas y lo que suena a cerrar una puerta."
     }
   ]

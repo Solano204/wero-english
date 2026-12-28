@@ -247,6 +247,30 @@ prueba('imagen por acto: 75 rutas distintas, un solo lugar arma el nombre', () =
   assert.match(leer('src/features/aventura/screens/AventuraScreen.tsx'), /<EscenaActo /);
 });
 
+prueba('todo lo que se lee en inglés trae su español: la línea, las opciones, la respuesta y el final', () => {
+  const falta = [];
+  const SIN_MARCA = /(?<!\p{L})(manana|nino|nina|ninos|ano|anos|dona|senor|senora|dia|dias|telefono|despues|detras|atras|ahi|tambien|perdon|razon|numero|cafe|estan|habia|\p{L}+cion|\p{L}+sion)(?!\p{L})/iu;
+  const ver = (es, donde) => {
+    if (typeof es !== 'string' || !es.trim()) falta.push(donde);
+    else if (SIN_MARCA.test(es)) falta.push(`${donde}: sin acento «${es}»`);
+  };
+  for (const { esc } of escenarios) {
+    for (const n of esc.actos.flatMap((a) => a.nodos)) {
+      ver(n.texto_es, `${esc.id} ${n.id}`);
+      for (const o of n.opciones) {
+        ver(o.texto_es, `${esc.id} ${n.id} opción`);
+        ver(o.respuesta_es, `${esc.id} ${n.id} respuesta`);
+      }
+    }
+    for (const f of esc.finales) ver(f.texto_es, `${esc.id} final ${f.cual}`);
+  }
+  assert.deepEqual(falta, []);
+  const pantalla = leer('src/features/aventura/screens/AventuraScreen.tsx');
+  for (const campo of ['nodo.texto_es', 'eleccion.opcion.respuesta_es', 'eleccion.opcion.texto_es']) assert.ok(pantalla.includes(campo), `la pantalla no enseña ${campo}`);
+  assert.match(leer('src/features/aventura/components/OpcionesNodo.tsx'), /traduccion=\{opcion\.texto_es\}/);
+  assert.match(leer('src/features/aventura/components/VistaFinalAventura.tsx'), /finalElegido\.texto_es/);
+});
+
 prueba('los textos en español llevan sus acentos y sus eñes', () => {
   // Only words that do not exist without the mark, so a right text can never fail here.
   const sinMarca = new RegExp(`\\b(${[

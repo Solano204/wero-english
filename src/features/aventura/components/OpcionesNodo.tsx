@@ -28,6 +28,7 @@ export function OpcionesNodo({ opciones, elegidaIndice, habilitadas, onElegir, b
         <OptionButton
           key={indice}
           label={opcion.texto}
+          traduccion={opcion.texto_es}
           audio={opcion.audio}
           index={indice}
           state={estadoDe(indice)}

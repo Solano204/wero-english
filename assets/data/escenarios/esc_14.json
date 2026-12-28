@@ -20,27 +20,34 @@
           "id": "a1n1",
           "audio": "esc14_a1n1.mp3",
           "texto": "Have a seat. Do you understand why you were referred to secondary?",
+          "texto_es": "Tome asiento. ¿Entiende por qué lo mandaron a revisión secundaria?",
           "opciones": [
             {
               "texto": "No, I don't. Could you tell me the reason, please?",
+              "texto_es": "No. ¿Me podría decir la razón, por favor?",
               "audio": "esc14_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n1_a.mp3",
-              "respuesta_texto": "Your name came up as a possible match. It happens. We clear it here."
+              "respuesta_texto": "Your name came up as a possible match. It happens. We clear it here.",
+              "respuesta_es": "Su nombre salió como posible coincidencia. Pasa. Aquí lo aclaramos."
             },
             {
               "texto": "No. Nobody told me anything.",
+              "texto_es": "No. Nadie me dijo nada.",
               "audio": "esc14_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n1_b.mp3",
-              "respuesta_texto": "That's normal. The officer out front doesn't always explain."
+              "respuesta_texto": "That's normal. The officer out front doesn't always explain.",
+              "respuesta_es": "Es normal. El oficial de allá afuera no siempre explica."
             },
             {
               "texto": "I have no idea. This is ridiculous.",
+              "texto_es": "No tengo idea. Esto es ridículo.",
               "audio": "esc14_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n1_c.mp3",
-              "respuesta_texto": "I'd keep that to yourself. Let's go through it."
+              "respuesta_texto": "I'd keep that to yourself. Let's go through it.",
+              "respuesta_es": "Eso yo me lo guardaría. Vamos a revisarlo."
             }
           ]
         },
@@ -48,27 +55,34 @@
           "id": "a1n2",
           "audio": "esc14_a1n2.mp3",
           "texto": "I'm going to ask you some questions. Some I already know the answers to.",
+          "texto_es": "Le voy a hacer unas preguntas. De algunas ya sé la respuesta.",
           "opciones": [
             {
               "texto": "Understood. If I don't catch a question, I'll ask you to repeat it.",
+              "texto_es": "Entendido. Si no entiendo una pregunta, le pido que la repita.",
               "audio": "esc14_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n2_a.mp3",
-              "respuesta_texto": "That's fine. Better than guessing. Go ahead when ready."
+              "respuesta_texto": "That's fine. Better than guessing. Go ahead when ready.",
+              "respuesta_es": "Está bien. Es mejor que adivinar. Cuando esté listo."
             },
             {
               "texto": "Okay. Go ahead.",
+              "texto_es": "Está bien. Adelante.",
               "audio": "esc14_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n2_b.mp3",
-              "respuesta_texto": "What's the purpose of your trip?"
+              "respuesta_texto": "What's the purpose of your trip?",
+              "respuesta_es": "¿Cuál es el motivo de su viaje?"
             },
             {
               "texto": "Why would you ask things you already know?",
+              "texto_es": "¿Para qué pregunta cosas que ya sabe?",
               "audio": "esc14_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n2_c.mp3",
-              "respuesta_texto": "Because it's how this works. Let's begin."
+              "respuesta_texto": "Because it's how this works. Let's begin.",
+              "respuesta_es": "Porque así funciona esto. Empecemos."
             }
           ]
         },
@@ -76,27 +90,34 @@
           "id": "a1n3",
           "audio": "esc14_a1n3.mp3",
           "texto": "What's the purpose of your trip, and how long do you intend to stay?",
+          "texto_es": "¿Cuál es el motivo de su viaje y cuánto tiempo piensa quedarse?",
           "opciones": [
             {
               "texto": "I'm visiting my sister for eleven days. I fly home on the twenty-second.",
+              "texto_es": "Vengo a visitar a mi hermana once días. Regreso el veintidós.",
               "audio": "esc14_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n3_a.mp3",
-              "respuesta_texto": "Eleven days. Do you have the return booked?"
+              "respuesta_texto": "Eleven days. Do you have the return booked?",
+              "respuesta_es": "Once días. ¿Ya tiene reservado el regreso?"
             },
             {
               "texto": "I'm visiting family for about two weeks.",
+              "texto_es": "Vengo a ver a mi familia como dos semanas.",
               "audio": "esc14_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n3_b.mp3",
-              "respuesta_texto": "About? Give me the exact return date."
+              "respuesta_texto": "About? Give me the exact return date.",
+              "respuesta_es": "¿Como? Deme la fecha exacta de regreso."
             },
             {
               "texto": "I already answered that outside.",
+              "texto_es": "Ya contesté eso allá afuera.",
               "audio": "esc14_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n3_c.mp3",
-              "respuesta_texto": "Answer it again, please. For me."
+              "respuesta_texto": "Answer it again, please. For me.",
+              "respuesta_es": "Contéstelo otra vez, por favor. Para mí."
             }
           ]
         },
@@ -104,27 +125,34 @@
           "id": "a1n4",
           "audio": "esc14_a1n4.mp3",
           "texto": "Who's paying for the trip? Are you employed currently?",
+          "texto_es": "¿Quién paga el viaje? ¿Tiene empleo actualmente?",
           "opciones": [
             {
               "texto": "I'm paying. I work at a logistics company in Monterrey, five years. I have a letter.",
+              "texto_es": "Lo pago yo. Trabajo en una empresa de logística en Monterrey, cinco años. Traigo una carta.",
               "audio": "esc14_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n4_a.mp3",
-              "respuesta_texto": "A letter is good. Keep it out, I'll want to see it."
+              "respuesta_texto": "A letter is good. Keep it out, I'll want to see it.",
+              "respuesta_es": "Una carta sirve. Téngala a la mano, la voy a querer ver."
             },
             {
               "texto": "I'm paying for it myself. Yes, I'm employed.",
+              "texto_es": "Lo pago yo mismo. Sí, tengo empleo.",
               "audio": "esc14_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n4_b.mp3",
-              "respuesta_texto": "What's the company and how long have you been there?"
+              "respuesta_texto": "What's the company and how long have you been there?",
+              "respuesta_es": "¿Qué empresa es y cuánto tiempo lleva ahí?"
             },
             {
               "texto": "Is that relevant to a tourist visa?",
+              "texto_es": "¿Eso es relevante para una visa de turista?",
               "audio": "esc14_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n4_c.mp3",
-              "respuesta_texto": "I decide what's relevant in this room."
+              "respuesta_texto": "I decide what's relevant in this room.",
+              "respuesta_es": "En este cuarto yo decido qué es relevante."
             }
           ]
         },
@@ -132,27 +160,34 @@
           "id": "a1n5",
           "audio": "esc14_a1n5.mp3",
           "texto": "I'm sorry, I didn't catch that last part. Say it again?",
+          "texto_es": "Disculpe, no alcancé a oír lo último. ¿Lo repite?",
           "opciones": [
             {
               "texto": "I said five years at the same company. Should I spell the name?",
+              "texto_es": "Dije cinco años en la misma empresa. ¿Le deletreo el nombre?",
               "audio": "esc14_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n5_a.mp3",
-              "respuesta_texto": "Spell it, please. And slow down, you're nervous and talking fast."
+              "respuesta_texto": "Spell it, please. And slow down, you're nervous and talking fast.",
+              "respuesta_es": "Deletréelo, por favor. Y más despacio, está nervioso y habla rápido."
             },
             {
               "texto": "Five years. Same company.",
+              "texto_es": "Cinco años. La misma empresa.",
               "audio": "esc14_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n5_b.mp3",
-              "respuesta_texto": "Got it. Write the name here for me."
+              "respuesta_texto": "Got it. Write the name here for me.",
+              "respuesta_es": "Entendido. Escríbame aquí el nombre."
             },
             {
               "texto": "I already said it twice.",
+              "texto_es": "Ya lo dije dos veces.",
               "audio": "esc14_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n5_c.mp3",
-              "respuesta_texto": "Once, actually. Say it once more."
+              "respuesta_texto": "Once, actually. Say it once more.",
+              "respuesta_es": "Una, en realidad. Dígalo una vez más."
             }
           ]
         },
@@ -160,27 +195,34 @@
           "id": "a1n6",
           "audio": "esc14_a1n6.mp3",
           "texto": "Has anyone asked you to carry anything for them on this trip?",
+          "texto_es": "¿Alguien le pidió que le llevara algo en este viaje?",
           "opciones": [
             {
               "texto": "No. Everything in my bags is mine and I packed it myself.",
+              "texto_es": "No. Todo lo que traigo en mis maletas es mío y lo empaqué yo.",
               "audio": "esc14_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n6_a.mp3",
-              "respuesta_texto": "Good. That's the answer I need, clearly stated."
+              "respuesta_texto": "Good. That's the answer I need, clearly stated.",
+              "respuesta_es": "Bien. Esa es la respuesta que necesito, dicha con claridad."
             },
             {
               "texto": "No, nobody.",
+              "texto_es": "No, nadie.",
               "audio": "esc14_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n6_b.mp3",
-              "respuesta_texto": "Are both bags yours? Did you pack them yourself?"
+              "respuesta_texto": "Are both bags yours? Did you pack them yourself?",
+              "respuesta_es": "¿Las dos maletas son suyas? ¿Las empacó usted?"
             },
             {
               "texto": "What kind of question is that?",
+              "texto_es": "¿Qué clase de pregunta es esa?",
               "audio": "esc14_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n6_c.mp3",
-              "respuesta_texto": "A standard one. Yes or no, please."
+              "respuesta_texto": "A standard one. Yes or no, please.",
+              "respuesta_es": "Una de rutina. Sí o no, por favor."
             }
           ]
         },
@@ -188,27 +230,34 @@
           "id": "a1n7",
           "audio": "esc14_a1n7.mp3",
           "texto": "I need to look through your carry-on. Do you understand what I'm asking?",
+          "texto_es": "Necesito revisar su equipaje de mano. ¿Entiende lo que le estoy pidiendo?",
           "opciones": [
             {
               "texto": "Yes. Go ahead. There's a laptop and medication in the front pocket.",
+              "texto_es": "Sí. Adelante. Hay una laptop y medicinas en la bolsa de enfrente.",
               "audio": "esc14_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n7_a.mp3",
-              "respuesta_texto": "Thanks for telling me about the medication before I found it."
+              "respuesta_texto": "Thanks for telling me about the medication before I found it.",
+              "respuesta_es": "Gracias por decirme lo de las medicinas antes de que las encontrara."
             },
             {
               "texto": "Yes, that's fine.",
+              "texto_es": "Sí, está bien.",
               "audio": "esc14_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n7_b.mp3",
-              "respuesta_texto": "Anything in there I should know about first?"
+              "respuesta_texto": "Anything in there I should know about first?",
+              "respuesta_es": "¿Hay algo ahí que deba saber primero?"
             },
             {
               "texto": "Do I have a choice?",
+              "texto_es": "¿Tengo opción?",
               "audio": "esc14_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n7_c.mp3",
-              "respuesta_texto": "No. But I appreciate being told that way instead of asked."
+              "respuesta_texto": "No. But I appreciate being told that way instead of asked.",
+              "respuesta_es": "No. Pero le agradezco que lo diga así."
             }
           ]
         },
@@ -216,27 +265,34 @@
           "id": "a1n8",
           "audio": "esc14_a1n8.mp3",
           "texto": "This is going to take about thirty minutes. Do you have a connection?",
+          "texto_es": "Esto va a tardar unos treinta minutos. ¿Tiene una conexión?",
           "opciones": [
             {
               "texto": "Yes, at one fifteen. If we won't make it, can someone tell the airline?",
+              "texto_es": "Sí, a la una quince. Si no alcanzamos, ¿alguien le puede avisar a la aerolínea?",
               "audio": "esc14_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a1n8_a.mp3",
-              "respuesta_texto": "I'll make a note. Ask the agent at the desk when you're out."
+              "respuesta_texto": "I'll make a note. Ask the agent at the desk when you're out.",
+              "respuesta_es": "Lo voy a anotar. Pregúntele al agente del mostrador cuando salga."
             },
             {
               "texto": "Yes, at one fifteen.",
+              "texto_es": "Sí, a la una quince.",
               "audio": "esc14_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a1n8_b.mp3",
-              "respuesta_texto": "That's tight. Might be tight."
+              "respuesta_texto": "That's tight. Might be tight.",
+              "respuesta_es": "Está justo. Puede que muy justo."
             },
             {
               "texto": "Yes, and I'm going to miss it because of this.",
+              "texto_es": "Sí, y la voy a perder por esto.",
               "audio": "esc14_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a1n8_c.mp3",
-              "respuesta_texto": "Maybe. That's not something I control."
+              "respuesta_texto": "Maybe. That's not something I control.",
+              "respuesta_es": "Puede ser. Eso no depende de mí."
             }
           ]
         }
@@ -258,27 +314,34 @@
           "id": "a2an1",
           "audio": "esc14_a2an1.mp3",
           "texto": "Officer Reyes says you've been cooperative. I want to confirm a few things.",
+          "texto_es": "El oficial Reyes dice que ha cooperado. Quiero confirmar unas cosas.",
           "opciones": [
             {
               "texto": "Of course. Ask anything, and I'll say so if I don't understand a word.",
+              "texto_es": "Claro. Pregunte lo que sea, y le digo si no entiendo alguna palabra.",
               "audio": "esc14_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an1_a.mp3",
-              "respuesta_texto": "Good. That saves everyone time. Your sister's address?"
+              "respuesta_texto": "Good. That saves everyone time. Your sister's address?",
+              "respuesta_es": "Bien. Eso nos ahorra tiempo a todos. ¿La dirección de su hermana?"
             },
             {
               "texto": "Yes, go ahead.",
+              "texto_es": "Sí, adelante.",
               "audio": "esc14_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an1_b.mp3",
-              "respuesta_texto": "Where exactly will you be staying?"
+              "respuesta_texto": "Where exactly will you be staying?",
+              "respuesta_es": "¿Dónde se va a quedar exactamente?"
             },
             {
               "texto": "I've answered everything twice already.",
+              "texto_es": "Ya contesté todo dos veces.",
               "audio": "esc14_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an1_c.mp3",
-              "respuesta_texto": "And you may answer it a third time. That's how confirming works."
+              "respuesta_texto": "And you may answer it a third time. That's how confirming works.",
+              "respuesta_es": "Y puede que lo conteste una tercera. Confirmar es así."
             }
           ]
         },
@@ -286,27 +349,34 @@
           "id": "a2an2",
           "audio": "esc14_a2an2.mp3",
           "texto": "The name match is a different person, born in 1974. You see the problem.",
+          "texto_es": "La coincidencia de nombre es con otra persona, nacida en 1974. Ya ve el problema.",
           "opciones": [
             {
               "texto": "I do. Same name, different year. Is there something I should carry to avoid this?",
+              "texto_es": "Sí. Mismo nombre, otro año. ¿Hay algo que deba traer para evitar esto?",
               "audio": "esc14_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an2_a.mp3",
-              "respuesta_texto": "Ask about a redress number when you get home. Write that down."
+              "respuesta_texto": "Ask about a redress number when you get home. Write that down.",
+              "respuesta_es": "Pregunte por un número de «redress» cuando llegue a su casa. Anótelo."
             },
             {
               "texto": "So it's not me. Can I go?",
+              "texto_es": "Entonces no soy yo. ¿Me puedo ir?",
               "audio": "esc14_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an2_b.mp3",
-              "respuesta_texto": "Not yet. I still have to close the file properly."
+              "respuesta_texto": "Not yet. I still have to close the file properly.",
+              "respuesta_es": "Todavía no. Tengo que cerrar bien el expediente."
             },
             {
               "texto": "So I was held for somebody else's name.",
+              "texto_es": "Entonces me detuvieron por el nombre de otra persona.",
               "audio": "esc14_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an2_c.mp3",
-              "respuesta_texto": "Yes. And it'll happen again if you don't fix it on your end."
+              "respuesta_texto": "Yes. And it'll happen again if you don't fix it on your end.",
+              "respuesta_es": "Sí. Y le va a volver a pasar si no lo arregla de su lado."
             }
           ]
         },
@@ -314,27 +384,34 @@
           "id": "a2an3",
           "audio": "esc14_a2an3.mp3",
           "texto": "You said eleven days. Your sister's invitation letter says three weeks.",
+          "texto_es": "Dijo once días. La carta de invitación de su hermana dice tres semanas.",
           "opciones": [
             {
               "texto": "She wrote three weeks hoping I'd stay. My ticket is eleven days. The ticket is the truth.",
+              "texto_es": "Puso tres semanas esperando que me quedara. Mi boleto es de once días. El boleto es la verdad.",
               "audio": "esc14_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an3_a.mp3",
-              "respuesta_texto": "That's a clean explanation. Show me the ticket again."
+              "respuesta_texto": "That's a clean explanation. Show me the ticket again.",
+              "respuesta_es": "Es una explicación clara. Enséñeme el boleto otra vez."
             },
             {
               "texto": "The letter is wrong. My return flight is the twenty-second.",
+              "texto_es": "La carta está mal. Mi vuelo de regreso es el veintidós.",
               "audio": "esc14_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an3_b.mp3",
-              "respuesta_texto": "Then the letter is optimistic, not wrong. Let's see the ticket."
+              "respuesta_texto": "Then the letter is optimistic, not wrong. Let's see the ticket.",
+              "respuesta_es": "Entonces la carta es optimista, no está mal. A ver el boleto."
             },
             {
               "texto": "I don't know why she wrote that.",
+              "texto_es": "No sé por qué puso eso.",
               "audio": "esc14_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an3_c.mp3",
-              "respuesta_texto": "Inconsistencies are what keep people in this room."
+              "respuesta_texto": "Inconsistencies are what keep people in this room.",
+              "respuesta_es": "Las contradicciones son lo que deja a la gente en este cuarto."
             }
           ]
         },
@@ -342,27 +419,34 @@
           "id": "a2an4",
           "audio": "esc14_a2an4.mp3",
           "texto": "Have you ever been denied entry to any country? Take your time.",
+          "texto_es": "¿Alguna vez le han negado la entrada a algún país? Tómese su tiempo.",
           "opciones": [
             {
               "texto": "No, never. I've traveled to the US four times and Canada once, all without issues.",
+              "texto_es": "No, nunca. He viajado a Estados Unidos cuatro veces y a Canadá una, siempre sin problemas.",
               "audio": "esc14_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an4_a.mp3",
-              "respuesta_texto": "That matches what I have. Thank you."
+              "respuesta_texto": "That matches what I have. Thank you.",
+              "respuesta_es": "Coincide con lo que tengo. Gracias."
             },
             {
               "texto": "No.",
+              "texto_es": "No.",
               "audio": "esc14_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an4_b.mp3",
-              "respuesta_texto": "Any visa applications refused, anywhere?"
+              "respuesta_texto": "Any visa applications refused, anywhere?",
+              "respuesta_es": "¿Alguna solicitud de visa rechazada, en cualquier lado?"
             },
             {
               "texto": "I don't think so.",
+              "texto_es": "Creo que no.",
               "audio": "esc14_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an4_c.mp3",
-              "respuesta_texto": "'I don't think so' is the kind of answer that extends this."
+              "respuesta_texto": "'I don't think so' is the kind of answer that extends this.",
+              "respuesta_es": "«Creo que no» es el tipo de respuesta que alarga esto."
             }
           ]
         },
@@ -370,27 +454,34 @@
           "id": "a2an5",
           "audio": "esc14_a2an5.mp3",
           "texto": "I'm going to ask you to repeat your sister's phone number from memory.",
+          "texto_es": "Le voy a pedir que me repita de memoria el teléfono de su hermana.",
           "opciones": [
             {
               "texto": "I know the last four but not all of it. It's saved in my phone, can I check?",
+              "texto_es": "Me sé los últimos cuatro, pero no todo. Lo tengo en mi celular, ¿lo puedo ver?",
               "audio": "esc14_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an5_a.mp3",
-              "respuesta_texto": "Honest answer. Yes, get your phone. That's better than a guess."
+              "respuesta_texto": "Honest answer. Yes, get your phone. That's better than a guess.",
+              "respuesta_es": "Respuesta honesta. Sí, saque su celular. Es mejor que adivinar."
             },
             {
               "texto": "Can I look at my phone? I don't have it memorized.",
+              "texto_es": "¿Puedo ver mi celular? No me lo sé de memoria.",
               "audio": "esc14_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an5_b.mp3",
-              "respuesta_texto": "Go ahead. Most people don't anymore."
+              "respuesta_texto": "Go ahead. Most people don't anymore.",
+              "respuesta_es": "Adelante. Ya casi nadie se los sabe."
             },
             {
               "texto": "I have it memorized, hold on, it's... give me a second.",
+              "texto_es": "Me lo sé de memoria, espere, es... deme un segundo.",
               "audio": "esc14_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an5_c.mp3",
-              "respuesta_texto": "Don't invent it. Just tell me you need the phone."
+              "respuesta_texto": "Don't invent it. Just tell me you need the phone.",
+              "respuesta_es": "No lo invente. Nada más dígame que necesita el celular."
             }
           ]
         },
@@ -398,27 +489,34 @@
           "id": "a2an6",
           "audio": "esc14_a2an6.mp3",
           "texto": "Your English is good. Is there anything in this conversation you didn't follow?",
+          "texto_es": "Su inglés es bueno. ¿Hay algo de esta conversación que no haya entendido?",
           "opciones": [
             {
               "texto": "One thing: the word 'redress'. Could you spell it so I look it up right?",
+              "texto_es": "Una cosa: la palabra «redress». ¿Me la deletrea para buscarla bien?",
               "audio": "esc14_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an6_a.mp3",
-              "respuesta_texto": "R-E-D-R-E-S-S. Good instinct to ask instead of nodding."
+              "respuesta_texto": "R-E-D-R-E-S-S. Good instinct to ask instead of nodding.",
+              "respuesta_es": "R-E-D-R-E-S-S. Bien hecho: preguntó en vez de decir que sí con la cabeza."
             },
             {
               "texto": "I followed most of it.",
+              "texto_es": "Entendí la mayor parte.",
               "audio": "esc14_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an6_b.mp3",
-              "respuesta_texto": "Which part didn't you follow? I'd rather fix it now."
+              "respuesta_texto": "Which part didn't you follow? I'd rather fix it now.",
+              "respuesta_es": "¿Qué parte no? Prefiero aclararlo ahora."
             },
             {
               "texto": "I understood everything perfectly.",
+              "texto_es": "Entendí todo perfectamente.",
               "audio": "esc14_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an6_c.mp3",
-              "respuesta_texto": "Then tell me what 'secondary' means in this building."
+              "respuesta_texto": "Then tell me what 'secondary' means in this building.",
+              "respuesta_es": "Entonces dígame qué quiere decir «secondary» en este edificio."
             }
           ]
         },
@@ -426,27 +524,34 @@
           "id": "a2an7",
           "audio": "esc14_a2an7.mp3",
           "texto": "You're cleared. Before you go, do you have any questions for me?",
+          "texto_es": "Ya está libre. Antes de irse, ¿tiene alguna pregunta?",
           "opciones": [
             {
               "texto": "Two: how do I file for a redress number, and will this happen every trip?",
+              "texto_es": "Dos: ¿cómo pido el número de «redress», y esto va a pasar en cada viaje?",
               "audio": "esc14_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an7_a.mp3",
-              "respuesta_texto": "Website's on this card. And yes, until it's filed. That's the honest answer."
+              "respuesta_texto": "Website's on this card. And yes, until it's filed. That's the honest answer.",
+              "respuesta_es": "La página está en esta tarjeta. Y sí, hasta que lo tramite. Esa es la respuesta honesta."
             },
             {
               "texto": "Just one. Will this happen again?",
+              "texto_es": "Nada más una. ¿Esto va a volver a pasar?",
               "audio": "esc14_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an7_b.mp3",
-              "respuesta_texto": "Probably, until you file. Take this card."
+              "respuesta_texto": "Probably, until you file. Take this card.",
+              "respuesta_es": "Seguramente, hasta que lo tramite. Tome esta tarjeta."
             },
             {
               "texto": "No. I just want to get out of here.",
+              "texto_es": "No. Nada más quiero salir de aquí.",
               "audio": "esc14_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an7_c.mp3",
-              "respuesta_texto": "Then you'll be back in this room next year."
+              "respuesta_texto": "Then you'll be back in this room next year.",
+              "respuesta_es": "Entonces el próximo año va a estar otra vez en este cuarto."
             }
           ]
         },
@@ -454,27 +559,34 @@
           "id": "a2an8",
           "audio": "esc14_a2an8.mp3",
           "texto": "Your connection left twenty minutes ago. Talk to the airline desk, gate side.",
+          "texto_es": "Su conexión salió hace veinte minutos. Hable en el mostrador de la aerolínea, del lado de las salas.",
           "opciones": [
             {
               "texto": "Okay. Is there anything in writing I can show them about why I was delayed?",
+              "texto_es": "Está bien. ¿Hay algo por escrito que les pueda enseñar sobre por qué me retrasé?",
               "audio": "esc14_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2an8_a.mp3",
-              "respuesta_texto": "Yes. Here. They'll rebook you free with that in hand."
+              "respuesta_texto": "Yes. Here. They'll rebook you free with that in hand.",
+              "respuesta_es": "Sí. Tenga. Con eso en la mano le cambian el vuelo gratis."
             },
             {
               "texto": "Alright. Who do I ask for?",
+              "texto_es": "Está bien. ¿Por quién pregunto?",
               "audio": "esc14_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2an8_b.mp3",
-              "respuesta_texto": "Any agent. Say you were in secondary."
+              "respuesta_texto": "Any agent. Say you were in secondary.",
+              "respuesta_es": "Con cualquier agente. Diga que estuvo en revisión secundaria."
             },
             {
               "texto": "And who's paying for the hotel tonight?",
+              "texto_es": "¿Y quién paga el hotel de hoy?",
               "audio": "esc14_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2an8_c.mp3",
-              "respuesta_texto": "Not us. Go talk to the airline."
+              "respuesta_texto": "Not us. Go talk to the airline.",
+              "respuesta_es": "Nosotros no. Vaya a hablar con la aerolínea."
             }
           ]
         }
@@ -496,27 +608,34 @@
           "id": "a2bn1",
           "audio": "esc14_a2bn1.mp3",
           "texto": "Officer Reyes noted that you were argumentative. We're starting over.",
+          "texto_es": "El oficial Reyes anotó que usted estaba discutiendo. Vamos a empezar de nuevo.",
           "opciones": [
             {
               "texto": "That's fair. I was short with him and I'd like to restart properly.",
+              "texto_es": "Es justo. Fui cortante con él y me gustaría empezar bien.",
               "audio": "esc14_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn1_a.mp3",
-              "respuesta_texto": "Okay. That resets the tone, at least. Sit down."
+              "respuesta_texto": "Okay. That resets the tone, at least. Sit down.",
+              "respuesta_es": "Está bien. Por lo menos eso cambia el tono. Siéntese."
             },
             {
               "texto": "I wasn't argumentative. I was frustrated.",
+              "texto_es": "No estaba discutiendo. Estaba frustrado.",
               "audio": "esc14_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn1_b.mp3",
-              "respuesta_texto": "Both can be true. Let's go through it again."
+              "respuesta_texto": "Both can be true. Let's go through it again.",
+              "respuesta_es": "Pueden ser las dos cosas. Vamos a repasarlo otra vez."
             },
             {
               "texto": "This is harassment.",
+              "texto_es": "Esto es acoso.",
               "audio": "esc14_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn1_c.mp3",
-              "respuesta_texto": "No, it's a secondary inspection. Those are different."
+              "respuesta_texto": "No, it's a secondary inspection. Those are different.",
+              "respuesta_es": "No, es una inspección secundaria. No es lo mismo."
             }
           ]
         },
@@ -524,27 +643,34 @@
           "id": "a2bn2",
           "audio": "esc14_a2bn2.mp3",
           "texto": "You told him 'about two weeks' and then 'eleven days'. Which is it?",
+          "texto_es": "Le dijo «como dos semanas» y luego «once días». ¿Cuál es?",
           "opciones": [
             {
               "texto": "Eleven days. I said 'about' first because I was nervous, and that was sloppy of me.",
+              "texto_es": "Once días. Primero dije «como» porque estaba nervioso, y fue un descuido mío.",
               "audio": "esc14_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn2_a.mp3",
-              "respuesta_texto": "Nervous is normal. Vague is what costs you time."
+              "respuesta_texto": "Nervous is normal. Vague is what costs you time.",
+              "respuesta_es": "Estar nervioso es normal. Ser vago es lo que le cuesta tiempo."
             },
             {
               "texto": "Eleven days. That's what my ticket says.",
+              "texto_es": "Once días. Eso dice mi boleto.",
               "audio": "esc14_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn2_b.mp3",
-              "respuesta_texto": "Then lead with the ticket next time, not with 'about'."
+              "respuesta_texto": "Then lead with the ticket next time, not with 'about'.",
+              "respuesta_es": "Entonces la próxima vez empiece por el boleto, no por «como»."
             },
             {
               "texto": "Those are basically the same thing.",
+              "texto_es": "Es básicamente lo mismo.",
               "audio": "esc14_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn2_c.mp3",
-              "respuesta_texto": "Not in this room they're not."
+              "respuesta_texto": "Not in this room they're not.",
+              "respuesta_es": "En este cuarto no."
             }
           ]
         },
@@ -552,27 +678,34 @@
           "id": "a2bn3",
           "audio": "esc14_a2bn3.mp3",
           "texto": "You asked him if this was relevant. Do you want to know why that matters?",
+          "texto_es": "Le preguntó si esto era relevante. ¿Quiere saber por qué eso importa?",
           "opciones": [
             {
               "texto": "Yes, actually. I'd like to understand so I don't do it again.",
+              "texto_es": "Sí, la verdad. Quisiera entenderlo para no volver a hacerlo.",
               "audio": "esc14_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn3_a.mp3",
-              "respuesta_texto": "Because refusing a question looks like avoiding one. That's all."
+              "respuesta_texto": "Because refusing a question looks like avoiding one. That's all.",
+              "respuesta_es": "Porque negarse a una pregunta parece evitarla. Es todo."
             },
             {
               "texto": "I was just asking a question.",
+              "texto_es": "Nada más estaba haciendo una pregunta.",
               "audio": "esc14_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn3_b.mp3",
-              "respuesta_texto": "A question that sounds like a refusal extends the interview."
+              "respuesta_texto": "A question that sounds like a refusal extends the interview.",
+              "respuesta_es": "Una pregunta que suena a negativa alarga la entrevista."
             },
             {
               "texto": "I have rights.",
+              "texto_es": "Tengo derechos.",
               "audio": "esc14_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn3_c.mp3",
-              "respuesta_texto": "You do. None of them make an inspection shorter."
+              "respuesta_texto": "You do. None of them make an inspection shorter.",
+              "respuesta_es": "Sí los tiene. Ninguno hace más corta una inspección."
             }
           ]
         },
@@ -580,27 +713,34 @@
           "id": "a2bn4",
           "audio": "esc14_a2bn4.mp3",
           "texto": "Let's go again. Purpose of travel, dates, address, and who's paying.",
+          "texto_es": "Otra vez. Motivo del viaje, fechas, dirección y quién paga.",
           "opciones": [
             {
               "texto": "Visiting my sister. Arrive today, leave the twenty-second. Her address is on this letter. I'm paying.",
+              "texto_es": "Visito a mi hermana. Llego hoy, me voy el veintidós. Su dirección está en esta carta. Pago yo.",
               "audio": "esc14_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn4_a.mp3",
-              "respuesta_texto": "That's four answers in one breath. That's what we needed two hours ago."
+              "respuesta_texto": "That's four answers in one breath. That's what we needed two hours ago.",
+              "respuesta_es": "Cuatro respuestas de un jalón. Eso necesitábamos hace dos horas."
             },
             {
               "texto": "Visiting family, eleven days, here's the address, I'm paying.",
+              "texto_es": "Visito a mi familia, once días, aquí está la dirección, pago yo.",
               "audio": "esc14_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn4_b.mp3",
-              "respuesta_texto": "Good. Say the dates as dates, not as a number of days."
+              "respuesta_texto": "Good. Say the dates as dates, not as a number of days.",
+              "respuesta_es": "Bien. Diga las fechas como fechas, no como número de días."
             },
             {
               "texto": "Same answers as before.",
+              "texto_es": "Las mismas respuestas de antes.",
               "audio": "esc14_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn4_c.mp3",
-              "respuesta_texto": "Then say them again. It's not a trick."
+              "respuesta_texto": "Then say them again. It's not a trick.",
+              "respuesta_es": "Entonces dígalas otra vez. No es una trampa."
             }
           ]
         },
@@ -608,27 +748,34 @@
           "id": "a2bn5",
           "audio": "esc14_a2bn5.mp3",
           "texto": "Did you understand everything Officer Reyes asked you? Honestly.",
+          "texto_es": "¿Entendió todo lo que le preguntó el oficial Reyes? Con honestidad.",
           "opciones": [
             {
               "texto": "No. I missed two questions and I answered anyway instead of asking him to repeat.",
+              "texto_es": "No. No entendí dos preguntas y contesté de todos modos en vez de pedirle que las repitiera.",
               "audio": "esc14_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn5_a.mp3",
-              "respuesta_texto": "There it is. That's most of why you're still here."
+              "respuesta_texto": "There it is. That's most of why you're still here.",
+              "respuesta_es": "Ahí está. Más que nada por eso sigue aquí."
             },
             {
               "texto": "I understood most of it.",
+              "texto_es": "Entendí la mayor parte.",
               "audio": "esc14_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn5_b.mp3",
-              "respuesta_texto": "Which ones did you miss? Specifically."
+              "respuesta_texto": "Which ones did you miss? Specifically.",
+              "respuesta_es": "¿Cuáles no entendió? En concreto."
             },
             {
               "texto": "I understood all of it.",
+              "texto_es": "Entendí todo.",
               "audio": "esc14_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn5_c.mp3",
-              "respuesta_texto": "Then explain what he meant by 'referred to secondary'."
+              "respuesta_texto": "Then explain what he meant by 'referred to secondary'.",
+              "respuesta_es": "Entonces explíqueme qué quiso decir con «referred to secondary»."
             }
           ]
         },
@@ -636,27 +783,34 @@
           "id": "a2bn6",
           "audio": "esc14_a2bn6.mp3",
           "texto": "If you don't understand a question, what should you say? I want to hear it.",
+          "texto_es": "Si no entiende una pregunta, ¿qué debe decir? Quiero oírlo.",
           "opciones": [
             {
               "texto": "'I'm sorry, I didn't understand. Could you repeat that more slowly?'",
+              "texto_es": "«Disculpe, no entendí. ¿Podría repetirlo más despacio?»",
               "audio": "esc14_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn6_a.mp3",
-              "respuesta_texto": "Exactly that. Say it as many times as you need and nobody minds."
+              "respuesta_texto": "Exactly that. Say it as many times as you need and nobody minds.",
+              "respuesta_es": "Exactamente eso. Dígalo las veces que necesite, a nadie le molesta."
             },
             {
               "texto": "I'd ask you to repeat it.",
+              "texto_es": "Le pediría que la repita.",
               "audio": "esc14_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn6_b.mp3",
-              "respuesta_texto": "Say the sentence. Out loud. It's worth practicing."
+              "respuesta_texto": "Say the sentence. Out loud. It's worth practicing.",
+              "respuesta_es": "Diga la frase. En voz alta. Vale la pena practicarla."
             },
             {
               "texto": "I'd figure it out from context.",
+              "texto_es": "Lo sacaría por el contexto.",
               "audio": "esc14_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn6_c.mp3",
-              "respuesta_texto": "That's the strategy that built this file."
+              "respuesta_texto": "That's the strategy that built this file.",
+              "respuesta_es": "Con esa estrategia se armó este expediente."
             }
           ]
         },
@@ -664,27 +818,34 @@
           "id": "a2bn7",
           "audio": "esc14_a2bn7.mp3",
           "texto": "You're cleared, but I'm noting the interview length. That stays on record.",
+          "texto_es": "Ya está libre, pero voy a anotar lo que duró la entrevista. Eso queda registrado.",
           "opciones": [
             {
               "texto": "I understand. Is there anything I can do before my next trip to shorten this?",
+              "texto_es": "Entiendo. ¿Hay algo que pueda hacer antes de mi próximo viaje para que sea más corto?",
               "audio": "esc14_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn7_a.mp3",
-              "respuesta_texto": "File for a redress number, and bring the employment letter out before we ask."
+              "respuesta_texto": "File for a redress number, and bring the employment letter out before we ask.",
+              "respuesta_es": "Tramite un número de «redress», y saque la carta del trabajo antes de que se la pidan."
             },
             {
               "texto": "Does that affect my next trip?",
+              "texto_es": "¿Eso afecta mi próximo viaje?",
               "audio": "esc14_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn7_b.mp3",
-              "respuesta_texto": "It might add time. Not a denial, just time."
+              "respuesta_texto": "It might add time. Not a denial, just time.",
+              "respuesta_es": "Puede que tarde más. No es una negativa, nada más tiempo."
             },
             {
               "texto": "That's not fair, I cooperated eventually.",
+              "texto_es": "No es justo, al final sí cooperé.",
               "audio": "esc14_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn7_c.mp3",
-              "respuesta_texto": "Eventually is also on the record."
+              "respuesta_texto": "Eventually is also on the record.",
+              "respuesta_es": "«Al final» también queda registrado."
             }
           ]
         },
@@ -692,27 +853,34 @@
           "id": "a2bn8",
           "audio": "esc14_a2bn8.mp3",
           "texto": "Your flight's gone and the next one's at six a.m. Anything else?",
+          "texto_es": "Su vuelo ya se fue y el siguiente es a las seis de la mañana. ¿Algo más?",
           "opciones": [
             {
               "texto": "Can I get something in writing about the delay for the airline desk?",
+              "texto_es": "¿Me puede dar algo por escrito sobre el retraso para el mostrador de la aerolínea?",
               "audio": "esc14_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a2bn8_a.mp3",
-              "respuesta_texto": "Yes. Here. Ask for a rebooking, not a refund."
+              "respuesta_texto": "Yes. Here. Ask for a rebooking, not a refund.",
+              "respuesta_es": "Sí. Tenga. Pida un cambio de vuelo, no un reembolso."
             },
             {
               "texto": "Where do I go to rebook?",
+              "texto_es": "¿A dónde voy para cambiar el vuelo?",
               "audio": "esc14_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a2bn8_b.mp3",
-              "respuesta_texto": "Airline desk. Tell them secondary, nothing more."
+              "respuesta_texto": "Airline desk. Tell them secondary, nothing more.",
+              "respuesta_es": "Al mostrador de la aerolínea. Dígales que fue revisión secundaria, nada más."
             },
             {
               "texto": "Six a.m.? I have a meeting tomorrow.",
+              "texto_es": "¿A las seis de la mañana? Mañana tengo una junta.",
               "audio": "esc14_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a2bn8_c.mp3",
-              "respuesta_texto": "Then you'll want to call them tonight."
+              "respuesta_texto": "Then you'll want to call them tonight.",
+              "respuesta_es": "Entonces le conviene llamarles hoy en la noche."
             }
           ]
         }
@@ -734,27 +902,34 @@
           "id": "a3an1",
           "audio": "esc14_a3an1.mp3",
           "texto": "Hi. I'm guessing you missed something. What happened?",
+          "texto_es": "Hola. Me imagino que perdió algo. ¿Qué pasó?",
           "opciones": [
             {
               "texto": "I was held in secondary inspection. Here's the paper they gave me.",
+              "texto_es": "Me detuvieron en revisión secundaria. Aquí está el papel que me dieron.",
               "audio": "esc14_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an1_a.mp3",
-              "respuesta_texto": "Oh, you have the slip. That changes what I can do for you."
+              "respuesta_texto": "Oh, you have the slip. That changes what I can do for you.",
+              "respuesta_es": "Ah, trae el papel. Eso cambia lo que puedo hacer por usted."
             },
             {
               "texto": "I missed my connection. Immigration held me.",
+              "texto_es": "Perdí mi conexión. Me detuvo migración.",
               "audio": "esc14_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an1_b.mp3",
-              "respuesta_texto": "Did they give you anything in writing?"
+              "respuesta_texto": "Did they give you anything in writing?",
+              "respuesta_es": "¿Le dieron algo por escrito?"
             },
             {
               "texto": "Your airline left without me.",
+              "texto_es": "Su aerolínea se fue sin mí.",
               "audio": "esc14_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an1_c.mp3",
-              "respuesta_texto": "The aircraft left on schedule. Let's start over."
+              "respuesta_texto": "The aircraft left on schedule. Let's start over.",
+              "respuesta_es": "El avión salió a su hora. Empecemos de nuevo."
             }
           ]
         },
@@ -762,27 +937,34 @@
           "id": "a3an2",
           "audio": "esc14_a3an2.mp3",
           "texto": "Okay. With this slip I can rebook you without a fee. Six ten tomorrow work?",
+          "texto_es": "Bien. Con este papel le cambio el vuelo sin cargo. ¿Le sirve mañana a las seis diez?",
           "opciones": [
             {
               "texto": "Six ten works. Is there anything earlier on standby I could try for?",
+              "texto_es": "A las seis diez me sirve. ¿Hay algo antes en lista de espera que pueda intentar?",
               "audio": "esc14_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an2_a.mp3",
-              "respuesta_texto": "There's a four fifty. I'll put you on standby for it too."
+              "respuesta_texto": "There's a four fifty. I'll put you on standby for it too.",
+              "respuesta_es": "Hay uno a las cuatro cincuenta. También lo pongo en la lista de espera de ese."
             },
             {
               "texto": "Six ten is fine. Thank you.",
+              "texto_es": "A las seis diez está bien. Gracias.",
               "audio": "esc14_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an2_b.mp3",
-              "respuesta_texto": "Done. You'll get a text in a minute."
+              "respuesta_texto": "Done. You'll get a text in a minute.",
+              "respuesta_es": "Listo. En un minuto le llega un mensaje."
             },
             {
               "texto": "That's seven hours from now.",
+              "texto_es": "Faltan siete horas para eso.",
               "audio": "esc14_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an2_c.mp3",
-              "respuesta_texto": "It is. It's also the next flight that exists."
+              "respuesta_texto": "It is. It's also the next flight that exists.",
+              "respuesta_es": "Sí. También es el próximo vuelo que existe."
             }
           ]
         },
@@ -790,27 +972,34 @@
           "id": "a3an3",
           "audio": "esc14_a3an3.mp3",
           "texto": "Do you want to know about a hotel voucher? Most people don't ask.",
+          "texto_es": "¿Quiere saber lo del vale de hotel? Casi nadie pregunta.",
           "opciones": [
             {
               "texto": "Yes, please. What do I qualify for, and what does it not cover?",
+              "texto_es": "Sí, por favor. ¿A qué tengo derecho, y qué no cubre?",
               "audio": "esc14_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an3_a.mp3",
-              "respuesta_texto": "Room and shuttle. Not food. I'll print it, don't lose it."
+              "respuesta_texto": "Room and shuttle. Not food. I'll print it, don't lose it.",
+              "respuesta_es": "Cuarto y transporte. Comida no. Se lo imprimo, no lo pierda."
             },
             {
               "texto": "Yes, is there one available?",
+              "texto_es": "Sí, ¿hay uno disponible?",
               "audio": "esc14_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an3_b.mp3",
-              "respuesta_texto": "There is. It doesn't cover meals, just so you know."
+              "respuesta_texto": "There is. It doesn't cover meals, just so you know.",
+              "respuesta_es": "Sí hay. No cubre comidas, para que sepa."
             },
             {
               "texto": "I should get one after all this.",
+              "texto_es": "Después de todo esto, me deberían dar uno.",
               "audio": "esc14_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an3_c.mp3",
-              "respuesta_texto": "You do get one. Asking works better than 'should'."
+              "respuesta_texto": "You do get one. Asking works better than 'should'.",
+              "respuesta_es": "Sí se lo damos. Funciona mejor pedirlo que decir «me deberían»."
             }
           ]
         },
@@ -818,27 +1007,34 @@
           "id": "a3an4",
           "audio": "esc14_a3an4.mp3",
           "texto": "Your bag already went to the destination. Is that a problem tonight?",
+          "texto_es": "Su maleta ya se fue a su destino. ¿Es un problema hoy?",
           "opciones": [
             {
               "texto": "It is, a bit. My medication is in my carry-on, so just clothes. I'll manage.",
+              "texto_es": "Un poco. Mi medicina la traigo en el equipaje de mano, así que es solo ropa. Me las arreglo.",
               "audio": "esc14_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an4_a.mp3",
-              "respuesta_texto": "Good. If it were medication I'd have to do something different."
+              "respuesta_texto": "Good. If it were medication I'd have to do something different.",
+              "respuesta_es": "Bien. Si fuera la medicina, tendría que hacer otra cosa."
             },
             {
               "texto": "Just clothes. It's fine.",
+              "texto_es": "Solo ropa. Está bien.",
               "audio": "esc14_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an4_b.mp3",
-              "respuesta_texto": "Okay. It'll be waiting at the carousel tomorrow."
+              "respuesta_texto": "Okay. It'll be waiting at the carousel tomorrow.",
+              "respuesta_es": "Bueno. Mañana lo va a estar esperando en la banda."
             },
             {
               "texto": "So you lost my bag too.",
+              "texto_es": "O sea que también perdieron mi maleta.",
               "audio": "esc14_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an4_c.mp3",
-              "respuesta_texto": "It's not lost. It's where your ticket said to send it."
+              "respuesta_texto": "It's not lost. It's where your ticket said to send it.",
+              "respuesta_es": "No está perdida. Está a donde su boleto decía que la mandáramos."
             }
           ]
         },
@@ -846,27 +1042,34 @@
           "id": "a3an5",
           "audio": "esc14_a3an5.mp3",
           "texto": "I need to say one thing, and don't take it wrong. You're being very calm.",
+          "texto_es": "Le tengo que decir una cosa, y no lo tome a mal. Está muy tranquilo.",
           "opciones": [
             {
               "texto": "I've been in a windowless room for two hours. You're the first person helping me.",
+              "texto_es": "Estuve dos horas en un cuarto sin ventanas. Usted es la primera persona que me ayuda.",
               "audio": "esc14_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an5_a.mp3",
-              "respuesta_texto": "Well. I'm going to try the four fifty harder, then."
+              "respuesta_texto": "Well. I'm going to try the four fifty harder, then.",
+              "respuesta_es": "Bueno. Entonces voy a insistir más con el de las cuatro cincuenta."
             },
             {
               "texto": "Thank you. It's been a long night.",
+              "texto_es": "Gracias. Ha sido una noche larga.",
               "audio": "esc14_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an5_b.mp3",
-              "respuesta_texto": "I can tell. Sit tight, this screen is slow."
+              "respuesta_texto": "I can tell. Sit tight, this screen is slow.",
+              "respuesta_es": "Se le nota. Aguánteme, esta pantalla es lenta."
             },
             {
               "texto": "I'm calm because yelling doesn't work.",
+              "texto_es": "Estoy tranquilo porque gritar no funciona.",
               "audio": "esc14_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an5_c.mp3",
-              "respuesta_texto": "True. It also doesn't make me faster."
+              "respuesta_texto": "True. It also doesn't make me faster.",
+              "respuesta_es": "Cierto. Y tampoco me hace más rápida."
             }
           ]
         },
@@ -874,27 +1077,34 @@
           "id": "a3an6",
           "audio": "esc14_a3an6.mp3",
           "texto": "Who's meeting you on the other side? You might want to call them now.",
+          "texto_es": "¿Quién lo recoge del otro lado? A lo mejor le conviene llamarle ahorita.",
           "opciones": [
             {
               "texto": "My sister. I'll message her as soon as I have the new time. Can you print it?",
+              "texto_es": "Mi hermana. Le escribo en cuanto tenga la hora nueva. ¿Me la puede imprimir?",
               "audio": "esc14_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an6_a.mp3",
-              "respuesta_texto": "Printing it now. Message her the flight number, not just the time."
+              "respuesta_texto": "Printing it now. Message her the flight number, not just the time.",
+              "respuesta_es": "La estoy imprimiendo. Mándele el número de vuelo, no nada más la hora."
             },
             {
               "texto": "My sister. I'll let her know.",
+              "texto_es": "Mi hermana. Yo le aviso.",
               "audio": "esc14_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an6_b.mp3",
-              "respuesta_texto": "Tell her the flight number. Times change, numbers don't."
+              "respuesta_texto": "Tell her the flight number. Times change, numbers don't.",
+              "respuesta_es": "Dígale el número de vuelo. Las horas cambian, los números no."
             },
             {
               "texto": "She'll figure it out.",
+              "texto_es": "Ella se va a dar cuenta.",
               "audio": "esc14_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an6_c.mp3",
-              "respuesta_texto": "She'll be at an airport at one a.m. Call her."
+              "respuesta_texto": "She'll be at an airport at one a.m. Call her.",
+              "respuesta_es": "Va a estar en un aeropuerto a la una de la mañana. Llámele."
             }
           ]
         },
@@ -902,27 +1112,34 @@
           "id": "a3an7",
           "audio": "esc14_a3an7.mp3",
           "texto": "Anything else before I close this out? Last chance for free stuff.",
+          "texto_es": "¿Algo más antes de que cierre esto? Última oportunidad de cosas gratis.",
           "opciones": [
             {
               "texto": "One thing: can you note the delay reason on the record, in case of a visa question later?",
+              "texto_es": "Una cosa: ¿puede anotar la razón del retraso en el registro, por si después me preguntan por la visa?",
               "audio": "esc14_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an7_a.mp3",
-              "respuesta_texto": "Smart. Noted. Nobody ever asks me for that."
+              "respuesta_texto": "Smart. Noted. Nobody ever asks me for that.",
+              "respuesta_es": "Muy inteligente. Anotado. Nadie me pide eso nunca."
             },
             {
               "texto": "No, I think that's everything.",
+              "texto_es": "No, creo que es todo.",
               "audio": "esc14_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an7_b.mp3",
-              "respuesta_texto": "Take the slip and the voucher. Don't lose the slip."
+              "respuesta_texto": "Take the slip and the voucher. Don't lose the slip.",
+              "respuesta_es": "Tome el papel y el vale. No pierda el papel."
             },
             {
               "texto": "Can I get miles for this?",
+              "texto_es": "¿Me pueden dar millas por esto?",
               "audio": "esc14_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an7_c.mp3",
-              "respuesta_texto": "No. But I like that you tried."
+              "respuesta_texto": "No. But I like that you tried.",
+              "respuesta_es": "No. Pero me gusta que lo haya intentado."
             }
           ]
         },
@@ -930,27 +1147,34 @@
           "id": "a3an8",
           "audio": "esc14_a3an8.mp3",
           "texto": "Shuttle's outside door four, every twenty minutes. Get some sleep.",
+          "texto_es": "El transporte sale de la puerta cuatro, cada veinte minutos. Duerma algo.",
           "opciones": [
             {
               "texto": "Door four, every twenty minutes. Thank you for actually helping.",
+              "texto_es": "Puerta cuatro, cada veinte minutos. Gracias por ayudarme de verdad.",
               "audio": "esc14_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3an8_a.mp3",
-              "respuesta_texto": "Safe trip. Fix that redress thing, by the way."
+              "respuesta_texto": "Safe trip. Fix that redress thing, by the way.",
+              "respuesta_es": "Buen viaje. Y arregle lo del «redress», por cierto."
             },
             {
               "texto": "Door four. Got it, thanks.",
+              "texto_es": "Puerta cuatro. Entendido, gracias.",
               "audio": "esc14_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3an8_b.mp3",
-              "respuesta_texto": "Good luck tomorrow."
+              "respuesta_texto": "Good luck tomorrow.",
+              "respuesta_es": "Suerte mañana."
             },
             {
               "texto": "Finally. Thanks.",
+              "texto_es": "Por fin. Gracias.",
               "audio": "esc14_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3an8_c.mp3",
-              "respuesta_texto": "Mm. Goodnight."
+              "respuesta_texto": "Mm. Goodnight.",
+              "respuesta_es": "Mm. Buenas noches."
             }
           ]
         }
@@ -968,27 +1192,34 @@
           "id": "a3bn1",
           "audio": "esc14_a3bn1.mp3",
           "texto": "Where have you been? I've been standing at arrivals for three hours.",
+          "texto_es": "¿Dónde has estado? Llevo tres horas parada en llegadas.",
           "opciones": [
             {
               "texto": "I'm sorry. I was in secondary inspection and they took my phone. I'm out now.",
+              "texto_es": "Perdón. Estaba en revisión secundaria y me quitaron el celular. Ya salí.",
               "audio": "esc14_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn1_a.mp3",
-              "respuesta_texto": "Secondary? Are you okay? Are you being deported?"
+              "respuesta_texto": "Secondary? Are you okay? Are you being deported?",
+              "respuesta_es": "¿Secundaria? ¿Estás bien? ¿Te van a deportar?"
             },
             {
               "texto": "I got held by immigration. I'm fine.",
+              "texto_es": "Me detuvo migración. Estoy bien.",
               "audio": "esc14_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn1_b.mp3",
-              "respuesta_texto": "Held? For what? Nobody told me anything."
+              "respuesta_texto": "Held? For what? Nobody told me anything.",
+              "respuesta_es": "¿Te detuvo? ¿Por qué? Nadie me dijo nada."
             },
             {
               "texto": "It wasn't my fault, calm down.",
+              "texto_es": "No fue mi culpa, cálmate.",
               "audio": "esc14_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn1_c.mp3",
-              "respuesta_texto": "Don't tell me to calm down, I've been here since ten."
+              "respuesta_texto": "Don't tell me to calm down, I've been here since ten.",
+              "respuesta_es": "No me digas que me calme, estoy aquí desde las diez."
             }
           ]
         },
@@ -996,27 +1227,34 @@
           "id": "a3bn2",
           "audio": "esc14_a3bn2.mp3",
           "texto": "Your letter. Oh God, was it my letter? I put three weeks on it.",
+          "texto_es": "Tu carta. Ay, Dios, ¿fue mi carta? Le puse tres semanas.",
           "opciones": [
             {
               "texto": "It came up. I explained the ticket says eleven days and that settled it.",
+              "texto_es": "Salió el tema. Expliqué que el boleto dice once días y con eso quedó.",
               "audio": "esc14_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn2_a.mp3",
-              "respuesta_texto": "I'm so sorry. I thought I was being welcoming."
+              "respuesta_texto": "I'm so sorry. I thought I was being welcoming.",
+              "respuesta_es": "Perdóname. Yo creía que estaba siendo amable."
             },
             {
               "texto": "They did ask about it.",
+              "texto_es": "Sí me preguntaron por eso.",
               "audio": "esc14_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn2_b.mp3",
-              "respuesta_texto": "Did it cause this? Just tell me if it caused this."
+              "respuesta_texto": "Did it cause this? Just tell me if it caused this.",
+              "respuesta_es": "¿Por eso pasó esto? Nada más dime si fue por eso."
             },
             {
               "texto": "Yes. That's exactly what caused it.",
+              "texto_es": "Sí. Fue exactamente por eso.",
               "audio": "esc14_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn2_c.mp3",
-              "respuesta_texto": "Okay, so this is my fault. Great. Wonderful."
+              "respuesta_texto": "Okay, so this is my fault. Great. Wonderful.",
+              "respuesta_es": "Bueno, entonces es mi culpa. Genial. Maravilloso."
             }
           ]
         },
@@ -1024,27 +1262,34 @@
           "id": "a3bn3",
           "audio": "esc14_a3bn3.mp3",
           "texto": "What do I do? Should I come inside? Should I call somebody?",
+          "texto_es": "¿Qué hago? ¿Entro? ¿Llamo a alguien?",
           "opciones": [
             {
               "texto": "Go home and sleep. I'm rebooked for six ten. Pick me up at eight.",
+              "texto_es": "Vete a la casa y duerme. Ya me cambiaron al de las seis diez. Recógeme a las ocho.",
               "audio": "esc14_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn3_a.mp3",
-              "respuesta_texto": "Six ten. Send me the flight number before your battery dies."
+              "respuesta_texto": "Six ten. Send me the flight number before your battery dies.",
+              "respuesta_es": "Seis diez. Mándame el número de vuelo antes de que se te acabe la pila."
             },
             {
               "texto": "Nothing. Go home. I'll get there tomorrow.",
+              "texto_es": "Nada. Vete a la casa. Llego mañana.",
               "audio": "esc14_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn3_b.mp3",
-              "respuesta_texto": "Tomorrow when? Give me a time."
+              "respuesta_texto": "Tomorrow when? Give me a time.",
+              "respuesta_es": "¿Mañana a qué hora? Dame una hora."
             },
             {
               "texto": "I don't know, I can't think right now.",
+              "texto_es": "No sé, ahorita no puedo pensar.",
               "audio": "esc14_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn3_c.mp3",
-              "respuesta_texto": "One of us has to think. My kids are in the car."
+              "respuesta_texto": "One of us has to think. My kids are in the car.",
+              "respuesta_es": "Uno de los dos tiene que pensar. Mis hijos están en el carro."
             }
           ]
         },
@@ -1052,27 +1297,34 @@
           "id": "a3bn4",
           "audio": "esc14_a3bn4.mp3",
           "texto": "Mom's been calling me every twenty minutes. What do I tell her?",
+          "texto_es": "Mamá me llama cada veinte minutos. ¿Qué le digo?",
           "opciones": [
             {
               "texto": "Tell her it was a name mix-up, it's resolved, and I land at eight.",
+              "texto_es": "Dile que confundieron mi nombre, que ya se arregló y que aterrizo a las ocho.",
               "audio": "esc14_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn4_a.mp3",
-              "respuesta_texto": "A name mix-up. Okay, that's a sentence I can say to her."
+              "respuesta_texto": "A name mix-up. Okay, that's a sentence I can say to her.",
+              "respuesta_es": "Confundieron el nombre. Bueno, esa es una frase que sí le puedo decir."
             },
             {
               "texto": "Tell her I'm fine and I'll call tomorrow.",
+              "texto_es": "Dile que estoy bien y que le llamo mañana.",
               "audio": "esc14_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn4_b.mp3",
-              "respuesta_texto": "She'll ask what happened. Give me words."
+              "respuesta_texto": "She'll ask what happened. Give me words.",
+              "respuesta_es": "Me va a preguntar qué pasó. Dame palabras."
             },
             {
               "texto": "Don't tell her anything.",
+              "texto_es": "No le digas nada.",
               "audio": "esc14_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn4_c.mp3",
-              "respuesta_texto": "She's going to call me nine more times tonight."
+              "respuesta_texto": "She's going to call me nine more times tonight.",
+              "respuesta_es": "Me va a llamar otras nueve veces hoy."
             }
           ]
         },
@@ -1080,27 +1332,34 @@
           "id": "a3bn5",
           "audio": "esc14_a3bn5.mp3",
           "texto": "Are you going to have problems every time now? Because of this?",
+          "texto_es": "¿Ahora vas a tener problemas siempre? ¿Por esto?",
           "opciones": [
             {
               "texto": "Probably, until I file something called a redress number. They gave me the website.",
+              "texto_es": "Seguramente, hasta que tramite algo que se llama número de «redress». Me dieron la página.",
               "audio": "esc14_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn5_a.mp3",
-              "respuesta_texto": "Then do it next week. Don't put it off like the passport."
+              "respuesta_texto": "Then do it next week. Don't put it off like the passport.",
+              "respuesta_es": "Entonces hazlo la próxima semana. No lo dejes para después como el pasaporte."
             },
             {
               "texto": "Maybe. They said it might happen again.",
+              "texto_es": "A lo mejor. Dijeron que podía volver a pasar.",
               "audio": "esc14_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn5_b.mp3",
-              "respuesta_texto": "Then let's fix it while you're here. I'll sit with you."
+              "respuesta_texto": "Then let's fix it while you're here. I'll sit with you.",
+              "respuesta_es": "Entonces lo arreglamos mientras estés aquí. Me siento contigo."
             },
             {
               "texto": "I hope not. We'll see.",
+              "texto_es": "Espero que no. Ya veremos.",
               "audio": "esc14_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn5_c.mp3",
-              "respuesta_texto": "'We'll see' is how it happens again."
+              "respuesta_texto": "'We'll see' is how it happens again.",
+              "respuesta_es": "Con «ya veremos» es como vuelve a pasar."
             }
           ]
         },
@@ -1108,27 +1367,34 @@
           "id": "a3bn6",
           "audio": "esc14_a3bn6.mp3",
           "texto": "I feel terrible. I've been imagining you in a cell.",
+          "texto_es": "Me siento fatal. Te he estado imaginando en una celda.",
           "opciones": [
             {
               "texto": "It wasn't a cell. Plastic chairs and no windows. The officer was decent about it.",
+              "texto_es": "No era una celda. Sillas de plástico y sin ventanas. El oficial se portó bien.",
               "audio": "esc14_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn6_a.mp3",
-              "respuesta_texto": "Okay. Okay, that's better than what I pictured."
+              "respuesta_texto": "Okay. Okay, that's better than what I pictured.",
+              "respuesta_es": "Bueno. Bueno, es mejor que lo que me imaginaba."
             },
             {
               "texto": "It wasn't that bad. Just long.",
+              "texto_es": "No estuvo tan mal. Nada más largo.",
               "audio": "esc14_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn6_b.mp3",
-              "respuesta_texto": "Tell me one detail so I stop imagining things."
+              "respuesta_texto": "Tell me one detail so I stop imagining things.",
+              "respuesta_es": "Dime un detalle para que deje de imaginarme cosas."
             },
             {
               "texto": "It was awful.",
+              "texto_es": "Fue horrible.",
               "audio": "esc14_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn6_c.mp3",
-              "respuesta_texto": "Now I'm going to be up all night."
+              "respuesta_texto": "Now I'm going to be up all night.",
+              "respuesta_es": "Ahora no voy a dormir en toda la noche."
             }
           ]
         },
@@ -1136,27 +1402,34 @@
           "id": "a3bn7",
           "audio": "esc14_a3bn7.mp3",
           "texto": "My phone's at nine percent too. Anything else before we hang up?",
+          "texto_es": "Mi celular también está al nueve por ciento. ¿Algo más antes de colgar?",
           "opciones": [
             {
               "texto": "Flight number first, then everything else can wait. Sending it now.",
+              "texto_es": "Primero el número de vuelo, lo demás puede esperar. Te lo mando ahorita.",
               "audio": "esc14_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn7_a.mp3",
-              "respuesta_texto": "Got it. See you at eight. I'm bringing coffee."
+              "respuesta_texto": "Got it. See you at eight. I'm bringing coffee.",
+              "respuesta_es": "Ya lo tengo. Nos vemos a las ocho. Llevo café."
             },
             {
               "texto": "No, that's it. See you tomorrow.",
+              "texto_es": "No, es todo. Nos vemos mañana.",
               "audio": "esc14_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn7_b.mp3",
-              "respuesta_texto": "Send the number before you hang up."
+              "respuesta_texto": "Send the number before you hang up.",
+              "respuesta_es": "Mándame el número antes de colgar."
             },
             {
               "texto": "Let's just talk tomorrow.",
+              "texto_es": "Mejor hablamos mañana.",
               "audio": "esc14_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn7_c.mp3",
-              "respuesta_texto": "Send me the number! I'm not guessing at a terminal again."
+              "respuesta_texto": "Send me the number! I'm not guessing at a terminal again.",
+              "respuesta_es": "¡Mándame el número! No voy a volver a adivinar en una terminal."
             }
           ]
         },
@@ -1164,27 +1437,34 @@
           "id": "a3bn8",
           "audio": "esc14_a3bn8.mp3",
           "texto": "Okay. I love you. Don't sleep on the airport floor, get the hotel.",
+          "texto_es": "Bueno. Te quiero. No duermas en el piso del aeropuerto, vete al hotel.",
           "opciones": [
             {
               "texto": "I've got the voucher, shuttle's at door four. Love you. Go home.",
+              "texto_es": "Tengo el vale, el transporte sale de la puerta cuatro. Te quiero. Vete a la casa.",
               "audio": "esc14_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc14_a3bn8_a.mp3",
-              "respuesta_texto": "Go. Goodnight."
+              "respuesta_texto": "Go. Goodnight.",
+              "respuesta_es": "Vete. Buenas noches."
             },
             {
               "texto": "I'll get the hotel. Goodnight.",
+              "texto_es": "Me voy al hotel. Buenas noches.",
               "audio": "esc14_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc14_a3bn8_b.mp3",
-              "respuesta_texto": "Promise me you'll actually go."
+              "respuesta_texto": "Promise me you'll actually go.",
+              "respuesta_es": "Prométeme que de verdad vas a ir."
             },
             {
               "texto": "I'll be fine right here.",
+              "texto_es": "Aquí estoy bien.",
               "audio": "esc14_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc14_a3bn8_c.mp3",
-              "respuesta_texto": "You're forty-one years old. Get the hotel."
+              "respuesta_texto": "You're forty-one years old. Get the hotel.",
+              "respuesta_es": "Tienes cuarenta y un años. Vete al hotel."
             }
           ]
         }
@@ -1198,6 +1478,7 @@
       "min": 25,
       "audio": "esc14_fin_bueno.mp3",
       "texto": "Cleared in forty minutes, rebooked without a fee, hotel voucher, and I filed the redress thing the week I got back. Last trip they waved me through in nine seconds.",
+      "texto_es": "Libre en cuarenta minutos, vuelo cambiado sin cargo, vale de hotel, y tramité lo del «redress» la misma semana que regresé. En el último viaje me dejaron pasar en nueve segundos.",
       "aprendizaje": "La frase más útil frente a una autoridad en inglés es 'I didn't understand, could you repeat that more slowly?'. Practicaste contestar con fechas exactas y pedir cosas en vez de exigirlas."
     },
     {
@@ -1205,6 +1486,7 @@
       "min": 6,
       "audio": "esc14_fin_triste.mp3",
       "texto": "Two hours, missed connection, six a.m. flight. Nobody was rude and nothing got fixed. I still haven't filed the form.",
+      "texto_es": "Dos horas, conexión perdida, vuelo a las seis de la mañana. Nadie fue grosero y nada se arregló. Todavía no lleno el formulario.",
       "aprendizaje": "Contestar vago alarga todo. 'About two weeks' cuesta más que una fecha."
     },
     {
@@ -1212,6 +1494,7 @@
       "min": -40,
       "audio": "esc14_fin_malo.mp3",
       "texto": "Interview length noted on the record. Four hours, no voucher, because I never asked for one. My sister waited at arrivals until two and I told her it was her letter's fault.",
+      "texto_es": "Lo que duró la entrevista quedó registrado. Cuatro horas y sin vale, porque nunca lo pedí. Mi hermana esperó en llegadas hasta las dos y yo le dije que había sido por su carta.",
       "aprendizaje": "El tono es parte de la respuesta. En inglés practicaste discutir con una autoridad y lo que cuesta exactamente."
     }
   ]

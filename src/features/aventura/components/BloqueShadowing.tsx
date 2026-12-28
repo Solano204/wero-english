@@ -3,10 +3,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Button, Card } from '@/shared/ui';
 import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { PuntosRepeticion } from '@/shared/ui/fx/PuntosRepeticion';
+import { Traduccion } from '@/features/aventura/components/Traduccion';
 import { color, font, space } from '@/theme';
 
 interface Props {
   opcionTexto: string;
+  traduccion?: string;
   /** The audio of the line to repeat. Without it (or before it is on the phone) there is no listen button. */
   audio?: string | null;
   /** The line is playing right now: the repetitions have not started. */
@@ -25,6 +27,7 @@ interface Props {
  */
 export function BloqueShadowing({
   opcionTexto,
+  traduccion,
   audio = null,
   oyendo = false,
   ronda,
@@ -40,6 +43,7 @@ export function BloqueShadowing({
     <Card style={styles.card}>
       <Text style={styles.etiqueta}>{oyendo ? 'Tu turno · Escucha primero' : 'Tu turno · Repite en voz alta'}</Text>
       <Text style={styles.frase}>{opcionTexto}</Text>
+      {traduccion ? <Traduccion texto={traduccion} /> : null}
       {audio && hayAudio ? <AudioButton path={audio} size="sm" label="Escuchar la frase" /> : null}
 
       <View style={styles.repeticionZona}>

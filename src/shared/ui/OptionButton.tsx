@@ -42,6 +42,8 @@ interface Props {
    * oírla antes de elegirla; tocarlo no la elige.
    */
   audio?: string | null;
+  /** El español de la opción, más chico y debajo (Aventura). */
+  traduccion?: string;
 }
 
 /** Hueco fijo a la derecha para la marca de acierto o de fallo: así el texto no se reacomoda al aparecer. */
@@ -66,6 +68,7 @@ export function OptionButton({
   alMedir,
   vaciada = false,
   audio = null,
+  traduccion,
 }: Props) {
   const enter = useSharedValue(0);
   const veredicto = useSharedValue(0);
@@ -111,8 +114,9 @@ export function OptionButton({
     onPress();
   };
 
+  const leida = traduccion ? `${label}. ${traduccion}` : label;
   const etiqueta =
-    state === 'correct' ? `${label}. Correcta` : state === 'wrong' ? `${label}. No era esta` : label;
+    state === 'correct' ? `${leida}. Correcta` : state === 'wrong' ? `${leida}. No era esta` : leida;
 
   const boton = (
     <Presionable
@@ -158,6 +162,7 @@ export function OptionButton({
           >
             {label}
           </Text>
+          {traduccion ? <Text style={styles.traduccion}>{traduccion}</Text> : null}
           <Animated.View style={[styles.marca, simbolo]} pointerEvents="none">
             {state === 'correct' ? <Icon name="check" size="md" color={color.correct} /> : null}
             {state === 'wrong' ? <Icon name="close" size="md" color={color.wrong} /> : null}
@@ -202,6 +207,7 @@ const styles = StyleSheet.create({
     lineHeight: font.size.fila * 1.4,
     color: color.text,
   },
+  traduccion: { fontFamily: font.family.body, fontSize: font.size.sm, lineHeight: font.size.sm * 1.4, color: color.textMuted },
   textoOk: { color: color.correctDeep },
   textoMal: { color: color.wrongDeep },
   textoAtenuado: { color: color.textMuted },

@@ -20,27 +20,34 @@
           "id": "a1n1",
           "audio": "esc11_a1n1.mp3",
           "texto": "Tono and I already talked. We think selling is the obvious thing.",
+          "texto_es": "Toño y yo ya hablamos. Creemos que lo obvio es vender.",
           "opciones": [
             {
               "texto": "Hold on. You two talked and then you came to tell me. Which one is it?",
+              "texto_es": "Espera. Ustedes dos hablaron y luego viniste a avisarme. ¿Cómo está eso?",
               "audio": "esc11_a1n1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n1_a.mp3",
-              "respuesta_texto": "...Okay. That's fair. We talked first."
+              "respuesta_texto": "...Okay. That's fair. We talked first.",
+              "respuesta_es": "...Está bien. Es justo. Hablamos primero nosotros."
             },
             {
               "texto": "When did you two talk about this?",
+              "texto_es": "¿Cuándo hablaron de esto?",
               "audio": "esc11_a1n1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n1_b.mp3",
-              "respuesta_texto": "Tuesday. At his house."
+              "respuesta_texto": "Tuesday. At his house.",
+              "respuesta_es": "El martes. En su casa."
             },
             {
               "texto": "If you both agree, then fine.",
+              "texto_es": "Si los dos están de acuerdo, pues ya.",
               "audio": "esc11_a1n1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n1_c.mp3",
-              "respuesta_texto": "Don't do that. Don't give up in the first minute."
+              "respuesta_texto": "Don't do that. Don't give up in the first minute.",
+              "respuesta_es": "No hagas eso. No te rindas en el primer minuto."
             }
           ]
         },
@@ -48,27 +55,34 @@
           "id": "a1n2",
           "audio": "esc11_a1n2.mp3",
           "texto": "It's two against one anyway. I'm trying to save you a fight.",
+          "texto_es": "De todos modos son dos contra uno. Te quiero ahorrar una pelea.",
           "opciones": [
             {
               "texto": "It's not a vote, it's a third each. Save me the fight by including me, not counting me.",
+              "texto_es": "No es una votación, es un tercio cada quien. Ahórrame la pelea incluyéndome, no contándome.",
               "audio": "esc11_a1n2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n2_a.mp3",
-              "respuesta_texto": "A third each. Yes. You're right about the legal part."
+              "respuesta_texto": "A third each. Yes. You're right about the legal part.",
+              "respuesta_es": "Un tercio cada quien. Sí. En la parte legal tienes razón."
             },
             {
               "texto": "Is that how we're doing this? Counting?",
+              "texto_es": "¿Así lo vamos a hacer? ¿Contando?",
               "audio": "esc11_a1n2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n2_b.mp3",
-              "respuesta_texto": "I didn't want to count. Tono counts."
+              "respuesta_texto": "I didn't want to count. Tono counts.",
+              "respuesta_es": "Yo no quería contar. Toño cuenta."
             },
             {
               "texto": "Then why are you even here?",
+              "texto_es": "¿Entonces para qué viniste?",
               "audio": "esc11_a1n2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n2_c.mp3",
-              "respuesta_texto": "Because I didn't want you to hear it from him."
+              "respuesta_texto": "Because I didn't want you to hear it from him.",
+              "respuesta_es": "Porque no quería que lo oyeras de él."
             }
           ]
         },
@@ -76,27 +90,34 @@
           "id": "a1n3",
           "audio": "esc11_a1n3.mp3",
           "texto": "The house needs a roof, it needs everything. It's a money pit.",
+          "texto_es": "La casa necesita techo, necesita todo. Es un barril sin fondo.",
           "opciones": [
             {
               "texto": "Maybe. Has anybody had it looked at, or is that Tono's number?",
+              "texto_es": "A lo mejor. ¿Alguien la fue a revisar, o ese es el número de Toño?",
               "audio": "esc11_a1n3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n3_a.mp3",
-              "respuesta_texto": "It's Tono's number. He talked to a guy."
+              "respuesta_texto": "It's Tono's number. He talked to a guy.",
+              "respuesta_es": "Es el número de Toño. Habló con alguien."
             },
             {
               "texto": "How much does the roof actually cost?",
+              "texto_es": "¿Cuánto cuesta el techo en realidad?",
               "audio": "esc11_a1n3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n3_b.mp3",
-              "respuesta_texto": "He said two hundred thousand. He didn't show me a quote."
+              "respuesta_texto": "He said two hundred thousand. He didn't show me a quote.",
+              "respuesta_es": "Dijo que doscientos mil. No me enseñó ninguna cotización."
             },
             {
               "texto": "Then there's nothing to discuss.",
+              "texto_es": "Entonces no hay nada que discutir.",
               "audio": "esc11_a1n3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n3_c.mp3",
-              "respuesta_texto": "I expected more of an argument from you."
+              "respuesta_texto": "I expected more of an argument from you.",
+              "respuesta_es": "Esperaba que discutieras más."
             }
           ]
         },
@@ -104,27 +125,34 @@
           "id": "a1n4",
           "audio": "esc11_a1n4.mp3",
           "texto": "You're the one who lived with her the last two years. Doesn't that make it harder?",
+          "texto_es": "Tú viviste con ella los últimos dos años. ¿No lo hace más difícil?",
           "opciones": [
             {
               "texto": "It does, and I'm not going to pretend it doesn't. I slept in that back room.",
+              "texto_es": "Sí, y no voy a fingir que no. Yo dormía en ese cuarto de atrás.",
               "audio": "esc11_a1n4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n4_a.mp3",
-              "respuesta_texto": "I know you did. Tono forgets that part on purpose."
+              "respuesta_texto": "I know you did. Tono forgets that part on purpose.",
+              "respuesta_es": "Ya sé que sí. A Toño se le olvida esa parte a propósito."
             },
             {
               "texto": "Yes. It makes it harder.",
+              "texto_es": "Sí. Lo hace más difícil.",
               "audio": "esc11_a1n4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n4_b.mp3",
-              "respuesta_texto": "Then say that in front of him, not just to me."
+              "respuesta_texto": "Then say that in front of him, not just to me.",
+              "respuesta_es": "Entonces dilo enfrente de él, no nada más conmigo."
             },
             {
               "texto": "It doesn't change the math.",
+              "texto_es": "No cambia las cuentas.",
               "audio": "esc11_a1n4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n4_c.mp3",
-              "respuesta_texto": "It changes something. Don't be noble about it."
+              "respuesta_texto": "It changes something. Don't be noble about it.",
+              "respuesta_es": "Algo cambia. No te hagas el noble."
             }
           ]
         },
@@ -132,27 +160,34 @@
           "id": "a1n5",
           "audio": "esc11_a1n5.mp3",
           "texto": "Do you want the house? Because if you want it, say it out loud now.",
+          "texto_es": "¿Quieres la casa? Porque si la quieres, dilo en voz alta ahorita.",
           "opciones": [
             {
               "texto": "I want it. And I'd buy you both out over time, with a paper and a date.",
+              "texto_es": "La quiero. Y les compraría su parte con el tiempo, con un papel y una fecha.",
               "audio": "esc11_a1n5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n5_a.mp3",
-              "respuesta_texto": "With a paper. Okay. That he might listen to."
+              "respuesta_texto": "With a paper. Okay. That he might listen to.",
+              "respuesta_es": "Con un papel. Bueno. A eso a lo mejor sí te hace caso."
             },
             {
               "texto": "I think I do. I need to know what it would cost.",
+              "texto_es": "Creo que sí. Necesito saber cuánto costaría.",
               "audio": "esc11_a1n5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n5_b.mp3",
-              "respuesta_texto": "Then get a real number before Sunday."
+              "respuesta_texto": "Then get a real number before Sunday.",
+              "respuesta_es": "Entonces consigue un número de verdad antes del domingo."
             },
             {
               "texto": "I don't know what I want.",
+              "texto_es": "No sé qué quiero.",
               "audio": "esc11_a1n5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n5_c.mp3",
-              "respuesta_texto": "Then the two of us are going to decide it for you."
+              "respuesta_texto": "Then the two of us are going to decide it for you.",
+              "respuesta_es": "Entonces lo vamos a decidir nosotros dos por ti."
             }
           ]
         },
@@ -160,27 +195,34 @@
           "id": "a1n6",
           "audio": "esc11_a1n6.mp3",
           "texto": "Tono has debts. He needs his third this year, not in five.",
+          "texto_es": "Toño tiene deudas. Necesita su tercio este año, no en cinco.",
           "opciones": [
             {
               "texto": "Then that's the real reason, and we should be talking about that, not the roof.",
+              "texto_es": "Entonces esa es la verdadera razón, y deberíamos hablar de eso, no del techo.",
               "audio": "esc11_a1n6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n6_a.mp3",
-              "respuesta_texto": "...Yeah. The roof is the polite version."
+              "respuesta_texto": "...Yeah. The roof is the polite version.",
+              "respuesta_es": "...Sí. El techo es la versión educada."
             },
             {
               "texto": "How much does he need?",
+              "texto_es": "¿Cuánto necesita?",
               "audio": "esc11_a1n6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n6_b.mp3",
-              "respuesta_texto": "He won't say. That's how I know it's bad."
+              "respuesta_texto": "He won't say. That's how I know it's bad.",
+              "respuesta_es": "No quiere decir. Por eso sé que está grave."
             },
             {
               "texto": "That's his problem, not the house's.",
+              "texto_es": "Eso es problema de él, no de la casa.",
               "audio": "esc11_a1n6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n6_c.mp3",
-              "respuesta_texto": "He's your brother. Try that sentence again."
+              "respuesta_texto": "He's your brother. Try that sentence again.",
+              "respuesta_es": "Es tu hermano. Vuelve a intentar esa frase."
             }
           ]
         },
@@ -188,27 +230,34 @@
           "id": "a1n7",
           "audio": "esc11_a1n7.mp3",
           "texto": "If you fight this, it goes to lawyers and we all get less.",
+          "texto_es": "Si peleas esto, se va con abogados y a todos nos toca menos.",
           "opciones": [
             {
               "texto": "I'm not fighting. I'm asking for two weeks and one honest number from each of us.",
+              "texto_es": "No estoy peleando. Pido dos semanas y un número honesto de cada uno.",
               "audio": "esc11_a1n7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n7_a.mp3",
-              "respuesta_texto": "Two weeks. I can hold him for two weeks."
+              "respuesta_texto": "Two weeks. I can hold him for two weeks.",
+              "respuesta_es": "Dos semanas. Dos semanas sí lo puedo detener."
             },
             {
               "texto": "Nobody said anything about lawyers.",
+              "texto_es": "Nadie habló de abogados.",
               "audio": "esc11_a1n7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n7_b.mp3",
-              "respuesta_texto": "He did. On Tuesday."
+              "respuesta_texto": "He did. On Tuesday.",
+              "respuesta_es": "Él sí. El martes."
             },
             {
               "texto": "Then let it go to lawyers.",
+              "texto_es": "Pues que se vaya con abogados.",
               "audio": "esc11_a1n7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n7_c.mp3",
-              "respuesta_texto": "You don't mean that. Don't say it where I can repeat it."
+              "respuesta_texto": "You don't mean that. Don't say it where I can repeat it.",
+              "respuesta_es": "No lo dices en serio. No lo digas donde yo lo pueda repetir."
             }
           ]
         },
@@ -216,27 +265,34 @@
           "id": "a1n8",
           "audio": "esc11_a1n8.mp3",
           "texto": "Sunday at Mom's. The three of us. Can you be calm?",
+          "texto_es": "El domingo en casa de mamá. Los tres. ¿Puedes estar tranquilo?",
           "opciones": [
             {
               "texto": "I'll be calm and I'll bring numbers. Ask him to bring the roof quote.",
+              "texto_es": "Voy a estar tranquilo y voy a llevar números. Pídele que lleve la cotización del techo.",
               "audio": "esc11_a1n8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a1n8_a.mp3",
-              "respuesta_texto": "I'll ask. He won't have it, and that'll be useful."
+              "respuesta_texto": "I'll ask. He won't have it, and that'll be useful.",
+              "respuesta_es": "Le digo. No la va a tener, y eso va a servir."
             },
             {
               "texto": "I'll be there.",
+              "texto_es": "Ahí voy a estar.",
               "audio": "esc11_a1n8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a1n8_b.mp3",
-              "respuesta_texto": "Be there with something in your hand. He will."
+              "respuesta_texto": "Be there with something in your hand. He will.",
+              "respuesta_es": "Ve con algo en la mano. Él va a llevar algo."
             },
             {
               "texto": "I'll be as calm as he is.",
+              "texto_es": "Voy a estar tan tranquilo como él.",
               "audio": "esc11_a1n8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a1n8_c.mp3",
-              "respuesta_texto": "Then it'll be over in ten minutes."
+              "respuesta_texto": "Then it'll be over in ten minutes.",
+              "respuesta_es": "Entonces se va a acabar en diez minutos."
             }
           ]
         }
@@ -258,27 +314,34 @@
           "id": "a2an1",
           "audio": "esc11_a2an1.mp3",
           "texto": "Before anybody talks: I need cash. That's my position, that's it.",
+          "texto_es": "Antes de que alguien hable: necesito dinero. Esa es mi posición y ya.",
           "opciones": [
             {
               "texto": "Then let's start there instead of the roof. How much and by when?",
+              "texto_es": "Entonces empecemos por ahí y no por el techo. ¿Cuánto y para cuándo?",
               "audio": "esc11_a2an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an1_a.mp3",
-              "respuesta_texto": "...Four hundred, by August. That's the whole thing."
+              "respuesta_texto": "...Four hundred, by August. That's the whole thing.",
+              "respuesta_es": "...Cuatrocientos, para agosto. Eso es todo."
             },
             {
               "texto": "Okay. How much do you need?",
+              "texto_es": "Está bien. ¿Cuánto necesitas?",
               "audio": "esc11_a2an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an1_b.mp3",
-              "respuesta_texto": "Enough that waiting five years doesn't work for me."
+              "respuesta_texto": "Enough that waiting five years doesn't work for me.",
+              "respuesta_es": "Lo suficiente para que esperar cinco años no me sirva."
             },
             {
               "texto": "Everybody needs cash, Tono.",
+              "texto_es": "Todos necesitamos dinero, Toño.",
               "audio": "esc11_a2an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an1_c.mp3",
-              "respuesta_texto": "Not like this they don't. Don't do that."
+              "respuesta_texto": "Not like this they don't. Don't do that.",
+              "respuesta_es": "No así. No hagas eso."
             }
           ]
         },
@@ -286,27 +349,34 @@
           "id": "a2an2",
           "audio": "esc11_a2an2.mp3",
           "texto": "You got to live there for free for two years. Let's talk about that.",
+          "texto_es": "Tú viviste ahí gratis dos años. Hablemos de eso.",
           "opciones": [
             {
               "texto": "Here's the account. I paid the utilities, her medicine and the nurse. Read it.",
+              "texto_es": "Aquí está la cuenta. Pagué los servicios, sus medicinas y la enfermera. Léela.",
               "audio": "esc11_a2an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an2_a.mp3",
-              "respuesta_texto": "...This is more than I thought. Okay."
+              "respuesta_texto": "...This is more than I thought. Okay.",
+              "respuesta_es": "...Es más de lo que pensaba. Está bien."
             },
             {
               "texto": "I was taking care of her, not living for free.",
+              "texto_es": "La estaba cuidando, no viviendo gratis.",
               "audio": "esc11_a2an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an2_b.mp3",
-              "respuesta_texto": "Prove it. You keep saying it and never showing it."
+              "respuesta_texto": "Prove it. You keep saying it and never showing it.",
+              "respuesta_es": "Demuéstralo. Siempre lo dices y nunca lo enseñas."
             },
             {
               "texto": "That's a disgusting thing to say.",
+              "texto_es": "Qué cosa tan fea acabas de decir.",
               "audio": "esc11_a2an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an2_c.mp3",
-              "respuesta_texto": "It's a question. You turned it into an insult."
+              "respuesta_texto": "It's a question. You turned it into an insult.",
+              "respuesta_es": "Es una pregunta. Tú la volviste un insulto."
             }
           ]
         },
@@ -314,27 +384,34 @@
           "id": "a2an3",
           "audio": "esc11_a2an3.mp3",
           "texto": "Where's this appraisal from? Did you pick the guy?",
+          "texto_es": "¿De dónde salió este avalúo? ¿Tú escogiste al señor?",
           "opciones": [
             {
               "texto": "Mariana picked him. Call anybody you want and we'll average the two.",
+              "texto_es": "Lo escogió Mariana. Llama a quien quieras y sacamos el promedio de los dos.",
               "audio": "esc11_a2an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an3_a.mp3",
-              "respuesta_texto": "Average the two. Fine. That I can't argue with."
+              "respuesta_texto": "Average the two. Fine. That I can't argue with.",
+              "respuesta_es": "El promedio de los dos. Bueno. Eso no lo puedo discutir."
             },
             {
               "texto": "He's a licensed appraiser. Here's his number.",
+              "texto_es": "Es un valuador con licencia. Aquí está su número.",
               "audio": "esc11_a2an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an3_b.mp3",
-              "respuesta_texto": "I'll call him myself."
+              "respuesta_texto": "I'll call him myself.",
+              "respuesta_es": "Yo mismo lo voy a llamar."
             },
             {
               "texto": "You didn't bring one at all, so don't start.",
+              "texto_es": "Tú ni trajiste uno, así que no empieces.",
               "audio": "esc11_a2an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an3_c.mp3",
-              "respuesta_texto": "Here we go. Ten minutes in."
+              "respuesta_texto": "Here we go. Ten minutes in.",
+              "respuesta_es": "Ya vamos a empezar. A los diez minutos."
             }
           ]
         },
@@ -342,27 +419,34 @@
           "id": "a2an4",
           "audio": "esc11_a2an4.mp3",
           "texto": "Your payment plan has me waiting six years for my own inheritance.",
+          "texto_es": "Tu plan de pagos me tiene esperando seis años por mi propia herencia.",
           "opciones": [
             {
               "texto": "Then I'll take a loan against the house and pay you in August. You get your number.",
+              "texto_es": "Entonces saco un préstamo sobre la casa y te pago en agosto. Te toca tu número.",
               "audio": "esc11_a2an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an4_a.mp3",
-              "respuesta_texto": "You'd take a loan? On yourself?"
+              "respuesta_texto": "You'd take a loan? On yourself?",
+              "respuesta_es": "¿Sacarías un préstamo? ¿A tu nombre?"
             },
             {
               "texto": "What timeline would work for you?",
+              "texto_es": "¿Qué plazo te serviría?",
               "audio": "esc11_a2an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an4_b.mp3",
-              "respuesta_texto": "This year. It has to be this year."
+              "respuesta_texto": "This year. It has to be this year.",
+              "respuesta_es": "Este año. Tiene que ser este año."
             },
             {
               "texto": "It's not just yours, it's a third yours.",
+              "texto_es": "No es solo tuya, un tercio es tuyo.",
               "audio": "esc11_a2an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an4_c.mp3",
-              "respuesta_texto": "That's the most lawyer thing anybody's said today."
+              "respuesta_texto": "That's the most lawyer thing anybody's said today.",
+              "respuesta_es": "Es lo más de abogado que alguien ha dicho hoy."
             }
           ]
         },
@@ -370,27 +454,34 @@
           "id": "a2an5",
           "audio": "esc11_a2an5.mp3",
           "texto": "Mariana, you've been quiet. Whose side are you on?",
+          "texto_es": "Mariana, has estado callada. ¿De qué lado estás?",
           "opciones": [
             {
               "texto": "She doesn't need a side. She needs us to put two real numbers next to each other.",
+              "texto_es": "Ella no necesita un lado. Necesita que pongamos dos números reales uno junto al otro.",
               "audio": "esc11_a2an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an5_a.mp3",
-              "respuesta_texto": "Mariana: thank you. That's what I've been trying to say since Tuesday."
+              "respuesta_texto": "Mariana: thank you. That's what I've been trying to say since Tuesday.",
+              "respuesta_es": "Mariana: gracias. Eso quiero decir desde el martes."
             },
             {
               "texto": "Let her say it herself.",
+              "texto_es": "Deja que lo diga ella.",
               "audio": "esc11_a2an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an5_b.mp3",
-              "respuesta_texto": "Mariana: I want the house to stay in the family and Tono to get paid."
+              "respuesta_texto": "Mariana: I want the house to stay in the family and Tono to get paid.",
+              "respuesta_es": "Mariana: quiero que la casa se quede en la familia y que a Toño se le pague."
             },
             {
               "texto": "She already picked yours. On Tuesday.",
+              "texto_es": "Ella ya escogió el tuyo. El martes.",
               "audio": "esc11_a2an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an5_c.mp3",
-              "respuesta_texto": "Mariana: don't use me as a weapon, either of you."
+              "respuesta_texto": "Mariana: don't use me as a weapon, either of you.",
+              "respuesta_es": "Mariana: no me usen como arma, ninguno de los dos."
             }
           ]
         },
@@ -398,27 +489,34 @@
           "id": "a2an6",
           "audio": "esc11_a2an6.mp3",
           "texto": "If you get the house, what happens to her things? Her furniture, her photos.",
+          "texto_es": "Si te quedas con la casa, ¿qué pasa con sus cosas? Sus muebles, sus fotos.",
           "opciones": [
             {
               "texto": "Everything stays until the three of us go through it together. One Saturday, all of us.",
+              "texto_es": "Todo se queda hasta que lo revisemos los tres juntos. Un sábado, todos.",
               "audio": "esc11_a2an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an6_a.mp3",
-              "respuesta_texto": "One Saturday. Yeah. I'd want to be there for that."
+              "respuesta_texto": "One Saturday. Yeah. I'd want to be there for that.",
+              "respuesta_es": "Un sábado. Sí. Para eso sí quisiera estar."
             },
             {
               "texto": "We'd split everything evenly.",
+              "texto_es": "Lo repartiríamos todo parejo.",
               "audio": "esc11_a2an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an6_b.mp3",
-              "respuesta_texto": "I don't want it split. I want to be in the room."
+              "respuesta_texto": "I don't want it split. I want to be in the room.",
+              "respuesta_es": "No quiero que se reparta. Quiero estar en el cuarto."
             },
             {
               "texto": "I'd keep what's in the house.",
+              "texto_es": "Me quedaría con lo que hay en la casa.",
               "audio": "esc11_a2an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an6_c.mp3",
-              "respuesta_texto": "That's exactly what I was afraid of."
+              "respuesta_texto": "That's exactly what I was afraid of.",
+              "respuesta_es": "Eso es justo lo que me daba miedo."
             }
           ]
         },
@@ -426,27 +524,34 @@
           "id": "a2an7",
           "audio": "esc11_a2an7.mp3",
           "texto": "Say it plain: are you asking us for a favor or offering us a deal?",
+          "texto_es": "Dilo claro: ¿nos estás pidiendo un favor o nos ofreces un trato?",
           "opciones": [
             {
               "texto": "A deal. You get market value for your third, in cash, this year, on paper.",
+              "texto_es": "Un trato. Te toca el valor de mercado de tu tercio, en efectivo, este año, por escrito.",
               "audio": "esc11_a2an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an7_a.mp3",
-              "respuesta_texto": "On paper, this year. Write it tonight and I'll sign Thursday."
+              "respuesta_texto": "On paper, this year. Write it tonight and I'll sign Thursday.",
+              "respuesta_es": "Por escrito, este año. Escríbelo hoy y lo firmo el jueves."
             },
             {
               "texto": "I'm asking you to let me keep the house.",
+              "texto_es": "Les pido que me dejen quedarme con la casa.",
               "audio": "esc11_a2an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an7_b.mp3",
-              "respuesta_texto": "Asking is weaker. Make it a deal."
+              "respuesta_texto": "Asking is weaker. Make it a deal.",
+              "respuesta_es": "Pedir es más débil. Hazlo un trato."
             },
             {
               "texto": "I'm asking as your brother.",
+              "texto_es": "Te lo pido como hermano.",
               "audio": "esc11_a2an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an7_c.mp3",
-              "respuesta_texto": "That's the favor version. That's where families break."
+              "respuesta_texto": "That's the favor version. That's where families break.",
+              "respuesta_es": "Esa es la versión del favor. Ahí es donde se rompen las familias."
             }
           ]
         },
@@ -454,27 +559,34 @@
           "id": "a2an8",
           "audio": "esc11_a2an8.mp3",
           "texto": "One condition. Mom's name goes on the papers too. She lives out her life there.",
+          "texto_es": "Una condición. El nombre de mamá también va en los papeles. Ahí vive hasta el final.",
           "opciones": [
             {
               "texto": "Agreed, in writing, before anything else gets signed. That's not even a condition, it's the point.",
+              "texto_es": "De acuerdo, por escrito, antes de que se firme otra cosa. Eso ni es condición, es de lo que se trata.",
               "audio": "esc11_a2an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2an8_a.mp3",
-              "respuesta_texto": "Then we're done. Shake my hand before Mariana cries."
+              "respuesta_texto": "Then we're done. Shake my hand before Mariana cries.",
+              "respuesta_es": "Entonces ya terminamos. Dame la mano antes de que llore Mariana."
             },
             {
               "texto": "Of course she stays. I'd never move Mom.",
+              "texto_es": "Claro que se queda. Nunca sacaría a mamá.",
               "audio": "esc11_a2an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2an8_b.mp3",
-              "respuesta_texto": "In writing, though. Not 'of course'."
+              "respuesta_texto": "In writing, though. Not 'of course'.",
+              "respuesta_es": "Pero por escrito. No «claro que»."
             },
             {
               "texto": "She can stay as long as it works.",
+              "texto_es": "Se puede quedar mientras funcione.",
               "audio": "esc11_a2an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2an8_c.mp3",
-              "respuesta_texto": "'As long as it works.' No. Her name goes on it."
+              "respuesta_texto": "'As long as it works.' No. Her name goes on it.",
+              "respuesta_es": "«Mientras funcione.» No. Su nombre va ahí."
             }
           ]
         }
@@ -496,27 +608,34 @@
           "id": "a2bn1",
           "audio": "esc11_a2bn1.mp3",
           "texto": "Don't start. You didn't come Sunday and we had to move.",
+          "texto_es": "No empieces. No viniste el domingo y teníamos que avanzar.",
           "opciones": [
             {
               "texto": "I didn't come. You listed a house I own a third of. Both things are true.",
+              "texto_es": "No fui. Y ustedes pusieron en venta una casa de la que un tercio es mío. Las dos cosas son ciertas.",
               "audio": "esc11_a2bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn1_a.mp3",
-              "respuesta_texto": "...We listed it. We didn't sell it. There's a difference."
+              "respuesta_texto": "...We listed it. We didn't sell it. There's a difference.",
+              "respuesta_es": "...La pusimos en venta. No la vendimos. No es lo mismo."
             },
             {
               "texto": "You listed it without me? Legally?",
+              "texto_es": "¿La pusieron en venta sin mí? ¿Legalmente?",
               "audio": "esc11_a2bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn1_b.mp3",
-              "respuesta_texto": "We listed it. Nothing's signed with a buyer."
+              "respuesta_texto": "We listed it. Nothing's signed with a buyer.",
+              "respuesta_es": "La pusimos en venta. No hay nada firmado con un comprador."
             },
             {
               "texto": "You went behind my back.",
+              "texto_es": "Lo hicieron a mis espaldas.",
               "audio": "esc11_a2bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn1_c.mp3",
-              "respuesta_texto": "You went to the beach, is what you did."
+              "respuesta_texto": "You went to the beach, is what you did.",
+              "respuesta_es": "Tú te fuiste a la playa, eso hiciste."
             }
           ]
         },
@@ -524,27 +643,34 @@
           "id": "a2bn2",
           "audio": "esc11_a2bn2.mp3",
           "texto": "You've had three weeks to bring a number and you brought nothing.",
+          "texto_es": "Tuviste tres semanas para traer un número y no trajiste nada.",
           "opciones": [
             {
               "texto": "That's true. I was grieving and I was slow, and you were fast. Both cost something.",
+              "texto_es": "Es cierto. Yo estaba de luto y fui lento, y ustedes fueron rápidos. Las dos cosas costaron.",
               "audio": "esc11_a2bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn2_a.mp3",
-              "respuesta_texto": "Grieving. We were all grieving, hermano."
+              "respuesta_texto": "Grieving. We were all grieving, hermano.",
+              "respuesta_es": "De luto. Todos estábamos de luto, hermano."
             },
             {
               "texto": "I was going to bring one this week.",
+              "texto_es": "Iba a traer uno esta semana.",
               "audio": "esc11_a2bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn2_b.mp3",
-              "respuesta_texto": "This week the sign went up. That's the race you lost."
+              "respuesta_texto": "This week the sign went up. That's the race you lost.",
+              "respuesta_es": "Esta semana pusieron el letrero. Esa es la carrera que perdiste."
             },
             {
               "texto": "I don't have to perform for you.",
+              "texto_es": "No tengo que actuar para ustedes.",
               "audio": "esc11_a2bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn2_c.mp3",
-              "respuesta_texto": "No. You just had to show up once."
+              "respuesta_texto": "No. You just had to show up once.",
+              "respuesta_es": "No. Nada más tenías que venir una vez."
             }
           ]
         },
@@ -552,27 +678,34 @@
           "id": "a2bn3",
           "audio": "esc11_a2bn3.mp3",
           "texto": "The photos. They went in and photographed her room. I couldn't look.",
+          "texto_es": "Las fotos. Entraron y fotografiaron su cuarto. No pude verlas.",
           "opciones": [
             {
               "texto": "Then stop it with me today. Call them and pull the listing for two weeks.",
+              "texto_es": "Entonces detenlo conmigo hoy. Llámales y quita el anuncio dos semanas.",
               "audio": "esc11_a2bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn3_a.mp3",
-              "respuesta_texto": "Two weeks. I'd have to tell Mariana you asked properly."
+              "respuesta_texto": "Two weeks. I'd have to tell Mariana you asked properly.",
+              "respuesta_es": "Dos semanas. Tendría que decirle a Mariana que lo pediste bien."
             },
             {
               "texto": "Can we pause it? Just a pause.",
+              "texto_es": "¿Lo podemos pausar? Nada más una pausa.",
               "audio": "esc11_a2bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn3_b.mp3",
-              "respuesta_texto": "A pause costs us the season, they say."
+              "respuesta_texto": "A pause costs us the season, they say.",
+              "respuesta_es": "Dicen que una pausa nos cuesta la temporada."
             },
             {
               "texto": "You let them do that.",
+              "texto_es": "Tú los dejaste hacer eso.",
               "audio": "esc11_a2bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn3_c.mp3",
-              "respuesta_texto": "I signed a form. I didn't know they'd move her blanket."
+              "respuesta_texto": "I signed a form. I didn't know they'd move her blanket.",
+              "respuesta_es": "Firmé un papel. No sabía que iban a mover su cobija."
             }
           ]
         },
@@ -580,27 +713,34 @@
           "id": "a2bn4",
           "audio": "esc11_a2bn4.mp3",
           "texto": "If you want it, you have until the first offer. That's honest.",
+          "texto_es": "Si la quieres, tienes hasta la primera oferta. Eso es lo honesto.",
           "opciones": [
             {
               "texto": "Then I'll have a bank letter Monday and your number in cash by August.",
+              "texto_es": "Entonces el lunes tengo una carta del banco, y tu número en efectivo para agosto.",
               "audio": "esc11_a2bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn4_a.mp3",
-              "respuesta_texto": "Monday. Okay. Say that to Mariana so it's real."
+              "respuesta_texto": "Monday. Okay. Say that to Mariana so it's real.",
+              "respuesta_es": "El lunes. Está bien. Díselo a Mariana para que sea en serio."
             },
             {
               "texto": "How long until the first offer, realistically?",
+              "texto_es": "¿Cuánto falta para la primera oferta, siendo realistas?",
               "audio": "esc11_a2bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn4_b.mp3",
-              "respuesta_texto": "Three weeks in this neighborhood. Maybe less."
+              "respuesta_texto": "Three weeks in this neighborhood. Maybe less.",
+              "respuesta_es": "Tres semanas en esta colonia. A lo mejor menos."
             },
             {
               "texto": "I need more time than that.",
+              "texto_es": "Necesito más tiempo que eso.",
               "audio": "esc11_a2bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn4_c.mp3",
-              "respuesta_texto": "Time is what you've been spending."
+              "respuesta_texto": "Time is what you've been spending.",
+              "respuesta_es": "Tiempo es lo que te has estado gastando."
             }
           ]
         },
@@ -608,27 +748,34 @@
           "id": "a2bn5",
           "audio": "esc11_a2bn5.mp3",
           "texto": "Mom asked me if she has to move. I didn't have an answer for her.",
+          "texto_es": "Mamá me preguntó si se tiene que mudar. No supe qué contestarle.",
           "opciones": [
             {
               "texto": "Then that's the first thing on the paper, before any of our thirds. Her name, her life.",
+              "texto_es": "Entonces eso va primero en el papel, antes que los tercios. Su nombre, toda su vida.",
               "audio": "esc11_a2bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn5_a.mp3",
-              "respuesta_texto": "Her name on it. I hadn't thought of writing it down."
+              "respuesta_texto": "Her name on it. I hadn't thought of writing it down.",
+              "respuesta_es": "Con su nombre. No se me había ocurrido ponerlo por escrito."
             },
             {
               "texto": "What did you tell her?",
+              "texto_es": "¿Qué le dijiste?",
               "audio": "esc11_a2bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn5_b.mp3",
-              "respuesta_texto": "That it depends. That's what I told my mother."
+              "respuesta_texto": "That it depends. That's what I told my mother.",
+              "respuesta_es": "Que depende. Eso le dije a mi mamá."
             },
             {
               "texto": "You should have thought about that first.",
+              "texto_es": "Debiste pensar en eso primero.",
               "audio": "esc11_a2bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn5_c.mp3",
-              "respuesta_texto": "I did. Then I got a quote and stopped thinking."
+              "respuesta_texto": "I did. Then I got a quote and stopped thinking.",
+              "respuesta_es": "Lo pensé. Luego me dieron una cotización y dejé de pensar."
             }
           ]
         },
@@ -636,27 +783,34 @@
           "id": "a2bn6",
           "audio": "esc11_a2bn6.mp3",
           "texto": "Are you going to take us to court? Mariana thinks you will.",
+          "texto_es": "¿Nos vas a demandar? Mariana cree que sí.",
           "opciones": [
             {
               "texto": "No. I'm going to bring a bank letter and a date, and that's the whole weapon.",
+              "texto_es": "No. Voy a traer una carta del banco y una fecha, y esa es toda el arma.",
               "audio": "esc11_a2bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn6_a.mp3",
-              "respuesta_texto": "That's a better weapon, honestly."
+              "respuesta_texto": "That's a better weapon, honestly.",
+              "respuesta_es": "Es mejor arma, la verdad."
             },
             {
               "texto": "I don't want to. I want to be included.",
+              "texto_es": "No quiero. Quiero que me incluyan.",
               "audio": "esc11_a2bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn6_b.mp3",
-              "respuesta_texto": "Then be where the decisions are."
+              "respuesta_texto": "Then be where the decisions are.",
+              "respuesta_es": "Entonces ve a donde se toman las decisiones."
             },
             {
               "texto": "I'll do whatever I have to.",
+              "texto_es": "Voy a hacer lo que tenga que hacer.",
               "audio": "esc11_a2bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn6_c.mp3",
-              "respuesta_texto": "Then I'll tell her she was right about you."
+              "respuesta_texto": "Then I'll tell her she was right about you.",
+              "respuesta_es": "Entonces le digo que tenía razón sobre ti."
             }
           ]
         },
@@ -664,27 +818,34 @@
           "id": "a2bn7",
           "audio": "esc11_a2bn7.mp3",
           "texto": "I need the money for something I haven't told anybody. Not even Mariana.",
+          "texto_es": "Necesito el dinero para algo que no le he dicho a nadie. Ni a Mariana.",
           "opciones": [
             {
               "texto": "Then tell me now, and it stays with me, and we build the plan around the real thing.",
+              "texto_es": "Entonces dímelo ahorita, se queda conmigo, y armamos el plan sobre lo que es real.",
               "audio": "esc11_a2bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn7_a.mp3",
-              "respuesta_texto": "...Okay. Sit down. It's not good."
+              "respuesta_texto": "...Okay. Sit down. It's not good.",
+              "respuesta_es": "...Está bien. Siéntate. No es nada bueno."
             },
             {
               "texto": "Does it change the number or the date?",
+              "texto_es": "¿Eso cambia el número o la fecha?",
               "audio": "esc11_a2bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn7_b.mp3",
-              "respuesta_texto": "The date. It's the date that's killing me."
+              "respuesta_texto": "The date. It's the date that's killing me.",
+              "respuesta_es": "La fecha. La fecha es lo que me está matando."
             },
             {
               "texto": "Then don't tell me, just take the sale.",
+              "texto_es": "Entonces no me digas, acepta la venta y ya.",
               "audio": "esc11_a2bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn7_c.mp3",
-              "respuesta_texto": "Thanks. That's the answer I expected from you."
+              "respuesta_texto": "Thanks. That's the answer I expected from you.",
+              "respuesta_es": "Gracias. Es la respuesta que esperaba de ti."
             }
           ]
         },
@@ -692,27 +853,34 @@
           "id": "a2bn8",
           "audio": "esc11_a2bn8.mp3",
           "texto": "Can you be at Mariana's tomorrow at seven? All three, one more time.",
+          "texto_es": "¿Puedes estar en casa de Mariana mañana a las siete? Los tres, una vez más.",
           "opciones": [
             {
               "texto": "Seven. I'll be there with the bank letter started and the roof quote in hand.",
+              "texto_es": "A las siete. Llego con la carta del banco empezada y la cotización del techo en la mano.",
               "audio": "esc11_a2bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a2bn8_a.mp3",
-              "respuesta_texto": "Then maybe we don't lose the house. Maybe."
+              "respuesta_texto": "Then maybe we don't lose the house. Maybe.",
+              "respuesta_es": "Entonces a lo mejor no perdemos la casa. A lo mejor."
             },
             {
               "texto": "Yeah, I'll be there.",
+              "texto_es": "Sí, ahí voy a estar.",
               "audio": "esc11_a2bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a2bn8_b.mp3",
-              "respuesta_texto": "Be there on time. That's the whole thing with you."
+              "respuesta_texto": "Be there on time. That's the whole thing with you.",
+              "respuesta_es": "Llega a tiempo. Contigo todo es eso."
             },
             {
               "texto": "I'll try to make it.",
+              "texto_es": "Voy a tratar de llegar.",
               "audio": "esc11_a2bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a2bn8_c.mp3",
-              "respuesta_texto": "That's what you said about Sunday."
+              "respuesta_texto": "That's what you said about Sunday.",
+              "respuesta_es": "Eso dijiste del domingo."
             }
           ]
         }
@@ -734,27 +902,34 @@
           "id": "a3an1",
           "audio": "esc11_a3an1.mp3",
           "texto": "Her coats still smell like her. I can't do this room.",
+          "texto_es": "Sus abrigos todavía huelen a ella. No puedo con este cuarto.",
           "opciones": [
             {
               "texto": "Then don't. Do the kitchen and I'll do this one and we trade if it gets bad.",
+              "texto_es": "Entonces no lo hagas. Tú haz la cocina, yo hago este, y si se pone feo cambiamos.",
               "audio": "esc11_a3an1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an1_a.mp3",
-              "respuesta_texto": "Trade if it gets bad. Okay."
+              "respuesta_texto": "Trade if it gets bad. Okay.",
+              "respuesta_es": "Si se pone feo cambiamos. Está bien."
             },
             {
               "texto": "Take your time. There's no rush today.",
+              "texto_es": "Tómate tu tiempo. Hoy no hay prisa.",
               "audio": "esc11_a3an1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an1_b.mp3",
-              "respuesta_texto": "There is a rush. The buyer's inspector comes Tuesday."
+              "respuesta_texto": "There is a rush. The buyer's inspector comes Tuesday.",
+              "respuesta_es": "Sí hay prisa. El inspector viene el martes."
             },
             {
               "texto": "It's just coats.",
+              "texto_es": "Nada más son abrigos.",
               "audio": "esc11_a3an1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an1_c.mp3",
-              "respuesta_texto": "Don't say that to me in here."
+              "respuesta_texto": "Don't say that to me in here.",
+              "respuesta_es": "No me digas eso aquí adentro."
             }
           ]
         },
@@ -762,27 +937,34 @@
           "id": "a3an2",
           "audio": "esc11_a3an2.mp3",
           "texto": "Tono wants the dining table. He's wanted it since we were kids.",
+          "texto_es": "Toño quiere la mesa del comedor. La quiere desde que éramos niños.",
           "opciones": [
             {
               "texto": "Then he takes the table. I'm not trading a table for a grudge.",
+              "texto_es": "Entonces se lleva la mesa. No voy a cambiar una mesa por un rencor.",
               "audio": "esc11_a3an2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an2_a.mp3",
-              "respuesta_texto": "He'll cry in his truck. Don't tell him I said that."
+              "respuesta_texto": "He'll cry in his truck. Don't tell him I said that.",
+              "respuesta_es": "Va a llorar en su camioneta. No le digas que te dije."
             },
             {
               "texto": "Does he know I wanted it too?",
+              "texto_es": "¿Sabe que yo también la quería?",
               "audio": "esc11_a3an2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an2_b.mp3",
-              "respuesta_texto": "He knows. That's partly why he asked."
+              "respuesta_texto": "He knows. That's partly why he asked.",
+              "respuesta_es": "Sabe. En parte por eso la pidió."
             },
             {
               "texto": "I'm not giving him the table.",
+              "texto_es": "No le voy a dar la mesa.",
               "audio": "esc11_a3an2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an2_c.mp3",
-              "respuesta_texto": "Then we're going to spend Saturday on furniture."
+              "respuesta_texto": "Then we're going to spend Saturday on furniture.",
+              "respuesta_es": "Entonces nos vamos a pasar el sábado en los muebles."
             }
           ]
         },
@@ -790,27 +972,34 @@
           "id": "a3an3",
           "audio": "esc11_a3an3.mp3",
           "texto": "Found this. Three thousand dollars in an envelope, in a shoe.",
+          "texto_es": "Encontré esto. Tres mil dólares en un sobre, dentro de un zapato.",
           "opciones": [
             {
               "texto": "Three ways, right now, before anybody has a day to think about it.",
+              "texto_es": "Entre tres, ahorita mismo, antes de que alguien tenga un día para pensarlo.",
               "audio": "esc11_a3an3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an3_a.mp3",
-              "respuesta_texto": "Right now. Yes. That's the smartest thing anybody's said all month."
+              "respuesta_texto": "Right now. Yes. That's the smartest thing anybody's said all month.",
+              "respuesta_es": "Ahorita mismo. Sí. Es lo más inteligente que se ha dicho en todo el mes."
             },
             {
               "texto": "What do we do with it?",
+              "texto_es": "¿Qué hacemos con esto?",
               "audio": "esc11_a3an3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an3_b.mp3",
-              "respuesta_texto": "I don't know. That's why I'm showing both of you instead of one."
+              "respuesta_texto": "I don't know. That's why I'm showing both of you instead of one.",
+              "respuesta_es": "No sé. Por eso se lo enseño a los dos y no a uno."
             },
             {
               "texto": "Put it back and don't tell Tono.",
+              "texto_es": "Regrésalo y no le digas a Toño.",
               "audio": "esc11_a3an3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an3_c.mp3",
-              "respuesta_texto": "I'm not starting the next ten years like that."
+              "respuesta_texto": "I'm not starting the next ten years like that.",
+              "respuesta_es": "No voy a empezar así los próximos diez años."
             }
           ]
         },
@@ -818,27 +1007,34 @@
           "id": "a3an4",
           "audio": "esc11_a3an4.mp3",
           "texto": "I was angry at you in March. I want to say it while we're in here.",
+          "texto_es": "En marzo estaba enojada contigo. Lo quiero decir mientras estamos aquí.",
           "opciones": [
             {
               "texto": "I know you were. You came to my house with a signed paper. We both did something.",
+              "texto_es": "Ya sé. Llegaste a mi casa con un papel firmado. Los dos hicimos algo.",
               "audio": "esc11_a3an4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an4_a.mp3",
-              "respuesta_texto": "We both did. I've been waiting to hear you say the 'both'."
+              "respuesta_texto": "We both did. I've been waiting to hear you say the 'both'.",
+              "respuesta_es": "Los dos. Llevo tiempo esperando oírte decir «los dos»."
             },
             {
               "texto": "I was angry at you too.",
+              "texto_es": "Yo también estaba enojado contigo.",
               "audio": "esc11_a3an4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an4_b.mp3",
-              "respuesta_texto": "Say what for. Specifically."
+              "respuesta_texto": "Say what for. Specifically.",
+              "respuesta_es": "Di por qué. En concreto."
             },
             {
               "texto": "That's in the past.",
+              "texto_es": "Eso ya pasó.",
               "audio": "esc11_a3an4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an4_c.mp3",
-              "respuesta_texto": "It isn't. It's in this house with us."
+              "respuesta_texto": "It isn't. It's in this house with us.",
+              "respuesta_es": "No. Está en esta casa con nosotros."
             }
           ]
         },
@@ -846,27 +1042,34 @@
           "id": "a3an5",
           "audio": "esc11_a3an5.mp3",
           "texto": "Are you sure about keeping it? It's a lot of house for one person.",
+          "texto_es": "¿Estás seguro de quedártela? Es mucha casa para una persona.",
           "opciones": [
             {
               "texto": "I'm sure. And Mom's name is on it, so it's two people and a guest room for you.",
+              "texto_es": "Estoy seguro. Y tiene el nombre de mamá, así que son dos personas y un cuarto de visitas para ti.",
               "audio": "esc11_a3an5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an5_a.mp3",
-              "respuesta_texto": "A guest room. You put that in the papers?"
+              "respuesta_texto": "A guest room. You put that in the papers?",
+              "respuesta_es": "Un cuarto de visitas. ¿Lo pusiste en los papeles?"
             },
             {
               "texto": "I think so. I've run the numbers twice.",
+              "texto_es": "Creo que sí. Hice las cuentas dos veces.",
               "audio": "esc11_a3an5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an5_b.mp3",
-              "respuesta_texto": "Run them again in December when the roof starts."
+              "respuesta_texto": "Run them again in December when the roof starts.",
+              "respuesta_es": "Hazlas otra vez en diciembre, cuando empiece lo del techo."
             },
             {
               "texto": "It's done. The papers are signed.",
+              "texto_es": "Ya está hecho. Los papeles están firmados.",
               "audio": "esc11_a3an5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an5_c.mp3",
-              "respuesta_texto": "That's not what I asked. I asked if you're sure."
+              "respuesta_texto": "That's not what I asked. I asked if you're sure.",
+              "respuesta_es": "No te pregunté eso. Te pregunté si estás seguro."
             }
           ]
         },
@@ -874,27 +1077,34 @@
           "id": "a3an6",
           "audio": "esc11_a3an6.mp3",
           "texto": "Tono says he's going to pay you back some of it. Do you believe him?",
+          "texto_es": "Toño dice que te va a devolver una parte. ¿Le crees?",
           "opciones": [
             {
               "texto": "No. And I told him the deal doesn't depend on it, so nobody has to lie later.",
+              "texto_es": "No. Y le dije que el trato no depende de eso, para que nadie tenga que mentir después.",
               "audio": "esc11_a3an6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an6_a.mp3",
-              "respuesta_texto": "That's the kindest thing you could have done for him."
+              "respuesta_texto": "That's the kindest thing you could have done for him.",
+              "respuesta_es": "Es lo más amable que pudiste hacer por él."
             },
             {
               "texto": "I don't know. I hope so.",
+              "texto_es": "No sé. Espero que sí.",
               "audio": "esc11_a3an6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an6_b.mp3",
-              "respuesta_texto": "Hope is how this family ends up in a lawyer's office."
+              "respuesta_texto": "Hope is how this family ends up in a lawyer's office.",
+              "respuesta_es": "Con «espero» es como esta familia termina con un abogado."
             },
             {
               "texto": "He'd better.",
+              "texto_es": "Más le vale.",
               "audio": "esc11_a3an6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an6_c.mp3",
-              "respuesta_texto": "Then write it down or let it go."
+              "respuesta_texto": "Then write it down or let it go.",
+              "respuesta_es": "Entonces ponlo por escrito o suéltalo."
             }
           ]
         },
@@ -902,27 +1112,34 @@
           "id": "a3an7",
           "audio": "esc11_a3an7.mp3",
           "texto": "Will you have Christmas here? All of us, like she did?",
+          "texto_es": "¿Vas a hacer aquí la Navidad? ¿Todos, como la hacía ella?",
           "opciones": [
             {
               "texto": "Every year. Same table, same hour, and you two get keys.",
+              "texto_es": "Todos los años. La misma mesa, la misma hora, y ustedes dos con llaves.",
               "audio": "esc11_a3an7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an7_a.mp3",
-              "respuesta_texto": "Keys. Okay. Okay, now I'm going to do the coats."
+              "respuesta_texto": "Keys. Okay. Okay, now I'm going to do the coats.",
+              "respuesta_es": "Llaves. Está bien. Está bien, ahora sí voy a hacer los abrigos."
             },
             {
               "texto": "I'd like to, yeah.",
+              "texto_es": "Me gustaría, sí.",
               "audio": "esc11_a3an7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an7_b.mp3",
-              "respuesta_texto": "Say it like a plan and I'll put it in my phone."
+              "respuesta_texto": "Say it like a plan and I'll put it in my phone.",
+              "respuesta_es": "Dilo como un plan y lo pongo en mi celular."
             },
             {
               "texto": "We'll see how things go.",
+              "texto_es": "Ya veremos cómo se dan las cosas.",
               "audio": "esc11_a3an7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an7_c.mp3",
-              "respuesta_texto": "That's how families stop having Christmas."
+              "respuesta_texto": "That's how families stop having Christmas.",
+              "respuesta_es": "Así es como las familias dejan de tener Navidad."
             }
           ]
         },
@@ -930,27 +1147,34 @@
           "id": "a3an8",
           "audio": "esc11_a3an8.mp3",
           "texto": "One thing. Don't change her kitchen. Not for a few years.",
+          "texto_es": "Una cosa. No cambies su cocina. Unos años, no.",
           "opciones": [
             {
               "texto": "I won't touch the kitchen. The roof, yes. The kitchen stays.",
+              "texto_es": "No voy a tocar la cocina. El techo, sí. La cocina se queda.",
               "audio": "esc11_a3an8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3an8_a.mp3",
-              "respuesta_texto": "Then I can leave today without crying in the car."
+              "respuesta_texto": "Then I can leave today without crying in the car.",
+              "respuesta_es": "Entonces hoy me puedo ir sin llorar en el carro."
             },
             {
               "texto": "I wasn't planning to.",
+              "texto_es": "No pensaba hacerlo.",
               "audio": "esc11_a3an8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3an8_b.mp3",
-              "respuesta_texto": "Promise me the tile, at least."
+              "respuesta_texto": "Promise me the tile, at least.",
+              "respuesta_es": "Por lo menos prométeme el azulejo."
             },
             {
               "texto": "I can't promise that.",
+              "texto_es": "No puedo prometer eso.",
               "audio": "esc11_a3an8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3an8_c.mp3",
-              "respuesta_texto": "You could have just said yes about tile."
+              "respuesta_texto": "You could have just said yes about tile.",
+              "respuesta_es": "Pudiste decir que sí al azulejo y ya."
             }
           ]
         }
@@ -968,27 +1192,34 @@
           "id": "a3bn1",
           "audio": "esc11_a3bn1.mp3",
           "texto": "They told us not to talk to each other. I'm going to anyway.",
+          "texto_es": "Nos dijeron que no habláramos entre nosotros. De todos modos lo voy a hacer.",
           "opciones": [
             {
               "texto": "Good. Say it, and I'll answer without looking at the lawyers.",
+              "texto_es": "Bien. Dilo, y te contesto sin voltear a ver a los abogados.",
               "audio": "esc11_a3bn1_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn1_a.mp3",
-              "respuesta_texto": "Was there a week where this could have gone differently?"
+              "respuesta_texto": "Was there a week where this could have gone differently?",
+              "respuesta_es": "¿Hubo alguna semana en que esto pudo salir diferente?"
             },
             {
               "texto": "Okay. Talk.",
+              "texto_es": "Está bien. Habla.",
               "audio": "esc11_a3bn1_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn1_b.mp3",
-              "respuesta_texto": "How did we end up paying two men by the hour?"
+              "respuesta_texto": "How did we end up paying two men by the hour?",
+              "respuesta_es": "¿Cómo terminamos pagándoles por hora a dos señores?"
             },
             {
               "texto": "Maybe we shouldn't.",
+              "texto_es": "A lo mejor no deberíamos.",
               "audio": "esc11_a3bn1_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn1_c.mp3",
-              "respuesta_texto": "Of course. Now you follow instructions."
+              "respuesta_texto": "Of course. Now you follow instructions.",
+              "respuesta_es": "Claro. Ahora sí sigues instrucciones."
             }
           ]
         },
@@ -996,27 +1227,34 @@
           "id": "a3bn2",
           "audio": "esc11_a3bn2.mp3",
           "texto": "The house sold to a stranger for less than your offer. Did you know that?",
+          "texto_es": "La casa se vendió a un extraño por menos de lo que tú ofrecías. ¿Lo sabías?",
           "opciones": [
             {
               "texto": "I knew. We all lost money to prove a point, and I was in on the proving.",
+              "texto_es": "Lo sabía. Todos perdimos dinero por demostrar algo, y yo también lo quise demostrar.",
               "audio": "esc11_a3bn2_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn2_a.mp3",
-              "respuesta_texto": "You were in on it. Thank you for not making me the only one."
+              "respuesta_texto": "You were in on it. Thank you for not making me the only one.",
+              "respuesta_es": "Tú también. Gracias por no dejármelo a mí sola."
             },
             {
               "texto": "I heard the number yesterday.",
+              "texto_es": "Ayer oí el número.",
               "audio": "esc11_a3bn2_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn2_b.mp3",
-              "respuesta_texto": "Forty thousand less. That's what the fight cost."
+              "respuesta_texto": "Forty thousand less. That's what the fight cost.",
+              "respuesta_es": "Cuarenta mil menos. Eso costó la pelea."
             },
             {
               "texto": "That's on Tono.",
+              "texto_es": "Eso es culpa de Toño.",
               "audio": "esc11_a3bn2_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn2_c.mp3",
-              "respuesta_texto": "It's on all three signatures."
+              "respuesta_texto": "It's on all three signatures.",
+              "respuesta_es": "Es de las tres firmas."
             }
           ]
         },
@@ -1024,27 +1262,34 @@
           "id": "a3bn3",
           "audio": "esc11_a3bn3.mp3",
           "texto": "Mom's in an apartment on the third floor with no elevator.",
+          "texto_es": "Mamá está en un departamento en el tercer piso sin elevador.",
           "opciones": [
             {
               "texto": "I know. That's the part I'm going to carry. Can I pay the difference for a better one?",
+              "texto_es": "Ya sé. Esa es la parte que voy a cargar yo. ¿Puedo pagar la diferencia de uno mejor?",
               "audio": "esc11_a3bn3_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn3_a.mp3",
-              "respuesta_texto": "You'd do that? Now?"
+              "respuesta_texto": "You'd do that? Now?",
+              "respuesta_es": "¿Harías eso? ¿Ahora?"
             },
             {
               "texto": "Is she okay there?",
+              "texto_es": "¿Está bien ahí?",
               "audio": "esc11_a3bn3_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn3_b.mp3",
-              "respuesta_texto": "She says she is. She says that about everything."
+              "respuesta_texto": "She says she is. She says that about everything.",
+              "respuesta_es": "Dice que sí. Eso dice de todo."
             },
             {
               "texto": "Nobody asked me where she should go.",
+              "texto_es": "Nadie me preguntó a dónde debía ir.",
               "audio": "esc11_a3bn3_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn3_c.mp3",
-              "respuesta_texto": "Nobody could reach you by then."
+              "respuesta_texto": "Nobody could reach you by then.",
+              "respuesta_es": "Para entonces nadie te encontraba."
             }
           ]
         },
@@ -1052,27 +1297,34 @@
           "id": "a3bn4",
           "audio": "esc11_a3bn4.mp3",
           "texto": "Tono's not speaking to either of us. Did you know that part?",
+          "texto_es": "Toño no nos habla a ninguno de los dos. ¿Sabías esa parte?",
           "opciones": [
             {
               "texto": "I didn't. So we spent four months and lost him too.",
+              "texto_es": "No sabía. Entonces nos gastamos cuatro meses y también lo perdimos a él.",
               "audio": "esc11_a3bn4_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn4_a.mp3",
-              "respuesta_texto": "Yeah. That's the inventory."
+              "respuesta_texto": "Yeah. That's the inventory.",
+              "respuesta_es": "Sí. Ese es el inventario."
             },
             {
               "texto": "Since when?",
+              "texto_es": "¿Desde cuándo?",
               "audio": "esc11_a3bn4_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn4_b.mp3",
-              "respuesta_texto": "Since the second deposition."
+              "respuesta_texto": "Since the second deposition.",
+              "respuesta_es": "Desde la segunda declaración."
             },
             {
               "texto": "That's his choice.",
+              "texto_es": "Es su decisión.",
               "audio": "esc11_a3bn4_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn4_c.mp3",
-              "respuesta_texto": "Everything's a choice. Look where the choices got us."
+              "respuesta_texto": "Everything's a choice. Look where the choices got us.",
+              "respuesta_es": "Todo es una decisión. Mira a dónde nos trajeron las decisiones."
             }
           ]
         },
@@ -1080,27 +1332,34 @@
           "id": "a3bn5",
           "audio": "esc11_a3bn5.mp3",
           "texto": "I keep thinking about March. The folder. I shouldn't have brought a signed paper.",
+          "texto_es": "Sigo pensando en marzo. En la carpeta. No debí llevar un papel firmado.",
           "opciones": [
             {
               "texto": "And I shouldn't have gone quiet for three weeks. Those two things are the whole case.",
+              "texto_es": "Y yo no debí quedarme callado tres semanas. Esas dos cosas son todo el caso.",
               "audio": "esc11_a3bn5_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn5_a.mp3",
-              "respuesta_texto": "The whole case. Two hundred pages for that."
+              "respuesta_texto": "The whole case. Two hundred pages for that.",
+              "respuesta_es": "Todo el caso. Doscientas páginas para eso."
             },
             {
               "texto": "No, you shouldn't have.",
+              "texto_es": "No, no debiste.",
               "audio": "esc11_a3bn5_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn5_b.mp3",
-              "respuesta_texto": "I just admitted it. You could meet me."
+              "respuesta_texto": "I just admitted it. You could meet me.",
+              "respuesta_es": "Acabo de admitirlo. Podrías poner de tu parte."
             },
             {
               "texto": "You started it, yes.",
+              "texto_es": "Tú lo empezaste, sí.",
               "audio": "esc11_a3bn5_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn5_c.mp3",
-              "respuesta_texto": "Okay. Then I'll stop talking."
+              "respuesta_texto": "Okay. Then I'll stop talking.",
+              "respuesta_es": "Está bien. Entonces me callo."
             }
           ]
         },
@@ -1108,27 +1367,34 @@
           "id": "a3bn6",
           "audio": "esc11_a3bn6.mp3",
           "texto": "Do you want to keep doing this? There's another year of it if we want.",
+          "texto_es": "¿Quieres seguir con esto? Hay otro año de lo mismo si queremos.",
           "opciones": [
             {
               "texto": "No. Let's sign whatever ends it today and split what's left three ways.",
+              "texto_es": "No. Firmemos hoy lo que lo termine y repartamos entre tres lo que quede.",
               "audio": "esc11_a3bn6_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn6_a.mp3",
-              "respuesta_texto": "Today. God. Yes."
+              "respuesta_texto": "Today. God. Yes.",
+              "respuesta_es": "Hoy. Dios. Sí."
             },
             {
               "texto": "I want it over. I don't know how.",
+              "texto_es": "Quiero que se acabe. No sé cómo.",
               "audio": "esc11_a3bn6_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn6_b.mp3",
-              "respuesta_texto": "You say 'we're done' and the men write it down."
+              "respuesta_texto": "You say 'we're done' and the men write it down.",
+              "respuesta_es": "Dices «ya terminamos» y los señores lo escriben."
             },
             {
               "texto": "I'm not signing anything today.",
+              "texto_es": "Hoy no voy a firmar nada.",
               "audio": "esc11_a3bn6_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn6_c.mp3",
-              "respuesta_texto": "Then I'll see you in October."
+              "respuesta_texto": "Then I'll see you in October.",
+              "respuesta_es": "Entonces nos vemos en octubre."
             }
           ]
         },
@@ -1136,27 +1402,34 @@
           "id": "a3bn7",
           "audio": "esc11_a3bn7.mp3",
           "texto": "Will you come to my daughter's birthday? She asks about you.",
+          "texto_es": "¿Vas a venir al cumpleaños de mi hija? Pregunta por ti.",
           "opciones": [
             {
               "texto": "I'll be there. And I'll call Tono and invite myself to his place too.",
+              "texto_es": "Ahí voy a estar. Y voy a llamar a Toño para invitarme también a su casa.",
               "audio": "esc11_a3bn7_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn7_a.mp3",
-              "respuesta_texto": "Call him. He answers you faster than me."
+              "respuesta_texto": "Call him. He answers you faster than me.",
+              "respuesta_es": "Llámalo. A ti te contesta más rápido que a mí."
             },
             {
               "texto": "I'd like to. Tell me the date.",
+              "texto_es": "Me gustaría. Dime la fecha.",
               "audio": "esc11_a3bn7_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn7_b.mp3",
-              "respuesta_texto": "The fourteenth. Same as always."
+              "respuesta_texto": "The fourteenth. Same as always.",
+              "respuesta_es": "El catorce. Como siempre."
             },
             {
               "texto": "Let's get through today first.",
+              "texto_es": "Primero hay que salir de lo de hoy.",
               "audio": "esc11_a3bn7_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn7_c.mp3",
-              "respuesta_texto": "She's seven. She doesn't know about today."
+              "respuesta_texto": "She's seven. She doesn't know about today.",
+              "respuesta_es": "Tiene siete años. No sabe nada de lo de hoy."
             }
           ]
         },
@@ -1164,27 +1437,34 @@
           "id": "a3bn8",
           "audio": "esc11_a3bn8.mp3",
           "texto": "Say something I can tell Mom tonight that isn't about money.",
+          "texto_es": "Dime algo que le pueda decir hoy a mamá y que no sea de dinero.",
           "opciones": [
             {
               "texto": "Tell her all three of us are going to be at the same table before Christmas.",
+              "texto_es": "Dile que los tres vamos a estar en la misma mesa antes de Navidad.",
               "audio": "esc11_a3bn8_a_op.mp3",
               "puntos": 2,
               "respuesta_audio": "esc11_a3bn8_a.mp3",
-              "respuesta_texto": "Before Christmas. I'm going to hold you to that one."
+              "respuesta_texto": "Before Christmas. I'm going to hold you to that one.",
+              "respuesta_es": "Antes de Navidad. Esa te la voy a cobrar."
             },
             {
               "texto": "Tell her we're finishing it.",
+              "texto_es": "Dile que ya lo estamos terminando.",
               "audio": "esc11_a3bn8_b_op.mp3",
               "puntos": 0,
               "respuesta_audio": "esc11_a3bn8_b.mp3",
-              "respuesta_texto": "She doesn't care about finishing. She cares about us."
+              "respuesta_texto": "She doesn't care about finishing. She cares about us.",
+              "respuesta_es": "Terminar no le importa. Le importamos nosotros."
             },
             {
               "texto": "Tell her I did what I could.",
+              "texto_es": "Dile que hice lo que pude.",
               "audio": "esc11_a3bn8_c_op.mp3",
               "puntos": -2,
               "respuesta_audio": "esc11_a3bn8_c.mp3",
-              "respuesta_texto": "She's heard that from all three of us."
+              "respuesta_texto": "She's heard that from all three of us.",
+              "respuesta_es": "Eso ya lo oyó de los tres."
             }
           ]
         }
@@ -1198,6 +1478,7 @@
       "min": 25,
       "audio": "esc11_fin_bueno.mp3",
       "texto": "I kept the house, Mom's name is on the deed, and Tono got paid in August. He still takes the dining table story too far at parties. Christmas is at the house. Her kitchen hasn't changed.",
+      "texto_es": "Me quedé con la casa, el nombre de mamá está en las escrituras y a Toño se le pagó en agosto. Todavía exagera la historia de la mesa del comedor en las fiestas. La Navidad es en la casa. Su cocina no ha cambiado.",
       "aprendizaje": "Negociar en familia es cambiar el favor por un acuerdo: un número, una fecha y un papel. En inglés practicaste proponer, ceder sin perder y poner una condición."
     },
     {
@@ -1205,6 +1486,7 @@
       "min": 6,
       "audio": "esc11_fin_triste.mp3",
       "texto": "The house sold. The money split three ways and nobody's angry anymore, exactly. We see each other at the things you have to go to.",
+      "texto_es": "La casa se vendió. El dinero se repartió entre tres y ya nadie está enojado, propiamente. Nos vemos en las cosas a las que hay que ir.",
       "aprendizaje": "No pelear no es lo mismo que resolver. Quedarse callado deja que otros decidan."
     },
     {
@@ -1212,6 +1494,7 @@
       "min": -40,
       "audio": "esc11_fin_malo.mp3",
       "texto": "Two lawyers, four months, forty thousand less, and a third-floor apartment with no elevator. Tono doesn't speak to either of us. I was right about the value of the house the whole time.",
+      "texto_es": "Dos abogados, cuatro meses, cuarenta mil menos y un departamento en el tercer piso sin elevador. Toño no nos habla a ninguno de los dos. Yo tuve razón todo el tiempo sobre lo que valía la casa.",
       "aprendizaje": "Tener razón en los números y perder a la familia es perder. En inglés practicaste acusar y defender posiciones, y lo que cuestan."
     }
   ]
