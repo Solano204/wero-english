@@ -47,7 +47,7 @@ export function SettingsScreen() {
         <ListaFilas>
           <Toggle
             label="Modo limpio"
-            hint="Esconde las frases con groserías"
+            hint="Esconde las expresiones picantes o delicadas"
             value={s.modoLimpio}
             onChange={(v) => void cambiar('modoLimpio', v as never)}
           />

@@ -251,9 +251,9 @@
               "respuesta_es": "Hay algo que él quiere. No es lo mismo."
             },
             {
-              "texto": "Are you sleeping with him?",
-              "texto_es": "¿Te estás acostando con él?",
-              "audio": "esc03_a1n7_c_op.mp3",
+              "texto": "Are you seeing him?",
+              "texto_es": "¿Estás saliendo con él?",
+              "audio": "esc03_a1n7_c_op_v2.mp3",
               "puntos": -2,
               "respuesta_audio": "esc03_a1n7_c.mp3",
               "respuesta_texto": "No. And now I'm the one who's insulted.",

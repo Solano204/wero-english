@@ -651,7 +651,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no está dirigida a menores de 13 años. Algunas frases son lenguaje de la calle; el modo limpio las esconde."
+            "texto": "Wero no está dirigida a menores de 13 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas."
           }
         ]
       },
@@ -769,7 +769,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Las frases enseñan inglés tal como se habla, y algunas son groserías o lenguaje de la calle. Van marcadas y el "
+            "texto": "Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más atrevidas van marcadas y el "
           },
           {
             "texto": "modo limpio",

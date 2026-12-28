@@ -7,12 +7,12 @@
   "arquetipos": [
     {
       "id": "bar_amigos",
-      "nombre": "Con los tuyos, sin filtro",
+      "nombre": "Con los tuyos, en confianza",
       "orden": 1,
-      "max_vulgaridad": 2,
+      "max_vulgaridad": 0,
       "registros_ok": ["formal", "neutro", "informal", "muy_informal"],
       "razon_no": null,
-      "razon_si": "Aquí cabe todo. Es el único lugar donde no te cuidas.",
+      "razon_si": "Es gente de confianza: aquí puedes hablar relajado.",
       "escena_imagen": "Wero sitting on a barstool, relaxed, one paw around a friend's shoulder, both laughing",
       "imagen": "img/sit/bar_amigos.webp"
     },
@@ -98,9 +98,9 @@
     {
       "id": "esc_01",
       "arquetipo": "bar_amigos",
-      "titulo": "Estás en el bar con tus amigos",
-      "subtitulo": "Ya van tres rondas y nadie se quiere ir",
-      "escena_imagen": "Wero on a barstool with one paw around a friend, three empty glasses in front of them",
+      "titulo": "Estás cenando con tus amigos",
+      "subtitulo": "Ya es tarde y nadie se quiere ir",
+      "escena_imagen": "Wero at a dinner table with one paw around a friend, empty plates in front of them",
       "imagen": null
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "esc_03",
       "arquetipo": "bar_amigos",
-      "titulo": "En el antro con la banda",
+      "titulo": "En un concierto con tus amigos",
       "subtitulo": "La música está a todo volumen",
       "escena_imagen": "Wero shouting into a friend's ear under swirling colored lights, both leaning close",
       "imagen": null
@@ -130,9 +130,9 @@
     {
       "id": "esc_05",
       "arquetipo": "bar_amigos",
-      "titulo": "En la barra libre de una boda",
+      "titulo": "En la pista de baile de una boda",
       "subtitulo": "Ya se fueron los novios",
-      "escena_imagen": "Wero with a loosened tie leaning on a bar counter beside friends with untucked shirts",
+      "escena_imagen": "Wero with a loosened tie dancing beside friends with untucked shirts",
       "imagen": null
     },
     {
@@ -171,7 +171,7 @@
       "id": "esc_10",
       "arquetipo": "bar_amigos",
       "titulo": "En una despedida de soltero",
-      "subtitulo": "Nadie se va a acordar de nada mañana",
+      "subtitulo": "Todos traen ganas de fiesta",
       "escena_imagen": "Wero holding up a friend by the shoulders while the rest of the group cheers behind them",
       "imagen": null
     },

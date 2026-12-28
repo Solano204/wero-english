@@ -111,9 +111,9 @@
               "respuesta_es": "Fue la peor noche de mi vida, hasta un año después."
             },
             {
-              "texto": "You were drunk. You barely remember it.",
-              "texto_es": "Estabas borracho. Casi ni te acuerdas.",
-              "audio": "esc10_a1n3_c_op.mp3",
+              "texto": "You were half asleep. You barely remember it.",
+              "texto_es": "Estabas medio dormido. Casi ni te acuerdas.",
+              "audio": "esc10_a1n3_c_op_v2.mp3",
               "puntos": -2,
               "respuesta_audio": "esc10_a1n3_c.mp3",
               "respuesta_texto": "I remember every word. Try that one on somebody else.",

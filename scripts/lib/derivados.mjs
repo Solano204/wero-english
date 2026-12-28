@@ -86,7 +86,7 @@ async function dominioDistractores(root) {
 async function listasCortas(root, entries, semilla) {
   const D = await dominioDistractores(root);
   const comoEntrada = (e) => ({ id: e.id, phrase: e.phrase, spanish: e.spanish_main, wordCount: e.word_count, pack: e.pack_final, mundo: e.mundo });
-  const pool = D.prepararPool(entries.filter((e) => e.is_canonical && !e.revisar).map(comoEntrada));
+  const pool = D.prepararPool(entries.filter((e) => e.is_canonical && !e.revisar && !e.vulgaridad).map(comoEntrada));
   const azar = generador(semilla);
   return new Map(entries.map((e) => [e.id, D.listaCorta(comoEntrada(e), pool, D.TAM_LISTA_CORTA, azar).join(',')]));
 }

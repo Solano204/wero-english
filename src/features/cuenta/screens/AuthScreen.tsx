@@ -103,7 +103,8 @@ export function AuthScreen() {
             <Text style={styles.legalTexto}>.</Text>
           </View>
           <Text style={styles.legalTexto}>
-            Wero incluye lenguaje coloquial y algunas expresiones fuertes. Para mayores de 16 años.
+            Wero enseña inglés coloquial, como se habla de verdad. Algunas expresiones son informales; puedes esconderlas con el
+            Modo limpio. Para mayores de 16 años.
           </Text>
         </Animated.View>
       </View>

@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { groseriasDeClip } from './lib/groserias.mjs';
+import { clipLimpio, groseriasDeClip, RETIRADOS } from './lib/groserias.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const origen = process.argv[2] ?? path.join(os.homedir(), 'Downloads/WERO-SHADOWING/shadowing');
@@ -38,7 +38,7 @@ const crudos = fs
   });
 
 const clips = crudos
-  .filter((c) => c.revisar === false)
+  .filter((c) => c.revisar === false && !RETIRADOS.has(c.id))
   .map((c) => ({
     id: c.id,
     video: c.video,
@@ -47,8 +47,8 @@ const clips = crudos
     inicio: c.inicio,
     fin: c.fin,
     animado: c.animado,
-    limpio: groseriasDeClip(c).length === 0,
-    lineas: c.lineas.map(({ t, en, es }) => ({ t, en, es })),
+    limpio: clipLimpio(c),
+    lineas: c.lineas.map(({ t, en, es }) => ({ t, en, es: es.replace('Pinche suéter', 'Suéter tonto') })),
   }));
 
 assert.ok(clips.length > 0, `no hay clips en ${origen}`);
@@ -59,7 +59,7 @@ fs.writeFileSync(path.join(ROOT, 'assets/data/clips.json'), `${JSON.stringify(cl
 
 const sucios = clips.filter((c) => !c.limpio);
 const porPelicula = Map.groupBy ? Map.groupBy(sucios, (c) => c.pelicula || '(sin nombre)') : new Map();
-console.log(`clips.json: ${clips.length} de ${crudos.length} (${crudos.length - clips.length} por revisar)`);
+console.log(`clips.json: ${clips.length} de ${crudos.length} (${crudos.length - clips.length} por revisar o retirados)`);
 console.log(`Modo Limpio esconde ${sucios.length}:`);
 for (const [pelicula, lista] of [...porPelicula].sort((a, b) => b[1].length - a[1].length)) {
   const palabras = [...new Set(lista.flatMap((c) => groseriasDeClip(c)))].join(', ');

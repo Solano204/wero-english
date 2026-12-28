@@ -50,10 +50,10 @@ prueba('normalizar: sin mayúsculas, acentos ni signos', () => {
   assert.equal(normalizar(''), '');
 });
 
-prueba('buscador: vacío devuelve los 55 verbos, y lo que no existe ninguno', () => {
-  assert.equal(grupos.length, 55);
-  assert.equal(buscarGrupos(grupos, porId, '').length, 55);
-  assert.equal(buscarGrupos(grupos, porId, '   ').length, 55);
+prueba('buscador: vacío devuelve los 54 verbos, y lo que no existe ninguno', () => {
+  assert.equal(grupos.length, 54);
+  assert.equal(buscarGrupos(grupos, porId, '').length, 54);
+  assert.equal(buscarGrupos(grupos, porId, '   ').length, 54);
   assert.equal(buscarGrupos(grupos, porId, 'xyzzy').length, 0);
 });
 

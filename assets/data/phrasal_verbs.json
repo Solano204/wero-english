@@ -1,6 +1,6 @@
 {
  "version": 1,
- "total": 207,
+ "total": 206,
  "nota": "Van agrupados por verbo. Lo que hay que aprender no es una palabra sino que el mismo verbo cambia de significado por completo según la partícula.",
  "grupos": [
   {
@@ -297,17 +297,10 @@
    ]
   },
   {
-   "verbo": "piss",
+   "verbo": "tick",
    "cuantos": 1,
    "ids": [
-    56
-   ]
-  },
-  {
-   "verbo": "screw",
-   "cuantos": 1,
-   "ids": [
-    57
+    208
    ]
   },
   {
@@ -478,7 +471,7 @@
    "ids": [
     188,
     189,
-    190,
+    209,
     191
    ]
   },
@@ -2328,7 +2321,7 @@
    "significado": "menospreciar a alguien",
    "ejemplo": "He always puts her down in front of everyone.",
    "traduccion": "Siempre la menosprecia enfrente de todos.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": true,
    "nota": "Es acusar a alguien de humillar. Fuerte en una conversación.",
    "audio_frase": "aud/phrasal/15_frase_en.mp3",
@@ -4108,7 +4101,7 @@
    "traduccion": "Prende la luz, por favor.",
    "vulgaridad": 0,
    "separable": true,
-   "nota": "Con una persona significa excitar. Cuidado con a quién se lo dices.",
+   "nota": "Sirve para luces, aparatos y máquinas. Lo contrario es turn off.",
    "audio_frase": "aud/phrasal/29_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/29_frase_en_lento.mp3",
    "audio_significado": "aud/phrasal/29_significado_es.mp3",
@@ -4223,7 +4216,7 @@
      "audio_bien": "aud/phrasal/29_err3_en.mp3"
     }
    ],
-   "se_confunde": "turn off (apagar, lo contrario) y switch on (lo mismo, más británico). Con una persona, turn someone on tiene sentido sexual."
+   "se_confunde": "turn off (apagar, lo contrario) y switch on (lo mismo, más británico)."
   },
   {
    "id": 30,
@@ -5886,7 +5879,7 @@
    "significado": "calmarse",
    "ejemplo": "Chill out, it's not a big deal.",
    "traduccion": "Cálmate, no es para tanto.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": false,
    "nota": "Decírselo a alguien enojado suele enojarlo más.",
    "audio_frase": "aud/phrasal/43_frase_en.mp3",
@@ -6010,18 +6003,18 @@
    "verbo": "hook",
    "particula": "up",
    "frase": "hook up",
-   "significado": "conectar algo, o acostarse con alguien",
-   "ejemplo": "They hooked up after the party.",
-   "traduccion": "Se enredaron después de la fiesta.",
-   "vulgaridad": 1,
-   "separable": false,
-   "nota": "El sentido sexual es el más común entre jóvenes. En el trabajo, evítalo.",
+   "significado": "conectar algo",
+   "ejemplo": "We hooked up the speakers for the party.",
+   "traduccion": "Conectamos las bocinas para la fiesta.",
+   "vulgaridad": 0,
+   "separable": true,
+   "nota": "Hook up es conectar aparatos. Hook me up es «consígueme eso».",
    "audio_frase": "aud/phrasal/44_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/44_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/44_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/44_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/44_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/44_traduccion_es.mp3",
+   "audio_significado": "aud/phrasal/44_significado_b_es.mp3",
+   "audio_ejemplo": "aud/phrasal/44_ejemplo_b_en.mp3",
+   "audio_ejemplo_lento": "aud/phrasal/44_ejemplo_b_en_lento.mp3",
+   "audio_traduccion": "aud/phrasal/44_traduccion_b_es.mp3",
    "formas": {
     "afirmativa": [
      {
@@ -6120,7 +6113,7 @@
     {
      "mal": "Let's hook up at the office tomorrow.",
      "bien": "Let's meet up at the office tomorrow.",
-     "porque": "En el trabajo hook up se entiende con sentido sexual. Usa meet up.",
+     "porque": "Hook up es conectar aparatos. Para juntarte con alguien usa meet up.",
      "audio_bien": "aud/phrasal/44_err2_en.mp3"
     },
     {
@@ -6130,7 +6123,7 @@
      "audio_bien": "aud/phrasal/44_err3_en.mp3"
     }
    ],
-   "se_confunde": "plug in (enchufar a la corriente) y set up (instalar y dejar listo). Entre jóvenes, hook up with someone tiene sentido sexual: cuidado con dónde lo usas."
+   "se_confunde": "plug in (enchufar a la corriente) y set up (instalar y dejar listo)."
   },
   {
    "id": 45,
@@ -7530,258 +7523,131 @@
    "se_confunde": "check in (ver cómo va alguien, sin pedir nada) y get back to (responder, cuando el pendiente era tuyo). Follow up es insistir con educación."
   },
   {
-   "id": 56,
-   "verbo": "piss",
+   "id": 208,
+   "verbo": "tick",
    "particula": "off",
-   "frase": "piss off",
+   "frase": "tick off",
    "significado": "hacer enojar a alguien",
-   "ejemplo": "That really pissed me off.",
-   "traduccion": "Eso sí me encabronó.",
-   "vulgaridad": 2,
+   "ejemplo": "That really ticked me off.",
+   "traduccion": "Eso sí me hizo enojar.",
+   "vulgaridad": 0,
    "separable": true,
-   "nota": "Grosería clara. Con amigos pasa; con tu jefe no.",
-   "audio_frase": "aud/phrasal/56_frase_en.mp3",
-   "audio_frase_lento": "aud/phrasal/56_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/56_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/56_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/56_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/56_traduccion_es.mp3",
+   "nota": "Es informal, pero limpio.",
+   "audio_frase": "aud/phrasal/208_frase_en.mp3",
+   "audio_frase_lento": "aud/phrasal/208_frase_en_lento.mp3",
+   "audio_significado": "aud/phrasal/208_significado_es.mp3",
+   "audio_ejemplo": "aud/phrasal/208_ejemplo_en.mp3",
+   "audio_ejemplo_lento": "aud/phrasal/208_ejemplo_en_lento.mp3",
+   "audio_traduccion": "aud/phrasal/208_traduccion_es.mp3",
    "formas": {
     "afirmativa": [
      {
-      "en": "That attitude pisses me off.",
-      "es": "Esa actitud me encabrona.",
-      "audio": "aud/phrasal/56_afi1_en.mp3",
-      "audio_es": "aud/phrasal/56_afi1_es.mp3"
+      "en": "That attitude ticks me off.",
+      "es": "Esa actitud me hace enojar.",
+      "audio": "aud/phrasal/208_afi1_en.mp3",
+      "audio_es": "aud/phrasal/208_afi1_es.mp3"
      },
      {
-      "en": "That really pissed me off.",
-      "es": "Eso sí me encabronó.",
-      "audio": "aud/phrasal/56_afi2_en.mp3",
-      "audio_es": "aud/phrasal/56_afi2_es.mp3"
+      "en": "That really ticked me off.",
+      "es": "Eso sí me hizo enojar.",
+      "audio": "aud/phrasal/208_afi2_en.mp3",
+      "audio_es": "aud/phrasal/208_afi2_es.mp3"
      }
     ],
     "negativa": [
      {
-      "en": "It doesn't piss me off anymore.",
-      "es": "Ya no me encabrona.",
-      "audio": "aud/phrasal/56_neg1_en.mp3",
-      "audio_es": "aud/phrasal/56_neg1_es.mp3"
+      "en": "It doesn't tick me off anymore.",
+      "es": "Ya no me hace enojar.",
+      "audio": "aud/phrasal/208_neg1_en.mp3",
+      "audio_es": "aud/phrasal/208_neg1_es.mp3"
      },
      {
-      "en": "It didn't piss him off at all.",
-      "es": "No lo encabronó para nada.",
-      "audio": "aud/phrasal/56_neg2_en.mp3",
-      "audio_es": "aud/phrasal/56_neg2_es.mp3"
+      "en": "It didn't tick him off at all.",
+      "es": "No lo hizo enojar para nada.",
+      "audio": "aud/phrasal/208_neg2_en.mp3",
+      "audio_es": "aud/phrasal/208_neg2_es.mp3"
      }
     ],
     "interrogativa": [
      {
-      "en": "Does that piss you off?",
-      "es": "¿Eso te encabrona?",
-      "audio": "aud/phrasal/56_int1_en.mp3",
-      "audio_es": "aud/phrasal/56_int1_es.mp3"
+      "en": "Does that tick you off?",
+      "es": "¿Eso te hace enojar?",
+      "audio": "aud/phrasal/208_int1_en.mp3",
+      "audio_es": "aud/phrasal/208_int1_es.mp3"
      },
      {
-      "en": "What pissed him off?",
-      "es": "¿Qué lo encabronó?",
-      "audio": "aud/phrasal/56_int2_en.mp3",
-      "audio_es": "aud/phrasal/56_int2_es.mp3"
+      "en": "What ticked him off?",
+      "es": "¿Qué lo hizo enojar?",
+      "audio": "aud/phrasal/208_int2_en.mp3",
+      "audio_es": "aud/phrasal/208_int2_es.mp3"
      }
     ]
    },
    "tiempos": [
     {
      "nombre": "Presente continuo",
-     "en": "You're pissing me off right now.",
-     "es": "Me estás encabronando ahorita.",
-     "audio": "aud/phrasal/56_presc_en.mp3",
-     "audio_es": "aud/phrasal/56_presc_es.mp3"
+     "en": "You're ticking me off right now.",
+     "es": "Me estás haciendo enojar ahorita.",
+     "audio": "aud/phrasal/208_presc_en.mp3",
+     "audio_es": "aud/phrasal/208_presc_es.mp3"
     },
     {
      "nombre": "Pasado continuo",
-     "en": "He was pissing everyone off all day.",
-     "es": "Estuvo encabronando a todos todo el día.",
-     "audio": "aud/phrasal/56_pasc_en.mp3",
-     "audio_es": "aud/phrasal/56_pasc_es.mp3"
+     "en": "He was ticking everyone off all day.",
+     "es": "Estuvo haciendo enojar a todos todo el día.",
+     "audio": "aud/phrasal/208_pasc_en.mp3",
+     "audio_es": "aud/phrasal/208_pasc_es.mp3"
     },
     {
      "nombre": "Presente perfecto",
-     "en": "That's pissed me off all week.",
-     "es": "Eso me ha tenido encabronado toda la semana.",
-     "audio": "aud/phrasal/56_perf_en.mp3",
-     "audio_es": "aud/phrasal/56_perf_es.mp3"
+     "en": "That's ticked me off all week.",
+     "es": "Eso me ha tenido enojado toda la semana.",
+     "audio": "aud/phrasal/208_perf_en.mp3",
+     "audio_es": "aud/phrasal/208_perf_es.mp3"
     },
     {
      "nombre": "Futuro con will",
-     "en": "That will piss her off.",
-     "es": "Eso la va a encabronar.",
-     "audio": "aud/phrasal/56_will_en.mp3",
-     "audio_es": "aud/phrasal/56_will_es.mp3"
+     "en": "That will tick her off.",
+     "es": "Eso la va a hacer enojar.",
+     "audio": "aud/phrasal/208_will_en.mp3",
+     "audio_es": "aud/phrasal/208_will_es.mp3"
     },
     {
      "nombre": "Futuro con going to",
-     "en": "This is going to piss him off.",
-     "es": "Esto lo va a encabronar.",
-     "audio": "aud/phrasal/56_going_en.mp3",
-     "audio_es": "aud/phrasal/56_going_es.mp3"
+     "en": "This is going to tick him off.",
+     "es": "Esto lo va a hacer enojar.",
+     "audio": "aud/phrasal/208_going_en.mp3",
+     "audio_es": "aud/phrasal/208_going_es.mp3"
     },
     {
      "nombre": "Condicional",
-     "en": "That would piss anyone off.",
-     "es": "Eso encabronaría a cualquiera.",
-     "audio": "aud/phrasal/56_would_en.mp3",
-     "audio_es": "aud/phrasal/56_would_es.mp3"
+     "en": "That would tick anyone off.",
+     "es": "Eso haría enojar a cualquiera.",
+     "audio": "aud/phrasal/208_would_en.mp3",
+     "audio_es": "aud/phrasal/208_would_es.mp3"
     }
    ],
    "errores": [
     {
-     "mal": "That pissed off me.",
-     "bien": "That pissed me off.",
+     "mal": "That ticked off me.",
+     "bien": "That ticked me off.",
      "porque": "Con pronombre va en medio.",
-     "audio_bien": "aud/phrasal/56_err1_en.mp3"
+     "audio_bien": "aud/phrasal/208_err1_en.mp3"
     },
     {
-     "mal": "I'm pissed off with you.",
-     "bien": "I'm pissed off at you.",
+     "mal": "I'm ticked off with you.",
+     "bien": "I'm ticked off at you.",
      "porque": "Con la persona va at, no with.",
-     "audio_bien": "aud/phrasal/56_err2_en.mp3"
+     "audio_bien": "aud/phrasal/208_err2_en.mp3"
     },
     {
-     "mal": "This pisses me off, sir.",
+     "mal": "This ticks me off, sir.",
      "bien": "This is frustrating.",
-     "porque": "Es grosería clara. Con tu jefe o un cliente, usa frustrating o annoying.",
-     "audio_bien": "aud/phrasal/56_err3_en.mp3"
+     "porque": "Es muy informal. Con tu jefe o un cliente, usa frustrating o annoying.",
+     "audio_bien": "aud/phrasal/208_err3_en.mp3"
     }
    ],
-   "se_confunde": "annoy (molestar, limpio y formal) y tick off (lo mismo que piss off pero sin grosería). Con amigos pasa; en el trabajo no."
-  },
-  {
-   "id": 57,
-   "verbo": "screw",
-   "particula": "up",
-   "frase": "screw up",
-   "significado": "regarla feo",
-   "ejemplo": "I screwed up the presentation.",
-   "traduccion": "Regué la presentación.",
-   "vulgaridad": 1,
-   "separable": true,
-   "nota": "Menos fuerte que su versión con f, pero tampoco es de junta.",
-   "audio_frase": "aud/phrasal/57_frase_en.mp3",
-   "audio_frase_lento": "aud/phrasal/57_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/57_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/57_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/57_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/57_traduccion_es.mp3",
-   "formas": {
-    "afirmativa": [
-     {
-      "en": "I screw up at least once a week.",
-      "es": "La riego al menos una vez por semana.",
-      "audio": "aud/phrasal/57_afi1_en.mp3",
-      "audio_es": "aud/phrasal/57_afi1_es.mp3"
-     },
-     {
-      "en": "I screwed up the presentation.",
-      "es": "Regué la presentación.",
-      "audio": "aud/phrasal/57_afi2_en.mp3",
-      "audio_es": "aud/phrasal/57_afi2_es.mp3"
-     }
-    ],
-    "negativa": [
-     {
-      "en": "She doesn't screw up much.",
-      "es": "Ella no la riega mucho.",
-      "audio": "aud/phrasal/57_neg1_en.mp3",
-      "audio_es": "aud/phrasal/57_neg1_es.mp3"
-     },
-     {
-      "en": "I didn't screw up this time.",
-      "es": "Esta vez no la regué.",
-      "audio": "aud/phrasal/57_neg2_en.mp3",
-      "audio_es": "aud/phrasal/57_neg2_es.mp3"
-     }
-    ],
-    "interrogativa": [
-     {
-      "en": "How do you screw up something so easy?",
-      "es": "¿Cómo riegas algo tan fácil?",
-      "audio": "aud/phrasal/57_int1_en.mp3",
-      "audio_es": "aud/phrasal/57_int1_es.mp3"
-     },
-     {
-      "en": "Did I screw up?",
-      "es": "¿La regué?",
-      "audio": "aud/phrasal/57_int2_en.mp3",
-      "audio_es": "aud/phrasal/57_int2_es.mp3"
-     }
-    ]
-   },
-   "tiempos": [
-    {
-     "nombre": "Presente continuo",
-     "en": "I'm screwing this up badly.",
-     "es": "Estoy regando esto feo.",
-     "audio": "aud/phrasal/57_presc_en.mp3",
-     "audio_es": "aud/phrasal/57_presc_es.mp3"
-    },
-    {
-     "nombre": "Pasado continuo",
-     "en": "He was screwing up every order that night.",
-     "es": "Esa noche estuvo regando cada pedido.",
-     "audio": "aud/phrasal/57_pasc_en.mp3",
-     "audio_es": "aud/phrasal/57_pasc_es.mp3"
-    },
-    {
-     "nombre": "Presente perfecto",
-     "en": "I've screwed up twice today.",
-     "es": "Hoy ya la regué dos veces.",
-     "audio": "aud/phrasal/57_perf_en.mp3",
-     "audio_es": "aud/phrasal/57_perf_es.mp3"
-    },
-    {
-     "nombre": "Futuro con will",
-     "en": "I won't screw it up again.",
-     "es": "No la voy a volver a regar.",
-     "audio": "aud/phrasal/57_will_en.mp3",
-     "audio_es": "aud/phrasal/57_will_es.mp3"
-    },
-    {
-     "nombre": "Futuro con going to",
-     "en": "You're going to screw it up.",
-     "es": "La vas a regar.",
-     "audio": "aud/phrasal/57_going_en.mp3",
-     "audio_es": "aud/phrasal/57_going_es.mp3"
-    },
-    {
-     "nombre": "Condicional",
-     "en": "I would screw it up without instructions.",
-     "es": "La regaría sin instrucciones.",
-     "audio": "aud/phrasal/57_would_en.mp3",
-     "audio_es": "aud/phrasal/57_would_es.mp3"
-    }
-   ],
-   "errores": [
-    {
-     "mal": "I screwed up it.",
-     "bien": "I screwed it up.",
-     "porque": "Con pronombre va en medio.",
-     "audio_bien": "aud/phrasal/57_err1_en.mp3"
-    },
-    {
-     "mal": "I screwed up in the presentation.",
-     "bien": "I screwed up the presentation.",
-     "porque": "Si dices qué regaste, va directo, sin in.",
-     "audio_bien": "aud/phrasal/57_err2_en.mp3"
-    },
-    {
-     "mal": "I screwed up the report, boss.",
-     "bien": "I made a mistake in the report.",
-     "porque": "No es grosería dura, pero en una junta formal usa made a mistake.",
-     "audio_bien": "aud/phrasal/57_err3_en.mp3"
-    }
-   ],
-   "se_confunde": "mess up (lo mismo pero limpio, sirve en el trabajo) y make a mistake (formal). Screw up es informal, no grosero del todo."
+   "se_confunde": "annoy (molestar, más formal) y make mad (hacer enojar, de todos los días)."
   },
   {
    "id": 58,
@@ -7791,7 +7657,7 @@
    "significado": "callarse",
    "ejemplo": "Shut up, I'm trying to listen.",
    "traduccion": "Cállate, estoy tratando de oír.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": false,
    "nota": "Entre amigos es normal; a un desconocido es una agresión.",
    "audio_frase": "aud/phrasal/58_frase_en.mp3",
@@ -7918,7 +7784,7 @@
    "significado": "plantar a alguien",
    "ejemplo": "He blew me off again.",
    "traduccion": "Me dejó plantado otra vez.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": true,
    "nota": "Cancelar sin avisar y sin importarle.",
    "audio_frase": "aud/phrasal/59_frase_en.mp3",
@@ -8045,7 +7911,7 @@
    "significado": "ponerse como loco",
    "ejemplo": "She freaked out when she saw the bill.",
    "traduccion": "Se puso como loca cuando vio la cuenta.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": false,
    "nota": "De susto, de coraje o de emoción.",
    "audio_frase": "aud/phrasal/60_frase_en.mp3",
@@ -8174,7 +8040,7 @@
    "traduccion": "Eché a perder el pedido.",
    "vulgaridad": 0,
    "separable": true,
-   "nota": "La versión limpia de screw up.",
+   "nota": "Es informal, pero sirve en el trabajo.",
    "audio_frase": "aud/phrasal/61_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/61_frase_en_lento.mp3",
    "audio_significado": "aud/phrasal/61_significado_es.mp3",
@@ -8289,7 +8155,7 @@
      "audio_bien": "aud/phrasal/61_err3_en.mp3"
     }
    ],
-   "se_confunde": "screw up (lo mismo, pero informal con un filo grosero) y make a mistake (formal). Mess up es la versión limpia que sirve en el trabajo."
+   "se_confunde": "make a mistake (formal). Mess up es informal y sirve en el trabajo."
   },
   {
    "id": 62,
@@ -8809,7 +8675,7 @@
    "traduccion": "Recoge antes de que llegue tu mamá.",
    "vulgaridad": 0,
    "separable": true,
-   "nota": "Ordenar el desmadre, no trapear.",
+   "nota": "Ordenar el desorden, no trapear.",
    "audio_frase": "aud/phrasal/66_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/66_frase_en_lento.mp3",
    "audio_significado": "aud/phrasal/66_significado_es.mp3",
@@ -8834,9 +8700,9 @@
     "negativa": [
      {
       "en": "He doesn't clean up his mess.",
-      "es": "No recoge su desmadre.",
+      "es": "No recoge su desorden.",
       "audio": "aud/phrasal/66_neg1_en.mp3",
-      "audio_es": "aud/phrasal/66_neg1_es.mp3"
+      "audio_es": "aud/phrasal/66_neg1_b_es.mp3"
      },
      {
       "en": "They didn't clean up after the party.",
@@ -8914,7 +8780,7 @@
     {
      "mal": "I cleaned up the floor with a mop.",
      "bien": "I mopped the floor.",
-     "porque": "Clean up es ordenar el desmadre, no trapear. Trapear es mop.",
+     "porque": "Clean up es ordenar el desorden, no trapear. Trapear es mop.",
      "audio_bien": "aud/phrasal/66_err2_en.mp3"
     },
     {
@@ -12238,7 +12104,7 @@
    "significado": "irse, o desaparecer",
    "ejemplo": "Just go away and leave me alone.",
    "traduccion": "Vete y déjame en paz.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": false,
    "nota": "Directo y algo cortante si se lo dices a alguien.",
    "audio_frase": "aud/phrasal/93_frase_en.mp3",
@@ -13092,9 +12958,9 @@
     {
      "nombre": "Condicional",
      "en": "It would turn into a mess without rules.",
-     "es": "Se convertiría en un desmadre sin reglas.",
+     "es": "Se convertiría en un desorden sin reglas.",
      "audio": "aud/phrasal/99_would_en.mp3",
-     "audio_es": "aud/phrasal/99_would_es.mp3"
+     "audio_es": "aud/phrasal/99_would_b_es.mp3"
     }
    ],
    "errores": [
@@ -14651,7 +14517,7 @@
    "significado": "atropellar a alguien",
    "ejemplo": "A car ran over the cat.",
    "traduccion": "Un carro atropelló al gato.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": true,
    "nota": "Fuerte por el tema, aunque la gramática es sencilla.",
    "audio_frase": "aud/phrasal/112_frase_en.mp3",
@@ -18209,7 +18075,7 @@
    "significado": "explotar, o enojarse mucho",
    "ejemplo": "He blew up at his brother.",
    "traduccion": "Se enojó muchísimo con su hermano.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": true,
    "nota": "También inflar algo: blow up a balloon.",
    "audio_frase": "aud/phrasal/140_frase_en.mp3",
@@ -19352,7 +19218,7 @@
    "significado": "vomitar",
    "ejemplo": "The baby threw up on my shirt.",
    "traduccion": "El bebé vomitó en mi camisa.",
-   "vulgaridad": 1,
+   "vulgaridad": 0,
    "separable": false,
    "nota": "Directo, sin rodeos. Be sick es la versión más suave.",
    "audio_frase": "aud/phrasal/149_frase_en.mp3",
@@ -24423,7 +24289,7 @@
      "audio_bien": "aud/phrasal/188_err3_en.mp3"
     }
    ],
-   "se_confunde": "make up an excuse (inventar, con objeto) y make out (besuquearse). Este make up va sin objeto: reconciliarse."
+   "se_confunde": "make up an excuse (inventar, con objeto). Este make up va sin objeto: reconciliarse."
   },
   {
    "id": 189,
@@ -24553,131 +24419,131 @@
    "se_confunde": "make up sin objeto (reconciliarse) y come up with (inventar, pero algo útil). Este make up es inventar algo falso."
   },
   {
-   "id": 190,
+   "id": 209,
    "verbo": "make",
    "particula": "out",
    "frase": "make out",
-   "significado": "besuquearse con alguien",
-   "ejemplo": "They were making out on the couch.",
-   "traduccion": "Se estaban besuqueando en el sofá.",
-   "vulgaridad": 1,
-   "separable": false,
-   "nota": "Informal entre jóvenes, evítalo en el trabajo.",
-   "audio_frase": "aud/phrasal/190_frase_en.mp3",
-   "audio_frase_lento": "aud/phrasal/190_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/190_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/190_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/190_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/190_traduccion_es.mp3",
+   "significado": "alcanzar a ver o entender algo borroso",
+   "ejemplo": "I can't make out the sign from here.",
+   "traduccion": "No alcanzo a ver el letrero desde aquí.",
+   "vulgaridad": 0,
+   "separable": true,
+   "nota": "Casi siempre va con can o could: no alcanzas a ver o a entender algo.",
+   "audio_frase": "aud/phrasal/209_frase_en.mp3",
+   "audio_frase_lento": "aud/phrasal/209_frase_en_lento.mp3",
+   "audio_significado": "aud/phrasal/209_significado_es.mp3",
+   "audio_ejemplo": "aud/phrasal/209_ejemplo_en.mp3",
+   "audio_ejemplo_lento": "aud/phrasal/209_ejemplo_en_lento.mp3",
+   "audio_traduccion": "aud/phrasal/209_traduccion_es.mp3",
    "formas": {
     "afirmativa": [
      {
-      "en": "Teenagers make out in the back row.",
-      "es": "Los adolescentes se besuquean en la fila de atrás.",
-      "audio": "aud/phrasal/190_afi1_en.mp3",
-      "audio_es": "aud/phrasal/190_afi1_es.mp3"
+      "en": "I make out a few words when they talk fast.",
+      "es": "Alcanzo a entender unas palabras cuando hablan rápido.",
+      "audio": "aud/phrasal/209_afi1_en.mp3",
+      "audio_es": "aud/phrasal/209_afi1_es.mp3"
      },
      {
-      "en": "They were making out on the couch.",
-      "es": "Se estaban besuqueando en el sofá.",
-      "audio": "aud/phrasal/190_afi2_en.mp3",
-      "audio_es": "aud/phrasal/190_afi2_es.mp3"
+      "en": "I can't make out the sign from here.",
+      "es": "No alcanzo a ver el letrero desde aquí.",
+      "audio": "aud/phrasal/209_afi2_en.mp3",
+      "audio_es": "aud/phrasal/209_afi2_es.mp3"
      }
     ],
     "negativa": [
      {
-      "en": "They don't make out in public.",
-      "es": "No se besuquean en público.",
-      "audio": "aud/phrasal/190_neg1_en.mp3",
-      "audio_es": "aud/phrasal/190_neg1_es.mp3"
+      "en": "I don't make out much without my glasses.",
+      "es": "No alcanzo a ver mucho sin mis lentes.",
+      "audio": "aud/phrasal/209_neg1_en.mp3",
+      "audio_es": "aud/phrasal/209_neg1_es.mp3"
      },
      {
-      "en": "They didn't make out at the party.",
-      "es": "No se besuquearon en la fiesta.",
-      "audio": "aud/phrasal/190_neg2_en.mp3",
-      "audio_es": "aud/phrasal/190_neg2_es.mp3"
+      "en": "I didn't make out what he said.",
+      "es": "No alcancé a entender lo que dijo.",
+      "audio": "aud/phrasal/209_neg2_en.mp3",
+      "audio_es": "aud/phrasal/209_neg2_es.mp3"
      }
     ],
     "interrogativa": [
      {
-      "en": "Do they make out in front of everyone?",
-      "es": "¿Se besuquean enfrente de todos?",
-      "audio": "aud/phrasal/190_int1_en.mp3",
-      "audio_es": "aud/phrasal/190_int1_es.mp3"
+      "en": "How do you make out such tiny letters?",
+      "es": "¿Cómo alcanzas a leer letras tan chiquitas?",
+      "audio": "aud/phrasal/209_int1_en.mp3",
+      "audio_es": "aud/phrasal/209_int1_es.mp3"
      },
      {
-      "en": "Did they make out?",
-      "es": "¿Se besuquearon?",
-      "audio": "aud/phrasal/190_int2_en.mp3",
-      "audio_es": "aud/phrasal/190_int2_es.mp3"
+      "en": "Did you make out the number?",
+      "es": "¿Alcanzaste a ver el número?",
+      "audio": "aud/phrasal/209_int2_en.mp3",
+      "audio_es": "aud/phrasal/209_int2_es.mp3"
      }
     ]
    },
    "tiempos": [
     {
      "nombre": "Presente continuo",
-     "en": "They're making out in the car.",
-     "es": "Se están besuqueando en el carro.",
-     "audio": "aud/phrasal/190_presc_en.mp3",
-     "audio_es": "aud/phrasal/190_presc_es.mp3"
+     "en": "I'm barely making out your voice.",
+     "es": "Apenas estoy alcanzando a oír tu voz.",
+     "audio": "aud/phrasal/209_presc_en.mp3",
+     "audio_es": "aud/phrasal/209_presc_es.mp3"
     },
     {
      "nombre": "Pasado continuo",
-     "en": "They were making out when we arrived.",
-     "es": "Se estaban besuqueando cuando llegamos.",
-     "audio": "aud/phrasal/190_pasc_en.mp3",
-     "audio_es": "aud/phrasal/190_pasc_es.mp3"
+     "en": "I was making out the address when the light went off.",
+     "es": "Estaba alcanzando a leer la dirección cuando se fue la luz.",
+     "audio": "aud/phrasal/209_pasc_en.mp3",
+     "audio_es": "aud/phrasal/209_pasc_es.mp3"
     },
     {
      "nombre": "Presente perfecto",
-     "en": "They've made out a few times.",
-     "es": "Ya se besuquearon unas cuantas veces.",
-     "audio": "aud/phrasal/190_perf_en.mp3",
-     "audio_es": "aud/phrasal/190_perf_es.mp3"
+     "en": "I've made out most of the letter.",
+     "es": "Ya alcancé a entender casi toda la carta.",
+     "audio": "aud/phrasal/209_perf_en.mp3",
+     "audio_es": "aud/phrasal/209_perf_es.mp3"
     },
     {
      "nombre": "Futuro con will",
-     "en": "They'll make out by the end of the night.",
-     "es": "Se van a besuquear para el final de la noche.",
-     "audio": "aud/phrasal/190_will_en.mp3",
-     "audio_es": "aud/phrasal/190_will_es.mp3"
+     "en": "You'll make out the house from the corner.",
+     "es": "Vas a alcanzar a ver la casa desde la esquina.",
+     "audio": "aud/phrasal/209_will_en.mp3",
+     "audio_es": "aud/phrasal/209_will_es.mp3"
     },
     {
      "nombre": "Futuro con going to",
-     "en": "They're going to make out, you'll see.",
-     "es": "Se van a besuquear, ya verás.",
-     "audio": "aud/phrasal/190_going_en.mp3",
-     "audio_es": "aud/phrasal/190_going_es.mp3"
+     "en": "You're going to make out the stage from there.",
+     "es": "Desde ahí vas a alcanzar a ver el escenario.",
+     "audio": "aud/phrasal/209_going_en.mp3",
+     "audio_es": "aud/phrasal/209_going_es.mp3"
     },
     {
      "nombre": "Condicional",
-     "en": "They would make out if nobody was watching.",
-     "es": "Se besuquearían si nadie estuviera viendo.",
-     "audio": "aud/phrasal/190_would_en.mp3",
-     "audio_es": "aud/phrasal/190_would_es.mp3"
+     "en": "I would make it out with better light.",
+     "es": "Lo alcanzaría a leer con mejor luz.",
+     "audio": "aud/phrasal/209_would_en.mp3",
+     "audio_es": "aud/phrasal/209_would_es.mp3"
     }
    ],
    "errores": [
     {
-     "mal": "They made out each other.",
-     "bien": "They made out.",
-     "porque": "Va solo, o con with: made out with her.",
-     "audio_bien": "aud/phrasal/190_err1_en.mp3"
+     "mal": "I can't make out it.",
+     "bien": "I can't make it out.",
+     "porque": "Con pronombre va en medio: make it out.",
+     "audio_bien": "aud/phrasal/209_err1_en.mp3"
     },
     {
-     "mal": "I can't make out the sign, let's make out.",
+     "mal": "I can't make up the sign.",
      "bien": "I can't make out the sign.",
-     "porque": "Make out también es alcanzar a ver o entender algo borroso. No los mezcles.",
-     "audio_bien": "aud/phrasal/190_err2_en.mp3"
+     "porque": "Make up es inventar o reconciliarse. Alcanzar a ver es make out.",
+     "audio_bien": "aud/phrasal/209_err2_en.mp3"
     },
     {
      "mal": "How did you make out in the test?",
      "bien": "How did you do on the test?",
      "porque": "Make out para resultados suena anticuado. Usa do.",
-     "audio_bien": "aud/phrasal/190_err3_en.mp3"
+     "audio_bien": "aud/phrasal/209_err3_en.mp3"
     }
    ],
-   "se_confunde": "hook up (que puede implicar más que besos) y kiss (besar, neutro). Make out es informal entre jóvenes; evítalo en el trabajo."
+   "se_confunde": "see (ver, neutro) y figure out (descifrar). Make out es alcanzar a ver, oír o entender algo que no está claro."
   },
   {
    "id": 191,
@@ -25325,7 +25191,7 @@
    "frase": "sort out",
    "significado": "resolver u organizar algo",
    "ejemplo": "Let's sort out this mess together.",
-   "traduccion": "Resolvamos este desmadre juntos.",
+   "traduccion": "Resolvamos este desorden juntos.",
    "vulgaridad": 0,
    "separable": true,
    "nota": "Con problemas o con cosas desordenadas, los dos usos son comunes.",
@@ -25334,7 +25200,7 @@
    "audio_significado": "aud/phrasal/196_significado_es.mp3",
    "audio_ejemplo": "aud/phrasal/196_ejemplo_en.mp3",
    "audio_ejemplo_lento": "aud/phrasal/196_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/196_traduccion_es.mp3",
+   "audio_traduccion": "aud/phrasal/196_traduccion_b_es.mp3",
    "formas": {
     "afirmativa": [
      {
@@ -25345,9 +25211,9 @@
      },
      {
       "en": "We sorted out the mess together.",
-      "es": "Resolvimos el desmadre juntos.",
+      "es": "Resolvimos el desorden juntos.",
       "audio": "aud/phrasal/196_afi2_en.mp3",
-      "audio_es": "aud/phrasal/196_afi2_es.mp3"
+      "audio_es": "aud/phrasal/196_afi2_b_es.mp3"
      }
     ],
     "negativa": [

@@ -370,13 +370,13 @@
               "respuesta_es": "Ha estado distante porque no podía verte a la cara."
             },
             {
-              "texto": "Great. So I was the only idiot in the room.",
-              "texto_es": "Genial. Entonces yo era el único idiota.",
-              "audio": "esc06_a2an2_c_op.mp3",
+              "texto": "Great. So I was the only one who didn't know.",
+              "texto_es": "Genial. Entonces yo era el único que no sabía.",
+              "audio": "esc06_a2an2_c_op_v2.mp3",
               "puntos": -2,
-              "respuesta_audio": "esc06_a2an2_c.mp3",
-              "respuesta_texto": "Don't call yourself that. I did this, not you.",
-              "respuesta_es": "No te digas así. Esto lo hice yo, no tú."
+              "respuesta_audio": "esc06_a2an2_c_v2.mp3",
+              "respuesta_texto": "You were. I did this, not you.",
+              "respuesta_es": "Sí. Esto lo hice yo, no tú."
             }
           ]
         },

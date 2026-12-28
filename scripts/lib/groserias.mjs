@@ -50,3 +50,25 @@ export const groseriasEn = (texto, soloBarrido = false) =>
 /** Las del clip completo; las líneas se unen porque una expresión puede quedar partida entre dos. */
 export const groseriasDeClip = (clip, soloBarrido = false) =>
   groseriasEn(clip.lineas.map((l) => l.en).join(' '), soloBarrido);
+
+/** Clips que no entran: drogas, armas, sexo, amenazas u ofensas (decisión de Javier, 28 dic 2026). */
+export const RETIRADOS = new Set([
+  '46l2HlRQHk8-06', '46l2HlRQHk8-07', '46l2HlRQHk8-08', '46l2HlRQHk8-11', '46l2HlRQHk8-12', '46l2HlRQHk8-16',
+  '46l2HlRQHk8-18', '46l2HlRQHk8-19', '6HlGQNBKw8I-03', '6HlGQNBKw8I-04', 'GiMMazGduIc-19', 'JoJYnIRMQUM-03',
+  'JoJYnIRMQUM-05', 'KeOdkD6BySo-04', 'KeOdkD6BySo-06', 'KeOdkD6BySo-12', 'KeOdkD6BySo-19', 'RbXldwe_UzI-06',
+  'Wy0e_WJNnOc-05', 'Wy0e_WJNnOc-11', 'Wy0e_WJNnOc-14', 'Wy0e_WJNnOc-20', 'Wy0e_WJNnOc-22', 'Wy0e_WJNnOc-32',
+  'Wy0e_WJNnOc-40', 'ctk2W2t2JI8-06', 'ctk2W2t2JI8-15', 'ctk2W2t2JI8-18', 'exG6L0bEj_U-06', 'hcaF30IQ4D0-21',
+  'iHY-QSfuBEU-07', 'ir9WTMrHm-M-14', 'ir9WTMrHm-M-15', 'oNrQO8fDEeY-13', 'tKnxJHb0tKc-11', 'tKnxJHb0tKc-18',
+  'tKnxJHb0tKc-26', 'w7anJwkBdUY-07', 'w7anJwkBdUY-15',
+]);
+
+/** Clips que se quedan pero el Modo Limpio esconde, aunque la lista de palabras no los atrape (28 dic 2026). */
+export const NO_LIMPIOS = new Set([
+  '1GLeSU4sjDI-03', 'GiMMazGduIc-16', 'KeOdkD6BySo-01', 'KeOdkD6BySo-10', 'KeOdkD6BySo-11', 'KeOdkD6BySo-14',
+  'RbXldwe_UzI-05', 'Wy0e_WJNnOc-06', 'Wy0e_WJNnOc-15', 'ctk2W2t2JI8-07', 'exG6L0bEj_U-07', 'hcaF30IQ4D0-01',
+  'hcaF30IQ4D0-22', 'iHY-QSfuBEU-05', 'ir9WTMrHm-M-02', 'oNrQO8fDEeY-06', 'osvaJ8qO_5M-03', 'tKnxJHb0tKc-03',
+  'tKnxJHb0tKc-08', 'yUGVEbevKi0-01', 'yUGVEbevKi0-10', 'yUGVEbevKi0-17',
+]);
+
+/** ¿Se ve con el Modo Limpio? Una lista de ids no esconde clips inocentes, como lo haría agregar «kill» o «gun» a las palabras. */
+export const clipLimpio = (clip) => !NO_LIMPIOS.has(clip.id) && groseriasDeClip(clip).length === 0;

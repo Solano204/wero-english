@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generado": "2026-08-30",
-  "total_entradas": 3764,
+  "total_entradas": 3653,
   "total_packs": 24,
   "mundos": [
     {
@@ -15,9 +15,9 @@
         "conversation",
         "cars"
       ],
-      "total_entradas": 1011,
+      "total_entradas": 998,
       "total_packs": 5,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "calle",
@@ -29,9 +29,9 @@
         "street",
         "media"
       ],
-      "total_entradas": 250,
+      "total_entradas": 208,
       "total_packs": 3,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "dinero",
@@ -43,9 +43,9 @@
         "money",
         "work"
       ],
-      "total_entradas": 416,
+      "total_entradas": 407,
       "total_packs": 4,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "gente",
@@ -57,9 +57,9 @@
         "relations",
         "emotions"
       ],
-      "total_entradas": 645,
+      "total_entradas": 631,
       "total_packs": 3,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "cultura",
@@ -71,9 +71,9 @@
         "culture",
         "school"
       ],
-      "total_entradas": 1064,
+      "total_entradas": 1044,
       "total_packs": 5,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "tech",
@@ -84,9 +84,9 @@
       "topics": [
         "tech"
       ],
-      "total_entradas": 182,
+      "total_entradas": 181,
       "total_packs": 2,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "legal",
@@ -97,9 +97,9 @@
       "topics": [
         "legal"
       ],
-      "total_entradas": 121,
+      "total_entradas": 110,
       "total_packs": 1,
-      "tiene_lenguaje_fuerte": true
+      "tiene_lenguaje_fuerte": false
     },
     {
       "id": "fonetica",
@@ -111,7 +111,7 @@
       "topics": [
         "phonetics"
       ],
-      "total_entradas": 75,
+      "total_entradas": 74,
       "total_packs": 1,
       "tiene_lenguaje_fuerte": false
     }
@@ -133,11 +133,11 @@
         "v14_reacciones_quejas",
         "v16_ingles_britanico"
       ],
-      "total_entradas": 73,
-      "nivel_1": 26,
-      "nivel_2": 37,
-      "nivel_3": 10,
-      "vulgaridad_0": 72,
+      "total_entradas": 69,
+      "nivel_1": 16,
+      "nivel_2": 33,
+      "nivel_3": 20,
+      "vulgaridad_0": 68,
       "vulgaridad_1": 1,
       "vulgaridad_2": 0,
       "archivos_audio": 73,
@@ -164,13 +164,13 @@
         "v16_autos_mecanica",
         "v16_cotidiano_miscelaneo"
       ],
-      "total_entradas": 108,
-      "nivel_1": 16,
-      "nivel_2": 56,
-      "nivel_3": 36,
+      "total_entradas": 104,
+      "nivel_1": 25,
+      "nivel_2": 52,
+      "nivel_3": 27,
       "vulgaridad_0": 104,
-      "vulgaridad_1": 2,
-      "vulgaridad_2": 2,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 108,
       "archivos_imagen": 108,
       "peso_mb": 8.4
@@ -190,13 +190,13 @@
         "v12_verbos_expresiones_accion",
         "v16_conectores_frases_trabajo"
       ],
-      "total_entradas": 81,
-      "nivel_1": 29,
-      "nivel_2": 26,
-      "nivel_3": 26,
-      "vulgaridad_0": 76,
-      "vulgaridad_1": 2,
-      "vulgaridad_2": 3,
+      "total_entradas": 80,
+      "nivel_1": 14,
+      "nivel_2": 36,
+      "nivel_3": 30,
+      "vulgaridad_0": 80,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 81,
       "archivos_imagen": 81,
       "peso_mb": 6.3
@@ -214,13 +214,13 @@
         "v06_hip_hop_credibilidad",
         "v07_streaming_drama_jerga"
       ],
-      "total_entradas": 75,
-      "nivel_1": 0,
-      "nivel_2": 1,
-      "nivel_3": 74,
-      "vulgaridad_0": 67,
-      "vulgaridad_1": 4,
-      "vulgaridad_2": 4,
+      "total_entradas": 66,
+      "nivel_1": 10,
+      "nivel_2": 34,
+      "nivel_3": 22,
+      "vulgaridad_0": 66,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 75,
       "archivos_imagen": 75,
       "peso_mb": 5.9
@@ -240,13 +240,13 @@
         "v12_lealtad_traicion_respeto",
         "v15_calle_reputacion_pleito"
       ],
-      "total_entradas": 79,
-      "nivel_1": 0,
-      "nivel_2": 0,
-      "nivel_3": 79,
-      "vulgaridad_0": 71,
-      "vulgaridad_1": 2,
-      "vulgaridad_2": 6,
+      "total_entradas": 70,
+      "nivel_1": 13,
+      "nivel_2": 25,
+      "nivel_3": 32,
+      "vulgaridad_0": 70,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 79,
       "archivos_imagen": 79,
       "peso_mb": 6.2
@@ -255,7 +255,7 @@
       "id": "calle_pleito",
       "mundo": "calle",
       "nombre": "Pleito, riesgo y sustancias",
-      "descripcion": "Cuando la cosa se pone fea",
+      "descripcion": "Pleitos y problemas. Cuando la cosa se complica",
       "orden": 3,
       "gratis": true,
       "pack_ids_origen": [
@@ -267,13 +267,13 @@
         "v12_calle_riesgo_supervivencia",
         "v12_estados_animo_sustancias"
       ],
-      "total_entradas": 96,
-      "nivel_1": 1,
-      "nivel_2": 0,
-      "nivel_3": 95,
-      "vulgaridad_0": 88,
-      "vulgaridad_1": 7,
-      "vulgaridad_2": 1,
+      "total_entradas": 72,
+      "nivel_1": 24,
+      "nivel_2": 33,
+      "nivel_3": 15,
+      "vulgaridad_0": 72,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 96,
       "archivos_imagen": 96,
       "peso_mb": 7.5
@@ -295,13 +295,13 @@
         "v12_autos_joyas_estatus",
         "v12_dinero"
       ],
-      "total_entradas": 104,
-      "nivel_1": 33,
-      "nivel_2": 41,
-      "nivel_3": 30,
-      "vulgaridad_0": 101,
-      "vulgaridad_1": 2,
-      "vulgaridad_2": 1,
+      "total_entradas": 98,
+      "nivel_1": 17,
+      "nivel_2": 47,
+      "nivel_3": 34,
+      "vulgaridad_0": 98,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 104,
       "archivos_imagen": 104,
       "peso_mb": 8.1
@@ -322,12 +322,12 @@
         "v13_riesgo_gestion"
       ],
       "total_entradas": 96,
-      "nivel_1": 15,
-      "nivel_2": 45,
-      "nivel_3": 36,
-      "vulgaridad_0": 94,
+      "nivel_1": 20,
+      "nivel_2": 48,
+      "nivel_3": 28,
+      "vulgaridad_0": 96,
       "vulgaridad_1": 0,
-      "vulgaridad_2": 2,
+      "vulgaridad_2": 0,
       "archivos_audio": 96,
       "archivos_imagen": 96,
       "peso_mb": 7.5
@@ -348,13 +348,13 @@
         "v12_exito_esfuerzo_estatus",
         "v15_emprendimiento_dinero"
       ],
-      "total_entradas": 89,
-      "nivel_1": 22,
-      "nivel_2": 33,
-      "nivel_3": 34,
-      "vulgaridad_0": 82,
-      "vulgaridad_1": 2,
-      "vulgaridad_2": 5,
+      "total_entradas": 86,
+      "nivel_1": 15,
+      "nivel_2": 45,
+      "nivel_3": 26,
+      "vulgaridad_0": 86,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 89,
       "archivos_imagen": 89,
       "peso_mb": 7.0
@@ -376,13 +376,13 @@
         "v13_matrimonio_citas",
         "v14_brindis_discursos"
       ],
-      "total_entradas": 89,
-      "nivel_1": 10,
-      "nivel_2": 36,
-      "nivel_3": 43,
-      "vulgaridad_0": 87,
-      "vulgaridad_1": 1,
-      "vulgaridad_2": 1,
+      "total_entradas": 81,
+      "nivel_1": 15,
+      "nivel_2": 50,
+      "nivel_3": 16,
+      "vulgaridad_0": 81,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 89,
       "archivos_imagen": 89,
       "peso_mb": 7.0
@@ -402,13 +402,13 @@
         "v16_narrativa_tension",
         "v16_salud_cuidados_crisis"
       ],
-      "total_entradas": 87,
-      "nivel_1": 17,
-      "nivel_2": 46,
-      "nivel_3": 24,
-      "vulgaridad_0": 85,
-      "vulgaridad_1": 1,
-      "vulgaridad_2": 1,
+      "total_entradas": 84,
+      "nivel_1": 25,
+      "nivel_2": 41,
+      "nivel_3": 18,
+      "vulgaridad_0": 84,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 87,
       "archivos_imagen": 87,
       "peso_mb": 6.8
@@ -429,13 +429,13 @@
         "v13_fe_moral_religion",
         "v13_presencia_social_estatus"
       ],
-      "total_entradas": 75,
-      "nivel_1": 0,
-      "nivel_2": 60,
-      "nivel_3": 15,
-      "vulgaridad_0": 71,
-      "vulgaridad_1": 1,
-      "vulgaridad_2": 3,
+      "total_entradas": 64,
+      "nivel_1": 21,
+      "nivel_2": 27,
+      "nivel_3": 16,
+      "vulgaridad_0": 64,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 75,
       "archivos_imagen": 75,
       "peso_mb": 5.9
@@ -456,13 +456,13 @@
         "v15_autenticidad_ego",
         "v15_escuela_trabajo"
       ],
-      "total_entradas": 94,
-      "nivel_1": 14,
-      "nivel_2": 67,
-      "nivel_3": 13,
-      "vulgaridad_0": 93,
-      "vulgaridad_1": 0,
-      "vulgaridad_2": 1,
+      "total_entradas": 92,
+      "nivel_1": 15,
+      "nivel_2": 42,
+      "nivel_3": 35,
+      "vulgaridad_0": 91,
+      "vulgaridad_1": 1,
+      "vulgaridad_2": 0,
       "archivos_audio": 94,
       "archivos_imagen": 94,
       "peso_mb": 7.3
@@ -481,11 +481,11 @@
         "v07_sesgo_desbalance_e",
         "v08_varianza_sesgo_automl"
       ],
-      "total_entradas": 79,
-      "nivel_1": 0,
-      "nivel_2": 63,
-      "nivel_3": 16,
-      "vulgaridad_0": 79,
+      "total_entradas": 78,
+      "nivel_1": 13,
+      "nivel_2": 36,
+      "nivel_3": 29,
+      "vulgaridad_0": 78,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 79,
@@ -509,12 +509,12 @@
         "v10_rigor_humildad_tecnica"
       ],
       "total_entradas": 103,
-      "nivel_1": 0,
-      "nivel_2": 87,
-      "nivel_3": 16,
-      "vulgaridad_0": 102,
+      "nivel_1": 13,
+      "nivel_2": 50,
+      "nivel_3": 40,
+      "vulgaridad_0": 103,
       "vulgaridad_1": 0,
-      "vulgaridad_2": 1,
+      "vulgaridad_2": 0,
       "archivos_audio": 103,
       "archivos_imagen": 103,
       "peso_mb": 8.0
@@ -536,13 +536,13 @@
         "v15_corte_fianza_antecedentes",
         "v16_accidentes_danos_peritaje"
       ],
-      "total_entradas": 121,
-      "nivel_1": 1,
-      "nivel_2": 85,
-      "nivel_3": 35,
-      "vulgaridad_0": 119,
-      "vulgaridad_1": 1,
-      "vulgaridad_2": 1,
+      "total_entradas": 110,
+      "nivel_1": 19,
+      "nivel_2": 59,
+      "nivel_3": 32,
+      "vulgaridad_0": 110,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 121,
       "archivos_imagen": 121,
       "peso_mb": 9.5
@@ -562,11 +562,11 @@
         "v11_gramatica_aave_que_oiras",
         "v11_otros_recortes_que_oiras"
       ],
-      "total_entradas": 75,
-      "nivel_1": 75,
-      "nivel_2": 0,
-      "nivel_3": 0,
-      "vulgaridad_0": 75,
+      "total_entradas": 74,
+      "nivel_1": 22,
+      "nivel_2": 32,
+      "nivel_3": 20,
+      "vulgaridad_0": 74,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 75,
@@ -583,13 +583,13 @@
       "pack_ids_origen": [
         "v17_modismos"
       ],
-      "total_entradas": 746,
+      "total_entradas": 743,
       "nivel_1": 26,
       "nivel_2": 582,
-      "nivel_3": 138,
-      "vulgaridad_0": 728,
-      "vulgaridad_1": 14,
-      "vulgaridad_2": 4,
+      "nivel_3": 135,
+      "vulgaridad_0": 739,
+      "vulgaridad_1": 4,
+      "vulgaridad_2": 0,
       "archivos_audio": 1492,
       "archivos_imagen": 746,
       "peso_mb": 0
@@ -604,13 +604,13 @@
       "pack_ids_origen": [
         "v18_phrasal"
       ],
-      "total_entradas": 202,
+      "total_entradas": 199,
       "nivel_1": 43,
-      "nivel_2": 152,
+      "nivel_2": 149,
       "nivel_3": 7,
-      "vulgaridad_0": 197,
-      "vulgaridad_1": 4,
-      "vulgaridad_2": 1,
+      "vulgaridad_0": 198,
+      "vulgaridad_1": 1,
+      "vulgaridad_2": 0,
       "archivos_audio": 404,
       "archivos_imagen": 202,
       "peso_mb": 0
@@ -625,13 +625,13 @@
       "pack_ids_origen": [
         "v19_pantalla"
       ],
-      "total_entradas": 55,
+      "total_entradas": 52,
       "nivel_1": 3,
-      "nivel_2": 34,
-      "nivel_3": 18,
-      "vulgaridad_0": 51,
-      "vulgaridad_1": 3,
-      "vulgaridad_2": 1,
+      "nivel_2": 32,
+      "nivel_3": 17,
+      "vulgaridad_0": 52,
+      "vulgaridad_1": 0,
+      "vulgaridad_2": 0,
       "archivos_audio": 110,
       "archivos_imagen": 55,
       "peso_mb": 0
@@ -646,11 +646,11 @@
       "pack_ids_origen": [
         "v20_gramatica"
       ],
-      "total_entradas": 94,
-      "nivel_1": 35,
+      "total_entradas": 93,
+      "nivel_1": 34,
       "nivel_2": 53,
       "nivel_3": 6,
-      "vulgaridad_0": 94,
+      "vulgaridad_0": 93,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 188,
@@ -688,13 +688,13 @@
       "pack_ids_origen": [
         "v22_frases_diario"
       ],
-      "total_entradas": 547,
+      "total_entradas": 546,
       "nivel_1": 298,
-      "nivel_2": 223,
+      "nivel_2": 222,
       "nivel_3": 26,
-      "vulgaridad_0": 541,
-      "vulgaridad_1": 5,
-      "vulgaridad_2": 1,
+      "vulgaridad_0": 542,
+      "vulgaridad_1": 4,
+      "vulgaridad_2": 0,
       "archivos_audio": 1094,
       "archivos_imagen": 547,
       "peso_mb": 0
@@ -709,13 +709,13 @@
       "pack_ids_origen": [
         "v23_gente_trato"
       ],
-      "total_entradas": 469,
+      "total_entradas": 466,
       "nivel_1": 169,
-      "nivel_2": 269,
-      "nivel_3": 31,
-      "vulgaridad_0": 440,
-      "vulgaridad_1": 15,
-      "vulgaridad_2": 14,
+      "nivel_2": 267,
+      "nivel_3": 30,
+      "vulgaridad_0": 453,
+      "vulgaridad_1": 13,
+      "vulgaridad_2": 0,
       "archivos_audio": 938,
       "archivos_imagen": 469,
       "peso_mb": 0

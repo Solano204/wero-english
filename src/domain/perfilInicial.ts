@@ -19,7 +19,7 @@ export const AVISOS_INICIO: readonly { label: string; porDia: number }[] = [
 ];
 
 export interface RespuestasPerfil {
-  /** null = todavía no contesta «¿Te enseñamos las groserías?». true = quiere el catálogo limpio. */
+  /** null = todavía no contesta «¿Te enseñamos jerga atrevida?». true = quiere el catálogo limpio. */
   limpio: boolean | null;
   porDia: number;
   desde: string;
@@ -109,7 +109,7 @@ export function resumenRespuestas(r: RespuestasPerfil): RenglonResumen[] {
   return [
     {
       paso: 'p1',
-      pregunta: '¿Te enseñamos las groserías?',
+      pregunta: '¿Te enseñamos jerga atrevida?',
       respuesta: r.limpio === null ? 'Sin contestar' : r.limpio ? 'No, déjalo limpio' : 'Sí, para eso vine',
     },
     { paso: 'p2', pregunta: 'Frases todo el día', respuesta: textoAvisos(r.porDia, r.desde, r.hasta) },

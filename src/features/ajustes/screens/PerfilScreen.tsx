@@ -70,8 +70,8 @@ export function PerfilScreen() {
 
       {editando === 'p1' ? (
         <PreguntaPerfil
-          titulo="¿Te enseñamos las groserías?"
-          bajada="El catálogo trae lenguaje fuerte marcado. Tú decides si aparece."
+          titulo="¿Te enseñamos jerga atrevida?"
+          bajada="Unas cuantas expresiones son picantes. Tú decides si aparecen."
           opciones={[
             { label: 'Sí, para eso vine', valor: false },
             { label: 'No, déjalo limpio', valor: true },

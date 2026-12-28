@@ -149,7 +149,7 @@ prueba('reduccionesDe: chillin\' se transforma en chilling y gonna en going to',
   assert.deepEqual(uno.map((r) => [r.reducida, r.completa]), [
     ["chillin'", 'chilling'],
     ["talkin'", 'talking'],
-    ["smokin'", 'smoking'],
+    ["ridin'", 'riding'],
   ]);
   const dos = reduccionesDe(contracciones.cazala.find((i) => i.id === 'caza_02'), entradas);
   assert.deepEqual(dos.map((r) => r.completa), ['going to', 'lot of', 'out of']);

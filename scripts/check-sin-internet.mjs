@@ -43,6 +43,10 @@ const g = (globalThis.__si = {
   descargar: async () => true,
   consentimiento: true,
   enTelefono: [],
+  // Lo que de verdad viene en el APK (mapa de build:assets).
+  empaquetados: new Set(
+    fs.readdirSync(path.join(ROOT, 'src/assets/medios')).flatMap((f) => [...leer(`src/assets/medios/${f}`).matchAll(/^ {2}'([^']+)': \d+,$/gm)].map((m) => m[1])),
+  ),
 });
 
 const SQL = await requerir('sql.js')();
@@ -83,7 +87,7 @@ const cache = cacheDe({
     export const suscribir = (o) => { oyentes.add(o); return () => oyentes.delete(o); };
     export const estaLocal = (r) => g.local.has(r);
     export const resolve = async (r) => (g.local.has(r) ? { kind: 'file', uri: r } : g.llega(r));
-    export const isBundled = (r) => /^aud\\/fon\\/|^img\\/(wero|juegos|mundos|reg|sit)\\//.test(r) || Number(/^(?:aud|img)\\/(\\d+)[_.]/.exec(r)?.[1] ?? 151) <= 150;
+    export const isBundled = (r) => /^aud\\/fon\\/|^img\\/(wero|juegos|mundos|reg|sit)\\//.test(r) || Number(/^(?:aud|img)\\/(\\d+)[_.]/.exec(r)?.[1] ?? 151) <= 150 || g.empaquetados.has(r);
     export const redPermite = () => g.red.isConnected && g.red.type === 'WIFI';
     export const descargar = async (r) => { g.bajadas.push(r); return g.descargar(r); };`,
 });

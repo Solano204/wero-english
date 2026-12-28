@@ -27,7 +27,7 @@ Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No 
 
 ## El contenido
 
-- Las frases enseñan inglés tal como se habla, y algunas son groserías o lenguaje de la calle. Van marcadas y el **modo limpio** las esconde.
+- Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más atrevidas van marcadas y el **modo limpio** las esconde.
 - Hacemos lo posible porque las traducciones y explicaciones sean correctas, pero pueden tener errores. Wero es para aprender, no para traducir documentos ni para decisiones importantes.
 - El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos.
 

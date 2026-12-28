@@ -104,7 +104,7 @@ Marca cada casilla al probarla. Si algo falla, anótalo en "Cómo reportar".
 ## g) Ajustes y Diagnóstico
 
 - [ ] "Frases por sesión" y "Nuevas por día" con − y +: cambian el tamaño de la próxima sesión y cuántas nuevas entran
-- [ ] Modo limpio esconde las frases con groserías (comprobar en Estudiar y en Explorar)
+- [ ] Modo limpio esconde las expresiones marcadas (muy coloquiales) (comprobar en Estudiar y en Explorar)
 - [ ] Diagnóstico de datos: "Cola de repaso: vencidas / de aprendizaje / fantasma" con tres números; fantasma es 0
 - [ ] Diagnóstico: no existe el botón "Laboratorio de color"
 - [ ] Recordatorios: activar "Frases durante el día" y esperar un aviso; el texto sale completo, sin llaves y con el número correcto

@@ -773,8 +773,8 @@
               "texto_es": "Tu hermana suena inteligente.",
               "audio": "esc04_a2bn5_c_op.mp3",
               "puntos": -2,
-              "respuesta_audio": "esc04_a2bn5_c.mp3",
-              "respuesta_texto": "That's a hell of a thing to say to me today.",
+              "respuesta_audio": "esc04_a2bn5_c_v2.mp3",
+              "respuesta_texto": "That's quite a thing to say to me today.",
               "respuesta_es": "Qué cosa para decirme justo hoy."
             }
           ]

@@ -24,7 +24,7 @@ function dividirVariantes(texto: string): string[] {
 
 /**
  * P-12, la ficha completa de una frase: la tarjeta con la frase y sus audios, el registro y dónde vive, y debajo lo
- * que haya de ella (cuándo no decirla, nota, otras traducciones, versión sin groserías). «Guardar» va fijo abajo.
+ * que haya de ella (cuándo no decirla, nota, otras traducciones, versión neutra). «Guardar» va fijo abajo.
  */
 export function DetailScreen() {
   const {
@@ -149,19 +149,19 @@ export function DetailScreen() {
               <Card>
                 {tieneNeutro ? (
                   <View style={styles.bloqueInterno}>
-                    <Text style={styles.cardTitulo}>Versión sin groserías</Text>
+                    <Text style={styles.cardTitulo}>Versión neutra</Text>
                     <Text style={styles.neutroTexto}>{entry.es_neutro}</Text>
                   </View>
                 ) : null}
                 {tieneNeutro ? <View style={styles.divisor} /> : null}
                 <View style={styles.toggleFila}>
-                  <Text style={styles.toggleLabel}>Esconder groserías</Text>
+                  <Text style={styles.toggleLabel}>Modo limpio</Text>
                   <Switch
                     value={modoLimpio}
                     onValueChange={alternarModoLimpio}
                     trackColor={{ false: color.surfaceHigh, true: color.primario }}
                     thumbColor={color.onPrimario}
-                    accessibilityLabel="Esconder groserías"
+                    accessibilityLabel="Modo limpio"
                   />
                 </View>
               </Card>
@@ -169,7 +169,7 @@ export function DetailScreen() {
 
             {entry.vulgar_marks.length > 0 ? (
               <Card>
-                <Text style={styles.cardTitulo}>Palabras fuertes</Text>
+                <Text style={styles.cardTitulo}>Muy coloquial</Text>
                 <Text style={styles.cardCuerpo}>{entry.vulgar_marks.join(' · ')}</Text>
               </Card>
             ) : null}

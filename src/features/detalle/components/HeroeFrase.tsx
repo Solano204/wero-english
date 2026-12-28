@@ -37,7 +37,7 @@ export function HeroeFrase({ entry, scrollY }: Props) {
       {entry.imagen && hayImagen ? (
         <MarcoImagen path={entry.imagen} mundo={entry.mundo} razon={RAZON_IMAGEN} scrollY={scrollY} zoomEntrada />
       ) : null}
-      {entry.vulgaridad > 0 ? <Badge label="Palabras fuertes" tone="warn" /> : null}
+      {entry.vulgaridad > 0 ? <Badge label="Muy coloquial" tone="warn" /> : null}
 
       <View style={styles.textos}>
         <FraseKaraoke palabras={palabras} voz={vozEn} tamano="lg" alinear="inicio" />

@@ -128,12 +128,12 @@
   "cazala": [
     {
       "id": "caza_01",
-      "frase_real": "I'm just chillin', talkin' and smokin' all day",
-      "frase_formal": "I am just chilling, talking and smoking all day",
+      "frase_real": "I'm just chillin', talkin' and ridin' all day",
+      "frase_formal": "I am just chilling, talking and riding all day",
       "reducciones": [
         1021,
         1014,
-        1022
+        1019
       ],
       "distractores": [
         1013,
@@ -145,15 +145,15 @@
         1014,
         1015,
         1018,
-        1021,
-        1022
+        1019,
+        1021
       ],
       "dificultad": 1,
       "velocidad": "natural",
-      "audio": "aud/caza/caza_01.mp3",
-      "audio_lento": "aud/caza/caza_01_lento.mp3",
-      "frase_es": "Nomás ando relajado, platicando y fumando todo el día",
-      "audio_es": "aud/caza/caza_01_es.mp3"
+      "audio": "aud/caza/caza_01_b.mp3",
+      "audio_lento": "aud/caza/caza_01_b_lento.mp3",
+      "frase_es": "Nomás ando relajado, platicando y paseando todo el día",
+      "audio_es": "aud/caza/caza_01_b_es.mp3"
     },
     {
       "id": "caza_02",

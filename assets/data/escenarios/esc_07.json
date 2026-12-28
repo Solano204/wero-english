@@ -676,9 +676,9 @@
         },
         {
           "id": "a2bn3",
-          "audio": "esc07_a2bn3.mp3",
-          "texto": "Did he cheat on me? Yes or no. You can say one word.",
-          "texto_es": "¿Me engañó? Sí o no. Puedes decir una sola palabra.",
+          "audio": "esc07_a2bn3_v2.mp3",
+          "texto": "Did he lie to me? Yes or no. You can say one word.",
+          "texto_es": "¿Me mintió? Sí o no. Puedes decir una sola palabra.",
           "opciones": [
             {
               "texto": "Yes. That's what he told Tono, in his own words, on the plane.",

@@ -56,12 +56,18 @@ function prueba(nombre, fn) {
   console.log(`  ok  ${nombre}`);
 }
 
+/** 28 dic 2026 (autorizado por Javier): tarjetas nuevas cuya ilustración falta generar; se dibujan sin marco. */
+const SIN_ILUSTRACION = ['err_002', 'err_157', 'err_158', 'err_159'];
+const conIlustracion = errores.filter((e) => e.imagen);
+
 prueba('los datos traen las ilustraciones', () => {
-  assert.ok(errores.length >= 150 && errores.every((e) => e.imagen), 'ya no todos los errores traen imagen: revisa esta prueba');
+  assert.ok(errores.length >= 150);
+  assert.deepEqual(errores.filter((e) => !e.imagen).map((e) => e.id), SIN_ILUSTRACION, 'otro error se quedó sin imagen: revisa esta prueba');
+  for (const id of SIN_ILUSTRACION) assert.equal(secuencia(errores.find((e) => e.id === id)).marcos.length, 0, `${id}: dibuja un marco vacío`);
 });
 
 prueba('ninguna ilustración se queda sin dibujar: cada error muestra la suya, una sola vez', () => {
-  for (const e of errores) {
+  for (const e of conIlustracion) {
     const { marcos } = secuencia(e);
     assert.equal(marcos.length, 1, `${e.id}: se dibujan ${marcos.length} ilustraciones`);
     assert.equal(marcos[0].props.path, e.imagen, `${e.id}: dibuja la imagen de otro error`);
@@ -69,7 +75,7 @@ prueba('ninguna ilustración se queda sin dibujar: cada error muestra la suya, u
 });
 
 prueba('va dentro de «Lo que entienden»: bajo ese texto y antes de «Lo correcto»', () => {
-  for (const e of errores) {
+  for (const e of conIlustracion) {
     const p = secuencia(e);
     assert.ok(p.iRotuloEntienden >= 0 && p.iEntienden > p.iRotuloEntienden && p.iRotuloCorrecto > p.iEntienden, `${e.id}: la secuencia perdió sus tres partes`);
     assert.ok(p.iMarco > p.iEntienden, `${e.id}: la ilustración va antes de lo que se entendió`);
@@ -87,7 +93,7 @@ prueba('las tres partes van rotuladas con palabras y ninguna tarjeta lleva barra
 });
 
 prueba('el marco es apaisado: la ilustración cuadrada no empuja «Lo correcto» fuera de la pantalla', () => {
-  for (const e of errores) {
+  for (const e of conIlustracion) {
     const [marco] = secuencia(e).marcos;
     const razon = marco.props.ancho && marco.props.alto ? marco.props.ancho / marco.props.alto : marco.props.razon;
     assert.ok(Number(razon) >= 1.5, `${e.id}: el marco mide ${razon ?? 'cuadrado'} de ancho por 1 de alto`);
@@ -99,5 +105,5 @@ prueba('un error sin ilustración no deja hueco', () => {
   assert.equal(secuencia(sin).marcos.length, 0);
 });
 
-console.log(`\ncheck:error-escena ${total} pruebas ok (${errores.length} ilustraciones)`);
+console.log(`\ncheck:error-escena ${total} pruebas ok (${conIlustracion.length} ilustraciones)`);
 process.exit(0);

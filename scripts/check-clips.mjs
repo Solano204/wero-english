@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { ROOT, importarTs, leer } from './lib/importarTs.mjs';
-import { groseriasDeClip, groseriasEn } from './lib/groserias.mjs';
+import { clipLimpio, groseriasEn } from './lib/groserias.mjs';
 
 const dom = await importarTs('src/domain/clips.ts');
 const { paginaYoutube, leerMensaje, ORIGEN_APP, PAUSAR, VOLVER_AL_CLIP } = await importarTs('src/features/clips/logic/paginaYoutube.ts');
@@ -49,7 +49,7 @@ prueba('la lista de groserías: atrapa las fuertes y no palabras que solo las co
 });
 
 prueba('`limpio` está al día y Modo Limpio esconde exactamente los que traen groserías', () => {
-  for (const c of clips) assert.equal(c.limpio, groseriasDeClip(c).length === 0, `${c.id}: corre npm run build:clips`);
+  for (const c of clips) assert.equal(c.limpio, clipLimpio(c), `${c.id}: corre npm run build:clips`);
   const visibles = dom.clipsVisibles(clips, true);
   assert.ok(visibles.every((c) => c.limpio));
   assert.equal(visibles.length, clips.filter((c) => c.limpio).length);
