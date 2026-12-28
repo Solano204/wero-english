@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -44,9 +44,12 @@ export function Confetti({ active }: Props) {
 
 function Piece({ index, width }: { index: number; width: number }) {
   const fall = useSharedValue(0);
-  const startX = (index / PIECES) * width + (Math.random() * 30 - 15);
-  const drift = Math.random() * 70 - 35;
-  const spin = Math.random() * 540 - 270;
+  const [{ corrida, drift, spin }] = useState(() => ({
+    corrida: Math.random() * 30 - 15,
+    drift: Math.random() * 70 - 35,
+    spin: Math.random() * 540 - 270,
+  }));
+  const startX = (index / PIECES) * width + corrida;
   const tint = TINTS[index % TINTS.length] ?? color.accent;
   const delay = index * motionEfecto.confetiEscalon;
 

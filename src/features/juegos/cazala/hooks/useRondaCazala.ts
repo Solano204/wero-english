@@ -61,8 +61,10 @@ export function useRondaCazala() {
   useCortarAudioAlSalir();
 
   const item = items[idx];
-  // Las seis opciones ya barajadas: una sola vez por ronda.
-  const order = (item ? shuffle(item.opciones) : []);
+  // Las opciones de cada ronda, barajadas una sola vez al entrar. En estado y no al dibujar: el React Compiler no
+  // promete guardar un cálculo, y aquí las opciones cambiaban de lugar con cada dibujado.
+  const [ordenes] = useState(() => items.map((it) => shuffle(it.opciones)));
+  const order = ordenes[idx] ?? [];
   const { voz, vozLenta, analisis, analisisLento, posRevision } = useVozCaza(item, checked, autoAudio);
 
   // Las tres reducciones en el orden en que suenan, las palabras de la frase que ocupan y el segundo en que suena cada una.
