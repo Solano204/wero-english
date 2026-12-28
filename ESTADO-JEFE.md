@@ -1007,9 +1007,23 @@ De dónde salía cada número:
 - **Sin comprobar en pantalla:** los 368 MB de Inicio. La tarjeta no salió porque ya se había ofrecido en este teléfono y espera 14 días. En el código sale del mismo total (367.9, redondeado).
 - Capturas: `capturas-apk13-28dic.zip`.
 
-Fallos encontrados, sin arreglar:
+Fallos encontrados (ya arreglados en el código, ver la sección siguiente):
 
 1. **La barra de abajo («X MB de 367.9 MB») retrocede.** Con 159.1 MB marcaba 43 % y con 169.2 MB bajó a 32 % durante unos 50 s; luego pasó de 59 % a 49 %. El número siempre fue correcto y al final llegó a 100 %.
 2. **El diálogo «¿Borrar lo descargado?» se queda pintado** después de borrar, y «Cancelar» no lo quita. Se sale con el botón atrás del teléfono. Además, el borrado tarda alrededor de un minuto sin ningún aviso visible.
 
 Posible causa común, sin confirmar: las dos piezas (`ProgressBar` y `Hoja`) se mueven con Reanimated, y la pantalla vuelve a un valor viejo de la animación aunque la app ya tenga el nuevo.
+
+### Arreglos de la barra y del borrado (28 dic, para el siguiente APK)
+
+Sin APK nuevo y sin probar en el teléfono.
+
+**Causa de los dos fallos:** el cálculo no bajaba. Reanimated entrega a React el valor final de cada animación entre 1 y 2 segundos después de terminar; si el hilo de JS está ocupado en ese momento, lo borra sin entregarlo y el siguiente dibujo vuelve al valor anterior. Se ve en su código (`AnimatedPropsRegistry.cpp`) y coincide con las capturas: la barra volvía siempre al mismo punto, y el diálogo se fue al confirmar y reapareció al terminar de borrar.
+
+1. **Barras de Descargas:** se apagó esa opción de Reanimated (`FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS`, en `package.json`). Además, si el dato baja, la barra se queda quieta hasta que la alcance; el número siempre dice la verdad.
+2. **Borrar lo descargado:** el diálogo se quita en cuanto se confirma o se cancela, sin animación de salida. Sale «Borrando…» con barra y «X de Y archivos» en Ajustes y en Descargas. Mientras tanto no se puede descargar nada, y si había una descarga en curso se detiene antes. Si la app se cierra a la mitad, la cuenta sigue siendo correcta.
+3. **368 MB de Inicio:** la prueba nueva pinta Inicio y Descargas y confirma que dicen el mismo total (368 y 367.9).
+
+- **Ojo al probar el siguiente APK:** la opción de Reanimated es de toda la app y solo cambia al compilar. Hay que mirar las animaciones en general, no solo Descargas.
+- El cambio del diálogo aplica a todas las preguntas de la app que usan `Confirmacion`.
+- Pruebas: los 90 pasos en verde. Es nueva `check:borrar-descargas` (7), que detecta los 22 errores que metí a propósito. No edité ninguna prueba existente.
