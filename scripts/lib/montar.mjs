@@ -24,6 +24,16 @@ export const cualquiera = () =>
     getOwnPropertyDescriptor: () => undefined,
   });
 
+/** Each file is compiled once per process: a check mounts the same screen in dozens of worlds. */
+const compilados = new Map();
+function compilar(archivo) {
+  if (!compilados.has(archivo)) {
+    const { code } = babel.transformSync(fs.readFileSync(archivo, 'utf8'), { filename: archivo, cwd: ROOT, root: ROOT, envName: 'production', caller: CALLER });
+    compilados.set(archivo, code);
+  }
+  return compilados.get(archivo);
+}
+
 export function crearMundo(stubs = {}) {
   const modulos = new Map();
   const instancias = new Map();
@@ -74,6 +84,8 @@ export function crearMundo(stubs = {}) {
     'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', ScrollView: 'ScrollView', FlatList: ({ data, renderItem, keyExtractor }) => (data ?? []).map((item, index) => ({ ...renderItem({ item, index }), key: keyExtractor ? keyExtractor(item, index) : index })), StyleSheet: { create: (x) => x, absoluteFill: {}, hairlineWidth: 1, flatten: (x) => x }, Platform: { OS: 'android', select: (o) => o.android ?? o.default }, AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) }, useWindowDimensions: () => ({ width: 360, height: 800 }) },
     // Un teléfono sin texto a voz: quien prueba la voz del teléfono pone la suya.
     'expo-speech': { getAvailableVoicesAsync: async () => [], speak() {}, stop: async () => {} },
+    // Con conexión: quien prueba sin internet pone la suya.
+    'expo-network': { getNetworkStateAsync: async () => ({ isConnected: true, isInternetReachable: true }), addNetworkStateListener: () => ({ remove() {} }), NetworkStateType: { WIFI: 'WIFI', CELLULAR: 'CELLULAR' } },
     'react-native-reanimated': (() => {
       const A = { View: 'View', Text: 'Text', ScrollView: 'ScrollView', createAnimatedComponent: (c) => c };
       const paso = (v) => v;
@@ -88,6 +100,7 @@ export function crearMundo(stubs = {}) {
     if (!id.startsWith('.')) throw new Error(`${path.relative(ROOT, desde)} importa ${id}: dale un stub al montarlo`);
     const abs = path.resolve(path.dirname(desde), id);
     const archivo = [abs, `${abs}.tsx`, `${abs}.ts`, path.join(abs, 'index.ts')].find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+    if (archivo && /\.(png|webp|jpg)$/.test(archivo)) return { stub: 1 };
     if (!archivo) throw new Error(`no se pudo resolver ${id} desde ${path.relative(ROOT, desde)}`);
     const rel = path.relative(ROOT, archivo).split(path.sep).join('/');
     return rel in stubs ? { stub: stubs[rel] } : { archivo };
@@ -95,7 +108,7 @@ export function crearMundo(stubs = {}) {
 
   function cargar(archivo) {
     if (modulos.has(archivo)) return modulos.get(archivo).exports;
-    const { code } = babel.transformSync(fs.readFileSync(archivo, 'utf8'), { filename: archivo, cwd: ROOT, root: ROOT, envName: 'production', caller: CALLER });
+    const code = compilar(archivo);
     const mod = { exports: {} };
     modulos.set(archivo, mod);
     const req = (id) => { const r = resolver(id, archivo); return r.stub ?? cargar(r.archivo); };

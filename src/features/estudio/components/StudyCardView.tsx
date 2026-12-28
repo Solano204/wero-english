@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useEffectEvent, type ReactNode } fr
 import { Keyboard, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { BloqueVoz } from './BloqueVoz';
+import { BotonesFrase } from './BotonesFrase';
 import { FilaImagen } from './FilaImagen';
 import { FraseHueco } from './FraseHueco';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
@@ -12,7 +13,7 @@ import { PistaEspanol } from './PistaEspanol';
 import { TileBuilder } from './TileBuilder';
 import { ZonaEscribir } from './ZonaEscribir';
 import { Badge, RiskBadge } from '@/shared/ui';
-import { answerMode, esLarga, imagenRevelaSignificado, instructionFor, promptFor } from '@/domain/exercise';
+import { answerMode, esLarga, instructionFor, promptFor } from '@/domain/exercise';
 import { isCloseEnough } from '@/domain/texto';
 import { color, font, motionDuration, radius, space, aparecer, desaparecer, tarjetaEntra, tarjetaSale, type WorldId } from '@/theme';
 import type { RellenoHueco } from './FraseHueco';
@@ -216,10 +217,12 @@ export function StudyCardView({
       mundo={card.entry.mundo}
       ancho={LADO_IMAGEN}
       alto={LADO_IMAGEN}
-      desenfocada={!locked && imagenRevelaSignificado(card.kind)}
       style={styles.imagen}
     />
   );
+
+  // Completar y Escribir: oír la frase dice la respuesta, así que cuenta como pista.
+  const botonesConPista = <BotonesFrase entry={card.entry} alPedir={() => setUsedHint(true)} />;
 
   return (
     /*
@@ -247,13 +250,19 @@ export function StudyCardView({
           ) : card.kind === 'construir' ? (
             <BloqueVoz entry={card.entry} variante="pista" pista={prompt} imagen={imagen} />
           ) : card.kind === 'completar' ? (
-            <FilaImagen imagen={imagen}>
-              <FraseHueco texto={prompt} relleno={relleno} huecoRef={huecoRef} anchoHueco={anchoHueco} larga={larga} />
-            </FilaImagen>
+            <View style={styles.conBotones}>
+              <FilaImagen imagen={imagen}>
+                <FraseHueco texto={prompt} relleno={relleno} huecoRef={huecoRef} anchoHueco={anchoHueco} larga={larga} />
+              </FilaImagen>
+              {botonesConPista}
+            </View>
           ) : card.kind === 'escribir' ? (
-            <FilaImagen imagen={imagen}>
-              <PistaEspanol texto={prompt} />
-            </FilaImagen>
+            <View style={styles.conBotones}>
+              <FilaImagen imagen={imagen}>
+                <PistaEspanol texto={prompt} />
+              </FilaImagen>
+              {botonesConPista}
+            </View>
           ) : (
             <BloqueVoz entry={card.entry} variante="frase" imagen={imagen} />
           )}
@@ -354,6 +363,7 @@ const styles = StyleSheet.create({
     color: color.textMuted,
   },
   stage: { flexShrink: 0 },
+  conBotones: { gap: space.sm },
   imagen: { borderRadius: radius.md },
   // Lo que se toca: no crece, y si no cabe es lo único que se acorta (y scrollea).
   zona: { flexGrow: 0, flexShrink: 1, minHeight: 120 },

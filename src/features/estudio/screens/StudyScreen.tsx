@@ -157,9 +157,7 @@ export function StudyScreen() {
             {feedback ? (
               <Explicacion
                 correct={feedback.correct}
-                answer={feedback.answer}
-                respuestaALaVista={feedback.correct && answerMode(card.kind) === 'choice'}
-                explicacion={card.entry.note}
+                entry={card.entry}
                 nota={feedback.nota}
                 repaso={feedback.nextLabel}
                 frase={

@@ -1,6 +1,5 @@
 import React, { type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { AudioButton } from '@/shared/ui/AudioButton';
 import { FraseKaraoke } from '@/shared/ui/fx/FraseKaraoke';
 import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { useVozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
@@ -9,6 +8,7 @@ import { analizar } from '@/domain/marcas';
 import { marcasDe } from '@/services/marcas';
 import { color, font, space } from '@/theme';
 import type { Entry } from '@/types';
+import { BotonesFrase } from './BotonesFrase';
 import { FilaImagen } from './FilaImagen';
 import { PistaEspanol } from './PistaEspanol';
 
@@ -43,10 +43,7 @@ export function BloqueVoz({ entry, variante, pista = '', dictado = false, imagen
         <FilaImagen imagen={imagen}>
           <OndaVoz voz={voz} envolvente={analisis.envolvente} alto={ALTO_ONDA} />
         </FilaImagen>
-        <View style={styles.botones}>
-          <AudioButton path={entry.audio_en} label="Otra vez" />
-          <AudioButton path={entry.audio_en} slow label="Más lento" />
-        </View>
+        <BotonesFrase entry={entry} yaSono />
         {dictado ? <Text style={styles.ayuda}>No hay texto. Dale las veces que quieras.</Text> : null}
       </View>
     );
@@ -58,9 +55,7 @@ export function BloqueVoz({ entry, variante, pista = '', dictado = false, imagen
         <FilaImagen imagen={imagen}>
           <PistaEspanol texto={pista} />
         </FilaImagen>
-        <View style={styles.botones}>
-          <AudioButton path={entry.audio_en} label="Escuchar" />
-        </View>
+        <BotonesFrase entry={entry} />
       </View>
     );
   }
@@ -75,17 +70,13 @@ export function BloqueVoz({ entry, variante, pista = '', dictado = false, imagen
           </Text>
         ) : null}
       </FilaImagen>
-      <View style={styles.botones}>
-        <AudioButton path={entry.audio_en} label="Escuchar" />
-        <AudioButton path={entry.audio_en} slow label="Lento" />
-      </View>
+      <BotonesFrase entry={entry} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bloque: { gap: space.sm },
-  botones: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.sm },
   ayuda: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
   ipa: { fontFamily: font.family.ipa, fontSize: font.size.nota, color: color.textMuted, letterSpacing: 0.3 },
 });

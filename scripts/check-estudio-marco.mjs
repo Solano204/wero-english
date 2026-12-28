@@ -4,20 +4,18 @@
  *   npm run check:estudio-marco
  *
  *  - in the six exercises the image is 84×84 and sits inside the white card;
- *  - in «¿Qué significa?» and «Escucha y elige» it cannot be seen until the person answers (it would give the meaning
- *    away), and then it shows; in the other four it shows from the start;
+ *  - in all six it shows from the start, answered or not (Javier, 27 Dec 2026; before, two of them hid it);
+ *  - all six can play the phrase, normal and slow; where that gives the answer away it counts as a hint;
+ *  - once answered, right or wrong: the English phrase, its Spanish, the explanation and the sound of both languages;
  *  - the options go below the card and are the only thing that scrolls when they do not fit: the card never shrinks.
  */
 import assert from 'node:assert/strict';
-import { importarTs, leer } from './lib/importarTs.mjs';
+import { leer } from './lib/importarTs.mjs';
 import { crearMundo, cualquiera } from './lib/montar.mjs';
-
-const { instructionFor } = await importarTs('src/domain/exercise.ts');
 
 const LADO = 84;
 const TIPOS = ['reconocer', 'escuchar', 'construir', 'completar', 'dictado', 'escribir'];
 const CON_OPCIONES = ['reconocer', 'escuchar', 'completar'];
-const OCULTAS = ['¿Qué significa?', 'Escucha y elige'];
 
 let total = 0;
 function prueba(nombre, fn) {
@@ -125,14 +123,48 @@ prueba('en los seis ejercicios la imagen mide 84×84 y va dentro de la tarjeta b
   }
 });
 
-prueba('«¿Qué significa?» y «Escucha y elige»: la imagen no se ve hasta contestar; en los demás se ve desde el inicio', () => {
-  assert.deepEqual(TIPOS.map(instructionFor).filter((i) => OCULTAS.includes(i)), OCULTAS);
+prueba('en los seis ejercicios la imagen se ve desde el inicio, contestada o no', () => {
   for (const kind of TIPOS) {
     for (const reducido of [false, true]) {
-      const antes = OCULTAS.includes(instructionFor(kind)) ? 0 : 1;
-      assert.equal(visible(tarjeta(kind, { reducido })), antes, `${kind}: antes de contestar`);
-      assert.equal(visible(tarjeta(kind, { reducido, contestada: true })), 1, `${kind}: al contestar`);
+      for (const contestada of [false, true]) {
+        assert.equal(visible(tarjeta(kind, { reducido, contestada })), 1, `${kind}: contestada ${contestada}`);
+      }
     }
+  }
+});
+
+prueba('los seis ejercicios se pueden oír, normal y lento; si el audio da la respuesta, cuenta como pista', () => {
+  for (const kind of TIPOS) {
+    const pistas = [];
+    const t = tarjeta(kind, { onAnswer: (...a) => pistas.push(a[2]) });
+    const audios = t.dentro(t.blanca).filter((n) => n.type === 'Audio');
+    assert.deepEqual(audios.map((a) => [a.props.path, Boolean(a.props.slow)]), [['aud/7_en.mp3', false], ['aud/7_en.mp3', true]], kind);
+    assert.equal(Boolean(audios[0].props.onBeforePlay), kind === 'completar' || kind === 'escribir', `${kind}: pista`);
+  }
+});
+
+prueba('ya contestada: la frase en inglés, su español, la explicación y cómo suenan las dos', () => {
+  const entry = { id: 7, phrase: 'Pie in the sky', spanish_main: 'Castillos en el aire', note: 'Algo que no va a pasar.', audio_en: 'aud/7_en.mp3', audio_es: 'aud/7_es.mp3' };
+  const caja = (nombre) => (p) => mundo.jsx(nombre, p);
+  const mundo = crearMundo({
+    'react-native-reanimated': reanimated,
+    'src/theme/index.ts': cualquiera(),
+    'src/shared/ui/Icon.tsx': { Icon: () => null },
+    'src/shared/ui/Button.tsx': { Button: caja('Boton') },
+    'src/shared/ui/IconButton.tsx': { IconButton: () => null },
+    'src/shared/ui/BotonNota.tsx': { BotonNota: () => null },
+    'src/shared/ui/AudioButton.tsx': { AudioButton: caja('Audio') },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    'src/features/estudio/hooks/useEnMazo.ts': { useEnMazo: () => ({ enMazo: false, alternar() {} }) },
+    'src/services/audio.ts': { waitUntilDone: async () => {} },
+  });
+  const { Explicacion } = mundo.cargar('src/features/estudio/components/HojaVeredicto.tsx');
+  for (const correct of [true, false]) {
+    const arbol = mundo.aplanar(mundo.montar(mundo.jsx(Explicacion, { correct, entry, nota: 'No la uses en el trabajo.', onDetail() {} })));
+    const texto = arbol.filter((n) => n.texto).map((n) => n.texto);
+    for (const t of [entry.phrase, entry.spanish_main, entry.note, 'No la uses en el trabajo.']) assert.ok(texto.includes(t), `${correct ? 'acierto' : 'fallo'}: falta «${t}»`);
+    const audios = arbol.filter((n) => n.type === 'Audio').map((n) => `${n.props.path}${n.props.slow ? ' lento' : ''}`);
+    assert.deepEqual(audios, ['aud/7_en.mp3', 'aud/7_en.mp3 lento', 'aud/7_es.mp3']);
   }
 });
 

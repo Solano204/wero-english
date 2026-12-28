@@ -10,22 +10,23 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { Icon } from '@/shared/ui/Icon';
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
 import { FONDO_TARJETA_IMAGEN, color, font, motionDuration, radius, space } from '@/theme';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
+/** Wero, con mucho aire alrededor: por eso se pinta más grande que su hueco. */
+const WERO = require('../../../assets/adaptive-icon.png') as number;
 /** Las ilustraciones son cuadradas: sin medidas fijas, el marco también. */
 const RAZON = 1;
 /** Cuánto puede alejarse la imagen (en proporción) de la del marco para seguir llenándolo sin recortarla de más. */
 const TOLERANCIA_RAZON = 0.02;
-/** En un marco más angosto que esto el aviso no cabe: va solo el ícono. */
+/** En un marco más angosto que esto el letrero no cabe: va solo Wero. */
 const ANCHO_AVISO = 120;
 const FADE_MS = motionDuration.base;
-const REVELA_MS = 320;
 /** Al entrar en Detalle, la imagen se aleja un poco: de 1.06 a 1. */
 const ZOOM_INICIAL = 1.06;
 /** Se queda atrás con el scroll: da profundidad sin moverse 1:1. */
@@ -48,11 +49,6 @@ interface Props {
    * omisión, cuadrado. Un marco apaisado muestra la ilustración cuadrada entera sobre su propio fondo, sin recortarla.
    */
   razon?: number;
-  /**
-   * Antes de responder, en los ejercicios donde la imagen regala el significado (Estudio): no se ve nada de ella, ni
-   * la silueta, y aparece completa al contestar. El nombre viene de cuando se mostraba desenfocada.
-   */
-  desenfocada?: boolean;
   /** Con esto, la imagen se queda atrás al hacer scroll (Detalle). */
   scrollY?: SharedValue<number>;
   /** Con esto, la imagen se aleja un poco al aparecer: de 1.06 a 1 (Detalle). */
@@ -65,22 +61,20 @@ interface Props {
  * ella, para que nada "brinque" al cargar. Un solo componente para Estudio, Detalle y
  * Frases sueltas.
  *
- * Sin archivo: fondo sobrio (degradado + patrón diagonal al 4 %) y un ícono chico, nunca
- * iniciales. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
+ * Sin archivo: Wero sobre un fondo sobrio (degradado + patrón diagonal al 4 %) y, si no hay internet para bajarla,
+ * «Imagen sin descargar»; nunca un hueco gris. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
  * `surfaceAlt` que el fondo del marco, así que no hay salto de color) y luego un fundido sobre el beige del arte
- * de 220 ms; si falla, el estado vacío. `desenfocada` la esconde por completo tras un aviso
- * («Responde para ver la imagen»); al quitarse, aparece entera en 320 ms.
+ * de 220 ms; si falla, el estado vacío.
  * `scrollY`/`zoomEntrada` son solo de Detalle. Con reducir movimiento no hay fundido,
  * paralaje ni zoom, y la imagen aparece de golpe.
  */
-export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedida = RAZON, desenfocada = false, scrollY, zoomEntrada = false, style }: Props) {
+export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedida = RAZON, scrollY, zoomEntrada = false, style }: Props) {
   const reducido = useMovimientoReducido();
   const [cargada, setCargada] = useState(false);
   const [fallo, setFallo] = useState(false);
   // La proporción real de la imagen, si ya se cargó (las empaquetadas la traen de antemano).
   const [razonCargada, setRazonCargada] = useState<number | null>(null);
   const opacidadCarga = useSharedValue(0);
-  const revelo = useSharedValue(desenfocada && !reducido ? 0 : 1);
   const zoom = useSharedValue(zoomEntrada && !reducido ? ZOOM_INICIAL : 1);
 
   const hay = useHayMedio(path);
@@ -106,10 +100,6 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
     opacidadCarga.set(0);
   }, [path, opacidadCarga]);
 
-  useEffect(() => {
-    revelo.set(reducido ? (desenfocada ? 0 : 1) : withTiming(desenfocada ? 0 : 1, { duration: REVELA_MS }));
-  }, [desenfocada, reducido, revelo]);
-
   const alMontar = useEffectEvent(() => {
     if (!zoomEntrada) return;
     zoom.set(reducido ? 1 : withTiming(1, { duration: motionDuration.escena }));
@@ -120,8 +110,7 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
   const imagenAnim = useAnimatedStyle(() => {
     const desplazamiento = scrollY ? Math.min(Math.max(scrollY.get(), 0), TOPE_PARALAJE) * PARALAJE : 0;
     return {
-      // Antes de revelar no se ve nada: una silueta a media opacidad basta para adivinar la frase.
-      opacity: opacidadCarga.get() * revelo.get(),
+      opacity: opacidadCarga.get(),
       transform: [{ translateY: reducido ? 0 : desplazamiento }, { scale: zoom.get() }],
     };
   });
@@ -130,20 +119,11 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
 
   return (
     <View style={[styles.marco, caja, style]} accessible={false} importantForAccessibility="no-hide-descendants">
-      <EstadoVacio tinte={tinte} mundo={mundo} visible={!conImagen} />
+      {conImagen ? null : <EstadoVacio tinte={tinte} mundo={mundo} conLetrero={Boolean(path) && (!ancho || ancho >= ANCHO_AVISO)} />}
       {conImagen && !cargada ? (
         <ProveedorEsqueleto etiqueta="Cargando la imagen" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
           <Hueso radius={0} style={StyleSheet.absoluteFill} />
         </ProveedorEsqueleto>
-      ) : null}
-      {conImagen && cargada && desenfocada ? (
-        <View style={[StyleSheet.absoluteFill, styles.centro, styles.escondida]}>
-          {ancho && ancho < ANCHO_AVISO ? (
-            <Icon name="image" size="lg" color={color.textFaint} />
-          ) : (
-            <Text style={styles.pista}>Responde para ver la imagen</Text>
-          )}
-        </View>
       ) : null}
       {conImagen ? (
         // Se anima la vista, no la imagen: el Image de expo-image envuelto con
@@ -171,8 +151,8 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
   );
 }
 
-function EstadoVacio({ tinte, mundo, visible }: { tinte?: string; mundo?: string; visible: boolean }) {
-  if (!visible) return null;
+function EstadoVacio({ tinte, mundo, conLetrero }: { tinte?: string; mundo?: string; conLetrero: boolean }) {
+  const sinRed = useSinConexion();
   return (
     <View style={StyleSheet.absoluteFill}>
       <LinearGradient colors={[color.surface, color.surfaceAlt]} style={StyleSheet.absoluteFill} />
@@ -185,7 +165,8 @@ function EstadoVacio({ tinte, mundo, visible }: { tinte?: string; mundo?: string
         <Rect width="100%" height="100%" fill="url(#marcoImagenPatron)" />
       </Svg>
       <View style={styles.centro}>
-        <Icon name="image" size="lg" color={color.textFaint} />
+        <Image source={WERO} contentFit="contain" style={styles.wero} />
+        {conLetrero && sinRed ? <Text style={styles.letrero}>Imagen sin descargar</Text> : null}
       </View>
       {tinte ? (
         <View style={styles.puntoWrap}>
@@ -206,7 +187,7 @@ const styles = StyleSheet.create({
   },
   fondoImagen: { ...StyleSheet.absoluteFill, backgroundColor: FONDO_TARJETA_IMAGEN },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  escondida: { padding: space.md },
-  pista: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textFaint, textAlign: 'center' },
+  wero: { height: '62%', aspectRatio: 1, transform: [{ scale: 1.4 }] },
+  letrero: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, paddingBottom: space.sm, textAlign: 'center' },
   puntoWrap: { position: 'absolute', left: 10, bottom: 10 },
 });
