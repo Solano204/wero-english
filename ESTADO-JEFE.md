@@ -965,3 +965,8 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 - Las imágenes de las frases 424 y 1121 no parecen corresponder a su frase.
 - Las 194 imágenes de errores (`img/err/`, unos 7 MB) van en los paquetes, pero ninguna pantalla las muestra.
 - `medios-r2` y `medios-paquetes` ocupan unos 800 MB y al disco C: le quedan 39 GB. Puedes borrar `medios-r2` cuando la subida esté bien; se vuelve a bajar con `npm run paquetes -- lista`.
+
+### Publicado por Javier (28 dic)
+
+- Paquetes y manifest en R2 (`0 differences`), `wero-medios` (1480acbd) y Worker de voz (01edf3da). Comprobado en línea: el manifest responde y los zips aceptan descargas por pedazos.
+- **Pendiente:** agregar `preview_urls = false` al `wrangler.toml` de `wero-medios` y volver a publicarlo.
