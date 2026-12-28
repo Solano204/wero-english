@@ -766,9 +766,7 @@ npx wrangler deploy
 | Identidad: sin `CUENTA_SECRET` | `/voz` y `/voz/saldo` contestan `sin_configurar` | `no_disponible`; `/voz/admin/reponer` sigue diciendo `sin_configurar` |
 | Compras: sin la cuenta de servicio | `sin_cobros` | `no_disponible` |
 
-**Pendiente antes de publicar: empaquetar los medios.** Hoy «Descargar todo» son unas 34,400 peticiones por persona. El plan gratis de Cloudflare da 100,000 al día: alcanza para 2 o 3 descargas completas. Decisión de Javier (28 dic): juntar los medios en pocos archivos grandes (por ejemplo, zips de unos 50 MB por sección) para que la descarga completa sean pocas peticiones. No se quita el límite de `wero-medios` ni se paga por peticiones.
-
-**No despliegues `wero-medios` antes de empaquetar los medios:** su límite de 120 archivos por minuto por conexión haría que el paquete completo tarde casi 5 horas. El Worker de medios que está en línea hoy no lo toqué.
+**Los medios ya están empaquetados** (28 dic, más tarde): ver «Decisiones del 28 de diciembre», al final.
 
 ### 8. Autorrevisión y segundo intento
 
@@ -823,10 +821,10 @@ Los 6 pasos están hechos y subidos a `rediseno-claro`. Nada se desplegó ni se 
 
 1. **Revisa el aviso de inicio de sesión** (ya está en la app):
    > Wero enseña inglés coloquial, como se habla de verdad. Algunas expresiones son informales; puedes esconderlas con el Modo limpio. Para mayores de 16 años.
-2. **Decide la edad: 13 o 16.** Ese aviso dice 16 desde antes, pero la privacidad y los términos publicados dicen 13. Tiene que ser la misma, y también en Google Play.
+2. ~~Decide la edad.~~ **Resuelto:** 16 años en todos los textos.
 3. **Revisa las respuestas para Google Play** (sección 2).
 4. **Pásame el correo de la comunidad.** El botón «¿Es tu frase? Pide que la quitemos» está hecho y escondido hasta tenerlo. No usé el correo de tu aviso de privacidad sin preguntarte.
-5. **Decide el límite de `wero-medios`.** La comunidad no funciona hasta que publiques ese Worker, y publicarlo como está hace que «Descargar todo» tarde casi 5 horas. Hay dos caminos: empaquetar antes los medios, como ya habías decidido, o subir el límite mientras tanto.
+5. ~~Decide el límite de `wero-medios`.~~ **Resuelto:** se queda igual y los medios bajan en paquetes.
 
 ### 2. Google Play: clasificación de contenido (propuesta)
 
@@ -839,7 +837,7 @@ La redacción de Play puede variar.
 | Violencia | Sí, leve | Clips de películas y caricaturas |
 | Drogas | No | |
 | Alcohol o tabaco | Sí, solo menciones | «tipsy», «hungover» y dos imágenes sobre dejar de fumar |
-| Apuestas | No | Antes hay que cambiar las imágenes de póker de las frases 118 y 1968 |
+| Apuestas | No | Las dos imágenes de póker ya se cambiaron |
 | Los usuarios hablan entre sí | No | Las frases de la comunidad las eliges y publicas tú |
 | Muestra contenido enviado por usuarios | Sí, cuando publiques la primera frase | Sale con su @usuario |
 | Contenido generado con IA | Sí | Hablar con Wero |
@@ -869,7 +867,7 @@ La redacción de Play puede variar.
 - El mismo canal corrige la traducción o la explicación de una frase normal de Wero sin APK nuevo.
 - El script rechaza groserías, repetidas, usuarios mal escritos y datos personales. **No puede saber si algo es letra de canción, película o de un famoso:** eso lo confirmas tú en la columna `revisada`.
 - **`comunidad/` vive solo en tu disco.** Haz copia cada vez que publiques.
-- La cláusula de permiso está en los términos de la app y en `wero-legal`, rama `privacidad-borrador`. El commit de `wero-legal` está solo en tu disco: falta subirlo y publicarlo.
+- La cláusula de permiso está en los términos de la app y en `wero-legal`, rama `privacidad-borrador`. Ya está subida a GitHub; falta publicarla (merge).
 
 ### 6. Comandos para ti
 
@@ -881,7 +879,7 @@ npx wrangler secret put CUENTA_SECRET
 npm test
 npx wrangler deploy
 
-# Worker de medios: SOLO después de decidir lo del límite (punto 5 de arriba).
+# Worker de medios: después de subir los paquetes (ver la última sección).
 cd C:\Users\GAMER\Downloads\wero-v7\wero-medios
 npm test
 npx wrangler deploy
@@ -901,7 +899,69 @@ npx wrangler deploy
 
 ### 8. Pendiente o saltado
 
-- **Imágenes por hacer:** 118 y 1968 (salen cartas de póker), 1150, los errores 002, 157, 158 y 159, y la situación `bar_amigos`.
+- **Imágenes por hacer:** 1150, los errores 002, 157, 158 y 159, y la situación `bar_amigos`.
 - **210 audios que ya nadie usa** siguen en R2. La lista está en `preparacion\AUDIOS-SIN-USO.txt`; no borré ninguno.
 - **Términos en la web:** todavía dicen «expresiones fuertes o vulgares». Conviene suavizarlo; no lo cambié porque no estaba aprobado.
 - **Nada de esto se ha visto en un teléfono.** Revisa: la rutina, el ajuste nuevo, el pack de tecnología y, ya con un paquete publicado, la sección de la comunidad.
+
+## Decisiones del 28 de diciembre: aplicadas
+
+| Decisión | Cómo quedó |
+|---|---|
+| Edad mínima de 16 | Privacidad, términos (app y web) y aviso de inicio de sesión dicen 16. En los términos agregué «Quién puede usarla»: al menos 16 años y, si eres menor de edad, con permiso de tu madre, padre o tutor. En Google Play pon lo mismo |
+| Medios en paquetes | 33,684 archivos en **11 zips, 372 MB**, ninguno de más de 50 MB. «Descargar todo» pasa de unas 33,700 peticiones a unas 100. El límite de 120 por minuto no cambió |
+| Imágenes de póker | La 118 usa la de Wero encogiéndose de hombros y la 1968 la de Wero corriendo; las dos ya existían en la app |
+| Correo de la comunidad | El botón sigue escondido |
+| `wero-legal` | `privacidad-borrador` está en GitHub, sin merge |
+
+### Orden para ti
+
+**1. Sube los paquetes** (desde PowerShell). El `check` debe decir `0 differences` antes de seguir con el manifest:
+
+```powershell
+wsl -u root -- rclone copy "/mnt/c/Users/GAMER/Downloads/wero-v7/medios-paquetes/paquetes" r2:wero-medios/paquetes --exclude manifest.json --checksum --s3-no-check-bucket --progress
+wsl -u root -- rclone check "/mnt/c/Users/GAMER/Downloads/wero-v7/medios-paquetes/paquetes" r2:wero-medios/paquetes --one-way --exclude manifest.json --checksum --s3-no-check-bucket
+wsl -u root -- rclone copyto "/mnt/c/Users/GAMER/Downloads/wero-v7/medios-paquetes/paquetes/manifest.json" r2:wero-medios/paquetes/manifest.json --checksum --s3-no-check-bucket
+```
+
+**2. Worker de medios.** Su código se escribió aquí desde cero, así que puede ser distinto del que está en línea. Si algo falla al publicarlo, `npx wrangler rollback` regresa el anterior.
+
+```powershell
+cd C:\Users\GAMER\Downloads\wero-v7\wero-medios
+npm test
+npx wrangler deploy
+```
+
+**3. Worker de voz**, antes de instalar la app: los comandos están en la sección anterior, punto 6 (primero `CUENTA_SECRET`).
+
+**4. Conecta el teléfono** para instalar el APK.
+
+### Cómo baja ahora «Descargar todo»
+
+- Pide cada zip en pedazos de 4 MB. Si se corta, sigue desde el último pedazo completo.
+- Comprueba cada zip antes de sacar nada. Si está dañado lo baja otra vez, una sola; si vuelve a fallar, se detiene y lo dice.
+- Mientras no subas los paquetes, baja archivo por archivo, como antes.
+- **La app que ya está instalada no conoce los paquetes:** con el Worker nuevo, su «Descargar todo» tardaría casi 5 horas. Actualízala antes de usarlo.
+- Un pack suelto desde «Descargas» sigue bajando archivo por archivo.
+- Cuando cambien muchos medios, se rehacen con `npm run paquetes -- armar` (ver `docs/MEDIOS.md`).
+
+### Pruebas
+
+- App: todos los pasos de `npm run verificar` pasan, incluidos `presupuesto` y `audit:diseno`. Los corrí en paralelo. Fallaron dos y los arreglé: `check:perf` (`media.ts` tenía 403 líneas; el máximo es 400) y `check:medio-vivo` (su sustituto no tenía la función nueva). Después repetí esos dos y los relacionados con el cambio, no la lista entera.
+- Worker de medios: 25 de 25. `check:paquetes` es nueva (7 pruebas) y detecta los errores que metí a propósito.
+- `check:sin-internet` también falló con el código nuevo, por la dependencia de los paquetes; le agregué un sustituto que marca error si se piden paquetes de más.
+- Los 11 zips se leen completos con otra herramienta (`tar`). **La descarga por paquetes no se ha probado contra R2 ni en un teléfono.**
+
+### APK
+
+Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk` (28 dic, 09:32).
+
+- Versión 1.3.2, **versionCode 12**, 198 MB (trae las 4 arquitecturas). La firma es válida.
+- Comprobé dentro del APK que están los 322 audios nuevos y que ya no está la imagen de póker.
+- El primer intento traía 41 archivos sobrantes de compilaciones anteriores, entre ellos esa imagen. Aparté la carpeta generada y recompilé.
+
+### Lo que vi y no cambié
+
+- Las imágenes de las frases 424 y 1121 no parecen corresponder a su frase.
+- Las 194 imágenes de errores (`img/err/`, unos 7 MB) van en los paquetes, pero ninguna pantalla las muestra.
+- `medios-r2` y `medios-paquetes` ocupan unos 800 MB y al disco C: le quedan 39 GB. Puedes borrar `medios-r2` cuando la subida esté bien; se vuelve a bajar con `npm run paquetes -- lista`.
