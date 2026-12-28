@@ -1,7 +1,7 @@
 import React, { useContext, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewProps, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedScrollHandler, type AnimatedRef, type SharedValue } from 'react-native-reanimated';
-import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
+import { useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import { Vidrio } from '@/shared/ui/Vidrio';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
@@ -137,7 +137,7 @@ export function Screen({
    * situaciones.
    */
   const altoPestanas = useContext(BottomTabBarHeightContext) ?? 0;
-  const { bottom: insetAbajo } = useSafeAreaInsets();
+  const { top: insetArriba, bottom: insetAbajo } = useSafeAreaInsets();
   // Con footer no hace falta el colchón de las pestañas: el footer ya reserva su propio espacio fijo
   // abajo (no flota sobre el scroll), y sumarlo aquí solo le roba altura al contenido de en medio. Sí
   // queda un respiro: sin él, la última tarjeta termina pegada al borde del footer y parece tapada.
@@ -151,9 +151,14 @@ export function Screen({
   const reservaPestanas = altoPestanas > 0 && !footer ? { paddingBottom: scroll ? huecoAbajo : huecoAbajo - space.xl } : null;
 
   return (
-    <SafeAreaView
-      style={styles.safe}
-      edges={edges}
+    // Nunca el `SafeAreaView` de la librería: nace sin margen, lo recibe después por el hilo de JS y, con ese hilo ocupado,
+    // la pantalla abría metida bajo la barra de estado. Del contexto, el margen ya está en el primer dibujado.
+    <View
+      style={{
+        ...styles.safe,
+        paddingTop: edges.includes('top') ? insetArriba : 0,
+        paddingBottom: edges.includes('bottom') ? insetAbajo : 0,
+      }}
       onLayout={flotante !== undefined ? (e) => setAltoRaiz(e.nativeEvent.layout.height) : undefined}
     >
       {fondo}
@@ -229,7 +234,7 @@ export function Screen({
           {flotante}
         </View>
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 

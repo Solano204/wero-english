@@ -83,6 +83,7 @@
     "check:dificultad": "node scripts/check-dificultad.mjs",
     "check:packs-incluidos": "node scripts/check-packs-incluidos.mjs",
     "check:orden-opciones": "node --no-warnings scripts/check-orden-opciones.mjs",
+    "check:margen-pantalla": "node --no-warnings scripts/check-margen-pantalla.mjs",
     "check:borrar-descargas": "node --no-warnings scripts/check-borrar-descargas.mjs",
     "check:descarga-pantalla": "node --no-warnings scripts/check-descarga-pantalla.mjs",
     "check:descargas": "node scripts/check-descargas.mjs",
