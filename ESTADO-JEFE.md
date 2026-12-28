@@ -979,5 +979,5 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 
 Pendiente, sin corregir:
 
-- La barra se queda quieta hasta unos 40 s mientras la app saca los archivos de cada zip, y parece trabada. Falta decir algo como «Guardando…».
+- La barra se queda quieta hasta unos 50 s mientras la app saca los archivos de cada zip, y parece trabada. Falta decir algo como «Guardando…».
 - Al terminar, la lista de packs sigue en «0.0 MB» y «Descargar» hasta salir y volver a entrar a Descargas.
