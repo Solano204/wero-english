@@ -16,17 +16,13 @@ import { BordePunteado } from '@/shared/ui/fx/BordePunteado';
 const GIRO = -25;
 const SUBE = 4;
 
-interface Props {
-  lado: number;
-}
-
 /**
  * El momento en que un anuncio abre un nivel: el borde punteado se vuelve sólido y se
  * apaga, y el candado se abre (se inclina, sube y se desvanece) sobre la celda que ya
  * pasó a abierta. Dura `lento`. Solo decoración: con reducir movimiento la celda
  * simplemente cambia (quien la usa no monta esto).
  */
-export function DesbloqueoCelda({ lado }: Props) {
+export function DesbloqueoCelda() {
   const reducido = useMovimientoReducido();
   const avance = useSharedValue(0);
 
@@ -50,7 +46,7 @@ export function DesbloqueoCelda({ lado }: Props) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <Animated.View style={[StyleSheet.absoluteFill, punteado]}>
-        <BordePunteado ancho={lado} alto={lado} />
+        <BordePunteado />
       </Animated.View>
       <Animated.View style={[StyleSheet.absoluteFill, styles.solido, solido]} />
       <Animated.View style={[StyleSheet.absoluteFill, styles.centro, candado]}>

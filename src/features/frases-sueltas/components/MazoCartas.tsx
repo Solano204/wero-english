@@ -246,16 +246,9 @@ export const MazoCartas = forwardRef<ManejadorMazo, Props>(function MazoCartas(
  * primera baraja y cuando se acaban las 60 frases y se pide otra. No se mueve: la carta nueva entra con el abanico.
  */
 export function MazoVacio() {
-  const [caja, setCaja] = useState({ ancho: 0, alto: 0 });
   return (
-    <View
-      style={styles.vacio}
-      onLayout={(e) => {
-        const { width: ancho, height: alto } = e.nativeEvent.layout;
-        setCaja((c) => (c.ancho === ancho && c.alto === alto ? c : { ancho, alto }));
-      }}
-    >
-      {caja.ancho > 0 ? <BordePunteado ancho={caja.ancho} alto={caja.alto} tono={color.textFaint} /> : null}
+    <View style={styles.vacio}>
+      <BordePunteado tono={color.textFaint} />
       <Text style={styles.barajando}>Barajando…</Text>
     </View>
   );

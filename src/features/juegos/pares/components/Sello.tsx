@@ -44,7 +44,7 @@ export function Sello({ recta, saliendo = false, retraso = 0 }: Props) {
       importantForAccessibility="no-hide-descendants"
       style={[styles.sello, { left: recta.x, top: recta.y, width: recta.width, height: recta.height }, estilo]}
     >
-      <BordePunteado ancho={recta.width} alto={recta.height} tono={color.textFaint} />
+      <BordePunteado tono={color.textFaint} />
       <View style={styles.centro}>
         <Icon name="check" size="md" color={color.textFaint} />
       </View>

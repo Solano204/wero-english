@@ -125,8 +125,8 @@ export const CeldaNivel = memo(function CeldaNivel({ n, estado, estrellas, lado,
         actual && styles.actual,
       ]}
     >
-      {anuncio ? <BordePunteado ancho={lado} alto={lado} /> : null}
-      {desbloqueando ? <DesbloqueoCelda lado={lado} /> : null}
+      {anuncio ? <BordePunteado /> : null}
+      {desbloqueando ? <DesbloqueoCelda /> : null}
 
       <Text
         maxFontSizeMultiplier={1.2}

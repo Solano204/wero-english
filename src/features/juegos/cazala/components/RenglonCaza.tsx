@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react';
+import React, { memo, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   useAnimatedReaction,
@@ -78,7 +78,6 @@ interface Props {
  * Memo: al marcar uno, los otros cinco reciben las mismas props y no se repintan. */
 export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, compacta, id, onPress, caceria }: Props) {
   const reducido = useMovimientoReducido();
-  const [tam, setTam] = useState({ ancho: 0, alto: 0 });
   const marcada = estado === 'marcada' || estado === 'cazada' || estado === 'noIba';
   const interactivo = estado === 'libre' || estado === 'marcada';
 
@@ -138,13 +137,8 @@ export const RenglonCaza = memo(function RenglonCaza({ label, estado, bajada, co
       >
         <Animated.View
           style={[styles.fila, { minHeight: compacta ? layout.tapMin : layout.filaModo, backgroundColor: fondo, borderColor: borde }, estiloFila]}
-          onLayout={(e) => {
-            const { width: ancho, height: alto } = e.nativeEvent.layout;
-            // El mismo tamaño no vuelve a pintar el renglón (marcar cambia la fuente y dispara un onLayout).
-            setTam((t) => (t.ancho === ancho && t.alto === alto ? t : { ancho, alto }));
-          }}
         >
-          {estado === 'perdida' && tam.ancho > 0 ? <BordePunteado ancho={tam.ancho} alto={tam.alto} tono={color.correct} /> : null}
+          {estado === 'perdida' ? <BordePunteado tono={color.correct} /> : null}
 
           <Animated.View
             style={[
