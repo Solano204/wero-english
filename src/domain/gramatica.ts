@@ -7,6 +7,8 @@
  * «-ing»): de ahí sale el resaltado, no se adivina.
  */
 
+import type { GramaticaTema } from '@/types';
+
 /** Un trozo de texto, con o sin la marca `**` de los datos. */
 export interface Segmento {
   texto: string;
@@ -102,4 +104,54 @@ export function calificarEjercicio(respuesta: string, escritas: readonly string[
 /** El nivel más alto que trae algún tema: cuántas barras tiene el medidor. */
 export function nivelMaximo(temas: readonly { nivel: number }[]): number {
   return temas.reduce((m, t) => Math.max(m, t.nivel), 1);
+}
+
+/* ---------- ayuda con el inglés ---------- */
+
+const soloPalabras = (t: string): string => t.toLowerCase().replace(/\*\*/g, '').replace(/’/g, "'").replace(/[^\p{L}\d']+/gu, ' ').trim();
+
+/**
+ * Qué frases en inglés cita un texto, con su significado y en el orden en que salen. Gana la más larga («Neither do I»
+ * antes que «do I»), y la que ya viene aclarada entre paréntesis se salta.
+ */
+export function glosasDe<T extends { en: string }>(texto: string, glosas: readonly T[]): T[] {
+  // El paréntesis se guarda como marca: después de quitar los signos ya no se vería.
+  let resto = ` ${soloPalabras(texto.replace(/[?!.]*\*{0,2}\s*\((?=\p{Ll}{2})/gu, ' 0aclarada0 '))} `;
+  const halladas: { lugar: number; glosa: T }[] = [];
+  for (const glosa of [...glosas].sort((a, b) => b.en.length - a.en.length)) {
+    const frase = ` ${soloPalabras(glosa.en)} `;
+    const lugar = resto.indexOf(frase);
+    if (lugar < 0) continue;
+    if (!resto.startsWith('0aclarada0', lugar + frase.length)) halladas.push({ lugar, glosa });
+    // Se tapa con el mismo largo: los lugares de las demás no se mueven.
+    resto = resto.split(frase).join(` ${'#'.repeat(frase.length - 2)} `);
+  }
+  return halladas.sort((a, b) => a.lugar - b.lugar).map((h) => h.glosa);
+}
+
+/** Los renglones con audio de un tema, en el orden en que se leen en la pantalla: [audio, lo que está escrito]. */
+export function renglonesDeTema(tema: GramaticaTema): [string, string][] {
+  const formas = (['afirmativa', 'negativa', 'interrogativa'] as const).flatMap((k) => {
+    const f = tema.formas?.[k];
+    return f ? [...(f.tabla ?? []).map((r) => [r.audio, r.forma]), ...(f.ejemplos ?? []).map((e) => [e.audio, e.en])] : [];
+  });
+  return [
+    ...(tema.usos ?? []).map((u) => [u.audio, u.ejemplo]),
+    ...formas,
+    ...(tema.cortas ?? []).flatMap((c) => [[c.audio_pregunta, c.pregunta], [c.audio_si, c.si], [c.audio_no, c.no]]),
+    ...(tema.formacion ?? []).map((f) => [f.audio, f.ejemplo]),
+    ...tema.ejemplos.map((e) => [e.audio, e.en]),
+    ...(tema.errores ?? []).map((e) => [e.audio_bien, e.bien]),
+  ].filter((r): r is [string, string] => Boolean(r[0]));
+}
+
+/** En qué renglón (por su audio) sale por primera vez cada palabra difícil del tema: solo ahí se enseña cómo suena. */
+export function primerasDificiles<T extends { palabra: string }>(tema: GramaticaTema, dificiles: readonly T[]): Map<string, T[]> {
+  const porRenglon = new Map<string, T[]>();
+  const renglones = renglonesDeTema(tema).map(([audio, texto]) => [audio, ` ${soloPalabras(texto)} `] as const);
+  for (const d of dificiles) {
+    const primero = renglones.find(([, texto]) => texto.includes(` ${soloPalabras(d.palabra)} `));
+    if (primero) porRenglon.set(primero[0], [...(porRenglon.get(primero[0]) ?? []), d]);
+  }
+  return porRenglon;
 }

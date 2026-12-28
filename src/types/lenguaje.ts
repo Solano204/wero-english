@@ -125,14 +125,29 @@ export interface GramaticaTema {
   /** Comparación entre dos formas parecidas. Puede faltar. */
   contraste?: string | null;
   /* ---- v3: un tema es v3 si trae `formas`; cada campo puede faltar y la pantalla lo salta ---- */
-  usos?: { nombre: string; ejemplo: string; audio?: string }[];
+  /** `voz` es lo que se graba cuando no es lo mismo que se lee («book → books»). */
+  usos?: { nombre: string; ejemplo: string; ejemplo_es?: string; audio?: string; voz?: string }[];
   formas?: Partial<Record<TipoForma, GramaticaForma>>;
   cortas?: { pregunta: string; si: string; no: string; audio_pregunta?: string; audio_si?: string; audio_no?: string }[];
-  formacion?: { regla: string; ejemplo: string }[];
+  formacion?: { regla: string; ejemplo: string; audio?: string; voz?: string }[];
   errores?: { mal: string; bien: string; por_que: string; audio_bien?: string }[];
   al_hablar?: string[];
   se_confunde?: { con: string; como: string }[];
   ejercicios?: GramaticaEjercicio[];
+  /** Qué quieren decir las frases en inglés que citan las explicaciones del tema. */
+  glosas?: GramaticaGlosa[];
+}
+
+export interface GramaticaGlosa {
+  en: string;
+  es: string;
+}
+
+/** Una palabra que se escribe muy distinto de como suena. */
+export interface PalabraDificil {
+  palabra: string;
+  ipa: string;
+  audio: string;
 }
 
 /** `audio` is the stored path (aud/gram/...), never derived from position. */
@@ -148,7 +163,7 @@ export type TipoForma = 'afirmativa' | 'negativa' | 'interrogativa';
 
 export interface GramaticaForma {
   formula: string;
-  tabla: { sujeto: string; forma: string }[];
+  tabla: { sujeto: string; forma: string; audio?: string; voz?: string }[];
   ejemplos: GramaticaEjemplo[];
   nota?: string;
 }
@@ -168,5 +183,6 @@ export interface GramaticaBloque {
 export interface GramaticaFile {
   version: number;
   bloques: Record<string, GramaticaBloque>;
+  dificiles?: PalabraDificil[];
   temas: GramaticaTema[];
 }

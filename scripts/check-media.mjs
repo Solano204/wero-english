@@ -119,9 +119,11 @@ if (!ids.length) {
       want(e.audio, `gramática ${t.id}`);
       want(e.audio_es, `gramática ${t.id}`);
     }
+    for (const e of [...(t.formacion ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.tabla ?? [])]) want(e.audio, `gramática ${t.id}`);
     for (const e of t.errores ?? []) want(e.audio_bien, `gramática ${t.id}`);
     for (const c of t.cortas ?? []) for (const r of [c.audio_pregunta, c.audio_si, c.audio_no]) want(r, `gramática ${t.id}`);
   }
+  for (const p of gram?.dificiles ?? []) want(p.audio, `gramática, palabra ${p.palabra}`);
   // Derived from the topics, not from the want() calls above: every audio* field anywhere in a topic must be declared.
   // Deleting a want() fails here; deleting the content itself (a use, a form, a topic) does not.
   const sinDeclarar = (gram?.temas ?? []).flatMap((t) => audiosDe(t).filter((r) => !esperado.has(r)).map((r) => `${t.id}: ${r}`));

@@ -1,0 +1,1785 @@
+id,texto,tema
+g_114_tafi1,"I am, I'm","El verbo to be: am, is, are"
+g_114_tafi2,"he is, she is, it is, he's, she's, it's","El verbo to be: am, is, are"
+g_114_tafi3,"you are, we are, they are, you're, we're, they're","El verbo to be: am, is, are"
+g_114_tneg1,"I am not, I'm not","El verbo to be: am, is, are"
+g_114_tneg2,"he is not, she is not, it is not, he isn't, she isn't, it isn't, he's not, she's not, it's not","El verbo to be: am, is, are"
+g_114_tneg3,"you are not, we are not, they are not, you aren't, we aren't, they aren't, you're not, we're not, they're not","El verbo to be: am, is, are"
+g_114_tint1,Am I late?,"El verbo to be: am, is, are"
+g_114_tint2,Is he here?,"El verbo to be: am, is, are"
+g_114_tint3,Are you ready?,"El verbo to be: am, is, are"
+g_114_for1,"I was, he was, you were, we were, they were","El verbo to be: am, is, are"
+g_114_for2,I have been. He is being difficult,"El verbo to be: am, is, are"
+g_114_for3,I'm twenty-five,"El verbo to be: am, is, are"
+g_114_for4,I'm cold. I'm hungry. I'm thirsty,"El verbo to be: am, is, are"
+g_114_for5,He's tired. He's finished.,"El verbo to be: am, is, are"
+g_115_tafi1,"I've got a car, you've got a car, we've got a car, they've got a car",have got
+g_115_tafi2,"he's got a car, she's got a car, it's got a car",have got
+g_115_tneg1,"I haven't got a car, you haven't got a car, we haven't got a car, they haven't got a car",have got
+g_115_tneg2,"he hasn't got a car, she hasn't got a car, it hasn't got a car",have got
+g_115_tint1,Have you got a car?,have got
+g_115_tint2,Has he got a car?,have got
+g_115_for1,I had a car.,have got
+g_115_for2,I'll have time. I want to have a dog.,have got
+g_115_for3,I've got to go. I gotta go.,have got
+g_115_for4,"have breakfast, have a shower, have a good time",have got
+g_116_tafi1,"I, me, my, mine, myself","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi2,"you, you, your, yours, yourself","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi3,"he, him, his, his, himself","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi4,"she, her, her, hers, herself","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi5,"it, it, its, itself","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi6,"we, us, our, ours, ourselves","Pronombres: sujeto, objeto y reflexivos"
+g_116_tafi7,"they, them, their, theirs, themselves","Pronombres: sujeto, objeto y reflexivos"
+g_116_tneg1,She didn't call me,"Pronombres: sujeto, objeto y reflexivos"
+g_116_tneg2,That's not mine,"Pronombres: sujeto, objeto y reflexivos"
+g_116_tint1,Who called you?,"Pronombres: sujeto, objeto y reflexivos"
+g_116_tint2,Who did you call?,"Pronombres: sujeto, objeto y reflexivos"
+g_116_tint3,Whose is this?,"Pronombres: sujeto, objeto y reflexivos"
+g_116_for1,It's raining,"Pronombres: sujeto, objeto y reflexivos"
+g_116_for2,"with me, for him, between us, to them","Pronombres: sujeto, objeto y reflexivos"
+g_116_for3,That's mine,"Pronombres: sujeto, objeto y reflexivos"
+g_116_for4,The dog lost its collar. It's cold.,"Pronombres: sujeto, objeto y reflexivos"
+g_116_for5,I built it myself.,"Pronombres: sujeto, objeto y reflexivos"
+g_117_tafi1,this book,"this, that, these, those"
+g_117_tafi2,that book,"this, that, these, those"
+g_117_tafi3,these books,"this, that, these, those"
+g_117_tafi4,those books,"this, that, these, those"
+g_117_tneg1,This isn't mine,"this, that, these, those"
+g_117_tneg2,These aren't mine,"this, that, these, those"
+g_117_tint1,Is this yours?,"this, that, these, those"
+g_117_tint2,Are these yours?,"this, that, these, those"
+g_117_for1,This is. That is. These are. Those are,"this, that, these, those"
+g_117_for2,This is mine. This book is mine.,"this, that, these, those"
+g_117_for3,"this week, that year","this, that, these, those"
+g_117_for4,This is Javier. Who's this?,"this, that, these, those"
+g_117_for5,The book that I read.,"this, that, these, those"
+g_118_uso1,"book, books",Plurales de sustantivos
+g_118_uso2,"city, cities",Plurales de sustantivos
+g_118_uso3,"child, children",Plurales de sustantivos
+g_118_uso4,"fish, fish",Plurales de sustantivos
+g_118_tafi1,"book, books",Plurales de sustantivos
+g_118_tafi2,"box, boxes, watch, watches",Plurales de sustantivos
+g_118_tafi3,"city, cities",Plurales de sustantivos
+g_118_tafi4,"knife, knives, leaf, leaves",Plurales de sustantivos
+g_118_tafi5,"child, children, man, men, foot, feet",Plurales de sustantivos
+g_118_tneg1,The books aren't here,Plurales de sustantivos
+g_118_tneg2,People don't like it,Plurales de sustantivos
+g_118_tint1,Are the books here?,Plurales de sustantivos
+g_118_tint2,Do people like it?,Plurales de sustantivos
+g_118_for1,"child, children, man, men, woman, women, foot, feet, tooth, teeth, person, people, mouse, mice",Plurales de sustantivos
+g_118_for2,"fish, sheep, deer, series, species, aircraft",Plurales de sustantivos
+g_118_for3,"scissors, jeans, pants, glasses, clothes, stairs",Plurales de sustantivos
+g_118_for4,People are waiting.,Plurales de sustantivos
+g_118_for5,"analysis, analyses, criterion, criteria, phenomenon, phenomena",Plurales de sustantivos
+g_119_uso5,"a coffee, coffee",Contables e incontables
+g_119_tafi1,"a book, two books, many books, a few books",Contables e incontables
+g_119_tafi2,"water, water, much water, a little water",Contables e incontables
+g_119_tafi3,"some books, some water, a lot of both",Contables e incontables
+g_119_tneg1,I don't have any books,Contables e incontables
+g_119_tneg2,I don't have any money,Contables e incontables
+g_119_tint1,How many books?,Contables e incontables
+g_119_tint2,How much money?,Contables e incontables
+g_119_for1,"information, advice, furniture, money, news, bread, work, homework, luggage, traffic",Contables e incontables
+g_119_for2,"a piece of advice, a glass of water, a slice of bread, a bit of information",Contables e incontables
+g_119_for3,"many, a few, few, several, much, a little, little, some, any, a lot of, plenty of",Contables e incontables
+g_119_for4,The news is bad.,Contables e incontables
+g_119_for5,"coffee, a coffee, work, a work",Contables e incontables
+g_120_tafi1,I work and I study,"Conjunciones: and, but, or, so, because"
+g_120_tafi2,I'm tired but happy,"Conjunciones: and, but, or, so, because"
+g_120_tafi3,coffee or tea?,"Conjunciones: and, but, or, so, because"
+g_120_tafi4,"I was tired, so I left","Conjunciones: and, but, or, so, because"
+g_120_tafi5,I left because I was tired,"Conjunciones: and, but, or, so, because"
+g_120_tneg1,I like tea and coffee,"Conjunciones: and, but, or, so, because"
+g_120_tneg2,I don't like tea or coffee,"Conjunciones: and, but, or, so, because"
+g_120_tint1,Tea or coffee?,"Conjunciones: and, but, or, so, because"
+g_120_tint2,Why did you leave?,"Conjunciones: and, but, or, so, because"
+g_120_for1,"I was tired, so I left.","Conjunciones: and, but, or, so, because"
+g_120_for2,"Because it rained, we stayed. We stayed because it rained.","Conjunciones: and, but, or, so, because"
+g_120_for3,"because of the rain, because it rained","Conjunciones: and, but, or, so, because"
+g_120_for4,"and, in addition, but, however, so, therefore, because, since, as","Conjunciones: and, but, or, so, because"
+g_120_for5,I don't have a car or a bike.,"Conjunciones: and, but, or, so, because"
+g_121_tafi1,"a quick answer, she is quick",Adjetivo o adverbio: slow o slowly
+g_121_tafi2,"answer quickly, she works quickly",Adjetivo o adverbio: slow o slowly
+g_121_tafi3,"fast, hard, late, early",Adjetivo o adverbio: slow o slowly
+g_121_tafi4,"good, well",Adjetivo o adverbio: slow o slowly
+g_121_tneg1,It's not easy,Adjetivo o adverbio: slow o slowly
+g_121_tneg2,He doesn't drive carefully,Adjetivo o adverbio: slow o slowly
+g_121_tint1,How does he drive?,Adjetivo o adverbio: slow o slowly
+g_121_tint2,What is he like?,Adjetivo o adverbio: slow o slowly
+g_121_for1,"slow, slowly, quick, quickly, careful, carefully",Adjetivo o adverbio: slow o slowly
+g_121_for2,"easy, easily, happy, happily, angry, angrily",Adjetivo o adverbio: slow o slowly
+g_121_for3,"fast, fast, hard, hard, late, late, early, early, straight, straight",Adjetivo o adverbio: slow o slowly
+g_121_for4,"good, well",Adjetivo o adverbio: slow o slowly
+g_121_for5,It smells good,Adjetivo o adverbio: slow o slowly
+g_121_for6,I hardly slept.,Adjetivo o adverbio: slow o slowly
+g_122_tafi1,"something, anything, nothing, everything","something, anything, nothing"
+g_122_tafi2,"someone, anyone, no one, everyone","something, anything, nothing"
+g_122_tafi3,"somewhere, anywhere, nowhere, everywhere","something, anything, nothing"
+g_122_tneg1,I don't have anything,"something, anything, nothing"
+g_122_tneg2,I have nothing,"something, anything, nothing"
+g_122_tint1,Is there anything to eat?,"something, anything, nothing"
+g_122_tint2,Would you like something to eat?,"something, anything, nothing"
+g_122_for1,"some, any, no, every","something, anything, nothing"
+g_122_for2,Everyone is here. Nothing is wrong.,"something, anything, nothing"
+g_122_for3,"something interesting, nothing new, anyone famous","something, anything, nothing"
+g_122_for4,"something to eat, nowhere to sit, nothing to say","something, anything, nothing"
+g_122_for5,You can sit anywhere. Anyone can do it.,"something, anything, nothing"
+g_01_tafi1,"I work, you work, we work, they work",Presente simple
+g_01_tafi2,"he works, she works, it works",Presente simple
+g_01_tneg1,"I don't work, you don't work, we don't work, they don't work",Presente simple
+g_01_tneg2,"he doesn't work, she doesn't work, it doesn't work",Presente simple
+g_01_tint1,Do you work?,Presente simple
+g_01_tint2,Does he work?,Presente simple
+g_01_for1,"work, works, live, lives",Presente simple
+g_01_for2,"watch, watches, go, goes",Presente simple
+g_01_for3,"study, studies, try, tries",Presente simple
+g_01_for4,"play, plays, buy, buys",Presente simple
+g_01_for5,"he has, she has, it has",Presente simple
+g_02_tafi1,"I am working, I'm working",Presente continuo
+g_02_tafi2,"he is working, she is working, it is working, he's working, she's working, it's working",Presente continuo
+g_02_tafi3,"you are working, we are working, they are working, you're working, we're working, they're working",Presente continuo
+g_02_tneg1,I'm not working,Presente continuo
+g_02_tneg2,"he isn't working, she isn't working, it isn't working",Presente continuo
+g_02_tneg3,"you aren't working, we aren't working, they aren't working",Presente continuo
+g_02_tint1,Am I working?,Presente continuo
+g_02_tint2,Is she working?,Presente continuo
+g_02_tint3,Are they working?,Presente continuo
+g_02_for1,"work, working, play, playing",Presente continuo
+g_02_for2,"make, making, write, writing",Presente continuo
+g_02_for3,"run, running, begin, beginning",Presente continuo
+g_02_for4,"lie, lying, die, dying",Presente continuo
+g_02_for5,"study, studying",Presente continuo
+g_59_tafi1,"There is a problem, There's a problem",There is / there are
+g_59_tafi2,There are three problems,There is / there are
+g_59_tafi3,There is some milk,There is / there are
+g_59_tneg1,There isn't a problem,There is / there are
+g_59_tneg2,There aren't any problems,There is / there are
+g_59_tint1,Is there a problem?,There is / there are
+g_59_tint2,Are there any seats?,There is / there are
+g_59_for1,There was a party. There were many people.,There is / there are
+g_59_for2,There will be a meeting.,There is / there are
+g_59_for3,There might be a delay.,There is / there are
+g_59_for4,There's a table and four chairs.,There is / there are
+g_03_uso1,"know, think, believe, understand, remember, forget, mean",Verbos que no van en -ing
+g_03_uso3,"see, hear, smell, taste, look, seem",Verbos que no van en -ing
+g_03_uso4,"have, own, belong, cost, weigh, contain",Verbos que no van en -ing
+g_03_tafi1,"I know, you know, we know, they know",Verbos que no van en -ing
+g_03_tafi2,"he knows, she knows, it knows",Verbos que no van en -ing
+g_03_tneg1,"I don't know, you don't know, we don't know, they don't know",Verbos que no van en -ing
+g_03_tneg2,"he doesn't know, she doesn't know, it doesn't know",Verbos que no van en -ing
+g_03_tint1,Do you know?,Verbos que no van en -ing
+g_03_tint2,Does he know?,Verbos que no van en -ing
+g_03_for1,I have a car. I'm having lunch,Verbos que no van en -ing
+g_03_for2,I think you're right. I'm thinking about it,Verbos que no van en -ing
+g_03_for3,I see what you mean. I'm seeing her tonight,Verbos que no van en -ing
+g_03_for4,It looks good. He's looking at it,Verbos que no van en -ing
+g_04_tafi1,"I have worked, you have worked, we have worked, they have worked, I've worked, you've worked, we've worked, they've worked",Present perfect
+g_04_tafi2,"he has worked, she has worked, it has worked, he's worked, she's worked, it's worked",Present perfect
+g_04_tneg1,"I haven't worked, you haven't worked, we haven't worked, they haven't worked",Present perfect
+g_04_tneg2,"he hasn't worked, she hasn't worked, it hasn't worked",Present perfect
+g_04_tint1,Have you worked?,Present perfect
+g_04_tint2,Has she worked?,Present perfect
+g_04_for1,"work, worked, worked",Present perfect
+g_04_for2,"go, went, gone, see, saw, seen",Present perfect
+g_04_for3,He's been to Paris. He's gone to Paris,Present perfect
+g_04_for4,"for ten years, since 2015",Present perfect
+g_04_for5,I've just arrived. She's already left. Have you finished yet?,Present perfect
+g_06_tafi1,I'm meeting her at six,Presente para el futuro
+g_06_tafi2,The train leaves at 7:40,Presente para el futuro
+g_06_tafi3,The season starts in May,Presente para el futuro
+g_06_tneg1,I'm not meeting her,Presente para el futuro
+g_06_tneg2,The train doesn't leave until eight,Presente para el futuro
+g_06_tint1,Are you coming tonight?,Presente para el futuro
+g_06_tint2,What time does it start?,Presente para el futuro
+g_06_for1,"tomorrow, on Monday, tonight, next week",Presente para el futuro
+g_06_for2,Call me when you arrive.,Presente para el futuro
+g_06_for3,"I'm flying, we're driving, she's coming",Presente para el futuro
+g_60_tafi1,"You're tired, aren't you?",Question tags
+g_60_tafi2,"He works here, doesn't he?",Question tags
+g_60_tafi3,"They left, didn't they?",Question tags
+g_60_tafi4,"She's finished, hasn't she?",Question tags
+g_60_tneg1,"You aren't tired, are you?",Question tags
+g_60_tneg2,"He doesn't work here, does he?",Question tags
+g_60_tneg3,"They didn't leave, did they?",Question tags
+g_60_tneg4,"She hasn't finished, has she?",Question tags
+g_60_tint1,"You're coming, aren't you? Yes, I am.",Question tags
+g_60_for1,"It's hot, isn't it? It isn't hot, is it?",Question tags
+g_60_for2,"You like it, don't you?",Question tags
+g_60_for3,"Your brother works here, doesn't he?",Question tags
+g_60_for4,"Close the door, will you? Let's go, shall we?",Question tags
+g_60_for5,"Nobody called, did they?",Question tags
+g_61_tafi1,I'm tired. So am I.,So / neither
+g_61_tafi2,I work here. So do I.,So / neither
+g_61_tafi3,I can swim. So can I.,So / neither
+g_61_tafi4,I've been there. So have I.,So / neither
+g_61_tneg1,I'm not ready. Neither am I.,So / neither
+g_61_tneg2,I don't smoke. Neither do I.,So / neither
+g_61_tneg3,I can't drive. Neither can I.,So / neither
+g_61_tneg4,I haven't eaten. Neither have I.,So / neither
+g_61_tint1,So do I. Neither do I.,So / neither
+g_61_for1,I went. So did I. I'm going. So am I,So / neither
+g_61_for2,I like it. So do I,So / neither
+g_61_for3,I don't smoke. I don't either.,So / neither
+g_61_for4,I'm tired. Me too.,So / neither
+g_83_tafi1,"it is made, they are made",Voz pasiva
+g_83_tafi2,"it was made, they were made",Voz pasiva
+g_83_tafi3,it will be made,Voz pasiva
+g_83_tafi4,it has been made,Voz pasiva
+g_83_tafi5,it is being made,Voz pasiva
+g_83_tafi6,it can be made,Voz pasiva
+g_83_tneg1,it isn't made,Voz pasiva
+g_83_tneg2,it wasn't made,Voz pasiva
+g_83_tneg3,it hasn't been made,Voz pasiva
+g_83_tint1,Is it made here?,Voz pasiva
+g_83_tint2,Was it sent?,Voz pasiva
+g_83_tint3,Has it been sent?,Voz pasiva
+g_83_for1,"is made, was made, will be made, has been made, is being made",Voz pasiva
+g_83_for2,The song was written by my brother.,Voz pasiva
+g_83_for3,"happen, arrive, come, go, die, seem",Voz pasiva
+g_83_for4,"They gave me a prize. I was given a prize, A prize was given to me",Voz pasiva
+g_83_for5,It got broken. He got fired.,Voz pasiva
+g_83_for6,They say it's good. It's said to be good.,Voz pasiva
+g_05_tafi1,"I have been working, you have been working, we have been working, they have been working, I've been working, you've been working, we've been working, they've been working",Present perfect continuous
+g_05_tafi2,"he has been working, she has been working, it has been working, he's been working, she's been working, it's been working",Present perfect continuous
+g_05_tneg1,"I haven't been working, you haven't been working, we haven't been working, they haven't been working",Present perfect continuous
+g_05_tneg2,"he hasn't been working, she hasn't been working, it hasn't been working",Present perfect continuous
+g_05_tint1,Have you been working?,Present perfect continuous
+g_05_tint2,Has she been working?,Present perfect continuous
+g_05_for1,"I have been, she has been",Present perfect continuous
+g_05_for2,I've known her for years,Present perfect continuous
+g_05_for3,"for two hours, since this morning",Present perfect continuous
+g_05_for4,"I've lived, I've been living here for years",Present perfect continuous
+g_84_tafi1,It is said that he is rich,La pasiva con verbos de reporte
+g_84_tafi2,He is said to be rich,La pasiva con verbos de reporte
+g_84_tafi3,He is said to have been rich,La pasiva con verbos de reporte
+g_84_tafi4,"say, believe, think, know, report, expect, consider, estimate, claim, understand",La pasiva con verbos de reporte
+g_84_tneg1,It is not known whether he left,La pasiva con verbos de reporte
+g_84_tneg2,He is not expected to return,La pasiva con verbos de reporte
+g_84_tint1,Is it true that?,La pasiva con verbos de reporte
+g_84_tint2,Is he expected to come?,La pasiva con verbos de reporte
+g_84_for1,It is said that he is rich. It was reported that sales fell.,La pasiva con verbos de reporte
+g_84_for2,He is said to be rich. Sales were reported to have fallen.,La pasiva con verbos de reporte
+g_84_for3,He is said to have left.,La pasiva con verbos de reporte
+g_84_for4,"say, believe, think, know, report, expect, consider, estimate, claim, understand, allege, rumor",La pasiva con verbos de reporte
+g_84_for5,They say he's rich. People think it's the best.,La pasiva con verbos de reporte
+g_07_tafi1,"I worked, you worked, he worked, we worked, they worked",Past simple
+g_07_tafi2,"I went, you went, he went, we went, they went",Past simple
+g_07_tneg1,"I didn't work, he didn't work, they didn't work",Past simple
+g_07_tint1,Did you work?,Past simple
+g_07_for1,"work, worked, play, played",Past simple
+g_07_for2,"like, liked, live, lived",Past simple
+g_07_for3,"study, studied, try, tried",Past simple
+g_07_for4,"stop, stopped, plan, planned",Past simple
+g_07_for5,"go, went, see, saw, have, had, do, did",Past simple
+g_07_for6,"worked, played, wanted",Past simple
+g_08_tafi1,"I was working, he was working, she was working, it was working",Past continuous
+g_08_tafi2,"you were working, we were working, they were working",Past continuous
+g_08_tneg1,"I wasn't working, he wasn't working, she wasn't working, it wasn't working",Past continuous
+g_08_tneg2,"you weren't working, we weren't working, they weren't working",Past continuous
+g_08_tint1,Was he working?,Past continuous
+g_08_tint2,Were you working?,Past continuous
+g_08_for1,"I was cooking when she called. While I was cooking, she called",Past continuous
+g_08_for2,He called while I was cooking,Past continuous
+g_08_for3,I knew him,Past continuous
+g_08_for4,"run, running, make, making, lie, lying",Past continuous
+g_09_tafi1,"I used to work, you used to work, he used to work, we used to work, they used to work",used to
+g_09_tneg1,I didn't use to work,used to
+g_09_tint1,Did you use to work?,used to
+g_09_for1,I usually work nights. I used to work nights,used to
+g_09_for2,didn't use to. Did you use to?,used to
+g_09_for3,I usually get up at six.,used to
+g_09_for4,I used to live there. I'm used to it,used to
+g_62_uso2,"have, had, had, say, said, said",Verbos irregulares que importan
+g_62_uso3,"go, went, gone, see, saw, seen",Verbos irregulares que importan
+g_62_uso4,"sing, sang, sung, drink, drank, drunk",Verbos irregulares que importan
+g_62_tafi1,"I went, I saw, I had",Verbos irregulares que importan
+g_62_tafi2,"I have gone, I have seen, I have had",Verbos irregulares que importan
+g_62_tneg1,"I didn't go, I didn't see",Verbos irregulares que importan
+g_62_tint1,Did you go?,Verbos irregulares que importan
+g_62_for1,"cut, cut, cut, put, put, put, cost, cost, cost",Verbos irregulares que importan
+g_62_for2,"have, had, had, say, said, said, make, made, made, buy, bought, bought",Verbos irregulares que importan
+g_62_for3,"go, went, gone, see, saw, seen, take, took, taken, write, wrote, written",Verbos irregulares que importan
+g_62_for4,"sing, sang, sung, drink, drank, drunk, swim, swam, swum, speak, spoke, spoken, break, broke, broken, choose, chose, chosen",Verbos irregulares que importan
+g_62_for5,"be, have, do, say, go, get, make, know, think, take, see, come, want, give, find, tell, leave, feel, put, bring",Verbos irregulares que importan
+g_10_tafi1,"I had worked, you had worked, he had worked, we had worked, they had worked",Past perfect
+g_10_tneg1,I hadn't worked,Past perfect
+g_10_tint1,Had you worked?,Past perfect
+g_10_for1,"had worked, had gone, had seen, had done",Past perfect
+g_10_for2,I'd gone. I'd go.,Past perfect
+g_10_for3,By then he had already left.,Past perfect
+g_10_for4,"After he left, I called. After he had left, I called",Past perfect
+g_11_tafi1,"I would go, you would go, he would go, we would go, they would go",would para costumbres
+g_11_tneg1,I wouldn't go,would para costumbres
+g_11_tint1,Would you go?,would para costumbres
+g_11_for1,"When I was a kid, we would",would para costumbres
+g_11_for2,I used to have a car,would para costumbres
+g_11_for3,He would always forget my birthday.,would para costumbres
+g_11_for4,We used to go to my grandma's. She'd cook all day and we'd eat outside.,would para costumbres
+g_12_tafi1,it was built,Pasado en voz pasiva
+g_12_tafi2,they were built,Pasado en voz pasiva
+g_12_tneg1,it wasn't built,Pasado en voz pasiva
+g_12_tneg2,they weren't built,Pasado en voz pasiva
+g_12_tint1,Was it built?,Pasado en voz pasiva
+g_12_tint2,Were they built?,Pasado en voz pasiva
+g_12_for1,Someone stole my car. My car was stolen,Pasado en voz pasiva
+g_12_for2,"was taken, were sent, was written, were made",Pasado en voz pasiva
+g_12_for3,The letter was sent. The letters were sent,Pasado en voz pasiva
+g_12_for4,The song was written by my sister.,Pasado en voz pasiva
+g_12_for5,"go, come, happen, arrive, die",Pasado en voz pasiva
+g_63_tafi1,I was waiting at the light,Contar una anécdota
+g_63_tafi2,when a car hit me,Contar una anécdota
+g_63_tafi3,I had just left the office,Contar una anécdota
+g_63_tneg1,I didn't say anything,Contar una anécdota
+g_63_tneg2,I wasn't paying attention,Contar una anécdota
+g_63_tneg3,I hadn't noticed,Contar una anécdota
+g_63_tint1,What did you do?,Contar una anécdota
+g_63_tint2,Are you serious?,Contar una anécdota
+g_63_tint3,Then what happened?,Contar una anécdota
+g_63_for1,So the other day. You're not gonna believe this. This happened last week,Contar una anécdota
+g_63_for2,"and then, so, after that, all of a sudden, the next thing I know",Contar una anécdota
+g_63_for3,"So I'm standing there, and this guy walks up to me",Contar una anécdota
+g_63_for4,"So in the end. Anyway, And that was that.",Contar una anécdota
+g_63_for5,He just left. I was literally shaking.,Contar una anécdota
+g_82_tafi1,I am used to working late,be used to / get used to
+g_82_tafi2,I am getting used to working late,be used to / get used to
+g_82_tafi3,I got used to working late,be used to / get used to
+g_82_tneg1,I'm not used to it,be used to / get used to
+g_82_tneg2,I didn't get used to it,be used to / get used to
+g_82_tint1,Are you used to it?,be used to / get used to
+g_82_tint2,Did you get used to it?,be used to / get used to
+g_82_for1,I'm used to it.,be used to / get used to
+g_82_for2,I'm getting used to it.,be used to / get used to
+g_82_for3,I used to live there.,be used to / get used to
+g_82_for4,I'm used to waking up early. I used to wake up early,be used to / get used to
+g_82_for5,I was used to it. I'll get used to it. I've gotten used to it,be used to / get used to
+g_13_tafi1,"I will go, you will go, he will go, we will go, they will go",will
+g_13_tneg1,I won't go,will
+g_13_tint1,Will you go?,will
+g_13_for1,"I will, he will, they will.",will
+g_13_for2,He will come,will
+g_13_for3,"I'll, you'll, he'll, she'll, it'll, we'll, they'll, will not, won't",will
+g_13_for4,I think she'll say yes. He'll probably forget.,will
+g_13_for5,Shall I open the window? Shall we go?,will
+g_14_tafi1,I am going to go,be going to
+g_14_tafi2,"he is going to go, she is going to go, it is going to go",be going to
+g_14_tafi3,"you are going to go, we are going to go, they are going to go",be going to
+g_14_tneg1,I'm not going to go,be going to
+g_14_tneg2,"he isn't going to go, she isn't going to go, it isn't going to go",be going to
+g_14_tneg3,"you aren't going to go, we aren't going to go, they aren't going to go",be going to
+g_14_tint1,Am I going to go?,be going to
+g_14_tint2,Is he going to go?,be going to
+g_14_tint3,Are you going to go?,be going to
+g_14_for1,"I am going to, he is going to, they are going to",be going to
+g_14_for2,I'm going to eat,be going to
+g_14_for3,I'm going to go to the store.,be going to
+g_14_for4,I was going to call you.,be going to
+g_14_for5,I'm gonna call her.,be going to
+g_17_tafi1,When I get home,El futuro con when e if
+g_17_tafi2,I'll call you,El futuro con when e if
+g_17_tneg1,If he doesn't come,El futuro con when e if
+g_17_tneg2,I won't wait,El futuro con when e if
+g_17_tint1,What will you do if he says no?,El futuro con when e if
+g_17_for1,"when, if, as soon as, before, after, until, once, unless, by the time",El futuro con when e if
+g_17_for2,I'll call you when I've finished.,El futuro con when e if
+g_17_for3,"Unless you hurry, we'll be late. If you don't hurry",El futuro con when e if
+g_17_for4,"If it rains, we'll stay. We'll stay if it rains.",El futuro con when e if
+g_17_for5,When will you arrive?,El futuro con when e if
+g_76_tafi1,I am about to leave,be about to
+g_76_tafi2,"he is about to start, she is about to start, it is about to start",be about to
+g_76_tafi3,"you are about to eat, we are about to eat, they are about to eat",be about to
+g_76_tneg1,I'm not about to leave,be about to
+g_76_tneg2,"he isn't about to apologize, she isn't about to apologize, it isn't about to apologize",be about to
+g_76_tint1,Is it about to start?,be about to
+g_76_tint2,Are you about to leave?,be about to
+g_76_for1,about to leave,be about to
+g_76_for2,I was about to call you.,be about to
+g_76_for3,I was just about to say that.,be about to
+g_76_for4,I'm not about to lend him money,be about to
+g_76_for5,She was on the verge of tears.,be about to
+g_15_tafi1,"I will be working, you will be working, he will be working, we will be working, they will be working",Future continuous
+g_15_tneg1,I won't be working,Future continuous
+g_15_tint1,Will you be working?,Future continuous
+g_15_for1,he will be working,Future continuous
+g_15_for2,"at eight, this time tomorrow, when you arrive, all day",Future continuous
+g_15_for3,I'll know by then,Future continuous
+g_15_for4,Will you be needing this?,Future continuous
+g_15_for5,"run, running, write, writing, lie, lying",Future continuous
+g_16_tafi1,"I will have finished, you will have finished, he will have finished, we will have finished, they will have finished",Future perfect
+g_16_tneg1,I won't have finished,Future perfect
+g_16_tint1,Will you have finished?,Future perfect
+g_16_for1,"will have finished, will have gone, will have seen",Future perfect
+g_16_for2,"by Friday, by then, by the time you arrive, in two years",Future perfect
+g_16_for3,"By the time you read this, I'll have left.",Future perfect
+g_16_for4,By May I'll have been working here for ten years.,Future perfect
+g_16_for5,He'll have seen the message by now.,Future perfect
+g_77_tafi1,I was going to call,Futuro en pasado
+g_77_tafi2,He said he would call,Futuro en pasado
+g_77_tafi3,She was leaving the next day,Futuro en pasado
+g_77_tafi4,I was about to call,Futuro en pasado
+g_77_tneg1,I wasn't going to call,Futuro en pasado
+g_77_tneg2,He said he wouldn't call,Futuro en pasado
+g_77_tneg3,She wasn't leaving that day,Futuro en pasado
+g_77_tint1,Were you going to call?,Futuro en pasado
+g_77_tint2,Would he come?,Futuro en pasado
+g_77_for1,I was going to quit.,Futuro en pasado
+g_77_for2,I'll help you. He said he would help me.,Futuro en pasado
+g_77_for3,We were meeting at six.,Futuro en pasado
+g_77_for4,I was about to knock when the door opened.,Futuro en pasado
+g_77_for5,I was going to call.,Futuro en pasado
+g_18_tafi1,"I can swim, you can swim, he can swim, we can swim, they can swim",can / could
+g_18_tafi2,"I could swim, you could swim, he could swim, we could swim, they could swim",can / could
+g_18_tneg1,I can't swim,can / could
+g_18_tneg2,I couldn't swim,can / could
+g_18_tint1,Can you swim?,can / could
+g_18_tint2,Could you help me?,can / could
+g_18_for1,he can,can / could
+g_18_for2,I want to be able to swim. I've been able to drive since 18,can / could
+g_18_for3,I was able to fix it.. I could fix things,can / could
+g_18_for4,I could help you if I had time.,can / could
+g_18_for5,That can't be true.,can / could
+g_20_tafi1,"I should go, you should go, he should go, we should go, they should go",should
+g_20_tneg1,I shouldn't go,should
+g_20_tint1,Should I go?,should
+g_20_for1,he should go,should
+g_20_for2,I should have told you.,should
+g_20_for3,You ought to apologize.,should
+g_20_for4,You'd better hurry.,should
+g_20_for5,The package should arrive tomorrow.,should
+g_64_tafi1,I would like a coffee,would like
+g_64_tafi2,I would like to go,would like
+g_64_tneg1,I wouldn't like that,would like
+g_64_tint1,Would you like some tea?,would like
+g_64_tint2,Would you like to sit down?,would like
+g_64_for1,I'd like a coffee. I'd like to rest,would like
+g_64_for3,Would you like to come? I'd love to.,would like
+g_64_for4,Would you mind closing it? Not at all.,would like
+g_64_for5,Do you like coffee?. Would you like coffee?,would like
+g_19_tafi1,"I must go, you must go, he must go",must / have to
+g_19_tafi2,"I have to go, you have to go, we have to go, they have to go",must / have to
+g_19_tafi3,"he has to go, she has to go, it has to go",must / have to
+g_19_tneg1,You mustn't smoke here,must / have to
+g_19_tneg2,You don't have to pay,must / have to
+g_19_tneg3,He doesn't have to come,must / have to
+g_19_tint1,Do you have to go?,must / have to
+g_19_tint2,Does he have to go?,must / have to
+g_19_tint3,Did you have to go?,must / have to
+g_19_for1,I had to leave early.,must / have to
+g_19_for2,You'll have to wait.,must / have to
+g_19_for3,You mustn't park here. You don't have to park here,must / have to
+g_19_for4,I've got to go. I gotta go.,must / have to
+g_19_for5,You must be joking. He must be at home.,must / have to
+g_21_tafi1,"I may come, you may come, he may come, we may come, they may come",may / might
+g_21_tafi2,"I might come, you might come, he might come, we might come, they might come",may / might
+g_21_tneg1,I may not come,may / might
+g_21_tneg2,I might not come,may / might
+g_21_tint1,May I come in?,may / might
+g_21_tint2,Do you think it might rain?,may / might
+g_21_for1,he might go,may / might
+g_21_for2,He might have left already.,may / might
+g_21_for3,She might be sleeping.,may / might
+g_21_for4,It could rain. It might rain.,may / might
+g_21_for5,May I see your ticket?,may / might
+g_24_tafi1,Pass me the salt.,Peticiones educadas
+g_24_tafi2,Can you pass me the salt?,Peticiones educadas
+g_24_tafi3,Could you pass me the salt?,Peticiones educadas
+g_24_tafi4,Would you mind passing me the salt?,Peticiones educadas
+g_24_tafi5,I was wondering if you could pass me the salt.,Peticiones educadas
+g_24_tneg1,I'm afraid I can't.,Peticiones educadas
+g_24_tneg2,"I'd love to, but I'm busy.",Peticiones educadas
+g_24_tneg3,"I'd rather not, if that's okay.",Peticiones educadas
+g_24_tint1,Could you,Peticiones educadas
+g_24_tint2,Could I,Peticiones educadas
+g_24_tint3,Would you mind,Peticiones educadas
+g_24_tint4,Shall I,Peticiones educadas
+g_24_for1,Would you mind closing it?,Peticiones educadas
+g_24_for2,"Would you mind? Not at all. No, go ahead.",Peticiones educadas
+g_24_for3,Would you mind if I opened the window?,Peticiones educadas
+g_24_for4,"Could you help me, please? Could you please help me?",Peticiones educadas
+g_24_for5,Shall I call you back?,Peticiones educadas
+g_86_tafi1,"I need to go, you need to go, we need to go, they need to go",needn't / don't need to
+g_86_tafi2,"he needs to go, she needs to go, it needs to go",needn't / don't need to
+g_86_tneg1,I don't need to go,needn't / don't need to
+g_86_tneg2,he doesn't need to go,needn't / don't need to
+g_86_tneg3,"I needn't go, he needn't go",needn't / don't need to
+g_86_tint1,Do I need to go?,needn't / don't need to
+g_86_tint2,Does he need to go?,needn't / don't need to
+g_86_for1,He needs to call. I didn't need to pay.,needn't / don't need to
+g_86_for2,You needn't come. He needn't worry.,needn't / don't need to
+g_86_for3,You needn't have brought anything.,needn't / don't need to
+g_86_for4,I didn't need to pay.,needn't / don't need to
+g_86_for5,You don't need to come. You don't have to come,needn't / don't need to
+g_85_tafi1,I'd rather stay,would rather / would prefer
+g_85_tafi2,I'd prefer to stay,would rather / would prefer
+g_85_tafi3,I'd prefer tea,would rather / would prefer
+g_85_tneg1,I'd rather not go,would rather / would prefer
+g_85_tneg2,I'd prefer not to go,would rather / would prefer
+g_85_tint1,Would you rather stay?,would rather / would prefer
+g_85_tint2,Would you rather stay or go?,would rather / would prefer
+g_85_for1,I'd rather walk than drive.,would rather / would prefer
+g_85_for2,I'd rather you drove. I'd rather he didn't come.,would rather / would prefer
+g_85_for3,I'd prefer it if you didn't smoke.,would rather / would prefer
+g_85_for4,I'd rather have stayed home.,would rather / would prefer
+g_85_for5,I prefer tea to coffee.. I'd rather have tea,would rather / would prefer
+g_22_tafi1,He is at home.,Modales de deducción
+g_22_tafi2,He must be at home.,Modales de deducción
+g_22_tafi3,He should be at home.,Modales de deducción
+g_22_tafi4,He may be at home. He might be at home. He could be at home.,Modales de deducción
+g_22_tafi5,He can't be at home.,Modales de deducción
+g_22_tneg1,He can't be serious,Modales de deducción
+g_22_tneg2,He might not be home,Modales de deducción
+g_22_tneg3,It shouldn't take long,Modales de deducción
+g_22_tint1,Could he be at home?,Modales de deducción
+g_22_tint2,Do you think he's at home?,Modales de deducción
+g_22_for1,He must be tired. She must know.,Modales de deducción
+g_22_for2,He must be sleeping. She might be working.,Modales de deducción
+g_22_for3,He must have left. She can't have known.,Modales de deducción
+g_22_for4,"can't, might not, won't",Modales de deducción
+g_22_for5,You must be joking. You can't be serious.,Modales de deducción
+g_87_tafi1,I had my car washed,Causativo: get something done
+g_87_tafi2,I got my car washed,Causativo: get something done
+g_87_tafi3,I had the mechanic check it,Causativo: get something done
+g_87_tneg1,I didn't have it fixed,Causativo: get something done
+g_87_tneg2,I didn't get it fixed,Causativo: get something done
+g_87_tint1,Did you have it fixed?,Causativo: get something done
+g_87_tint2,Did you get it fixed?,Causativo: get something done
+g_87_for1,I had the door fixed.,Causativo: get something done
+g_87_for2,I got the door fixed.,Causativo: get something done
+g_87_for3,I had my brother fix the door.,Causativo: get something done
+g_87_for4,I got my brother to fix the door.,Causativo: get something done
+g_87_for5,He had his bike stolen. She had her purse snatched.,Causativo: get something done
+g_88_tafi1,I wish I had more time,wish / if only
+g_88_tafi2,I wish I had known,wish / if only
+g_88_tafi3,I wish I could sing,wish / if only
+g_88_tafi4,I wish he would listen,wish / if only
+g_88_tneg1,I wish it wasn't so far,wish / if only
+g_88_tneg2,I wish I hadn't gone,wish / if only
+g_88_tint1,Don't you wish you could?,wish / if only
+g_88_for1,I wish I had a car.,wish / if only
+g_88_for2,I wish I had called.,wish / if only
+g_88_for3,I wish I could drive.,wish / if only
+g_88_for4,I wish you would listen.,wish / if only
+g_88_for5,I wish I were taller.,wish / if only
+g_88_for6,If only I had known.,wish / if only
+g_23_tafi1,I should have called,Modales en pasado
+g_23_tafi2,She must have left,Modales en pasado
+g_23_tafi3,I could have gone,Modales en pasado
+g_23_tafi4,He might have forgotten,Modales en pasado
+g_23_tafi5,I would have helped,Modales en pasado
+g_23_tneg1,I shouldn't have said it,Modales en pasado
+g_23_tneg2,He can't have known,Modales en pasado
+g_23_tneg3,She might not have seen it,Modales en pasado
+g_23_tneg4,I wouldn't have gone,Modales en pasado
+g_23_tint1,Should I have called?,Modales en pasado
+g_23_tint2,Could he have known?,Modales en pasado
+g_23_for1,"should have, must have, could have, might have, would have, can't have",Modales en pasado
+g_23_for2,"should've, must've, could've, would've, might've",Modales en pasado
+g_23_for3,should have,Modales en pasado
+g_23_for4,He must have been sleeping.,Modales en pasado
+g_23_for5,"Oh, you shouldn't have!",Modales en pasado
+g_65_tafi1,"I had better go, you had better go, he had better go, we had better go, they had better go",had better
+g_65_tneg1,I had better not go,had better
+g_65_tint1,Had I better go?,had better
+g_65_tint2,Should I go?,had better
+g_65_for1,You'd better go.,had better
+g_65_for2,You'd better leave,had better
+g_65_for3,You'd better not touch it.,had better
+g_65_for4,You better hurry.,had better
+g_65_for5,"You'd better hurry, or we'll miss it.",had better
+g_25_tafi1,"If it rains, the street floods",Condicional cero
+g_25_tneg1,If you don't water them,Condicional cero
+g_25_tneg2,they don't grow,Condicional cero
+g_25_tint1,What happens if I press this?,Condicional cero
+g_25_for1,"If it rains, the game stops.",Condicional cero
+g_25_for2,"If it rains, we stay in. We stay in if it rains.",Condicional cero
+g_25_for3,"When it rains, the street floods.",Condicional cero
+g_25_for4,"If you see him, tell him to call me.",Condicional cero
+g_25_for5,It won't start unless you plug it in.,Condicional cero
+g_26_tafi1,"If it rains, I'll stay home",Primer condicional
+g_26_tneg1,If he doesn't come,Primer condicional
+g_26_tneg2,I won't wait,Primer condicional
+g_26_tint1,What will you do if he says no?,Primer condicional
+g_26_for1,"If you ask, I can help. If it rains, we might cancel.",Primer condicional
+g_26_for2,"If you see her, say hi.",Primer condicional
+g_26_for3,I'll go as long as you drive.,Primer condicional
+g_26_for4,Take an umbrella in case it rains.,Primer condicional
+g_26_for5,"Should you need anything, let me know.",Primer condicional
+g_27_tafi1,"If I had money, I'd buy it",Segundo condicional
+g_27_tafi2,"If I were you, I'd go",Segundo condicional
+g_27_tneg1,If I didn't work,Segundo condicional
+g_27_tneg2,I wouldn't go,Segundo condicional
+g_27_tint1,What would you do if you won?,Segundo condicional
+g_27_for1,If I had money,Segundo condicional
+g_27_for2,If I were you. If he were here.,Segundo condicional
+g_27_for3,"If I had time, I could help. I might go if you came.",Segundo condicional
+g_27_for4,"If I were you, I'd wait.",Segundo condicional
+g_27_for5,I'd go if I could.,Segundo condicional
+g_28_tafi1,"If I had known, I would have called",Tercer condicional
+g_28_tneg1,If I hadn't gone,Tercer condicional
+g_28_tneg2,I wouldn't have known,Tercer condicional
+g_28_tint1,What would you have done if she had said no?,Tercer condicional
+g_28_for1,If I had seen it,Tercer condicional
+g_28_for2,I would have told you.,Tercer condicional
+g_28_for3,"If I had left earlier, I could have caught it.",Tercer condicional
+g_28_for4,"If I'd known, I would've called. If I'd known, I woulda called.",Tercer condicional
+g_28_for5,would have,Tercer condicional
+g_29_tafi1,"If I had studied, I'd have a job now",Condicional mixto
+g_29_tafi2,"If I were rich, I would have bought it",Condicional mixto
+g_29_tneg1,"If I hadn't quit, I wouldn't be here",Condicional mixto
+g_29_tneg2,"If I weren't tired, I would have gone",Condicional mixto
+g_29_tint1,Where would you be if you hadn't moved?,Condicional mixto
+g_29_for3,"now, today, still, anymore",Condicional mixto
+g_29_for4,"if I were taller, if he weren't so stubborn",Condicional mixto
+g_30_tafi1,The plane took off,Qué es un phrasal verb
+g_30_tafi2,I turned off the light,Qué es un phrasal verb
+g_30_tafi3,I turned the light off,Qué es un phrasal verb
+g_30_tneg1,I don't give up,Qué es un phrasal verb
+g_30_tneg2,I didn't find out,Qué es un phrasal verb
+g_30_tint1,Did you find out?,Qué es un phrasal verb
+g_30_tint2,What did you come up with?,Qué es un phrasal verb
+g_30_for1,"up, down, in, out, on, off, over, away, back, through",Qué es un phrasal verb
+g_30_for2,"put off, postpone, find out, discover, give up, surrender",Qué es un phrasal verb
+g_30_for3,"stand up, put up with",Qué es un phrasal verb
+g_30_for4,"put up with, look forward to, get along with, come up with",Qué es un phrasal verb
+g_30_for5,"take off, take up, take over",Qué es un phrasal verb
+g_79_tafi1,find out,Los de aprender
+g_79_tafi2,look up,Los de aprender
+g_79_tafi3,go over,Los de aprender
+g_79_tafi4,figure out,Los de aprender
+g_79_tafi5,catch up on,Los de aprender
+g_79_tafi6,keep up with,Los de aprender
+g_79_tafi7,brush up on,Los de aprender
+g_79_tafi8,write down,Los de aprender
+g_79_tafi9,point out,Los de aprender
+g_79_tafi10,sink in,Los de aprender
+g_79_tneg1,I can't figure out the answer,Los de aprender
+g_79_tneg2,I didn't write it down,Los de aprender
+g_79_tint1,Did you find out?,Los de aprender
+g_79_tint2,How did you figure it out?,Los de aprender
+g_79_for1,Write it down,Los de aprender
+g_79_for2,I need to brush up on my English.,Los de aprender
+g_79_for3,"catch up on sleep, brush up on speaking",Los de aprender
+g_79_for4,It finally sank in.,Los de aprender
+g_79_for5,figure out,Los de aprender
+g_32_tafi1,get up,Los de 'get'
+g_32_tafi2,"get in, get out",Los de 'get'
+g_32_tafi3,"get on, get off",Los de 'get'
+g_32_tafi4,get over,Los de 'get'
+g_32_tafi5,get together,Los de 'get'
+g_32_tneg1,I don't get along with him,Los de 'get'
+g_32_tneg2,I didn't get through,Los de 'get'
+g_32_tint1,Do you get it?,Los de 'get'
+g_32_tint2,Did you get up early?,Los de 'get'
+g_32_for1,"get up, get dressed, get going, get ready",Los de 'get'
+g_32_for2,"get in, out of a car, get on, off a bus, train, plane",Los de 'get'
+g_32_for3,"get along with, get together, get back together",Los de 'get'
+g_32_for4,"get over, get through, get by",Los de 'get'
+g_32_for5,"get it, get a job, get tired, get home",Los de 'get'
+g_33_tafi1,set up,Los de trabajo
+g_33_tafi2,follow up,Los de trabajo
+g_33_tafi3,take on,Los de trabajo
+g_33_tafi4,take over,Los de trabajo
+g_33_tafi5,hand over,Los de trabajo
+g_33_tafi6,wrap up,Los de trabajo
+g_33_tafi7,call off,Los de trabajo
+g_33_tafi8,deal with,Los de trabajo
+g_33_tafi9,sort out,Los de trabajo
+g_33_tafi10,lay off,Los de trabajo
+g_33_tneg1,I can't take on more work,Los de trabajo
+g_33_tneg2,They didn't follow up,Los de trabajo
+g_33_tint1,Can you follow up on this?,Los de trabajo
+g_33_tint2,Who's taking over?,Los de trabajo
+g_33_for1,"Call it off, hand it over, wrap it up",Los de trabajo
+g_33_for2,I'll deal with it. Follow up on the invoice.,Los de trabajo
+g_33_for3,Follow up on the report. Follow up with the client,Los de trabajo
+g_33_for4,"a follow-up, a layoff, a setup, a takeover",Los de trabajo
+g_33_for5,"cancel, call off, organize, set up, resolve, sort out",Los de trabajo
+g_34_tafi1,run into,Los de relaciones
+g_34_tafi2,hang out,Los de relaciones
+g_34_tafi3,meet up,Los de relaciones
+g_34_tafi4,get along with,Los de relaciones
+g_34_tafi5,ask out,Los de relaciones
+g_34_tafi6,go out with,Los de relaciones
+g_34_tafi7,break up,Los de relaciones
+g_34_tafi8,make up,Los de relaciones
+g_34_tafi9,fall out with,Los de relaciones
+g_34_tafi10,stick up for,Los de relaciones
+g_34_tneg1,We don't hang out anymore,Los de relaciones
+g_34_tneg2,They didn't make up,Los de relaciones
+g_34_tint1,Do you get along with him?,Los de relaciones
+g_34_tint2,Are they going out?,Los de relaciones
+g_34_for1,He asked her out. She cut him off.,Los de relaciones
+g_34_for2,I ran into her. He stuck up for me.,Los de relaciones
+g_34_for3,She broke up with him.,Los de relaciones
+g_34_for4,"make up, make up a story",Los de relaciones
+g_34_for5,I hung out with my cousins.,Los de relaciones
+g_78_tafi1,save up for,Los de dinero
+g_78_tafi2,pay off,Los de dinero
+g_78_tafi3,pay back,Los de dinero
+g_78_tafi4,run out of,Los de dinero
+g_78_tafi5,cut back on,Los de dinero
+g_78_tafi6,put aside,Los de dinero
+g_78_tafi7,take out a loan,Los de dinero
+g_78_tafi8,add up,Los de dinero
+g_78_tafi9,rip off,Los de dinero
+g_78_tafi10,chip in,Los de dinero
+g_78_tneg1,I can't afford it,Los de dinero
+g_78_tneg2,The numbers didn't add up,Los de dinero
+g_78_tint1,Can you lend me?,Los de dinero
+g_78_tint2,When can you pay me back?,Los de dinero
+g_78_for1,Pay it off. Pay me back. They ripped us off,Los de dinero
+g_78_for2,We ran out of cash. Cut back on eating out.,Los de dinero
+g_78_for3,"a rip-off, a payoff, savings, a cutback",Los de dinero
+g_78_for4,I spent fifty dollars on books.,Los de dinero
+g_78_for5,I can't afford it.,Los de dinero
+g_80_tafi1,put up with,Los de aguantar y rendirse
+g_80_tafi2,hold on,Los de aguantar y rendirse
+g_80_tafi3,keep on,Los de aguantar y rendirse
+g_80_tafi4,carry on,Los de aguantar y rendirse
+g_80_tafi5,stick with,Los de aguantar y rendirse
+g_80_tafi6,give up,Los de aguantar y rendirse
+g_80_tafi7,back out,Los de aguantar y rendirse
+g_80_tafi8,drop out,Los de aguantar y rendirse
+g_80_tafi9,get over,Los de aguantar y rendirse
+g_80_tafi10,stand up to,Los de aguantar y rendirse
+g_80_tneg1,Don't give up,Los de aguantar y rendirse
+g_80_tneg2,He didn't back out,Los de aguantar y rendirse
+g_80_tint1,Did you give up?,Los de aguantar y rendirse
+g_80_tint2,How do you put up with it?,Los de aguantar y rendirse
+g_80_for1,I gave up smoking. He kept on talking.,Los de aguantar y rendirse
+g_80_for2,I put up with it. She stood up to him.,Los de aguantar y rendirse
+g_80_for3,"Hold on! Hang in there, it gets better.",Los de aguantar y rendirse
+g_80_for4,He dropped out of college.,Los de aguantar y rendirse
+g_80_for5,I gave up. I gave up coffee.,Los de aguantar y rendirse
+g_89_tafi1,"listen to, talk to, belong to, happen to",Verbo + preposición
+g_89_tafi2,"wait for, look for, pay for, ask for",Verbo + preposición
+g_89_tafi3,"depend on, rely on, insist on, concentrate on",Verbo + preposición
+g_89_tafi4,"think about, worry about, talk about, complain about",Verbo + preposición
+g_89_tafi5,"think of, remind of, consist of, accuse of",Verbo + preposición
+g_89_tneg1,I don't believe in that,Verbo + preposición
+g_89_tneg2,I didn't ask for help,Verbo + preposición
+g_89_tint1,What are you waiting for?,Verbo + preposición
+g_89_tint2,Who are you talking to?,Verbo + preposición
+g_89_for1,"depend on, think about, worry about, congratulate on",Verbo + preposición
+g_89_for2,"wait for someone, listen to music, look for something, pay for something",Verbo + preposición
+g_89_for3,"call someone, answer someone, enter a room, marry someone, discuss something",Verbo + preposición
+g_89_for4,I'm thinking about moving. She insisted on paying.,Verbo + preposición
+g_89_for5,"think of, think about",Verbo + preposición
+g_90_tafi1,"afraid of, proud of, tired of, full of, aware of",Adjetivo + preposición
+g_90_tafi2,"good at, bad at, terrible at, surprised at",Adjetivo + preposición
+g_90_tafi3,"interested in, involved in",Adjetivo + preposición
+g_90_tafi4,"worried about, excited about, sorry about, angry about",Adjetivo + preposición
+g_90_tafi5,"married to, similar to, kind to, used to",Adjetivo + preposición
+g_90_tafi6,"happy with, satisfied with, bored with, angry with",Adjetivo + preposición
+g_90_tafi7,"responsible for, famous for, sorry for, late for",Adjetivo + preposición
+g_90_tneg1,I'm not interested in it,Adjetivo + preposición
+g_90_tneg2,I wasn't aware of it,Adjetivo + preposición
+g_90_tint1,What are you afraid of?,Adjetivo + preposición
+g_90_tint2,Who is she married to?,Adjetivo + preposición
+g_90_for1,I'm good at drawing. She's tired of waiting.,Adjetivo + preposición
+g_90_for2,"afraid of, good at, interested in, married to",Adjetivo + preposición
+g_90_for3,"angry with a person, angry about a situation",Adjetivo + preposición
+g_90_for4,"sorry for someone, sorry about something",Adjetivo + preposición
+g_90_for5,This is different from that.,Adjetivo + preposición
+g_31_tafi1,"turn off the light, turn the light off, turn it off",Separables e inseparables
+g_31_tafi2,"look after the kids, look after them",Separables e inseparables
+g_31_tafi3,"put up with the noise, put up with it",Separables e inseparables
+g_31_tneg1,I didn't turn it off,Separables e inseparables
+g_31_tneg2,I didn't look after them,Separables e inseparables
+g_31_tint1,Did you turn it off?,Separables e inseparables
+g_31_tint2,Did you look after them?,Separables e inseparables
+g_31_for1,"turn on, off, pick up, put on, take off, fill out, throw away, give back, call off, look up",Separables e inseparables
+g_31_for2,"look after, look for, get over, run into, deal with, depend on, listen to",Separables e inseparables
+g_31_for3,"put up with, look forward to, come up with, get along with, keep up with",Separables e inseparables
+g_31_for4,Turn it off,Separables e inseparables
+g_31_for5,Turn off all the lights in the kitchen.,Separables e inseparables
+g_35_tafi1,take off,Los que cambian de sentido
+g_35_tafi2,take up,Los que cambian de sentido
+g_35_tafi3,take over,Los que cambian de sentido
+g_35_tafi4,take in,Los que cambian de sentido
+g_35_tafi5,take back,Los que cambian de sentido
+g_35_tneg1,get up,Los que cambian de sentido
+g_35_tneg2,get over,Los que cambian de sentido
+g_35_tneg3,get along with,Los que cambian de sentido
+g_35_tneg4,get by,Los que cambian de sentido
+g_35_tneg5,get out of,Los que cambian de sentido
+g_35_tint1,put on,Los que cambian de sentido
+g_35_tint2,put off,Los que cambian de sentido
+g_35_tint3,put up with,Los que cambian de sentido
+g_35_tint4,turn down,Los que cambian de sentido
+g_35_tint5,turn up,Los que cambian de sentido
+g_35_for1,"get, take, put, come, go, turn",Los que cambian de sentido
+g_35_for2,"take off a coat, a plane takes off",Los que cambian de sentido
+g_35_for3,"put up with, take off",Los que cambian de sentido
+g_35_for4,"eat up, finish up, drink up, use up",Los que cambian de sentido
+g_35_for5,"find out, work out, figure out, sort out",Los que cambian de sentido
+g_40_tafi1,"a lot of people, lots of people","much, many, a lot of"
+g_40_tafi2,"a lot of money, lots of money","much, many, a lot of"
+g_40_tafi3,many people,"much, many, a lot of"
+g_40_tafi4,much interest,"much, many, a lot of"
+g_40_tneg1,I don't have many friends,"much, many, a lot of"
+g_40_tneg2,I don't have much time,"much, many, a lot of"
+g_40_tint1,How many books?,"much, many, a lot of"
+g_40_tint2,How much water?,"much, many, a lot of"
+g_40_tint3,How much is it?,"much, many, a lot of"
+g_40_for1,"none, a few, several, many, a lot of, too many","much, many, a lot of"
+g_40_for2,"none, a little, some, much, a lot of, too much","much, many, a lot of"
+g_40_for3,"too many people, a lot of people","much, many, a lot of"
+g_40_for4,There were so many people! I have so much to do.,"much, many, a lot of"
+g_40_for5,How much is this?,"much, many, a lot of"
+g_41_tafi1,"in the room, in the car, in Mexico, in my pocket","in, on, at (lugar)"
+g_41_tafi2,"on the table, on the wall, on the floor, on the bus","in, on, at (lugar)"
+g_41_tafi3,"at the door, at work, at school, at the corner","in, on, at (lugar)"
+g_41_tneg1,It's not in the box,"in, on, at (lugar)"
+g_41_tneg2,It's not on the table,"in, on, at (lugar)"
+g_41_tneg3,He's not at home,"in, on, at (lugar)"
+g_41_tint1,Where is it?,"in, on, at (lugar)"
+g_41_tint2,Is it in the car?,"in, on, at (lugar)"
+g_41_for1,"at 25 Main Street, on Main Street, in Dallas, in Texas","in, on, at (lugar)"
+g_41_for2,"in a car, in a taxi, on a bus, on a train, on a plane, on a bike","in, on, at (lugar)"
+g_41_for3,"at home, at work, at school, at the station, at the airport, at a party","in, on, at (lugar)"
+g_41_for4,"in bed, in the hospital, in the car, in line, in the picture","in, on, at (lugar)"
+g_41_for5,"on the bus, on TV, on the phone, on the internet, on the left","in, on, at (lugar)"
+g_42_tafi1,"in 2026, in May, in winter, in the morning","in, on, at (tiempo)"
+g_42_tafi2,"on Monday, on my birthday, on July 4th","in, on, at (tiempo)"
+g_42_tafi3,"at six, at noon, at midnight, at night","in, on, at (tiempo)"
+g_42_tneg1,Not in July,"in, on, at (tiempo)"
+g_42_tneg2,Not on Monday,"in, on, at (tiempo)"
+g_42_tneg3,Not at six,"in, on, at (tiempo)"
+g_42_tint1,When is it?,"in, on, at (tiempo)"
+g_42_tint2,What time is it?,"in, on, at (tiempo)"
+g_42_for1,"in 2026, in March, in the summer, in the 90s, in two weeks","in, on, at (tiempo)"
+g_42_for2,"on Monday, on the 15th, on Christmas Day, on weekends, on my birthday","in, on, at (tiempo)"
+g_42_for3,"at 7:30, at noon, at midnight, at night, at the moment, at Christmas","in, on, at (tiempo)"
+g_42_for4,"next week, last year, this morning, every day, tomorrow","in, on, at (tiempo)"
+g_42_for5,"on time, in time","in, on, at (tiempo)"
+g_91_tafi1,some books,"some, any, no"
+g_91_tafi2,some water,"some, any, no"
+g_91_tafi3,Would you like some tea?,"some, any, no"
+g_91_tafi4,Could I have some water?,"some, any, no"
+g_91_tneg1,I don't have any money,"some, any, no"
+g_91_tneg2,I have no money,"some, any, no"
+g_91_tneg3,There's no time,"some, any, no"
+g_91_tint1,Do you have any questions?,"some, any, no"
+g_91_tint2,Would you like some cake?,"some, any, no"
+g_91_tint3,Could I have some water?,"some, any, no"
+g_91_for1,"some, any","some, any, no"
+g_91_for2,Would you like some? Could I have some?,"some, any, no"
+g_91_for3,Take any one you want. Any question is fine.,"some, any, no"
+g_91_for4,There's no time. I have no idea.,"some, any, no"
+g_91_for5,How many are left? None.,"some, any, no"
+g_36_tafi1,"make a cake, make money, make a plan, make a mistake",make o do
+g_36_tafi2,"do homework, do the dishes, do exercise, do a favor",make o do
+g_36_tneg1,I didn't make a decision,make o do
+g_36_tneg2,I didn't do the dishes,make o do
+g_36_tint1,Did you make it?,make o do
+g_36_tint2,Did you do it?,make o do
+g_36_for1,"make a decision, make a mistake, make money, make a plan, make a call, make noise, make friends, make sense, make the bed, make an appointment",make o do
+g_36_for2,"do homework, do the dishes, do the laundry, do exercise, do business, do a favor, do your best, do your hair, do nothing, do damage",make o do
+g_36_for3,"do the dishes, the laundry, the shopping, the cleaning",make o do
+g_36_for4,She made me wait.,make o do
+g_36_for5,I can't make it tonight.,make o do
+g_37_tafi1,He told me the news,say o tell
+g_37_tafi2,He said the news,say o tell
+g_37_tafi3,He said it to me,say o tell
+g_37_tafi4,He told me to wait,say o tell
+g_37_tneg1,He didn't tell me,say o tell
+g_37_tneg2,He didn't say anything,say o tell
+g_37_tint1,What did he say?,say o tell
+g_37_tint2,What did he tell you?,say o tell
+g_37_for1,"tell the truth, tell a lie, tell a story, tell a joke, tell the time, tell the difference",say o tell
+g_37_for2,"say yes, say no, say hello, say sorry, say a word, say grace",say o tell
+g_37_for3,He told me to leave.,say o tell
+g_37_for4,He told me that,say o tell
+g_37_for5,Tell me about it. Let me tell you something.,say o tell
+g_38_tafi1,"for two hours, for a week, for ages",for o since
+g_38_tafi2,"since Monday, since 2019, since I was a kid",for o since
+g_38_tafi3,since I moved here,for o since
+g_38_tneg1,I haven't seen him for weeks,for o since
+g_38_tneg2,I haven't seen him since May,for o since
+g_38_tint1,How long have you been here?,for o since
+g_38_tint2,Since when have you known?,for o since
+g_38_for1,"for an hour, for three days, for a long time, for ages, for ever",for o since
+g_38_for2,"since Monday, since 9 a.m. since yesterday, since I was born",for o since
+g_38_for3,"since I got here, since we moved",for o since
+g_38_for4,"I have lived, I have been.",for o since
+g_38_for5,I moved here three years ago.,for o since
+g_67_tafi1,I see a car,"look, see, watch"
+g_67_tafi2,I'm looking at the car,"look, see, watch"
+g_67_tafi3,I'm watching the race,"look, see, watch"
+g_67_tneg1,I didn't see it,"look, see, watch"
+g_67_tneg2,Don't look at me,"look, see, watch"
+g_67_tneg3,I don't watch TV,"look, see, watch"
+g_67_tint1,Did you see it?,"look, see, watch"
+g_67_tint2,Did you watch the game?,"look, see, watch"
+g_67_for1,I see it,"look, see, watch"
+g_67_for2,Look at the screen.,"look, see, watch"
+g_67_for3,"watch TV, watch a movie, watch a game, watch the kids","look, see, watch"
+g_67_for4,"see a movie, watch a movie","look, see, watch"
+g_67_for5,I see. Look out! Watch out! Watch your step,"look, see, watch"
+g_68_tafi1,I hear a noise,listen o hear
+g_68_tafi2,I'm listening to music,listen o hear
+g_68_tafi3,I heard about it,listen o hear
+g_68_tafi4,I heard from her,listen o hear
+g_68_tneg1,I can't hear you,listen o hear
+g_68_tneg2,He doesn't listen,listen o hear
+g_68_tint1,Did you hear that?,listen o hear
+g_68_tint2,Can you hear me?,listen o hear
+g_68_tint3,Are you listening?,listen o hear
+g_68_for1,I can hear it,listen o hear
+g_68_for2,"listen to music, listen to the radio, listen to me",listen o hear
+g_68_for3,I heard about the accident. I haven't heard from him in weeks.,listen o hear
+g_68_for4,Have you heard of that band?,listen o hear
+g_68_for5,Listen! I hear you. You heard me,listen o hear
+g_92_tafi1,I've already eaten,"already, still, yet"
+g_92_tafi2,It's already late,"already, still, yet"
+g_92_tafi3,He's still here,"already, still, yet"
+g_92_tafi4,I still don't get it,"already, still, yet"
+g_92_tneg1,I haven't finished yet,"already, still, yet"
+g_92_tneg2,I still haven't finished,"already, still, yet"
+g_92_tint1,Have you finished yet?,"already, still, yet"
+g_92_tint2,Have you finished already?,"already, still, yet"
+g_92_for1,I've already done it. You're done already?,"already, still, yet"
+g_92_for2,I still live here. He's still working.,"already, still, yet"
+g_92_for3,I haven't finished yet. Have you finished yet?,"already, still, yet"
+g_92_for4,Are you done? Not yet.,"already, still, yet"
+g_92_for5,I don't live here anymore.,"already, still, yet"
+g_93_tafi1,You look tired,"Verbos de los sentidos: look, sound, feel"
+g_93_tafi2,You look like your brother,"Verbos de los sentidos: look, sound, feel"
+g_93_tafi3,It looks like it'll rain,"Verbos de los sentidos: look, sound, feel"
+g_93_tafi4,"look, sound, feel, taste, smell","Verbos de los sentidos: look, sound, feel"
+g_93_tneg1,It doesn't look good,"Verbos de los sentidos: look, sound, feel"
+g_93_tneg2,It doesn't look like rain,"Verbos de los sentidos: look, sound, feel"
+g_93_tint1,How does it taste?,"Verbos de los sentidos: look, sound, feel"
+g_93_tint2,What does it look like?,"Verbos de los sentidos: look, sound, feel"
+g_93_for1,"look, sound, feel, taste, smell","Verbos de los sentidos: look, sound, feel"
+g_93_for2,It looks nice. It smells good.,"Verbos de los sentidos: look, sound, feel"
+g_93_for3,It looks like a toy. It looks like he's late.,"Verbos de los sentidos: look, sound, feel"
+g_93_for4,I'm looking at it. It looks nice,"Verbos de los sentidos: look, sound, feel"
+g_93_for5,He seems nice. It seems like a good idea.,"Verbos de los sentidos: look, sound, feel"
+g_94_tafi1,a few books,"few, little, enough, too"
+g_94_tafi2,few books,"few, little, enough, too"
+g_94_tafi3,a little water,"few, little, enough, too"
+g_94_tafi4,little water,"few, little, enough, too"
+g_94_tafi5,"enough money, big enough","few, little, enough, too"
+g_94_tafi6,"too many books, too much water, too big","few, little, enough, too"
+g_94_tneg1,not enough money,"few, little, enough, too"
+g_94_tneg2,too little time,"few, little, enough, too"
+g_94_tneg3,hardly any left,"few, little, enough, too"
+g_94_tint1,How much is enough?,"few, little, enough, too"
+g_94_tint2,Is that enough?,"few, little, enough, too"
+g_94_for1,"a few people, few people, too many people","few, little, enough, too"
+g_94_for2,"a little sugar, little sugar, too much sugar","few, little, enough, too"
+g_94_for3,"enough money, old enough, big enough","few, little, enough, too"
+g_94_for4,"too expensive, too much money, too many people","few, little, enough, too"
+g_94_for5,We have plenty of time.,"few, little, enough, too"
+g_95_tafi1,"go to work, come to my house",Preposiciones de movimiento
+g_95_tafi2,"walk into a room, get into a car",Preposiciones de movimiento
+g_95_tafi3,"get out of bed, walk out of the store",Preposiciones de movimiento
+g_95_tafi4,"drive through a tunnel, walk through the park",Preposiciones de movimiento
+g_95_tafi5,"walk across the street, swim across the river",Preposiciones de movimiento
+g_95_tafi6,walk along the beach,Preposiciones de movimiento
+g_95_tafi7,walk toward the door,Preposiciones de movimiento
+g_95_tneg1,I'm not going to work,Preposiciones de movimiento
+g_95_tneg2,Don't go into that room,Preposiciones de movimiento
+g_95_tint1,Where are you going?,Preposiciones de movimiento
+g_95_tint2,How do I get to the station?,Preposiciones de movimiento
+g_95_for1,"go to school, go home, come here",Preposiciones de movimiento
+g_95_for2,"get into the car, get out of the car",Preposiciones de movimiento
+g_95_for3,"through the forest, across the field",Preposiciones de movimiento
+g_95_for4,"get onto the bus, get off the bus",Preposiciones de movimiento
+g_95_for5,"walk up the hill, go down the stairs",Preposiciones de movimiento
+g_96_tafi1,I'm bored. I'm tired. I'm interested,Adjetivos -ed / -ing: bored o boring
+g_96_tafi2,It's boring. It's tiring. It's interesting,Adjetivos -ed / -ing: bored o boring
+g_96_tafi3,"bored, boring, tired, tiring, interested, interesting, excited, exciting, surprised, surprising, confused, confusing, annoyed, annoying",Adjetivos -ed / -ing: bored o boring
+g_96_tneg1,I'm not interested,Adjetivos -ed / -ing: bored o boring
+g_96_tneg2,It's not interesting,Adjetivos -ed / -ing: bored o boring
+g_96_tint1,Are you bored?,Adjetivos -ed / -ing: bored o boring
+g_96_tint2,Is it boring?,Adjetivos -ed / -ing: bored o boring
+g_96_for1,"bored, boring, tired, tiring, interested, interesting, excited, exciting, surprised, surprising, confused, confusing, annoyed, annoying, worried, worrying, relaxed, relaxing, disappointed, disappointing",Adjetivos -ed / -ing: bored o boring
+g_96_for2,"interested in, excited about, worried about, surprised at, annoyed with",Adjetivos -ed / -ing: bored o boring
+g_96_for3,He's bored. He's boring,Adjetivos -ed / -ing: bored o boring
+g_96_for4,a boring movie,Adjetivos -ed / -ing: bored o boring
+g_96_for5,"bore, bored, boring",Adjetivos -ed / -ing: bored o boring
+g_39_tafi1,"another cup, another day","other, others, another"
+g_39_tafi2,"other people, other options","other, others, another"
+g_39_tafi3,"the other one, the other two","other, others, another"
+g_39_tafi4,"some stayed, others left","other, others, another"
+g_39_tafi5,the others are late,"other, others, another"
+g_39_tneg1,I don't want another one,"other, others, another"
+g_39_tneg2,There aren't any other options,"other, others, another"
+g_39_tint1,Any other ideas?,"other, others, another"
+g_39_tint2,Another drink?,"other, others, another"
+g_39_for1,"another day, another chance.","other, others, another"
+g_39_for2,"other people, other information","other, others, another"
+g_39_for3,"One is mine, the other is yours.","other, others, another"
+g_39_for4,"Some agree, others don't. The others are waiting.","other, others, another"
+g_39_for5,another two weeks,"other, others, another"
+g_43_tafi1,actually,Falsos amigos
+g_43_tafi2,realize,Falsos amigos
+g_43_tafi3,embarrassed,Falsos amigos
+g_43_tafi4,sensible,Falsos amigos
+g_43_tafi5,eventually,Falsos amigos
+g_43_tafi6,assist,Falsos amigos
+g_43_tafi7,library,Falsos amigos
+g_43_tafi8,carpet,Falsos amigos
+g_43_tafi9,support,Falsos amigos
+g_43_tafi10,discuss,Falsos amigos
+g_43_tneg1,actual,Falsos amigos
+g_43_tneg2,pretend,Falsos amigos
+g_43_tneg3,advice,Falsos amigos
+g_43_tneg4,fabric,Falsos amigos
+g_43_tneg5,parents,Falsos amigos
+g_43_tneg6,college,Falsos amigos
+g_43_tneg7,sympathy,Falsos amigos
+g_43_tneg8,introduce,Falsos amigos
+g_43_tint1,Do you attend?,Falsos amigos
+g_43_tint2,Did you realize?,Falsos amigos
+g_43_tint3,Can you support?,Falsos amigos
+g_43_for1,I'm currently working on it.,Falsos amigos
+g_43_for2,We carried out the study.,Falsos amigos
+g_43_for3,I can't stand him.,Falsos amigos
+g_43_for4,We argued all night.,Falsos amigos
+g_43_for5,I attended the conference.,Falsos amigos
+g_66_tafi1,"do the dishes, do the laundry, do the cleaning, make the bed, make dinner, make coffee",do o make (segunda parte)
+g_66_tafi2,"do business, do a job, do research, make money, make a profit, make a deal",do o make (segunda parte)
+g_66_tafi3,"make a call, make a speech, make an announcement, do an interview, do a presentation",do o make (segunda parte)
+g_66_tafi4,"do your best, do your part, do a favor, make an effort, make progress, make a mistake",do o make (segunda parte)
+g_66_tafi5,"make a decision, make a choice, make plans, make an appointment",do o make (segunda parte)
+g_66_tneg1,I didn't make any plans,do o make (segunda parte)
+g_66_tneg2,I didn't do anything,do o make (segunda parte)
+g_66_tint1,Did you make an appointment?,do o make (segunda parte)
+g_66_tint2,Did you do the dishes?,do o make (segunda parte)
+g_66_for1,"do the dishes, do the laundry, do homework, do exercise, do business, do a favor, do your best, do your hair, do damage, do research, do nothing",do o make (segunda parte)
+g_66_for2,"make a decision, make a mistake, make money, make a plan, make a call, make the bed, make dinner, make an effort, make progress, make friends, make sense, make an appointment",do o make (segunda parte)
+g_66_for3,I can't make it tonight. She made it to the finals.,do o make (segunda parte)
+g_66_for4,That'll do.,do o make (segunda parte)
+g_66_for5,We'll have to make do.,do o make (segunda parte)
+g_69_uso5,"teach, learn, bring, take, rent, rent out",borrow o lend
+g_69_tafi1,I borrow something from someone,borrow o lend
+g_69_tafi2,I lend something to someone,borrow o lend
+g_69_tafi3,I lend someone something,borrow o lend
+g_69_tneg1,I didn't borrow it,borrow o lend
+g_69_tneg2,He didn't lend it to me,borrow o lend
+g_69_tint1,Can I borrow your charger?,borrow o lend
+g_69_tint2,Can you lend me your charger?,borrow o lend
+g_69_for1,I borrowed a book from the library.,borrow o lend
+g_69_for2,He lent me a book. He lent a book to me.,borrow o lend
+g_69_for3,"lend, lent, lent",borrow o lend
+g_69_for4,"teach, learn, bring, take, rent, rent out",borrow o lend
+g_69_for5,Can you give me a hand?,borrow o lend
+g_70_tafi1,I remember that day,remember o remind
+g_70_tafi2,I remembered to call,remember o remind
+g_70_tafi3,I remember calling,remember o remind
+g_70_tafi4,She reminded me to call,remember o remind
+g_70_tafi5,He reminds me of my dad,remember o remind
+g_70_tneg1,I don't remember,remember o remind
+g_70_tneg2,Don't let me forget,remember o remind
+g_70_tint1,Do you remember him?,remember o remind
+g_70_tint2,Can you remind me later?,remember o remind
+g_70_for1,Remember to send the email.,remember o remind
+g_70_for2,I remember sending it.,remember o remind
+g_70_for3,Remind me to send it.,remember o remind
+g_70_for4,This song reminds me of my childhood.,remember o remind
+g_70_for5,I forgot to call. I'll never forget calling,remember o remind
+g_97_tafi1,"during the meeting, during the movie, during the war","during, for, while"
+g_97_tafi2,"for two hours, for a week, for a long time","during, for, while"
+g_97_tafi3,"while I was cooking, while she slept","during, for, while"
+g_97_tneg1,Nothing happened during the trip,"during, for, while"
+g_97_tneg2,I didn't sleep for two days,"during, for, while"
+g_97_tneg3,Don't talk while I'm working,"during, for, while"
+g_97_tint1,What happened during the meeting?,"during, for, while"
+g_97_tint2,How long did it last?,"during, for, while"
+g_97_tint3,What were you doing while?,"during, for, while"
+g_97_for1,"during the summer, during Christmas, during the meeting, during my trip","during, for, while"
+g_97_for2,"for ten minutes, for three years, for a while","during, for, while"
+g_97_for3,"while I was eating, while you were out","during, for, while"
+g_97_for4,"Meanwhile, nothing changed.","during, for, while"
+g_97_for5,"While I agree with the idea, I don't like the plan.","during, for, while"
+g_98_tafi1,It's so expensive,so y such
+g_98_tafi2,He drives so fast,so y such
+g_98_tafi3,"so much work, so many people",so y such
+g_98_tafi4,It's such a good movie,so y such
+g_98_tafi5,"such nice people, such bad luck",so y such
+g_98_tneg1,It's not so bad,so y such
+g_98_tneg2,It's not such a big deal,so y such
+g_98_tint1,How expensive is it?,so y such
+g_98_tint2,Why is it so hard?,so y such
+g_98_for1,"so tired, so quickly, so late",so y such
+g_98_for2,"such a nice day, such an easy test",so y such
+g_98_for3,"such nice people, such good news",so y such
+g_98_for4,"so much money, so many problems",so y such
+g_98_for5,It was so hot that I left. It was such a mess that we gave up.,so y such
+g_44_tafi1,I bought a car,Orden de la frase
+g_44_tafi2,I bought a car in Dallas,Orden de la frase
+g_44_tafi3,I bought a car in Dallas last year,Orden de la frase
+g_44_tneg1,I don't like it,Orden de la frase
+g_44_tneg2,I'm not ready,Orden de la frase
+g_44_tneg3,I can't go,Orden de la frase
+g_44_tint1,Do you like it?,Orden de la frase
+g_44_tint2,Are you ready?,Orden de la frase
+g_44_tint3,Can you go?,Orden de la frase
+g_44_tint4,Where did you go?,Orden de la frase
+g_44_for2,It's raining. There is a problem.,Orden de la frase
+g_44_for3,I speak English well,Orden de la frase
+g_44_for4,I always drink coffee. I'm always late.,Orden de la frase
+g_44_for5,Yesterday I saw her.,Orden de la frase
+g_45_tafi1,Where do you live?,Preguntas
+g_45_tafi2,What does he want?,Preguntas
+g_45_tafi3,When did they leave?,Preguntas
+g_45_tafi4,Why are you late?,Preguntas
+g_45_tafi5,How can I help?,Preguntas
+g_45_tafi6,What have you done?,Preguntas
+g_45_tneg1,Don't you like it?,Preguntas
+g_45_tneg2,Isn't it late?,Preguntas
+g_45_tneg3,Can't you see?,Preguntas
+g_45_tint1,what,Preguntas
+g_45_tint2,who,Preguntas
+g_45_tint3,where,Preguntas
+g_45_tint4,when,Preguntas
+g_45_tint5,why,Preguntas
+g_45_tint6,how,Preguntas
+g_45_tint7,which,Preguntas
+g_45_tint8,whose,Preguntas
+g_45_tint9,"how much, how many",Preguntas
+g_45_tint10,how long,Preguntas
+g_45_tint11,how often,Preguntas
+g_45_for1,"do, does, did, am, is, are, was, were, have, has, had, can, will, should",Preguntas
+g_45_for2,You can swim. Can you swim?,Preguntas
+g_45_for3,You swim. Do you swim?,Preguntas
+g_45_for4,Who called? What happened?,Preguntas
+g_45_for5,Who are you talking to? What's it for?,Preguntas
+g_75_tafi1,my brother's car,Posesivos y el genitivo
+g_75_tafi2,my parents' house,Posesivos y el genitivo
+g_75_tafi3,the children's toys,Posesivos y el genitivo
+g_75_tafi4,James's car,Posesivos y el genitivo
+g_75_tafi5,the roof of the building,Posesivos y el genitivo
+g_75_tneg1,That's not my brother's,Posesivos y el genitivo
+g_75_tneg2,It doesn't belong to me,Posesivos y el genitivo
+g_75_tint1,Whose car is this?,Posesivos y el genitivo
+g_75_tint2,Who does this belong to?,Posesivos y el genitivo
+g_75_for1,the boy's bike. Javier's phone,Posesivos y el genitivo
+g_75_for2,"the boys' bikes, my parents' car",Posesivos y el genitivo
+g_75_for3,"the children's room, the women's team",Posesivos y el genitivo
+g_75_for4,"the color of the wall, the beginning of the year",Posesivos y el genitivo
+g_75_for5,"a day's work, two weeks' notice, an hour's drive",Posesivos y el genitivo
+g_75_for6,"a car door, a kitchen table, a bus stop",Posesivos y el genitivo
+g_99_tafi1,Close the door.,Imperativo
+g_99_tafi2,"Close the door, please.",Imperativo
+g_99_tafi3,Let's go.,Imperativo
+g_99_tafi4,Do come in.,Imperativo
+g_99_tneg1,Don't touch that.,Imperativo
+g_99_tneg2,Let's not argue.,Imperativo
+g_99_tneg3,Never do that again.,Imperativo
+g_99_tint1,Close the door.,Imperativo
+g_99_tint2,Could you close the door?,Imperativo
+g_99_tint3,Would you mind closing the door?,Imperativo
+g_99_for1,Go. Stop. Wait. Listen.,Imperativo
+g_99_for2,Don't go. Don't be silly.,Imperativo
+g_99_for3,Let's eat. Let's not fight.,Imperativo
+g_99_for4,Just wait a second. Maybe try the other one.,Imperativo
+g_99_for5,Never say that again. Do sit down.,Imperativo
+g_100_tafi1,I always drink coffee,Adverbios de frecuencia
+g_100_tafi2,I'm always late,Adverbios de frecuencia
+g_100_tafi3,I have always wanted to go,Adverbios de frecuencia
+g_100_tafi4,I can never remember,Adverbios de frecuencia
+g_100_tneg1,I never go,Adverbios de frecuencia
+g_100_tneg2,I don't usually go,Adverbios de frecuencia
+g_100_tneg3,I'm not always late,Adverbios de frecuencia
+g_100_tint1,How often do you go?,Adverbios de frecuencia
+g_100_tint2,Do you ever go?,Adverbios de frecuencia
+g_100_for1,"always, usually, normally, often, sometimes, occasionally, rarely, seldom, hardly ever, never",Adverbios de frecuencia
+g_100_for2,I often forget. She rarely complains.,Adverbios de frecuencia
+g_100_for3,I'm often tired. He's never on time.,Adverbios de frecuencia
+g_100_for4,I have never seen it. I don't usually drink.,Adverbios de frecuencia
+g_100_for5,Sometimes I just stay home.,Adverbios de frecuencia
+g_100_for6,"once a week, twice a month, every day, three times a year",Adverbios de frecuencia
+g_46_tafi1,I don't have any money,Doble negación
+g_46_tafi2,I have no money,Doble negación
+g_46_tafi3,I didn't see anyone,Doble negación
+g_46_tafi4,I saw no one,Doble negación
+g_46_tneg1,I never go,Doble negación
+g_46_tneg2,Nothing happened,Doble negación
+g_46_tneg3,Nobody came,Doble negación
+g_46_tneg4,I went nowhere,Doble negación
+g_46_tneg5,Neither of them came,Doble negación
+g_46_tneg6,I hardly slept,Doble negación
+g_46_tint1,Did you see anyone?,Doble negación
+g_46_tint2,Didn't you see anyone?,Doble negación
+g_46_for1,"I don't have any, I have none",Doble negación
+g_46_for2,"no, not, never, nothing, nobody, no one, nowhere, neither, none, hardly, barely, scarcely",Doble negación
+g_46_for3,"anything, anyone, anybody, anywhere",Doble negación
+g_46_for4,I ain't got nothing.,Doble negación
+g_46_for5,I don't like it at all.,Doble negación
+g_47_tafi1,"a car, an idea",Artículos
+g_47_tafi2,"the car, the sun",Artículos
+g_47_tafi3,"cars, water, music",Artículos
+g_47_tafi4,"Mexico, English, lunch",Artículos
+g_47_tneg1,I don't have a car,Artículos
+g_47_tneg2,I didn't like the movie,Artículos
+g_47_tneg3,I don't like coffee,Artículos
+g_47_tint1,Do you have a minute?,Artículos
+g_47_tint2,Where's the bathroom?,Artículos
+g_47_tint3,Do you like music?,Artículos
+g_47_for1,"a car, an apple, a university, an hour",Artículos
+g_47_for2,Pass me the salt.,Artículos
+g_47_for3,I like dogs. Water is important.,Artículos
+g_47_for4,"in Mexico, in English, after lunch, play soccer, study math",Artículos
+g_47_for5,"the Nile, the Pacific, the Andes, the United States",Artículos
+g_47_for6,"at home, at work, at school, in bed, by car, on foot",Artículos
+g_71_tafi1,"big, bigger, cheap, cheaper",Comparativos
+g_71_tafi2,"happy, happier, easy, easier",Comparativos
+g_71_tafi3,"more expensive, more careful",Comparativos
+g_71_tafi4,"good, better, bad, worse, far, further",Comparativos
+g_71_tafi5,as big as,Comparativos
+g_71_tneg1,It's not as expensive as that,Comparativos
+g_71_tneg2,It's less expensive than that,Comparativos
+g_71_tint1,Which is cheaper?,Comparativos
+g_71_tint2,Which one is more expensive?,Comparativos
+g_71_for1,"tall, taller, fast, faster, cheap, cheaper",Comparativos
+g_71_for2,"big, bigger, hot, hotter, thin, thinner",Comparativos
+g_71_for3,"happy, happier, busy, busier, easy, easier",Comparativos
+g_71_for4,"more careful, more expensive, more interesting",Comparativos
+g_71_for5,"good, better, bad, worse, far, farther, further, little, less, much, more",Comparativos
+g_71_for6,"much bigger, far better, a lot cheaper, slightly worse, a little better",Comparativos
+g_72_tafi1,"the biggest, the cheapest",Superlativos
+g_72_tafi2,"the happiest, the easiest",Superlativos
+g_72_tafi3,"the most expensive, the most careful",Superlativos
+g_72_tafi4,"the best, the worst, the furthest",Superlativos
+g_72_tneg1,the least expensive,Superlativos
+g_72_tneg2,It's not the best,Superlativos
+g_72_tint1,What's the best way?,Superlativos
+g_72_tint2,Which is the cheapest?,Superlativos
+g_72_for1,"the tallest, the fastest, the cheapest",Superlativos
+g_72_for2,"the biggest, the hottest, the thinnest",Superlativos
+g_72_for3,"the happiest, the easiest, the busiest",Superlativos
+g_72_for4,"the most expensive, the most difficult",Superlativos
+g_72_for5,"good, the best, bad, the worst, far, the furthest, little, the least",Superlativos
+g_72_for6,"the best in the world, the best of the three",Superlativos
+g_72_for7,one of the best movies,Superlativos
+g_101_tafi1,Who called?,Preguntas de sujeto
+g_101_tafi2,What happened?,Preguntas de sujeto
+g_101_tafi3,Who did you call?,Preguntas de sujeto
+g_101_tafi4,What did you do?,Preguntas de sujeto
+g_101_tneg1,Who didn't come?,Preguntas de sujeto
+g_101_tneg2,Nobody came.,Preguntas de sujeto
+g_101_tint1,Who loves her?,Preguntas de sujeto
+g_101_tint2,Who does she love?,Preguntas de sujeto
+g_101_tint3,What broke?,Preguntas de sujeto
+g_101_tint4,What did you break?,Preguntas de sujeto
+g_101_for1,Who called? Maria.,Preguntas de sujeto
+g_101_for2,Who did you call? Maria.,Preguntas de sujeto
+g_101_for3,Who wants coffee? Who's coming?,Preguntas de sujeto
+g_101_for4,Who called? I did. Who wants one? I do.,Preguntas de sujeto
+g_101_for5,How many people came? How much is left?,Preguntas de sujeto
+g_102_tafi1,Where is the bank?,Preguntas indirectas
+g_102_tafi2,Could you tell me where the bank is?,Preguntas indirectas
+g_102_tafi3,Does he work here?,Preguntas indirectas
+g_102_tafi4,Do you know if he works here?,Preguntas indirectas
+g_102_tafi5,What time does it start?,Preguntas indirectas
+g_102_tafi6,Do you know what time it starts?,Preguntas indirectas
+g_102_tneg1,I don't know if he's not coming,Preguntas indirectas
+g_102_tneg2,I don't understand why she didn't call,Preguntas indirectas
+g_102_tint1,Could you tell me?,Preguntas indirectas
+g_102_tint2,Do you know?,Preguntas indirectas
+g_102_tint3,I was wondering if,Preguntas indirectas
+g_102_tint4,Can I ask?,Preguntas indirectas
+g_102_tint5,Would you mind telling me?,Preguntas indirectas
+g_102_for1,Where is it? Do you know where it is?,Preguntas indirectas
+g_102_for2,Is it open? Do you know if it's open?,Preguntas indirectas
+g_102_for3,What does he want? Do you know what he wants?,Preguntas indirectas
+g_102_for4,Where is she? I don't know where she is.,Preguntas indirectas
+g_102_for5,I don't know where he is.,Preguntas indirectas
+g_103_tafi1,Both options are good,"both, either, neither, all, none"
+g_103_tafi2,Either option is good,"both, either, neither, all, none"
+g_103_tafi3,Neither option is good,"both, either, neither, all, none"
+g_103_tafi4,All the options are good,"both, either, neither, all, none"
+g_103_tafi5,None of them is good. None of them are good.,"both, either, neither, all, none"
+g_103_tneg1,I don't like either one,"both, either, neither, all, none"
+g_103_tneg2,I like neither one,"both, either, neither, all, none"
+g_103_tneg3,Not both of them came,"both, either, neither, all, none"
+g_103_tint1,Do both of them work?,"both, either, neither, all, none"
+g_103_tint2,Does either one work?,"both, either, neither, all, none"
+g_103_tint3,Did all of them come?,"both, either, neither, all, none"
+g_103_for1,"both Ana and Luis, either tea or coffee, neither tea nor coffee","both, either, neither, all, none"
+g_103_for2,Both are here. Either is fine. Neither is here.,"both, either, neither, all, none"
+g_103_for3,"both of the books, either of them, none of my friends","both, either, neither, all, none"
+g_103_for4,We both agree. They're both here.,"both, either, neither, all, none"
+g_103_for5,None of the five came. Neither of the two came.,"both, either, neither, all, none"
+g_104_tafi1,I gave her the book,Verbos con dos objetos
+g_104_tafi2,I gave the book to her,Verbos con dos objetos
+g_104_tafi3,I made a cake for her,Verbos con dos objetos
+g_104_tafi4,Give it to me,Verbos con dos objetos
+g_104_tneg1,He didn't give me anything,Verbos con dos objetos
+g_104_tneg2,He didn't give it to me,Verbos con dos objetos
+g_104_tint1,Did you give her the book?,Verbos con dos objetos
+g_104_tint2,Who did you give it to?,Verbos con dos objetos
+g_104_for1,"give, send, tell, show, lend, offer, pass, teach, write, sell, bring, take",Verbos con dos objetos
+g_104_for2,"buy, make, get, cook, find, save, build",Verbos con dos objetos
+g_104_for3,"explain, describe, suggest, mention, introduce, recommend",Verbos con dos objetos
+g_104_for4,Give it to me. Send them to her.,Verbos con dos objetos
+g_104_for5,I was given a second chance.,Verbos con dos objetos
+g_105_tafi1,"Although it was late, we went","Conectores: however, although, despite"
+g_105_tafi2,"Despite the rain, we went","Conectores: however, although, despite"
+g_105_tafi3,"It was late. However, we went","Conectores: however, although, despite"
+g_105_tafi4,"It rained. Therefore, we stayed","Conectores: however, although, despite"
+g_105_tafi5,"It's late. Besides, I'm tired","Conectores: however, although, despite"
+g_105_tneg1,"Although I didn't agree, I signed","Conectores: however, although, despite"
+g_105_tneg2,"Despite not agreeing, I signed","Conectores: however, although, despite"
+g_105_tint1,Why did you go although it was late?,"Conectores: however, although, despite"
+g_105_tint2,How did you manage despite everything?,"Conectores: however, although, despite"
+g_105_for1,"although, even though, though, while, whereas, because, since, so","Conectores: however, although, despite"
+g_105_for2,"despite, in spite of, because of, due to","Conectores: however, although, despite"
+g_105_for3,"however, nevertheless, therefore, moreover, in addition, as a result, on the other hand","Conectores: however, although, despite"
+g_105_for4,"It was expensive. I bought it, though.","Conectores: however, although, despite"
+g_105_for5,"however, but, therefore, so, in addition, also, despite, even with","Conectores: however, although, despite"
+g_48_tafi1,"nice, beautiful, ugly, terrible",Adjetivos: orden
+g_48_tafi2,"big, small, tiny, huge",Adjetivos: orden
+g_48_tafi3,"old, new, young, ancient",Adjetivos: orden
+g_48_tafi4,"round, square, flat",Adjetivos: orden
+g_48_tafi5,"red, blue, dark",Adjetivos: orden
+g_48_tafi6,"Mexican, Italian, American",Adjetivos: orden
+g_48_tafi7,"wooden, plastic, leather, cotton",Adjetivos: orden
+g_48_tafi8,"running shoes, sleeping bag",Adjetivos: orden
+g_48_tneg1,It's not a big red car,Adjetivos: orden
+g_48_tneg2,There's no cheap good option,Adjetivos: orden
+g_48_tint1,Is it a new black car?,Adjetivos: orden
+g_48_tint2,What kind of car is it?,Adjetivos: orden
+g_48_for3,"a cold, windy day",Adjetivos: orden
+g_48_for4,"The car is big, red and new.",Adjetivos: orden
+g_48_for5,two red cars,Adjetivos: orden
+g_49_tafi1,I am tired. He said he was tired,Estilo indirecto
+g_49_tafi2,I went. He said he had gone,Estilo indirecto
+g_49_tafi3,I have finished. He said he had finished,Estilo indirecto
+g_49_tafi4,I will call. He said he would call,Estilo indirecto
+g_49_tafi5,I can help. He said he could help,Estilo indirecto
+g_49_tafi6,I must go. He said he had to go,Estilo indirecto
+g_49_tneg1,I don't know. He said he didn't know,Estilo indirecto
+g_49_tneg2,I won't go. He said he wouldn't go,Estilo indirecto
+g_49_tint1,Where do you live? She asked where I lived,Estilo indirecto
+g_49_tint2,Are you ready? She asked if I was ready,Estilo indirecto
+g_49_tint3,Wait here. He told me to wait here,Estilo indirecto
+g_49_for1,"will, would, can, could, may, might, must, had to",Estilo indirecto
+g_49_for2,I like your car. He said he liked my car,Estilo indirecto
+g_49_for3,"now, then, today, that day, tomorrow, the next day, yesterday, the day before, here, there, this, that",Estilo indirecto
+g_49_for4,"say, tell, ask, explain, admit, promise, offer, suggest",Estilo indirecto
+g_49_for5,He said that he was tired.,Estilo indirecto
+g_73_tafi1,"want, need, decide, hope, plan, promise, agree, offer, refuse, learn, seem, try",Gerundio o infinitivo
+g_73_tafi2,"enjoy, avoid, finish, keep, mind, suggest, recommend, practice, miss, imagine",Gerundio o infinitivo
+g_73_tafi3,"start, begin, continue, like, love, hate, prefer",Gerundio o infinitivo
+g_73_tafi4,"stop, remember, forget, try, go on",Gerundio o infinitivo
+g_73_tneg1,I don't want to go,Gerundio o infinitivo
+g_73_tneg2,I don't enjoy cooking,Gerundio o infinitivo
+g_73_tneg3,I regret not going,Gerundio o infinitivo
+g_73_tint1,Do you want to go?,Gerundio o infinitivo
+g_73_tint2,Do you mind waiting?,Gerundio o infinitivo
+g_73_for1,"want, need, would like, decide, hope, plan, promise, agree, offer, refuse, learn, manage, seem, pretend, afford",Gerundio o infinitivo
+g_73_for2,"enjoy, avoid, finish, keep, mind, suggest, recommend, practice, miss, imagine, consider, risk, give up",Gerundio o infinitivo
+g_73_for3,"stop to, stop doing, remember to, remember doing, try to, try doing",Gerundio o infinitivo
+g_73_for4,"without asking, before leaving, instead of waiting, interested in learning",Gerundio o infinitivo
+g_73_for5,He made me wait. Let me go.,Gerundio o infinitivo
+g_74_tafi1,the woman who works here,Pronombres relativos
+g_74_tafi2,the car which I bought,Pronombres relativos
+g_74_tafi3,the book that I read,Pronombres relativos
+g_74_tafi4,the man whose dog barks,Pronombres relativos
+g_74_tafi5,the city where I grew up,Pronombres relativos
+g_74_tafi6,the day when we met,Pronombres relativos
+g_74_tneg1,the people who didn't come,Pronombres relativos
+g_74_tneg2,the things that don't matter,Pronombres relativos
+g_74_tint1,Who's the guy who called?,Pronombres relativos
+g_74_tint2,Which is the one that works?,Pronombres relativos
+g_74_for1,"who, whom",Pronombres relativos
+g_74_for2,that,Pronombres relativos
+g_74_for3,The book that I read. The man who I met,Pronombres relativos
+g_74_for4,The man who called.,Pronombres relativos
+g_74_for5,"My brother, who lives in Dallas, is coming.",Pronombres relativos
+g_74_for6,"the house I grew up in, the guy I was talking to",Pronombres relativos
+g_106_tafi1,I do like it,El do enfático
+g_106_tafi2,She does care,El do enfático
+g_106_tafi3,I did tell you,El do enfático
+g_106_tafi4,Do come in,El do enfático
+g_106_tneg1,I don't like it,El do enfático
+g_106_tneg2,I really don't like it,El do enfático
+g_106_tint1,Do you like it?,El do enfático
+g_106_tint2,Do you really like it?,El do enfático
+g_106_for1,I do agree. Do come in.,El do enfático
+g_106_for2,He does know,El do enfático
+g_106_for3,I DO like it.,El do enfático
+g_106_for4,"I do understand, but I can't help.",El do enfático
+g_106_for5,You never call. I do call!,El do enfático
+g_50_tafi1,I was driving when it happened,Mezcla de tiempos
+g_50_tafi2,I have known her since we were kids,Mezcla de tiempos
+g_50_tafi3,He had left before I arrived,Mezcla de tiempos
+g_50_tafi4,I knew she would say that,Mezcla de tiempos
+g_50_tafi5,I'll call you when I get home,Mezcla de tiempos
+g_50_tneg1,I didn't know she had left,Mezcla de tiempos
+g_50_tneg2,I won't go if it rains,Mezcla de tiempos
+g_50_tint1,What were you doing when it happened?,Mezcla de tiempos
+g_50_tint2,How long have you known her?,Mezcla de tiempos
+g_50_tint3,Did you know she had quit?,Mezcla de tiempos
+g_50_for1,I was working when he arrived.,Mezcla de tiempos
+g_50_for2,I've been here since Monday.,Mezcla de tiempos
+g_50_for3,"By the time I got there, he had left.",Mezcla de tiempos
+g_50_for4,He said he was tired.,Mezcla de tiempos
+g_50_for5,I'll tell you when I know.,Mezcla de tiempos
+g_50_for6,"If it rains, we'll stay.",Mezcla de tiempos
+g_107_tafi1,"Walking home, I saw her",Cláusulas de participio
+g_107_tafi2,"Having finished, he left",Cláusulas de participio
+g_107_tafi3,"Written in 1920, it's a classic",Cláusulas de participio
+g_107_tafi4,"Being watched, he said nothing",Cláusulas de participio
+g_107_tneg1,"Not knowing what to say, I left",Cláusulas de participio
+g_107_tneg2,"Not having eaten, I was starving",Cláusulas de participio
+g_107_tint1,"Having read the report, what do you think?",Cláusulas de participio
+g_107_tint2,"Now that you've read it, what do you think?",Cláusulas de participio
+g_107_for1,"Living alone, he got used to silence.",Cláusulas de participio
+g_107_for2,"Having finished the work, she went home.",Cláusulas de participio
+g_107_for3,"Made in Japan, it lasts forever.",Cláusulas de participio
+g_107_for4,"Walking home, I saw her.",Cláusulas de participio
+g_107_for5,"when, after, because",Cláusulas de participio
+g_108_tafi1,Never have I seen that,Inversión con adverbios negativos
+g_108_tafi2,Rarely does he complain,Inversión con adverbios negativos
+g_108_tafi3,Hardly had I arrived when it started,Inversión con adverbios negativos
+g_108_tafi4,No sooner had I left than it rained,Inversión con adverbios negativos
+g_108_tafi5,"Not only did she win, she broke the record",Inversión con adverbios negativos
+g_108_tafi6,Under no circumstances should you sign,Inversión con adverbios negativos
+g_108_tneg1,No sooner had we started than it broke,Inversión con adverbios negativos
+g_108_tneg2,At no time did I agree,Inversión con adverbios negativos
+g_108_tneg3,In no way does this change things,Inversión con adverbios negativos
+g_108_tint1,Never have I seen it.,Inversión con adverbios negativos
+g_108_tint2,Have you seen it?,Inversión con adverbios negativos
+g_108_for1,"never, rarely, seldom, hardly, scarcely, barely, little, no sooner, not only, at no time, under no circumstances, nowhere, only then, only after",Inversión con adverbios negativos
+g_108_for2,Never have I seen. Rarely does he call,Inversión con adverbios negativos
+g_108_for3,Rarely do I complain.,Inversión con adverbios negativos
+g_108_for4,No sooner had I arrived than it started.,Inversión con adverbios negativos
+g_108_for5,Had I known. If I had known. Should you need help. If you need help,Inversión con adverbios negativos
+g_109_tafi1,It was John who called,Cleft sentences: It was John who…
+g_109_tafi2,What I need is time,Cleft sentences: It was John who…
+g_109_tafi3,All I want is peace,Cleft sentences: It was John who…
+g_109_tafi4,The reason I left was the noise,Cleft sentences: It was John who…
+g_109_tafi5,The one who broke it was me,Cleft sentences: It was John who…
+g_109_tneg1,It wasn't me who did it,Cleft sentences: It was John who…
+g_109_tneg2,What I don't understand is why,Cleft sentences: It was John who…
+g_109_tint1,Was it you who called?,Cleft sentences: It was John who…
+g_109_tint2,What is it that you want?,Cleft sentences: It was John who…
+g_109_for1,It was Maria who found it.,Cleft sentences: It was John who…
+g_109_for2,It was the rain that ruined the party.,Cleft sentences: It was John who…
+g_109_for3,What I need is sleep.,Cleft sentences: It was John who…
+g_109_for4,All I want is the truth.,Cleft sentences: It was John who…
+g_109_for5,The reason I called was to apologize.,Cleft sentences: It was John who…
+g_109_for6,What I need is time. What I need are answers.,Cleft sentences: It was John who…
+g_110_tafi1,She can swim and I can too,Elipsis y sustitución
+g_110_tafi2,I want the blue one,Elipsis y sustitución
+g_110_tafi3,He works harder than I do,Elipsis y sustitución
+g_110_tafi4,I think so,Elipsis y sustitución
+g_110_tafi5,"I want to, but I can't",Elipsis y sustitución
+g_110_tneg1,"She can, but I can't",Elipsis y sustitución
+g_110_tneg2,I hope not,Elipsis y sustitución
+g_110_tneg3,Neither do I,Elipsis y sustitución
+g_110_tint1,Do you?,Elipsis y sustitución
+g_110_tint2,Did he?,Elipsis y sustitución
+g_110_tint3,Which one?,Elipsis y sustitución
+g_110_for1,"I am, he isn't, she does, they haven't, I can't",Elipsis y sustitución
+g_110_for2,"the red one, the big ones",Elipsis y sustitución
+g_110_for3,She runs faster than I do.,Elipsis y sustitución
+g_110_for4,"I think so. I guess so. If so, call me.",Elipsis y sustitución
+g_110_for5,I'd like to. You don't have to.,Elipsis y sustitución
+g_110_for6,I hope not. I guess not.,Elipsis y sustitución
+g_111_tafi1,"decide, decision, inform, information",Nominalización
+g_111_tafi2,"develop, development, improve, improvement",Nominalización
+g_111_tafi3,"perform, performance, depend, dependence",Nominalización
+g_111_tafi4,"approve, approval, arrive, arrival",Nominalización
+g_111_tafi5,"fail, failure, depart, departure",Nominalización
+g_111_tafi6,"train, training, plan, planning",Nominalización
+g_111_tneg1,a lack of information,Nominalización
+g_111_tneg2,"misunderstanding, disagreement, inability",Nominalización
+g_111_tint1,What is the reason for the delay?,Nominalización
+g_111_tint2,Why is it late?,Nominalización
+g_111_for1,"create, creation, agree, agreement, accept, acceptance, refuse, refusal, fail, failure, happy, happiness",Nominalización
+g_111_for2,"depend on, dependence on, interested in, interest in, agree with, agreement with",Nominalización
+g_111_for3,We decided. A decision was made.,Nominalización
+g_111_for4,The implementation of the optimization of the process,Nominalización
+g_111_for5,"approval, delivery, performance, improvement, requirement, agreement, deadline",Nominalización
+g_112_tafi1,I suggest that he go,El subjuntivo en inglés
+g_112_tafi2,I suggest he go,El subjuntivo en inglés
+g_112_tafi3,It's important that she be here,El subjuntivo en inglés
+g_112_tafi4,If I were you,El subjuntivo en inglés
+g_112_tneg1,I suggest he not go,El subjuntivo en inglés
+g_112_tneg2,It's important that she not be late,El subjuntivo en inglés
+g_112_tint1,Is it necessary that he be present?,El subjuntivo en inglés
+g_112_tint2,Does he need to be there?,El subjuntivo en inglés
+g_112_for1,"suggest, recommend, insist, demand, request, propose, ask, urge, require",El subjuntivo en inglés
+g_112_for2,"important, essential, crucial, vital, necessary, advisable",El subjuntivo en inglés
+g_112_for3,"that he go, that she be, that they know",El subjuntivo en inglés
+g_112_for4,I suggest that he should go. I suggest he goes.,El subjuntivo en inglés
+g_112_for5,"If I were you. I wish it were easier, as it were",El subjuntivo en inglés
+g_112_for6,God bless you. Long live the king. Be that as it may. So be it. Come what may,El subjuntivo en inglés
+g_51_tafi1,"Hi, I'm Javier.",Presentarte
+g_51_tafi2,"I'm from Monterrey, Mexico.",Presentarte
+g_51_tafi3,I'm a software developer.,Presentarte
+g_51_tafi4,I work for a company called Coppel.,Presentarte
+g_51_tafi5,Nice to meet you.,Presentarte
+g_51_tneg1,"Sorry, I didn't catch your name.",Presentarte
+g_51_tneg2,Could you say that again?,Presentarte
+g_51_tneg3,"Sorry, my English isn't great.",Presentarte
+g_51_tint1,What's your name?,Presentarte
+g_51_tint2,Where are you from?,Presentarte
+g_51_tint3,What do you do?,Presentarte
+g_51_tint4,How long have you been here?,Presentarte
+g_51_tint5,How do you two know each other?,Presentarte
+g_51_for1,"Hey, Hi, Hello, Good morning, afternoon, evening",Presentarte
+g_51_for2,"How are you? Good, thanks. How's it going? Pretty good. What's up? Not much.",Presentarte
+g_51_for3,It was nice meeting you.,Presentarte
+g_51_for4,Good to see you.,Presentarte
+g_51_for5,I'm a nurse. I work in healthcare. I work for a hospital.,Presentarte
+g_52_tafi1,"Table for two, please.",Pedir en un restaurante
+g_52_tafi2,I'll have the salmon.,Pedir en un restaurante
+g_52_tafi3,Can I get the burger?,Pedir en un restaurante
+g_52_tafi4,Could I have that without onions?,Pedir en un restaurante
+g_52_tafi5,"Could we get the check, please?",Pedir en un restaurante
+g_52_tneg1,"No onions, please.",Pedir en un restaurante
+g_52_tneg2,"I'm good, thanks.",Pedir en un restaurante
+g_52_tneg3,I'm allergic to nuts.,Pedir en un restaurante
+g_52_tneg4,This isn't what I ordered.,Pedir en un restaurante
+g_52_tint1,What do you recommend?,Pedir en un restaurante
+g_52_tint2,What comes with that?,Pedir en un restaurante
+g_52_tint3,Are you ready to order?,Pedir en un restaurante
+g_52_tint4,How would you like that cooked?,Pedir en un restaurante
+g_52_tint5,Anything else?,Pedir en un restaurante
+g_52_for1,"rare, medium rare, medium, medium well, well done",Pedir en un restaurante
+g_52_for2,"appetizer, starter, main course, entrée, side, dessert",Pedir en un restaurante
+g_52_for3,"check, bill",Pedir en un restaurante
+g_52_for4,"to go, takeaway",Pedir en un restaurante
+g_113_tafi1,It's three o'clock.,"Números, fechas, horas y cantidades"
+g_113_tafi2,"quarter past three, half past three","Números, fechas, horas y cantidades"
+g_113_tafi3,quarter to four,"Números, fechas, horas y cantidades"
+g_113_tafi4,"three fifteen, three thirty, three forty-five","Números, fechas, horas y cantidades"
+g_113_tafi5,"March fifteenth, the fifteenth of March","Números, fechas, horas y cantidades"
+g_113_tafi6,"nineteen ninety-eight, two thousand five, twenty twenty-six","Números, fechas, horas y cantidades"
+g_113_tneg1,about twenty people,"Números, fechas, horas y cantidades"
+g_113_tneg2,over a hundred,"Números, fechas, horas y cantidades"
+g_113_tneg3,under fifty,"Números, fechas, horas y cantidades"
+g_113_tneg4,almost two hours,"Números, fechas, horas y cantidades"
+g_113_tint1,What time is it?,"Números, fechas, horas y cantidades"
+g_113_tint2,What's the date today?,"Números, fechas, horas y cantidades"
+g_113_tint3,How much is it?,"Números, fechas, horas y cantidades"
+g_113_tint4,How many are there?,"Números, fechas, horas y cantidades"
+g_113_tint5,How old are you?,"Números, fechas, horas y cantidades"
+g_113_for1,"first, second, third, fourth, twentieth, twenty-first","Números, fechas, horas y cantidades"
+g_113_for2,March fifteenth. The fifteenth of March.,"Números, fechas, horas y cantidades"
+g_113_for3,"nineteen ninety-eight, two thousand five, twenty twenty-six","Números, fechas, horas y cantidades"
+g_113_for4,ten ninety-nine,"Números, fechas, horas y cantidades"
+g_113_for5,"five five five, oh one four two","Números, fechas, horas y cantidades"
+g_113_for6,two hundred people,"Números, fechas, horas y cantidades"
+g_53_tafi1,I'm checking in for flight 402.,En el aeropuerto
+g_53_tafi2,"Just one carry-on, no checked bags.",En el aeropuerto
+g_53_tafi3,Could I get a window seat?,En el aeropuerto
+g_53_tafi4,"I'm here for two weeks, on vacation.",En el aeropuerto
+g_53_tafi5,I'm staying at a hotel downtown.,En el aeropuerto
+g_53_tneg1,I have nothing to declare.,En el aeropuerto
+g_53_tneg2,No checked bags.,En el aeropuerto
+g_53_tneg3,That's not my bag.,En el aeropuerto
+g_53_tint1,How many bags are you checking?,En el aeropuerto
+g_53_tint2,What's the purpose of your visit?,En el aeropuerto
+g_53_tint3,How long will you be staying?,En el aeropuerto
+g_53_tint4,Where's the gate for flight 402?,En el aeropuerto
+g_53_tint5,Is the flight on time?,En el aeropuerto
+g_53_for1,"boarding pass, gate, carry-on, checked bag, layover, delayed, canceled, customs, immigration",En el aeropuerto
+g_53_for2,What's the purpose of your visit? How long are you staying? Where will you be staying? Is this your first time here?,En el aeropuerto
+g_53_for3,"on vacation, on business, visiting family, in transit, studying",En el aeropuerto
+g_53_for4,My flight was canceled. I missed my connection. My bag didn't arrive.,En el aeropuerto
+g_53_for5,I have a three-hour layover in Houston.,En el aeropuerto
+g_56_tafi1,Do you want to grab coffee?,Quedar con alguien
+g_56_tafi2,We should get together sometime.,Quedar con alguien
+g_56_tafi3,Let's say seven.,Quedar con alguien
+g_56_tafi4,See you at seven.,Quedar con alguien
+g_56_tafi5,Can we push it to eight?,Quedar con alguien
+g_56_tafi6,"Something came up, can we reschedule?",Quedar con alguien
+g_56_tneg1,I can't make it.,Quedar con alguien
+g_56_tneg2,"I'm busy then, but how about Saturday?",Quedar con alguien
+g_56_tneg3,"I'd rather not, honestly.",Quedar con alguien
+g_56_tneg4,"I have to cancel, sorry.",Quedar con alguien
+g_56_tint1,Are you free Friday?,Quedar con alguien
+g_56_tint2,How about Saturday?,Quedar con alguien
+g_56_tint3,What time works for you?,Quedar con alguien
+g_56_tint4,Where do you want to meet?,Quedar con alguien
+g_56_tint5,Are we still on for tonight?,Quedar con alguien
+g_56_for1,Wanna grab coffee? Do you want to get lunch? Would you like to have dinner? Are you available Thursday?,Quedar con alguien
+g_56_for2,"Sounds good. Works for me. I'm in. Sure, why not",Quedar con alguien
+g_56_for3,"push it back, move it up, reschedule",Quedar con alguien
+g_56_for4,"grab coffee, grab lunch, grab a beer",Quedar con alguien
+g_56_for5,See you then. See you there. I'll text you when I'm close,Quedar con alguien
+g_58_tafi1,How's it going? How was your weekend?,Small talk
+g_58_tafi2,"Pretty good, you?",Small talk
+g_58_tafi3,Oh really? That sounds fun.,Small talk
+g_58_tafi4,"Well, it was good talking to you.",Small talk
+g_58_tneg2,I'd rather not get into that.,Small talk
+g_58_tneg3,"Anyway,",Small talk
+g_58_tneg4,It's a long story.,Small talk
+g_58_tint1,How's everything?,Small talk
+g_58_tint2,Any plans for the weekend?,Small talk
+g_58_tint3,How's work going?,Small talk
+g_58_tint4,How long have you been here?,Small talk
+g_58_tint5,What do you do for fun?,Small talk
+g_58_for1,How are you? How's it going? What's up? How've you been?,Small talk
+g_58_for2,"Good, Pretty good. Not bad. Can't complain. Same old",Small talk
+g_58_for3,Oh really? That's great. No way. That sounds fun. I know what you mean,Small talk
+g_58_for5,"Well, I should get going. Anyway, good seeing you. Let's catch up soon",Small talk
+g_54_tafi1,This is Javier.,Al teléfono
+g_54_tafi2,I'm calling about the invoice.,Al teléfono
+g_54_tafi3,Let me transfer you.,Al teléfono
+g_54_tafi4,Can I take a message?,Al teléfono
+g_54_tafi5,I'll call you back in ten minutes.,Al teléfono
+g_54_tneg1,I can't hear you very well.,Al teléfono
+g_54_tneg2,You're breaking up.,Al teléfono
+g_54_tneg3,She's not available right now.,Al teléfono
+g_54_tneg4,I think you have the wrong number.,Al teléfono
+g_54_tint1,Could I speak with Sarah?,Al teléfono
+g_54_tint2,Who's calling?,Al teléfono
+g_54_tint3,Could you spell that for me?,Al teléfono
+g_54_tint4,Could you repeat that?,Al teléfono
+g_54_tint5,Is this a good time?,Al teléfono
+g_54_for1,"This is. Speaking. Hold on, please. Let me transfer you. Can I take a message?",Al teléfono
+g_54_for2,Could I speak with Javier? Speaking.,Al teléfono
+g_54_for3,"M as in Mary, B as in boy. Alpha, Bravo, Charlie.",Al teléfono
+g_54_for4,"I beg your pardon? Could you repeat that? Sorry, what was that? Say that again?",Al teléfono
+g_54_for5,Thanks for your help. Have a good one. Talk to you soon,Al teléfono
+g_55_tafi1,Can I jump in? If I could add something,En una junta
+g_55_tafi2,From my perspective. In my experience,En una junta
+g_55_tafi3,What if we. I'd suggest,En una junta
+g_55_tafi4,"Just to confirm, we're saying",En una junta
+g_55_tafi5,"So to recap,",En una junta
+g_55_tafi6,Let's take this offline.,En una junta
+g_55_tneg1,"Sorry, I'm not following.",En una junta
+g_55_tneg2,Could you give me a bit more context?,En una junta
+g_55_tneg3,Can I get back to you on that?,En una junta
+g_55_tneg4,I'm not sure I agree.,En una junta
+g_55_tneg5,I don't have that data in front of me.,En una junta
+g_55_tint1,What exactly do you mean by?,En una junta
+g_55_tint2,Who's owning this?,En una junta
+g_55_tint3,What's the timeline on that?,En una junta
+g_55_tint4,What are the next steps?,En una junta
+g_55_tint5,Are we all aligned on this?,En una junta
+g_55_for1,Let's get started. Let's go around the room. Moving on. Let's wrap up,En una junta
+g_55_for2,"I see your point, but. That's fair, although. I hear you, but",En una junta
+g_55_for3,That's a good question. Let me think about that for a second.,En una junta
+g_55_for4,"circle back, take it offline, loop in, touch base, bandwidth, low-hanging fruit",En una junta
+g_55_for5,"action items, owner, deadline, follow-up",En una junta
+g_57_tafi1,I'm not sure that's right.,Estar en desacuerdo
+g_57_tafi2,"I see what you mean, but",Estar en desacuerdo
+g_57_tafi3,I'd look at it differently.,Estar en desacuerdo
+g_57_tafi4,I disagree.,Estar en desacuerdo
+g_57_tafi5,That's simply not the case.,Estar en desacuerdo
+g_57_tneg1,You're wrong.,Estar en desacuerdo
+g_57_tneg2,That's a bad idea.,Estar en desacuerdo
+g_57_tneg3,I'm not convinced that would work.,Estar en desacuerdo
+g_57_tneg4,I wonder if there's another way.,Estar en desacuerdo
+g_57_tint1,What makes you say that?,Estar en desacuerdo
+g_57_tint2,How would that work if?,Estar en desacuerdo
+g_57_tint3,Have we considered?,Estar en desacuerdo
+g_57_tint4,Where is that number coming from?,Estar en desacuerdo
+g_57_for1,That's a fair point. My concern is the timeline. What if we phased it?,Estar en desacuerdo
+g_57_for2,"I'm not sure. I wonder if. It might be. Perhaps, I could be wrong, but",Estar en desacuerdo
+g_57_for3,That's a fair point. I hear you. I see where you're coming from,Estar en desacuerdo
+g_57_for4,Let's agree to disagree. I'll defer to you on this. I'm happy to be proven wrong,Estar en desacuerdo
+g_57_for5,"That's interesting. I'm sure it's my fault, but. With respect",Estar en desacuerdo
+pal_neither,neither,Palabras difíciles
+pal_either,either,Palabras difíciles
+pal_whether,whether,Palabras difíciles
+pal_thought,thought,Palabras difíciles
+pal_though,though,Palabras difíciles
+pal_although,although,Palabras difíciles
+pal_through,through,Palabras difíciles
+pal_enough,enough,Palabras difíciles
+pal_would,would,Palabras difíciles
+pal_should,should,Palabras difíciles
+pal_could,could,Palabras difíciles
+pal_half,half,Palabras difíciles
+pal_often,often,Palabras difíciles
+pal_clothes,clothes,Palabras difíciles
+pal_women,women,Palabras difíciles
+pal_children,children,Palabras difíciles
+pal_listen,listen,Palabras difíciles
+pal_answer,answer,Palabras difíciles
+pal_salmon,salmon,Palabras difíciles
+pal_business,business,Palabras difíciles
+pal_busy,busy,Palabras difíciles
+pal_bought,bought,Palabras difíciles
+pal_brought,brought,Palabras difíciles
+pal_caught,caught,Palabras difíciles
+pal_taught,taught,Palabras difíciles
+pal_weigh,weigh,Palabras difíciles
+pal_knife,knife,Palabras difíciles
+pal_wrote,wrote,Palabras difíciles
+pal_written,written,Palabras difíciles
+pal_furniture,furniture,Palabras difíciles
+pal_luggage,luggage,Palabras difíciles
+pal_advice,advice,Palabras difíciles
+pal_series,series,Palabras difíciles
+pal_species,species,Palabras difíciles
+pal_phenomenon,phenomenon,Palabras difíciles
+pal_phenomena,phenomena,Palabras difíciles
+pal_criteria,criteria,Palabras difíciles
+pal_analyses,analyses,Palabras difíciles
+pal_scissors,scissors,Palabras difíciles
+pal_teeth,teeth,Palabras difíciles
+pal_sheep,sheep,Palabras difíciles
+pal_mice,mice,Palabras difíciles
+pal_hour,hour,Palabras difíciles
+pal_university,university,Palabras difíciles
+pal_fifteenth,fifteenth,Palabras difíciles
+pal_twentieth,twentieth,Palabras difíciles
+pal_world,world,Palabras difíciles
+pal_worse,worse,Palabras difíciles
+pal_worst,worst,Palabras difíciles
+pal_further,further,Palabras difíciles
+pal_cousins,cousins,Palabras difíciles
+pal_dessert,dessert,Palabras difíciles
+pal_appetizer,appetizer,Palabras difíciles
+pal_purpose,purpose,Palabras difíciles
+pal_rarely,rarely,Palabras difíciles
+pal_usually,usually,Palabras difíciles
+pal_actually,actually,Palabras difíciles
+pal_eventually,eventually,Palabras difíciles
+pal_literally,literally,Palabras difíciles
+pal_realize,realize,Palabras difíciles
+pal_embarrassed,embarrassed,Palabras difíciles
+pal_library,library,Palabras difíciles
+pal_pharmacy,pharmacy,Palabras difíciles
+pal_while,while,Palabras difíciles
+pal_despite,despite,Palabras difíciles
+pal_nevertheless,nevertheless,Palabras difíciles
+pal_therefore,therefore,Palabras difíciles
+pal_moreover,moreover,Palabras difíciles
+pal_borrow,borrow,Palabras difíciles
+pal_heard,heard,Palabras difíciles
+pal_earlier,earlier,Palabras difíciles
+pal_ruined,ruined,Palabras difíciles
+pal_built,built,Palabras difíciles
+pal_guess,guess,Palabras difíciles
+pal_leather,leather,Palabras difíciles
+pal_ancient,ancient,Palabras difíciles
+pal_necessary,necessary,Palabras difíciles
+pal_crucial,crucial,Palabras difíciles
+pal_essential,essential,Palabras difíciles
+pal_weird,weird,Palabras difíciles
+pal_debt,debt,Palabras difíciles
+pal_weather,weather,Palabras difíciles
+pal_neighbor,neighbor,Palabras difíciles
+pal_comfortable,comfortable,Palabras difíciles
+pal_vegetables,vegetables,Palabras difíciles
+pal_tired,tired,Palabras difíciles
+pal_worked,worked,Palabras difíciles
+pal_walked,walked,Palabras difíciles
+pal_stopped,stopped,Palabras difíciles
+pal_watched,watched,Palabras difíciles
+pal_months,months,Palabras difíciles
+pal_suggest,suggest,Palabras difíciles
+pal_circumstances,circumstances,Palabras difíciles
+pal_scarcely,scarcely,Palabras difíciles
+pal_barely,barely,Palabras difíciles
+pal_hardly,hardly,Palabras difíciles
+pal_seldom,seldom,Palabras difíciles
+pal_whose,whose,Palabras difíciles
+pal_whom,whom,Palabras difíciles
+pal_who_s,who's,Palabras difíciles
+pal_mustn_t,mustn't,Palabras difíciles
+pal_used_to,used to,Palabras difíciles

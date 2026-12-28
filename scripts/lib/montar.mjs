@@ -70,7 +70,7 @@ export function crearMundo(stubs = {}) {
     useEffectEvent: (fn) => fn,
     useContext: (c) => c.valor,
     useSyncExternalStore: (suscribir, foto) => { const s = slot(() => ({})); s.baja?.(); s.baja = suscribir(() => (sucio = true)); return foto(); },
-    createContext: (valor) => ({ valor, Provider: FRAGMENTO }),
+    createContext: (valor) => { const c = { valor, contexto: true }; c.Provider = c; return c; },
     forwardRef: (fn) => (props) => fn(props, null),
     memo: (c) => c,
     createElement: (type, props, ...hijos) => ({ type, props: { ...props, ...(hijos.length ? { children: hijos.length === 1 ? hijos[0] : hijos } : {}) } }),
@@ -122,6 +122,12 @@ export function crearMundo(stubs = {}) {
     if (Array.isArray(el)) return el.flatMap((h, i) => dibujar(h, `${ruta}/${h?.key ?? i}`));
     const { type, props } = el;
     if (type === FRAGMENTO) return dibujar(props.children, `${ruta}/f`);
+    // The tree is drawn depth first: the value holds while its children are drawn, then the outer one comes back.
+    if (type?.contexto) {
+      const previo = type.valor;
+      type.valor = props.value;
+      try { return dibujar(props.children, `${ruta}/c`); } finally { type.valor = previo; }
+    }
     if (typeof type === 'string') return [{ type, props, hijos: dibujar(props.children, `${ruta}/${type}`) }];
     if (typeof type !== 'function') throw new Error(`tipo que el montador no conoce en ${ruta}`);
     const clave = `${ruta}/${type.name || 'anon'}`;

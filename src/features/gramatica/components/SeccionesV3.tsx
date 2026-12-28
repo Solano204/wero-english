@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Card, Icon } from '@/shared/ui';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
+import { Explicacion, Glosas, PalabrasDificiles } from '@/features/gramatica/components/Explicacion';
 import { conDatos } from '@/domain/gramatica';
 import { color, font, space, tono } from '@/theme';
 import type { GramaticaEjemplo, GramaticaForma, GramaticaTema, TipoForma } from '@/types';
@@ -18,14 +19,17 @@ type Formas = NonNullable<GramaticaTema['formas']>;
 
 /**
  * La frase en inglés con su botón de audio chico a la derecha y, si la traducción tiene audio, el suyo marcado «ES».
- * Sin archivo, el botón no se dibuja y el texto ocupa todo.
+ * Debajo van las palabras difíciles que salen ahí por primera vez. Sin archivo, el botón no se dibuja y el texto ocupa todo.
  */
 function ConAudio({ audio, audioEs, children }: { audio?: string; audioEs?: string; children: React.ReactNode }) {
   return (
-    <View style={styles.conAudio}>
-      <View style={styles.flexible}>{children}</View>
-      <AudioButton path={audio ?? null} size="sm" descripcion="Escuchar el ejemplo" />
-      <AudioButton path={audioEs ?? null} size="sm" label="ES" descripcion="Escuchar la traducción" />
+    <View>
+      <View style={styles.conAudio}>
+        <View style={styles.flexible}>{children}</View>
+        <AudioButton path={audio ?? null} size="sm" descripcion="Escuchar el ejemplo" />
+        <AudioButton path={audioEs ?? null} size="sm" label="ES" descripcion="Escuchar la traducción" />
+      </View>
+      <PalabrasDificiles audio={audio} />
     </View>
   );
 }
@@ -54,6 +58,7 @@ export function ListaUsos({ usos }: { usos: Lista<'usos'> }) {
           <ConAudio audio={u.audio}>
             <Text style={styles.uso}>{u.nombre}</Text>
             <TextoNegrita texto={u.ejemplo} estilo={styles.ingles} />
+            {u.ejemplo_es ? <Text style={styles.espanol}>{u.ejemplo_es}</Text> : null}
           </ConAudio>
         </View>
       ))}
@@ -71,7 +76,11 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
           {forma.tabla.map((f, i) => (
             <View key={i} style={[styles.fila, i > 0 && styles.separado]}>
               <Text style={styles.sujeto}>{f.sujeto}</Text>
-              <TextoNegrita texto={f.forma} estilo={styles.celda} />
+              <View style={styles.flexible}>
+                <ConAudio audio={f.audio}>
+                  <TextoNegrita texto={f.forma} estilo={styles.celda} />
+                </ConAudio>
+              </View>
             </View>
           ))}
         </View>
@@ -86,7 +95,7 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
           ))}
         </View>
       ) : null}
-      {forma.nota ? <TextoNegrita texto={forma.nota} estilo={styles.nota} /> : null}
+      {forma.nota ? <Explicacion texto={forma.nota} estilo={styles.nota} /> : null}
     </Card>
   );
 }
@@ -132,8 +141,11 @@ export function ListaFormacion({ formacion }: { formacion: Lista<'formacion'> })
     <Card>
       {formacion.map((f, i) => (
         <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
-          <TextoNegrita texto={f.regla} estilo={styles.parrafo} />
-          <TextoNegrita texto={f.ejemplo} estilo={styles.ingles} />
+          <Explicacion texto={f.regla} estilo={styles.parrafo} />
+          <ConAudio audio={f.audio}>
+            <TextoNegrita texto={f.ejemplo} estilo={styles.ingles} />
+            <Glosas texto={f.ejemplo} />
+          </ConAudio>
         </View>
       ))}
     </Card>
@@ -154,7 +166,8 @@ export function ListaErrores({ errores }: { errores: Lista<'errores'> }) {
             <Text style={[styles.ingles, styles.flexible]}>{e.bien}</Text>
             <AudioButton path={e.audio_bien ?? null} size="sm" descripcion="Escuchar lo correcto" />
           </View>
-          <TextoNegrita texto={e.por_que} estilo={styles.porQue} />
+          <PalabrasDificiles audio={e.audio_bien} />
+          <Explicacion texto={e.por_que} estilo={styles.porQue} />
         </Card>
       ))}
     </View>
@@ -167,7 +180,9 @@ export function ListaAlHablar({ notas }: { notas: Lista<'al_hablar'> }) {
       {notas.map((n, i) => (
         <View key={i} style={[styles.vinetaFila, i > 0 && styles.separado]}>
           <Text style={styles.vineta}>•</Text>
-          <TextoNegrita texto={n} estilo={[styles.parrafo, styles.flexible]} />
+          <View style={styles.flexible}>
+            <Explicacion texto={n} estilo={styles.parrafo} />
+          </View>
         </View>
       ))}
     </Card>
@@ -180,7 +195,7 @@ export function ListaSeConfunde({ pares }: { pares: Lista<'se_confunde'> }) {
       {pares.map((p, i) => (
         <View key={i} style={[styles.renglon, i > 0 && styles.separado]}>
           <Text style={styles.etiqueta}>Con {p.con}</Text>
-          <TextoNegrita texto={p.como} estilo={styles.parrafo} />
+          <Explicacion texto={p.como} estilo={styles.parrafo} />
         </View>
       ))}
     </Card>
@@ -200,9 +215,9 @@ const styles = StyleSheet.create({
   subtitulo: { fontFamily: font.family.heading, fontSize: font.size.fila, color: color.accent },
   formula: { ...cuerpo, color: color.textMuted },
   tabla: { marginTop: space.md },
-  fila: { flexDirection: 'row', gap: space.md },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   sujeto: { ...cuerpo, color: color.textMuted, width: 88 },
-  celda: { ...cuerpo, color: color.text, flex: 1 },
+  celda: { ...cuerpo, color: color.text },
   ejemplos: { gap: space.sm, marginTop: space.md },
   ingles: { ...cuerpo, fontFamily: font.family.bodyStrong, color: color.text },
   espanol: { ...cuerpo, color: color.textMuted },

@@ -11,7 +11,7 @@ import { idiomaDeAudio, type IdiomaVoz } from './vozTelefono';
 
 /** El campo de texto que acompaña a cada campo de audio, en orden de preferencia. */
 const TEXTO_DE: Readonly<Record<string, readonly string[]>> = {
-  audio: ['voz', 'texto_audio', 'en', 'lo_correcto', 'palabra', 'frase_real', 'ejemplo', 'texto'],
+  audio: ['voz', 'texto_audio', 'en', 'lo_correcto', 'palabra', 'frase_real', 'ejemplo', 'texto', 'forma'],
   audio_lento: ['frase_real'],
   audio_es: ['es', 'frase_es'],
   audio_frase: ['frase'],
@@ -63,7 +63,7 @@ function indexar(nodo: unknown, indice: Indice): void {
 
 /** De qué contenido sale cada carpeta. Cada una se recorre una sola vez, la primera vez que hace falta. */
 const FUENTES: readonly [RegExp, () => unknown][] = [
-  [/^aud\/gram\//, () => loadContent().gramatica.temas],
+  [/^aud\/gram\//, () => [loadContent().gramatica.temas, loadContent().gramatica.dificiles]],
   [/^aud\/phrasal\//, () => loadContent().phrasal.verbos],
   [/^aud\/caza\//, () => loadContent().contracciones.cazala],
   [/^aud\/err\//, () => loadContent().errores.errores],

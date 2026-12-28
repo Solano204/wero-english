@@ -16,6 +16,7 @@ import {
   RespuestasCortas,
 } from '@/features/gramatica/components/SeccionesV3';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
+import { ConAyuda, Glosas } from '@/features/gramatica/components/Explicacion';
 import { MisNotas } from '@/features/gramatica/components/MisNotas';
 import { MuroDesbloqueo } from '@/shared/ui/MuroDesbloqueo';
 import { conDatos } from '@/domain/gramatica';
@@ -58,6 +59,7 @@ export function GramaticaTemaScreen() {
   const paso = () => escalon(++orden);
 
   const cuerpo = (
+    <ConAyuda tema={tema}>
     <Screen
       scroll
       scrollY={scrollY}
@@ -81,6 +83,7 @@ export function GramaticaTemaScreen() {
       {tema.idea ? (
         <Bloque titulo="Qué es" retraso={paso()}>
           <TextoNegrita texto={tema.idea} estilo={styles.parrafo} />
+          <Glosas texto={tema.idea} />
         </Bloque>
       ) : null}
 
@@ -136,6 +139,7 @@ export function GramaticaTemaScreen() {
         <Bloque titulo="Ojo" retraso={paso()}>
           <NotaInfo>
             <TextoNegrita texto={tema.ojo} estilo={styles.ojoTexto} />
+            <Glosas texto={tema.ojo} />
           </NotaInfo>
         </Bloque>
       ) : null}
@@ -150,6 +154,7 @@ export function GramaticaTemaScreen() {
         <MisNotas tema={tema} />
       </Bloque>
     </Screen>
+    </ConAyuda>
   );
 
   // Los temas gratis van abiertos: quien llega aquí trae una duda concreta
