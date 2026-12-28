@@ -10,8 +10,6 @@ import Animated, {
 import { aparecer, color, escalon, font, motionCaza, motionEasing, motionEscalon, radius, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
-/** El ancho de cada letra (dp): las letras van en celdas fijas para que el chip no cambie de tamaño al transformarse. */
-const CELDA = 10;
 /** Cuánto sube la letra que se va y baja la que llega (dp). */
 const DESPLAZA = 6;
 const LINEA = font.size.md * 1.3;
@@ -26,30 +24,31 @@ export interface ItemMorph {
   t: number;
 }
 
-interface CeldaProps {
-  a: string;
-  b: string;
+interface LetraProps {
+  letra: string;
   indice: number;
   total: number;
   progreso: SharedValue<number>;
+  /** La letra nueva baja y llega; la vieja sube y se va. Cada una a su turno. */
+  llega: boolean;
 }
 
-/** Una letra que cambia: la vieja sube y se va, la nueva baja y llega, cada una a su turno. */
-function CeldaMorph({ a, b, indice, total, progreso }: CeldaProps) {
-  const sale = useAnimatedStyle(() => {
+/** Un espacio suelto en su propio texto no mide nada: el que no se parte sí. */
+const conEspacios = (texto: string) => texto.replaceAll(' ', '\u00A0');
+
+function LetraMorph({ letra, indice, total, progreso, llega }: LetraProps) {
+  const estilo = useAnimatedStyle(() => {
     const l = Math.min(1, Math.max(0, (progreso.get() * total - indice * ESCALON) / LETRA));
-    return { opacity: 1 - l, transform: [{ translateY: -l * DESPLAZA }] };
+    return { opacity: llega ? l : 1 - l, transform: [{ translateY: llega ? (1 - l) * DESPLAZA : -l * DESPLAZA }] };
   });
-  const entra = useAnimatedStyle(() => {
-    const l = Math.min(1, Math.max(0, (progreso.get() * total - indice * ESCALON) / LETRA));
-    return { opacity: l, transform: [{ translateY: (1 - l) * DESPLAZA }] };
-  });
-  return (
-    <View style={styles.celda}>
-      <Animated.Text style={[styles.letra, styles.encima, sale]}>{a}</Animated.Text>
-      <Animated.Text style={[styles.letra, styles.encima, entra]}>{b}</Animated.Text>
-    </View>
-  );
+  return <Animated.Text style={[styles.letra, estilo]}>{conEspacios(letra)}</Animated.Text>;
+}
+
+/** Cuántas letras del principio comparten las dos palabras. */
+function letrasIguales(a: string, b: string): number {
+  let k = 0;
+  while (k < a.length && a[k] === b[k]) k++;
+  return k;
 }
 
 interface ChipProps {
@@ -78,27 +77,27 @@ function ChipMorph({ item, indice, pos, estatico }: ChipProps) {
     [pos, t, total, estatico]
   );
 
+  const iguales = letrasIguales(desde, hasta);
+  const letras = (palabra: string, llega: boolean) =>
+    [...palabra.slice(iguales)].map((letra, k) => (
+      <LetraMorph key={k} letra={letra} indice={iguales + k} total={total} progreso={progreso} llega={llega} />
+    ));
+
   const etiqueta = `${desde}, forma completa: ${hasta}`;
   if (estatico) {
     return (
       <Animated.View entering={aparecer(escalon(indice))} style={styles.chip} accessible accessibilityLabel={etiqueta}>
-        <Text style={styles.letraFija}>{hasta}</Text>
+        <Text style={styles.letra}>{hasta}</Text>
       </Animated.View>
     );
   }
   return (
     <View style={styles.chip} accessible accessibilityLabel={etiqueta}>
-      {Array.from({ length: n }, (_, k) => {
-        const a = desde[k] ?? '';
-        const b = hasta[k] ?? '';
-        return a === b ? (
-          <View key={k} style={styles.celda}>
-            <Text style={styles.letra}>{a}</Text>
-          </View>
-        ) : (
-          <CeldaMorph key={k} a={a} b={b} indice={k} total={total} progreso={progreso} />
-        );
-      })}
+      {iguales > 0 ? <Text style={styles.letra}>{conEspacios(desde.slice(0, iguales))}</Text> : null}
+      <View>
+        <View style={styles.viejas}>{letras(desde, false)}</View>
+        <View style={styles.nuevas}>{letras(hasta, true)}</View>
+      </View>
     </View>
   );
 }
@@ -112,7 +111,7 @@ function ChipSuena({ item, indice }: { item: ItemMorph; indice: number }) {
       accessible
       accessibilityLabel={`${item.reducida}, suena ${item.suena}`}
     >
-      <Text style={styles.letraFija}>{item.reducida}</Text>
+      <Text style={styles.letra}>{item.reducida}</Text>
       <Text style={styles.suena}>{`suena «${item.suena}»`}</Text>
     </Animated.View>
   );
@@ -126,7 +125,7 @@ interface Props {
 
 /**
  * La forma completa de cada reducción: un chip por reducción que se transforma en su forma completa, una tras otra,
- * cuando el karaoke pasa por ella. Las letras que no cambian se quedan quietas. Con «reducir movimiento» no hay
+ * cuando el karaoke pasa por ella. Las letras del principio que no cambian se quedan quietas. Con «reducir movimiento» no hay
  * transformación: aparece la forma completa con un fundido.
  */
 export function FraseMorph({ reducciones, pos }: Props) {
@@ -156,17 +155,9 @@ const styles = StyleSheet.create({
     backgroundColor: color.accentSoft,
   },
   chipSuena: { gap: space.sm },
-  celda: { width: CELDA, height: LINEA, alignItems: 'center', justifyContent: 'center' },
-  letra: {
-    width: CELDA * 2,
-    textAlign: 'center',
-    fontFamily: font.family.heading,
-    fontSize: font.size.md,
-    lineHeight: LINEA,
-    color: color.text,
-  },
-  // Las dos letras de una celda que cambia van una sobre otra, centradas aunque sean más anchas que la celda.
-  encima: { position: 'absolute', left: -CELDA / 2 },
-  letraFija: { fontFamily: font.family.heading, fontSize: font.size.md, lineHeight: LINEA, color: color.text },
+  // Las viejas no ocupan alto: quedan encima de las nuevas, y el chip mide lo que la más ancha de las dos desde el principio.
+  viejas: { flexDirection: 'row', alignItems: 'flex-start', height: 0 },
+  nuevas: { flexDirection: 'row' },
+  letra: { fontFamily: font.family.heading, fontSize: font.size.md, lineHeight: LINEA, color: color.text },
   suena: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted },
 });
