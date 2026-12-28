@@ -74,7 +74,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/juegos/caida/components/PisoResplandor.tsx:77`
 - `src/features/juegos/caida/components/PistaCaida.tsx:62`
 - `src/features/juegos/cazala/components/PieCaza.tsx:45`
-- `src/features/juegos/cazala/components/ResultadoCaza.tsx:96`
+- `src/features/juegos/cazala/components/ResultadoCaza.tsx:94`
 - `src/features/juegos/colmena/components/Hexagono.tsx:327`
 - `src/features/juegos/dulces/components/SimboloPieza.tsx:56`
 - `src/shared/ui/Card.tsx:75`
@@ -195,7 +195,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 - `src/features/errores/components/TarjetaError.tsx:75` — correcto: 18 px con lineHeight x1.30
 - `src/features/estudio/components/HojaVeredicto.tsx:122` — respuesta: 18 px con lineHeight x1.30
 - `src/features/estudio/components/PistaEspanol.tsx:13` — larga: 18 px con lineHeight x1.35
-- `src/features/juegos/cazala/components/BloqueEscucha.tsx:129` — instruccion: 18 px con lineHeight x1.35
+- `src/features/juegos/cazala/components/BloqueEscucha.tsx:132` — instruccion: 18 px con lineHeight x1.35
 - `src/features/juegos/niveles/components/TarjetaSiguiente.tsx:52` — apoyo: 13 px con lineHeight x1.30
 - `src/features/juegos/niveles/components/TarjetaSiguiente.tsx:53` — titulo: 18 px con lineHeight x1.25
 - `src/features/notas/components/VieneDe.tsx:49` — frase: 16 px con lineHeight x1.30

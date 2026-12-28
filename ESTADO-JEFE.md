@@ -1062,13 +1062,26 @@ Va en el APK 15 (sección siguiente).
 - Pruebas: los 91 pasos en verde. Es nueva `check:orden-opciones` (3). Falló con el código anterior y detecta los 10 errores que metí a propósito. No edité ninguna prueba existente.
 - **Qué mirar en el siguiente APK:** una ronda de Cázala completa con audio repetido, un diálogo de notas, la pausa de Caída y la pregunta de Dulces.
 
-### Prueba en el teléfono (28 dic, versionCode 15) — EN PAUSA
+### Prueba en el teléfono (28 dic, versionCode 15)
 
-APK de 198.4 MB instalado encima del 14 en el POCO, sin borrar datos y con la cuenta intacta. Los 91 pasos de la verificación en verde antes de compilar. No se inició voz. La prueba se detuvo a las 13:37 porque alguien movió el volumen del teléfono.
+APK de 198.4 MB instalado encima del 14 en el POCO, sin borrar datos y con la cuenta intacta. Los 91 pasos de la verificación en verde antes de compilar. No se inició voz.
 
-- **Cázala, bien:** 3 rondas con audio, repetición, «Lento», opción correcta e incorrecta. El orden no cambió en ninguna. Al revisar, el bloque entero sube un poco porque se quita la instrucción de arriba.
-- **Resultado de Cázala y pausa de Caída, bien:** entran suave y no se pasan de su lugar.
-- **Modo oído, bien.**
+- **Cázala, orden bien:** 3 rondas con audio, repetición, «Lento», opción correcta e incorrecta. Las opciones no cambiaron de lugar entre ellas en ninguna.
+- **Diálogos, bien:** resultado de Cázala, pausa de Caída, notas, borrar descargas y aviso de actividad entran suave y no se pasan de su lugar.
+- **Modo oído, Sonidos y rutina, bien.**
+- **Borrar:** «Cancelar» no borra nada (33,684 archivos, 367.9 MB). «Borrar» tardó unos 2 min 45 s en llegar a «Nada todavía».
+- **Aviso de actividad:** salió «Estás sin conexión» en Gramática. Wifi y datos se apagaron dos veces, unos 16 s cada una, y quedaron prendidos.
+- **Descarga completa:** 367.9 de 367.9 MB en unos 7 min 20 s (13:53:19 a 14:00:41 como máximo). «Wero funciona sin internet».
 - **Dulces:** no se puede abrir; se quitó de la app en el commit bd265. Su pregunta usa la misma `Hoja`.
-- **Falta:** diálogos de borrar descargas y de notas, aviso de actividad, animaciones de Sonidos y rutina.
-- **Detalle viejo:** en Cázala, el borde punteado de «Esta sí iba» sale cortado abajo. También estaba en el APK 14. Sin corregir.
+- **Fallo nuevo (visto una vez):** al entrar a Cázala sin descargas y sin internet, las opciones quedaron encima de la tarjeta de audio más de 10 s. Corregido abajo.
+
+Capturas: `Downloads\wero-v7\capturas-apk15-28dic.zip` (fuera del repo).
+
+### Cázala: borde, salto y opciones encimadas (28 dic, para el siguiente APK)
+
+Solo en código: falta verlo en el teléfono.
+
+- **Borde punteado de «Esta sí iba»:** `BordePunteado` usaba las medidas de afuera del renglón, sin descontar su borde. Ahora mide su propio lugar. Con eso se corrige también la celda de Niveles que se abre con un anuncio, que tenía el mismo error.
+- **Salto al tocar «Revisar»:** la instrucción se apaga pero guarda su lugar. Botones y opciones ya no suben.
+- **Opciones encimadas:** se quitó la animación de acomodo (`layout`) de la tarjeta y de la lista. Es la causa probable: el fallo no se pudo repetir a voluntad.
+- **Pruebas:** dos nuevas en `check:orden-opciones`. Fallan con el código anterior y con los cambios rotos a propósito. Verificación completa en verde: 91 de 91, sin compilar.
