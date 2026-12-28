@@ -62,8 +62,8 @@ export function InicioScreen() {
       />
 
       {falloMigracion ? (
-        <Card compacta onPress={() => nav.navigate('Diagnostics')} accessibilityLabel={`Error en migración v${falloMigracion.version}. Toca para ver Diagnóstico.`}>
-          <Text style={styles.fallo}>{`Falló migración de base v${falloMigracion.version}: ${falloMigracion.mensaje}`}</Text>
+        <Card compacta onPress={() => nav.navigate('Diagnostics')} accessibilityLabel="Algo no se actualizó bien. Cierra la app y ábrela otra vez.">
+          <Text style={styles.fallo}>Algo no se actualizó bien. Cierra la app y ábrela otra vez.</Text>
         </Card>
       ) : null}
 

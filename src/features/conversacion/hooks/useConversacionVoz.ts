@@ -10,7 +10,8 @@ import { agregarTexto, anotarRevision, anotarTraduccion, cerrarTurno, marcarInte
 import { useAuthStore } from '@/estado/useAuthStore';
 import { abrirConversacion, saldoServidor, servicioConfigurado, type MotivoFin, type SaldoServidor, type SucesoVoz } from '@/services/conversacionVoz';
 import { guardarHistorialVoz, leerHistorialVoz } from '@/services/historialVoz';
-import { sinEsperar } from '@/services/fallas';
+import { sinConexion } from '@/services/conexion';
+import { registrarFalla, sinEsperar } from '@/services/fallas';
 import { useCarga } from '@/shared/hooks/useCarga';
 import { useCortarAudioAlSalir } from '@/shared/hooks/useCortarAudioAlSalir';
 
@@ -28,8 +29,6 @@ export function useConversacionVoz(palabra = '') {
   const [saldoOtro, setSaldoOtro] = useState<SaldoVoz | null>(null);
   const [estado, setEstado] = useState<EstadoConversacion | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
-  // Who closed the last conversation and why, as it arrived: shown small, to tell a real problem from a hang-up.
-  const [detalle, setDetalle] = useState('');
   // What has been said in this conversation, as text: it stays on screen after hanging up, until the next one starts.
   const [lineas, setLineas] = useState<LineaVoz[]>([]);
   // The conversations kept on this phone (text only), and when the one going on now started.
@@ -184,7 +183,8 @@ export function useConversacionVoz(palabra = '') {
       clearTimeout(despedida.current);
       guardarConversacion();
       setAviso(avisoDeFin(motivo));
-      setDetalle(detalleCierre);
+      // Who closed it and why stays in the log: on screen, only what the person can do.
+      if (detalleCierre && motivo !== 'sin_minutos' && motivo !== 'sesion_max') void registrarFalla(detalleCierre, `voz:cierre-${motivo}`);
       if (motivo === 'sin_minutos' || motivo === 'tope_global') setEstado({ tipo: 'cerrada', motivo });
       void cuadrar().then((s) => {
         if (s) setEstado((e) => (e?.tipo === 'cerrada' ? e : estadoInicial(s, servicioConfigurado())));
@@ -195,8 +195,8 @@ export function useConversacionVoz(palabra = '') {
 
   const hablar = useCallback(async () => {
     if (estado?.tipo !== 'lista') return;
+    if (sinConexion()) return setAviso(avisoDeError('red'));
     setAviso(null);
-    setDetalle('');
     lineasAhora.current = [];
     setLineas([]);
     inicioAhora.current = Date.now();
@@ -226,5 +226,5 @@ export function useConversacionVoz(palabra = '') {
 
   useCortarAudioAlSalir(colgar);
 
-  return { carga, saldo, saldoOtro, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar };
+  return { carga, saldo, saldoOtro, estado, aviso, lineas, historial, inicio, hablar, terminar };
 }

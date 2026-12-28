@@ -17,6 +17,11 @@ function resolver(spec, desde) {
   for (const c of [`${base}.ts`, path.join(base, 'index.ts')]) if (fs.existsSync(c)) return c;
   throw new Error(`no se pudo resolver ${spec} desde ${path.relative(ROOT, desde)}`);
 }
+/** Con conexión: quien prueba sin internet pone la suya (igual que en montar.mjs). */
+const POR_OMISION = {
+  'expo-network': `export const NetworkStateType = { NONE: 'NONE', WIFI: 'WIFI', ETHERNET: 'ETHERNET', CELLULAR: 'CELLULAR' };
+    export const getNetworkStateAsync = async () => ({ type: 'WIFI', isConnected: true }); export const addNetworkStateListener = () => ({ remove() {} });`,
+};
 function cargar(archivo, cache) {
   if (cache.has(archivo)) return cache.get(archivo);
   let js = ts.transpileModule(fs.readFileSync(archivo, 'utf8'), {
@@ -24,6 +29,7 @@ function cargar(archivo, cache) {
   }).outputText;
   js = js.replace(/(from\s+|import\()\s*(["'])([^"']+)\2/g, (_, pre, q, spec) => {
     if (cache.has(spec)) return `${pre}"${cache.get(spec)}"`;
+    if (spec in POR_OMISION) return `${pre}"${aUrl(POR_OMISION[spec])}"`;
     if (!spec.startsWith('.') && !spec.startsWith('@/')) {
       throw new Error(`${path.relative(ROOT, archivo)} importa el paquete ${spec}: no es un módulo puro`);
     }

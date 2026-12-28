@@ -83,6 +83,7 @@
     "check:descargas": "node scripts/check-descargas.mjs",
     "check:escenarios-audio": "node scripts/check-escenarios-audio.mjs",
     "check:sin-internet": "node scripts/check-sin-internet.mjs",
+    "check:errores-pantalla": "node scripts/check-errores-pantalla.mjs",
     "check:fixes-ui": "node scripts/check-fixes-ui.mjs",
     "check:grabaciones": "node scripts/check-grabaciones.mjs",
     "check:grabacion-unica": "node scripts/check-grabacion-unica.mjs",

@@ -28,12 +28,13 @@ export type AuthError =
   | 'google_rechazado'
   | 'desconocido';
 
+/** Lo que lee la persona. Nunca códigos ni nombres internos: el detalle se anota con `registrarFalla`. */
 export const AUTH_MESSAGES: Record<AuthError, string> = {
-  google_cancelado: 'Cerraste la ventana de Google. Intenta de nuevo cuando quieras.',
-  google_rechazado: 'Google no dejó entrar.',
+  google_cancelado: 'No pudimos iniciar sesión. Inténtalo de nuevo.',
+  google_rechazado: 'No pudimos iniciar sesión. Inténtalo de nuevo.',
   google_sin_cuentas: 'Este teléfono no tiene ninguna cuenta de Google. Agrega una en Ajustes del sistema y vuelve a intentar.',
-  google_sin_internet: 'Sin internet no se puede entrar con Google. Conéctate y vuelve a intentar.',
-  google_configuracion: 'Google no está listo todavía en esta versión de la app.',
+  google_sin_internet: 'No hay conexión. Revisa tu internet e inténtalo de nuevo.',
+  google_configuracion: 'No pudimos iniciar sesión. Inténtalo de nuevo.',
   google_vinculado_otro: 'Esa cuenta de Google ya está en otro perfil de este teléfono.',
-  desconocido: 'No se pudo completar. Intenta de nuevo; si sigue igual, cierra y abre la app.',
+  desconocido: 'Algo salió mal. Inténtalo en un momento.',
 };

@@ -15,6 +15,8 @@ import { PanelVoz } from '@/features/conversacion/components/PanelVoz';
 import { RelojVoz } from '@/features/conversacion/components/RelojVoz';
 import { useConversacionVoz } from '@/features/conversacion/hooks/useConversacionVoz';
 import { Carga, Header, Icon, NotaInfo, Presionable, Screen } from '@/shared/ui';
+import { AvisoSinRed } from '@/shared/ui/AvisoSinRed';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { color, font, radius, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
@@ -33,7 +35,7 @@ const HALO = 8;
 export function ConversacionVozScreen({ route }: Partial<NativeStackScreenProps<RootStackParams, 'ConversacionVoz'>>) {
   const palabra = route?.params?.palabra ?? '';
   const nav = useNavigation<Nav>();
-  const { carga, saldo, saldoOtro, estado, aviso, detalle, lineas, historial, inicio, hablar, terminar } = useConversacionVoz(palabra);
+  const { carga, saldo, saldoOtro, estado, aviso, lineas, historial, inicio, hablar, terminar } = useConversacionVoz(palabra);
   const { pedir, hoja } = useConsentimiento();
   // Its own consent comes first, since here the voice leaves the phone: nothing is opened, and no minute is spent, without it.
   const hablarConPermiso = async (): Promise<void> => {
@@ -52,7 +54,6 @@ export function ConversacionVozScreen({ route }: Partial<NativeStackScreenProps<
               saldoOtro={saldoOtro}
               estado={estado}
               aviso={aviso}
-              detalle={detalle}
               historial={historial}
               actual={inicio === null ? null : { inicio, lineas }}
               hablar={hablarConPermiso}
@@ -75,7 +76,6 @@ interface ContenidoProps {
   saldoOtro: SaldoVoz | null;
   estado: EstadoConversacion;
   aviso: string | null;
-  detalle: string;
   historial: ConversacionVoz[];
   /** La conversación de esta visita, si ya hubo una. */
   actual: { inicio: number; lineas: LineaVoz[] } | null;
@@ -115,7 +115,7 @@ function PalabraFija({ palabra }: { palabra: string }) {
   );
 }
 
-function Contenido({ palabra, saldo, saldoOtro, estado, aviso, detalle, historial, actual, hablar, terminar, nav }: ContenidoProps) {
+function Contenido({ palabra, saldo, saldoOtro, estado, aviso, historial, actual, hablar, terminar, nav }: ContenidoProps) {
   const modo: ModoVoz = palabra ? 'palabra' : 'libre';
   const otro = otroModo(modo);
   const hablando = estado.tipo === 'hablando';
@@ -128,13 +128,15 @@ function Contenido({ palabra, saldo, saldoOtro, estado, aviso, detalle, historia
     if (inicio !== undefined) nav.navigate('ResumenVoz', { inicio });
   };
   const boton = (enPanel: boolean) => (
-    <BotonHablar hablando={hablando} disponible={estado.tipo === 'lista' || hablando} enPanel={enPanel} onPress={() => void (hablando ? terminar() : hablar())} />
+    <BotonHablar hablando={hablando} disponible={(estado.tipo === 'lista' && !sinRed) || hablando} enPanel={enPanel} onPress={() => void (hablando ? terminar() : hablar())} />
   );
 
+  const sinRed = useSinConexion();
   const enPlatica = estado.tipo === 'cerrada' || enCurso || hayActual;
 
   return (
     <>
+      {hablando ? null : <AvisoSinRed texto="Hablar con Wero necesita internet y no hay conexión. No gastas minutos." />}
       {palabra && enPlatica ? <PalabraFija palabra={palabra} /> : null}
       {enPlatica ? (
         // The conversations stay readable with or without minutes left: the history goes above, the notice below.
@@ -179,7 +181,6 @@ function Contenido({ palabra, saldo, saldoOtro, estado, aviso, detalle, historia
         <View style={styles.aviso}>
           <NotaInfo>
             <Text style={styles.avisoTexto}>{aviso}</Text>
-            {detalle ? <Text style={styles.avisoDetalle}>Detalle: {detalle}</Text> : null}
           </NotaInfo>
         </View>
       ) : null}
@@ -207,5 +208,4 @@ const styles = StyleSheet.create({
   fijaPalabra: { flexShrink: 1, fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },
   aviso: { marginTop: space.md },
   avisoTexto: { fontFamily: font.family.body, fontSize: font.size.md, color: color.text },
-  avisoDetalle: { fontFamily: font.family.body, fontSize: font.size.xs, color: color.textMuted, marginTop: space.xs },
 });

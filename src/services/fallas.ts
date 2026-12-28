@@ -18,6 +18,9 @@ export function setPantallaActual(nombre: string | null | undefined): void {
   pantallaActual = nombre ?? null;
 }
 
+/** El registro se copia y se manda a mano: ni correos ni tokens, aunque vengan dentro del mensaje de otro. */
+const sinPrivado = (t: string): string => t.replace(/[^\s"'<>:]+@[^\s"'<>]+/g, '[correo]').replace(/\beyJ[\w-]+\.[\w.-]+/g, '[token]');
+
 function comoError(e: unknown): { mensaje: string; pila: string | null } {
   if (e instanceof Error) return { mensaje: `${e.name}: ${e.message}`, pila: e.stack ?? null };
   try {
@@ -31,7 +34,7 @@ function comoError(e: unknown): { mensaje: string; pila: string | null } {
 export function registrarFalla(e: unknown, origen: string, pantalla: string | null = pantallaActual): Promise<void> {
   const { mensaje, pila } = comoError(e);
   if (__DEV__) console.warn(`[falla] ${origen}`, mensaje);
-  return anotarFalla({ fecha: new Date().toISOString(), pantalla, origen, mensaje, pila });
+  return anotarFalla({ fecha: new Date().toISOString(), pantalla, origen, mensaje: sinPrivado(mensaje), pila: pila && sinPrivado(pila) });
 }
 
 /**

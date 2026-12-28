@@ -14,6 +14,7 @@ import { useSettingsStore } from './useSettingsStore';
 import { AUTH_MESSAGES, type AuthError, type PerfilGoogle, type User } from '@/types';
 import { registrarFalla } from '@/services/fallas';
 import { sesionValida } from '@/domain/sesion';
+import { escucharRed, sinConexion } from '@/services/conexion';
 
 type Status = 'booting' | 'anon' | 'signed';
 
@@ -115,6 +116,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   entrarConGoogle: async () => {
     set({ busy: true, error: null });
+    await escucharRed();
+    if (sinConexion()) {
+      set({ error: AUTH_MESSAGES.google_sin_internet, busy: false });
+      return false;
+    }
     try {
       const perfil = await googleAuth.iniciarSesion();
       recordarTokenDeEntrada(perfil.sub, perfil.idToken);
@@ -130,8 +136,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ busy: false, vinculoPendiente: { perfil, candidato: resultado.candidato } });
       return false;
     } catch (err) {
+      void registrarFalla(err, 'cuenta:google');
       set({ error: mensajeErrorGoogle(err), busy: false });
-      if (__DEV__) console.warn('[auth] Google', err);
       return false;
     }
   },
@@ -148,6 +154,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       void alEntrar(user);
       return true;
     } catch (err) {
+      void registrarFalla(err, 'cuenta:vincular');
       set({ error: messageFor(err), busy: false, vinculoPendiente: null });
       return false;
     }
@@ -193,8 +200,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       });
       return true;
     } catch (err) {
+      void registrarFalla(err, 'cuenta:eliminar');
       set({ error: messageFor(err), busy: false });
-      if (__DEV__) console.warn('[auth] eliminar cuenta', err);
       return false;
     }
   },
@@ -213,8 +220,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       set({ user: { ...usuario }, busy: false });
       return true;
     } catch (err) {
+      void registrarFalla(err, 'cuenta:borrar-datos');
       set({ error: messageFor(err), busy: false });
-      if (__DEV__) console.warn('[auth] borrar mis datos', err);
       return false;
     }
   },
@@ -232,24 +239,10 @@ const ERRORES_GOOGLE: Record<string, AuthError> = {
   ERR_SIN_INTERNET: 'google_sin_internet',
   ERR_CONFIGURACION: 'google_configuracion',
   ERR_NO_DISPONIBLE: 'google_configuracion',
-  ERR_DESCONOCIDO: 'desconocido',
 };
 
-/**
- * Solo la cancelación de la persona lleva el mensaje sin código. Cualquier otra falla agrega el
- * código tal como lo dio Credential Manager (la última causa del error de Expo, sin el prefijo de
- * clase), para poder diagnosticar sin conectar el teléfono.
- */
+/** Solo el mensaje general: el código de Credential Manager se queda en el registro de fallas. */
 function mensajeErrorGoogle(err: unknown): string {
   if (err instanceof AuthFailure) return messageFor(err);
-  const { code, message } = (err ?? {}) as { code?: unknown; message?: unknown };
-  const clave = ERRORES_GOOGLE[String(code)] ?? 'desconocido';
-  if (clave === 'google_cancelado') return AUTH_MESSAGES.google_cancelado;
-  return `${AUTH_MESSAGES[clave]} (Código: ${codigoGoogle(message, code)})`;
-}
-
-function codigoGoogle(message: unknown, code: unknown): string {
-  const causa = typeof message === 'string' ? (message.split('Caused by:').pop() ?? '').trim() : '';
-  const limpio = causa.replace(/^android\.credentials\.GetCredentialException\./, '');
-  return limpio || String(code ?? 'sin código');
+  return AUTH_MESSAGES[ERRORES_GOOGLE[String((err as { code?: unknown } | null)?.code)] ?? 'google_rechazado'];
 }

@@ -6,6 +6,8 @@ import { NOMBRE_MODO } from '@/domain/conversacionVoz';
 import { LetraWero } from '@/features/conversacion/components/InicioVoz';
 import { usePracticaPalabra } from '@/features/conversacion/hooks/usePracticaPalabra';
 import { Button, Header, IconButton, Input, Presionable, Screen } from '@/shared/ui';
+import { AvisoSinRed } from '@/shared/ui/AvisoSinRed';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { color, font, layout, radius, space } from '@/theme';
 import type { RootStackParams } from '@/types/rutas';
@@ -17,7 +19,9 @@ const SUGERIDAS = 'De lo que Wero te corrigió';
 export function PracticaPalabraScreen() {
   const nav = useNavigation<NativeStackNavigationProp<RootStackParams>>();
   const { texto, error, dificiles, sugeridas, escribir, elegida, agregar, quitar, alAzar } = usePracticaPalabra();
+  const sinRed = useSinConexion();
   const practicar = () => {
+    if (sinRed) return;
     const palabra = elegida();
     if (palabra) nav.navigate('ConversacionVoz', { palabra });
   };
@@ -28,7 +32,7 @@ export function PracticaPalabraScreen() {
 
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.todo}>
-      <Screen footer={<Button label="Practicar con Wero" icon="microphone" size="lg" onPress={practicar} full />}>
+      <Screen footer={<Button label="Practicar con Wero" icon="microphone" size="lg" onPress={practicar} disabled={sinRed} full />}>
         <Header title={NOMBRE_MODO.palabra} onBack={() => nav.goBack()} />
         <SectionList
           style={styles.todo}
@@ -39,6 +43,7 @@ export function PracticaPalabraScreen() {
           stickySectionHeadersEnabled={false}
           ListHeaderComponent={
             <View style={styles.cabeza}>
+              <AvisoSinRed texto="Practicar con Wero necesita internet y no hay conexión. Puedes ir guardando tus palabras; no gastas minutos." />
               <View style={styles.saludo}>
                 <LetraWero lado={44} />
                 <Text style={styles.titulo} accessibilityRole="header">

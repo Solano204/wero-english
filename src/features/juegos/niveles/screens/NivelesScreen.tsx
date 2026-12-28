@@ -45,8 +45,7 @@ export function NivelesScreen() {
         <Header onBack={() => nav.goBack()} title="Niveles" />
         <Card>
           <Text style={styles.vacio}>
-            No hay niveles cargados para este juego. Corre
-            scripts/genera_niveles.py.
+            Este juego todavía no tiene niveles. Actualiza la app para jugarlo.
           </Text>
         </Card>
       </Screen>

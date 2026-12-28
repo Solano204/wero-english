@@ -86,7 +86,7 @@ export function AventuraMapaScreen() {
           <EmptyState
             icon="explore"
             title="Todavía no hay escenarios"
-            body="Faltan los archivos JSON de escenarios en assets/data/escenarios."
+            body="Actualiza la app para tener las aventuras."
           />
         }
       >

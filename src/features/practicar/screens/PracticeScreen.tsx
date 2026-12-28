@@ -24,9 +24,9 @@ export function PracticeScreen() {
           <Card
             compacta
             onPress={() => nav.navigate('Diagnostics')}
-            accessibilityLabel={`Error en migración v${primerFallo.version}. Toca para ver Diagnóstico.`}
+            accessibilityLabel="Algo no se actualizó bien. Cierra la app y ábrela otra vez."
           >
-            <Text style={styles.fallo}>{`Falló migración de base v${primerFallo.version}: ${primerFallo.mensaje}`}</Text>
+            <Text style={styles.fallo}>Algo no se actualizó bien. Cierra la app y ábrela otra vez.</Text>
           </Card>
         ) : null}
         {carga.estado === 'error' ? <ErrorCarga onReintentar={carga.reintentar} /> : null}

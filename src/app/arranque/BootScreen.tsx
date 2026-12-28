@@ -25,12 +25,12 @@ export function BootScreen() {
   const [step, setStep] = useState('Preparando');
   const [done, setDone] = useState(0);
   const [total, setTotal] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [fallo, setFallo] = useState(false);
   const [intento, setIntento] = useState(0);
 
   useEffect(() => {
     let alive = true;
-    setError(null);
+    setFallo(false);
     setStep('Preparando');
     setDone(0);
     setTotal(0);
@@ -67,10 +67,8 @@ export function BootScreen() {
         setStep('Casi listo');
         await restore();
       } catch (err) {
-        if (!alive) return;
-        setError(
-          err instanceof Error ? err.message : 'No se pudo iniciar la app.'
-        );
+        void registrarFalla(err, 'arranque', 'Boot');
+        if (alive) setFallo(true);
       }
     })();
 
@@ -84,11 +82,11 @@ export function BootScreen() {
       <View style={styles.wrap}>
         <Text style={styles.logo}>Wero</Text>
 
-        {error ? (
+        {fallo ? (
           <View style={styles.errorBloque}>
             <Icon name="warning" size="xl" color={acento.terracota} />
             <Text style={styles.errorTitulo}>No se pudo iniciar la app.</Text>
-            <Text style={styles.error}>{error}</Text>
+            <Text style={styles.error}>Algo salió mal. Inténtalo en un momento.</Text>
             <Button
               label="Reintentar"
               onPress={() => setIntento((n) => n + 1)}
