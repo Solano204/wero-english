@@ -113,7 +113,7 @@ Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. 
 
 ## Menores de edad
 
-Wero no está dirigida a menores de 13 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas.
+Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas.
 
 ## Cambios a este aviso
 

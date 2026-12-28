@@ -668,7 +668,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no está dirigida a menores de 13 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas."
+            "texto": "Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas."
           }
         ]
       },
@@ -755,6 +755,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Quién puede usarla"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Debes tener al menos 16 años para usar Wero. Si eres menor de edad, úsala con el permiso de tu madre, padre o tutor."
           }
         ]
       },

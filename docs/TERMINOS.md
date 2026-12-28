@@ -21,6 +21,10 @@ Wero es una app para aprender inglés de la calle: frases, audio, repasos, juego
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
 - Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal.
 
+## Quién puede usarla
+
+Debes tener al menos 16 años para usar Wero. Si eres menor de edad, úsala con el permiso de tu madre, padre o tutor.
+
 ## Cómo puedes usar la app
 
 Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No puedes copiar, vender ni redistribuir el contenido de la app (frases, audios, imágenes, textos), ni intentar sacarlo de ella, ni usarla para algo ilegal.
