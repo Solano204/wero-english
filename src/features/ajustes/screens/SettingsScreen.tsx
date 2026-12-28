@@ -165,8 +165,8 @@ export function SettingsScreen() {
           label: 'Borrar lo descargado',
           peligro: true,
           onPress: () => {
-            borrarMedios?.();
             cerrarBorrar();
+            borrarMedios?.();
           },
         }}
         secundaria={{ label: 'Cancelar', onPress: cerrarBorrar }}

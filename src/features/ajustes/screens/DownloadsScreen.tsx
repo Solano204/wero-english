@@ -5,6 +5,7 @@ import { Button, Card, Carga, EmptyState, Header, Icon, ProgressBar, Screen } fr
 import { MUROS_ACTIVOS } from '@/config/anuncios';
 import { ANUNCIOS_ACTIVOS } from '@/config/monetizacion';
 import { color, font, space } from '@/theme';
+import { AvanceBorrado } from '@/features/ajustes/components/AvanceBorrado';
 import { ContadorDescarga } from '@/features/ajustes/components/ContadorDescarga';
 import { TarjetaPaquete } from '@/features/ajustes/components/TarjetaPaquete';
 import { sinEsperar } from '@/services/fallas';
@@ -17,7 +18,7 @@ import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescarga
  * espacio ocupan en el teléfono, no si se pagan.
  */
 export function DownloadsScreen() {
-  const { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga } = useDescargas();
+  const { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga, borrado } = useDescargas();
   const incluido = todoIncluido();
 
   return (
@@ -28,12 +29,18 @@ export function DownloadsScreen() {
         subtitle="Audio e imágenes de cada pack"
       />
 
-      <TarjetaPaquete onDescargar={() => sinEsperar(descargarPaquete(), 'paquete:descargar')} />
+      {borrado ? (
+        <Card style={styles.borrando}>
+          <AvanceBorrado {...borrado} />
+        </Card>
+      ) : (
+        <TarjetaPaquete onDescargar={() => sinEsperar(descargarPaquete(), 'paquete:descargar')} />
+      )}
 
       <Carga carga={carga}>
         {() => (
           <>
-            <ContadorDescarga />
+            {borrado ? null : <ContadorDescarga />}
 
             <Text style={styles.intro}>
               {incluido
@@ -71,6 +78,7 @@ export function DownloadsScreen() {
                           <Button
                             label={ANUNCIOS_ACTIVOS && MUROS_ACTIVOS ? 'Ver anuncio y descargar' : 'Descargar'}
                             variant="secondary"
+                            disabled={borrado !== null}
                             onPress={() => void descargar(p.id)}
                           />
                         )}
@@ -107,6 +115,7 @@ const styles = StyleSheet.create({
     lineHeight: font.size.md * 1.6,
     marginBottom: space.lg,
   },
+  borrando: { marginBottom: space.md },
   list: { gap: space.sm },
   item: { gap: space.sm },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },

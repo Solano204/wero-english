@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { conteo } from '@/domain/texto';
 import { Button, Fila, ListaFilas } from '@/shared/ui';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
@@ -7,7 +7,10 @@ import { useCarga } from '@/shared/hooks/useCarga';
 import type { useAjustes } from '@/features/ajustes/hooks/useAjustes';
 import { resumenMedios } from '@/data/repos/medios';
 import { vigente } from '@/services/cuenta/consentimiento';
-import { borrarDescargados } from '@/services/media';
+import { borrarDescargados } from '@/services/borrarMedios';
+import { sinEsperar } from '@/services/fallas';
+import { useBorrado } from '@/features/ajustes/hooks/useBorrado';
+import { AvanceBorrado } from './AvanceBorrado';
 
 type Ajustes = ReturnType<typeof useAjustes>;
 
@@ -25,7 +28,6 @@ function enMb(bytes: number): string {
 
 /** Ajustes › Audio e imágenes: solo con wifi, cuánto ocupa lo bajado de internet, el permiso de descargar y el botón de borrarlo. */
 export function SeccionMedios({ s, cambiar, pedirConsentimiento, preguntarBorrar }: Props) {
-  const [borrando, setBorrando] = useState(false);
   const carga = useCarga(async () => {
     const [resumen, permitido] = await Promise.all([resumenMedios(), vigente('descargas')]);
     return { resumen, permitido };
@@ -38,15 +40,8 @@ export function SeccionMedios({ s, cambiar, pedirConsentimiento, preguntarBorrar
     await carga.refrescar();
   };
 
-  const borrar = async () => {
-    setBorrando(true);
-    try {
-      await borrarDescargados();
-    } finally {
-      setBorrando(false);
-      await carga.refrescar();
-    }
-  };
+  const borrado = useBorrado(() => sinEsperar(carga.refrescar(), 'medios:resumen'));
+  const borrar = () => sinEsperar(borrarDescargados(), 'medios:borrar');
 
   return (
     <>
@@ -62,11 +57,16 @@ export function SeccionMedios({ s, cambiar, pedirConsentimiento, preguntarBorrar
           titulo="Guardado en este teléfono"
           detalle={resumen.archivos === 0 ? 'Nada todavía. Lo que no viene con la app se baja cuando lo abres.' : `${conteo(resumen.archivos, 'archivo')} · ${enMb(resumen.bytes)}`}
           derecha={
-            resumen.archivos > 0 ? (
-              <Button label={borrando ? 'Borrando…' : 'Borrar'} variant="secondary" size="sm" onPress={() => preguntarBorrar(() => void borrar())} disabled={borrando} accessibilityLabel="Borrar lo descargado" />
+            resumen.archivos > 0 && !borrado ? (
+              <Button label="Borrar" variant="secondary" size="sm" onPress={() => preguntarBorrar(borrar)} accessibilityLabel="Borrar lo descargado" />
             ) : null
           }
         />
+        {borrado ? (
+          <FilaLibre>
+            <AvanceBorrado {...borrado} />
+          </FilaLibre>
+        ) : null}
         {permitido ? null : (
           <FilaLibre>
             <Button label="Permitir descargas" variant="secondary" onPress={() => void permitir()} full />

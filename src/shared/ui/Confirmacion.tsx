@@ -41,8 +41,10 @@ export function Confirmacion({ visible, icono, tinte, titulo, texto, principal, 
     return () => sub.remove();
   }, [visible, onCerrar]);
 
+  // Al cerrarse se quita del todo: que desaparezca no depende de que termine una animación.
+  if (!visible) return null;
   return (
-    <Hoja visible={visible} posicion="centro" velo="bloquea" filo={filoLuz} estiloCuerpo={styles.cuerpo}>
+    <Hoja visible posicion="centro" velo="bloquea" filo={filoLuz} estiloCuerpo={styles.cuerpo}>
       <FichaIcono icono={icono} tinte={tinte} tamano="lg" />
       <Text ref={encabezado} style={styles.titulo} accessibilityRole="header">
         {titulo}

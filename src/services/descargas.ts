@@ -4,6 +4,7 @@ import { loadContent } from '@/data/contenido';
 import { getMediosPorPack, getPackEntries } from '@/data/repos/frases';
 import { rutasDescargadas } from '@/data/repos/medios';
 import { estaDescargado, marcarDescargado, marcarNoDescargado } from '@/data/repos/packs';
+import { avanceBorrado } from './estadoBorrado';
 import * as media from './media';
 
 /**
@@ -63,7 +64,7 @@ export async function downloadPack(
     let bytes = 0;
     // ponytail: de uno en uno; si un pack tarda de más, bajar varios a la vez con concurrenciaPermitida().
     for (const [i, ruta] of rutas.entries()) {
-      if (!shouldContinue()) return { kind: 'error', message: 'Descarga cancelada.' };
+      if (!shouldContinue() || avanceBorrado()) return { kind: 'error', message: 'Descarga cancelada.' };
       if (!(await media.descargar(ruta))) {
         return {
           kind: 'error',

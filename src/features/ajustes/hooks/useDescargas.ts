@@ -4,6 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { pedirRecompensa, razonMuro } from '@/shared/ui';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { loadContent } from '@/data/contenido';
+import { useBorrado } from './useBorrado';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import * as downloads from '@/services/descargas';
 import { sinEsperar } from '@/services/fallas';
@@ -55,6 +56,8 @@ export function useDescargas() {
   useEffect(() => sinEsperar(alEntrar(), 'descargas:revisar'), []);
 
   const { refrescar } = carga;
+  // La carga de los packs; el conteo de todo Wero lo rehace quien borra.
+  const borrado = useBorrado(() => sinEsperar(refrescar(), 'descargas:borrado'));
   useEffect(() => {
     if (tramoVisto.current === tramo) return;
     tramoVisto.current = tramo;
@@ -124,5 +127,5 @@ export function useDescargas() {
   /** Completo en el teléfono, venga del APK o de una descarga. */
   const enTelefono = (packId: string) => packIncluido(packId) || Boolean(carga.datos?.has(packId));
 
-  return { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga };
+  return { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga, borrado };
 }

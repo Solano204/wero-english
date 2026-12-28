@@ -5,10 +5,11 @@ import { PACKS_INCLUIDOS, bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
 import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRemota, urlDeMedio } from '@/config/medios';
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
-import { olvidarMedios, registrarMedio, registrarMedios, rutasDescargadas } from '@/data/repos/medios';
+import { registrarMedio, registrarMedios } from '@/data/repos/medios';
 import { alGuardar, vigente } from '@/services/cuenta/consentimiento';
 import { esWifi, escucharRed, sinConexion, suscribirRed } from '@/services/conexion';
 import { avisarFalta } from '@/services/faltaAudio';
+import { avanceBorrado } from '@/services/estadoBorrado';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
@@ -242,7 +243,8 @@ export function descargar(relPath: string): Promise<boolean> {
 }
 
 async function bajar(relPath: string): Promise<boolean> {
-  if (!esRutaDeMedio(relPath)) return esperar(relPath);
+  // Mientras se borra lo descargado no se baja nada; al terminar se vuelve a pedir.
+  if (!esRutaDeMedio(relPath) || avanceBorrado()) return esperar(relPath);
   if (enDisco(relPath)) return true;
   const fallo = fallidos.get(relPath);
   if (fallo !== undefined && Date.now() - fallo < MEDIOS_REINTENTO_MS) return false;
@@ -372,26 +374,20 @@ export function precargar(rutas: readonly (string | null | undefined)[]): void {
   encolar(rutas, false);
 }
 
-/** Borra todo lo bajado de R2 (lo que lleva la tabla), y la cola pendiente. Lo empaquetado no se toca. */
-export async function borrarDescargados(): Promise<void> {
+/** Quita del teléfono un archivo bajado de R2. Quién borra todo: borrarMedios.ts. */
+export function borrarArchivo(ruta: string): void {
+  try {
+    // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
+    for (const f of [fileFor(ruta), new File(MEDIA_DIR, ruta)]) if (f.exists) f.delete();
+  } catch {
+    // Uno que no se pudo borrar no detiene a los demás.
+  }
+}
+
+/** Al terminar de borrar lo descargado: ni cola, ni cachés, ni fallos de antes. */
+export function soltarPendientes(): void {
   cola.length = 0;
   enCola.clear();
-  for (const ruta of await rutasDescargadas()) {
-    try {
-      // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
-      for (const f of [fileFor(ruta), new File(MEDIA_DIR, ruta)]) if (f.exists) f.delete();
-    } catch {
-      // Uno que no se pudo borrar no detiene a los demás.
-    }
-  }
-  try {
-    // Un paquete a medio bajar.
-    const paquetes = new Directory(MEDIA_DIR, 'paquetes');
-    if (paquetes.exists) paquetes.delete();
-  } catch {
-    // Se vuelve a intentar la próxima vez.
-  }
-  await olvidarMedios();
   fallidos.clear();
   invalidate();
 }

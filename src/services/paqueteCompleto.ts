@@ -6,6 +6,7 @@ import { getMediosPorPack } from '@/data/repos/frases';
 import { rutasDescargadas } from '@/data/repos/medios';
 import { rutaImagenActo } from '@/domain/aventura';
 import { vigente } from './cuenta/consentimiento';
+import { avanceBorrado } from './estadoBorrado';
 import { registrarFalla } from './fallas';
 import * as media from './media';
 import { elegirPaquetes, type PlanPaquete } from '@/domain/paquetes';
@@ -42,6 +43,8 @@ const A_LA_VEZ = 4;
 const FALLOS_SEGUIDOS = 8;
 /** Cada cuánto se avisa el avance: no hace falta redibujar por archivo. */
 const AVISO_MS = 400;
+/** Cada cuánto se mira si la descarga ya se detuvo. */
+const ESPERA_ALTO_MS = 50;
 const DIA_MS = 86_400_000;
 /** Tras un «Ahora no», cuánto se espera para volver a ofrecerlo en Inicio. */
 const VOLVER_A_OFRECER_MS = 14 * DIA_MS;
@@ -233,7 +236,7 @@ async function bajarHasta(mia: number): Promise<void> {
 
 /** Sigue la descarga si hay con qué. Nunca lanza ni corre dos veces. */
 async function correr(): Promise<void> {
-  if (enMarcha) return;
+  if (enMarcha || avanceBorrado()) return;
   enMarcha = true;
   const mia = ++corrida;
   try {
@@ -262,6 +265,7 @@ media.suscribir(() => {
 
 /** «Descargar todo» o «Seguir»: con red empieza ya; sin red queda anotado y empieza cuando haya. Pide el consentimiento antes. */
 export async function descargarTodo(): Promise<void> {
+  if (avanceBorrado()) return;
   await guardar({ quiere: true });
   if (enMarcha) return poner({ fase: 'bajando' });
   await correr();
@@ -271,6 +275,19 @@ export async function pausarPaquete(): Promise<void> {
   corrida += 1;
   poner({ fase: 'pausado' });
   await guardar({ quiere: false });
+}
+
+/** Para poder borrar: pausa la descarga y espera a que suelte el archivo que lleva. */
+export async function detenerPaquete(): Promise<void> {
+  await leerGuardado();
+  if (guardado.quiere || enMarcha) await pausarPaquete();
+  while (enMarcha) await new Promise((r) => setTimeout(r, ESPERA_ALTO_MS));
+}
+
+/** Después de borrar: como si nunca se hubiera descargado. */
+export async function reiniciarPaquete(): Promise<void> {
+  poner({ fase: 'quieto', preparando: null });
+  await revisarPaquete();
 }
 
 /** Al abrir la app: si la descarga quedó a medias, sigue sola. */
