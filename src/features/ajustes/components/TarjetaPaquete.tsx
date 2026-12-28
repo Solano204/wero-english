@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { usePaquete } from '@/shared/hooks/usePaquete';
+import { useSinRetroceso } from '@/shared/hooks/useSinRetroceso';
 import { pausarPaquete, type EstadoPaquete } from '@/services/paqueteCompleto';
 import { sinEsperar } from '@/services/fallas';
 import { Button, Card, Icon, ProgressBar } from '@/shared/ui';
@@ -41,6 +42,7 @@ export function TarjetaPaquete({ onDescargar }: Props) {
   const paquete = usePaquete();
   const { fase, hechos, total } = paquete;
   const sinRed = useSinConexion();
+  const barra = useSinRetroceso(hechos);
   if (total === 0 && fase !== 'esperando') return null;
   const enMarcha = fase === 'bajando' || fase === 'esperando';
 
@@ -53,7 +55,7 @@ export function TarjetaPaquete({ onDescargar }: Props) {
       <Text style={styles.texto} accessibilityLiveRegion="polite">{detalle(paquete, sinRed)}</Text>
       {fase === 'completo' ? null : (
         <>
-          <ProgressBar value={hechos} total={Math.max(1, total)} height={6} />
+          <ProgressBar value={barra} total={Math.max(1, total)} height={6} />
           <Text style={styles.cuenta}>{`${hechos.toLocaleString('es-MX')} de ${total.toLocaleString('es-MX')} archivos`}</Text>
           {enMarcha ? (
             <Button label="Pausar" icon="pause" variant="secondary" onPress={() => sinEsperar(pausarPaquete(), 'paquete:pausar')} full />

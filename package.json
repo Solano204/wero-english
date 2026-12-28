@@ -168,6 +168,11 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.0"
   },
+  "reanimated": {
+    "staticFeatureFlags": {
+      "FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS": false
+    }
+  },
   "overrides": {
     "eslint-plugin-react-hooks": {
       "zod-validation-error": "^4.0.2"
