@@ -977,7 +977,24 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 - **«Descargar todo» terminó bien en unos 6 min 15 s:** 33,684 archivos, 367.9 MB. Cada zip baja en segundos; casi todo el tiempo se va en sacar los archivos.
 - Capturas: `capturas-apk12-28dic.zip`.
 
-Pendiente, sin corregir:
+### Arreglos de la descarga (28 dic, para el siguiente APK)
 
-- La barra se queda quieta hasta unos 50 s mientras la app saca los archivos de cada zip, y parece trabada. Falta decir algo como «Guardando…».
-- Al terminar, la lista de packs sigue en «0.0 MB» y «Descargar» hasta salir y volver a entrar a Descargas.
+Sin APK nuevo y sin probar en el teléfono.
+
+1. **La barra ya no se queda quieta.** Los archivos de cada zip cuentan mitad al bajarlo y mitad al sacarlos, y mientras se sacan dice «Preparando archivos… (pack X de 11)».
+2. **Los packs se ponen al día solos**, al terminar cada zip y al terminar todo.
+3. **Un solo total, el real: 367.9 MB.** «X MB de 367.9 MB en tu teléfono» y «Faltan unos N MB» siempre suman ese total, y el contador sube mientras baja.
+
+De dónde salía cada número:
+
+| Número | Qué era | Ahora |
+|---|---|---|
+| 116.2 MB | Suma de unos pesos escritos a mano en `packs.json`, viejos, y solo de los packs de frases: sin gramática, phrasal verbs, escenarios ni lo demás | Ya no se usa como total. El peso de cada pack se midió de nuevo; juntos son 189.3 MB, una parte de los 367.9 |
+| 198 MB | Lo que faltaba a media descarga, con promedios por tipo de archivo | Se calcula con el peso real de cada sección |
+| 367.9 MB | Lo que de verdad ocupan los 33,684 archivos | Es el único total |
+| 372 MB (Inicio) | El peso de los zips, con su índice | 368 MB, el mismo total redondeado |
+
+- A media descarga, el reparto entre «hay» y «faltan» usa el promedio de cada sección, por eso dice «unos». Al empezar y al terminar es exacto.
+- Si se pausa a medio zip y se sale de la pantalla, el contador no incluye ese pedazo hasta seguir. No se vuelve a bajar.
+- `npm run paquetes -- pesos` mide los tamaños, y `armar` ya no sigue si no cuadran con los de la app.
+- Pruebas: los 89 pasos en verde. Es nueva `check:descarga-pantalla` (5), que detecta los 8 errores que metí a propósito. No edité ninguna prueba existente.
