@@ -45,6 +45,21 @@ de la subida a `aud/v2/` (carpeta vacía); `rclone check` dio 0 diferencias y
 escribe; el 501 llega después.** Es ruido, no fallo: lo que manda es el `check`.
 Qué operación exacta devuelve el 501, sin confirmar.
 
+## «Descargar todo»: los paquetes
+
+La descarga completa no pide archivo por archivo: baja zips por sección de hasta 50 MB (`paquetes/` en R2) y saca de ellos
+solo lo que falta. Se arman aquí y se suben a mano:
+
+```
+npm run paquetes -- lista     # el comando para traer del bucket lo que hace falta a ../medios-r2
+npm run paquetes -- armar     # arma ../medios-paquetes e imprime los tres comandos para publicarlos
+```
+
+- **El manifest va al final.** Es lo que la app lee para saber qué zips hay; si llega antes que ellos, la descarga falla.
+- **Cuándo repetirlo:** cuando cambien muchos medios. Lo que un zip no traiga baja suelto, así que unos pocos no lo justifican.
+- **No borres un zip viejo de R2 el mismo día:** alguien puede llevarlo a medias. El nombre lleva la huella, así que no estorba.
+- Los zips van sin comprimir a propósito: mp3 y webp ya vienen comprimidos, y así la app los abre sin librerías.
+
 ### Excepción conocida hasta la fase 2: 588 y 1806 (21 dic)
 
 Las frases 588 y 1806 se reescribieron el 21 dic (588: "I'd like some orange

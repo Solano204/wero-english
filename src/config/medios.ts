@@ -81,8 +81,17 @@ const PESO_AUDIO = 8_400;
 const PESO_IMAGEN = 35_400;
 
 /** Lo que lleva «Descargar todo», para ofrecerlo sin recorrer el contenido. `check:sin-internet` lo compara con lo real. */
-export const PAQUETE_ARCHIVOS = 34_500;
-export const PAQUETE_MB = 390;
+export const PAQUETE_ARCHIVOS = 33_700;
+export const PAQUETE_MB = 372;
+
+/** Los zips por sección de «Descargar todo» (scripts/paquetes.mjs). Mientras el manifest no exista, baja archivo por archivo. */
+export const RUTA_PAQUETES = 'paquetes/manifest.json';
+/** Lo que se pide de un zip en cada petición: todo Wero son unas 100, lejos de las 120 por minuto del Worker. */
+export const PAQUETE_PEDAZO = 4 * 1_048_576;
+/** Por pedazo: alcanza con medio megabit por segundo. */
+export const PAQUETE_TIEMPO_MAXIMO_MS = 90_000;
+/** Con menos archivos por traer de un zip, se piden sueltos. */
+export const PAQUETE_MINIMO_ARCHIVOS = 60;
 
 export function pesoEstimado(ruta: string): number {
   return ruta.startsWith('img/') ? PESO_IMAGEN : PESO_AUDIO;

@@ -5,7 +5,7 @@ import { PACKS_INCLUIDOS, bundledModule } from '@/assets/bundled';
 import { Lru } from '@/domain/lru';
 import { MEDIOS_IGNORAR_EMPAQUETADO, MEDIOS_REINTENTO_MS, esRutaDeMedio, rutaRemota, urlDeMedio } from '@/config/medios';
 import { bajarConReintentos, concurrenciaPermitida, type Fin } from './bajarMedio';
-import { olvidarMedios, registrarMedio, rutasDescargadas } from '@/data/repos/medios';
+import { olvidarMedios, registrarMedio, registrarMedios, rutasDescargadas } from '@/data/repos/medios';
 import { alGuardar, vigente } from '@/services/cuenta/consentimiento';
 import { esWifi, escucharRed, sinConexion, suscribirRed } from '@/services/conexion';
 import { avisarFalta } from '@/services/faltaAudio';
@@ -278,6 +278,17 @@ async function bajar(relPath: string): Promise<boolean> {
   return true;
 }
 
+/** Los que ya puso en su lugar un paquete (paquetesZip.ts): entran a la cuenta y dejan de contar como fallidos. */
+export async function anotarDescargados(rutas: readonly string[]): Promise<void> {
+  for (const r of rutas) {
+    cache.delete(r);
+    existe.delete(r);
+    fallidos.delete(r);
+    enfriando.delete(r);
+  }
+  await registrarMedios(rutas.map((ruta) => ({ ruta, bytes: fileFor(ruta).size ?? 0 })));
+}
+
 // Al aceptar «¿Descargar audio e imágenes?», lo que se dibujó antes del sí deja de esperar y se pide.
 alGuardar((tipo, aceptado) => {
   if (tipo === 'descargas' && aceptado) invalidate();
@@ -377,6 +388,13 @@ export async function borrarDescargados(): Promise<void> {
     } catch {
       // Uno que no se pudo borrar no detiene a los demás.
     }
+  }
+  try {
+    // Un paquete a medio bajar.
+    const paquetes = new Directory(MEDIA_DIR, 'paquetes');
+    if (paquetes.exists) paquetes.delete();
+  } catch {
+    // Se vuelve a intentar la próxima vez.
   }
   await olvidarMedios();
   fallidos.clear();

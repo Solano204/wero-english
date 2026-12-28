@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { esRutaDeMedio, pesoEstimado } from '@/config/medios';
+import { PAQUETE_MINIMO_ARCHIVOS, esRutaDeMedio, pesoEstimado, rutaRemota } from '@/config/medios';
 import { loadContent } from '@/data/contenido';
 import { getEscenarios } from '@/data/escenarios';
 import { getMediosPorPack } from '@/data/repos/frases';
@@ -8,12 +8,15 @@ import { rutaImagenActo } from '@/domain/aventura';
 import { vigente } from './cuenta/consentimiento';
 import { registrarFalla } from './fallas';
 import * as media from './media';
+import { elegirPaquetes, type PlanPaquete } from '@/domain/paquetes';
+import { bajarPaquete, pedirPaquetes, sacarPaquete } from './paquetesZip';
 
 /**
  * Descargar todo Wero: cada audio e imagen de la app, para usarla sin internet.
  *
- * No es otro camino de descarga: cada archivo baja por `media.descargar`, así que uno que ya está (o que otra pantalla
- * está bajando) no se pide dos veces, y uno cortado a la mitad nunca pasa por bueno. Lo que se guarda es la intención
+ * Primero los paquetes: zips por sección (paquetesZip.ts), de los que se saca solo lo que falta. Lo que no venga en uno, y
+ * todo mientras no haya paquetes publicados, baja suelto por `media.descargar`. Un archivo que ya está no se vuelve a
+ * pedir, y uno cortado a la mitad nunca pasa por bueno. Lo que se guarda es la intención
  * («quiero todo»): si se cierra la app o se va la red, sigue solo donde iba.
  */
 
@@ -130,8 +133,60 @@ async function contarPendientes(): Promise<void> {
   poner({
     total: rutas.length,
     hechos: rutas.length - pendientes.length,
-    bytesFaltan: pendientes.reduce((suma, r) => suma + pesoEstimado(r), 0),
+    bytesFaltan: peso(pendientes),
   });
+}
+
+const peso = (rutas: readonly string[]): number => rutas.reduce((suma, r) => suma + pesoEstimado(r), 0);
+
+/** Baja un paquete y saca lo que falta. Uno dañado se baja otra vez, una sola. */
+async function traerPaquete({ paquete, faltan }: PlanPaquete, mia: number): Promise<boolean> {
+  const seguir = () => mia === corrida && media.redPermite();
+  const porRemota = new Map(pendientes.map((r) => [rutaRemota(r), r]));
+  const enPaquete = new Set(faltan.map((r) => porRemota.get(r)));
+  const base = estado.total - pendientes.length;
+  const pesoResto = peso(pendientes.filter((r) => !enPaquete.has(r)));
+  const alAvanzar = (bytes: number) => {
+    // Mientras baja, la barra avanza con los bytes; al sacarlos, ya cuentan de verdad.
+    if (mia !== corrida) return;
+    poner({ hechos: base + Math.floor((faltan.length * bytes) / paquete.bytes), bytesFaltan: pesoResto + paquete.bytes - bytes });
+  };
+  let fin = await bajarPaquete(paquete, seguir, alAvanzar);
+  if (fin === 'danado') fin = await bajarPaquete(paquete, seguir, alAvanzar);
+  if (fin !== 'ok') {
+    if (fin === 'danado') void registrarFalla(new Error(`paquete dañado: ${paquete.ruta}`), 'paquete:zip');
+    return false;
+  }
+  const destinos = new Map(faltan.map((r) => [r, media.fileFor(porRemota.get(r) as string)]));
+  const sacados = new Set<string>();
+  // Ya está en el teléfono: sacarlo no necesita red.
+  const acabo = await sacarPaquete(paquete, destinos, () => mia === corrida, async (remotas) => {
+    const rutas = remotas.map((r) => porRemota.get(r) as string);
+    await media.anotarDescargados(rutas);
+    for (const r of rutas) sacados.add(r);
+  });
+  pendientes = pendientes.filter((r) => !sacados.has(r));
+  // Lo que se está viendo y no tenía archivo se vuelve a dibujar.
+  media.invalidate();
+  if (mia === corrida) poner({ hechos: estado.total - pendientes.length, bytesFaltan: peso(pendientes) });
+  return acabo;
+}
+
+/** False si hay que detenerse aquí: se pausó, se fue la red o un paquete no se pudo bajar. */
+async function bajarPaquetes(mia: number): Promise<boolean> {
+  if (pendientes.length < PAQUETE_MINIMO_ARCHIVOS) return true;
+  const publicados = await pedirPaquetes();
+  if (mia !== corrida) return false;
+  if (publicados === 'no_existe') return true;
+  let bien = Array.isArray(publicados);
+  if (Array.isArray(publicados)) {
+    for (const plan of elegirPaquetes(publicados, new Set(pendientes.map(rutaRemota)), PAQUETE_MINIMO_ARCHIVOS)) {
+      bien = await traerPaquete(plan, mia);
+      if (!bien) break;
+    }
+  }
+  if (!bien && mia === corrida) poner({ fase: media.redPermite() ? 'fallo' : 'esperando' });
+  return bien;
 }
 
 async function bajarHasta(mia: number): Promise<void> {
@@ -180,7 +235,7 @@ async function correr(): Promise<void> {
     if (!media.redPermite()) return poner({ fase: 'esperando' });
     poner({ fase: 'bajando' });
     await contarPendientes();
-    if (mia === corrida) await bajarHasta(mia);
+    if (mia === corrida && (await bajarPaquetes(mia)) && mia === corrida) await bajarHasta(mia);
   } catch (e) {
     void registrarFalla(e, 'paquete:descargar');
     if (mia === corrida) poner({ fase: 'fallo' });

@@ -16,6 +16,17 @@ export async function registrarMedio(ruta: string, bytes: number): Promise<void>
   );
 }
 
+/** Muchos de una vez, los que salieron de un paquete. */
+export async function registrarMedios(medios: readonly { ruta: string; bytes: number }[]): Promise<void> {
+  const db = await getDb();
+  await db.runAsync(
+    `INSERT INTO medio_descargado (ruta, bytes, descargado_en)
+       SELECT json_extract(value, '$.ruta'), json_extract(value, '$.bytes'), ? FROM json_each(?) WHERE true
+     ON CONFLICT(ruta) DO UPDATE SET bytes = excluded.bytes, descargado_en = excluded.descargado_en;`,
+    [Date.now(), JSON.stringify(medios)]
+  );
+}
+
 export async function resumenMedios(): Promise<ResumenMedios> {
   const db = await getDb();
   const row = await db.getFirstAsync<{ archivos: number; bytes: number | null }>(

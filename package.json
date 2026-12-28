@@ -102,6 +102,8 @@
     "check:onboarding": "node scripts/check-onboarding.mjs",
     "check:phrasal-usos": "node scripts/check-phrasal-usos.mjs",
     "check:comunidad": "node --no-warnings scripts/check-comunidad.mjs",
+    "check:paquetes": "node --no-warnings scripts/check-paquetes.mjs",
+    "paquetes": "node --no-warnings scripts/paquetes.mjs",
     "comunidad": "node --no-warnings scripts/comunidad.mjs",
     "presupuesto": "node scripts/presupuesto.mjs",
     "verificar": "node scripts/verificar.mjs"

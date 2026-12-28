@@ -81,6 +81,9 @@ const cache = cacheDe({
   'src/services/fallas.ts': 'export const registrarFalla = async (e) => { throw e; };',
   'src/services/cuenta/consentimiento.ts': 'export const vigente = async () => globalThis.__si.consentimiento;',
   'src/services/audio/sesion.ts': 'export const asegurarAudioListo = async () => {};',
+  // Aquí faltan menos archivos de los que justifican un paquete: bajan sueltos. Los paquetes, en check:paquetes.
+  'src/services/paquetesZip.ts': `const no = async () => { throw new Error('pidió un paquete para unos cuantos archivos'); };
+    export { no as pedirPaquetes, no as bajarPaquete, no as sacarPaquete };`,
   'src/services/media.ts': `const g = globalThis.__si;
     const oyentes = new Set();
     g.avisarMedios = () => oyentes.forEach((o) => o());

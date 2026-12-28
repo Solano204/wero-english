@@ -2,7 +2,7 @@
 
 La gente comenta frases en tus videos, tú eliges, y llegan a los teléfonos sin publicar otra versión de la app.
 
-**Antes de la primera vez:** publica el Worker de medios (`wero-medios`), que ya acepta la carpeta `comunidad/`. Lee antes el aviso de su límite por minuto en `ESTADO-JEFE.md`.
+**Antes de la primera vez:** publica el Worker de medios (`wero-medios`), que ya acepta la carpeta `comunidad/`. Antes sube los paquetes de medios: los pasos están al final de `ESTADO-JEFE.md`.
 
 ## 1. Pedir frases en los videos
 
