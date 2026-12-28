@@ -47,7 +47,7 @@ export const motionEasing = {
 } as const;
 
 export const motionSpring = {
-  /** Único preset: para lo que rebota a propósito (la banda de resultado, la pausa). */
+  /** Único preset: para lo que rebota a propósito (la hoja de resultado de Cázala, una ficha que llega). */
   rebote: { damping: 10, stiffness: 180, mass: 1 } satisfies WithSpringConfig,
   /** La píldora de la barra de pestañas: llega con holgura, sin rebote de más. */
   liquido: { damping: 16, stiffness: 190, mass: 1.1 } satisfies WithSpringConfig,

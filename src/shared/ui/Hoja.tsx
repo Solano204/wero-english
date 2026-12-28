@@ -5,12 +5,11 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
-import { color, motionDuration, motionEasing, motionSpring, radius, sol, space } from '@/theme';
+import { color, motionDuration, motionEasing, radius, sol, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 /** El velo nunca pasa de esto: lo de atrás sigue leyéndose. */
@@ -36,7 +35,7 @@ interface Props {
   posicion?: 'abajo' | 'centro';
   /** Espera (ms) antes de que suban el velo y la hoja, también con movimiento reducido. */
   retraso?: number;
-  /** Espera (ms) solo del resorte: con movimiento reducido la hoja aparece sin ella. */
+  /** Espera (ms) solo de la subida: con movimiento reducido la hoja aparece sin ella. */
   retrasoSubida?: number;
   /** Lo que el dedo corre la hoja al arrastrarla (dp), sumado a su posición. */
   arrastre?: SharedValue<number>;
@@ -50,8 +49,8 @@ interface Props {
 }
 
 /**
- * La hoja inferior de la app, en la zona del pulgar, sin `Modal`: una vista sobre la pantalla que sube desde abajo con
- * el resorte `rebote` y baja en `rapido`; con «reducir movimiento» no sube, aparece y se va con un fundido. Lleva el
+ * La hoja inferior de la app, en la zona del pulgar, sin `Modal`: una vista sobre la pantalla que sube desde abajo en
+ * `lento`, frenando al llegar y sin pasarse de su lugar, y baja en `rapido`; con «reducir movimiento» no sube, aparece y se va con un fundido. Lleva el
  * filo de luz de 1 px arriba (se apoya en el borde de la pantalla) y, si se pide, un velo de a lo más 0.5 detrás.
  * Oculta, no recibe toques ni la ve el lector de pantalla. Conservar el contenido mientras baja es de quien la usa
  * (`useUltimo`): así no se vacía a media salida.
@@ -90,7 +89,7 @@ export function Hoja({
         opacidad.set(conRetraso(withTiming(1, entrar), retraso));
       } else {
         opacidad.set(1);
-        y.set(conRetraso(withSpring(0, motionSpring.rebote), retraso + retrasoSubida));
+        y.set(conRetraso(withTiming(0, { duration: motionDuration.lento, easing: motionEasing.entrar }), retraso + retrasoSubida));
       }
     } else {
       if (velo !== 'no') veloValor.set(withTiming(0, salir));

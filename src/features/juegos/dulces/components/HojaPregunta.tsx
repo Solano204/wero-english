@@ -46,7 +46,7 @@ interface Props {
 
 /**
  * La pregunta que sale al llenarse una barra, como hoja inferior en la zona del pulgar (igual que la de
- * Estudio): sube con un resorte sobre el tablero, que se queda arriba congelado bajo un velo de a lo más 0.5.
+ * Estudio): sube sobre el tablero, que se queda arriba congelado bajo un velo de a lo más 0.5.
  * Trae «Llenaste esta», la frase (con karaoke al oírla, sea sola o con Escuchar), «¿Qué significa?» y tres
  * opciones que se marcan como en Estudio (la correcta con `check` en verde; la que falló en ámbar con `close`,
  * y la correcta se enciende). Al contestar, «Siguiente» (`primary`, a todo lo ancho) toma el lugar de Escuchar.
