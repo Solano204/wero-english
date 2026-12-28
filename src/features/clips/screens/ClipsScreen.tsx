@@ -3,6 +3,7 @@ import { SectionList, StyleSheet } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Buscador, Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { AvisoSinRed } from '@/shared/ui/AvisoSinRed';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { conteo } from '@/domain/texto';
@@ -36,6 +37,7 @@ export function ClipsScreen() {
     <Screen style={styles.pantalla}>
       <Header onBack={() => nav.goBack()} title="Clips" subtitle="Escenas de series en YouTube" />
       <Buscador valor={consulta} onCambio={setConsulta} pista="Busca una escena o una frase" />
+      <AvisoSinRed texto="Los videos necesitan internet y no hay conexión." />
       <Carga
         carga={carga}
         style={styles.flex}

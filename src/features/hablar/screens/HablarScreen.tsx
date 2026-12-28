@@ -4,6 +4,7 @@ import { useSharedValue } from 'react-native-reanimated';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AudioButton, BotonMicrofono, BotonNota, Button, Card, Carga, EmptyState, Header, IconButton, MedidorMicrofono, Presionable, Screen } from '@/shared/ui';
+import { AvisoSinReconocer } from '@/shared/ui/AvisoSinReconocer';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { Hueso, HuesoCirculo, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { getRandomEntries } from '@/data/repos/frases';
@@ -184,6 +185,7 @@ export function HablarScreen() {
           return vista === 'voz' ? (
             <View style={styles.flex}>
               <ScrollView style={styles.flex} contentContainerStyle={styles.vozContenido} showsVerticalScrollIndicator={false}>
+                <AvisoSinReconocer />
                 <Card>
                   <View style={styles.cabeza}>
                     <Text style={styles.frase} accessibilityLanguage="en-US">

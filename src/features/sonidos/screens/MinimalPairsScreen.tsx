@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AvanceSesion, BotonMicrofono, Card, EmptyState, Header, Icon, IconButton, Screen } from '@/shared/ui';
+import { AvisoSinReconocer } from '@/shared/ui/AvisoSinReconocer';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { explicar } from '@/domain/minimalPairs';
 import { MedidorMicrofono } from '@/shared/ui/MedidorMicrofono';
@@ -64,8 +65,8 @@ export function MinimalPairsScreen() {
         <Header onBack={() => nav.goBack()} title="Di la palabra" />
         <EmptyState
           icon="warning"
-          title="Faltan los pares mínimos"
-          body="El archivo fonemas.json no trae pares cargados todavía."
+          title="Todavía no hay palabras para practicar"
+          body="Actualiza la app para tener esta sección."
         />
       </Screen>
     );
@@ -103,6 +104,7 @@ export function MinimalPairsScreen() {
         contentContainerStyle={styles.body}
         showsVerticalScrollIndicator={false}
       >
+        <AvisoSinReconocer />
         <Card style={styles.tarjeta}>
           <Text style={styles.instruccion}>Di esta palabra</Text>
           <Text style={styles.palabra}>{round.objetivo}</Text>

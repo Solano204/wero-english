@@ -11,6 +11,7 @@ import { quitarAnuncios } from '@/services/anuncios';
 import { comprarPlan, preciosDePlanes, restaurarCompras, type ResultadoCobro } from '@/services/cobros';
 import { saldoServidor } from '@/services/conversacionVoz';
 import { sinEsperar } from '@/services/fallas';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 
 const URL_SUSCRIPCIONES = 'https://play.google.com/store/account/subscriptions?package=app.wero.mobile';
 
@@ -24,6 +25,8 @@ export function useCobros() {
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const vivo = useRef(true);
+  // Al volver la red se piden otra vez los precios y el plan.
+  const sinRed = useSinConexion();
   /** Two quick taps would open Google's sheet twice. */
   const enCurso = useRef(false);
 
@@ -39,13 +42,13 @@ export function useCobros() {
   useEffect(() => {
     vivo.current = true;
     if (COBROS_ACTIVOS) {
-      void preciosDePlanes().then((p) => vivo.current && setPrecios(p));
+      void preciosDePlanes().then((p) => vivo.current && setPrecios((antes) => ({ ...antes, ...p })));
       void saldoServidor(undefined, sub).then((s) => s && tomarSaldo(s));
     }
     return () => {
       vivo.current = false;
     };
-  }, [sub, tomarSaldo]);
+  }, [sub, tomarSaldo, sinRed]);
 
   const hacer = useCallback(
     async (accion: () => Promise<ResultadoCobro>, listo: string) => {

@@ -6,6 +6,8 @@ import { VOZ } from '@/config/voz';
 import { minutosAlDia } from '@/domain/conversacionVoz';
 import { useCobros } from '@/features/planes/hooks/useCobros';
 import { Button, Header, Icon, Presionable, Screen } from '@/shared/ui';
+import { AvisoSinRed } from '@/shared/ui/AvisoSinRed';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { color, font, layout, radius, space } from '@/theme';
 
 type Plan = (typeof VOZ.planes)[number];
@@ -19,6 +21,8 @@ export function PlanesScreen() {
   const nav = useNavigation();
   const [elegido, setElegido] = useState<Plan['id']>(VOZ.planes.find((p) => p.recomendado)?.id ?? VOZ.planes[0].id);
   const cobros = useCobros();
+  const sinRed = useSinConexion();
+  const bloqueado = cobros.ocupado || sinRed;
   const plan = VOZ.planes.find((p) => p.id === elegido) ?? VOZ.planes[0];
 
   return (
@@ -35,9 +39,9 @@ export function PlanesScreen() {
             {cobros.miPlan === plan.id ? (
               <Button label="Administrar en Google Play" variant="secondary" onPress={cobros.administrar} full size="lg" />
             ) : (
-              <Button label={cobros.ocupado ? 'Un momento…' : cobros.miPlan ? `Cambiar a ${plan.nombre}` : `Suscribirme a ${plan.nombre}`} onPress={() => void cobros.comprar(plan)} disabled={cobros.ocupado} full size="lg" />
+              <Button label={cobros.ocupado ? 'Un momento…' : cobros.miPlan ? `Cambiar a ${plan.nombre}` : `Suscribirme a ${plan.nombre}`} onPress={() => void cobros.comprar(plan)} disabled={bloqueado} full size="lg" />
             )}
-            <Button label="Restaurar compras" variant="ghost" onPress={() => void cobros.restaurar()} disabled={cobros.ocupado} full />
+            <Button label="Restaurar compras" variant="ghost" onPress={() => void cobros.restaurar()} disabled={bloqueado} full />
             <Text style={styles.letraChica}>{`${cobros.precios[plan.producto] ?? `$${plan.precioMxn}`} cada mes. Se renueva solo hasta que lo canceles en Google Play.`}</Text>
           </View>
         ) : (
@@ -49,6 +53,7 @@ export function PlanesScreen() {
       }
     >
       <Header title="Planes" onBack={() => nav.goBack()} iconoAtras="close" />
+      <AvisoSinRed texto="No hay conexión. Puedes ver los planes; para comprar o restaurar necesitas internet." />
       <View style={styles.todo}>
         <View style={styles.encabezado}>
           <Text style={styles.titulo} accessibilityRole="header">

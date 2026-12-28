@@ -8,6 +8,8 @@
  *     nunca las dos, y se calla al cancelar, al pausar y al salir.
  *  C. «Descargar todo» (el real): baja cada archivo una vez, se pausa, espera la red, sigue y termina.
  *  D. lo que se ve: botón, aviso al entrar a una actividad y tarjeta de la descarga.
+ *  E. Gramática (audio, español y pronunciación), Cázala, Modo oído y Sonidos: lo que se ve y lo que suena al tocar.
+ *  F. lo que necesita internet (hablar con Wero, clips, planes) lo dice antes de empezar.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -458,6 +460,225 @@ await prueba('la tarjeta de la descarga dice qué pasa en cada momento', () => {
   assert.match(texto({ sinRed: true }), /No hay conexión/);
   assert.match(texto({ fase: 'fallo' }), /\[Volver a intentar\]/);
   assert.doesNotMatch(texto({ fase: 'completo' }), /\[/);
+});
+
+console.log('\nE. Gramática, Cázala, Modo oído y Sonidos');
+
+const temas = g.contenido.gramatica.temas;
+const { dificiles } = g.contenido.gramatica;
+const gram = await importarTs('src/domain/gramatica.ts', cache);
+
+await prueba('Gramática: cada uso, renglón de tabla, regla y ejemplo se oye; los usos traen su español', () => {
+  const mudos = temas.flatMap((t) => [
+    ...(t.usos ?? []).filter((u) => !u.audio).map((u) => u.ejemplo),
+    ...Object.values(t.formas ?? {}).flatMap((f) => (f?.tabla ?? []).filter((r) => !r.audio).map((r) => r.forma)),
+    ...(t.formacion ?? []).filter((f) => !f.audio).map((f) => f.ejemplo),
+    ...t.ejemplos.filter((e) => !e.audio).map((e) => e.en),
+  ]);
+  // Revisados uno por uno: son texto en español o esquemas («sujeto → verbo → objeto»), no una frase que se diga.
+  assert.equal(mudos.length, 15, mudos.join('\n'));
+  const sinEspanol = temas.flatMap((t) => (t.usos ?? []).filter((u) => !u.ejemplo_es).map((u) => u.ejemplo));
+  assert.deepEqual(sinEspanol, ['dígito por dígito', 'clima, fin de semana, tráfico, deportes, comida']);
+});
+
+await prueba('una frase en inglés dentro de una explicación sale con su significado; la más larga gana y la ya aclarada no se repite', () => {
+  const so = temas.find((t) => t.id === 'g_61');
+  const de = (texto) => gram.glosasDe(texto, so.glosas).map((x) => x.en);
+  assert.deepEqual(de("Nunca **Neither don't I**."), ["Neither don't I"]);
+  assert.deepEqual(de('Me too y Me neither siempre funcionan'), ['Me too', 'Me neither']);
+  assert.deepEqual(de('So do I (yo también)'), []);
+  assert.deepEqual(gram.glosasDe('Se dice Neither do I.', [{ en: 'do I' }, { en: 'Neither do I' }]).map((x) => x.en), ['Neither do I']);
+  assert.deepEqual(de('Some neither'), [], 'encontró una frase a media palabra');
+  for (const t of temas) for (const x of t.glosas ?? []) assert.ok(x.en && x.es, `${t.id}: glosa vacía`);
+});
+
+await prueba('cada palabra difícil se enseña una vez por tema, en el primer renglón donde sale', () => {
+  const vistas = new Set();
+  for (const t of temas) {
+    const orden = gram.renglonesDeTema(t);
+    const puestas = [...gram.primerasDificiles(t, dificiles)].flatMap(([audio, ps]) => ps.map((p) => [audio, p]));
+    assert.equal(new Set(puestas.map(([, p]) => p.palabra)).size, puestas.length, `${t.id}: repetida`);
+    for (const [audio, p] of puestas) {
+      vistas.add(p.palabra);
+      const re = new RegExp(`(?<![\\p{L}'])${p.palabra}(?![\\p{L}'])`, 'iu');
+      assert.equal(orden.find(([, texto]) => re.test(texto.replace(/\*\*/g, '').replace(/’/g, "'")))?.[0], audio, `${t.id}: ${p.palabra}`);
+    }
+  }
+  assert.deepEqual(dificiles.filter((d) => !vistas.has(d.palabra)).map((d) => d.palabra), []);
+  assert.ok(dificiles.every((d) => /^\/.+\/$/.test(d.ipa) && d.audio.startsWith('aud/gram/pal_')));
+});
+
+const caja = (nombre) => (p) => ({ type: nombre, props: p });
+const conAudio = (s, extra = {}) =>
+  crearMundo(ui({
+    'src/services/audio.ts': { play: async (r) => void s.tocados.push(r), playSlow: async (r) => void s.tocados.push(`${r} lento`) },
+    'src/shared/hooks/useHaySonido.ts': { useHaySonido: () => s.hay ?? true },
+    'src/shared/ui/AudioButton.tsx': { AudioButton: caja('Audio') },
+    'src/shared/ui/MarcoImagen.tsx': { MarcoImagen: caja('Imagen') },
+    'src/shared/ui/esqueleto/index.ts': { Hueso: () => null, HuesoCirculo: () => null, ProveedorEsqueleto: () => null },
+    'src/shared/ui/index.ts': {
+      Icon: () => null, IconButton: () => null, ProgressBar: () => null, Header: () => null, EmptyState: () => null, ErrorCarga: () => null, Badge: caja('Text'),
+      Card: caja('View'), Screen: caja('View'), Presionable: caja('Pressable'), AudioButton: caja('Audio'),
+      Button: ({ label, ...p }) => ({ type: 'Pressable', props: { ...p, label, children: label } }),
+    },
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => true },
+    ...extra,
+  }));
+
+await prueba('el tema «So / neither» en pantalla: botón en cada renglón, IPA de «neither» y aclaración de las frases sueltas', () => {
+  const m = conAudio({ tocados: [] }, { 'src/data/contenido.ts': { loadContent: () => g.contenido } });
+  const S = m.cargar('src/features/gramatica/components/SeccionesV3.tsx');
+  const { ConAyuda } = m.cargar('src/features/gramatica/components/Explicacion.tsx');
+  const tema = temas.find((t) => t.id === 'g_61');
+  const { jsx } = m;
+  const nodos = m.aplanar(m.montar(jsx(ConAyuda, { tema, children: [
+    jsx(S.ListaUsos, { usos: tema.usos }, 'u'), jsx(S.ListaFormas, { formas: tema.formas }, 'f'),
+    jsx(S.ListaFormacion, { formacion: tema.formacion }, 'r'), jsx(S.ListaErrores, { errores: tema.errores }, 'e'),
+  ] })));
+  const suenan = new Set(nodos.filter((n) => n.type === 'Audio').map((n) => n.props.path));
+  for (const r of [...tema.usos, ...Object.values(tema.formas).flatMap((f) => f.tabla), ...tema.formacion]) assert.ok(suenan.has(r.audio), r.audio);
+  const texto = nodos.map((n) => n.texto ?? '').join(' ');
+  assert.ok(texto.includes(tema.usos[0].ejemplo_es));
+  assert.equal(texto.split('/ˈniðər/').length, 2, 'la pronunciación de neither sale una vez');
+  assert.ok(suenan.has('aud/gram/pal_neither.mp3'));
+  assert.match(texto, /Neither don't I :\s+está mal dicho/);
+  assert.match(texto, /I don't smoke :\s+no fumo/);
+});
+
+await prueba('Cázala: un botón grande que suena y pasa a «Otra vez»; en la ronda siguiente vuelve a «Escuchar»', () => {
+  const s = { tocados: [] };
+  const m = conAudio(s, { 'src/shared/ui/fx/OndaVoz.tsx': { OndaVoz: () => null } });
+  const { BloqueEscucha } = m.cargar('src/features/juegos/cazala/components/BloqueEscucha.tsx');
+  const voz = { sonando: false };
+  const boton = (audio) =>
+    m.aplanar(m.montar(m.jsx(BloqueEscucha, { audio, audioLento: `${audio}l`, voz, vozLenta: voz, envolvente: [], envolventeLenta: [], conInstruccion: true, caceria: null }))).find((n) => n.props?.label);
+  assert.equal(boton('a').props.label, 'Escuchar');
+  boton('a').props.onPress();
+  assert.deepEqual(s.tocados, ['a']);
+  assert.equal(boton('a').props.label, 'Otra vez');
+  assert.equal(boton('b').props.label, 'Escuchar');
+  s.hay = false;
+  assert.equal(boton('b').props.disabled, true);
+  assert.match(boton('b').props.label, /sin descargar/);
+});
+
+await prueba('Modo oído enseña la imagen de la frase que suena', () => {
+  const actual = { id: 9, phrase: 'Pie in the sky', spanish_main: 'Castillos en el aire', imagen: 'img/9.webp', audio_en: 'aud/9_en.mp3', audio_es: null };
+  const m = conAudio({ tocados: [] }, {
+    'src/shared/ui/fx/FraseKaraoke.tsx': { FraseKaraoke: () => null },
+    'src/shared/ui/fx/PuntosRepeticion.tsx': { PuntosRepeticion: () => null },
+    'src/features/oido/hooks/useModoOido.ts': { useModoOido: () => ({ nav: {}, queue: [actual], idx: 0, playing: true, empezo: true, pasoIdx: 0, carga: {}, loading: false, actual, vozEn: {}, analisisEn: null, despertar() {}, estiloBrillo: {}, alternar() {}, saltar() {} }) },
+  });
+  const { EarModeScreen } = m.cargar('src/features/oido/screens/EarModeScreen.tsx');
+  assert.equal(m.aplanar(m.montar(m.jsx(EarModeScreen, {}))).find((n) => n.type === 'Imagen')?.props.path, 'img/9.webp');
+});
+
+await prueba('Sonidos: cada chip de una reducción y de un sonido se toca y suena', () => {
+  const s = { tocados: [] };
+  const m = conAudio(s, { 'src/features/sonidos/logic/origenReduccion.ts': { origenReduccion: () => ({ verbo: null, texto: 'going to' }) } });
+  const chips = (el) => m.aplanar(m.montar(el)).filter((n) => n.type === 'Pressable' && /^Escuchar /.test(n.props.accessibilityLabel ?? ''));
+  const { TarjetaReduccion } = m.cargar('src/features/sonidos/components/TarjetaReduccion.tsx');
+  const practica = ['gonna', 'wanna', 'gotta'].map((palabra) => ({ palabra, audio: `aud/rules/${palabra}.mp3` }));
+  const reduccion = chips(m.jsx(TarjetaReduccion, { entry: { phrase_tts: 'gonna', audio_en: 'x', palabras_practica: practica } }));
+  assert.equal(reduccion.length, 3);
+  const { FichaSonido } = m.cargar('src/features/sonidos/components/FichaSonido.tsx');
+  const fonema = g.contenido.fonemas.fonemas[0];
+  const sonido = chips(m.jsx(FichaSonido, { fonema, onAbrir() {} }));
+  assert.equal(sonido.length, Math.min(4, fonema.ejemplos.length));
+  for (const c of [...reduccion, ...sonido]) c.props.onPress();
+  assert.deepEqual(s.tocados, [...practica.map((p) => p.audio), ...fonema.ejemplos.slice(0, 4).map((e) => e.audio)]);
+});
+
+console.log('\nF. lo que necesita internet lo dice antes');
+
+const enRed = (s, extra) => conAudio(s, {
+  '@react-navigation/native': { useNavigation: () => ({ navigate: (...a) => s.nav.push(a), goBack() {} }), useRoute: () => ({ params: { clipId: 'c' } }) },
+  'react-native': { View: 'View', Text: 'Text', KeyboardAvoidingView: 'View', SectionList: ({ ListHeaderComponent }) => ListHeaderComponent, StyleSheet: { create: (x) => x }, useWindowDimensions: () => ({ width: 360, height: 800 }) },
+  'src/shared/hooks/useSinConexion.ts': { useSinConexion: () => s.sinRed },
+  'src/shared/ui/index.ts': {
+    ...Object.fromEntries(['Icon', 'IconButton', 'Header', 'SectionTitle', 'Input'].map((n) => [n, () => null])),
+    Screen: ({ children, footer }) => [children, footer], NotaInfo: caja('View'), Presionable: caja('Pressable'), Carga: ({ children }) => children(),
+    EmptyState: ({ title, body }) => `${title} ${body}`,
+    Button: ({ label, ...p }) => ({ type: 'Pressable', props: { ...p, label, children: label } }),
+  },
+  'src/shared/ui/SectionTitle.tsx': { SectionTitle: () => null },
+  ...extra,
+});
+const ver = (m, Pantalla, props = {}) => {
+  const nodos = m.aplanar(m.montar(m.jsx(Pantalla, props)));
+  return { texto: nodos.map((n) => n.texto ?? '').join(' '), boton: (re) => nodos.find((n) => re.test(n.props?.label ?? n.props?.accessibilityLabel ?? '')), hay: (tipo) => nodos.some((n) => n.type === tipo) };
+};
+
+await prueba('Practica una palabra: sin red lo dice y no deja empezar; con red, sí', () => {
+  const s = { nav: [], sinRed: true };
+  const m = enRed(s, {
+    'src/features/conversacion/hooks/usePracticaPalabra.ts': { usePracticaPalabra: () => ({ texto: 'world', error: null, dificiles: [], sugeridas: [], escribir() {}, elegida: () => 'world', agregar() {}, quitar() {}, alAzar() {} }) },
+    'src/shared/ui/LetraWero.tsx': { LetraWero: () => null },
+  });
+  const { PracticaPalabraScreen } = m.cargar('src/features/conversacion/screens/PracticaPalabraScreen.tsx');
+  let p = ver(m, PracticaPalabraScreen);
+  assert.match(p.texto, /necesita internet y no hay conexión.*no gastas minutos/);
+  assert.equal(p.boton(/^Practicar con Wero/).props.disabled, true);
+  p.boton(/^Practicar con Wero/).props.onPress();
+  assert.deepEqual(s.nav, []);
+  s.sinRed = false;
+  p = ver(m, PracticaPalabraScreen);
+  assert.doesNotMatch(p.texto, /internet/);
+  p.boton(/^Practicar con Wero/).props.onPress();
+  assert.deepEqual(s.nav, [['ConversacionVoz', { palabra: 'world' }]]);
+});
+
+await prueba('Hablar con Wero: sin red el micrófono está apagado y lo dice; si se va a media plática, se puede colgar', () => {
+  const s = { nav: [], sinRed: true, tipo: 'lista' };
+  const m = enRed(s, {
+    'src/features/conversacion/hooks/useConversacionVoz.ts': { useConversacionVoz: () => ({ carga: {}, saldo: { plan: 'prueba', disponiblesSeg: 300, usadosSeg: 0, reinicioEn: null }, saldoOtro: null, estado: { tipo: s.tipo }, aviso: null, lineas: [], historial: [], inicio: null, hablar: async () => {}, terminar: async () => {} }) },
+    'src/shared/ui/HojaConsentimiento.tsx': { useConsentimiento: () => ({ pedir: async () => true, hoja: null }) },
+    ...Object.fromEntries(['CierreVoz', 'Dicho', 'InicioVoz', 'PanelVoz', 'RelojVoz'].map((n) => [`src/features/conversacion/components/${n}.tsx`, { [n]: ({ children }) => children ?? null, LoDicho: () => null }])),
+  });
+  const { ConversacionVozScreen } = m.cargar('src/features/conversacion/screens/ConversacionVozScreen.tsx');
+  const p = ver(m, ConversacionVozScreen, { route: {} });
+  assert.match(p.texto, /necesita internet y no hay conexión\. No gastas minutos/);
+  assert.equal(p.boton(/^Hablar con Wero/).props.disabled, true);
+  s.tipo = 'hablando';
+  assert.equal(ver(m, ConversacionVozScreen, { route: {} }).boton(/^Terminar/).props.disabled, false);
+  s.tipo = 'lista';
+  s.sinRed = false;
+  const conRed = ver(m, ConversacionVozScreen, { route: {} });
+  assert.equal(conRed.boton(/^Hablar con Wero/).props.disabled, false);
+  assert.doesNotMatch(conRed.texto, /internet/);
+});
+
+await prueba('un clip sin red dice que necesita internet en vez de un cuadro negro; si ya corría, no se quita', () => {
+  const s = { nav: [], sinRed: true, linea: -1 };
+  const m = enRed(s, {
+    'src/features/clips/hooks/useClip.ts': { VELOCIDAD_LENTA: 0.75, useClip: () => ({ clip: { id: 'c', titulo: 'T', lineas: [] }, linea: s.linea, problema: null }) },
+    'src/features/clips/components/ReproductorYoutube.tsx': { ReproductorYoutube: caja('Video') },
+    'src/features/clips/components/LineasClip.tsx': { LineasClip: () => null },
+  });
+  const { ClipScreen } = m.cargar('src/features/clips/screens/ClipScreen.tsx');
+  let p = ver(m, ClipScreen);
+  assert.match(p.texto, /Este video necesita internet/);
+  assert.equal(p.hay('Video'), false);
+  s.linea = 2;
+  assert.equal(ver(m, ClipScreen).hay('Video'), true);
+  Object.assign(s, { linea: -1, sinRed: false });
+  p = ver(m, ClipScreen);
+  assert.equal(p.hay('Video'), true);
+});
+
+await prueba('Planes sin red: se ven, con el aviso, y no se puede comprar ni restaurar', () => {
+  const s = { nav: [], sinRed: true };
+  const m = enRed(s, {
+    'src/config/monetizacion.ts': { COBROS_ACTIVOS: true, ANUNCIOS_ACTIVOS: false },
+    'src/features/planes/hooks/useCobros.ts': { useCobros: () => ({ precios: {}, miPlan: null, ocupado: false, aviso: null, comprar() {}, restaurar() {}, administrar() {} }) },
+  });
+  const { PlanesScreen } = m.cargar('src/features/planes/screens/PlanesScreen.tsx');
+  let p = ver(m, PlanesScreen);
+  assert.match(p.texto, /No hay conexión\. Puedes ver los planes/);
+  for (const b of [/^Suscribirme/, /^Restaurar/]) assert.equal(p.boton(b).props.disabled, true);
+  s.sinRed = false;
+  p = ver(m, PlanesScreen);
+  for (const b of [/^Suscribirme/, /^Restaurar/]) assert.equal(p.boton(b).props.disabled, false);
 });
 
 console.log(`\ncheck:sin-internet ${total} pruebas ok`);

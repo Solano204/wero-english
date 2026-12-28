@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { Button, EmptyState, Header, Screen } from '@/shared/ui';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { conteo } from '@/domain/texto';
 import { LineasClip } from '@/features/clips/components/LineasClip';
 import { ReproductorYoutube } from '@/features/clips/components/ReproductorYoutube';
@@ -15,6 +16,8 @@ export function ClipScreen() {
   const { params } = useRoute<RouteProp<RootStackParams, 'Clip'>>();
   const { conNota, clip, desde, linea, fuera, pedidoVolver, volverALaEscena, problema, alMensaje, reintentar, lento, orden, repetirLinea, alternarLento } = useClip(params.clipId, params.linea);
   const volver = () => nav.goBack();
+  // Sin red el reproductor es un cuadro negro. Si el video ya corría, lo que alcanzó a cargar sigue.
+  const sinRed = useSinConexion() && linea < 0;
 
   return (
     <Screen padded={false} style={styles.pantalla}>
@@ -26,6 +29,14 @@ export function ClipScreen() {
           icon="warning"
           title="Este clip no está disponible"
           body="YouTube no deja ver este video por ahora. Escoge otro de la lista."
+          actionLabel="Volver a la lista"
+          onAction={volver}
+        />
+      ) : sinRed ? (
+        <EmptyState
+          icon="warning"
+          title="Este video necesita internet"
+          body="No hay conexión. En cuanto vuelva, el video aparece aquí."
           actionLabel="Volver a la lista"
           onAction={volver}
         />
