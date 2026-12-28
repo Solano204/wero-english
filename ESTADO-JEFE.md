@@ -1099,3 +1099,14 @@ APK de 198.4 MB instalado encima del 15 en el POCO, sin borrar datos ni tocar cu
 - **Descarga completa:** 367.9 de 367.9 MB en unos 7 min (15:31:41 a 15:38:36).
 
 Capturas: `Downloads\wero-v7\capturas-apk16-28dic.zip` (fuera del repo).
+
+### Pantalla corrida y pastillas de Cázala (28 dic, para el siguiente APK)
+
+Solo en código, sin compilar: falta verlo en el teléfono.
+
+- **Causa de la pantalla corrida:** `Screen` usaba el `SafeAreaView` de la librería. En Android cada uno nace con margen 0 y pide el correcto después, en una actualización que pasa por el hilo de JS. Si ese hilo está ocupado al abrir, la pantalla se queda bajo la barra de estado hasta que se libera.
+- **Por qué no `initialWindowMetrics`:** el `SafeAreaProvider` ya espera a tener los márgenes para dibujar la app. El dato existía; era el `SafeAreaView` nativo el que no lo usaba. Ese cambio no habría corregido nada.
+- **Arreglo:** `Screen` pone el margen con `useSafeAreaInsets()`, que ya lo tiene en el primer dibujado. Cubre las 57 pantallas que usan `Screen`, es decir, todas menos `NotaRapidaScreen`, que ya lo hacía así.
+- **Fallo del APK 15 (opciones encima del audio):** cubierto por dos lados. El margen tardío movía la lista y eso arrancaba su animación de acomodo, que se podía quedar a medias. Ya no hay margen tardío ni animación. Es la explicación más probable, no una reproducción: el margen explica 111 de los 124 px que se midieron.
+- **Pastillas del resultado:** cada letra iba en una celda de 10 dp y «chilling» se leía separado. Ahora cada letra lleva su ancho natural. La transformación letra por letra se conserva desde la primera letra que cambia.
+- **Prueba nueva:** `check:margen-pantalla`, 3 pruebas. Falla con el código anterior y con 6 cambios rotos a propósito. Verificación completa en verde: 92 de 92.
