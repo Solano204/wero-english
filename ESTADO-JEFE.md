@@ -1102,7 +1102,7 @@ Capturas: `Downloads\wero-v7\capturas-apk16-28dic.zip` (fuera del repo).
 
 ### Pantalla corrida y pastillas de Cázala (28 dic, para el siguiente APK)
 
-Solo en código, sin compilar: falta verlo en el teléfono.
+Compilado en el APK 17 y probado en el POCO (sección siguiente).
 
 - **Causa de la pantalla corrida:** `Screen` usaba el `SafeAreaView` de la librería. En Android cada uno nace con margen 0 y pide el correcto después, en una actualización que pasa por el hilo de JS. Si ese hilo está ocupado al abrir, la pantalla se queda bajo la barra de estado hasta que se libera.
 - **Por qué no `initialWindowMetrics`:** el `SafeAreaProvider` ya espera a tener los márgenes para dibujar la app. El dato existía; era el `SafeAreaView` nativo el que no lo usaba. Ese cambio no habría corregido nada.
@@ -1110,3 +1110,14 @@ Solo en código, sin compilar: falta verlo en el teléfono.
 - **Fallo del APK 15 (opciones encima del audio):** cubierto por dos lados. El margen tardío movía la lista y eso arrancaba su animación de acomodo, que se podía quedar a medias. Ya no hay margen tardío ni animación. Es la explicación más probable, no una reproducción: el margen explica 111 de los 124 px que se midieron.
 - **Pastillas del resultado:** cada letra iba en una celda de 10 dp y «chilling» se leía separado. Ahora cada letra lleva su ancho natural. La transformación letra por letra se conserva desde la primera letra que cambia.
 - **Prueba nueva:** `check:margen-pantalla`, 3 pruebas. Falla con el código anterior y con 6 cambios rotos a propósito. Verificación completa en verde: 92 de 92.
+
+### Prueba en el teléfono (28 dic, versionCode 17)
+
+APK de 198.4 MB instalado encima del 16 en el POCO, sin borrar datos ni tocar cuentas. No se inició voz. Sin fallas.
+
+- **Margen superior, bien:** Inicio, Hablar, Vocabulario, Practicar, Notas, Tu progreso, Ajustes, Descargas, Gramática, Clips, Aventura, Colmena, Pares, Caída y Cázala. Ningún encabezado queda bajo la barra de estado y ninguna pantalla salta al abrir. Se midió en el video de cada apertura; la misma medida sí detecta el salto del APK 16. En Colmena, Pares y Caída se abrió su pantalla de niveles, no una partida.
+- **Cázala sin red, bien:** 5 entradas grabadas, sin pantalla corrida ni opciones encima del audio. En el APK 16 había salido en 1 de 3. Las descargas no se borraron, así que no es exactamente la misma condición.
+- **Pastillas, bien:** «chilling», «talking» y «riding» se leen normal.
+- **Red:** wifi y datos apagados 63 s (16:09:17 a 16:10:20) y prendidos de nuevo.
+
+Capturas: `Downloads\wero-v7\capturas-apk17-28dic.zip` (fuera del repo).
