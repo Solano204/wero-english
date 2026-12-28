@@ -4,7 +4,9 @@
  * Monta Cázala y `Hoja` reales, compilados como el release (React Compiler encendido).
  *  - las seis opciones de Cázala se ordenan una vez por ronda: ni el audio, ni un toque, ni revisar las mueven;
  *  - ningún componente ni hook de la app usa el azar al dibujarse: ahí el compilador puede no guardar el resultado;
- *  - una hoja o un diálogo llega a su lugar sin pasarse.
+ *  - una hoja o un diálogo llega a su lugar sin pasarse;
+ *  - al revisar, la tarjeta de audio de Cázala mide lo mismo: nada sube;
+ *  - el borde punteado cabe completo dentro de su contenedor, también si este tiene su propio borde.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -175,6 +177,78 @@ await prueba('una hoja o un diálogo entra suave y rápido, sin pasarse de su lu
     const avance = Array.from({ length: 101 }, (_, i) => sube.a.easing(i / 100));
     assert.ok(avance.every((v, i) => v <= 1 && (i === 0 || v >= avance[i - 1])), `${posicion}: se pasa de su lugar o regresa`);
     assert.ok(avance[50] > 0.6, `${posicion}: no frena al llegar`);
+  }
+});
+
+/** Los componentes de Cázala y de Niveles, con su tema real y el dibujo de Skia a la vista. */
+const mundoDibujo = () => {
+  const mundo = crearMundo({
+    'react-native': { View: 'View', Text: 'Text', StyleSheet: { create: (x) => x, absoluteFill: { position: 'absolute' }, hairlineWidth: 1 } },
+    'react-native-reanimated': new Proxy({ default: { View: 'View', Text: 'Text' }, __esModule: true, useSharedValue: (v) => ({ get: () => v, set() {} }), useAnimatedStyle: (f) => f(), withTiming: (v) => v }, { get: (o, k) => (k in o ? o[k] : cualquiera()) }),
+    '@shopify/react-native-skia': { Canvas: 'Canvas', RoundedRect: 'RoundedRect', DashPathEffect: () => null },
+    'src/shared/ui/fx/useSenalActiva.ts': { useSenalActiva: () => false },
+    'src/theme/index.ts': new Proxy({}, { get: (_, k) => mundo.cargar('src/theme/tokens.ts')[k] ?? cualquiera() }),
+    'src/shared/ui/index.ts': { Button: 'Button', Card: ({ children }) => mundo.jsx('Card', { children }) },
+    'src/shared/ui/fx/FxSeguro.tsx': { FxSeguro: ({ children }) => children },
+    'src/shared/ui/Presionable.tsx': { Presionable: ({ children }) => children },
+    ...Object.fromEntries(['EstrellasCelda', 'AnilloActual', 'DesbloqueoCelda'].map((n) => [`src/features/juegos/niveles/components/${n}.tsx`, { [n]: () => null }])),
+    ...Object.fromEntries(['Icon', 'AudioButton', 'fx/OndaVoz'].map((n) => [`src/shared/ui/${n}.tsx`, { [n.split('/').pop()]: () => null }])),
+    'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => false },
+    'src/shared/hooks/useHaySonido.ts': { useHaySonido: () => true },
+    'src/services/audio.ts': { play() {} },
+    'src/services/audio/index.ts': { play() {} },
+  });
+  return mundo;
+};
+const plano = (estilo) => Object.assign({}, ...[estilo].flat(Infinity).filter(Boolean));
+
+await prueba('al revisar, la tarjeta de audio de Cázala no cambia de alto: la instrucción se apaga pero guarda su lugar', () => {
+  const mundo = mundoDibujo();
+  const { BloqueEscucha } = mundo.cargar('src/features/juegos/cazala/components/BloqueEscucha.tsx');
+  const nodos = (conInstruccion) => mundo.aplanar(mundo.montar(mundo.jsx(BloqueEscucha, { audio: 'a', audioLento: 'b', voz: {}, vozLenta: {}, envolvente: [], envolventeLenta: [], conInstruccion, caceria: null })));
+  const forma = (lista) => lista.map((n) => n.type ?? n.texto);
+  const antes = nodos(true);
+  const despues = nodos(false);
+  assert.deepEqual(forma(despues), forma(antes), 'algo se quita de la tarjeta al revisar');
+  const texto = (lista) => lista.find((n) => n.type === 'Text');
+  const { opacity: visible, ...lugarAntes } = plano(texto(antes).props.style);
+  const { opacity: apagada, ...lugarDespues } = plano(texto(despues).props.style);
+  assert.deepEqual([visible, apagada], [1, 0]);
+  assert.deepEqual(Object.keys(lugarDespues), Object.keys(lugarAntes));
+  assert.equal(lugarDespues.position, undefined, 'fuera del flujo no guarda lugar');
+  assert.equal(texto(antes).props.importantForAccessibility, 'auto');
+  assert.equal(texto(despues).props.importantForAccessibility, 'no-hide-descendants', 'el lector la sigue leyendo');
+  // Una animación de acomodo a medias dejó las opciones encima de la tarjeta de audio.
+  for (const archivo of ['screens/CazalaScreen', 'components/BloqueEscucha', 'components/RenglonCaza']) {
+    assert.doesNotMatch(leer(`src/features/juegos/cazala/${archivo}.tsx`), /\slayout=\{/, `${archivo}: el lugar de las piezas no se anima`);
+  }
+});
+
+await prueba('el borde punteado cabe completo dentro de su contenedor', () => {
+  const casos = [
+    ['«Esta sí iba»', 'src/features/juegos/cazala/components/RenglonCaza.tsx', 'RenglonCaza', { label: 'gonna', estado: 'perdida', bajada: false, compacta: false, id: 1, onPress() {}, caceria: null }],
+    ['nivel que se abre con anuncio', 'src/features/juegos/niveles/components/CeldaNivel.tsx', 'CeldaNivel', { n: 4, estado: 'anuncio', estrellas: 0, lado: 60, onPress() {} }],
+  ];
+  for (const [nombre, archivo, componente, props] of casos) {
+    const mundo = mundoDibujo();
+    const Componente = mundo.cargar(archivo)[componente];
+    const pintar = () => mundo.montar(mundo.jsx(Componente, props));
+    let recto = null;
+    // Lo que mide el teléfono: lo que llena a su contenedor mide lo que deja el borde de este.
+    const medir = (nodo, tam) => {
+      const estilo = plano(nodo.props?.style);
+      const borde = estilo.borderWidth ?? 0;
+      nodo.props?.onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, ...tam } } });
+      if (nodo.type === 'RoundedRect') recto = { ...nodo.props, espacio: tam };
+      for (const hijo of nodo.hijos ?? []) medir(hijo, { width: tam.width - 2 * borde, height: tam.height - 2 * borde });
+    };
+    for (let k = 0; k < 3; k++) [pintar()].flat().forEach((n) => medir(n, { width: 60, height: 60 }));
+    assert.ok(recto, `${nombre}: no dibuja el punteado`);
+    const mitad = recto.strokeWidth / 2;
+    assert.ok(recto.x >= mitad && recto.y >= mitad, `${nombre}: se corta arriba o a la izquierda`);
+    assert.equal(recto.x + recto.width + mitad, recto.espacio.width, `${nombre}: se corta a la derecha`);
+    assert.equal(recto.y + recto.height + mitad, recto.espacio.height, `${nombre}: se corta abajo`);
+    assert.ok(recto.espacio.width < 60, `${nombre}: el contenedor ya no tiene borde, no prueba nada`);
   }
 });
 

@@ -14,7 +14,7 @@ import { useHaySonido } from '@/shared/hooks/useHaySonido';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { OndaVoz } from '@/shared/ui/fx/OndaVoz';
 import { type VozEnVivo } from '@/shared/ui/fx/useVozEnVivo';
-import { aparecer, color, desaparecer, font, motionDuration, motionEasing, reacomodar, space } from '@/theme';
+import { color, font, motionDuration, motionEasing, space } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
 const ALTO_ONDA = 32;
@@ -58,7 +58,7 @@ interface Props {
   /** La energía de la voz natural y la de la lenta (`analizar().envolvente`). */
   envolvente: number[];
   envolventeLenta: number[];
-  /** La instrucción se va al revisar: ya no hace falta y el resultado necesita ese lugar. */
+  /** Al revisar la instrucción se apaga, pero guarda su lugar: si se quitara, los botones y las opciones subirían. */
   conInstruccion: boolean;
   /** Solo al revisar: la onda marca el instante en que suena cada reducción correcta. */
   caceria: Caceria | null;
@@ -85,6 +85,9 @@ export function BloqueEscucha({
     setOida(audio);
     void player.play(audio);
   };
+  const estiloInstruccion = useAnimatedStyle(() => ({
+    opacity: withTiming(conInstruccion ? 1 : 0, { duration: motionDuration.rapido, easing: motionEasing.salir }),
+  }));
   const lenta = vozLenta.sonando;
   const onda = (
     <View
@@ -98,27 +101,27 @@ export function BloqueEscucha({
   );
 
   return (
-    <Animated.View layout={reacomodar()}>
-      <Card compacta>
-        {conInstruccion ? (
-          <Animated.Text entering={aparecer()} exiting={desaparecer(motionDuration.rapido)} style={styles.instruccion}>
-            Escucha y marca las 3 reducciones que oíste
-          </Animated.Text>
-        ) : null}
-        <View style={styles.fila}>
-          <Button
-            label={!hay ? 'Escuchar · sin descargar' : oida === audio ? 'Otra vez' : 'Escuchar'}
-            icon="play"
-            variant="dark"
-            disabled={!hay}
-            onPress={escuchar}
-            style={styles.escuchar}
-          />
-          <AudioButton path={audioLento} size="md" slow label="Lento" />
-        </View>
-        {onda}
-      </Card>
-    </Animated.View>
+    <Card compacta>
+      <Animated.Text
+        style={[styles.instruccion, estiloInstruccion]}
+        importantForAccessibility={conInstruccion ? 'auto' : 'no-hide-descendants'}
+        accessibilityElementsHidden={!conInstruccion}
+      >
+        Escucha y marca las 3 reducciones que oíste
+      </Animated.Text>
+      <View style={styles.fila}>
+        <Button
+          label={!hay ? 'Escuchar · sin descargar' : oida === audio ? 'Otra vez' : 'Escuchar'}
+          icon="play"
+          variant="dark"
+          disabled={!hay}
+          onPress={escuchar}
+          style={styles.escuchar}
+        />
+        <AudioButton path={audioLento} size="md" slow label="Lento" />
+      </View>
+      {onda}
+    </Card>
   );
 }
 

@@ -1,12 +1,11 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { EmptyState, Header, Screen } from '@/shared/ui';
 import { BloqueEscucha } from '@/features/juegos/cazala/components/BloqueEscucha';
 import { PieCaza } from '@/features/juegos/cazala/components/PieCaza';
 import { RenglonCaza, type EstadoRenglon } from '@/features/juegos/cazala/components/RenglonCaza';
 import { ResultadoCaza } from '@/features/juegos/cazala/components/ResultadoCaza';
-import { reacomodar, space } from '@/theme';
+import { space } from '@/theme';
 import { MARCAS, useRondaCazala } from '@/features/juegos/cazala/hooks/useRondaCazala';
 
 /**
@@ -84,7 +83,8 @@ export function CazalaScreen() {
           caceria={checked ? { pos: posRevision, tiempos } : null}
         />
 
-        <Animated.View layout={reacomodar()} style={styles.lista}>
+        {/* Sin `layout`: esa animación podía quedarse a medias y dejar las opciones encima de la tarjeta de audio. */}
+        <View style={styles.lista}>
           <ScrollView
             contentContainerStyle={[
               styles.filas,
@@ -107,7 +107,7 @@ export function CazalaScreen() {
               />
             ))}
           </ScrollView>
-        </Animated.View>
+        </View>
 
         {checked && analisis ? (
           <ResultadoCaza
