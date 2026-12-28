@@ -154,14 +154,20 @@ await prueba('una hoja o un diálogo entra suave y rápido, sin pasarse de su lu
   const mundo = crearMundo({
     'react-native-reanimated': animacion,
     'react-native-gesture-handler': cualquiera(),
+    'react-native': { View: 'View', Text: 'Text', StyleSheet: { create: (x) => x, absoluteFill: {} }, useWindowDimensions: () => ({ width: 360, height: 800 }), AccessibilityInfo: { announceForAccessibility() {} } },
+    ...Object.fromEntries(['Icon', 'AudioButton', 'fx/FraseKaraoke'].map((n) => [`src/shared/ui/${n}.tsx`, { [n.split('/').pop()]: () => null }])),
+    'src/features/juegos/cazala/components/FraseMorph.tsx': { FraseMorph: () => null },
     'expo-linear-gradient': { LinearGradient: 'LinearGradient' },
     'src/theme/index.ts': new Proxy({}, { get: (_, k) => mundo.cargar('src/theme/motion.ts')[k] ?? cualquiera() }),
     'src/shared/hooks/useMovimientoReducido.ts': { useMovimientoReducido: () => false },
   });
   const { Hoja } = mundo.cargar('src/shared/ui/Hoja.tsx');
-  for (const posicion of ['centro', 'abajo']) {
+  const { ResultadoCaza } = mundo.cargar('src/features/juegos/cazala/components/ResultadoCaza.tsx');
+  const hoja = (posicion) => mundo.jsx(Hoja, { visible: true, posicion, velo: 'bloquea', filo: ['a', 'b'], children: null }, posicion);
+  const resultado = mundo.jsx(ResultadoCaza, { aciertos: 2, palabras: [], destacadas: new Set(), morphs: [], alAlto() {} });
+  for (const [posicion, elemento] of [['centro', hoja('centro')], ['abajo', hoja('abajo')], ['resultado de Cázala', resultado]]) {
     movimientos.length = 0;
-    mundo.montar(mundo.jsx(Hoja, { visible: true, posicion, velo: 'bloquea', filo: ['a', 'b'], children: null }, posicion));
+    mundo.montar(elemento);
     const sube = movimientos.find((m) => m.desde === 800);
     assert.equal(sube?.a.hasta, 0, 'la hoja no sube a su lugar');
     assert.equal(sube.a.resorte, undefined, `${posicion}: entra con resorte`);

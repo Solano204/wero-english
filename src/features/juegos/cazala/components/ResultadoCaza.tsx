@@ -4,7 +4,6 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withSpring,
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
@@ -22,7 +21,6 @@ import {
   font,
   motionDuration,
   motionEasing,
-  motionSpring,
   radius,
   sol,
   space,
@@ -49,7 +47,7 @@ interface Props {
 }
 
 /**
- * El resultado de una ronda de Cázala: una hoja compacta que sube sobre la parte baja de la lista, sin velo y sin
+ * El resultado de una ronda de Cázala: una hoja compacta que sube sin rebote sobre la parte baja de la lista, sin velo y sin
  * tapar la tarjeta de audio, cuando el veredicto ya se vio en sus renglones. «Las tres» o «N de 3», la frase con
  * las reducciones resaltadas y su karaoke, la forma completa de cada una (que se transforma al sonar), la frase
  * formal y la traducción con su audio. «Siguiente» vive en el pie fijo. Con «reducir movimiento» aparece con un
@@ -79,7 +77,7 @@ export function ResultadoCaza({
     // Espera a que el veredicto se vea en los renglones antes de subir.
     const espera = motionDuration.lento;
     if (reducido) opacidad.set(withDelay(espera, withTiming(1, { duration: motionDuration.base, easing: motionEasing.entrar })));
-    else y.set(withDelay(espera, withSpring(0, motionSpring.rebote)));
+    else y.set(withDelay(espera, withTiming(0, { duration: motionDuration.lento, easing: motionEasing.entrar })));
   }, [reducido, y, opacidad]);
 
   const alMontar = useEffectEvent(() => {
