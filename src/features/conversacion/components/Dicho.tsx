@@ -7,8 +7,7 @@ import { Icon } from '@/shared/ui';
 import { color, font, radius, space } from '@/theme';
 
 // Red is for mistakes made while talking to Wero (Javier's decision, 24 dec 2026). A suggestion uses the accent blue
-// and what is right, green. Colour never goes alone: the wrong words are also underlined, what was said before a
-// correction is struck through, and every note carries an icon and words.
+// and what is right, green. Colour never goes alone: the wrong words are also underlined and every note carries an icon and words.
 const TINTA: Record<ClaseError, string> = { error: color.wrong, sugerencia: color.accent };
 /** Behind the marked words: my bubble is blue, so red or blue letters need their own light ground to be read. */
 const FONDO: Record<ClaseError, string> = { error: color.wrongSoft, sugerencia: color.accentSoft };
@@ -19,16 +18,14 @@ function TextoMarcado({ tramos, mia }: { tramos: Tramo[]; mia: boolean }) {
     <Text style={[styles.linea, mia ? styles.lineaTu : styles.lineaWero]} accessibilityLanguage="en-US">
       {tramos.map((t, i) => {
         if (!t.clase) return t.texto;
-        const tinta = TINTA[t.clase];
-        // In Wero's answer: first what the person said, small and struck through, then the right form.
-        if (t.antes) {
+        if (!mia) {
           return (
-            <Text key={i}>
-              <Text style={[styles.antes, { color: tinta, textDecorationColor: tinta }]}>{t.antes}</Text>{' '}
-              <Text style={styles.bien}>{t.texto}</Text>
+            <Text key={i} style={styles.bien}>
+              {t.texto}
             </Text>
           );
         }
+        const tinta = TINTA[t.clase];
         return (
           <Text key={i} style={[styles.marcado, { color: tinta, textDecorationColor: tinta, backgroundColor: FONDO[t.clase] }]}>
             {t.texto}
@@ -170,7 +167,6 @@ const styles = StyleSheet.create({
   lineaWero: { backgroundColor: color.cardVidrio, color: color.text, borderBottomLeftRadius: space.xs },
   lineaTu: { backgroundColor: color.primario, color: color.onPrimario, borderBottomRightRadius: space.xs },
   marcado: { fontFamily: font.family.bodyStrong, textDecorationLine: 'underline' },
-  antes: { fontFamily: font.family.body, fontSize: font.size.sm, textDecorationLine: 'line-through' },
   bien: { fontFamily: font.family.bodyStrong, color: color.correct },
   tarjeta: { alignSelf: 'stretch', gap: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: color.wrongSoft, backgroundColor: color.cardVidrio },
   nota: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },

@@ -113,12 +113,10 @@ export interface Tramo {
   texto: string;
   /** Set on the pieces a mistake is about. */
   clase?: ClaseError;
-  /** Only in Wero's answer: what the person had said where Wero now says the right form. */
-  antes?: string;
 }
 
 /** Splits `texto` around the first whole-word appearance of each `buscado`. What is not found is simply not marked. */
-function partir(texto: string, marcas: readonly { buscado: string; clase: ClaseError; antes?: string }[]): Tramo[] {
+function partir(texto: string, marcas: readonly { buscado: string; clase: ClaseError }[]): Tramo[] {
   const halladas = marcas
     .map((m) => ({ ...m, i: posicionDe(texto, m.buscado), largo: m.buscado.trim().length }))
     .filter((m) => m.i >= 0)
@@ -128,7 +126,7 @@ function partir(texto: string, marcas: readonly { buscado: string; clase: ClaseE
   for (const m of halladas) {
     if (m.i < desde) continue;
     if (m.i > desde) tramos.push({ texto: texto.slice(desde, m.i) });
-    tramos.push({ texto: texto.slice(m.i, m.i + m.largo), clase: m.clase, ...(m.antes ? { antes: m.antes } : {}) });
+    tramos.push({ texto: texto.slice(m.i, m.i + m.largo), clase: m.clase });
     desde = m.i + m.largo;
   }
   if (desde < texto.length) tramos.push({ texto: texto.slice(desde) });
@@ -139,8 +137,8 @@ function partir(texto: string, marcas: readonly { buscado: string; clase: ClaseE
 export const tramosDeErrores = (texto: string, errores: readonly ErrorVoz[]): Tramo[] => partir(texto, errores.map((e) => ({ buscado: e.dijo, clase: e.clase })));
 
 /**
- * Wero's answer to a line that had mistakes: wherever Wero says a right form, what the person had said goes before it
- * ("doesn't" → "DON'T"). Only where the right form really appears in the answer.
+ * Wero's answer to a line that had mistakes: the right forms it says are set apart. Never with what the person had
+ * said: a common word ("like") is in many answers, and the wrong words looked as if Wero had said them (29 dec 2026).
  */
 export const tramosDeRespuesta = (texto: string, errores: readonly ErrorVoz[]): Tramo[] =>
-  partir(texto, errores.map((e) => ({ buscado: e.correcto, clase: e.clase, antes: e.dijo })));
+  partir(texto, errores.map((e) => ({ buscado: e.correcto, clase: e.clase })));
