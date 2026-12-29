@@ -32,6 +32,7 @@
     "check:errores": "node scripts/check-errores.mjs",
     "check:atoradas": "node scripts/check-atoradas.mjs",
     "check:componentes": "node scripts/check-componentes.mjs",
+    "check:inicio-palabra": "node --no-warnings scripts/check-inicio-palabra.mjs",
     "check:inicio": "node scripts/check-inicio.mjs",
     "check:vistos": "node scripts/check-vistos.mjs",
     "check:resumen-voz": "node scripts/check-resumen-voz.mjs",

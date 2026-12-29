@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { NOMBRE_MODO } from '@/domain/conversacionVoz';
 import { conteo } from '@/domain/texto';
 import { Mosaico } from '@/features/inicio/components/Mosaico';
 import { OfertaDescarga } from '@/features/inicio/components/OfertaDescarga';
@@ -42,7 +43,7 @@ function SigueClip({ clip, onPress }: { clip: NonNullable<Pendientes['clip']>; o
   );
 }
 
-/** Inicio, la primera pestaña: hablar con Wero, la rutina de hoy y accesos a lo demás. */
+/** Inicio, la primera pestaña: hablar con Wero, practicar una palabra, la rutina de hoy y accesos a lo demás. */
 export function InicioScreen() {
   const { nav, carga, pendientes, nombre, falloMigracion } = useInicio();
   const { datos } = carga;
@@ -68,6 +69,9 @@ export function InicioScreen() {
       ) : null}
 
       <TarjetaWero minutos={datos?.minutos} onEmpezar={() => nav.navigate('ConversacionVoz')} />
+      <View style={styles.mosaicos}>
+        <Mosaico titulo={NOMBRE_MODO.palabra} detalle="Elige una palabra o frase corta y Wero te ayuda a usarla" icono="target" tinte="marca" onPress={() => nav.navigate('PracticaPalabra')} />
+      </View>
 
       {carga.estado === 'error' ? (
         <ErrorCarga onReintentar={carga.reintentar} />
