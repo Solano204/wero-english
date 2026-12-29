@@ -1145,3 +1145,17 @@ Propuesta, sin aplicar:
 4. **Registro:** guardar por turno solo el motivo (cortada, cuota, tiempo, sin errores, corregido), sin texto.
 
 Capturas: `Downloads\wero-v7\capturas-voz-29dic.zip` (fuera del repo).
+
+### Arreglos del corrector (29 dic): Worker listo, SIN desplegar
+
+`/costos` cerró el turno 10: fue tiempo agotado (8 s), no cuota. En esa plática el corrector tuvo 1 falla de 13 y ninguna por cuota.
+
+1. **Cortada:** se quita solo la última frase incompleta y se corrige el resto. Si no queda nada, se salta. Un turno cortado no recibe «Bien dicho».
+2. **Sin respuesta:** 429 no se reintenta. Tiempo agotado, sin red, 500, 502 y 504 se piden una vez más. El 503 ya se pedía 4 veces por dentro y se queda igual. Si no se logra, el Worker manda `sin_revisar` y la app dice «No se pudo revisar esta frase». El APK 17 ignora ese aviso: hace falta un APK nuevo para verlo.
+3. **Dado por bueno:** reglas y ejemplos nuevos en el prompt, mismo nivel de pensamiento. Los ejemplos se parecen a los turnos 8 y 10, pero no son esas frases. «Bien dicho» ya no sale con español metido ni sin verbo. Límite: no hay diccionario, así que una palabra suelta como «ropa» depende del corrector.
+4. **Registro:** `/costos` trae `revisiones: [{turno, motivo}]`, sin texto. Una palabra suelta («Mmm») no se revisa y no aparece.
+
+- **Pruebas del Worker:** 8 nuevas (`test/turnos-sin-corregir.test.ts`); las 8 fallan con el código anterior. De las 128 de antes, 127 en verde y **1 en rojo, sin tocar**: «una frase que se quedó a la mitad… no se paga» exige saltarse un turno largo que trae oraciones completas antes del corte, justo lo que cambia el punto 1. Javier decide si se ajusta.
+- **Prueba de la app:** `check:sin-revisar`, 4 pruebas; falla con el código anterior.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic`.
+- **Pendiente (Javier):** desplegar y luego correr `Downloads\wero-v7\repite-turnos-29dic.ps1` (turnos 6, 8 y 10). Que el modelo real ya corrija el turno 8 está sin comprobar.
