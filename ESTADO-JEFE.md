@@ -1301,3 +1301,15 @@ Opciones 1 y 2, autorizadas por Javier. Respaldo: `Downloads\wero-v7\respaldo_wo
 - **Sin comprobar:** cuánto tiempo se ahorra y si cambia la calidad. Todo es simulado.
 - **App:** sin cambios de código en este punto; valen los 94 pasos en verde de la sección anterior.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1` (turno 3, máximo 2 llamadas, muestra el tiempo).
+
+### Seis reglas nuevas del corrector (29 dic): programado, SIN desplegar
+
+- **Turno 3 repetido con el código anterior:** 5.3 s de un límite de 12, 1 llamada, 27 correcciones. Rompía las seis reglas («clothes» → «topic», «este» → «um», el dicho recortado, el «no» perdido, «download a video» sin sujeto, «clothes of»).
+- **Instrucciones:** seis reglas que van antes que las demás y dos ejemplos nuevos. Mismo modelo y mismas llamadas.
+- **Código, solo lo que contradecía las reglas** (`src/corrector.ts`): se quitó «este» → «um» de la lista del Worker; «este» y «como» sueltos ya no provocan otra llamada ni «No se pudo revisar»; «de $200» suelto → «for $200»; la lista no usa una palabra marcada como «no se entendió».
+- **«No se entendió»:** viaja como «sugerencia», que la app ya no cuenta como error. En pantalla se lee «También puedes decir: no se entendió» hasta que la app tenga su propio texto.
+- **Pruebas:** 175 de 176. Nuevas en `test/seis-reglas.test.ts`, con el turno 3 y la respuesta real de antes.
+- **1 prueba vieja en rojo, sin editar, espera OK de Javier:** `test/espanol-suelto.test.ts:69` exige «este» → «um». Regla nueva: `['I want, este, the red one.', []]`.
+- **Sin comprobar:** si el modelo real obedece. Las pruebas usan respuestas simuladas.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_f`.
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1`.
