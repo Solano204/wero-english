@@ -1271,3 +1271,19 @@ Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
 - **Prueba ajustada en `check:palabra`:** rota de 11 formas (2 de catálogo, 4 de no repetir, 5 de la mezcla), falla en las 11 por sí sola.
 - **Resultado:** Worker 155 de 155, tipos bien. App: 93 de 93 pasos (tipos, lint, todos los `check:*`, dominio y auditoría de diseño). No corrí `presupuesto` porque arma el bundle: toca antes del próximo APK.
 - **Pendiente (Javier), en orden:** deploy del Worker y `Downloads\wero-v7\repite-turnos-1540.ps1`. La burbuja y «Al azar» llegan al teléfono hasta el próximo APK.
+
+### «Practica una palabra» en Inicio y reglas en los dos modos (29 dic): sin desplegar ni compilar
+
+- **Turnos 3 y 5 repetidos con el corrector real** (`repite-turnos-1540.json`): los dos BIEN, 2 llamadas. Turno 3: 23 correcciones, 6.0 s. Turno 5: 2 correcciones, 4.5 s.
+- **Inicio:** tarjeta nueva «Practica una palabra», «Elige una palabra o frase corta y Wero te ayuda a usarla», ícono de diana. Va debajo de «Hablar con Wero» y arriba de «Tu rutina de hoy», con la misma tarjeta que Clips y Shadowing, a todo el ancho. Abre la pantalla donde se elige la palabra. Prueba nueva: `check:inicio-palabra`, falla con el código anterior.
+- **Plática libre:** las 8 reglas ya aplicaban; no faltó nada y el código del Worker no cambió. El modo solo decide la instrucción de la palabra, quién habla primero, la bolsa de minutos y el registro.
+- **Prueba nueva del Worker:** `test/dos-modos.test.ts` corre las reglas en los dos modos (13 pruebas). Como no faltaba nada, pasa también con el código anterior; se rompió de 10 formas (4 solo en Plática libre) y falla en las 10.
+- **Burbuja de Wero:** igual en los dos modos, pero llega con el próximo APK.
+- **Resultado:** Worker 168 de 168. App: todos los pasos en verde, sin `presupuesto` (arma el bundle).
+- **Respaldo del Worker:** `Downloads\wero-v7\respaldo_worker_voz_29dic_d`.
+
+Propuesta para turnos aún más largos, sin aplicar. Todo sigue en 1 sola llamada:
+
+1. **Espera según el largo:** 8 s hasta 1,000 letras, y de ahí 1 s más por cada 300, con máximo de 20 s. La plática no espera al corrector, así que solo tarda más la nota. Si se cuelga con los minutos agotados, siguen valiendo los 3 s de despedida.
+2. **No pedir la frase completa corregida en turnos largos:** hoy el modelo vuelve a escribir todo el turno. En turnos largos solo sirve para descartar correcciones de una parte que ya estaba bien. Quitarla recorta la respuesta; cuánto tiempo ahorra hay que medirlo.
+3. **Recibir la respuesta por pedazos (streaming):** si se acaba el tiempo, se entregan las partes que ya llegaron en vez de «No se pudo revisar». Es el cambio más grande; solo si 1 y 2 no bastan.
