@@ -757,7 +757,7 @@ await prueba('corrección en pantalla: cada corrección se pinta en la burbuja d
   assert.equal(burbujaCon(p, arbol, "What's going?").filter((n) => n.texto === 'Se dice: ').length, 1, 'un error cuyas palabras no están en la frase no se pinta');
 });
 
-await prueba('corrección en pantalla: cuando Wero repite mi frase corregida, primero va lo que dije en rojo, chico y tachado, y enseguida lo correcto en verde', async () => {
+await prueba('corrección en pantalla: cuando Wero repite mi frase corregida, solo lo correcto va en verde: lo que dije no sale ahí, ni tachado', async () => {
   const p = await pantallaDeVoz();
   await hablando(p);
   p.g.socket.onmessage({ data: binario(oyo("We doesn't have a good relationship.")) });
@@ -769,15 +769,11 @@ await prueba('corrección en pantalla: cuando Wero repite mi frase corregida, pr
   arbol = await p.dibujar();
   deWero = burbujaCon(p, arbol, 'That is very honest of you.');
   const hojas = deWero.filter((n) => n.type === 'Text' && n.hijos?.length === 1 && n.hijos[0].texto !== undefined);
-  const iAntes = hojas.findIndex((n) => n.hijos[0].texto === "doesn't");
-  const iBien = hojas.findIndex((n) => n.hijos[0].texto === "DON'T");
-  assert.ok(iAntes >= 0 && iBien === iAntes + 1, 'lo que dije debe ir justo antes de la forma correcta');
-  const antes = estiloDe(hojas[iAntes]);
-  assert.equal(antes.color, p.g.color.riskStrong, 'lo que dije va en rojo');
-  assert.equal(antes.textDecorationLine, 'line-through', 'lo que dije va tachado: no puede depender solo del color');
-  const base = estiloDe(deWero.find((n) => n.type === 'Text' && n.props.accessibilityLanguage === 'en-US'));
-  assert.ok(antes.fontSize < base.fontSize, 'lo que dije va más chico que el resto');
-  assert.equal(estiloDe(hojas[iBien]).color, p.g.color.correct, 'lo correcto va en verde');
+  const bien = hojas.filter((n) => n.hijos[0].texto === "DON'T");
+  assert.equal(bien.length, 1, 'lo correcto se distingue del resto');
+  assert.equal(estiloDe(bien[0]).color, p.g.color.correct, 'lo correcto va en verde');
+  assert.ok(!deWero.some((n) => n.texto?.includes("doesn't")), 'Wero no dijo «doesn\'t»');
+  assert.ok(!deWero.some((n) => estiloDe(n).textDecorationLine), 'nada va tachado en la respuesta de Wero');
   // "go" inside "going" is not the right form being said.
   p.g.socket.onmessage({ data: binario(oyo('We goes there.')) });
   p.g.socket.onmessage({ data: binario(dijo('Are you going today?', { turnComplete: true })) });
