@@ -1171,3 +1171,24 @@ APK de 198.4 MB instalado encima del 17 en el POCO a las 14:54, sin borrar datos
 - **Trae:** el aviso «No se pudo revisar esta frase» en las conversaciones con Wero.
 - **Comprobado:** abre sin cerrarse y conserva la fecha de primera instalación (23 dic).
 - **Falta ver en el teléfono:** el aviso mismo. Solo sale cuando el corrector no contesta en una plática real; por ahora lo cubre `check:sin-revisar`.
+
+### Diagnóstico: textos largos sin corregir, plática de las 15:07 (29 dic, APK 18)
+
+«Better than ever», 10 turnos de la persona. No se inició voz ni se cambió nada.
+
+- **Causa principal, por descarte:** el corrector contesta, pero en turnos largos encuentra poco o nada. Ningún turno quedó cortado (los 10 lo confirman con `quedoCortada`) y en ninguno salió «No se pudo revisar». Los turnos 1, 3 y 8 quedaron sin nota porque el corrector no marcó errores y la regla del español quitó el «Bien dicho». El 7 recibió un «Bien dicho» equivocado («the only way that I has», «enfriarla»). El 2, el 4 y el 5 traen 1 sola corrección y tenían más errores. Falta confirmarlo con `/costos`.
+- **Por qué:** un turno largo va entero en 1 llamada (`correctorPartir: false`, por la llave gratis) y con pensamiento MINIMAL.
+- **Interrupciones:** en esta plática hay 1 caso visible: «Uh», contesta Wero, y la persona sigue. La pantalla no guarda tiempos, así que no se puede medir la pausa.
+- **Fin de turno:** solo está puesto `startOfSpeechSensitivity: LOW`. Los demás van de fábrica: `endOfSpeechSensitivity` HIGH, `silenceDurationMs` unos 800 ms (documentación de Google); `prefixPaddingMs` sin poner. `gemini-live-1` sí admite ajustarlos.
+- **Corrección y traducción:** no se cancelan aunque Wero hable o la persona siga. Lo que dice la persona nunca se traduce, por diseño: solo se traduce a Wero.
+- **Pedazos seguidos:** se corrigen por separado. Un pedazo de 1 palabra no se revisa.
+- **Fallo encontrado:** si se acaban los minutos con la persona hablando, ese último turno no se revisa ni se registra.
+
+Plan propuesto, sin aplicar:
+
+1. **Turnos largos:** mandar el turno dividido en partes numeradas, en la misma llamada, y pedir un resultado por cada parte. Si trae español y el corrector no marcó nada, no quedarse callado.
+2. **Fin de turno:** `silenceDurationMs` 1200 y `endOfSpeechSensitivity` LOW. Subir a 1500 solo si todavía interrumpe.
+3. **Pedazos seguidos:** si Wero fue interrumpido, revisar el segundo pedazo con el primero como contexto. Cada nota sigue en su burbuja y no hace falta APK.
+4. **Último turno:** revisarlo también cuando se acaban los minutos.
+
+Pendiente (Javier): correr `Downloads\wero-v7\motivos-voz-29dic-15h.ps1`. Capturas: `Downloads\wero-v7\capturas-voz-29dic-15h.zip` (fuera del repo).
