@@ -1203,10 +1203,10 @@ Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
 4. **Pedazos seguidos:** si Wero fue interrumpido, el segundo pedazo lleva el primero como contexto. Cada nota sigue en su burbuja.
 5. **Último turno:** se revisa también cuando se acaban los minutos. Si no llega en 3 s, se avisa.
 
-- **Pruebas:** 146 de 147. Las 10 nuevas (`test/turnos-largos.test.ts`) fallan todas con el código anterior, y cada punto roto a propósito hace fallar alguna.
-- **En rojo, sin tocar, falta OK de Javier:** «setup: el modelo de voz ya no reporta correcciones…» (`test/logica.test.ts:896`). Exige que la detección de voz lleve solo `startOfSpeechSensitivity: LOW`; choca con el punto 3.
+- **Pruebas:** 147 de 147 en verde. Las 10 nuevas (`test/turnos-largos.test.ts`) fallan todas con el código anterior, y cada punto roto a propósito hace fallar alguna.
+- **Prueba vieja ajustada, con OK de Javier:** «setup: el modelo de voz ya no reporta correcciones…» (`test/logica.test.ts:896`). Ahora exige `startOfSpeechSensitivity: 'START_SENSITIVITY_LOW'`, `endOfSpeechSensitivity: 'END_SENSITIVITY_LOW'` y `silenceDurationMs: 1200`, exactos. Rota a propósito de 5 formas (sin cada uno de los tres valores, con 1199 y con 1500), falla en las 5.
 - **Cambios de comportamiento:** una frase entera en español también recibe su versión en inglés. Un final cortado que trae español ya no se quita, para que ese español no se pierda.
 - **Límites:** una palabra sola («enfriarla») no se revisa. El Worker reconoce el español por palabras comunes, acentos y terminaciones, sin diccionario: una palabra como «ropa» depende de que el corrector la vea. En un turno largo con otras correcciones, una palabra que el corrector no vea se queda sin nota.
 - **Sin comprobar:** todo es simulado. Falta ver qué contesta el modelo real y cuánto tarda (espera máxima: 8 s).
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_b`.
-- **Pendiente (Javier), en orden:** OK de la prueba, deploy y `Downloads\wero-v7\repite-turnos-15h.ps1` (turnos 1, 3, 7 y 8, máximo 8 llamadas; probado solo con servidores simulados).
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turnos-15h.ps1` (turnos 1, 3, 7 y 8, máximo 8 llamadas; probado solo con servidores simulados).
