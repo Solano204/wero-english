@@ -45,7 +45,34 @@ export function sugerencias(historial: readonly ConversacionVoz[], lista: readon
   return elegidas.slice(0, MAX_SUGERENCIAS);
 }
 
-/** The first of these phrases of the vocabulary that can be practiced and is not the one already chosen. */
-export function primeraPracticable(frases: readonly string[], actual: string): string | null {
-  return frases.map(palabraLimpia).find((p) => p !== null && !AINT.test(p) && !misma(p, actual.trim())) ?? null;
+/** «Al azar» never gives again one of the last this many of the account. */
+export const SIN_REPETIR = 20;
+/** New ones between two of review (already seen, not mastered). */
+const NUEVAS_POR_REPASO = 2;
+
+export interface AlAzar {
+  frase: string;
+  repaso: boolean;
+}
+
+/** Whether the next one is of review, by the last ones given (oldest first). */
+export const tocaRepaso = (ultimas: readonly AlAzar[]): boolean =>
+  ultimas.length >= NUEVAS_POR_REPASO && !ultimas.slice(-NUEVAS_POR_REPASO).some((u) => u.repaso);
+
+/** The first of these phrases that can be practiced, is not the one already written and is not among the last ones. */
+export function elegirAlAzar(filas: readonly { phrase: string; repaso: number }[], actual: string, ultimas: readonly AlAzar[]): AlAzar | null {
+  const vistas = [actual.trim(), ...ultimas.map((u) => u.frase)];
+  for (const f of filas) {
+    const frase = palabraLimpia(f.phrase);
+    if (frase !== null && !AINT.test(frase) && !vistas.some((v) => misma(v, frase))) return { frase, repaso: f.repaso === 1 };
+  }
+  return null;
+}
+
+export const conUltima = (ultimas: readonly AlAzar[], nueva: AlAzar): AlAzar[] => [...ultimas, nueva].slice(-SIN_REPETIR);
+
+/** What was read back from the phone, trusting nothing. */
+export function ultimasValidas(crudo: unknown): AlAzar[] {
+  const validas = Array.isArray(crudo) ? crudo.filter((u): u is AlAzar => typeof u?.frase === 'string' && typeof u?.repaso === 'boolean') : [];
+  return validas.slice(-SIN_REPETIR);
 }

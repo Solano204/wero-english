@@ -4,7 +4,7 @@
  *   npm run check:palabra
  *
  *  - qué se puede practicar, «Mis difíciles» y sus sugerencias (src/domain/palabraVoz.ts);
- *  - «Al azar» sale del Vocabulario real, primero lo visto sin dominar, sin groserías ni «ain't»;
+ *  - «Al azar» sale del Vocabulario real, sin repetir las últimas 20, 1 de repaso por cada 2 nuevas, sin groserías ni «ain't»;
  *  - la prueba gratis tiene una bolsa por modo y un plan de paga comparte la suya, contra SQLite;
  *  - la palabra viaja al abrir, nada de lo primero que dice Wero se pierde y todo cobra a su bolsa;
  *  - las pantallas: elegir, la palabra fija, el cierre que ofrece el otro modo y el botón apagado que se lee.
@@ -99,20 +99,62 @@ await prueba('«Al azar»: del Vocabulario limpio, cortas, sin groserías, sin r
   assert.ok(ain.length > 0, 'el catálogo ya no trae «ain’t»: esta prueba no prueba nada');
 });
 
-await prueba('«Al azar»: primero lo que ya vio y no domina; lo dominado y lo guardado sin estudiar no tienen prioridad', () => {
-  const cortas = entries.filter((e) => e.is_canonical && !e.revisar && e.tipo === 'palabra' && e.vulgaridad + e.vulgaridad_en + e.vulgaridad_es === 0 && /^[A-Za-z]+$/.test(e.phrase));
-  const [vista1, vista2, dominada, guardada] = cortas;
-  tarjeta(2, vista1.id, true, 0);
-  tarjeta(2, vista2.id, true, 0);
-  tarjeta(2, dominada.id, true, 1);
-  tarjeta(2, guardada.id, false, 0);
-  for (let i = 0; i < 4; i++) {
-    const f = azar(2);
-    assert.deepEqual(new Set(f.slice(0, 2)), new Set([vista1.phrase, vista2.phrase]));
+const discoAzar = new Map();
+globalThis.__azar = {
+  disco: { getItem: async (k) => discoAzar.get(k) ?? null, setItem: async (k, v) => { discoAzar.set(k, v); } },
+  db: { getAllAsync: async (sql, p) => filas(sql, p) },
+};
+const { palabraAlAzar } = await importarTs('src/data/repos/palabraAzar.ts', {
+  'src/data/cliente.ts': 'export const getDb = async () => globalThis.__azar.db;',
+  '@react-native-async-storage/async-storage': 'export default globalThis.__azar.disco;',
+});
+
+await prueba('«Al azar»: de todo el catálogo corto con Modo limpio, sin repetir las últimas 20 de la cuenta, y 1 de repaso por cada 2 nuevas', async () => {
+  const limpias = entries.filter((e) => e.is_canonical && !e.revisar && !e.especializado && e.tipo !== 'regla_fonetica' && e.vulgaridad + e.vulgaridad_en + e.vulgaridad_es === 0 && e.word_count <= 3 && e.phrase.length <= P.PALABRA_MAX && !/\bain['’]t\b/i.test(e.phrase));
+  const palabras = limpias.filter((e) => e.tipo === 'palabra' && /^[A-Za-z]+$/.test(e.phrase) && limpias.filter((o) => P.palabraLimpia(o.phrase)?.toLowerCase() === e.phrase.toLowerCase()).length === 1);
+  const vistas = (usuario, desde, n, dominada = 0) => palabras.slice(desde, desde + n).map((e) => { tarjeta(usuario, e.id, true, dominada); return e.phrase; });
+  const tocar = async (usuario, n) => { const s = []; for (let i = 0; i < n; i++) s.push(await palabraAlAzar(usuario, s.at(-1) ?? '')); return s; };
+  const sinRepetir = (s) => s.forEach((f, i) => assert.ok(f && !s.slice(Math.max(0, i - 20), i).includes(f), `«${f}» salió otra vez en menos de 20`));
+
+  db.run("INSERT INTO usuario (id, username, pass_hash, pass_salt, created_at) VALUES (3, 'tres', '', '', 0), (4, 'cuatro', '', '', 0), (5, 'cinco', '', '', 0);");
+  // Account 2: 30 of review, 5 mastered and 5 saved without studying them (still new).
+  const repaso = new Set(vistas(2, 0, 30));
+  const dominadas = new Set(vistas(2, 30, 5, 1));
+  for (const e of palabras.slice(35, 40)) tarjeta(2, e.id, false, 0);
+  // The whole short, clean catalog can come out, on either turn.
+  for (const toca of [true, false]) {
+    const q = consultaAzar(2, toca);
+    const todas = filas(q.sql, [...q.params.slice(0, -1), entries.length]).map((f) => f.phrase);
+    assert.deepEqual(new Set(todas), new Set(limpias.map((e) => e.phrase)));
+    assert.deepEqual(new Set(todas.slice(-5)), dominadas, 'lo dominado no es ni repaso ni nuevo: va al final');
   }
-  assert.equal(P.primeraPracticable([vista1.phrase, vista2.phrase], `${vista1.phrase.toUpperCase()} `), P.palabraLimpia(vista2.phrase), 'tocar otra vez da otra');
-  assert.equal(P.primeraPracticable(["I ain't", '24/7', 'Fly!'], ''), 'Fly');
-  assert.equal(P.primeraPracticable([], ''), null);
+  const dos = await tocar(2, 150);
+  sinRepetir(dos);
+  assert.ok(new Set(dos).size > 80, `solo ${new Set(dos).size} distintas en 150`);
+  const permitidas = new Set(limpias.map((e) => P.palabraLimpia(e.phrase)));
+  assert.ok(dos.every((f) => permitidas.has(f)));
+  assert.deepEqual(dos.map((f) => repaso.has(f)), dos.map((_, i) => i % 3 === 2), 'dos nuevas y una de repaso, siempre');
+
+  // Few of review: they wait their 20, and new ones take their place.
+  const pocas = new Set(vistas(3, 0, 2));
+  const tres = await tocar(3, 60);
+  sinRepetir(tres);
+  assert.ok(tres.filter((f) => pocas.has(f)).length >= 4, 'las de repaso vuelven cuando ya pasaron 20');
+  // None of review: all new.
+  const cuatro = await tocar(4, 60);
+  sinRepetir(cuatro);
+  assert.equal(new Set([...discoAzar.keys()]).size, 3, 'cada cuenta guarda las suyas');
+  for (const v of discoAzar.values()) assert.equal(JSON.parse(v).length, 20);
+  assert.ok(JSON.parse(discoAzar.get('wero:ultimas-al-azar:4')).every((u) => u.repaso === false));
+  // Quick taps are not answered with the same one.
+  sinRepetir(await Promise.all(Array.from({ length: 15 }, () => palabraAlAzar(5, ''))));
+  assert.equal(JSON.parse(discoAzar.get('wero:ultimas-al-azar:5')).length, 15, 'cada toque rápido cuenta el anterior');
+
+  const fila = (phrase) => ({ phrase, repaso: 0 });
+  assert.equal(P.elegirAlAzar([fila("I ain't"), fila('24/7'), fila('Fly!')], '', [])?.frase, 'Fly');
+  assert.equal(P.elegirAlAzar([fila('Fly!'), fila('Go')], 'FLY ', [])?.frase, 'Go');
+  assert.equal(P.elegirAlAzar([fila('Go')], '', [{ frase: 'go', repaso: false }]), null);
+  assert.deepEqual(P.ultimasValidas([{ frase: 'Go', repaso: true }, { frase: 1 }, null, 'x']), [{ frase: 'Go', repaso: true }]);
 });
 
 globalThis.__db = {

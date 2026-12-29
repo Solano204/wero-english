@@ -42,6 +42,7 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).
     `wero:nuevas-sin-contestar:${usuarioId}`,
+    `wero:ultimas-al-azar:${usuarioId}`,
     CLAVE_ANUNCIOS,
   ]);
 }
