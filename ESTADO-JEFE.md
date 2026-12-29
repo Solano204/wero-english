@@ -1146,7 +1146,7 @@ Propuesta, sin aplicar:
 
 Capturas: `Downloads\wero-v7\capturas-voz-29dic.zip` (fuera del repo).
 
-### Arreglos del corrector (29 dic): Worker listo, SIN desplegar
+### Arreglos del corrector (29 dic): Worker desplegado
 
 `/costos` cerró el turno 10: fue tiempo agotado (8 s), no cuota. En esa plática el corrector tuvo 1 falla de 13 y ninguna por cuota.
 
@@ -1161,4 +1161,13 @@ Capturas: `Downloads\wero-v7\capturas-voz-29dic.zip` (fuera del repo).
 - **Una frase larga, 1 sola llamada:** un turno de más de 200 letras que al recortarse quedaba en menos se podía pedir 2 veces si la corrección no cuadraba. Ahora cuenta el largo original. Solo se repite por tiempo agotado, 5xx o una opción rechazada (400).
 - **Prueba de la app:** `check:sin-revisar`, 4 pruebas; falla con el código anterior.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic`.
-- **Pendiente (Javier):** desplegar y luego correr `Downloads\wero-v7\repite-turnos-29dic.ps1` (turnos 6, 8 y 10). Que el modelo real ya corrija el turno 8 está sin comprobar.
+- **Desplegado por Javier (a362550e).** Repetición contra el corrector real: turnos 6, 8 y 10 corregidos, con 5 llamadas.
+- **Detalle menor, sin cambiar:** en el turno 8 propone «sporty one» y la frase queda «more sporty one»; lo natural es «more like a sporty one».
+
+### APK versionCode 18 (29 dic)
+
+APK de 198.4 MB instalado encima del 17 en el POCO a las 14:54, sin borrar datos ni tocar cuentas. No se inició voz.
+
+- **Trae:** el aviso «No se pudo revisar esta frase» en las conversaciones con Wero.
+- **Comprobado:** abre sin cerrarse y conserva la fecha de primera instalación (23 dic).
+- **Falta ver en el teléfono:** el aviso mismo. Solo sale cuando el corrector no contesta en una plática real; por ahora lo cubre `check:sin-revisar`.
