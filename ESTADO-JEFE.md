@@ -1258,3 +1258,16 @@ Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
 **«Al azar» en «Practica una palabra»** (solo investigado): sale del catálogo, con 984 frases posibles, y el azar es real. Pero lo ya visto y no dominado va siempre primero: con 2 frases así, solo salen esas 2. Cambiarlo choca con `check:palabra` («Al azar: primero lo que ya vio y no domina…»).
 
 - **Pendiente (Javier), en orden:** OK a las pruebas, deploy y `Downloads\wero-v7\repite-turnos-1540.ps1` (turnos 3 y 5, máximo 4 llamadas; probado solo con servidores simulados).
+
+### Pruebas ajustadas y «Al azar» nuevo (29 dic): LISTO PARA DEPLOY, sin desplegar ni compilar
+
+- **Las 4 pruebas que chocaban** ya exigen la regla autorizada por Javier, y cada una falla al romper el código a propósito: 1837 (sin «o sea», con otro inglés, sin la lista), partes («de» con otro inglés, sin la lista), pausas (1200 ms, final HIGH) y burbuja de Wero (con la palabra de la persona, tachado, sin verde).
+- **«Al azar»** (`palabraAzar.ts`, `palabraAzarSql.ts`, `palabraVoz.ts`, `ultimasAlAzar.ts`):
+  - Todo el catálogo de hasta 3 palabras, siempre con Modo limpio. Siguen fuera, como antes, las especializadas, las reglas de pronunciación y «ain't».
+  - Nunca repite las últimas 20 de la cuenta. Se guardan en el teléfono y «Borrar mis datos» se las lleva.
+  - Dos nuevas y una de repaso, en ese orden. Sin de repaso, todas nuevas.
+  - Si hay pocas de repaso, esperan sus 20 y mientras salen nuevas: no repetir manda sobre la mezcla.
+  - Lo guardado sin estudiar cuenta como nuevo. Lo dominado solo sale si ya no queda nada más.
+- **Prueba ajustada en `check:palabra`:** rota de 11 formas (2 de catálogo, 4 de no repetir, 5 de la mezcla), falla en las 11 por sí sola.
+- **Resultado:** Worker 155 de 155, tipos bien. App: 93 de 93 pasos (tipos, lint, todos los `check:*`, dominio y auditoría de diseño). No corrí `presupuesto` porque arma el bundle: toca antes del próximo APK.
+- **Pendiente (Javier), en orden:** deploy del Worker y `Downloads\wero-v7\repite-turnos-1540.ps1`. La burbuja y «Al azar» llegan al teléfono hasta el próximo APK.
