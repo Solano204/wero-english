@@ -68,6 +68,16 @@ function NotaBien() {
   );
 }
 
+/** The sentence could not be reviewed: it is said, so that silence is never read as "it was fine". */
+function NotaSinRevisar() {
+  return (
+    <View style={styles.nota}>
+      <Icon name="info" size="sm" color={color.textMuted} />
+      <Text style={styles.notaTexto}>No se pudo revisar esta frase</Text>
+    </View>
+  );
+}
+
 /** One line of the conversation: the person on the right, Wero on the left. Only the lines that change are drawn again. */
 const Renglon = memo(function Renglon({ linea, respondeA }: { linea: LineaVoz; respondeA?: ErrorVoz[] }) {
   const mia = linea.quien === 'tu';
@@ -91,6 +101,7 @@ const Renglon = memo(function Renglon({ linea, respondeA }: { linea: LineaVoz; r
         </View>
       ) : null}
       {errores?.length === 0 ? <NotaBien /> : null}
+      {linea.sinRevisar && !errores ? <NotaSinRevisar /> : null}
       {linea.interrumpida ? <Text style={styles.interrumpida}>Se interrumpió</Text> : null}
     </View>
   );

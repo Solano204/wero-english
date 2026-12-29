@@ -31,6 +31,8 @@ export interface LineaVoz {
   turno?: number;
   /** Only on the person's lines, once the corrector reviewed them: what it found. Empty: it was fine. */
   errores?: ErrorVoz[];
+  /** Only on the person's lines: the Worker tried to review it and could not. */
+  sinRevisar?: boolean;
   /** Only on Wero's lines: the same in Spanish, once the Worker translated it. */
   es?: string;
   /** Only on Wero's lines: it was cut off before finishing (the model heard someone speak over it). */
@@ -82,18 +84,21 @@ export function posicionDe(texto: string, buscado: string): number {
   return -1;
 }
 
+const esTurno = (l: LineaVoz, turno: number, dijo: string): boolean => l.quien === 'tu' && l.turno === turno && textoVisible(l) === dijo;
+
 /**
  * The corrector's review of one turn goes to the line of exactly that turn, and only if that line still says what was
  * reviewed: a note must never land on another sentence (it did on 24 dec 2026). Mistakes whose words are not in the
  * line are dropped. If the turn is not there, nothing changes.
  */
 export function anotarRevision(lineas: readonly LineaVoz[], turno: number, dijo: string, errores: readonly ErrorVoz[]): LineaVoz[] {
-  const i = lineas.findIndex((l) => l.quien === 'tu' && l.turno === turno);
-  const linea = lineas[i];
-  if (!linea || textoVisible(linea) !== dijo) return [...lineas];
   const suyos = errores.filter((e) => posicionDe(dijo, e.dijo) >= 0);
-  return lineas.map((l, k) => (k === i ? { ...l, errores: suyos } : l));
+  return lineas.map((l) => (esTurno(l, turno, dijo) ? { ...l, errores: suyos } : l));
 }
+
+/** That turn could not be reviewed: its line says so, with the same care as a review. */
+export const anotarSinRevisar = (lineas: readonly LineaVoz[], turno: number, dijo: string): LineaVoz[] =>
+  lineas.map((l) => (esTurno(l, turno, dijo) ? { ...l, sinRevisar: true } : l));
 
 /**
  * The translation goes to the line of Wero's that says exactly what was translated; the newest, if it said it twice.

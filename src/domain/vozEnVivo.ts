@@ -26,6 +26,8 @@ export type EventoVoz =
    * `errores` everything it found (empty: it was fine).
    */
   | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] }
+  /** The Worker could not review that turn (no quota, no answer). */
+  | { tipo: 'sin_revisar'; turno: number; dijo: string }
   /** What Wero said in one line (`dijo`), in Spanish. */
   | { tipo: 'traduccion'; dijo: string; es: string }
   /** `detalle`: who closed and why, as the Worker tells it ("modelo · 1011 · Internal error"). Empty when unknown. */
@@ -121,12 +123,17 @@ function errorDe(v: unknown): ErrorVoz | null {
   return e.dijo !== '' && e.correcto !== '' && e.porque !== '' ? e : null;
 }
 
+/** Which turn of the person a message of the Worker is about, and what it said. */
+function turnoDe({ turno, dijo }: Record<string, unknown>): { turno: number; dijo: string } | null {
+  return typeof turno === 'number' && Number.isInteger(turno) && turno >= 1 && typeof dijo === 'string' ? { turno, dijo } : null;
+}
+
 /** The corrector's review of a turn, as the Worker sends it. Anything that is not one is nothing. */
 export function revisionDe(json: Record<string, unknown>): Extract<EventoVoz, { tipo: 'revision' }> | null {
-  if (typeof json.turno !== 'number' || !Number.isInteger(json.turno) || json.turno < 1) return null;
-  if (typeof json.dijo !== 'string' || !Array.isArray(json.errores)) return null;
+  const turno = turnoDe(json);
+  if (!turno || !Array.isArray(json.errores)) return null;
   const errores = json.errores.map(errorDe).filter((e): e is ErrorVoz => e !== null);
-  return { tipo: 'revision', turno: json.turno, dijo: json.dijo, errores };
+  return { tipo: 'revision', ...turno, errores };
 }
 
 /** The translation of a line of Wero's, as the Worker sends it. */
@@ -155,6 +162,10 @@ export function leerMensaje(data: unknown): EventoVoz[] {
   if (json.wero === 'correccion') {
     const revision = revisionDe(json);
     return revision ? [revision] : [];
+  }
+  if (json.wero === 'sin_revisar') {
+    const turno = turnoDe(json);
+    return turno ? [{ tipo: 'sin_revisar', ...turno }] : [];
   }
   if (json.wero === 'traduccion') return traduccionDe(json);
   const eventos: EventoVoz[] = [];

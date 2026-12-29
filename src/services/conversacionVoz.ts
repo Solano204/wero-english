@@ -31,6 +31,7 @@ export type SucesoVoz =
   | { tipo: 'turno' }
   | { tipo: 'interrumpido' }
   | { tipo: 'revision'; turno: number; dijo: string; errores: ErrorVoz[] }
+  | { tipo: 'sin_revisar'; turno: number; dijo: string }
   | { tipo: 'traduccion'; dijo: string; es: string };
 export type ResultadoConexion =
   | { ok: true; cerrar: () => void; saldo: SaldoServidor }
@@ -280,7 +281,7 @@ export async function abrirConversacion(
       } else if (e.tipo === 'audio') e.trozos.forEach(piezas.audio.reproducir);
       else if (e.tipo === 'texto') alSuceso({ tipo: 'texto', quien: e.quien, texto: e.texto });
       else if (e.tipo === 'turno') alSuceso({ tipo: 'turno' });
-      else if (e.tipo === 'revision' || e.tipo === 'traduccion') alSuceso(e);
+      else if (e.tipo === 'revision' || e.tipo === 'sin_revisar' || e.tipo === 'traduccion') alSuceso(e);
     };
 
     try {

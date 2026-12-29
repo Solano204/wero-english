@@ -101,6 +101,7 @@
     "check:medio-en-v2": "node scripts/check-medio-en-v2.mjs",
     "check:contador-fonemas": "node scripts/check-contador-fonemas.mjs",
     "check:medios-huerfanos": "node scripts/check-medios-huerfanos.mjs",
+    "check:sin-revisar": "node --no-warnings scripts/check-sin-revisar.mjs",
     "check:voz-en-vivo": "node scripts/check-voz-en-vivo.mjs",
     "check:medio-vivo": "node scripts/check-medio-vivo.mjs",
     "check:onboarding": "node scripts/check-onboarding.mjs",
