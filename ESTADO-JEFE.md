@@ -1287,3 +1287,17 @@ Propuesta para turnos aún más largos, sin aplicar. Todo sigue en 1 sola llamad
 1. **Espera según el largo:** 8 s hasta 1,000 letras, y de ahí 1 s más por cada 300, con máximo de 20 s. La plática no espera al corrector, así que solo tarda más la nota. Si se cuelga con los minutos agotados, siguen valiendo los 3 s de despedida.
 2. **No pedir la frase completa corregida en turnos largos:** hoy el modelo vuelve a escribir todo el turno. En turnos largos solo sirve para descartar correcciones de una parte que ya estaba bien. Quitarla recorta la respuesta; cuánto tiempo ahorra hay que medirlo.
 3. **Recibir la respuesta por pedazos (streaming):** si se acaba el tiempo, se entregan las partes que ya llegaron en vez de «No se pudo revisar». Es el cambio más grande; solo si 1 y 2 no bastan.
+
+### Tiempo de los turnos muy largos (29 dic): programado, SIN desplegar
+
+Opciones 1 y 2, autorizadas por Javier. Respaldo: `Downloads\wero-v7\respaldo_worker_voz_29dic_e`. No hace falta APK.
+
+1. **Espera según el largo:** 8 s hasta 1,000 letras, 1 s más por cada 300, máximo 20 s. El turno 3 de las 15:40 (2,186 letras) pasa de 8 a 12 s. Sigue siendo 1 sola llamada.
+2. **Frase completa corregida:** ya no se pide en turnos de más de 200 letras, el umbral que ya los marcaba como largos (`LARGO_PIEZA`). Hasta 200 se pide igual que antes, también entre 121 y 200, que ya van por partes numeradas.
+3. **Para medir:** `/voz/admin/corrector`, con `llamadas`, también dice cuánto espera (`limiteMs`).
+
+- **Pruebas:** Worker 171 de 171, sin choques con las viejas (los casos del 26 dic siguen iguales). Las 3 nuevas están en `test/turnos-tiempo.test.ts`: 2 fallan con el código anterior y la tercera cuida que los turnos cortos se sigan revisando dos veces cuando cambia el sentido. Roto de 8 formas, falla en las 8.
+- **Qué se pierde en turnos largos:** si el modelo marcaba un error en una parte que él mismo había dejado igual, esa nota se descartaba. Sin la frase completa ese filtro ya no actúa ahí: hay que ver si aparecen notas de más.
+- **Sin comprobar:** cuánto tiempo se ahorra y si cambia la calidad. Todo es simulado.
+- **App:** sin cambios de código en este punto; valen los 94 pasos en verde de la sección anterior.
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1` (turno 3, máximo 2 llamadas, muestra el tiempo).
