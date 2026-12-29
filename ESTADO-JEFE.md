@@ -1210,3 +1210,23 @@ Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
 - **Sin comprobar:** todo es simulado. Falta ver qué contesta el modelo real y cuánto tarda (espera máxima: 8 s).
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_b`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turnos-15h.ps1` (turnos 1, 3, 7 y 8, máximo 8 llamadas; probado solo con servidores simulados).
+
+### Plática de las 15:40 (29 dic, Worker f5752df2, APK 18): revisión sin cambios
+
+«Better than ever», 5 turnos de la persona. No se inició voz ni se cambió nada.
+
+| Turno | Letras | Texto | Qué salió | Español sin inglés |
+|---|---|---|---|---|
+| 1 | 35 | «Okay, the first example I would say» | 1 corrección, equivocada («would say is») | No |
+| 2 | 63 | «Hold on. I would say that is my channel are getting good views.» | 1 corrección | No |
+| 3 | 2186 | «Okay, the type of video basically I'm going to tell you my history…» | 15 correcciones, el tope | Sí: «a veces», «Entonces», «de $200», «tú sabes estas, ¿cómo se llama? Estas». El dicho «el que poco aprieta…» quedó a medias |
+| 4 | 106 | «Yeah, I could say that my they are better than ever right now…» | 1 corrección | No |
+| 5 | 392 | «Yeah, I'm going to still make the same, you know what I'm saying?…» | 7 correcciones | Sí: «sabes» (en «you sabes») |
+
+- **Sin nota:** 0 de 5. A las 15:07 fueron 5 de 10 (1, 3, 6, 8 y 10), más un «Bien dicho» equivocado (7). «No se pudo revisar»: 0 en las dos.
+- **Partido por interrupción:** 1 caso, turnos 1 y 2. Wero contestó «Take your time, I am listening» y la persona siguió con «Hold on. I would say…». A las 15:07 también hubo 1. La pantalla no guarda tiempos, así que no se sabe cuánto duró la pausa.
+- **Tope de 15:** `unirErrores` corta por orden y no aparta lugar para el español. La nota 15 es «después lo que hago»; nada de lo que sigue quedó marcado, ni en español ni en inglés («best results»). Eso apunta al tope, pero la respuesta del corrector no se guarda. «a veces», «Entonces», «de» y «sabes» están antes de ese corte o en un turno con lugar: ahí el corrector no los marcó.
+- **Correcciones equivocadas:** turno 1, por ser una frase a medias. Turno 5, «I don't I don't» marcado como error: es una repetición y la instrucción pide no marcarlas.
+- **En la app:** en la burbuja de Wero sale «como» y «Este el» tachados junto a «like» y «this». Es el resaltado de la corrección anterior, pero parece que Wero lo dijo.
+- **Repetición con el corrector real** (`repite-turnos-15h.json`): 5 llamadas, entre 1.1 y 3.4 s. Los turnos 1, 3, 7 y 8 con todo su español en inglés. El 7 salió REVISAR solo porque marcó «has» y el script buscaba «I has».
+- **Capturas:** `Downloads\wero-v7\capturas-voz-29dic-1540.zip` (fuera del repo).
