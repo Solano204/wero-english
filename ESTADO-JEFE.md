@@ -1121,3 +1121,27 @@ APK de 198.4 MB instalado encima del 16 en el POCO, sin borrar datos ni tocar cu
 - **Red:** wifi y datos apagados 63 s (16:09:17 a 16:10:20) y prendidos de nuevo.
 
 Capturas: `Downloads\wero-v7\capturas-apk17-28dic.zip` (fuera del repo).
+
+### Diagnóstico: turnos sin corregir en «Practica una palabra» (29 dic)
+
+Conversación de «You look sharp», 15 turnos de la persona: 9 con corrección o sugerencia, 3 con «Bien dicho» y 3 sin nota. Tres fallaron. No se inició voz ni se cambió el Worker.
+
+| Turno | Texto transcrito | Qué salió | Causa | Certeza |
+|---|---|---|---|---|
+| 6 | «like dark with a hat. They want they want to believe in by himself. I like a» | Nada | a) cortada: termina en «a» sin punto y el Worker no manda el turno al corrector | Confirmada con `quedoCortada` del Worker |
+| 8 | «Look, look, look. I will The most of the time I go for another style… like a export like a I don't know how to say deportista.» | «Bien dicho» | c) el corrector lo dio por bueno. «The most of the time» sí lo corrigió en los turnos 5 y 12 | Confirmada por la pantalla |
+| 10 | «Basically, a sweater and a pants and a good tennis and yeah, I would like to feel comfortable.» | Nada | b) el corrector no contestó: cuota (429), tiempo agotado u otro error | Por descarte; falta `/costos` para saber cuál |
+
+- El turno 7 («Mmm») tampoco lleva nota, y es correcto.
+- **Transcripción (d):** en el turno 6 parece que también falló («dark», «believe in by himself», empieza a media frase). No hay audio guardado para comprobarlo.
+- **Límite:** el Worker no guarda texto ni estado por turno, solo cuentas por conversación. La tabla sale del teléfono y del código.
+- **Pendiente (Javier):** correr `Downloads\wero-v7\diagnostico-voz-29dic.ps1` (fuera del repo) con su ADMIN_TOKEN. Lee `/costos` y repite hasta 6 frases. Probado solo contra un servidor local simulado.
+
+Propuesta, sin aplicar:
+
+1. **Cortada:** quitar solo la última frase incompleta y revisar lo anterior, en lugar de saltarse el turno entero.
+2. **Sin respuesta:** reintentar una vez más tarde y, si no se logra, mostrar «No se pudo revisar» en lugar de nada.
+3. **Dado por bueno:** agregar al prompt los errores que se escaparon, probar el nivel de pensamiento LOW y no poner «Bien dicho» en turnos con tropiezos o español mezclado.
+4. **Registro:** guardar por turno solo el motivo (cortada, cuota, tiempo, sin errores, corregido), sin texto.
+
+Capturas: `Downloads\wero-v7\capturas-voz-29dic.zip` (fuera del repo).
