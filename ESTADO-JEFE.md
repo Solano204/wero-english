@@ -1230,3 +1230,31 @@ Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
 - **En la app:** en la burbuja de Wero sale «como» y «Este el» tachados junto a «like» y «this». Es el resaltado de la corrección anterior, pero parece que Wero lo dijo.
 - **Repetición con el corrector real** (`repite-turnos-15h.json`): 5 llamadas, entre 1.1 y 3.4 s. Los turnos 1, 3, 7 y 8 con todo su español en inglés. El 7 salió REVISAR solo porque marcó «has» y el script buscaba «I has».
 - **Capturas:** `Downloads\wero-v7\capturas-voz-29dic-1540.zip` (fuera del repo).
+
+### Español que faltaba, correcciones equivocadas y burbuja de Wero (29 dic): programado, SIN desplegar ni compilar
+
+**Worker** (`wero-voz-worker/src`, respaldo `Downloads\wero-v7\respaldo_worker_voz_29dic_c`):
+
+1. **Tope:** el español nunca se cae por el tope; si algo sobra, se quitan otros errores, los últimos primero. En turnos largos el español va primero. Cada bloque de unas 600 letras tiene su propio tope de 15, todo en 1 sola llamada.
+2. **Palabras sueltas sin el modelo:** entonces, (tú) sabes, no sabes, a veces, o sea, este/esta/esto/estas/estos, cómo se llama, pues, bueno y de. Si el modelo no las marcó, las agrega el Worker. «de» no se marca en nombres, platillos ni expresiones usadas en inglés.
+3. **Correcciones equivocadas:** no se completa el final a medias de un turno y no se marcan las repeticiones al titubear.
+4. **Silencio:** 1500 ms. La prueba del arranque se ajustó con OK de Javier; rota de 5 formas, falla en las 5.
+5. **Agregado para el script:** `/voz/admin/corrector` acepta `llamadas`, el máximo de peticiones al modelo, reintentos incluidos. Las pláticas no lo usan.
+
+- **Pruebas:** 155 en total, 152 en verde. Las 8 nuevas (`test/espanol-suelto.test.ts`) fallan todas con el código anterior.
+- **3 pruebas viejas en rojo, sin editar, esperan OK de Javier:**
+  - `test/logica.test.ts:1837` pide una sola corrección, la del turno 7. Ahora el turno 2 también corrige «o sea» → «I mean» (punto 2).
+  - `test/turnos-largos.test.ts`, «largo: las correcciones de cada parte vuelven juntas…», pide una sola corrección. Ahora también sale «de» → «of» en «videos de other people» (punto 2).
+  - `test/turnos-largos.test.ts:166` pide 1200 ms; ahora son 1500 (punto 4).
+- **Límite:** «este» sin nota del modelo sale como «um», aunque ahí quiera decir «this» («tuve este problema»); el porqué explica los dos usos.
+
+**App** (sin compilar): en la burbuja de Wero ya no salen las palabras del usuario.
+
+- **Por qué salían:** no era una mezcla de datos. Desde el 24 dic, cuando Wero decía una forma correcta, la app ponía antes, tachado, lo que había dicho la persona. Con palabras comunes («like», «this») pasaba en cualquier respuesta.
+- **Ahora:** solo queda en verde la forma correcta. Las palabras equivocadas siguen marcadas en la burbuja de la persona.
+- **Prueba nueva:** `check:burbuja-wero`, falla con el código anterior.
+- **`check:voz-en-vivo` en rojo, sin editar, espera OK de Javier:** la prueba de la línea 760 exige justo ese tachado. Las otras 46 pasan.
+
+**«Al azar» en «Practica una palabra»** (solo investigado): sale del catálogo, con 984 frases posibles, y el azar es real. Pero lo ya visto y no dominado va siempre primero: con 2 frases así, solo salen esas 2. Cambiarlo choca con `check:palabra` («Al azar: primero lo que ya vio y no domina…»).
+
+- **Pendiente (Javier), en orden:** OK a las pruebas, deploy y `Downloads\wero-v7\repite-turnos-1540.ps1` (turnos 3 y 5, máximo 4 llamadas; probado solo con servidores simulados).
