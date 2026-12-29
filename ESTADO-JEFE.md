@@ -1192,3 +1192,21 @@ Plan propuesto, sin aplicar:
 4. **Último turno:** revisarlo también cuando se acaban los minutos.
 
 Pendiente (Javier): correr `Downloads\wero-v7\motivos-voz-29dic-15h.ps1`. Capturas: `Downloads\wero-v7\capturas-voz-29dic-15h.zip` (fuera del repo).
+
+### Textos largos y español en el corrector (29 dic): programado, SIN desplegar
+
+Los 4 puntos del plan están en `wero-voz-worker/src`. No hace falta APK.
+
+1. **Turnos largos:** más de 120 letras van divididos en partes numeradas, en la misma llamada, con un resultado por parte. Más de 200 letras: 1 sola llamada, como antes. El tope de respuesta sube de 2048 a 4096 tokens para que quepa.
+2. **Español:** el corrector primero hace la lista de lo que oyó en español con su versión en inglés. Lo que no ponga como error lo agrega el Worker. Si trae español que el Worker reconoce y no llega ninguna corrección, la app dice «No se pudo revisar esta frase» (motivo nuevo en `/costos`: `espanol`).
+3. **Interrupciones:** `silenceDurationMs` 1200 y `endOfSpeechSensitivity` LOW.
+4. **Pedazos seguidos:** si Wero fue interrumpido, el segundo pedazo lleva el primero como contexto. Cada nota sigue en su burbuja.
+5. **Último turno:** se revisa también cuando se acaban los minutos. Si no llega en 3 s, se avisa.
+
+- **Pruebas:** 146 de 147. Las 10 nuevas (`test/turnos-largos.test.ts`) fallan todas con el código anterior, y cada punto roto a propósito hace fallar alguna.
+- **En rojo, sin tocar, falta OK de Javier:** «setup: el modelo de voz ya no reporta correcciones…» (`test/logica.test.ts:896`). Exige que la detección de voz lleve solo `startOfSpeechSensitivity: LOW`; choca con el punto 3.
+- **Cambios de comportamiento:** una frase entera en español también recibe su versión en inglés. Un final cortado que trae español ya no se quita, para que ese español no se pierda.
+- **Límites:** una palabra sola («enfriarla») no se revisa. El Worker reconoce el español por palabras comunes, acentos y terminaciones, sin diccionario: una palabra como «ropa» depende de que el corrector la vea. En un turno largo con otras correcciones, una palabra que el corrector no vea se queda sin nota.
+- **Sin comprobar:** todo es simulado. Falta ver qué contesta el modelo real y cuánto tarda (espera máxima: 8 s).
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_b`.
+- **Pendiente (Javier), en orden:** OK de la prueba, deploy y `Downloads\wero-v7\repite-turnos-15h.ps1` (turnos 1, 3, 7 y 8, máximo 8 llamadas; probado solo con servidores simulados).
