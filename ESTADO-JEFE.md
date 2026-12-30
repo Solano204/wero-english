@@ -1699,7 +1699,7 @@ Mismo modelo y mismas llamadas. No hace falta APK. El Worker no está en git: re
 Va en el mismo deploy que los arreglos del corrector. No hace falta APK.
 
 - **Dónde:** al final de `instruccionLimpia` (`src/config.ts`), antes de SAFETY, con el texto de Javier tal cual. Esa parte se manda **siempre**, en Plática libre y en Practica una palabra. El «Modo limpio» de la app no llega al Worker: solo filtra frases y clips.
-- **Prueba nueva:** `test/violencia-drogas.test.ts`, 2 pruebas; fallaban antes.
-- **Pruebas:** 220: 217 pasan y 3 son los casos `todo`. Ninguna prueba vieja se editó. Las 145 correcciones reales, sin cambios.
-- **Dos reglas se cruzan:** si la palabra a practicar es jerga de drogas («weed»), CLEAN LANGUAGE dice no explicarla y la regla nueva dice dar su significado neutral. Falta que Javier decida cuál manda.
+- **Prueba nueva:** `test/violencia-drogas.test.ts`, 3 pruebas; fallaban antes.
+- **Pruebas:** 221: 218 pasan y 3 son los casos `todo`. Ninguna prueba vieja se editó. Las 145 correcciones reales, sin cambios.
+- **Jerga de drogas, decisión de Javier:** la jerga («weed») sigue la regla de groserías: no se dice ni se explica y se ofrece otra palabra. El nombre normal («cocaine») sigue la regla nueva: su significado en pocas palabras neutrales.
 - **Sin comprobar:** cómo contesta el modelo real.
