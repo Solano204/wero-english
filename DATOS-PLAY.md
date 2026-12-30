@@ -1,12 +1,12 @@
 # Play Console: respuestas para «Contenido de la app»
 
-Uso interno. Propuesta del 27 dic 2026 para la versión con Hablar con Wero, **sin anuncios y sin cobros**. Coincide con el aviso de privacidad de la rama `privacidad-borrador` de `wero-legal`. Quien responde ante Google eres tú: léelo antes de enviarlo.
+Uso interno. Propuesta del 27 dic 2026, al día el 30 dic, para la versión con Hablar con Wero, **sin anuncios y sin cobros**. Coincide con el aviso de privacidad de la rama `privacidad-borrador` de `wero-legal`. Quien responde ante Google eres tú: léelo antes de enviarlo.
 
 Para Google, **recopilar** es sacar un dato del teléfono y **compartir** es dárselo a un tercero. Mandarlo a un proveedor que trabaja para ti (Cloudflare, Google Gemini) no cuenta como compartir. Lo que se queda en el teléfono no se declara. Fuente: [Seguridad de los datos](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
 
 ## Tres cosas que resolver antes de publicar
 
-1. **Falta un botón para reportar respuestas de Wero.** Google pide que las apps con chat de IA dejen reportar contenido ofensivo **sin salir de la app** ([política de contenido con IA](https://support.google.com/googleplay/android-developer/answer/13985936?hl=en)). Wero no lo tiene. Hay que decidir a dónde llegan los reportes y hacerlo.
+1. **Resuelto en el código (30 dic): botón para reportar respuestas de Wero.** Google pide que las apps con chat de IA dejen reportar contenido ofensivo **sin salir de la app** ([política de contenido con IA](https://support.google.com/googleplay/android-developer/answer/13985936?hl=en)). Cada respuesta de Wero trae «Reportar» al terminar la plática y en «Tus conversaciones», en Plática libre y en Practica una palabra. Los reportes llegan al Worker de voz y se leen con `leer-reportes.ps1`. Para que funcione en la tienda falta desplegar ese Worker **antes** de publicar la versión de la app que trae el botón. Alguien tiene que leerlos seguido.
 2. **La llave de Gemini tiene que ser la de pago.** En el nivel gratis Google sí puede usar lo que se dice para mejorar sus productos ([términos de Gemini](https://ai.google.dev/gemini-api/terms)), y el aviso dice lo contrario.
 3. **El aviso de privacidad nuevo tiene que estar publicado.**
 
@@ -36,7 +36,7 @@ Para Google, **recopilar** es sacar un dato del teléfono y **compartir** es dá
 - **Nombre y correo.** Vienen dentro del comprobante de Google que se manda al Worker para entrar. El Worker revisa el comprobante y no los guarda.
 - **IDs de usuario.** El Worker guarda un código que no se puede convertir de regreso en tu cuenta de Google. Sirve para contar minutos y no dar dos veces la prueba, y se conserva al borrar la cuenta.
 - **Grabaciones de voz.** La voz va a Google Gemini para contestar. Wero no la guarda, pero Google puede conservarla un tiempo limitado para detectar abusos; por eso **no** se marca efímera. Aquí entra también «Di la palabra» cuando el teléfono usa el servicio de voz de Google.
-- **Contenido generado por el usuario.** Lo que se dijo, ya en texto, que va al corrector y al traductor. También la palabra escrita en «Practica una palabra».
+- **Contenido generado por el usuario.** Lo que se dijo, ya en texto, que va al corrector y al traductor. También la palabra escrita en «Practica una palabra» y los **reportes**: la respuesta de Wero, el motivo, el comentario, el modo y el día. Los reportes sí se guardan, 90 días, sin cuenta ni identificador; por eso esta fila **no** es efímera. No se comparten y son opcionales. No hace falta otra fila en el formulario.
 - **Interacciones.** Los segundos hablados (los guarda el Worker) y lo que se ve en el reproductor de YouTube.
 - **IDs de dispositivo.** Los recibe YouTube cuando se abre un clip. La app no los lee. Interacciones e IDs se marcan **compartidos** solo por YouTube: es la respuesta prudente, porque Google los usa para lo suyo.
 
