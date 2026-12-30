@@ -33,11 +33,19 @@ export function dificilesValidas(crudo: unknown): string[] {
 const MAX_SUGERENCIAS = 5;
 const PALABRAS_SUGERIDA = 4;
 
-/** What Wero corrected in the last conversations, newest first, that is short enough and not in the list yet. */
+/** «You my brother»: the verb is missing. Conversations kept from before the Worker's guard still carry corrections like it. */
+const SIN_VERBO = /^(?:(?:and|but|because) )?(?:I|you|we|they|he|she|it) (?:my|your|his|her|our|their|the|an?) /i;
+
+/**
+ * What Wero corrected in the last conversations, newest first, that is short enough and not in the list yet. Never what
+ * the person said and was marked wrong, nor a correction that is wrong itself.
+ */
 export function sugerencias(historial: readonly ConversacionVoz[], lista: readonly string[]): string[] {
-  const corregidas = [...historial]
+  const errores = [...historial]
     .sort((a, b) => b.inicio - a.inicio)
-    .flatMap((c) => c.lineas.flatMap((l) => (l.errores ?? []).filter((e) => e.clase === 'error').map((e) => palabraLimpia(e.correcto))));
+    .flatMap((c) => c.lineas.flatMap((l) => (l.errores ?? []).filter((e) => e.clase === 'error')));
+  const malDichas = new Set(errores.map((e) => palabraLimpia(e.dijo)?.toLowerCase()));
+  const corregidas = errores.map((e) => palabraLimpia(e.correcto)).filter((p) => p !== null && !SIN_VERBO.test(p) && !malDichas.has(p.toLowerCase()));
   const elegidas = corregidas.reduce<string[]>(
     (s, p) => (p === null || p.split(' ').length > PALABRAS_SUGERIDA || [...s, ...lista].some((x) => misma(x, p)) ? s : [...s, p]),
     []
