@@ -1605,3 +1605,10 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **`VERSION_AVISO` sigue en 5:** no se trata ningún dato nuevo. El APK 21 ya salió con la 5; si Javier considera que es de fondo, hay que subirla a 6 antes del siguiente.
 - **Ramas:** `wero-legal` 30fef en `privacidad-borrador`; `main` intacta (2d822).
 - **Verificación completa:** 97 de 97 y `presupuesto` en verde. Ningún check viejo se editó.
+
+### Decisiones de Javier sobre los textos legales (30 dic)
+
+- **Textos ampliados:** aprobados. Salen en la app con el APK 22.
+- **`VERSION_AVISO` sube a 6** para el APK 22: los reportes son un dato nuevo guardado en el servidor. Reemplaza lo que dicen las secciones de arriba sobre dejarla en 5. La app volverá a pedir cada permiso una vez, en su siguiente uso. `FECHA_AVISO` sigue en 2026-12-30.
+- **Gemini de pago:** Javier lo activa el 31 dic. **`wero-legal` no se publica hasta entonces**; sigue en `privacidad-borrador`, `main` intacta.
+- **Verificación completa:** 97 de 97 y `presupuesto` en verde.
