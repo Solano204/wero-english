@@ -128,9 +128,9 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/aventura/components/Traduccion.tsx:15` — texto: fontSize sm = 13
 - `src/features/aventura/components/VistaFinalAventura.tsx:92` — badgeTexto: fontSize xs = 12
 - `src/features/aventura/screens/AventuraScreen.tsx:245` — contextoTexto: fontSize sm = 13
-- `src/features/conversacion/components/Dicho.tsx:174` — porque: fontSize sm = 13
-- `src/features/conversacion/components/Dicho.tsx:175` — notaTexto: fontSize sm = 13
-- `src/features/conversacion/components/Dicho.tsx:177` — traduccion: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:188` — porque: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:189` — notaTexto: fontSize sm = 13
+- `src/features/conversacion/components/Dicho.tsx:191` — traduccion: fontSize sm = 13
 - `src/features/conversacion/components/RelojVoz.tsx:32` — texto: fontSize sm = 13
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:115` — numeroTexto: fontSize sm = 13
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:120` — porque: fontSize sm = 13
@@ -334,7 +334,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 
 **Listas:** `FlatList` o `SectionList` sin `keyExtractor`, con clave por índice, con el ítem sin `memo` o con el separador creado en cada render, y colecciones grandes pintadas con `.map` dentro de un `ScrollView`:
 - `src/features/clips/components/LineasClip.tsx:52` — FlatList: el ítem `<View>` no está envuelto en `memo`
-- `src/features/conversacion/components/Dicho.tsx:125` — FlatList: el ítem `<Text>` no está envuelto en `memo`
+- `src/features/conversacion/components/Dicho.tsx:139` — FlatList: el ítem `<Text>` no está envuelto en `memo`
 - `src/features/conversacion/screens/PracticaPalabraScreen.tsx:37` — SectionList: el ítem `<View>` no está envuelto en `memo`
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:40` — FlatList: `keyExtractor` usa el índice
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:40` — FlatList: el ítem `<FilaRepaso>` no está envuelto en `memo`
@@ -360,7 +360,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/atoradas/screens/StuckScreen.tsx:60` — key por índice
 - `src/features/conversacion/components/Dicho.tsx:23` — key por índice
 - `src/features/conversacion/components/Dicho.tsx:30` — key por índice
-- `src/features/conversacion/components/Dicho.tsx:96` — key por índice
+- `src/features/conversacion/components/Dicho.tsx:110` — key por índice
 - `src/features/conversacion/components/PanelVoz.tsx:32` — key por índice
 - `src/features/cuenta/components/Presentacion.tsx:78` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:12` — key por índice

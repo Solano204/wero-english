@@ -36,8 +36,12 @@ function TextoMarcado({ tramos, mia }: { tramos: Tramo[]; mia: boolean }) {
   );
 }
 
+/** What the Worker sends instead of a correction for a word the microphone misheard (corrector.ts). */
+const NO_SE_ENTENDIO = 'no se entendió';
+
 /** Under what the person said, one per mistake: the right form and why. */
 function NotaError({ error }: { error: ErrorVoz }) {
+  if (error.correcto === NO_SE_ENTENDIO) return <NotaNoSeEntendio dijo={error.dijo} />;
   const esError = error.clase === 'error';
   return (
     <View style={styles.nota} accessibilityLabel={`${esError ? 'Corrección' : 'Sugerencia'}: ${error.correcto}. ${error.porque}`}>
@@ -51,6 +55,16 @@ function NotaError({ error }: { error: ErrorVoz }) {
         </Text>
         <Text style={styles.porque}>{error.porque}</Text>
       </View>
+    </View>
+  );
+}
+
+/** Not a correction: the word is underlined in the bubble and here it only says that it was not understood. */
+function NotaNoSeEntendio({ dijo }: { dijo: string }) {
+  return (
+    <View style={styles.nota} accessibilityLabel={`No se entendió: ${dijo}`}>
+      <Icon name="info" size="sm" color={color.textMuted} />
+      <Text style={styles.notaTexto}>No se entendió</Text>
     </View>
   );
 }
