@@ -1664,14 +1664,16 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **Capturas:** `Downloads\wero-v7\capturas-voz-30dic.zip` (24, sin barra de estado, fuera del repo).
 - **Pendiente (Javier):** decidir si se arreglan. Todo va en el Worker, no hace falta APK.
 
-### Corrector: arreglos de la plática del 30 dic (30 dic): programado, SIN desplegar
+### Corrector: arreglos de la plática del 30 dic (30 dic): LISTO PARA DEPLOY, sin desplegar
 
 Mismo modelo y mismas llamadas. No hace falta APK. El Worker no está en git: respaldo en `Downloads\wero-v7\respaldo_worker_voz_30dic_b` (es el código desplegado, 609496ba).
 
 - **Corrige lo dicho en la sección anterior:** «madre of» no lo puso el modelo. Lo armó el Worker: cambiaba el «de» suelto por «of» y, como antes había otro «de» («de pronto»), le pegaba la palabra anterior.
 
 1. **«Estoy hasta la madre de él»** → «I'm fed up with him», completo (también «de ellos», «de esto», «estamos…», «hasta el gorro»). «Madre» ya cuenta como español y ninguna palabra agregada por el Worker deja español.
-2. **Muletillas:** «este», «o sea», «pues», «bueno» (al inicio o con coma) y «eh» no se traducen ni se corrigen. «Este problem» y «this is bueno» sí. «Tú sabes» y «entonces» se siguen traduciendo.
+2. **Muletillas, regla corregida por Javier el mismo día:** cada una sale con la muletilla que usa el inglés, nunca palabra por palabra. «O sea» → «I mean», «pues» → «well», «bueno» → «well» u «okay».
+   - **«Este», «eh» y «mmm» para pensar no se marcan**, y nunca salen como «this». No salen como «um» porque lo prohíben dos pruebas viejas, `ocho-errores` y `seis-reglas`.
+   - «Este problem» → «this problem» y «this is bueno» → «good» siguen igual: ahí no son muletillas.
 3. **Español perdido:** si una corrección se traga español dicho en varios pedazos, se queda solo con la palabra que explica. Lo demás sale con lo que listó el modelo o, en turnos largos, con una lista de unas 100 palabras comunes (`src/lexico.ts`, nuevo). Una palabra que no esté en la lista sigue dependiendo del modelo.
 4. **Idiomas:** «in Spanish» ya no se cambia por «in English».
 5. **Con regla general:** después de «to» el verbo va solo («trying to» + «I'm putting on a» → «put on a»), y «backward»/«backwards», «toward»/«towards» son iguales. **Sin regla clara, quedan como pruebas pendientes (`todo`):** «where you could use Okay», «how an email backwards is going to be» y «some file» → «a file».
@@ -1687,11 +1689,7 @@ Mismo modelo y mismas llamadas. No hace falta APK. El Worker no está en git: re
 | Total | 25 | 26 |
 
 - **Esa tabla es simulada:** usa las correcciones de la pantalla con el código nuevo. «That I already have good» se entiende, pero no es natural.
-- **Pruebas:** 217: 211 pasan, 3 son los casos `todo` y **3 viejas están en rojo, sin editar, esperan OK de Javier**. Las 7 nuevas fallaban antes del arreglo. Se rompieron 15 piezas del código y la única que pasó sin verse ya tiene su caso.
-- **Las 3 viejas exigen traducir muletillas, lo contrario del punto 2.** Reglas exactas, probadas en una copia:
-  - `test/espanol-suelto.test.ts:64`, `66` y `67`: `[['o sea', 'I mean']]`, `[['Pues', 'well']]` y `[['Bueno', 'well']]` → `[]`.
-  - `test/logica.test.ts:1838`: quitar `[2, solo, [['o sea', 'I mean']]], `.
-  - `test/turnos-largos.test.ts:122`: quitar `es('O sea', 'I mean'), `.
-- **Sobre 145 correcciones reales guardadas:** solo cambia «O sea» → «I mean», que ya no sale.
+- **Pruebas:** 218: 215 pasan y 3 son los casos `todo`. **Ninguna prueba vieja se editó.** Las 8 nuevas fallan con el código desplegado, también la de «este» → «this».
+- **Sobre 145 correcciones reales guardadas:** ninguna cambia.
 - **Sin comprobar:** el modelo real.
-- **Pendiente (Javier), en orden:** OK a las 3 pruebas, deploy y `Downloads\wero-v7\repite-turno5-30dic.ps1` (máximo 2 llamadas; compara con lo que salió el 30 dic; probado solo con servidores simulados).
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno5-30dic.ps1` (máximo 2 llamadas; compara con lo que salió el 30 dic; probado solo con servidores simulados).
