@@ -1663,3 +1663,35 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **Aparte, plática anterior a esta, sin fecha confirmada:** «Now, say something in Spanish» → «in English» (cambia el sentido) y «Yo me gusta comer más frijoles y piñas» con «No se pudo revisar esta frase». No se revisó completa: alguien tomó el teléfono.
 - **Capturas:** `Downloads\wero-v7\capturas-voz-30dic.zip` (24, sin barra de estado, fuera del repo).
 - **Pendiente (Javier):** decidir si se arreglan. Todo va en el Worker, no hace falta APK.
+
+### Corrector: arreglos de la plática del 30 dic (30 dic): programado, SIN desplegar
+
+Mismo modelo y mismas llamadas. No hace falta APK. El Worker no está en git: respaldo en `Downloads\wero-v7\respaldo_worker_voz_30dic_b` (es el código desplegado, 609496ba).
+
+- **Corrige lo dicho en la sección anterior:** «madre of» no lo puso el modelo. Lo armó el Worker: cambiaba el «de» suelto por «of» y, como antes había otro «de» («de pronto»), le pegaba la palabra anterior.
+
+1. **«Estoy hasta la madre de él»** → «I'm fed up with him», completo (también «de ellos», «de esto», «estamos…», «hasta el gorro»). «Madre» ya cuenta como español y ninguna palabra agregada por el Worker deja español.
+2. **Muletillas:** «este», «o sea», «pues», «bueno» (al inicio o con coma) y «eh» no se traducen ni se corrigen. «Este problem» y «this is bueno» sí. «Tú sabes» y «entonces» se siguen traduciendo.
+3. **Español perdido:** si una corrección se traga español dicho en varios pedazos, se queda solo con la palabra que explica. Lo demás sale con lo que listó el modelo o, en turnos largos, con una lista de unas 100 palabras comunes (`src/lexico.ts`, nuevo). Una palabra que no esté en la lista sigue dependiendo del modelo.
+4. **Idiomas:** «in Spanish» ya no se cambia por «in English».
+5. **Con regla general:** después de «to» el verbo va solo («trying to» + «I'm putting on a» → «put on a»), y «backward»/«backwards», «toward»/«towards» son iguales. **Sin regla clara, quedan como pruebas pendientes (`todo`):** «where you could use Okay», «how an email backwards is going to be» y «some file» → «a file».
+6. **Ayuda por silencio: NO confirmado, sin cambios.** El Worker no anota cuándo la manda y no hay bitácora guardada. En simulación sí puede pasar en un caso: la persona hace una pausa de más de 2 segundos a media frase y Google todavía no ha mandado nada de la transcripción. Si la transcripción llega al vuelo, o si Wero solo tarda en contestar, no se dispara. Para confirmarlo hay que anotar en el registro el segundo en que se manda.
+
+| Turno 5, con lo que salió en pantalla | Antes | Ahora |
+|---|---|---|
+| «estoy hasta la madre de él» | «madre of» | «I'm fed up with him» |
+| «este» | «this» | Nada |
+| «conozco» | Perdido | «know» |
+| «que que ya tengo buena» | Perdido | «that I already have good» |
+| «convivencia» | «relationship», tapando todo lo anterior | «relationship» |
+| Total | 25 | 26 |
+
+- **Esa tabla es simulada:** usa las correcciones de la pantalla con el código nuevo. «That I already have good» se entiende, pero no es natural.
+- **Pruebas:** 217: 211 pasan, 3 son los casos `todo` y **3 viejas están en rojo, sin editar, esperan OK de Javier**. Las 7 nuevas fallaban antes del arreglo. Se rompieron 15 piezas del código y la única que pasó sin verse ya tiene su caso.
+- **Las 3 viejas exigen traducir muletillas, lo contrario del punto 2.** Reglas exactas, probadas en una copia:
+  - `test/espanol-suelto.test.ts:64`, `66` y `67`: `[['o sea', 'I mean']]`, `[['Pues', 'well']]` y `[['Bueno', 'well']]` → `[]`.
+  - `test/logica.test.ts:1838`: quitar `[2, solo, [['o sea', 'I mean']]], `.
+  - `test/turnos-largos.test.ts:122`: quitar `es('O sea', 'I mean'), `.
+- **Sobre 145 correcciones reales guardadas:** solo cambia «O sea» → «I mean», que ya no sale.
+- **Sin comprobar:** el modelo real.
+- **Pendiente (Javier), en orden:** OK a las 3 pruebas, deploy y `Downloads\wero-v7\repite-turno5-30dic.ps1` (máximo 2 llamadas; compara con lo que salió el 30 dic; probado solo con servidores simulados).
