@@ -1493,3 +1493,20 @@ Van en el próximo APK. El APK 19 instalado todavía los trae.
 
 - **Pruebas:** `check:detalles-avion`, nueva, 8 pruebas, una por detalle. Se rompió de 11 formas y todas se detectan. Batería completa: 96 de 96 (sin `presupuesto`, que mide el tamaño al armar el APK). Ninguna prueba vieja se editó.
 - **Sin comprobar:** cómo se ve en el teléfono; falta el próximo APK.
+
+### APK versionCode 20 (30 dic): instalado en el POCO
+
+Trae la tarjeta compacta de Inicio y los 8 detalles de la prueba en modo avión.
+
+- **`presupuesto`:** en verde, corrido antes del build y sin nada al lado. Código 11.09 de 15 MB, contenido 5.29 de 15, audio e imágenes 23.28 de 80.
+- **APK:** 198.4 MB, versionCode 20 leído del propio archivo, firmado. `android/app/build/outputs/apk/release/app-release.apk`. El build tardó 19 minutos.
+- **Instalación:** encima del 19, sin borrar datos ni tocar cuentas. Se esperó a que se cerrara la alarma que estaba al frente. No se inició voz.
+- **Visto en el teléfono, 0 errores en el registro de la app:**
+  - Inicio: tarjeta «Practica una palabra» compacta, sin hueco.
+  - Descargas: «Revisando lo que ya está en tu teléfono…» desde el primer momento; la lista completa ya se veía a los 3 segundos. Con todo guardado no habla de escoger packs.
+  - Hablar sin red: «Conéctate a internet para empezar».
+  - Clips sin red: el aviso va separado del buscador; al tocar un video no pide el permiso de YouTube ni lo abre.
+  - Practica una palabra: ya no sugiere «You my brother». Sugiere «from my heart», «I lost my job», «I am working», «like a dog» y «high level».
+  - Sonidos: «cerrada» y «abierta» se leen completas en la i larga y en la u larga; el texto de la i larga ya no dice que es la única.
+- **Teléfono:** modo avión quitado, wifi con internet.
+- **Capturas:** `Downloads\wero-v7\capturas-apk20-30dic.zip` (11).
