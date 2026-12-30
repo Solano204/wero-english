@@ -1338,4 +1338,8 @@ Turno 3 con el corrector real: 25 correcciones, 4.9 s, 1 llamada. El dicho y el 
 - **Instalado encima a las 18:46**, sin borrar datos (la fecha de primera instalación sigue en 23 dic). Abre sin cierres. No se inició voz ni se tocaron cuentas.
 - **«Al azar», 3 toques, 3 frases distintas:** «Couldn't be better», «In cahoots» y «Better than ever».
 - **Capturas:** `C:\Users\GAMER\Downloads\wero-v7\capturas-apk19-29dic.zip` (Inicio y los 3 toques, sin barra de estado).
-- **Detalle visual, sin tocar:** la tarjeta «Practica una palabra» deja un hueco grande entre el icono y el título.
+
+### Tarjeta «Practica una palabra» compacta (29 dic): lista para el siguiente APK
+
+- Ícono a la izquierda del texto, como en «Tu rutina de hoy», sin hueco. Es `Mosaico` con la variante `enFila`; Clips y Shadowing siguen igual.
+- Prueba en `check:inicio-palabra`. Sin compilar: el APK 19 instalado todavía trae la tarjeta alta.

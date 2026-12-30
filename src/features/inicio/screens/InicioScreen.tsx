@@ -69,9 +69,7 @@ export function InicioScreen() {
       ) : null}
 
       <TarjetaWero minutos={datos?.minutos} onEmpezar={() => nav.navigate('ConversacionVoz')} />
-      <View style={styles.mosaicos}>
-        <Mosaico titulo={NOMBRE_MODO.palabra} detalle="Elige una palabra o frase corta y Wero te ayuda a usarla" icono="target" tinte="marca" onPress={() => nav.navigate('PracticaPalabra')} />
-      </View>
+      <Mosaico enFila titulo={NOMBRE_MODO.palabra} detalle="Elige una palabra o frase corta y Wero te ayuda a usarla" icono="target" tinte="marca" onPress={() => nav.navigate('PracticaPalabra')} />
 
       {carga.estado === 'error' ? (
         <ErrorCarga onReintentar={carga.reintentar} />

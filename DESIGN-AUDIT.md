@@ -294,7 +294,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `frases-sueltas/screens/AzarScreen.tsx` | ✓ `:24` | ✓ `:36` | ✓ `:26` |
 | `gramatica/screens/GramaticaScreen.tsx` | ✓ `:151` | ✓ `:75` | ✓ `:154` |
 | `hablar/screens/HablarScreen.tsx` | ✓ `:72` | ✓ `:172` | ✓ `:161` |
-| `inicio/screens/InicioScreen.tsx` | ✓ `:87` | ✗ | ✓ `:76` |
+| `inicio/screens/InicioScreen.tsx` | ✓ `:85` | ✗ | ✓ `:74` |
 | `juegos/caida/screens/CaidaScreen.tsx` | ✓ `:36` | ✓ `:72` | ✓ `:38` |
 | `juegos/colmena/screens/ColmenaScreen.tsx` | ✓ `:39` | ✓ `:48` | ✓ `:30` |
 | `juegos/dulces/screens/DulcesScreen.tsx` | ✓ `:30` | ✓ `:68` | ✓ `:33` |
