@@ -1693,3 +1693,13 @@ Mismo modelo y mismas llamadas. No hace falta APK. El Worker no está en git: re
 - **Sobre 145 correcciones reales guardadas:** ninguna cambia.
 - **Sin comprobar:** el modelo real.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno5-30dic.ps1` (máximo 2 llamadas; compara con lo que salió el 30 dic; probado solo con servidores simulados).
+
+### Violencia y drogas en la plática de Wero (30 dic): LISTO PARA DEPLOY, sin desplegar
+
+Va en el mismo deploy que los arreglos del corrector. No hace falta APK.
+
+- **Dónde:** al final de `instruccionLimpia` (`src/config.ts`), antes de SAFETY, con el texto de Javier tal cual. Esa parte se manda **siempre**, en Plática libre y en Practica una palabra. El «Modo limpio» de la app no llega al Worker: solo filtra frases y clips.
+- **Prueba nueva:** `test/violencia-drogas.test.ts`, 2 pruebas; fallaban antes.
+- **Pruebas:** 220: 217 pasan y 3 son los casos `todo`. Ninguna prueba vieja se editó. Las 145 correcciones reales, sin cambios.
+- **Dos reglas se cruzan:** si la palabra a practicar es jerga de drogas («weed»), CLEAN LANGUAGE dice no explicarla y la regla nueva dice dar su significado neutral. Falta que Javier decida cuál manda.
+- **Sin comprobar:** cómo contesta el modelo real.
