@@ -1568,3 +1568,16 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **Ojo:** las páginas de `wero-legal` tienen su propia redacción y estructura. Coinciden en estos puntos, no son copia de `docs/*.md`.
 - **`wero-legal`:** 47b54 en `privacidad-borrador`, sin merge.
 - **Verificación completa:** 95 de 95 y `presupuesto` en verde.
+
+### Reportar respuestas de Wero (30 dic), sin desplegar ni compilar
+
+- **App:** botón «Reportar» en cada burbuja de Wero, en Plática libre y en Practica una palabra. Sale al terminar la plática y en «Tus conversaciones». **En vivo no sale:** abrir la hoja cuelga la plática.
+- **La hoja:** cuatro motivos, comentario opcional (300 letras) y «Gracias, lo vamos a revisar». Sin internet el reporte espera en el teléfono y se manda al volver la red, al regresar a la app o al abrirla. Se borra con «Borrar todos mis datos».
+- **Worker de voz:** `POST /voz/reporte` y `GET /voz/admin/reportes`. Guarda la respuesta de Wero, el motivo, el comentario, el modo y el día; nada de la cuenta. Tope de 20 por cuenta al día y borrado solo a los 90 días.
+- **Límite del tope:** la cuenta vive en memoria. Si Cloudflare descarga ese objeto por inactividad, vuelve a cero.
+- **Para leerlos:** `wero-v7/leer-reportes.ps1` pide el token oculto.
+- **Respaldo del Worker:** `wero-v7/respaldo_worker_voz_30dic`. Pruebas del Worker: 207 de 207.
+- **Textos:** la misma frase en la app, `docs/web` y `wero-legal` (f6553 en `privacidad-borrador`, sin merge). `VERSION_AVISO` sigue en 5: ningún APK ha salido con ella. `DATOS-PLAY.md`, punto 1, resuelto en el código.
+- **Orden:** primero el deploy del Worker, luego el APK 21. Con el Worker viejo los reportes se quedan esperando en el teléfono.
+- **Prueba nueva:** `check:reportar`, 10 pruebas. Verificación completa: 96 de 96 y `presupuesto` en verde.
+- **Falta ver en el teléfono:** el botón y la hoja, con el APK 21.
