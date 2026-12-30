@@ -4,7 +4,7 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-12-28",
+    "fecha": "2026-12-30",
     "bloques": [
       {
         "t": "p",
@@ -218,7 +218,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta."
+            "texto": " Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis."
           }
         ]
       },
@@ -451,7 +451,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son hasta 4 al día (tú eliges de 0 a 12), dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada."
+            "texto": "Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son 4 al día de inicio; tú eliges de 0 a 12, dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada."
           }
         ]
       },
@@ -554,7 +554,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva solo el tiempo que usaste, con el identificador que no dice quién eres, para no dar dos veces la prueba gratis; las llaves con las que entraba tu teléfono dejan de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
+            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres, mientras Wero exista y solo para no dar dos veces la prueba gratis. También queda la fecha en que borraste la cuenta, para que las llaves con las que entraba tu teléfono dejen de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },

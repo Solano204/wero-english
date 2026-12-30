@@ -4,7 +4,7 @@ Fuente del aviso de privacidad. De aquí salen el texto que se lee dentro de la 
 corre `npm run legal:generar`. Si cambia algo de fondo, sube VERSION_AVISO y FECHA_AVISO
 en src/config/legal.ts (la fecha de abajo tiene que ser la misma).
 -->
-<!-- fecha: 2026-12-28 -->
+<!-- fecha: 2026-12-30 -->
 
 # Aviso de privacidad
 
@@ -44,7 +44,7 @@ Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Frac
 - **Tu voz, en vivo.** Mientras dura la conversación, tu voz va por internet a nuestro servidor y de ahí a Google Gemini, la inteligencia artificial que le da la voz a Wero. No guardamos la grabación.
 - **El texto de la conversación.** Lo que dices, junto con lo último que dijo Wero, se le manda a Google Gemini para corregirlo; y lo que dice Wero, para traducirlo al español. Nuestro servidor no guarda nada de eso. En tu teléfono queda el texto de tus conversaciones, tus correcciones y tu resumen.
 - **La palabra que practicas,** que se manda para que Wero hable de ella y no se guarda en el servidor.
-- **El tiempo que hablaste.** Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta.
+- **El tiempo que hablaste.** Nuestro servidor guarda cuántos segundos llevas usados y cuándo entraste hace poco, junto a un identificador hecho a partir de tu cuenta de Google. Ese identificador no dice quién eres y no se puede convertir de vuelta en tu cuenta. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis.
 
 Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué dijiste y contestarte, nunca para identificarte. En las conversaciones, no digas datos privados tuyos ni de otras personas.
 
@@ -79,7 +79,7 @@ Hay seis momentos, y antes de cada uno la app te lo explica y te pide que acepte
 - **Ver un clip.** Los clips son videos de YouTube que se ven dentro de Wero con el reproductor de YouTube. Al abrir uno se carga contenido de YouTube, y Google recibe datos tuyos: tu dirección de internet (IP), datos de tu teléfono, qué video ves y cómo usas el reproductor. YouTube puede usar cookies o tecnologías parecidas y mostrar anuncios. Wero no le manda tu nombre, tu correo ni tu avance, y no recibe lo que Google junta. Aplican los [Términos de YouTube](https://www.youtube.com/t/terms) y la [Política de privacidad de Google](https://policies.google.com/privacy). Si no abres ningún clip, nada de esto pasa.
 - **Compartir un error.** Si tocas «Compartir», el texto del error se manda a la app que tú elijas.
 
-Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son hasta 4 al día (tú eliges de 0 a 12), dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada.
+Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. Son 4 al día de inicio; tú eliges de 0 a 12, dentro del horario que marques. Cada uno es una frase en inglés (una para ver si la sabes, una de las que tienes por repasar o una que se te atora) y se ve en la pantalla bloqueada.
 
 ## Transferencias
 
@@ -91,7 +91,7 @@ Tienes derecho a **acceder** a tus datos, **rectificarlos**, **cancelarlos** (bo
 
 - **Acceder:** tu avance está en Progreso; tu cuenta y tus ajustes, en Ajustes.
 - **Rectificar:** tu nombre, correo y foto vienen de tu cuenta de Google y se actualizan cada vez que entras. Tus ajustes los cambias en Ajustes.
-- **Cancelar:** en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva solo el tiempo que usaste, con el identificador que no dice quién eres, para no dar dos veces la prueba gratis; las llaves con las que entraba tu teléfono dejan de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google.
+- **Cancelar:** en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres, mientras Wero exista y solo para no dar dos veces la prueba gratis. También queda la fecha en que borraste la cuenta, para que las llaves con las que entraba tu teléfono dejen de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google.
 - **Oponerte o revocar tu consentimiento:** apaga los recordatorios en Ajustes, quita el permiso del micrófono o de notificaciones en los ajustes de Android, cierra sesión, o borra tu cuenta.
 
 Si prefieres escribirnos, manda un correo a **weroenglish76i@gmail.com** con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app.
