@@ -1612,3 +1612,54 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **`VERSION_AVISO` sube a 6** para el APK 22: los reportes son un dato nuevo guardado en el servidor. Reemplaza lo que dicen las secciones de arriba sobre dejarla en 5. La app volverá a pedir cada permiso una vez, en su siguiente uso. `FECHA_AVISO` sigue en 2026-12-30.
 - **Gemini de pago:** Javier lo activa el 31 dic. **`wero-legal` no se publica hasta entonces**; sigue en `privacidad-borrador`, `main` intacta.
 - **Verificación completa:** 97 de 97 y `presupuesto` en verde.
+
+### Plática de «That's backwards» (30 dic, Worker 609496ba, APK 21): revisión sin cambios
+
+5 turnos de la persona. No se inició voz ni se cambió nada. La pantalla solo dice «Hoy»; la hora, la cuenta y el Worker los dio Javier. Terminó porque se acabó la prueba (0:00).
+
+| Turno | Letras | Texto | Qué salió | Español sin inglés |
+|---|---|---|---|---|
+| 1 | 146 | «Okay, we could say for example, I can use it when I'm trying to me estoy poniendo una shirt…» | 1 corrección | No |
+| 2 | 5 | «Okay.» | Nada | No |
+| 3 | 223 | «Okay, okay, okay. One situation of the word Okay, one situation of the word it will be like…» | 4 correcciones | No |
+| 4 | 165 | «Yeah, but okay, for example, you can give me an example how it's going to be an email backwards…» | 3 correcciones | No |
+| 5 | 2,111 | «Okay, we could say, okay man, I was working on this shit and this code and de pronto my amigo…» | 25 correcciones | **Sí:** «estoy hasta la madre de él» y «conozco, que ya tengo buena» |
+
+- **«No se entendió», «No se pudo revisar» y «Bien dicho»:** 0. El turno de 2,111 letras sí se revisó completo.
+- **Turnos partidos:** 1. «Okay.» (turno 2) se cortó en una pausa; Wero contestó «Take your time, I am listening» y la persona lo interrumpió al seguir (turno 3). Es la única interrupción.
+
+**Correcciones equivocadas (5):**
+
+1. Turno 5, «madre de» → «madre of», con la nota «"de" en inglés es "of"». Deja español y parte el dicho «estoy hasta la madre de él» («I'm fed up with him», que la persona dijo enseguida).
+2. Turno 5, «este» → «this» en «trabajar this este email». Es muletilla y ya había un «this»: queda «this this email».
+3. Turno 3, «of the word Okay, one situation of the word it will be» → «where you could use Okay». Cambia el sentido: hablaba de «backwards», no de «Okay».
+4. Turno 1, «me estoy poniendo una» → «I'm putting on a». No cabe en la frase: queda «I'm trying to I'm putting on a shirt»; era «put on a».
+5. Turno 4, «how an email backwards is going to be». No es natural; «how an email would be backwards».
+
+- **Sobran (2), turno 3:** «backward» → «backwards» (las dos formas son correctas) y «some file» → «a file».
+- **Dudosa (1):** turno 5, «take a cut» → «step down». Adivina.
+- **Incompletas, turno 5:** todo «conozco, you know, que que ya tengo buena… convivencia» sale solo como «relationship». «their life» → «my life» deja «my my life»; «of the company off» deja «of of the company».
+- **Errores que no marcó:** «I put it backwards» (turno 1; Wero sí lo dijo en su respuesta: «I put it on backwards»), «I slip my mind» (turno 3) y el segundo «you right» (turno 5).
+- **Explicación rara:** «tú lo hiciste» → «En inglés no puede faltar "you"»; sí había dicho «tú».
+- **Dichos:** «tú me la pinche pelas» → «you can't touch me», bien. «Estoy hasta la madre» quedó sin traducir. Ninguno inventado.
+- **Traducciones de Wero:** ninguna equivocada. «That's backwards» se queda en inglés dentro de la última.
+- **Wero en español cuando no tocaba (1):** después del turno 5, casi todo en inglés, dijo «No te preocupes, piénsalo con calma. Puedes decir: 'I put the date backwards', dilo tú». Enseguida, sin que la persona hablara, llegó la respuesta de verdad («That is a very passionate example!»). Parece la ayuda por silencio, disparada antes de contestar; sin confirmar. Además, «I put the date backwards» suena raro: «I wrote the date backwards».
+- **«Reportar»:** está en las 7 burbujas de Wero. No se tocó ninguno.
+
+**Causa de las dos primeras, comprobada en local sin llamar al modelo:** en el Worker, `todoEnIngles` no reconoce «madre» como español y deja pasar «madre of». `sinMuletillas` solo descarta «este» si se quita o se vuelve «um»; «este» → «this» pasa.
+
+| Contra las 19:05 | 29 dic, 19:05 | 30 dic |
+|---|---|---|
+| Turnos / correcciones | 10 / 35 | 5 / 33 |
+| Turnos con español sin inglés | 0 de 10 | 1 de 5 |
+| Correcciones equivocadas | 3 | 5 |
+| Muletillas corregidas | 0 | 1 |
+| Turnos partidos | 0 | 1 |
+| Traducciones de Wero equivocadas | 1 | 0 |
+| Turno más largo | 841 letras | 2,111 letras |
+
+- **Mejor:** no salió ninguno de los errores de las 19:05 y un turno de más de 2,000 letras se revisó entero.
+- **Peor:** más correcciones equivocadas en menos turnos. Cuatro de cada cinco letras son del turno 5, el más difícil hasta ahora.
+- **Aparte, plática anterior a esta, sin fecha confirmada:** «Now, say something in Spanish» → «in English» (cambia el sentido) y «Yo me gusta comer más frijoles y piñas» con «No se pudo revisar esta frase». No se revisó completa: alguien tomó el teléfono.
+- **Capturas:** `Downloads\wero-v7\capturas-voz-30dic.zip` (24, sin barra de estado, fuera del repo).
+- **Pendiente (Javier):** decidir si se arreglan. Todo va en el Worker, no hace falta APK.
