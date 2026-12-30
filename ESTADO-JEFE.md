@@ -1405,7 +1405,7 @@ Mismo modelo y mismas llamadas. No hace falta APK. Las reglas van en las instruc
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_g`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-ocho-errores.ps1` (turnos 1, 5 y 8 de las 19:05 y turno 3 de las 15:40, máximo 5 llamadas; probado solo con servidores simulados).
 
-### Corrector: cuatro detalles después del deploy 520c098c (29 dic): programado, SIN desplegar
+### Corrector: cuatro detalles después del deploy 520c098c (29 dic): DESPLEGADO el 30 dic (ff2daa02)
 
 Resultado real (`repite-ocho-errores.json`): 5 llamadas. Turnos 1 y 5 bien. Quedaban cuatro detalles en los turnos 8 y 3:
 
@@ -1425,7 +1425,7 @@ Resultado real (`repite-ocho-errores.json`): 5 llamadas. Turnos 1 y 5 bien. Qued
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_h`.
 - **Pendiente (Javier), en orden:** OK a la prueba, deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas).
 
-### Dichos mexicanos con su equivalente real (29 dic): LISTO PARA DEPLOY, sin desplegar
+### Dichos mexicanos con su equivalente real (29 dic): DESPLEGADO el 30 dic (ff2daa02)
 
 Va junto con los cuatro detalles de la sección anterior. Un solo deploy sube todo. No hace falta APK.
 
@@ -1438,7 +1438,7 @@ Va junto con los cuatro detalles de la sección anterior. Un solo deploy sube to
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_i` (trae los cuatro detalles, sin los dichos). El código desplegado hoy, 520c098c, es el de `respaldo_worker_voz_29dic_h`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas; ahora también revisa el dicho).
 
-### `wero-medios` sin direcciones de prueba (29 dic): LISTO PARA DEPLOY, sin desplegar
+### `wero-medios` sin direcciones de prueba (29 dic): DESPLEGADO el 30 dic (d1843db9)
 
 - **Cambio:** `preview_urls = false` en `wero-medios/wrangler.toml`. Cada versión ya no tendrá su propia dirección; la normal, la que usa la app, no cambia. No se tocó código.
 - **Pruebas:** 25 de 25, tipos en verde y `wrangler deploy --dry-run` sin avisos. La primera vez salió 24 de 25: falló la del límite real (petición 121), corrida a la vez que otras dos tareas. Sola y con la suite completa sin nada al lado, pasa. Conviene correrla sola.
@@ -1521,3 +1521,9 @@ APK 20 aprobado por Javier. Esto va en el siguiente.
 - **Prueba:** la 9 de `check:detalles-avion`, con el caso real; sin el arreglo, falla.
 - **Prueba vieja ajustada con OK de Javier:** `scripts/check-palabra.mjs:274`, `inicio: 1` → `inicio: P.CORRECTOR_CONFIABLE_DESDE`. Lo que revisa queda igual.
 - **Verificación completa:** 96 de 96 y `presupuesto` en verde.
+
+### Los dos Workers, desplegados por Javier (30 dic)
+
+- **Voz (`wero-voz-worker`): ff2daa02.** Trae los cuatro detalles del corrector y los 18 dichos mexicanos. Javier corrió `repite-sentido.ps1` contra el modelo real y salió bien.
+- **Medios (`wero-medios`): d1843db9.** Trae `preview_urls = false`.
+- Con esto se cierran los pendientes de deploy de las secciones del 29 dic.
