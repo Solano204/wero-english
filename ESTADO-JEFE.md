@@ -969,7 +969,7 @@ Compilado, sin instalar: `android/app/build/outputs/apk/release/app-release.apk`
 ### Publicado por Javier (28 dic)
 
 - Paquetes y manifest en R2 (`0 differences`), `wero-medios` (1480acbd) y Worker de voz (01edf3da). Comprobado en línea: el manifest responde y los zips aceptan descargas por pedazos.
-- **Pendiente:** agregar `preview_urls = false` al `wrangler.toml` de `wero-medios` y volver a publicarlo.
+- ~~Agregar `preview_urls = false` al `wrangler.toml` de `wero-medios`.~~ **Hecho el 29 dic**, falta publicarlo (ver la última sección).
 
 ### Prueba en el teléfono (28 dic, versionCode 12)
 
@@ -1437,3 +1437,10 @@ Va junto con los cuatro detalles de la sección anterior. Un solo deploy sube to
 - **Sin comprobar:** el modelo real. Todo es simulado.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_i` (trae los cuatro detalles, sin los dichos). El código desplegado hoy, 520c098c, es el de `respaldo_worker_voz_29dic_h`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas; ahora también revisa el dicho).
+
+### `wero-medios` sin direcciones de prueba (29 dic): LISTO PARA DEPLOY, sin desplegar
+
+- **Cambio:** `preview_urls = false` en `wero-medios/wrangler.toml`. Cada versión ya no tendrá su propia dirección; la normal, la que usa la app, no cambia. No se tocó código.
+- **Pruebas:** 25 de 25, tipos en verde y `wrangler deploy --dry-run` sin avisos. La primera vez salió 24 de 25: falló la del límite real (petición 121), corrida a la vez que otras dos tareas. Sola y con la suite completa sin nada al lado, pasa. Conviene correrla sola.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_medios_29dic`.
+- **Pendiente (Javier):** `npx wrangler deploy` en `Downloads\wero-v7\wero-medios`.
