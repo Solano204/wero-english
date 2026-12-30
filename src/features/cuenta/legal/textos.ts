@@ -367,6 +367,100 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "h2",
         "partes": [
           {
+            "texto": "Inicio de sesión con Google"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "El uso de la información recibida de las API de Google se ajusta a la "
+          },
+          {
+            "texto": "Política de Datos del Usuario de los Servicios de API de Google",
+            "url": "https://developers.google.com/terms/api-services-user-data-policy"
+          },
+          {
+            "texto": ", incluidos sus requisitos de uso limitado. Esa información:"
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Solo se usa para identificarte en la app y en nuestro servidor de voz."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Se guarda en tu teléfono y, si lo tienes activado, en el respaldo de Android de tu propia cuenta de Google."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "No se le manda a Google Gemini ni se transfiere a otros terceros."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "No se usa para publicidad ni para entrenar modelos de inteligencia artificial."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Puedes quitar el acceso de Wero a tu cuenta en cualquier momento desde "
+          },
+          {
+            "texto": "tu cuenta de Google",
+            "url": "https://myaccount.google.com/connections"
+          },
+          {
+            "texto": "."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Inteligencia artificial"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Wero usa inteligencia artificial (Google Gemini) en «Hablar con Wero» y «Practica una palabra»: para conversar contigo, corregirte y traducir. Puede equivocarse. No la usa para tomar decisiones sobre ti ni para crear un perfil tuyo."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Las voces de las frases son voces sintéticas generadas por computadora y algunas imágenes ilustrativas se crearon con apoyo de herramientas de inteligencia artificial."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
             "texto": "Cuándo sale algo de tu teléfono"
           }
         ]
@@ -504,7 +598,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad."
+            "texto": "Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad. Google Play, de donde se descarga la app, puede recopilar datos de instalación y fallos según sus propias políticas."
           }
         ]
       },
@@ -662,6 +756,54 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         ]
       },
       {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "No uses «Hablar con Wero» ni «Practica una palabra», para que tu voz no salga de tu teléfono por ahí."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "No abras clips, para que no se cargue el reproductor de YouTube."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Apaga la copia de seguridad de Android en los ajustes de tu teléfono."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Cierra sesión o quita el acceso desde tu cuenta de Google."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Seguridad"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Tus datos se guardan en el espacio privado de la app, al que otras apps no pueden acceder. Lo que viaja por internet va cifrado, y nuestro servidor no guarda tu nombre, tu correo, tu voz ni lo que dices, salvo la respuesta de Wero que tú reportes. Te recomendamos proteger tu teléfono con bloqueo de pantalla, porque cualquier persona con acceso a tu teléfono desbloqueado puede ver la app."
+          }
+        ]
+      },
+      {
         "t": "h2",
         "partes": [
           {
@@ -673,7 +815,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube."
+            "texto": "Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios, y nuestra página tampoco. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube."
           }
         ]
       },
@@ -689,7 +831,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play (nosotros no veremos tu tarjeta) y los anuncios del plan gratis serán de Google AdMob. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento."
+            "texto": "Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play: nosotros no veremos tu tarjeta; solo recibiremos la confirmación de tu plan, ligada al mismo identificador que no dice quién eres. Los anuncios del plan gratis serán de Google AdMob, que usa datos como el identificador de publicidad de tu teléfono. No habrá anuncios mientras hablas con Wero ni al ver clips. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento."
           }
         ]
       },
@@ -705,7 +847,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas."
+            "texto": "Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas. No recopilamos a sabiendas datos de menores de 16 años."
           }
         ]
       },
@@ -740,6 +882,18 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         ]
       },
       {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Wero enseña inglés coloquial real, incluidas algunas expresiones fuertes o vulgares.",
+            "negrita": true
+          },
+          {
+            "texto": " Se incluyen con fines educativos, marcadas como tales y con la explicación de cuándo no usarlas. Puedes filtrarlas en los ajustes de la app."
+          }
+        ]
+      },
+      {
         "t": "h2",
         "partes": [
           {
@@ -752,6 +906,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "Wero es una app para aprender inglés de la calle: frases, audio, repasos, juegos y conversación con Wero, un maestro hecho con inteligencia artificial. Descargarla y estudiar es gratis. «Hablar con Wero» y «Practica una palabra» tienen unos minutos de prueba gratis, una sola vez por cuenta; los planes de paga todavía no se pueden comprar. Entras con tu cuenta de Google, que se usa solo para identificarte."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Quién ofrece la app"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Wero es ofrecida por Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Fracc. El Cedro, C.P. 30010, Comitán de Domínguez, Chiapas, México."
           }
         ]
       },
@@ -823,7 +993,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No puedes copiar, vender ni redistribuir el contenido de la app (frases, audios, imágenes, textos), ni intentar sacarlo de ella, ni usarla para algo ilegal."
+            "texto": "Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No puedes copiar, vender ni redistribuir el contenido de la app (frases, audios, imágenes, textos), ni intentar sacarlo de ella, ni usarla para algo ilegal. Tampoco puedes descompilar ni modificar la app, ni descargar, copiar o redistribuir los videos de la sección de clips."
           }
         ]
       },
@@ -862,7 +1032,109 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos."
+            "texto": "Las expresiones coloquiales o fuertes se muestran para que las entiendas, no como recomendación de usarlas. Tú decides cómo y cuándo usar lo que aprendes."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "El reconocimiento de voz de los ejercicios de pronunciación puede equivocarse; su resultado es orientativo."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "El contenido, el diseño, el nombre y el logo de Wero son nuestros o tenemos permiso de usarlos. Las voces de las frases son voces sintéticas y algunas imágenes ilustrativas se crearon con apoyo de herramientas de inteligencia artificial."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Clips de YouTube"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "La sección de clips usa videos alojados en YouTube, que se ven dentro de Wero con el reproductor oficial de YouTube. Esos videos no son nuestros: pertenecen a quien los publicó en YouTube."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Al usar los clips aceptas también los "
+          },
+          {
+            "texto": "Términos del Servicio de YouTube",
+            "url": "https://www.youtube.com/t/terms"
+          },
+          {
+            "texto": ", y el tratamiento de tus datos por parte de Google conforme a la "
+          },
+          {
+            "texto": "Política de privacidad de Google",
+            "url": "https://policies.google.com/privacy"
+          },
+          {
+            "texto": "."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "El reproductor de YouTube puede mostrar anuncios de YouTube. Esos anuncios son de Google, no nuestros, y no recibimos ingresos por ellos."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Wero no descarga, aloja ni distribuye esos videos."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Un video puede dejar de estar disponible en cualquier momento si su autor lo borra, lo hace privado o restringe su reproducción. Eso no depende de nosotros."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Las transcripciones y traducciones que acompañan a los clips son nuestras y se ofrecen con fines educativos."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Grabaciones de voz"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Algunos ejercicios de pronunciación graban tu voz para que te escuches y te compares. Esas grabaciones se guardan solo en tu teléfono y de cada ejercicio se conserva únicamente la última. Eres responsable de lo que grabes."
           }
         ]
       },
@@ -934,14 +1206,23 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "La entrada con Google, el reconocimiento de voz, la conversación con Wero, los clips y las descargas dependen de internet y de servicios de terceros (Google, YouTube y Cloudflare, donde están nuestros servidores). Los clips se ven con el reproductor de YouTube: al verlos aceptas los "
-          },
+            "texto": "La entrada con Google, el reconocimiento de voz, la conversación con Wero, los clips y las descargas dependen de internet y de servicios de terceros (Google, YouTube y Cloudflare, donde están nuestros servidores). Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
           {
-            "texto": "Términos de YouTube",
-            "url": "https://www.youtube.com/t/terms"
-          },
+            "texto": "Precio y anuncios"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
           {
-            "texto": ". Pueden fallar o cambiar sin que dependa de nosotros; la app sigue funcionando sin ellos."
+            "texto": "La app no tiene publicidad propia. Antes de activar los planes de paga o anuncios propios, se informará con claridad dentro de la app y en estos términos antes de que apliquen."
           }
         ]
       },
@@ -973,7 +1254,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero se ofrece tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
+            "texto": "Wero se ofrece tal como está. No garantizamos que funcione sin interrupciones ni que tu avance nunca se pierda (por ejemplo, si el teléfono falla). En la medida que la ley lo permita, no somos responsables de daños indirectos por usar la app, por el uso que hagas de las expresiones aprendidas ni por el contenido de los videos de terceros de la sección de clips. Nada de esto limita los derechos que te da la Ley Federal de Protección al Consumidor."
           }
         ]
       },
@@ -990,6 +1271,22 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "Podemos cambiar, mejorar o dejar de ofrecer funciones. Si cambian estos términos, publicamos la versión nueva con su fecha en la app y en nuestra página; seguir usando la app después de eso significa que la aceptas."
+          }
+        ]
+      },
+      {
+        "t": "h2",
+        "partes": [
+          {
+            "texto": "Dejar de usar Wero"
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Puedes dejar de usar la app en cualquier momento y borrar todos tus datos desde Ajustes, en la sección «Zona de cuidado»."
           }
         ]
       },
@@ -1032,6 +1329,21 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
     "titulo": "Cómo eliminar tu cuenta de Wero",
     "fecha": "2026-12-30",
     "bloques": [
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Esta página explica cómo eliminar tu cuenta y tus datos de la app "
+          },
+          {
+            "texto": "Wero: inglés de verdad",
+            "negrita": true
+          },
+          {
+            "texto": ", publicada en Google Play por Carlos Josué López Solano."
+          }
+        ]
+      },
       {
         "t": "p",
         "partes": [
@@ -1172,7 +1484,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo. También puedes borrarla tú en tu cuenta de Google."
+            "texto": "Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo. También puedes borrarla tú: entra a "
+          },
+          {
+            "texto": "las copias de seguridad de tu cuenta de Google",
+            "url": "https://drive.google.com/drive/backups"
+          },
+          {
+            "texto": ", busca Wero y bórrala. Nosotros no podemos verla ni borrarla."
           }
         ]
       },
@@ -1220,6 +1539,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "partes": [
           {
             "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo quedan el tiempo de voz que usaste y, por 90 días, los reportes que hayas mandado, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
+            "texto": "Si todavía la tienes pero no puedes abrirla, ve a los ajustes de Android, Aplicaciones, Wero, Almacenamiento, Borrar datos."
           }
         ]
       },
@@ -1336,14 +1663,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Escríbenos a "
+            "texto": "Si tienes dudas o no puedes hacerlo tú, escríbenos a "
           },
           {
             "texto": "weroenglish76i@gmail.com",
             "negrita": true
           },
           {
-            "texto": "."
+            "texto": " con el asunto «Solicitud de borrado de datos Wero» y te ayudamos dentro de los plazos que establece la ley."
           }
         ]
       }

@@ -73,6 +73,23 @@ Estas finalidades son necesarias para que la app funcione:
 
 Wero no usa tus datos para publicidad, perfiles, analítica ni para entrenar modelos, y no los vende.
 
+## Inicio de sesión con Google
+
+El uso de la información recibida de las API de Google se ajusta a la [Política de Datos del Usuario de los Servicios de API de Google](https://developers.google.com/terms/api-services-user-data-policy), incluidos sus requisitos de uso limitado. Esa información:
+
+- Solo se usa para identificarte en la app y en nuestro servidor de voz.
+- Se guarda en tu teléfono y, si lo tienes activado, en el respaldo de Android de tu propia cuenta de Google.
+- No se le manda a Google Gemini ni se transfiere a otros terceros.
+- No se usa para publicidad ni para entrenar modelos de inteligencia artificial.
+
+Puedes quitar el acceso de Wero a tu cuenta en cualquier momento desde [tu cuenta de Google](https://myaccount.google.com/connections).
+
+## Inteligencia artificial
+
+Wero usa inteligencia artificial (Google Gemini) en «Hablar con Wero» y «Practica una palabra»: para conversar contigo, corregirte y traducir. Puede equivocarse. No la usa para tomar decisiones sobre ti ni para crear un perfil tuyo.
+
+Las voces de las frases son voces sintéticas generadas por computadora y algunas imágenes ilustrativas se crearon con apoyo de herramientas de inteligencia artificial.
+
 ## Cuándo sale algo de tu teléfono
 
 Hay siete momentos, y antes de cada uno la app te lo explica y te pide que aceptes:
@@ -89,7 +106,7 @@ Los recordatorios se programan en tu teléfono; no pasan por ningún servidor. S
 
 ## Transferencias
 
-Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad.
+Wero no vende ni transfiere tus datos para que otros los usen por su cuenta. Para «Hablar con Wero» nos ayudan dos proveedores, que tratan los datos por encargo nuestro: Cloudflare, donde está nuestro servidor, y Google (Gemini), que hace la voz, las correcciones y las traducciones; pueden procesarlos fuera de México. Aparte, Google procesa lo que se describe arriba (la entrada con tu cuenta, los clips de YouTube si los abres y, si los usas, el reconocimiento de voz y el respaldo de Android) como parte de sus propios servicios y bajo su propio aviso de privacidad. Google Play, de donde se descarga la app, puede recopilar datos de instalación y fallos según sus propias políticas.
 
 ## Tus derechos ARCO y cómo ejercerlos
 
@@ -108,18 +125,26 @@ Si crees que tus derechos no se respetaron, puedes acudir a la Secretaría Antic
 
 - Toca **«Ahora no»** en cualquier hoja de consentimiento: se sigue sin esa función.
 - Apaga los recordatorios o quita permisos desde Ajustes o desde los ajustes de Android.
+- No uses «Hablar con Wero» ni «Practica una palabra», para que tu voz no salga de tu teléfono por ahí.
+- No abras clips, para que no se cargue el reproductor de YouTube.
+- Apaga la copia de seguridad de Android en los ajustes de tu teléfono.
+- Cierra sesión o quita el acceso desde tu cuenta de Google.
+
+## Seguridad
+
+Tus datos se guardan en el espacio privado de la app, al que otras apps no pueden acceder. Lo que viaja por internet va cifrado, y nuestro servidor no guarda tu nombre, tu correo, tu voz ni lo que dices, salvo la respuesta de Wero que tú reportes. Te recomendamos proteger tu teléfono con bloqueo de pantalla, porque cualquier persona con acceso a tu teléfono desbloqueado puede ver la app.
 
 ## Cookies y rastreo
 
-Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube.
+Wero no usa cookies, anuncios, analítica ni herramientas de rastreo propios, y nuestra página tampoco. El reproductor de YouTube, que solo se carga al abrir un clip, sí puede usar cookies y mostrar anuncios de YouTube.
 
 ## Próximamente: planes y anuncios
 
-Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play (nosotros no veremos tu tarjeta) y los anuncios del plan gratis serán de Google AdMob. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento.
+Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. Cuando lo activemos, los pagos los hará Google Play: nosotros no veremos tu tarjeta; solo recibiremos la confirmación de tu plan, ligada al mismo identificador que no dice quién eres. Los anuncios del plan gratis serán de Google AdMob, que usa datos como el identificador de publicidad de tu teléfono. No habrá anuncios mientras hablas con Wero ni al ver clips. Antes de eso actualizaremos este aviso y, si hace falta, te pediremos tu consentimiento.
 
 ## Menores de edad
 
-Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas.
+Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas. No recopilamos a sabiendas datos de menores de 16 años.
 
 ## Cambios a este aviso
 
