@@ -1330,9 +1330,12 @@ Turno 3 con el corrector real: 25 correcciones, 4.9 s, 1 llamada. El dicho y el 
 - «clothes» → «clothing»: innecesaria.
 - «getting that» → «having»: dudosa.
 
-### APK versionCode 19 (29 dic): compilado, SIN instalar
+### APK versionCode 19 (29 dic): instalado en el POCO
 
 - **`presupuesto` en verde:** JS 11.09 de 15 MB, contenido 5.29 de 15 MB, audio e imágenes 23.28 de 80 MB.
 - **APK:** 198.4 MB, versionCode 19 leído del propio archivo. `android/app/build/outputs/apk/release/app-release.apk`.
 - **Trae:** la tarjeta «Practica una palabra» en Inicio, el botón «Al azar» nuevo, la burbuja de Wero sin tachado y «No se entendió».
-- **Falta:** instalarlo en el POCO y las capturas. A las 18:42 alguien usaba YouTube en el teléfono, así que no se tocó.
+- **Instalado encima a las 18:46**, sin borrar datos (la fecha de primera instalación sigue en 23 dic). Abre sin cierres. No se inició voz ni se tocaron cuentas.
+- **«Al azar», 3 toques, 3 frases distintas:** «Couldn't be better», «In cahoots» y «Better than ever».
+- **Capturas:** `C:\Users\GAMER\Downloads\wero-v7\capturas-apk19-29dic.zip` (Inicio y los 3 toques, sin barra de estado).
+- **Detalle visual, sin tocar:** la tarjeta «Practica una palabra» deja un hueco grande entre el icono y el título.
