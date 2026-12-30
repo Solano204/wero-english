@@ -1343,3 +1343,44 @@ Turno 3 con el corrector real: 25 correcciones, 4.9 s, 1 llamada. El dicho y el 
 
 - Ícono a la izquierda del texto, como en «Tu rutina de hoy», sin hueco. Es `Mosaico` con la variante `enFila`; Clips y Shadowing siguen igual.
 - Prueba en `check:inicio-palabra`. Sin compilar: el APK 19 instalado todavía trae la tarjeta alta.
+
+### Plática de las 19:05 (29 dic, Worker 7a5ecaf4, APK 19): revisión sin cambios
+
+«Do not despair», 10 turnos de la persona. No se inició voz ni se cambió nada. La hora y la cuenta las dio Javier; la pantalla no las enseña.
+
+| Turno | Letras | Texto | Qué salió | Español sin inglés |
+|---|---|---|---|---|
+| 1 | 841 | «Hey bro, I'm feeling good for you, really. But actually, don't despair…» | 14 correcciones | No |
+| 2 | 151 | «This is a good question. Basically, the first rule is no mires…» | 4 correcciones | No |
+| 3 | 186 | «The best of the time for example, if you focus on only to your destiny…» | 3 correcciones | No |
+| 4 | 5 | «Yeah.» | Nada | No |
+| 5 | 199 | «Basically, first, I would like to help him… a better better chamba…» | 4 correcciones | No |
+| 6 | 14 | «¿Cómo dijiste?» | 1 corrección | No |
+| 7 | 44 | «Okay, but that I already respond to you, no?» | 1 corrección | No |
+| 8 | 266 | «Okay, first, I would like to see what is the situation. Show that even…» | 6 correcciones | No |
+| 9 | 27 | «Okay, eh eh, ¿cómo dijiste?» | 1 corrección | No |
+| 10 | 80 | «Me corrige todas mis frases en inglés y aquí lo tengo ahorita lo estoy probando.» | 1 corrección | No |
+
+- **«No se entendió», «No se pudo revisar» y «Bien dicho»:** 0.
+- **Turnos partidos:** 0. Hubo 2 interrupciones, las dos de la persona a Wero: «It is difficult, but» (turno 4) y «Preguntaba, ¿cómo puedes usar» (turno 10).
+- **Muletillas:** 0 corregidas. «eh eh» quedó sin marcar. No salió ningún «este», así que «este» → «um» sigue sin probarse.
+- **Dichos:** no se dijo ninguno.
+- **Correcciones equivocadas (3):** turno 1, «Tú mi hermano» → «You my brother» (falta el verbo: «You're my brother»). Turno 5, «the most» → «most»: sobra, «the most important thing» ya estaba bien. Turno 8, «and they those never despair» → «and do not despair»: cambia de afirmación a orden; era «and they never despair».
+- **Incompleta (1):** turno 8, «grandes» → «great» deja «the most great artists»; es «the greatest».
+- **Dudosas:** turno 1, «like working like an arco» → «like a dog», y turno 5, «pressure the same» → «pressure him»: adivinan lo que se quiso decir.
+- **Explicaciones raras:** turno 8, «El adjetivo va antes del nombre: millionaires». Turno 9, «En inglés no puedes hablar en español».
+- **Burbuja de Wero:** sin tachados. Solo resalta en verde «job» y «never».
+- **Traducción de Wero:** «they never despair» salió como «nunca se desmandan»; debía ser «nunca se desesperan».
+
+| Contra las 15:40 | 15:40 | 19:05 |
+|---|---|---|
+| Turnos / correcciones | 5 / 25 | 10 / 35 |
+| Turnos con español sin inglés | 2 de 5 | 0 de 10 |
+| Correcciones equivocadas | 2 | 3 |
+| Turnos partidos | 1 | 0 |
+| Tachados en la burbuja de Wero | Sí | No |
+| Turno más largo | 2,186 letras | 841 letras |
+
+El turno más largo fue mucho más corto que el de las 15:40: esta plática no prueba los turnos de más de 2,000 letras.
+
+- **Capturas:** `Downloads\wero-v7\capturas-voz-29dic-1905.zip` (38, sin barra de estado, fuera del repo).
