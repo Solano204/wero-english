@@ -1541,4 +1541,11 @@ Reemplaza al correo anterior en todos lados. Nada se publicó.
 - **Correos de ejemplo:** no había ninguno. El `a@b.c` de `scripts/check-comunidad.mjs` es un dato de la prueba y se queda.
 - **Verificación completa:** 96 de 96 y `presupuesto` en verde. `check:colmena` y `check:dulces` fallaron en la tanda con la computadora saturada; repetidas solas, sin cambiarlas, pasaron (21 y 32 pruebas).
 - **Falta ver en el teléfono:** «Contáctanos» y el botón de la comunidad van en el siguiente APK (versionCode 21).
-- **Por decidir (Javier):** `check:dulces` prueba un juego que ya no se puede abrir (se quitó en bd265 y su código se guardó para poder restaurarlo). Propuesta: sacarla de la verificación y conservar el archivo. No se tocó.
+
+### `check:dulces` fuera de la verificación (30 dic)
+
+Decisión de Javier: el juego se quitó de la app y su código se guarda por si regresa.
+
+- Se quitó su línea de `package.json`. La verificación queda en 95 pruebas más `presupuesto`, todo en verde.
+- `scripts/check-dulces.mjs` se conserva sin cambios. A mano: `node scripts/check-dulces.mjs` (32 pruebas).
+- **Para volver a activarla:** en `package.json`, dentro de `"scripts"`, junto a las otras `check:`, agrega `"check:dulces": "node scripts/check-dulces.mjs",`. `npm run verificar` la toma sola. Para que el juego regrese hay que deshacer también el commit bd265.

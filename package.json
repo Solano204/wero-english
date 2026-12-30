@@ -47,7 +47,6 @@
     "check:perfil": "node scripts/check-perfil.mjs",
     "check:caida": "node scripts/check-caida.mjs",
     "check:cmake": "node scripts/check-cmake.mjs",
-    "check:dulces": "node scripts/check-dulces.mjs",
     "check:colmena": "node scripts/check-colmena.mjs",
     "check:sonidos": "node scripts/check-sonidos.mjs",
     "check:distractores": "node scripts/check-distractores.mjs",
