@@ -1313,3 +1313,11 @@ Opciones 1 y 2, autorizadas por Javier. Respaldo: `Downloads\wero-v7\respaldo_wo
 - **Sin comprobar:** si el modelo real obedece. Las pruebas usan respuestas simuladas.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_f`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1`.
+
+### «No se entendió» en la app y prueba de «este» (29 dic): LISTO PARA DEPLOY, sin desplegar ni compilar
+
+- **Prueba ajustada con OK de Javier** (`test/espanol-suelto.test.ts`): «I want, este, the red one.» no lleva corrección, y «tuve este problema» se traduce completa («I had this problem»). Rota a propósito, detecta las dos.
+- **Hueco cerrado de paso** (`src/corrector.ts`): si el modelo no marcaba «tuve este problema», ya nada avisaba. El Worker ahora reconoce «tuve», «tuvo» y «problema» como español: pregunta otra vez en turnos cortos, como con el resto del español, y si sigue sin nota sale «No se pudo revisar».
+- **App:** una palabra mal oída dice solo «No se entendió», sin «También puedes decir» ni la explicación. La palabra queda subrayada en la burbuja; el lector de pantalla dice cuál fue. Prueba nueva: `check:no-se-entendio`, falla con el código anterior. Llega con el próximo APK.
+- **Resultado:** Worker 176 de 176. App: 95 de 95 pasos en verde, sin `presupuesto` (arma el bundle).
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1`.
