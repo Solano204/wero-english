@@ -554,7 +554,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres, mientras Wero exista y solo para no dar dos veces la prueba gratis. También queda la fecha en que borraste la cuenta, para que las llaves con las que entraba tu teléfono dejen de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
+            "texto": " en Ajustes, sección «Zona de cuidado», «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },
@@ -692,7 +692,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-12-28",
+    "fecha": "2026-12-30",
     "bloques": [
       {
         "t": "p",
@@ -754,7 +754,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal."
+            "texto": "Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección «Zona de cuidado»."
           }
         ]
       },
@@ -993,7 +993,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "eliminar": {
     "titulo": "Cómo eliminar tu cuenta de Wero",
-    "fecha": "2026-12-27",
+    "fecha": "2026-12-30",
     "bloques": [
       {
         "t": "p",
@@ -1044,7 +1044,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "En "
           },
           {
-            "texto": "Legal",
+            "texto": "Zona de cuidado",
             "negrita": true
           },
           {
@@ -1151,7 +1151,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Es para no dar dos veces la prueba gratis. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos."
+            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos."
           }
         ]
       },

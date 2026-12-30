@@ -3,7 +3,7 @@ Fuente de la página «Cómo eliminar tu cuenta de Wero». Google Play pide este
 de la opción dentro de la app. De aquí sale docs/web/eliminar-cuenta.html: después de
 editarlo, corre `npm run legal:generar`.
 -->
-<!-- fecha: 2026-12-27 -->
+<!-- fecha: 2026-12-30 -->
 
 # Cómo eliminar tu cuenta de Wero
 
@@ -13,7 +13,7 @@ Wero guarda todo tu avance en tu teléfono. La única otra copia posible es la d
 
 1. Abre Wero.
 2. Ve a **Ajustes** (el engrane arriba en Progreso).
-3. En **Legal**, toca **Borrar cuenta y datos**.
+3. En **Zona de cuidado**, toca **Borrar cuenta y datos**.
 4. Mantén presionado el botón **Borrar** hasta que la barra se llene.
 
 Al confirmar se borra de tu teléfono, al momento:
@@ -30,7 +30,7 @@ Si tienes activada la copia de seguridad de Android, la copia anterior se reempl
 
 ## Lo que se conserva
 
-Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Es para no dar dos veces la prueba gratis. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos.
+Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos.
 
 Si solo quieres empezar de cero sin cerrar tu sesión, usa **Borrar todos mis datos**, en el mismo lugar.
 

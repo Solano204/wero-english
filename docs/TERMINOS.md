@@ -4,7 +4,7 @@ y la página web (docs/web/terminos.html): después de editarlo, corre `npm run 
 No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-12-28 -->
+<!-- fecha: 2026-12-30 -->
 
 # Términos y condiciones
 
@@ -19,7 +19,7 @@ Wero es una app para aprender inglés de la calle: frases, audio, repasos, juego
 - Para usar la app entras con tu cuenta de Google.
 - Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo está el tiempo que has hablado con Wero. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
-- Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección Legal.
+- Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección «Zona de cuidado».
 
 ## Quién puede usarla
 
