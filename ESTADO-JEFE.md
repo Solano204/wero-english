@@ -1549,3 +1549,13 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - Se quitó su línea de `package.json`. La verificación queda en 95 pruebas más `presupuesto`, todo en verde.
 - `scripts/check-dulces.mjs` se conserva sin cambios. A mano: `node scripts/check-dulces.mjs` (32 pruebas).
 - **Para volver a activarla:** en `package.json`, dentro de `"scripts"`, junto a las otras `check:`, agrega `"check:dulces": "node scripts/check-dulces.mjs",`. `npm run verificar` la toma sola. Para que el juego regrese hay que deshacer también el commit bd265.
+
+### Aviso de privacidad revisado (30 dic), sin publicar
+
+- **Recordatorios:** «4 al día de inicio; tú eliges de 0 a 12». Es lo que hace la app (`ajustes.ts`: 4; tope: 12).
+- **Tiempo de voz:** se guarda con su identificador mientras Wero exista, solo para no dar dos veces la prueba gratis. Confirmado en el código del Worker: no hay nada que lo borre, ni al borrar la cuenta.
+- **Agregado:** al borrar la cuenta también queda la fecha en que se borró (`revocadaMs`). El aviso no lo decía.
+- **Versión:** `VERSION_AVISO` 5 y `FECHA_AVISO` 2026-12-30. Decir cuánto tiempo se guarda un dato es un cambio de fondo; la app volverá a pedir los permisos una vez.
+- **No publicar** hasta activar el nivel de pago de Gemini: el aviso dice que ya se usa y hoy es el gratis.
+- **Pendiente:** el borrador de `wero-legal` (privacidad y borrar cuenta) y `docs/ELIMINAR_CUENTA.md` aún no dicen el plazo ni la fecha de borrado.
+- **Verificación completa:** 95 de 95 y `presupuesto` en verde.
