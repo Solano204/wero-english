@@ -48,6 +48,7 @@ Se queda en el teléfono: avance, repasos, notas, «Mis difíciles», historial 
 
 | Sección | Respuesta |
 |---|---|
+| Correo de contacto de la ficha (Play Console → **Presencia en Google Play** → **Configuración de la tienda**) | weroenglish76i@gmail.com. Es público |
 | Política de privacidad | https://solano204.github.io/wero-legal/privacidad/ |
 | Eliminación de cuentas | https://solano204.github.io/wero-legal/borrar-cuenta/ |
 | Anuncios | **No** contiene anuncios |

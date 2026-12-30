@@ -98,7 +98,7 @@ Hasta que subas la primera versión a Play Console este certificado no existe; l
 La sección se llama **Google Auth Platform** (antes «Pantalla de consentimiento de OAuth»).
 
 1. **Proyecto.** En https://console.cloud.google.com crea un proyecto «Wero» (o usa el que ya tengas) y déjalo seleccionado arriba.
-2. **Google Auth Platform → Descripción general → Comenzar** (solo la primera vez). Nombre de la app: **Wero**; correo de asistencia: el tuyo.
+2. **Google Auth Platform → Descripción general → Comenzar** (solo la primera vez). Nombre de la app: **Wero**; correo de asistencia: **weroenglish76i@gmail.com**. Google solo deja elegir la cuenta con la que entraste o un grupo que administras; si no aparece en la lista, entra a la consola con esa cuenta (con acceso al proyecto).
 3. **Branding (Desarrollo de la marca).** Nombre «Wero», correo de asistencia, logo (opcional; si lo pones, Google pide verificar la marca antes de mostrarlo) y los enlaces:
    - Página principal de la app.
    - Política de privacidad: la página publicada a partir de `docs/PRIVACIDAD.md`.

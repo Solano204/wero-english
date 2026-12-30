@@ -13,7 +13,7 @@ Sigue el orden. Cada paso dice cómo saber que quedó. Los nombres de los menús
 ## 1. Perfil de pagos
 
 1. Play Console → **Administrar cuenta** → **Configuración de apps de Play** → **Configuración de monetización** → **Perfil de pagos** → **Crear**.
-2. Llena nombre legal, dirección física, contacto, sitio web y correo público.
+2. Llena nombre legal, dirección física, contacto, sitio web y correo público (**weroenglish76i@gmail.com**).
 3. Agrega tu banco: en México piden la **CLABE de 18 dígitos**. Llena también los datos fiscales que te pida.
 
 Ojo: el perfil queda ligado a la cuenta **para siempre**. Revisa el nombre legal antes de aceptar. Si dudas entre persona física y empresa, pregúntale primero a tu contador.
