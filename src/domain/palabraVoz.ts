@@ -36,6 +36,12 @@ const PALABRAS_SUGERIDA = 4;
 /** «You my brother»: the verb is missing. Conversations kept from before the Worker's guard still carry corrections like it. */
 const SIN_VERBO = /^(?:(?:and|but|because) )?(?:I|you|we|they|he|she|it) (?:my|your|his|her|our|their|the|an?) /i;
 
+/** 29 dec 2026, 20:09 in Monterrey: Worker 520c098c was already deployed. Before it, Wero guessed what it had not understood («like an arco» → «like a dog»). */
+export const CORRECTOR_CONFIABLE_DESDE = Date.UTC(2026, 11, 30, 2, 9);
+
+/** The conversations whose corrections can be suggested. The older ones are still readable in the history. */
+export const conCorrectorConfiable = (historial: readonly ConversacionVoz[]): ConversacionVoz[] => historial.filter((c) => c.inicio >= CORRECTOR_CONFIABLE_DESDE);
+
 /**
  * What Wero corrected in the last conversations, newest first, that is short enough and not in the list yet. Never what
  * the person said and was marked wrong, nor a correction that is wrong itself.

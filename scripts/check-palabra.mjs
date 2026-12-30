@@ -271,7 +271,7 @@ function monta(archivo, nombre, props, extra) {
 
 await prueba('elegir: se escribe, se toca de la lista o sale al azar; lo que no sirve dice por qué y no abre nada', async () => {
   const guardadas = [];
-  const historial = [{ inicio: 1, lineas: [{ id: 1, quien: 'tu', texto: 't', cerrada: true, errores: [{ clase: 'error', dijo: 'goed', correcto: 'went', porque: 'p' }] }] }];
+  const historial = [{ inicio: P.CORRECTOR_CONFIABLE_DESDE, lineas: [{ id: 1, quien: 'tu', texto: 't', cerrada: true, errores: [{ clase: 'error', dijo: 'goed', correcto: 'went', porque: 'p' }] }] }];
   const p = monta('src/features/conversacion/screens/PracticaPalabraScreen.tsx', 'PracticaPalabraScreen', {}, {
     'react-native': {
       View: 'View', Text: 'Text', StyleSheet: { create: (x) => x }, KeyboardAvoidingView: 'View',

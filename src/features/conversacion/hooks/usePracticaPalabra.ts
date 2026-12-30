@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { palabraAlAzar } from '@/data/repos/palabraAzar';
 import type { ConversacionVoz } from '@/domain/historialVoz';
-import { PALABRA_MAX, agregarDificil, palabraLimpia, quitarDificil, sugerencias } from '@/domain/palabraVoz';
+import { PALABRA_MAX, agregarDificil, conCorrectorConfiable, palabraLimpia, quitarDificil, sugerencias } from '@/domain/palabraVoz';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { sinEsperar } from '@/services/fallas';
 import { leerHistorialVoz } from '@/services/historialVoz';
@@ -63,6 +63,6 @@ export function usePracticaPalabra() {
     else setError(SIN_AZAR);
   };
 
-  const sugeridas = useMemo(() => sugerencias(historial, dificiles ?? []), [historial, dificiles]);
+  const sugeridas = useMemo(() => sugerencias(conCorrectorConfiable(historial), dificiles ?? []), [historial, dificiles]);
   return { texto, error, dificiles: dificiles ?? [], sugeridas, escribir, elegida, agregar, quitar, alAzar };
 }

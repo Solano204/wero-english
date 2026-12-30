@@ -1510,3 +1510,14 @@ Trae la tarjeta compacta de Inicio y los 8 detalles de la prueba en modo avión.
   - Sonidos: «cerrada» y «abierta» se leen completas en la i larga y en la u larga; el texto de la i larga ya no dice que es la única.
 - **Teléfono:** modo avión quitado, wifi con internet.
 - **Capturas:** `Downloads\wero-v7\capturas-apk20-30dic.zip` (11).
+
+### Sugerencias solo del corrector nuevo (30 dic): en el código, sin compilar
+
+APK 20 aprobado por Javier. Esto va en el siguiente.
+
+- **Causa:** Practica una palabra sugería «like a dog». Venía de una plática del 29 dic, anterior al Worker 520c098c, cuando Wero adivinaba lo que no entendía («like an arco» → «like a dog»).
+- **Arreglo:** solo se sugieren correcciones de pláticas iniciadas desde las 20:09 del 29 dic (hora de Monterrey), con el 520c098c ya desplegado. La fecha está en `src/domain/palabraVoz.ts`, `CORRECTOR_CONFIABLE_DESDE`. Las pláticas viejas se siguen leyendo.
+- **Se nota:** también se van las sugerencias buenas de pláticas viejas («from my heart», «I lost my job»). «De lo que Wero te corrigió» no aparece hasta que haya una plática nueva con correcciones.
+- **Prueba:** la 9 de `check:detalles-avion`, con el caso real; sin el arreglo, falla.
+- **Prueba vieja ajustada con OK de Javier:** `scripts/check-palabra.mjs:274`, `inicio: 1` → `inicio: P.CORRECTOR_CONFIABLE_DESDE`. Lo que revisa queda igual.
+- **Verificación completa:** 96 de 96 y `presupuesto` en verde.

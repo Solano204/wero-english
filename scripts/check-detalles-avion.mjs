@@ -9,6 +9,7 @@
  *  6. En el mapa de la boca ningún punto tapa «cerrada» ni «abierta».
  *  7. Ninguna ficha dice que una vocal es la única que ya traes.
  *  8. Descargas con todo guardado no habla de escoger packs.
+ *  9. Practica una palabra solo sugiere lo corregido desde el Worker 520c098c: antes adivinaba («like an arco» → «like a dog»).
  */
 import assert from 'node:assert/strict';
 import { importarTs, leer } from './lib/importarTs.mjs';
@@ -151,6 +152,33 @@ await prueba('8. Descargas con todo guardado no habla de escoger packs; si falta
   assert.doesNotMatch(descargas({ estado: 'listo', fase: 'completo' }), /decides|escog/);
   assert.match(descargas({ estado: 'listo', fase: 'quieto' }), /Lo único que decides aquí/);
   assert.match(descargas({ estado: 'listo', fase: 'completo', incluido: true }), /No hay nada que descargar/);
+});
+
+await prueba('9. Practica una palabra no sugiere correcciones de antes del Worker 520c098c; las de después, sí', async () => {
+  const { CORRECTOR_CONFIABLE_DESDE: DESDE } = await importarTs('src/domain/palabraVoz.ts');
+  const platica = (inicio, dijo, correcto) => ({ inicio, lineas: [{ id: 1, quien: 'tu', texto: 't', cerrada: true, errores: [{ clase: 'error', dijo, correcto, porque: 'p' }] }] });
+  // The talk of 19:05 on 29 dec, still with Worker 7a5ecaf4.
+  const vieja = platica(Date.UTC(2026, 11, 30, 1, 5), 'like working like an arco', 'like a dog');
+  const sugeridas = async (historial) => {
+    const m = crearMundo({
+      'react-native': RN,
+      'src/data/repos/palabraAzar.ts': { palabraAlAzar: async () => null },
+      'src/estado/useAuthStore.ts': { useAuthStore: (f) => f({ user: { id: 1 } }) },
+      'src/services/fallas.ts': { sinEsperar() {} },
+      'src/services/historialVoz.ts': { leerHistorialVoz: async () => historial },
+      'src/services/palabrasDificiles.ts': { leerDificiles: async () => [], guardarDificiles: async () => {} },
+    });
+    const { usePracticaPalabra } = m.cargar('src/features/conversacion/hooks/usePracticaPalabra.ts');
+    let vistas;
+    const Lista = () => ((vistas = usePracticaPalabra().sugeridas), null);
+    const elemento = m.jsx(Lista, {});
+    m.montar(elemento);
+    await respiro();
+    m.montar(elemento);
+    return vistas;
+  };
+  assert.deepEqual(await sugeridas([vieja]), []);
+  assert.deepEqual(await sugeridas([vieja, platica(DESDE, 'I goes', 'I go')]), ['I go']);
 });
 
 console.log(`check-detalles-avion: ${total} pruebas en verde`);
