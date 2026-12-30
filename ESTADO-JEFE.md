@@ -1557,5 +1557,14 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **Agregado:** al borrar la cuenta también queda la fecha en que se borró (`revocadaMs`). El aviso no lo decía.
 - **Versión:** `VERSION_AVISO` 5 y `FECHA_AVISO` 2026-12-30. Decir cuánto tiempo se guarda un dato es un cambio de fondo; la app volverá a pedir los permisos una vez.
 - **No publicar** hasta activar el nivel de pago de Gemini: el aviso dice que ya se usa y hoy es el gratis.
-- **Pendiente:** el borrador de `wero-legal` (privacidad y borrar cuenta) y `docs/ELIMINAR_CUENTA.md` aún no dicen el plazo ni la fecha de borrado.
+- **Verificación completa:** 95 de 95 y `presupuesto` en verde.
+
+### Los textos legales dicen lo mismo (30 dic), sin publicar
+
+- **Plazo y fecha de borrado:** las mismas frases, palabra por palabra, en el aviso y en borrar cuenta: app, `docs/web` y `wero-legal`.
+- **Dónde se borra:** Ajustes, sección «Zona de cuidado». Decía «Legal». También se corrigió en `docs/TERMINOS.md`.
+- **Recordatorios:** el aviso de `wero-legal` ya dice «4 al día de inicio; tú eliges de 0 a 12».
+- **Fechas:** 30 de diciembre de 2026 en los textos que cambiaron. `VERSION_AVISO` sigue en 5: ningún APK ha salido con ella.
+- **Ojo:** las páginas de `wero-legal` tienen su propia redacción y estructura. Coinciden en estos puntos, no son copia de `docs/*.md`.
+- **`wero-legal`:** 47b54 en `privacidad-borrador`, sin merge.
 - **Verificación completa:** 95 de 95 y `presupuesto` en verde.
