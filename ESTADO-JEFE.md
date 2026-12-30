@@ -1404,3 +1404,23 @@ Mismo modelo y mismas llamadas. No hace falta APK. Las reglas van en las instruc
 - **Límite:** los puntos 2, 3, 5, 7 y 8 en código cubren estos casos y sus parecidos cercanos. Lo demás depende de que el modelo obedezca, y eso está sin comprobar: todo es simulado.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_g`.
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-ocho-errores.ps1` (turnos 1, 5 y 8 de las 19:05 y turno 3 de las 15:40, máximo 5 llamadas; probado solo con servidores simulados).
+
+### Corrector: cuatro detalles después del deploy 520c098c (29 dic): programado, SIN desplegar
+
+Resultado real (`repite-ocho-errores.json`): 5 llamadas. Turnos 1 y 5 bien. Quedaban cuatro detalles en los turnos 8 y 3:
+
+1. **Sujeto y sentido (turno 8):** ahora se descarta toda corrección que quite quién lo hace («they goes» → «go»), pierda una negación, la agregue, o cambie «never» por «not». «didn't and never don't despair» → «do not despair» ya no sale. Y si la persona dijo «no sabes», el «no» se conserva.
+2. **«Estas videos» → «Estas video»:** ninguna corrección deja español. Sale «These videos», con su plural. Si el Worker no sabe traducir lo que quedó, no enseña esa corrección.
+3. **«this clothes» → «this clothing»:** «clothing» ya no sale nunca en lugar de «clothes». «I like this clothes» sale como «these clothes»; en «What is this clothes about?» no se marca, porque quedaría «What is these clothes».
+4. **Dos llamadas en el turno 3:** un turno largo solo se repregunta si Google contesta que está lleno (503) o si rechaza la petición (400). Lo más probable es un 503: los otros turnos largos, con la misma forma de petición, pasaron a la primera. La respuesta guardada no trae el motivo, así que no está confirmado. Ahora un turno largo no insiste con un 503, y la prueba de administración dice cómo acabó cada llamada (`estados`).
+   - **A cambio:** si Google está lleno en ese momento, el turno largo sale «No se pudo revisar». Los cortos siguen insistiendo hasta 3 veces.
+   - **Sigue igual:** en una plática, si la llamada se queda sin respuesta o Google falla con otro error, se pide una vez más.
+
+- **Además:** lo descartado ya no ocupa lugar en el tope de 15 correcciones.
+- **Pruebas:** Worker 194 de 195. Son 8 nuevas en `test/sentido.test.ts`, con los casos reales; las 8 fallan con el código anterior. Se rompió de 14 formas y todas se detectan.
+- **1 prueba vieja en rojo, sin editar, espera OK de Javier:** `test/ocho-errores.test.ts:62` exige «this clothes» → «this clothing», lo contrario de la regla nueva. Regla exacta: `[['this clothes', 'these clothes']]`.
+- **Sobre 117 correcciones reales guardadas:** solo cambian las que rompían estas reglas y las anteriores.
+- **Visto, sin tocar:** en el turno 3 el dicho salió «he who grasps too much, tightens nothing», que no es un dicho en inglés.
+- **Sin comprobar:** si el modelo real obedece. Todo es simulado.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_h`.
+- **Pendiente (Javier), en orden:** OK a la prueba, deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas).
