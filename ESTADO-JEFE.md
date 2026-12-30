@@ -1424,3 +1424,16 @@ Resultado real (`repite-ocho-errores.json`): 5 llamadas. Turnos 1 y 5 bien. Qued
 - **Sin comprobar:** si el modelo real obedece. Todo es simulado.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_h`.
 - **Pendiente (Javier), en orden:** OK a la prueba, deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas).
+
+### Dichos mexicanos con su equivalente real (29 dic): LISTO PARA DEPLOY, sin desplegar
+
+Va junto con los cuatro detalles de la sección anterior. Un solo deploy sube todo. No hace falta APK.
+
+- **Prueba vieja ajustada con OK de Javier:** `test/ocho-errores.test.ts:62` pide «this clothes» → «these clothes». Rota a propósito, falla; con el código bueno, pasa.
+- **Lista en el Worker** (`src/dichos.ts`, nuevo): 18 dichos comunes. «El que mucho abarca, poco aprieta» y sus variantes, también a medias o al revés, salen como «don't bite off more than you can chew». Si el modelo inventa un refrán, el Worker pone el de verdad y corrige la explicación. Si el modelo se salta el dicho, el Worker lo agrega.
+- **Fuera de la lista:** las instrucciones piden el equivalente real y, si no lo conoce, el sentido en palabras simples, nunca un refrán inventado. Eso depende del modelo; el código no lo puede comprobar.
+- **«No sabes»:** conserva su «no» aunque el dicho en inglés ya traiga un «don't».
+- **Pruebas:** Worker 200 de 200. Son 5 nuevas en `test/dichos.test.ts`, con las tres respuestas reales que dio el modelo a ese dicho; 4 fallan con el código anterior y la quinta cuida que no se toque lo que no es un dicho. Se rompió de 6 formas y todas se detectan.
+- **Sin comprobar:** el modelo real. Todo es simulado.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_i` (trae los cuatro detalles, sin los dichos). El código desplegado hoy, 520c098c, es el de `respaldo_worker_voz_29dic_h`.
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-sentido.ps1` (turno 8 de las 19:05 y turno 3 de las 15:40, máximo 3 llamadas; ahora también revisa el dicho).
