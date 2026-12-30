@@ -832,11 +832,11 @@ La redacción de Play puede variar.
 
 | Pregunta | Respuesta | Por qué |
 |---|---|---|
-| Lenguaje grosero | Sí, leve y poco frecuente | Quedan «pathetic» y «loser», y clips con «stupid» o «idiot» |
-| Contenido sexual o desnudos | No | Solo se menciona una infidelidad («having an affair») |
-| Violencia | Sí, leve | Clips de películas y caricaturas |
-| Drogas | No | |
-| Alcohol o tabaco | Sí, solo menciones | «tipsy», «hungover» y dos imágenes sobre dejar de fumar |
+| Lenguaje grosero | Sí, leve y poco frecuente | Quedan «pathetic» y «No freaking way», y clips con «stupid» o «idiot» |
+| Contenido sexual o desnudos | No | Solo hay menciones de infidelidad («having an affair», un clip y Aventura) |
+| Violencia | Sí, leve | Clips de películas y caricaturas, y unas 21 frases de pleitos o amenazas |
+| Drogas | No | Ninguna frase nombra una droga. Falta decidir la sección «Estados de ánimo y sustancias» |
+| Alcohol o tabaco | Sí, menciones e imágenes | «tipsy», «hungover», al menos 6 imágenes con bebidas o un bar y 3 sobre dejar de fumar |
 | Apuestas | No | Las dos imágenes de póker ya se cambiaron |
 | Los usuarios hablan entre sí | No | Las frases de la comunidad las eliges y publicas tú |
 | Muestra contenido enviado por usuarios | Sí, cuando publiques la primera frase | Sale con su @usuario |
