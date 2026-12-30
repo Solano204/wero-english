@@ -8,4 +8,4 @@ export const PHRASAL_VERBOS: number = 206;
 export const ENTRADAS_CATALOGO: number = 3784;
 
 /** La huella del catálogo: si la base guardó otra, Boot vuelve a sembrar desde catalogo.db. */
-export const HUELLA_CATALOGO: string = "11:3784:111508";
+export const HUELLA_CATALOGO: string = "12:3784:111508";
