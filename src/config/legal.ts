@@ -15,11 +15,14 @@ export const URL_PRIVACIDAD = 'https://solano204.github.io/wero-legal/privacidad
 export const URL_TERMINOS = 'https://solano204.github.io/wero-legal/terminos/';
 export const URL_ELIMINAR_CUENTA = 'https://solano204.github.io/wero-legal/borrar-cuenta/';
 
+/** El correo de soporte: «Contáctanos» en Ajustes. Es el mismo que sale en los textos legales (docs/*.md). */
+export const CORREO_SOPORTE = 'weroenglish76i@gmail.com';
+
 /**
- * El correo al que se pide quitar una frase de la comunidad. PENDIENTE: lo da Javier. Mientras sea null, el botón
- * «¿Es tu frase? Pide que la quitemos» no se dibuja.
+ * El correo al que se pide quitar una frase de la comunidad. Con null, el botón «¿Es tu frase? Pide que la quitemos»
+ * no se dibuja.
  */
-export const CORREO_COMUNIDAD: string | null = null;
+export const CORREO_COMUNIDAD: string | null = CORREO_SOPORTE;
 
 /** false para una URL de ejemplo (`.invalid`): la app no ofrece abrir algo que no existe. */
 export function esUrlReal(url: string): boolean {

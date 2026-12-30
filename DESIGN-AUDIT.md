@@ -122,7 +122,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/ajustes/components/SeccionSesion.tsx:82` — nivelTexto: fontSize sm = 13
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:253` — intro: fontSize sm = 13
 - `src/features/ajustes/screens/PerfilScreen.tsx:128` — cambiarTexto: fontSize sm = 13
-- `src/features/ajustes/screens/SettingsScreen.tsx:212` — versionTexto: fontSize xs = 12
+- `src/features/ajustes/screens/SettingsScreen.tsx:215` — versionTexto: fontSize xs = 12
 - `src/features/aventura/components/BloqueShadowing.tsx:92` — rondaTexto: fontSize sm = 13
 - `src/features/aventura/components/TarjetaEscenario.tsx:77` — gancho: fontSize sm = 13
 - `src/features/aventura/components/Traduccion.tsx:15` — texto: fontSize sm = 13

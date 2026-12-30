@@ -1,7 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Badge, Button, Card, Confirmacion, Fila, Header, ListaFilas, Presionable, Screen } from '@/shared/ui';
+import { CORREO_SOPORTE } from '@/config/legal';
+import { sinEsperar } from '@/services/fallas';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { setSimularCargaLenta } from '@/shared/hooks/useCarga';
 import { color, font, layout, space } from '@/theme';
@@ -107,6 +109,7 @@ export function SettingsScreen() {
           <Fila icono="shield" titulo="Aviso de privacidad" detalle="Qué datos usa Wero y tus derechos" onPress={() => nav.navigate('LegalDoc', { doc: 'privacidad' })} />
           <Fila icono="book" titulo="Términos y condiciones" detalle="Las reglas para usar la app" onPress={() => nav.navigate('LegalDoc', { doc: 'terminos' })} />
           <FilaPrivacidadAnuncios />
+          <Fila icono="edit" titulo="Contáctanos" detalle={CORREO_SOPORTE} onPress={() => sinEsperar(Linking.openURL(`mailto:${CORREO_SOPORTE}`), 'ajustes:contacto')} />
           <Fila icono="share" titulo="Copiar reporte de errores" detalle={DETALLE_REPORTE[reporte]} onPress={() => void copiarReporte()} />
         </ListaFilas>
 
