@@ -3,6 +3,7 @@ import { SectionList, StyleSheet } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Buscador, Carga, EmptyState, Header, Screen } from '@/shared/ui';
+import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { AvisoSinRed } from '@/shared/ui/AvisoSinRed';
 import { useConsentimiento } from '@/shared/ui/HojaConsentimiento';
 import { SectionTitle } from '@/shared/ui/SectionTitle';
@@ -21,9 +22,11 @@ export function ClipsScreen() {
   const { params } = useRoute<RouteProp<RootStackParams, 'Clips'>>();
   const { carga, grupos, consulta, setConsulta } = useClips();
   const { pedir, hoja } = useConsentimiento();
+  const sinRed = useSinConexion();
 
-  // Antes de cargar nada de YouTube. «Ahora no» deja en la lista.
+  // Antes de cargar nada de YouTube. «Ahora no» deja en la lista. Sin red no se pregunta: el aviso de arriba ya lo dice.
   const abrir = async (clipId: string, linea?: number) => {
+    if (sinRed) return;
     if (await pedir('youtube')) nav.navigate('Clip', { clipId, linea });
   };
 
@@ -37,7 +40,7 @@ export function ClipsScreen() {
     <Screen style={styles.pantalla}>
       <Header onBack={() => nav.goBack()} title="Clips" subtitle="Escenas de series en YouTube" />
       <Buscador valor={consulta} onCambio={setConsulta} pista="Busca una escena o una frase" />
-      <AvisoSinRed texto="Los videos necesitan internet y no hay conexión." />
+      <AvisoSinRed texto="Los videos necesitan internet y no hay conexión." style={styles.aviso} />
       <Carga
         carga={carga}
         style={styles.flex}
@@ -76,6 +79,7 @@ export function ClipsScreen() {
 
 const styles = StyleSheet.create({
   pantalla: { paddingBottom: 0 },
+  aviso: { marginTop: space.md },
   flex: { flex: 1 },
   lista: { paddingBottom: space.xxxl },
 });
