@@ -1527,3 +1527,18 @@ APK 20 aprobado por Javier. Esto va en el siguiente.
 - **Voz (`wero-voz-worker`): ff2daa02.** Trae los cuatro detalles del corrector y los 18 dichos mexicanos. Javier corrió `repite-sentido.ps1` contra el modelo real y salió bien.
 - **Medios (`wero-medios`): d1843db9.** Trae `preview_urls = false`.
 - Con esto se cierran los pendientes de deploy de las secciones del 29 dic.
+
+### Correo de soporte: weroenglish76i@gmail.com (30 dic), sin compilar
+
+Reemplaza al correo anterior en todos lados. Nada se publicó.
+
+- **`wero-legal`, rama `privacidad-borrador`:** aviso de privacidad (2 lugares), términos, borrar cuenta y también la portada. La página pública sigue con el correo anterior hasta que Javier haga el merge.
+- **Textos legales dentro de la app:** los tres `.md` de `docs/` y lo que se genera de ellos. No subí `VERSION_AVISO` ni la fecha: cambiar el correo no es de fondo y no obliga a pedir otra vez el consentimiento.
+- **Ajustes → Legal y ayuda → «Contáctanos»:** fila nueva que muestra el correo y abre la app de correo.
+- **«¿Es tu frase? Pide que la quitemos»:** usa este correo, así que el botón ya se verá en las frases de la comunidad. Cierra el pendiente «Correo de la comunidad» de las secciones de arriba.
+- **Google Play:** correo de contacto en `DATOS-PLAY.md` y correo público del perfil de pagos en `GUIA-PLAY-CONSOLE.md`.
+- **Google Cloud:** correo de asistencia en `docs/GOOGLE_LOGIN.md`. Google solo deja elegir la cuenta con la que se entró o un grupo propio.
+- **Correos de ejemplo:** no había ninguno. El `a@b.c` de `scripts/check-comunidad.mjs` es un dato de la prueba y se queda.
+- **Verificación completa:** 96 de 96 y `presupuesto` en verde. `check:colmena` y `check:dulces` fallaron en la tanda con la computadora saturada; repetidas solas, sin cambiarlas, pasaron (21 y 32 pruebas).
+- **Falta ver en el teléfono:** «Contáctanos» y el botón de la comunidad van en el siguiente APK (versionCode 21).
+- **Por decidir (Javier):** `check:dulces` prueba un juego que ya no se puede abrir (se quitó en bd265 y su código se guardó para poder restaurarlo). Propuesta: sacarla de la verificación y conservar el archivo. No se tocó.
