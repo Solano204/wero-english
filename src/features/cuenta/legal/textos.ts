@@ -10,7 +10,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero es una app para aprender inglés. Tu avance vive en tu teléfono; Android puede respaldarlo en tu propia cuenta de Google, pero nunca tus grabaciones. Solo «Hablar con Wero» necesita un servidor nuestro: por ahí pasa tu voz para que Wero te conteste, y no guardamos ni la grabación ni lo que dices."
+            "texto": "Wero es una app para aprender inglés. Tu avance vive en tu teléfono; Android puede respaldarlo en tu propia cuenta de Google, pero nunca tus grabaciones. Solo «Hablar con Wero» necesita un servidor nuestro: por ahí pasa tu voz para que Wero te conteste, y no guardamos ni la grabación ni lo que dices. Solo si reportas una respuesta de Wero se guarda ese texto, como se explica abajo."
           }
         ]
       },
@@ -194,7 +194,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " Lo que dices, junto con lo último que dijo Wero, se le manda a Google Gemini para corregirlo; y lo que dice Wero, para traducirlo al español. Nuestro servidor no guarda nada de eso. En tu teléfono queda el texto de tus conversaciones, tus correcciones y tu resumen."
+            "texto": " Lo que dices, junto con lo último que dijo Wero, se le manda a Google Gemini para corregirlo; y lo que dice Wero, para traducirlo al español. Nuestro servidor no guarda nada de eso, salvo la respuesta de Wero que tú reportes. En tu teléfono queda el texto de tus conversaciones, tus correcciones y tu resumen."
           }
         ]
       },
@@ -226,6 +226,23 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
+            "texto": "Si reportas una respuesta de Wero:",
+            "negrita": true
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Al tocar «Reportar» y enviarlo, nuestro servidor guarda solo el texto de esa respuesta de Wero (que puede repetir algo que dijiste), el motivo, tu comentario si lo escribes, si fue en Plática libre o en Practica una palabra, y el día. Se guarda 90 días y luego se borra solo. No se guarda con tu cuenta ni con ningún identificador, así que no podemos saber qué reportes son tuyos."
+          }
+        ]
+      },
+      {
+        "t": "p",
+        "partes": [
+          {
             "texto": "Wero no trata datos personales sensibles. Tu voz se usa solo para saber qué dijiste y contestarte, nunca para identificarte. En las conversaciones, no digas datos privados tuyos ni de otras personas."
           }
         ]
@@ -242,7 +259,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Casi todo se guarda en tu teléfono, dentro de la app. Si desinstalas la app, se borra del teléfono. En nuestro servidor de voz (alojado en Cloudflare) solo queda el tiempo de «Hablar con Wero», como se explica arriba."
+            "texto": "Casi todo se guarda en tu teléfono, dentro de la app. Si desinstalas la app, se borra del teléfono. En nuestro servidor de voz (alojado en Cloudflare) solo quedan el tiempo de «Hablar con Wero» y, por 90 días, los reportes, como se explica arriba."
           }
         ]
       },
@@ -326,6 +343,14 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
+            "texto": "Revisar las respuestas de Wero que reportes."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
             "texto": "Mandarte los recordatorios que actives."
           }
         ]
@@ -350,7 +375,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Hay seis momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
+            "texto": "Hay siete momentos, y antes de cada uno la app te lo explica y te pide que aceptes:"
           }
         ]
       },
@@ -394,6 +419,18 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
           },
           {
             "texto": ". Usamos su nivel de pago, en el que Google no usa lo que se le manda para mejorar sus productos; puede guardarlo un tiempo limitado, solo para detectar abusos o por obligación legal. Como en cualquier conexión, nuestro servidor ve tu dirección de internet (IP)."
+          }
+        ]
+      },
+      {
+        "t": "li",
+        "partes": [
+          {
+            "texto": "Reportar una respuesta de Wero.",
+            "negrita": true
+          },
+          {
+            "texto": " El reporte se manda a nuestro servidor de voz cuando tocas «Enviar»; si no hay internet, espera en tu teléfono y se manda después."
           }
         ]
       },
@@ -554,7 +591,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección «Zona de cuidado», «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
+            "texto": " en Ajustes, sección «Zona de cuidado», «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },
@@ -581,7 +618,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
+            "texto": " con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo están el tiempo de voz que usaste y los reportes sin identificador, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app."
           }
         ]
       },
@@ -738,7 +775,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo está el tiempo que has hablado con Wero. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google."
+            "texto": "Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo están el tiempo que has hablado con Wero y, por 90 días, los reportes que mandes sobre sus respuestas. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google."
           }
         ]
       },
@@ -1151,7 +1188,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos."
+            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si quieres que lo revisemos contigo, escríbenos."
           }
         ]
       },
@@ -1182,7 +1219,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo queda el tiempo de voz que usaste, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
+            "texto": "Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo quedan el tiempo de voz que usaste y, por 90 días, los reportes que hayas mandado, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google."
           }
         ]
       },

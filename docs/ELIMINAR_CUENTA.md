@@ -30,13 +30,13 @@ Si tienes activada la copia de seguridad de Android, la copia anterior se reempl
 
 ## Lo que se conserva
 
-Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Si quieres que lo revisemos contigo, escríbenos.
+Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si quieres que lo revisemos contigo, escríbenos.
 
 Si solo quieres empezar de cero sin cerrar tu sesión, usa **Borrar todos mis datos**, en el mismo lugar.
 
 ## Si ya no tienes la app instalada
 
-Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo queda el tiempo de voz que usaste, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google.
+Desinstalar Wero borra todo lo que la app guardaba en tu teléfono, cuenta y avance incluidos. De nuestro lado solo quedan el tiempo de voz que usaste y, por 90 días, los reportes que hayas mandado, como se explica arriba. Si tenías activada la copia de seguridad de Android, tu avance puede volver al reinstalar; para evitarlo, borra esa copia en tu cuenta de Google.
 
 ## Quitarle a Wero el acceso a tu cuenta de Google
 

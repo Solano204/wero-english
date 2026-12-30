@@ -17,7 +17,7 @@ Wero es una app para aprender inglés de la calle: frases, audio, repasos, juego
 ## Tu cuenta
 
 - Para usar la app entras con tu cuenta de Google.
-- Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo está el tiempo que has hablado con Wero. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
+- Tu cuenta y tu avance viven en tu teléfono; nosotros no tenemos copia. En nuestro servidor solo están el tiempo que has hablado con Wero y, por 90 días, los reportes que mandes sobre sus respuestas. Si tienes activada la copia de seguridad de Android, tu avance se puede recuperar al cambiar de teléfono. Si no la tienes, al perder el teléfono o desinstalar la app tu avance se pierde, aunque hayas entrado con Google.
 - Tú cuidas el acceso a tu teléfono y a tu cuenta de Google.
 - Puedes borrar tu cuenta y tus datos cuando quieras, desde Ajustes, en la sección «Zona de cuidado».
 
