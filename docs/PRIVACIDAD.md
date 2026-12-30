@@ -14,7 +14,7 @@ Este aviso cumple con la Ley Federal de Protección de Datos Personales en Poses
 
 ## Quién es el responsable
 
-Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Fracc. El Cedro, C.P. 30010, Comitán de Domínguez, Chiapas, México. Contacto para todo lo de este aviso: **darenow76iforja@gmail.com**.
+Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Fracc. El Cedro, C.P. 30010, Comitán de Domínguez, Chiapas, México. Contacto para todo lo de este aviso: **weroenglish76i@gmail.com**.
 
 ## Qué datos se tratan
 
@@ -94,7 +94,7 @@ Tienes derecho a **acceder** a tus datos, **rectificarlos**, **cancelarlos** (bo
 - **Cancelar:** en Ajustes, sección Legal, «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva solo el tiempo que usaste, con el identificador que no dice quién eres, para no dar dos veces la prueba gratis; las llaves con las que entraba tu teléfono dejan de servir. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google.
 - **Oponerte o revocar tu consentimiento:** apaga los recordatorios en Ajustes, quita el permiso del micrófono o de notificaciones en los ajustes de Android, cierra sesión, o borra tu cuenta.
 
-Si prefieres escribirnos, manda un correo a **darenow76iforja@gmail.com** con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app.
+Si prefieres escribirnos, manda un correo a **weroenglish76i@gmail.com** con tu nombre, el derecho que quieres ejercer y una forma de contactarte. Te contestamos dentro de los plazos que marca la ley. Como en nuestro servidor solo está el tiempo de voz que usaste, en la mayoría de los casos la respuesta será explicarte cómo hacerlo desde la app.
 
 Si crees que tus derechos no se respetaron, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, la autoridad en protección de datos personales.
 

@@ -69,4 +69,4 @@ Estos términos se rigen por las leyes de México. Para cualquier controversia, 
 
 ## Contacto
 
-**darenow76iforja@gmail.com**
+**weroenglish76i@gmail.com**

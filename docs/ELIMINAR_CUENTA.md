@@ -49,4 +49,4 @@ Wero nunca recibió tu contraseña de Google ni guarda nada en tu cuenta de Goog
 
 ## Dudas
 
-Escríbenos a **darenow76iforja@gmail.com**.
+Escríbenos a **weroenglish76i@gmail.com**.

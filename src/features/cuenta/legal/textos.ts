@@ -37,7 +37,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "Carlos Josué López Solano, con domicilio en Av. Jacarandas Mz. 14 Lt. 20, Fracc. El Cedro, C.P. 30010, Comitán de Domínguez, Chiapas, México. Contacto para todo lo de este aviso: "
           },
           {
-            "texto": "darenow76iforja@gmail.com",
+            "texto": "weroenglish76i@gmail.com",
             "negrita": true
           },
           {
@@ -577,7 +577,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "Si prefieres escribirnos, manda un correo a "
           },
           {
-            "texto": "darenow76iforja@gmail.com",
+            "texto": "weroenglish76i@gmail.com",
             "negrita": true
           },
           {
@@ -984,7 +984,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "darenow76iforja@gmail.com",
+            "texto": "weroenglish76i@gmail.com",
             "negrita": true
           }
         ]
@@ -1302,7 +1302,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "texto": "Escríbenos a "
           },
           {
-            "texto": "darenow76iforja@gmail.com",
+            "texto": "weroenglish76i@gmail.com",
             "negrita": true
           },
           {
