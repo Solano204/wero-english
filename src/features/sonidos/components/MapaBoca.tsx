@@ -29,9 +29,11 @@ const MARGEN_IZQ = 20;
 /** Arriba caben «anterior» y «posterior»; a la derecha, «cerrada» y «abierta». */
 const MARGEN_ARRIBA = 32;
 const MARGEN_ABAJO = 20;
-const CANAL_DERECHO = 60;
+const CANAL_DERECHO = 68;
 const RADIO_FANTASMA = 11;
 const RADIO_PUNTO = 15;
+/** De la orilla a «cerrada» y «abierta»: libra el punto más grande que puede caer ahí, también cuando late. */
+const SEPARA_EJE = 20;
 /** La estela: cuántos puntos deja el que viaja y qué tanto se atrasa cada uno (fracción del viaje). */
 const ESTELA = 4;
 const PASO_ESTELA = 0.09;
@@ -170,8 +172,8 @@ export function MapaBoca({ ipa, esActual, voz }: Props) {
 
       <Text style={[styles.eje, { left: MARGEN_IZQ, top: 0 }]}>anterior</Text>
       <Text style={[styles.eje, styles.derecha, { right: CANAL_DERECHO, top: 0 }]}>posterior</Text>
-      <Text style={[styles.eje, { left: MARGEN_IZQ + w + 8, top: MARGEN_ARRIBA - 8 }]}>cerrada</Text>
-      <Text style={[styles.eje, { left: MARGEN_IZQ + w + 8, top: MARGEN_ARRIBA + h - 8 }]}>abierta</Text>
+      <Text style={[styles.eje, { left: MARGEN_IZQ + w + SEPARA_EJE, top: MARGEN_ARRIBA - 8 }]}>cerrada</Text>
+      <Text style={[styles.eje, { left: MARGEN_IZQ + w + SEPARA_EJE, top: MARGEN_ARRIBA + h - 8 }]}>abierta</Text>
 
       {g.fantasmas.map((f) => (
         <View key={f.vocal} pointerEvents="none" style={[styles.fantasma, { left: f.x - RADIO_FANTASMA, top: f.y - RADIO_FANTASMA }]}>
