@@ -239,7 +239,7 @@ await prueba('los motivos y el largo del comentario son los del Worker', async (
 });
 
 await prueba('el aviso dice qué se guarda al reportar y por cuánto tiempo, igual en la app y en la página', () => {
-  const frase = 'nuestro servidor guarda solo el texto de esa respuesta de Wero (que puede repetir algo que dijiste), el motivo, tu comentario si lo escribes, si fue en Plática libre o en Practica una palabra, y el día. Se guarda 90 días y luego se borra solo. No se guarda con tu cuenta ni con ningún identificador';
+  const frase = 'nuestro servidor guarda solo el texto de esa respuesta de Wero (que puede repetir algo que dijiste), el motivo, tu comentario si lo escribes, si fue en Plática libre o en Practica una palabra, y el día. Se guarda 90 días y luego se borra solo; el proveedor de nuestro servidor (Cloudflare) puede conservar copias de recuperación unos 30 días más. No se guarda con tu cuenta ni con ningún identificador';
   for (const f of ['docs/PRIVACIDAD.md', 'docs/web/privacidad.html', 'src/features/cuenta/legal/textos.ts']) assert.ok(leer(f).includes(frase), f);
 });
 

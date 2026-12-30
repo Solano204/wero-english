@@ -235,7 +235,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Al tocar «Reportar» y enviarlo, nuestro servidor guarda solo el texto de esa respuesta de Wero (que puede repetir algo que dijiste), el motivo, tu comentario si lo escribes, si fue en Plática libre o en Practica una palabra, y el día. Se guarda 90 días y luego se borra solo. No se guarda con tu cuenta ni con ningún identificador, así que no podemos saber qué reportes son tuyos."
+            "texto": "Al tocar «Reportar» y enviarlo, nuestro servidor guarda solo el texto de esa respuesta de Wero (que puede repetir algo que dijiste), el motivo, tu comentario si lo escribes, si fue en Plática libre o en Practica una palabra, y el día. Se guarda 90 días y luego se borra solo; el proveedor de nuestro servidor (Cloudflare) puede conservar copias de recuperación unos 30 días más. No se guarda con tu cuenta ni con ningún identificador, así que no podemos saber qué reportes son tuyos."
           }
         ]
       },
@@ -591,7 +591,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
             "negrita": true
           },
           {
-            "texto": " en Ajustes, sección «Zona de cuidado», «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
+            "texto": " en Ajustes, sección «Zona de cuidado», «Borrar todos mis datos» borra tu avance y «Borrar cuenta y datos» borra además tu cuenta. En nuestro servidor de voz se conserva el tiempo que usaste, con el identificador que no dice quién eres. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días, y el proveedor de nuestro servidor (Cloudflare) puede conservar copias de recuperación unos 30 días más; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si tienes activada la copia de seguridad de Android, la copia anterior se reemplaza en el siguiente respaldo; también la puedes borrar tú en tu cuenta de Google."
           }
         ]
       },
@@ -1188,7 +1188,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si quieres que lo revisemos contigo, escríbenos."
+            "texto": "Si usaste «Hablar con Wero» o «Practica una palabra», nuestro servidor conserva cuántos segundos usaste, junto a un identificador hecho a partir de tu cuenta de Google que no dice quién eres ni se puede convertir de vuelta en ella. Ese tiempo y su identificador se guardan mientras Wero exista, solo para no dar dos veces la prueba gratis. Al borrar tu cuenta también queda la fecha en que la borraste, para que las llaves con las que entraba tu teléfono dejen de servir. Ahí no hay grabaciones, ni lo que dijiste, ni tu nombre, ni tu correo. Los reportes que mandaste sobre respuestas de Wero se borran solos a los 90 días, y el proveedor de nuestro servidor (Cloudflare) puede conservar copias de recuperación unos 30 días más; no llevan tu cuenta ni ningún identificador, así que no podemos buscar los tuyos. Si quieres que lo revisemos contigo, escríbenos."
           }
         ]
       },
