@@ -1,9 +1,9 @@
 /**
  * check:error-escena — every error card illustration that exists is drawn, inside "Lo que entienden".
  *
- * 194 error scenes sat in R2 with no screen drawing them. Each one pictures what the other person understood
+ * 193 error scenes sat in R2 with no screen drawing them. Each one pictures what the other person understood
  * ("I am constipated": Wero on the doctor's table), so it goes in that card of the error detail, under its text.
- * By behaviour: the real SecuenciaMalentendido is mounted for each of the 194 real errors and its tree inspected.
+ * By behaviour: the real SecuenciaMalentendido is mounted for each of the 193 real errors and its tree inspected.
  *
  *   npm run check:error-escena
  */

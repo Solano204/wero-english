@@ -244,7 +244,7 @@ await prueba('18: la nota informativa es una tarjeta normal con su ícono, sin b
   assert.ok(!estilos.some((e) => 'borderLeftWidth' in e || 'borderStartWidth' in e), 'la nota volvió a marcarse con una barra lateral');
   assert.ok(arbol.some((n) => n.type === 'Icon' && n.props.name === 'info'), 'la nota perdió el ícono que la distingue');
   assert.ok(arbol.some((n) => n.texto === 'Ojo con esto'), 'la nota no dibuja su texto');
-  // The error sequence (labels in words, no side bar) is proven on the 194 real errors in check:error-escena.
+  // The error sequence (labels in words, no side bar) is proven on the 193 real errors in check:error-escena.
 });
 
 // Restores what two source-reading assertions used to guard (fix 18, phoneme page): "how it is made" and "what goes

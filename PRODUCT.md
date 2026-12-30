@@ -23,7 +23,7 @@ La promesa es concreta: entender lo que dicen en una canción, una serie o una j
 | Gramática | 80 temas: qué es, cuándo se usa, cómo se arma, ejemplos y el error típico |
 | Phrasal verbs | 207 verbos con audio |
 | Sonidos | Laboratorio de fonemas (53) con sonido aislado, pares mínimos y cómo producirlos |
-| Errores comunes | 194 tarjetas de los errores típicos de un hispanohablante |
+| Errores comunes | 193 tarjetas de los errores típicos de un hispanohablante |
 | Progreso | Lo que llevas dominado, por mundo y por juego |
 
 Lo gratuito va primero: los primeros temas de cada bloque de gramática están abiertos, y lo demás se desbloquea con un anuncio.
@@ -115,7 +115,7 @@ La misma acción se llama igual en toda la app.
 | Oír la frase y luego su traducción | «Inglés y español», junto a «Español» | Ambos, Los dos, Reproducir todo |
 | Cuando se acaba la baraja de Frases sueltas | «Barajando…» sobre el mazo vacío | Cargando, Fin, Sin más frases |
 | Los filtros de Errores que te delatan | Todos, Falsos amigos, Calcos, Gramática, Preposiciones, Pronunciación, Tono, Escritura, cada uno con su cuenta («Calcos 40») | Categorías, Tipos, Etiquetas |
-| Cuántos errores hay | «194 errores» sin filtro y «32 de 194» con filtro | resultados, coincidencias |
+| Cuántos errores hay | «193 errores» sin filtro y «32 de 193» con filtro | resultados, coincidencias |
 | Cómo se ordenan los errores | «Ordenar»: «Más graves primero» y «En orden» | Relevancia, Por gravedad, Ordenar por |
 | La gravedad de un error | «Suena raro», «Te delata», «Cambia el significado»; el lector oye «Gravedad: Te delata, 2 de 3» | Leve, Grave, Crítico, Peligro |
 | Los tres pasos de un error | «Lo que dices», «Lo que entienden», «Lo correcto»; «Ver otra vez»; «Por qué pasa» | Incorrecto, Interpretación, Solución, Repetir |

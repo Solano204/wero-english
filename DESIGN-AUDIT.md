@@ -52,7 +52,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 11 |
 | RND-2 | hooks con dependencias que cambian en cada render | 0 |
 | RND-3 | estado por intervalo, cuadro o scroll que repinta toda la pantalla | 1 |
-| AUD-1 | audios de los JSON que no están en el bundle o están vacíos | 22553 |
+| AUD-1 | audios de los JSON que no están en el bundle o están vacíos | 22551 |
 | MOT-1 | duraciones, curvas y springs fuera de `motion.ts` (salvo los relojes revisados) | 0 |
 | MOT-2 | tocables sin el feedback al presionar (`Presionable`) | 0 |
 | MOT-3 | más de un momento héroe animado por pantalla, o más de 3 canvases de Skia en bucle | 0 |
@@ -421,7 +421,7 @@ Pantallas con más de 8 `useState` (cualquier cambio repinta la pantalla; no es 
 
 ## d) Audio
 
-Los botones de audio no desaparecen cuando falta el archivo: `AudioButton` se pinta **apagado** (opacidad 0.4, deshabilitado) si la ruta no está empaquetada ni descargada (`hayAudio`, `AudioButton.tsx`). Rutas de audio que los JSON de `assets/data/` piden y **no están en `bundled.ts`** (22553 de 23613):
+Los botones de audio no desaparecen cuando falta el archivo: `AudioButton` se pinta **apagado** (opacidad 0.4, deshabilitado) si la ruta no está empaquetada ni descargada (`hayAudio`, `AudioButton.tsx`). Rutas de audio que los JSON de `assets/data/` piden y **no están en `bundled.ts`** (22551 de 23611):
 
 | grupo | pedidas | sin empaquetar |
 |---|---|---|
@@ -429,7 +429,7 @@ Los botones de audio no desaparecen cuando falta el archivo: `AudioButton` se pi
 | `aud` | 7568 | 7127 (ej. `aud/151_en.mp3`) |
 | `aud/phrasal` | 6798 | 6724 (ej. `aud/phrasal/1_frase_en.mp3`) |
 | `aud/rules` | 300 | 300 (ej. `aud/rules/contraccion_01.mp3`) |
-| `aud/err` | 216 | 209 (ej. `aud/err/err_001.mp3`) |
+| `aud/err` | 214 | 207 (ej. `aud/err/err_001.mp3`) |
 | `aud/reg` | 75 | 75 (ej. `aud/reg/reg_001_c1_1.mp3`) |
 | `aud/caza` | 60 | 57 (ej. `aud/caza/caza_02.mp3`) |
 | `aud/fon` | 535 | 0 |
@@ -476,4 +476,4 @@ Archivos que pintan `<AudioButton>`: `features/detalle/components/HeroeFrase.tsx
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":54,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":22553,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":54,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":22551,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->

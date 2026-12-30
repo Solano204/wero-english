@@ -94,7 +94,7 @@ Marca cada casilla al probarla. Si algo falla, anótalo en "Cómo reportar".
 - [ ] Phrasal verbs con Reducir movimiento: no hay ruleta, los chips suben bajo el verbo y son el control principal, el contenido cambia sin desplazarse ni girar y el verbo no viaja
 - [ ] Phrasal verbs con lector de pantalla: la ruleta se anuncia como ajustable («Partícula de get», «get up, levantarse de la cama, 1 de 14») y aumentar y disminuir cambian de partícula; los chips se leen como opciones con una elegida
 - [ ] Detail: riesgo, variantes, audio y estrella funcionan; una frase inexistente dice "No se encontró la frase."
-- [ ] Errores que te delatan: los chips de categoría filtran, las 194 tarjetas se mueven sin tirones y tocar una abre su ficha
+- [ ] Errores que te delatan: los chips de categoría filtran, las 193 tarjetas se mueven sin tirones y tocar una abre su ficha
 - [ ] Se me atoran: lista de frases falladas 3 veces; sin ninguna dice "Ninguna por ahora"
 - [ ] Progreso: racha, "N de M frases vistas" y gráfica de 21 días; al abrir no aparecen ceros falsos
 - [ ] Niveles: rejilla de 5 por fila, estrellas doradas en los hechos y el número legible
@@ -172,8 +172,8 @@ Marcas de oración de Polly: sin ellas el seguimiento del audio es una estimaci�
 
 ## l) Errores que te delatan
 
-- [ ] Lista sin filtro: arriba «194 errores» con el número rodando; los chips dicen su cuenta («Calcos 40» y así) y scrollean con un desvanecido a la derecha; el chip activo en `accentSoft` con borde azul
-- [ ] Lista con filtro: al tocar «Calcos» el número pasa a «N de 194» rodando, la lista sale junta y entran las primeras 8 tarjetas escalonadas; el resto aparece directo; cambiar de filtro rápido varias veces no deja la lista a medias
+- [ ] Lista sin filtro: arriba «193 errores» con el número rodando; los chips dicen su cuenta («Calcos 40» y así) y scrollean con un desvanecido a la derecha; el chip activo en `accentSoft` con borde azul
+- [ ] Lista con filtro: al tocar «Calcos» el número pasa a «N de 193» rodando, la lista sale junta y entran las primeras 8 tarjetas escalonadas; el resto aparece directo; cambiar de filtro rápido varias veces no deja la lista a medias
 - [ ] Orden: «Más graves primero» deja arriba los de «Cambia el significado»; «En orden» los pone como vienen; cambia el orden, sal de la app y vuelve: el orden se conserva; el orden nunca cambia cuántos hay
 - [ ] Tarjeta: ✕ y lo dicho tachado, lo que entienden en ámbar cursiva con el ícono de señal rota, ✓ y lo correcto, «Para contar» en los que se pueden contar y a la derecha el medidor de 3 barras con su etiqueta en texto (sin rojo en ninguna parte)
 - [ ] Detalle de un falso amigo (por ejemplo «I am constipated»): entra «Lo que dices» normal, baja el cable, a medio camino vibra y se pone ámbar y «Estoy estreñido» llega con glitch y se asienta; después se tacha «Lo que dices» y en «Lo correcto» la frase se transforma en «I have a cold»; todo en ~1.5 s

@@ -66,13 +66,13 @@ export function anuncioGravedad(gravedad: 1 | 2 | 3): string {
 export interface EncabezadoErrores {
   /** El número que rueda en el marcador. */
   numero: number;
-  /** Lo que va después del número: «errores» sin filtro, «de 194» con filtro. */
+  /** Lo que va después del número: «errores» sin filtro, «de 193» con filtro. */
   resto: string;
   /** Todo junto, para el lector de pantalla. */
   anuncio: string;
 }
 
-/** «194 errores» sin filtro; «32 de 194» con filtro. */
+/** «193 errores» sin filtro; «32 de 193» con filtro. */
 export function encabezadoErrores(filtro: FiltroErrores, mostrados: number, total: number): EncabezadoErrores {
   if (filtro === 'todos') return { numero: mostrados, resto: 'errores', anuncio: `${mostrados} errores` };
   return { numero: mostrados, resto: `de ${total}`, anuncio: `${mostrados} de ${total} errores` };

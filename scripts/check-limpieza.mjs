@@ -54,6 +54,13 @@ await prueba('ningún texto activo trae groserías', () => {
   assert.deepEqual(fallas, []);
 });
 
+await prueba('ninguna sección que se ve nombra drogas ni una serie, y nada menciona a un pueblo por error de pronunciación', () => {
+  // La sección sale en el detalle de la frase, en «Dónde vive» (clasificación de Google Play, 30 dic 2026).
+  assert.deepEqual([...new Set(activas.map((e) => e.block))].filter((b) => /\bdrogas?\b|shameless/i.test(b)), []);
+  const { errores } = JSON.parse(leer('assets/data/errores.json'));
+  assert.deepEqual([...activas, ...errores].filter((x) => /\bjews?\b|judí[oa]s?/i.test(JSON.stringify(x))).map((x) => x.id), []);
+});
+
 await prueba('ninguna frase activa pasa de vulgaridad 1 y las retiradas siguen en el catálogo, apagadas', () => {
   assert.deepEqual(activas.filter((e) => e.vulgaridad > 1).map((e) => e.id), []);
   assert.ok(retiradas.length >= 119, `solo quedan ${retiradas.length} retiradas: si se borra la fila se borra el avance`);

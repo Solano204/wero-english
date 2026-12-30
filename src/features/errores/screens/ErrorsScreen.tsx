@@ -16,7 +16,7 @@ const ANIMADAS = 8;
 /**
  * P-22, los errores que te delatan.
  *
- * Bajo el título, el número de errores rueda con el `Marcador` («194 errores» sin filtro, «32 de 194» con filtro). Los
+ * Bajo el título, el número de errores rueda con el `Marcador` («193 errores» sin filtro, «32 de 193» con filtro). Los
  * chips de categoría llevan su cuenta; debajo, el orden de ahora y «Cambiar orden» (más graves primero, o en orden), que
  * solo reordena y se guarda en ajustes. Al cambiar de filtro u orden la lista sale en `rapido` y las primeras
  * ocho tarjetas entran escalonadas; con «reducir movimiento» cambia sin animar.

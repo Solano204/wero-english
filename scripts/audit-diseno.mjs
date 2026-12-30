@@ -87,7 +87,7 @@ const TIPO4_NO_ES_TITULO = {
 
 /** Colecciones grandes pintadas con `.map` dentro de un ScrollView, sin virtualizar. Revisado a mano. */
 const LISTAS_SIN_VIRTUALIZAR = [
-  { archivo: 'src/features/errores/screens/ErrorsScreen.tsx', patron: /lista\.map\(/, motivo: 'hasta 194 `Card` a la vez con el filtro "todos"; el arreglo se filtra y se ordena en cada render' },
+  { archivo: 'src/features/errores/screens/ErrorsScreen.tsx', patron: /lista\.map\(/, motivo: 'hasta 193 `Card` a la vez con el filtro "todos"; el arreglo se filtra y se ordena en cada render' },
   { archivo: 'src/features/sonidos/screens/PronunciationScreen.tsx', patron: /fonemas\.map\(\(f\)/, motivo: 'hasta 50 tarjetas de fonema (con imagen y botones de audio) a la vez' },
 ];
 

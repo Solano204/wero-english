@@ -49,7 +49,7 @@ instalar. No corras `--fix`.
 
 ## Los datos ya están pegados
 
-Las 1,524 entradas, los 17 packs, los 44 fonemas, las 194 tarjetas de
+Las 1,524 entradas, los 17 packs, los 44 fonemas, las 193 tarjetas de
 error, los 60 escenarios, las 20 de Cázala y las 6 historias **ya vienen
 en `assets/data/`**. `npm run check:data` los revisa y sale 8 de 8.
 

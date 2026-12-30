@@ -1,6 +1,6 @@
 {
  "version": 2,
- "total": 194,
+ "total": 193,
  "nota_ipa": "En categoría pronunciacion, ipa_correcto es solo la palabra clave. En las demás es la frase completa.",
  "errores": [
   {
@@ -3006,24 +3006,6 @@
    "audio": "aud/err/err_167.mp3",
    "audio_contraste": "ham /hæm/",
    "audio_contraste_archivo": "aud/err/err_167_b.mp3",
-   "entrada_relacionada": null,
-   "compartible": true
-  },
-  {
-   "id": "err_168",
-   "orden": 168,
-   "categoria": "pronunciacion",
-   "gravedad": 3,
-   "lo_que_dices": "I'd like some Jews, please",
-   "lo_que_entienden": "Quisiera unos judíos, por favor",
-   "lo_correcto": "I'd like some juice, please",
-   "ipa_correcto": "/dʒuːs/",
-   "por_que": "Juice termina en s sorda, sin vibración en la garganta. Si la sonorizas sale z y la palabra se convierte en Jews. En español la s final nunca vibra, así que el error viene del otro lado: alargas la palabra y la s se te va contagiando de la vocal. Toca tu garganta al decirla, no debe temblar.",
-   "escena_imagen": "Wero at a breakfast counter pointing at an empty glass while the server behind it stiffens in alarm",
-   "imagen": "img/err/err_168.webp",
-   "audio": "aud/err/err_168.mp3",
-   "audio_contraste": "Jews /dʒuːz/",
-   "audio_contraste_archivo": "aud/err/err_168_b.mp3",
    "entrada_relacionada": null,
    "compartible": true
   },

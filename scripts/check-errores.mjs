@@ -1,10 +1,10 @@
 /**
- * Prueba lo puro de Errores que te delatan sobre los 194 errores reales:
+ * Prueba lo puro de Errores que te delatan sobre los 193 errores reales:
  *
  *   npm run check:errores
  *
  *  - los filtros con su cuenta y el orden (que solo reordena, nunca filtra);
- *  - el encabezado («194 errores» / «32 de 194»), las etiquetas de gravedad y lo que se anuncia y se comparte;
+ *  - el encabezado («193 errores» / «32 de 193»), las etiquetas de gravedad y lo que se anuncia y se comparte;
  *  - lo que se puede revisar sin teléfono de la lista y del detalle (sin `riskStrong`, sin badges de gravedad sueltos).
  *
  * errores.ts solo importa tipos: se transpila en memoria con typescript, sin jest.
@@ -41,13 +41,13 @@ const prueba = async (nombre, fn) => {
 
 /* ---------- filtros, cuenta y orden ---------- */
 
-await prueba('los 194 errores: cada chip lleva su cuenta y todas suman el total', () => {
-  assert.equal(errores.length, 194);
-  assert.equal(datos.total, 194);
+await prueba('los 193 errores: cada chip lleva su cuenta y todas suman el total', () => {
+  assert.equal(errores.length, 193);
+  assert.equal(datos.total, 193);
   const cuenta = E.conteoPorCategoria(errores);
-  assert.equal(cuenta.todos, 194);
+  assert.equal(cuenta.todos, 193);
   const categorias = E.CATEGORIAS_ERRORES.filter((c) => c.id !== 'todos');
-  assert.equal(categorias.reduce((s, c) => s + cuenta[c.id], 0), 194, 'las cuentas de las categorías suman el total');
+  assert.equal(categorias.reduce((s, c) => s + cuenta[c.id], 0), 193, 'las cuentas de las categorías suman el total');
   for (const c of categorias) {
     assert.equal(cuenta[c.id], errores.filter((e) => e.categoria === c.id).length, c.label);
     assert.ok(cuenta[c.id] > 0, `${c.label} tiene errores`);
@@ -56,7 +56,7 @@ await prueba('los 194 errores: cada chip lleva su cuenta y todas suman el total'
   assert.deepEqual(E.CATEGORIAS_ERRORES.map((c) => c.label), ['Todos', 'Falsos amigos', 'Calcos', 'Gramática', 'Preposiciones', 'Pronunciación', 'Tono', 'Escritura']);
 });
 
-await prueba('filtrar: cada chip deja solo su categoría; «Todos» deja los 194; el orden no cambia lo que queda', () => {
+await prueba('filtrar: cada chip deja solo su categoría; «Todos» deja los 193; el orden no cambia lo que queda', () => {
   for (const c of E.CATEGORIAS_ERRORES) {
     const g = E.filtrarYOrdenar(errores, c.id, 'graves');
     const o = E.filtrarYOrdenar(errores, c.id, 'orden');
@@ -73,7 +73,7 @@ await prueba('«Más graves primero»: la gravedad baja de 3 a 1 y, a igual grav
     if (l[i - 1].gravedad === l[i].gravedad) assert.ok(l[i - 1].orden < l[i].orden, `#${i}: a igual gravedad, por orden`);
   }
   assert.equal(l[0].gravedad, 3);
-  assert.equal(l.filter((e) => e.gravedad === 3).length, 16);
+  assert.equal(l.filter((e) => e.gravedad === 3).length, 15);
 });
 
 await prueba('«En orden»: sale por el campo `orden`, sin importar la gravedad', () => {
@@ -95,10 +95,10 @@ await prueba('ordenar no modifica la lista de entrada y el ajuste guardado se no
 
 /* ---------- encabezado, gravedad, anuncio y compartir ---------- */
 
-await prueba('el encabezado: «194 errores» sin filtro y «32 de 194» con filtro', () => {
-  assert.deepEqual(E.encabezadoErrores('todos', 194, 194), { numero: 194, resto: 'errores', anuncio: '194 errores' });
-  assert.deepEqual(E.encabezadoErrores('calco', 40, 194), { numero: 40, resto: 'de 194', anuncio: '40 de 194 errores' });
-  assert.deepEqual(E.encabezadoErrores('registro', 32, 194), { numero: 32, resto: 'de 194', anuncio: '32 de 194 errores' });
+await prueba('el encabezado: «193 errores» sin filtro y «32 de 193» con filtro', () => {
+  assert.deepEqual(E.encabezadoErrores('todos', 193, 193), { numero: 193, resto: 'errores', anuncio: '193 errores' });
+  assert.deepEqual(E.encabezadoErrores('calco', 40, 193), { numero: 40, resto: 'de 193', anuncio: '40 de 193 errores' });
+  assert.deepEqual(E.encabezadoErrores('registro', 32, 193), { numero: 32, resto: 'de 193', anuncio: '32 de 193 errores' });
 });
 
 await prueba('la gravedad se dice con texto: Suena raro, Te delata, Cambia el significado', () => {
@@ -128,7 +128,7 @@ await prueba('el detalle se anuncia en orden y sin doble punto; el texto de comp
   }
 });
 
-await prueba('la secuencia del detalle: los tres pasos caben en 1.6 s en los 194 pares y el glitch termina cuando arranca «Lo correcto»', async () => {
+await prueba('la secuencia del detalle: los tres pasos caben en 1.6 s en los 193 pares y el glitch termina cuando arranca «Lo correcto»', async () => {
   const D = await cargar('src/domain/diffFrase.ts');
   const motion = leer('src/theme/motion.ts');
   const num = (patron, nombre) => {
@@ -169,7 +169,7 @@ await prueba('la secuencia del detalle: los tres pasos caben en 1.6 s en los 194
     masLarga = Math.max(masLarga, duracion);
     ultima = Math.max(ultima, inicio + duracion);
   }
-  assert.equal(morph + (errores.length - morph), 194);
+  assert.equal(morph + (errores.length - morph), 193);
   // El glitch empieza a medio cable y termina antes de que arranque el paso c en el caso normal.
   const interferencia = cableInicio + dur.lento / 2;
   assert.ok(interferencia + glitch <= cMax, `el glitch termina en ${interferencia + glitch} ms, después de ${cMax}`);
@@ -248,12 +248,12 @@ await prueba('el héroe: cable de Pares, glitch solo con transform y opacity, la
   assert.match(detalle, /audio\.stop\(\)|useCortarAudioAlSalir\(/, 'salir corta la voz');
 });
 
-await prueba('el detalle: el duelo solo sale con audio de contraste (los 22 de pronunciación), «Por qué pasa» con NotaInfo y Compartir solo si se puede contar', () => {
+await prueba('el detalle: el duelo solo sale con audio de contraste (los 21 de pronunciación), «Por qué pasa» con NotaInfo y Compartir solo si se puede contar', () => {
   const conContraste = errores.filter((e) => e.audio_contraste_archivo);
-  assert.equal(conContraste.length, 22);
+  assert.equal(conContraste.length, 21);
   assert.ok(conContraste.every((e) => e.categoria === 'pronunciacion' && e.audio_contraste && e.audio), 'todos son de pronunciación y traen texto y audio');
-  assert.equal(errores.filter((e) => e.categoria === 'pronunciacion').length, 22, 'y todos los de pronunciación lo traen');
-  assert.equal(errores.filter((e) => e.compartible).length, 112);
+  assert.equal(errores.filter((e) => e.categoria === 'pronunciacion').length, 21, 'y todos los de pronunciación lo traen');
+  assert.equal(errores.filter((e) => e.compartible).length, 111);
   const d = sinComentarios(leer('src/features/errores/screens/ErrorDetailScreen.tsx'));
   assert.match(d, /<DueloContraste error=\{err\} \/>/);
   assert.match(d, /<NotaInfo>\s*<Text style=\{styles\.whyBody\}>\{err\.por_que\}<\/Text>\s*<\/NotaInfo>/, '«Por qué pasa» lleva el ícono info y el filo accent de NotaInfo');
