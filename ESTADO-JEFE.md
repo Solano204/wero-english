@@ -1581,3 +1581,27 @@ Decisión de Javier: el juego se quitó de la app y su código se guarda por si 
 - **Orden:** primero el deploy del Worker, luego el APK 21. Con el Worker viejo los reportes se quedan esperando en el teléfono.
 - **Prueba nueva:** `check:reportar`, 10 pruebas. Verificación completa: 96 de 96 y `presupuesto` en verde.
 - **Falta ver en el teléfono:** el botón y la hoja, con el APK 21.
+
+### APK versionCode 21 (30 dic): instalado en el POCO
+
+- **Worker de voz desplegado por Javier:** 609496ba, con los reportes.
+- **APK:** 198.5 MB, versionCode 21 leído del archivo, firmado. `presupuesto` en verde antes del build; el build corrió solo, 34 minutos.
+- **Instalación:** encima del 20, sin borrar datos ni tocar cuentas. No se inició voz. A media prueba alguien abrió Gmail; se esperó hasta 18 minutos sin toques y se siguió.
+- **Visto en el teléfono, 0 errores en el registro de la app:**
+  - «Reportar» en las burbujas de Wero de «Tus conversaciones». Se envió uno: «Corrección equivocada», comentario «prueba de reporte»; salió «Gracias, lo vamos a revisar».
+  - Inicio, con la tarjeta compacta de «Practica una palabra».
+  - Practica una palabra: ya no sale «like a dog». No hay sugerencias, solo «Mis difíciles».
+  - Ajustes → «Contáctanos», con el correo nuevo. No se tocó.
+- **Falta confirmar:** que el reporte llegó al servidor. Se ve con `leer-reportes.ps1`. El teléfono da las gracias aunque el reporte siga esperando.
+- **Capturas:** `wero-v7/capturas-apk21-30dic.zip`.
+
+### `wero-legal` se genera desde `docs/*.md` (30 dic), sin publicar
+
+- **Cómo:** `npm run legal:generar` escribe la app, `docs/web` y las tres páginas de `wero-legal`. Script nuevo: `scripts/legal-sitio.mjs`. Solo escribe si `wero-legal` está en `privacidad-borrador`. La portada no se toca.
+- **Prueba nueva:** `check:legal-sitio` falla si una página no dice lo mismo. Si `wero-legal` no está o está en otra rama, avisa y no revisa.
+- **Lo que solo decía el sitio pasó a `docs/*.md`**, así que también saldrá en la app: uso limitado de datos de Google, inteligencia artificial, seguridad y anuncios futuros en el aviso; quién ofrece la app, clips de YouTube, grabaciones, precio y cómo dejar de usarla en los términos; nombre de la app y del desarrollador y copias de Google en borrar cuenta.
+- **Copias de recuperación:** el aviso dice que Cloudflare puede conservarlas unos 30 días más. Eso sí va en el APK 21.
+- **El APK 21 no trae los textos ampliados:** se generaron después del build. Van en el siguiente.
+- **`VERSION_AVISO` sigue en 5:** no se trata ningún dato nuevo. El APK 21 ya salió con la 5; si Javier considera que es de fondo, hay que subirla a 6 antes del siguiente.
+- **Ramas:** `wero-legal` 30fef en `privacidad-borrador`; `main` intacta (2d822).
+- **Verificación completa:** 97 de 97 y `presupuesto` en verde. Ningún check viejo se editó.
