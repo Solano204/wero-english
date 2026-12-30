@@ -148,6 +148,7 @@ function Contenido({ palabra, saldo, saldoOtro, estado, aviso, historial, actual
       ) : (
         <InicioVoz
           palabra={palabra}
+          sinRed={sinRed}
           minutos={textoMinutos(saldo)}
           plan={textoPlan(saldo, VOZ)}
           queda={saldo.disponiblesSeg / (60 * minutosDelPlan(saldo.plan, VOZ, modo, saldo.minutosMes))}

@@ -11,6 +11,8 @@ interface Props {
   plan: string;
   /** De 0 a 1: cuánto queda del total del plan. */
   queda: number;
+  /** Sin internet el botón está apagado: no se invita a tocarlo. */
+  sinRed: boolean;
   /** El botón de hablar. */
   children: ReactNode;
   /** Solo si hay conversaciones guardadas. */
@@ -18,7 +20,7 @@ interface Props {
 }
 
 /** Antes de la primera palabra: qué hace Wero, el botón y los minutos que quedan. */
-export function InicioVoz({ palabra, minutos, plan, queda, children, onVerConversaciones }: Props) {
+export function InicioVoz({ palabra, minutos, plan, queda, sinRed, children, onVerConversaciones }: Props) {
   return (
     <View style={styles.todo}>
       <View style={styles.saludo}>
@@ -33,7 +35,7 @@ export function InicioVoz({ palabra, minutos, plan, queda, children, onVerConver
       </View>
       <View style={styles.accion}>
         {children}
-        <Text style={styles.toca}>Toca para empezar</Text>
+        <Text style={[styles.toca, sinRed && styles.tocaApagada]}>{sinRed ? 'Conéctate a internet para empezar' : 'Toca para empezar'}</Text>
       </View>
       <View style={styles.saldo}>
         <View style={styles.fila}>
@@ -67,6 +69,7 @@ const styles = StyleSheet.create({
   cuerpo: { textAlign: 'center', maxWidth: 304, fontFamily: font.family.body, fontSize: font.size.md, lineHeight: font.size.md * 1.5, color: color.textMuted },
   accion: { alignItems: 'center', gap: space.md },
   toca: { fontFamily: font.family.bodyStrong, fontSize: font.size.md, color: color.text },
+  tocaApagada: { color: color.textMuted },
   saldo: { gap: space.sm },
   fila: { flexDirection: 'row', justifyContent: 'space-between', gap: space.md },
   plan: { flexShrink: 1, fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted },
