@@ -8,6 +8,7 @@ import { color, font, space } from '@/theme';
 import { AvanceBorrado } from '@/features/ajustes/components/AvanceBorrado';
 import { ContadorDescarga } from '@/features/ajustes/components/ContadorDescarga';
 import { TarjetaPaquete } from '@/features/ajustes/components/TarjetaPaquete';
+import { usePaquete } from '@/shared/hooks/usePaquete';
 import { sinEsperar } from '@/services/fallas';
 import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescargas';
 
@@ -20,6 +21,13 @@ import { todoIncluido, useDescargas } from '@/features/ajustes/hooks/useDescarga
 export function DownloadsScreen() {
   const { nav, progress, errors, cancelar, hoja, descargar, descargarPaquete, packs, enTelefono, carga, borrado } = useDescargas();
   const incluido = todoIncluido();
+  const { fase } = usePaquete();
+  // Con todo guardado ya no hay nada que escoger, y la tarjeta de arriba ya lo dice.
+  const intro = incluido
+    ? 'Todo el audio y todas las imágenes ya vienen incluidos en la app. No hay nada que descargar: funciona sin internet.'
+    : fase === 'completo'
+      ? null
+      : 'Todos los packs son gratis. Lo único que decides aquí es cuáles guardas en el teléfono para usarlos sin internet.';
 
   return (
     <Screen scroll>
@@ -37,16 +45,19 @@ export function DownloadsScreen() {
         <TarjetaPaquete onDescargar={() => sinEsperar(descargarPaquete(), 'paquete:descargar')} />
       )}
 
+      {/* From the first frame: comparing thousands of files blocks the timer of the skeleton, and the screen stayed blank. */}
+      {carga.estado === 'cargando' ? (
+        <Text style={styles.intro} accessibilityLiveRegion="polite">
+          Revisando lo que ya está en tu teléfono…
+        </Text>
+      ) : null}
+
       <Carga carga={carga}>
         {() => (
           <>
             {borrado ? null : <ContadorDescarga />}
 
-            <Text style={styles.intro}>
-              {incluido
-                ? 'Todo el audio y todas las imágenes ya vienen incluidos en la app. No hay nada que descargar: funciona sin internet.'
-                : 'Todos los packs son gratis. Lo único que decides aquí es cuáles guardas en el teléfono para usarlos sin internet.'}
-            </Text>
+            {intro ? <Text style={styles.intro}>{intro}</Text> : null}
 
             {packs.length === 0 ? (
               <EmptyState icon="arrow-down" title="Nada para descargar todavía" />
