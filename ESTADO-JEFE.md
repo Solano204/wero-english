@@ -1444,3 +1444,33 @@ Va junto con los cuatro detalles de la sección anterior. Un solo deploy sube to
 - **Pruebas:** 25 de 25, tipos en verde y `wrangler deploy --dry-run` sin avisos. La primera vez salió 24 de 25: falló la del límite real (petición 121), corrida a la vez que otras dos tareas. Sola y con la suite completa sin nada al lado, pasa. Conviene correrla sola.
 - **Respaldo:** `Downloads\wero-v7\respaldo_worker_medios_29dic`.
 - **Pendiente (Javier):** `npx wrangler deploy` en `Downloads\wero-v7\wero-medios`.
+
+### APK 19 en modo avión, en el POCO (30 dic): FUNCIONA SIN INTERNET, sin corregir nada
+
+Wero se cerró por completo y se abrió ya sin red. 0 errores en el registro de la app y ninguna pantalla con mensaje técnico. El audio se comprobó leyendo el reproductor de Android, no escuchándolo.
+
+| Punto | Resultado |
+|---|---|
+| Inicio y 5 pestañas | Bien |
+| Rutina, 3 tarjetas contestadas | Bien: audio (normal, lento, español), imagen y traducción. Una cuarta, de oído, se saltó; su audio sí suena |
+| Gramática, «Presente simple» | Bien: 9 audios probados, 9 suenan |
+| Cázala, Modo oído, Sonidos | Bien: 1 ronda de cada uno, con audio. En Sonidos no se usó el micrófono |
+| Aventura, escena 1 | Bien: imagen, audio, traducción, opciones y respuesta |
+| Clips | La lista abre y dice «Los videos necesitan internet y no hay conexión» |
+| Shadowing | Funciona; 3 audios probados suenan. No se grabó |
+| Plática libre y Practica una palabra | Dicen que necesitan internet y que no gastas minutos; el botón de hablar queda apagado |
+| Descargas | «Todos los audios y las imágenes ya están en tu teléfono», 367.9 de 367.9 MB |
+
+- **Detalles vistos, sin tocar:**
+  1. Descargas se queda en blanco de 2 a 3 segundos al abrir, sin nada que diga que está cargando. Pasa igual con wifi.
+  2. Plática libre sin red: bajo el micrófono apagado sigue diciendo «Toca para empezar».
+  3. Practica una palabra sugiere «You my brother» en «De lo que Wero te corrigió»: es una frase incorrecta.
+  4. Clips sin red: al tocar un video pide primero el permiso de YouTube, aunque no se pueda ver.
+  5. Clips: el aviso sin conexión queda pegado al buscador.
+  6. Sonidos, mapa de la boca: el círculo de la «u» tapa el inicio de «cerrada».
+  7. Sonidos, «La i larga»: dice que es «la única vocal inglesa que ya traes de fábrica», pero el índice marca otras que también existen en español (egg, food).
+  8. Descargas: con todo guardado, todavía dice «Lo único que decides aquí es cuáles guardas».
+- **Sin comprobar:** la pantalla de un clip abierto sin red. Pide aceptar el permiso de YouTube y eso le toca a Javier; se eligió «Ahora no».
+- **Quedó en su avance:** 3 respuestas de la rutina de hoy, una ronda de Cázala y la historia 1 de Aventura en curso.
+- **Teléfono:** modo avión quitado, wifi conectado y con internet.
+- **Capturas:** `Downloads\wero-v7\capturas-apk19-avion-30dic.zip` (38).
