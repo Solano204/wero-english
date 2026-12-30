@@ -11,6 +11,7 @@ import { CLAVE_ANUNCIOS } from '@/services/anuncios';
 import { borrarGrabaciones } from '@/services/audio/grabaciones';
 import { borrarHistorialVoz } from '@/services/historialVoz';
 import { borrarDificiles } from '@/services/palabrasDificiles';
+import { borrarReportes } from '@/services/reportesWero';
 import type { User } from '@/types';
 
 /**
@@ -38,6 +39,8 @@ async function vaciarUsuario(usuarioId: number): Promise<void> {
   await borrarHistorialVoz(usuarioId);
   // The words saved in «Practica una palabra».
   await borrarDificiles(usuarioId);
+  // What was reported of Wero and has not been sent yet.
+  await borrarReportes(usuarioId);
   await AsyncStorage.multiRemove([
     ...CELEBRACIONES.map((t) => `wero:${t}-celebrada:${usuarioId}`),
     // Las nuevas que la última sesión de Estudiar dejó sin contestar (useSessionStore).

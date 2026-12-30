@@ -30,7 +30,7 @@ export function conConversacion(historial: readonly ConversacionVoz[], conversac
 
 export type ItemVoz =
   | { clave: string; tipo: 'fecha'; inicio: number }
-  | { clave: string; tipo: 'linea'; linea: LineaVoz; /** On Wero's lines: what the corrector found in what the person had just said. */ respondeA?: ErrorVoz[] };
+  | { clave: string; tipo: 'linea'; linea: LineaVoz; /** On Wero's lines: what the corrector found in what the person had just said. */ respondeA?: ErrorVoz[]; /** Said in «Practica una palabra». Missing: free talk. */ enPalabra?: true };
 
 /**
  * Everything the screen lists, oldest first: each kept conversation under its date, then the one going on now. The
@@ -47,7 +47,7 @@ export function itemsDeVoz(historial: readonly ConversacionVoz[], actual: Conver
       }
       const respondeA = pendiente;
       pendiente = undefined;
-      return { clave: `${c.inicio}:${linea.id}`, tipo: 'linea', linea, respondeA };
+      return { clave: `${c.inicio}:${linea.id}`, tipo: 'linea', linea, respondeA, ...(c.palabra ? { enPalabra: true as const } : {}) };
     });
     return lineas.length === 0 ? [] : [{ clave: `fecha:${c.inicio}`, tipo: 'fecha' as const, inicio: c.inicio }, ...lineas];
   });

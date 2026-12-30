@@ -44,6 +44,7 @@ import { BookOpenIcon } from 'phosphor-react-native/src/icons/BookOpen';
 import { BooksIcon } from 'phosphor-react-native/src/icons/Books';
 import { CardsIcon } from 'phosphor-react-native/src/icons/Cards';
 import { EarIcon } from 'phosphor-react-native/src/icons/Ear';
+import { FlagIcon } from 'phosphor-react-native/src/icons/Flag';
 import { FlameIcon } from 'phosphor-react-native/src/icons/Flame';
 import { HeadphonesIcon } from 'phosphor-react-native/src/icons/Headphones';
 import { HexagonIcon } from 'phosphor-react-native/src/icons/Hexagon';
@@ -128,6 +129,7 @@ const ICONOS = {
   ear: { Componente: EarIcon },
   smile: { Componente: SmileyIcon },
   fire: { Componente: FlameIcon },
+  report: { Componente: FlagIcon },
   headphones: { Componente: HeadphonesIcon },
   hexagon: { Componente: HexagonIcon },
   image: { Componente: ImageSquareIcon },

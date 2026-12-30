@@ -72,6 +72,8 @@ export type RootStackParams = {
   ConversacionesVoz: undefined;
   /** `inicio` es la identidad de la conversación en el historial. */
   ResumenVoz: { inicio: number };
+  /** La hoja para reportar algo que dijo Wero. */
+  ReportarWero: { respuesta: string; modo: 'libre' | 'palabra' };
   /** Los planes de paga y sus precios. */
   Planes: undefined;
   Aventura: { escenarioId?: string } | undefined;

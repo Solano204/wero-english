@@ -13,6 +13,7 @@ import { navigationRef } from '@/shared/navegacion/navigationRef';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { ErrorBoundary } from '@/shared/ui/ErrorBoundary';
+import { useReportesPendientes } from '@/app/arranque/useReportesPendientes';
 import { useBarraOculta } from '@/app/arranque/useBarraOculta';
 import { OCULTAR_BARRA_ESTADO } from '@/config/pantalla';
 import * as audio from '@/services/audio';
@@ -41,6 +42,7 @@ export default function App() {
   const soloWifi = useSettingsStore((s) => s.soloWifi);
   const rutaPrevia = useRef<string | undefined>(undefined);
   useBarraOculta();
+  useReportesPendientes(user);
 
   // El splash se esconde cuando el arranque terminó (base, catálogo y sesión), no cuando React montó: si se
   // esconde antes, se ve un parpadeo negro. Las fuentes ya vienen dentro del APK (plugin de expo-font en

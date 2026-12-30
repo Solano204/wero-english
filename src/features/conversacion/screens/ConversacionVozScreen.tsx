@@ -141,7 +141,7 @@ function Contenido({ palabra, saldo, saldoOtro, estado, aviso, historial, actual
       {enPlatica ? (
         // The conversations stay readable with or without minutes left: the history goes above, the notice below.
         items.length > 0 ? (
-          <LoDicho items={items} />
+          <LoDicho items={items} onReportar={enCurso ? undefined : (reporte) => nav.navigate('ReportarWero', reporte)} />
         ) : (
           <View style={styles.vacio}>{enCurso ? <Text style={styles.invita}>{palabra ? 'Wero empieza. Escúchalo.' : 'Di algo en inglés para empezar.'}</Text> : null}</View>
         )
