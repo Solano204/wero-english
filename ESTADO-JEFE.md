@@ -1321,3 +1321,18 @@ Opciones 1 y 2, autorizadas por Javier. Respaldo: `Downloads\wero-v7\respaldo_wo
 - **App:** una palabra mal oída dice solo «No se entendió», sin «También puedes decir» ni la explicación. La palabra queda subrayada en la burbuja; el lector de pantalla dice cuál fue. Prueba nueva: `check:no-se-entendio`, falla con el código anterior. Llega con el próximo APK.
 - **Resultado:** Worker 176 de 176. App: 95 de 95 pasos en verde, sin `presupuesto` (arma el bundle).
 - **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-turno3-1540.ps1`.
+
+### Corrector: Worker 7a5ecaf4 desplegado, y pendientes para la siguiente vuelta (29 dic)
+
+Turno 3 con el corrector real: 25 correcciones, 4.9 s, 1 llamada. El dicho y el «no» salieron bien. Anotado por Javier, sin tocar todavía:
+
+- «about? Este» → «about? um»: rompe la regla de las muletillas.
+- «clothes» → «clothing»: innecesaria.
+- «getting that» → «having»: dudosa.
+
+### APK versionCode 19 (29 dic): compilado, SIN instalar
+
+- **`presupuesto` en verde:** JS 11.09 de 15 MB, contenido 5.29 de 15 MB, audio e imágenes 23.28 de 80 MB.
+- **APK:** 198.4 MB, versionCode 19 leído del propio archivo. `android/app/build/outputs/apk/release/app-release.apk`.
+- **Trae:** la tarjeta «Practica una palabra» en Inicio, el botón «Al azar» nuevo, la burbuja de Wero sin tachado y «No se entendió».
+- **Falta:** instalarlo en el POCO y las capturas. A las 18:42 alguien usaba YouTube en el teléfono, así que no se tocó.
