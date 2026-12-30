@@ -1384,3 +1384,23 @@ Turno 3 con el corrector real: 25 correcciones, 4.9 s, 1 llamada. El dicho y el 
 El turno más largo fue mucho más corto que el de las 15:40: esta plática no prueba los turnos de más de 2,000 letras.
 
 - **Capturas:** `Downloads\wero-v7\capturas-voz-29dic-1905.zip` (38, sin barra de estado, fuera del repo).
+
+### Ocho errores del corrector y uno del traductor (29 dic): LISTO PARA DEPLOY, sin desplegar
+
+Mismo modelo y mismas llamadas. No hace falta APK. Las reglas van en las instrucciones y, además, el Worker revisa lo que contesta el modelo (`src/juicio.ts`, nuevo):
+
+1. **«este» suelto:** se descarta toda corrección que solo quite o cambie una muletilla, también «about? Este» → «about? um».
+2. **«clothes» → «clothing»:** se descarta; dentro de una corrección más larga se deja «clothes». «this clothes» → «this clothing» sí pasa.
+3. **«getting that» → «having»:** se descarta si cambia el verbo y pierde de qué hablaba.
+4. **«You my brother»:** se completa, «You're my brother», también en la explicación.
+5. **«the most important»:** no se le quita «the». «The most of the time» y «the most people» se siguen corrigiendo.
+6. **«and do not despair»:** se descarta si algo contado de alguien se vuelve orden. La versión buena, «and they never despair», la tiene que dar el modelo: el Worker no la inventa.
+7. **«the most grandes artists»** → «the greatest artists», completa.
+8. **«like an arco» → «like a dog»:** «arco» sale como «No se entendió». «like a perro» → «like a dog» sí pasa.
+
+- **Traductor, «se desmandan»:** el modelo confundió «desesperarse» con «desmandarse», que existe pero es portarse mal. El Worker solo revisaba que no faltaran frases, no las palabras. Ahora lo piden las instrucciones y, si Wero dijo «despair», el Worker cambia «desmand-» por «desesper-».
+- **Pruebas:** Worker 187 de 187. Son 11 nuevas en `test/ocho-errores.test.ts`, con los turnos y respuestas reales; las 11 fallan con el código anterior. Se rompió cada regla por separado (10 formas) y las 10 se detectan. Ningún check viejo chocó ni se editó.
+- **Sobre 72 correcciones reales guardadas:** solo cambian las 4 que se pidieron (puntos 1, 2 y 3).
+- **Límite:** los puntos 2, 3, 5, 7 y 8 en código cubren estos casos y sus parecidos cercanos. Lo demás depende de que el modelo obedezca, y eso está sin comprobar: todo es simulado.
+- **Respaldo:** `Downloads\wero-v7\respaldo_worker_voz_29dic_g`.
+- **Pendiente (Javier), en orden:** deploy y `Downloads\wero-v7\repite-ocho-errores.ps1` (turnos 1, 5 y 8 de las 19:05 y turno 3 de las 15:40, máximo 5 llamadas; probado solo con servidores simulados).
