@@ -1474,3 +1474,22 @@ Wero se cerró por completo y se abrió ya sin red. 0 errores en el registro de 
 - **Quedó en su avance:** 3 respuestas de la rutina de hoy, una ronda de Cázala y la historia 1 de Aventura en curso.
 - **Teléfono:** modo avión quitado, wifi conectado y con internet.
 - **Capturas:** `Downloads\wero-v7\capturas-apk19-avion-30dic.zip` (38).
+
+### Los 8 detalles de la prueba en modo avión (30 dic): CORREGIDOS en el código, sin compilar
+
+Van en el próximo APK. El APK 19 instalado todavía los trae.
+
+1. **Descargas en blanco:** dice «Revisando lo que ya está en tu teléfono…» desde el primer momento. La revisión sigue tardando de 2 a 3 segundos; lo que cambia es que ya no se ve vacía.
+2. **Hablar con Wero sin red:** bajo el micrófono apagado dice «Conéctate a internet para empezar».
+3. **«You my brother»:**
+   - **Causa:** no es lo que dijo la persona, es una corrección mala de Wero. Dijo «Tú mi hermano», el Worker de entonces lo corrigió a «You my brother» y así quedó en el historial del teléfono. La pantalla sugería toda corrección guardada sin revisarla. El Worker de hoy ya da «You're my brother».
+   - **Arreglo:** no se sugiere una corrección sin verbo («You my…», «He a…») ni nada que alguna plática haya marcado como mal dicho. Lo bueno sí se sigue sugiriendo.
+   - **Límite:** la app no reconoce otros tipos de corrección mala; eso lo cuida el Worker. La plática vieja guardada no se cambió.
+4. **Clips sin red:** al tocar un video ya no pide el permiso de YouTube ni lo abre; queda el aviso de que necesita conexión.
+5. **Clips:** hay espacio entre el buscador y el aviso.
+6. **Mapa de la boca:** «cerrada» y «abierta» se recorrieron; ningún punto las tapa, tampoco al latir.
+7. **La i larga:** dice «Ya la traes de fábrica: tu i española es casi idéntica». Ya no dice que es la única.
+8. **Descargas con todo guardado:** ya no habla de escoger packs.
+
+- **Pruebas:** `check:detalles-avion`, nueva, 8 pruebas, una por detalle. Se rompió de 11 formas y todas se detectan. Batería completa: 96 de 96 (sin `presupuesto`, que mide el tamaño al armar el APK). Ninguna prueba vieja se editó.
+- **Sin comprobar:** cómo se ve en el teléfono; falta el próximo APK.

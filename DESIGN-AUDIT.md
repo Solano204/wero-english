@@ -203,7 +203,7 @@ Otros `fontSize` < 16 por archivo (etiquetas y secundarios; revisar cuáles son 
 - `src/features/oido/screens/EarModeScreen.tsx:213` — spanish: 18 px con lineHeight x1.35
 
 **TIPO-4 · Títulos ≥ 28 px con letterSpacing de −1% a −2%:**
-- `src/features/conversacion/components/InicioVoz.tsx:65` — wGrande: 34 px, letterSpacing sin definir (debe estar entre -0.68 y -0.34)
+- `src/features/conversacion/components/InicioVoz.tsx:67` — wGrande: 34 px, letterSpacing sin definir (debe estar entre -0.68 y -0.34)
 - `src/features/cuenta/components/PasoMeta.tsx:76` — numero: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/hablar/screens/HablarScreen.tsx:288` — frase: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
 - `src/features/notas/components/EditorNota.tsx:83` — titulo: 28 px, letterSpacing sin definir (debe estar entre -0.56 y -0.28)
@@ -288,7 +288,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `atoradas/screens/StuckScreen.tsx` | ✓ `:54` | ✓ `:42` | ✓ `:54` |
 | `aventura/screens/AventuraMapaScreen.tsx` | ✓ `:36` | ✓ `:86` | ✓ `:75` |
 | `aventura/screens/AventuraScreen.tsx` | ✓ `:72` | ✓ `:84` | ✓ `:72` |
-| `clips/screens/ClipsScreen.tsx` | ✓ `:41` | ✓ `:44` | ✓ `:41` |
+| `clips/screens/ClipsScreen.tsx` | ✓ `:44` | ✓ `:47` | ✓ `:44` |
 | `conversacion/screens/ConversacionVozScreen.tsx` | ✓ `:48` | ✗ | ✓ `:48` |
 | `detalle/screens/DetailScreen.tsx` | ✓ `:57` | ✓ `:59` | ✓ `:57` |
 | `frases-sueltas/screens/AzarScreen.tsx` | ✓ `:24` | ✓ `:36` | ✓ `:26` |
@@ -401,7 +401,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/mazo/screens/DeckScreen.tsx:69` — key por índice
 - `src/features/phrasal/components/ChipsFormas.tsx:30` — key por índice
 - `src/features/phrasal/components/RuletaParticulas.tsx:169` — key por índice
-- `src/features/sonidos/components/MapaBoca.tsx:185` — key por índice
+- `src/features/sonidos/components/MapaBoca.tsx:187` — key por índice
 - `src/features/sonidos/screens/ContractionsScreen.tsx:50` — key por índice
 - `src/features/vocabulario/screens/ExploreScreen.tsx:36` — key por índice
 - `src/features/vocabulario/screens/PackDetailScreen.tsx:40` — key por índice
