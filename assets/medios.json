@@ -36729,20 +36729,6 @@
   "texto": "sheep"
  },
  {
-  "archivo": "aud/fon/fon_036_par3a.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_036",
-  "texto": "chin"
- },
- {
-  "archivo": "aud/fon/fon_036_par3b.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_036",
-  "texto": "gin"
- },
- {
   "archivo": "aud/fon/fon_037.mp3",
   "tipo": "audio",
   "grupo": "Fonemas · sonido aislado",
@@ -36830,20 +36816,6 @@
   "grupo": "Fonemas · pares mínimos",
   "recurso": "fon_037",
   "texto": "yolk"
- },
- {
-  "archivo": "aud/fon/fon_037_par3a.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_037",
-  "texto": "gin"
- },
- {
-  "archivo": "aud/fon/fon_037_par3b.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_037",
-  "texto": "chin"
  },
  {
   "archivo": "aud/fon/fon_038.mp3",
@@ -37380,13 +37352,6 @@
   "manual": true
  },
  {
-  "archivo": "img/fon/fon_043.webp",
-  "tipo": "imagen",
-  "grupo": "Fonemas",
-  "recurso": "fon_043",
-  "texto": "3D animated character render, stylized realism, feature animation look, soft global illumination, subsurface scattering on the fur, detailed groomed fur strands, shallow depth of field, clean cinematic composition, square 1:1 framing, full subject inside the frame. The main character is Wero: a golden retriever head with cream and pale gold fur, warm dark brown eyes, a black nose and a friendly open mouth, sitting on an upright human-proportioned body with human shoulders, arms and legs. Furry paw-hands show at the shirt cuffs. He stands, walks and gestures like a person and always wears human clothing. Any other dog in the scene follows the exact same design: golden retriever head, upright human-proportioned body, human clothes, different fur shade and different outfit so the two are easy to tell apart. Scene: Wero pouring a drink for a friend who instead points at a climbing plant covering the whole garden wall. Camera: wide full-body shot. Lighting: warm afternoon sunlight through a window. Palette: soft peach and sage palette. Wardrobe: Wero wears an open flannel shirt over a tee. Absolutely no text of any kind: no letters, no numbers, no words, no captions, no subtitles, no signage, no labels, no logos, no watermarks, no speech bubbles, no user interface. No borders, no frames, no split panels, no collage, no photo of a screen. One single continuous image that fills the entire canvas edge to edge."
- },
- {
   "archivo": "aud/fon/fon_043_ej1.mp3",
   "tipo": "audio",
   "grupo": "Fonemas · ejemplos",
@@ -37420,20 +37385,6 @@
   "grupo": "Fonemas · ejemplos",
   "recurso": "fon_043",
   "texto": "question"
- },
- {
-  "archivo": "aud/fon/fon_043_par1a.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_043",
-  "texto": "wine"
- },
- {
-  "archivo": "aud/fon/fon_043_par1b.mp3",
-  "tipo": "audio",
-  "grupo": "Fonemas · pares mínimos",
-  "recurso": "fon_043",
-  "texto": "vine"
  },
  {
   "archivo": "aud/fon/fon_043_par2a.mp3",
@@ -40683,13 +40634,6 @@
   "recurso": "err_170",
   "texto": "eyes",
   "texto_audio": "eyes"
- },
- {
-  "archivo": "img/err/err_170.webp",
-  "tipo": "imagen",
-  "grupo": "Tarjetas de error",
-  "recurso": "err_170",
-  "texto": "3D animated character render, stylized realism, feature animation look, soft global illumination, subsurface scattering on the fur, detailed groomed fur strands, shallow depth of field, clean cinematic composition, square 1:1 framing, full subject inside the frame. The main character is Wero: a golden retriever head with cream and pale gold fur, warm dark brown eyes, a black nose and a friendly open mouth, sitting on an upright human-proportioned body with human shoulders, arms and legs. Furry paw-hands show at the shirt cuffs. He stands, walks and gestures like a person and always wears human clothing. Scene: Wero holding out a glass at a bar while the bartender covers his own face protectively with both paws. Camera: wide full-body shot. Lighting: moody low-key light with one strong key. Palette: soft peach and sage palette. Wardrobe: Wero wears a track jacket and shorts. Absolutely no text of any kind: no letters, no numbers, no words, no captions, no subtitles, no signage, no labels, no logos, no watermarks, no speech bubbles, no user interface. No borders, no frames, no split panels, no collage, no photo of a screen. One single continuous image that fills the entire canvas edge to edge."
  },
  {
   "archivo": "aud/err/err_171.mp3",
@@ -45455,14 +45399,6 @@
   "texto": "Firefighters put out the fire."
  },
  {
-  "archivo": "aud/phrasal/87_significado_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES",
-  "recurso": "87",
-  "texto": "apagar fuego o un cigarro",
-  "voz": "es"
- },
- {
   "archivo": "aud/phrasal/87_traduccion_es.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs ES",
@@ -46221,52 +46157,6 @@
   "recurso": "103",
   "texto": "They broke off the engagement.",
   "derivado_de": "aud/phrasal/103_ejemplo_en.mp3"
- },
- {
-  "archivo": "aud/phrasal/104_frase_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "break out"
- },
- {
-  "archivo": "aud/phrasal/104_ejemplo_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "He broke out in a rash."
- },
- {
-  "archivo": "aud/phrasal/104_significado_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES",
-  "recurso": "104",
-  "texto": "escaparse, o brotarle granos a alguien",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_traduccion_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES",
-  "recurso": "104",
-  "texto": "Le salió un sarpullido.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_frase_en_lento.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lento",
-  "recurso": "104",
-  "texto": "break out",
-  "derivado_de": "aud/phrasal/104_frase_en.mp3"
- },
- {
-  "archivo": "aud/phrasal/104_ejemplo_en_lento.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lento",
-  "recurso": "104",
-  "texto": "He broke out in a rash.",
-  "derivado_de": "aud/phrasal/104_ejemplo_en.mp3"
  },
  {
   "archivo": "aud/phrasal/105_frase_en.mp3",
@@ -48291,52 +48181,6 @@
   "recurso": "148",
   "texto": "I need to clean out my closet.",
   "derivado_de": "aud/phrasal/148_ejemplo_en.mp3"
- },
- {
-  "archivo": "aud/phrasal/149_frase_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "throw up"
- },
- {
-  "archivo": "aud/phrasal/149_ejemplo_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "The baby threw up on my shirt."
- },
- {
-  "archivo": "aud/phrasal/149_significado_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES",
-  "recurso": "149",
-  "texto": "vomitar",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_traduccion_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES",
-  "recurso": "149",
-  "texto": "El bebé vomitó en mi camisa.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_frase_en_lento.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lento",
-  "recurso": "149",
-  "texto": "throw up",
-  "derivado_de": "aud/phrasal/149_frase_en.mp3"
- },
- {
-  "archivo": "aud/phrasal/149_ejemplo_en_lento.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lento",
-  "recurso": "149",
-  "texto": "The baby threw up on my shirt.",
-  "derivado_de": "aud/phrasal/149_ejemplo_en.mp3"
  },
  {
   "archivo": "aud/phrasal/150_frase_en.mp3",
@@ -58079,13 +57923,6 @@
   "texto": "They'll put it out soon."
  },
  {
-  "archivo": "aud/phrasal/87_going_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "87",
-  "texto": "He's going to put out his cigarette."
- },
- {
   "archivo": "aud/phrasal/87_would_en.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs EN",
@@ -59435,90 +59272,6 @@
   "grupo": "Phrasal verbs EN",
   "recurso": "103",
   "texto": "I would break it off right away."
- },
- {
-  "archivo": "aud/phrasal/104_afi1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "Fights break out at that bar every weekend."
- },
- {
-  "archivo": "aud/phrasal/104_afi2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "He broke out in a rash."
- },
- {
-  "archivo": "aud/phrasal/104_neg1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "War doesn't break out overnight."
- },
- {
-  "archivo": "aud/phrasal/104_neg2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "The fire didn't break out in the kitchen."
- },
- {
-  "archivo": "aud/phrasal/104_int1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "Where do these fires break out?"
- },
- {
-  "archivo": "aud/phrasal/104_int2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "Did anyone break out of the jail?"
- },
- {
-  "archivo": "aud/phrasal/104_presc_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "A fight is breaking out outside."
- },
- {
-  "archivo": "aud/phrasal/104_pasc_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "Protests were breaking out all over the city."
- },
- {
-  "archivo": "aud/phrasal/104_perf_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "A fire has broken out downtown."
- },
- {
-  "archivo": "aud/phrasal/104_will_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "A fight will break out if they keep drinking."
- },
- {
-  "archivo": "aud/phrasal/104_going_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "Something is going to break out tonight."
- },
- {
-  "archivo": "aud/phrasal/104_would_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "104",
-  "texto": "A riot would break out in that case."
  },
  {
   "archivo": "aud/phrasal/105_afi1_en.mp3",
@@ -63217,90 +62970,6 @@
   "texto": "I would clean it out before moving."
  },
  {
-  "archivo": "aud/phrasal/149_afi1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "He throws up on every flight."
- },
- {
-  "archivo": "aud/phrasal/149_afi2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "The baby threw up on my shirt."
- },
- {
-  "archivo": "aud/phrasal/149_neg1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "She doesn't throw up on boats."
- },
- {
-  "archivo": "aud/phrasal/149_neg2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "He didn't throw up, luckily."
- },
- {
-  "archivo": "aud/phrasal/149_int1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "Do you throw up when you fly?"
- },
- {
-  "archivo": "aud/phrasal/149_int2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "Did he throw up?"
- },
- {
-  "archivo": "aud/phrasal/149_presc_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "She's throwing up in the bathroom."
- },
- {
-  "archivo": "aud/phrasal/149_pasc_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "He was throwing up all night."
- },
- {
-  "archivo": "aud/phrasal/149_perf_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "He's thrown up twice today."
- },
- {
-  "archivo": "aud/phrasal/149_will_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "I think I'll throw up."
- },
- {
-  "archivo": "aud/phrasal/149_going_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "I'm going to throw up."
- },
- {
-  "archivo": "aud/phrasal/149_would_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "149",
-  "texto": "I would throw up on that ride."
- },
- {
   "archivo": "aud/phrasal/150_afi1_en.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs EN",
@@ -66759,13 +66428,6 @@
   "texto": "She passed out from the heat."
  },
  {
-  "archivo": "aud/phrasal/192_neg1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs EN",
-  "recurso": "192",
-  "texto": "He doesn't pass out at the sight of blood."
- },
- {
   "archivo": "aud/phrasal/192_neg2_en.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs EN",
@@ -69195,13 +68857,6 @@
   "texto": "I was late, so I took a taxi."
  },
  {
-  "archivo": "aud/gram/g_120_neg1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_120_neg1",
-  "texto": "I don't drink or smoke."
- },
- {
   "archivo": "aud/gram/g_120_neg2.mp3",
   "tipo": "audio",
   "grupo": "Gramática EN",
@@ -70665,13 +70320,6 @@
   "texto": "It's cold, isn't it?"
  },
  {
-  "archivo": "aud/gram/g_60_neg1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_60_neg1",
-  "texto": "You don't smoke, do you?"
- },
- {
   "archivo": "aud/gram/g_60_neg2.mp3",
   "tipo": "audio",
   "grupo": "Gramática EN",
@@ -70775,13 +70423,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_61_uso1",
   "texto": "I'm tired. — So am I."
- },
- {
-  "archivo": "aud/gram/g_61_uso2.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_61_uso2",
-  "texto": "I don't smoke. — Neither do I."
  },
  {
   "archivo": "aud/gram/g_61_uso3.mp3",
@@ -71078,13 +70719,6 @@
   "texto": "We've been meaning to visit."
  },
  {
-  "archivo": "aud/gram/g_05_ej09.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_05_ej09",
-  "texto": "Have you been drinking?"
- },
- {
   "archivo": "aud/gram/g_05_ej10.mp3",
   "tipo": "audio",
   "grupo": "Gramática EN",
@@ -71181,13 +70815,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_05_int3",
   "texto": "What has he been doing?"
- },
- {
-  "archivo": "aud/gram/g_84_ej01.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_84_ej01",
-  "texto": "It is said that the building is haunted."
  },
  {
   "archivo": "aud/gram/g_84_ej02.mp3",
@@ -71694,13 +71321,6 @@
   "texto": "There used to be a store here."
  },
  {
-  "archivo": "aud/gram/g_09_ej03.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_09_ej03",
-  "texto": "He didn't use to drink."
- },
- {
   "archivo": "aud/gram/g_09_ej04.mp3",
   "tipo": "audio",
   "grupo": "Gramática EN",
@@ -71748,13 +71368,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_09_ej10",
   "texto": "This used to be my room."
- },
- {
-  "archivo": "aud/gram/g_09_uso1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_09_uso1",
-  "texto": "I used to smoke."
  },
  {
   "archivo": "aud/gram/g_09_uso2.mp3",
@@ -74515,13 +74128,6 @@
   "texto": "You must be exhausted."
  },
  {
-  "archivo": "aud/gram/g_19_uso1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_19_uso1",
-  "texto": "I must stop smoking."
- },
- {
   "archivo": "aud/gram/g_19_uso2.mp3",
   "tipo": "audio",
   "grupo": "Gramática EN",
@@ -75136,13 +74742,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_85_ej03",
   "texto": "I'd rather not get into it."
- },
- {
-  "archivo": "aud/gram/g_85_ej04.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_85_ej04",
-  "texto": "He'd rather die than apologize."
  },
  {
   "archivo": "aud/gram/g_85_ej05.mp3",
@@ -75990,13 +75589,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_65_ej06",
   "texto": "He'd better have a good excuse."
- },
- {
-  "archivo": "aud/gram/g_65_ej07.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_65_ej07",
-  "texto": "I'd better not drink any more."
  },
  {
   "archivo": "aud/gram/g_65_ej08.mp3",
@@ -77026,13 +76618,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_30_uso4",
   "texto": "take off, take up, take over, take in"
- },
- {
-  "archivo": "aud/gram/g_30_afi1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_30_afi1",
-  "texto": "I gave up smoking."
  },
  {
   "archivo": "aud/gram/g_30_afi2.mp3",
@@ -84985,13 +84570,6 @@
   "grupo": "Gramática EN",
   "recurso": "g_73_ej03",
   "texto": "He avoided answering."
- },
- {
-  "archivo": "aud/gram/g_73_ej04.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática EN",
-  "recurso": "g_73_ej04",
-  "texto": "I stopped smoking last year."
  },
  {
   "archivo": "aud/gram/g_73_ej05.mp3",
@@ -144984,14 +144562,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/phrasal/87_going_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "87_going_es",
-  "texto": "Va a apagar su cigarro.",
-  "voz": "es"
- },
- {
   "archivo": "aud/phrasal/87_would_es.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs ES · ejemplos",
@@ -146883,123 +146453,6 @@
   "grupo": "Phrasal verbs · lo correcto",
   "recurso": "103_err3_en",
   "texto": "They broke off the deal."
- },
- {
-  "archivo": "aud/phrasal/104_afi1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_afi1_es",
-  "texto": "Se arman pleitos en ese bar cada fin.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_afi2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_afi2_es",
-  "texto": "Le salió un sarpullido.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_neg1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_neg1_es",
-  "texto": "Una guerra no estalla de un día para otro.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_neg2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_neg2_es",
-  "texto": "El incendio no empezó en la cocina.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_int1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_int1_es",
-  "texto": "¿Dónde empiezan estos incendios?",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_int2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_int2_es",
-  "texto": "¿Alguien se escapó de la cárcel?",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_presc_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_presc_es",
-  "texto": "Se está armando un pleito afuera.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_pasc_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_pasc_es",
-  "texto": "Estaban estallando protestas por toda la ciudad.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_perf_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_perf_es",
-  "texto": "Se desató un incendio en el centro.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_will_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_will_es",
-  "texto": "Se va a armar un pleito si siguen tomando.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_going_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_going_es",
-  "texto": "Algo se va a armar en la noche.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_would_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "104_would_es",
-  "texto": "Se desataría un motín en ese caso.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/104_err1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "104_err1_en",
-  "texto": "He broke out of the prison."
- },
- {
-  "archivo": "aud/phrasal/104_err2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "104_err2_en",
-  "texto": "He broke out in a rash."
- },
- {
-  "archivo": "aud/phrasal/104_err3_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "104_err3_en",
-  "texto": "A fire broke out."
  },
  {
   "archivo": "aud/phrasal/105_afi1_es.mp3",
@@ -152150,123 +151603,6 @@
   "texto": "I cleaned out the closet yesterday."
  },
  {
-  "archivo": "aud/phrasal/149_afi1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_afi1_es",
-  "texto": "Vomita en cada vuelo.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_afi2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_afi2_es",
-  "texto": "El bebé vomitó en mi camisa.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_neg1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_neg1_es",
-  "texto": "No vomita en los barcos.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_neg2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_neg2_es",
-  "texto": "No vomitó, por suerte.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_int1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_int1_es",
-  "texto": "¿Vomitas cuando vuelas?",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_int2_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_int2_es",
-  "texto": "¿Vomitó?",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_presc_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_presc_es",
-  "texto": "Está vomitando en el baño.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_pasc_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_pasc_es",
-  "texto": "Estuvo vomitando toda la noche.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_perf_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_perf_es",
-  "texto": "Hoy ya vomitó dos veces.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_will_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_will_es",
-  "texto": "Creo que voy a vomitar.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_going_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_going_es",
-  "texto": "Voy a vomitar.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_would_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "149_would_es",
-  "texto": "Yo vomitaría en ese juego.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/149_err1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "149_err1_en",
-  "texto": "He threw up."
- },
- {
-  "archivo": "aud/phrasal/149_err2_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "149_err2_en",
-  "texto": "He threw up."
- },
- {
-  "archivo": "aud/phrasal/149_err3_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "149_err3_en",
-  "texto": "He has thrown up."
- },
- {
   "archivo": "aud/phrasal/150_afi1_es.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs ES · ejemplos",
@@ -153063,13 +152399,6 @@
   "recurso": "156_would_es",
   "texto": "Yo me rendiría si estuviera en su lugar.",
   "voz": "es"
- },
- {
-  "archivo": "aud/phrasal/156_err1_en.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs · lo correcto",
-  "recurso": "156_err1_en",
-  "texto": "I gave up smoking."
  },
  {
   "archivo": "aud/phrasal/156_err2_en.mp3",
@@ -157080,14 +156409,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/phrasal/192_neg1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Phrasal verbs ES · ejemplos",
-  "recurso": "192_neg1_es",
-  "texto": "No se desmaya al ver sangre.",
-  "voz": "es"
- },
- {
   "archivo": "aud/phrasal/192_neg2_es.mp3",
   "tipo": "audio",
   "grupo": "Phrasal verbs ES · ejemplos",
@@ -157179,6 +156500,29 @@
   "grupo": "Phrasal verbs · lo correcto",
   "recurso": "192_err3_en",
   "texto": "She passed out from the heat."
+ },
+ {
+  "archivo": "aud/phrasal/192_neg1_en.mp3",
+  "tipo": "audio",
+  "grupo": "Phrasal verbs EN",
+  "recurso": "192",
+  "texto": "He doesn't pass out."
+ },
+ {
+  "archivo": "aud/phrasal/192_neg1_es.mp3",
+  "tipo": "audio",
+  "grupo": "Phrasal verbs ES",
+  "recurso": "192",
+  "texto": "No se desmaya.",
+  "voz": "es"
+ },
+ {
+  "archivo": "aud/phrasal/87_significado_b_es.mp3",
+  "tipo": "audio",
+  "grupo": "Phrasal verbs ES",
+  "recurso": "87",
+  "texto": "apagar fuego",
+  "voz": "es"
  },
  {
   "archivo": "aud/phrasal/193_afi1_es.mp3",
@@ -160322,14 +159666,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_120_neg1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_120_neg1_es",
-  "texto": "No bebo ni fumo.",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_120_neg2_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -162341,14 +161677,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_60_neg1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_60_neg1_es",
-  "texto": "¿No fumas, verdad?",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_60_neg2_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -162435,27 +161763,6 @@
   "grupo": "Gramática · respuestas cortas",
   "recurso": "g_60_c1_n",
   "texto": "No, I'm not."
- },
- {
-  "archivo": "aud/gram/g_60_c2_p.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_60_c2_p",
-  "texto": "You don't smoke, do you?"
- },
- {
-  "archivo": "aud/gram/g_60_c2_s.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_60_c2_s",
-  "texto": "Yes, I do."
- },
- {
-  "archivo": "aud/gram/g_60_c2_n.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_60_c2_n",
-  "texto": "No, I don't."
  },
  {
   "archivo": "aud/gram/g_61_ej01_es.mp3",
@@ -162616,13 +161923,6 @@
   "texto": "Neither do I."
  },
  {
-  "archivo": "aud/gram/g_61_err3.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · lo correcto",
-  "recurso": "g_61_err3",
-  "texto": "I don't smoke. — Neither do I."
- },
- {
   "archivo": "aud/gram/g_61_err4.mp3",
   "tipo": "audio",
   "grupo": "Gramática · lo correcto",
@@ -162649,20 +161949,6 @@
   "grupo": "Gramática · respuestas cortas",
   "recurso": "g_61_c1_s",
   "texto": "So am I."
- },
- {
-  "archivo": "aud/gram/g_61_c2_p.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_61_c2_p",
-  "texto": "I don't drink."
- },
- {
-  "archivo": "aud/gram/g_61_c2_s.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_61_c2_s",
-  "texto": "Neither do I."
  },
  {
   "archivo": "aud/gram/g_83_ej01_es.mp3",
@@ -162958,14 +162244,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_05_ej09_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_05_ej09_es",
-  "texto": "¿Has estado tomando?",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_05_ej10_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -163100,14 +162378,6 @@
   "grupo": "Gramática · respuestas cortas",
   "recurso": "g_05_c1_n",
   "texto": "No, I haven't."
- },
- {
-  "archivo": "aud/gram/g_84_ej01_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_84_ej01_es",
-  "texto": "Se dice que el edificio está embrujado.",
-  "voz": "es"
  },
  {
   "archivo": "aud/gram/g_84_ej02_es.mp3",
@@ -163784,14 +163054,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_09_ej03_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_09_ej03_es",
-  "texto": "Antes no tomaba.",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_09_ej04_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -163953,13 +163215,6 @@
   "grupo": "Gramática · lo correcto",
   "recurso": "g_09_err5",
   "texto": "I went there yesterday."
- },
- {
-  "archivo": "aud/gram/g_09_c1_p.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · respuestas cortas",
-  "recurso": "g_09_c1_p",
-  "texto": "Did you use to smoke?"
  },
  {
   "archivo": "aud/gram/g_09_c1_s.mp3",
@@ -168325,14 +167580,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_85_ej04_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_85_ej04_es",
-  "texto": "Preferiría morir antes que disculparse.",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_85_ej05_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -169420,14 +168667,6 @@
   "grupo": "Gramática ES",
   "recurso": "g_65_ej06_es",
   "texto": "Más le vale tener una buena excusa.",
-  "voz": "es"
- },
- {
-  "archivo": "aud/gram/g_65_ej07_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_65_ej07_es",
-  "texto": "Mejor ya no tomo más.",
   "voz": "es"
  },
  {
@@ -170687,14 +169926,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_30_afi1_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_30_afi1_es",
-  "texto": "Dejé de fumar.",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_30_afi2_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -170757,13 +169988,6 @@
   "recurso": "g_30_int3_es",
   "texto": "¿A quién admiras?",
   "voz": "es"
- },
- {
-  "archivo": "aud/gram/g_30_err1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · lo correcto",
-  "recurso": "g_30_err1",
-  "texto": "I gave up smoking."
  },
  {
   "archivo": "aud/gram/g_30_err2.mp3",
@@ -172005,13 +171229,6 @@
   "recurso": "g_80_int3_es",
   "texto": "¿Me esperas un segundo?",
   "voz": "es"
- },
- {
-  "archivo": "aud/gram/g_80_err1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · lo correcto",
-  "recurso": "g_80_err1",
-  "texto": "I gave up smoking."
  },
  {
   "archivo": "aud/gram/g_80_err2.mp3",
@@ -180964,14 +180181,6 @@
   "voz": "es"
  },
  {
-  "archivo": "aud/gram/g_73_ej04_es.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática ES",
-  "recurso": "g_73_ej04_es",
-  "texto": "Dejé de fumar el año pasado.",
-  "voz": "es"
- },
- {
   "archivo": "aud/gram/g_73_ej05_es.mp3",
   "tipo": "audio",
   "grupo": "Gramática ES",
@@ -181118,13 +180327,6 @@
   "grupo": "Gramática · lo correcto",
   "recurso": "g_73_err4",
   "texto": "He made me wait."
- },
- {
-  "archivo": "aud/gram/g_73_err5.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · lo correcto",
-  "recurso": "g_73_err5",
-  "texto": "I stopped smoking last year."
  },
  {
   "archivo": "aud/gram/g_73_c1_p.mp3",
@@ -186592,13 +185794,6 @@
   "texto": "I'm not ready. Neither am I."
  },
  {
-  "archivo": "aud/gram/g_61_tneg2.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · tablas",
-  "recurso": "g_61_tneg2",
-  "texto": "I don't smoke. Neither do I."
- },
- {
   "archivo": "aud/gram/g_61_tneg3.mp3",
   "tipo": "audio",
   "grupo": "Gramática · tablas",
@@ -186632,13 +185827,6 @@
   "grupo": "Gramática · formación",
   "recurso": "g_61_for2",
   "texto": "I like it. So do I"
- },
- {
-  "archivo": "aud/gram/g_61_for3.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · formación",
-  "recurso": "g_61_for3",
-  "texto": "I don't smoke. I don't either."
  },
  {
   "archivo": "aud/gram/g_61_for4.mp3",
@@ -188300,13 +187488,6 @@
   "texto": "he has to go, she has to go, it has to go"
  },
  {
-  "archivo": "aud/gram/g_19_tneg1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · tablas",
-  "recurso": "g_19_tneg1",
-  "texto": "You mustn't smoke here"
- },
- {
   "archivo": "aud/gram/g_19_tneg2.mp3",
   "tipo": "audio",
   "grupo": "Gramática · tablas",
@@ -188718,13 +187899,6 @@
   "grupo": "Gramática · formación",
   "recurso": "g_85_for2",
   "texto": "I'd rather you drove. I'd rather he didn't come."
- },
- {
-  "archivo": "aud/gram/g_85_for3.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · formación",
-  "recurso": "g_85_for3",
-  "texto": "I'd prefer it if you didn't smoke."
  },
  {
   "archivo": "aud/gram/g_85_for4.mp3",
@@ -190314,13 +189488,6 @@
   "grupo": "Gramática · tablas",
   "recurso": "g_80_tint2",
   "texto": "How do you put up with it?"
- },
- {
-  "archivo": "aud/gram/g_80_for1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · formación",
-  "recurso": "g_80_for1",
-  "texto": "I gave up smoking. He kept on talking."
  },
  {
   "archivo": "aud/gram/g_80_for2.mp3",
@@ -192668,13 +191835,6 @@
   "texto": "I forgot to call. I'll never forget calling"
  },
  {
-  "archivo": "aud/gram/g_97_tafi1.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · tablas",
-  "recurso": "g_97_tafi1",
-  "texto": "during the meeting, during the movie, during the war"
- },
- {
   "archivo": "aud/gram/g_97_tafi2.mp3",
   "tipo": "audio",
   "grupo": "Gramática · tablas",
@@ -193429,13 +192589,6 @@
   "grupo": "Gramática · formación",
   "recurso": "g_100_for3",
   "texto": "I'm often tired. He's never on time."
- },
- {
-  "archivo": "aud/gram/g_100_for4.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · formación",
-  "recurso": "g_100_for4",
-  "texto": "I have never seen it. I don't usually drink."
  },
  {
   "archivo": "aud/gram/g_100_for5.mp3",
@@ -196334,13 +195487,6 @@
   "grupo": "Gramática · formación",
   "recurso": "g_56_for3",
   "texto": "push it back, move it up, reschedule"
- },
- {
-  "archivo": "aud/gram/g_56_for4.mp3",
-  "tipo": "audio",
-  "grupo": "Gramática · formación",
-  "recurso": "g_56_for4",
-  "texto": "grab coffee, grab lunch, grab a beer"
  },
  {
   "archivo": "aud/gram/g_56_for5.mp3",
@@ -199290,5 +198436,111 @@
   "recurso": "caza_01",
   "texto": "Nomás ando relajado, platicando y paseando todo el día",
   "voz": "es"
+ },
+ {
+  "archivo": "aud/phrasal/87_going_en.mp3",
+  "tipo": "audio",
+  "grupo": "Phrasal verbs EN",
+  "recurso": "87",
+  "texto": "He's going to put out the fire."
+ },
+ {
+  "archivo": "aud/phrasal/87_going_es.mp3",
+  "tipo": "audio",
+  "grupo": "Phrasal verbs ES · ejemplos",
+  "recurso": "87_going_es",
+  "texto": "Va a apagar el fuego.",
+  "voz": "es"
+ },
+ {
+  "archivo": "aud/gram/g_61_for3_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · formación",
+  "recurso": "g_61_for3",
+  "texto": "I don't like it. I don't either."
+ },
+ {
+  "archivo": "aud/gram/g_85_for3_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · formación",
+  "recurso": "g_85_for3",
+  "texto": "I'd prefer it if you didn't."
+ },
+ {
+  "archivo": "aud/gram/g_97_tafi1_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_97_tafi1",
+  "texto": "during the meeting, during the movie"
+ },
+ {
+  "archivo": "aud/gram/g_100_for4_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · formación",
+  "recurso": "g_100_for4",
+  "texto": "I have never seen it. I don't usually go."
+ },
+ {
+  "archivo": "aud/gram/g_56_for4_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · formación",
+  "recurso": "g_56_for4",
+  "texto": "grab coffee, grab lunch"
+ },
+ {
+  "archivo": "aud/gram/g_61_uso2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática EN",
+  "recurso": "g_61_uso2",
+  "texto": "I don't like it. Neither do I."
+ },
+ {
+  "archivo": "aud/gram/g_61_tneg2_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_61_tneg2",
+  "texto": "I don't like it. Neither do I."
+ },
+ {
+  "archivo": "aud/gram/g_61_err3_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · lo correcto",
+  "recurso": "g_61_err3",
+  "texto": "I don't like it. Neither do I."
+ },
+ {
+  "archivo": "aud/gram/g_09_uso1.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática EN",
+  "recurso": "g_09_uso1",
+  "texto": "I used to play soccer."
+ },
+ {
+  "archivo": "aud/gram/g_19_uso1.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática EN",
+  "recurso": "g_19_uso1",
+  "texto": "I must call my mom."
+ },
+ {
+  "archivo": "aud/gram/g_19_tneg1_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_19_tneg1",
+  "texto": "You mustn't touch that"
+ },
+ {
+  "archivo": "aud/gram/g_80_for1_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · formación",
+  "recurso": "g_80_for1",
+  "texto": "He kept on talking."
+ },
+ {
+  "archivo": "aud/gram/g_80_err1_v2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · lo correcto",
+  "recurso": "g_80_err1",
+  "texto": "He kept on asking until I said yes."
  }
 ]

@@ -826,7 +826,7 @@ Los 6 pasos están hechos y subidos a `rediseno-claro`. Nada se desplegó ni se 
 4. **Pásame el correo de la comunidad.** El botón «¿Es tu frase? Pide que la quitemos» está hecho y escondido hasta tenerlo. No usé el correo de tu aviso de privacidad sin preguntarte.
 5. ~~Decide el límite de `wero-medios`.~~ **Resuelto:** se queda igual y los medios bajan en paquetes.
 
-### 2. Google Play: clasificación de contenido (propuesta)
+### 2. Google Play: clasificación de contenido (propuesta del 28 dic; la que se mandó el 30 está al final, «Clasificación enviada»)
 
 La redacción de Play puede variar.
 
@@ -1718,3 +1718,16 @@ Javier desplegó e1ad19a8 a las 17:20 con el corrector y las reglas de violencia
 - **Otros detalles:** «caked up» lo explicó al inicio como «very nervous or upset» (la tarjeta dice «Forrado de dinero») y luego como «stylish or attractive». En el turno 18 salió otra vez «No te preocupes…» justo antes de la respuesta de verdad: es el segundo caso de la posible ayuda por silencio a destiempo.
 - **Turno 5 del 30 dic contra el modelo real:** BIEN, 1 llamada. «Estoy hasta la madre de él» → «I'm fed up with him», «conozco» → «know», sin «este» → «this».
 - **Capturas:** `Downloads\wero-v7\capturas-voz-30dic-1757.zip` (38, fuera del repo).
+
+### Clasificación enviada: PEGI 3 / ESRB Todos (30 dic, va con el APK 22)
+
+Javier mandó el cuestionario IARC y se revisó todo el contenido contra lo que declaró: sin violencia, miedo, sexo, drogas, alcohol, tabaco ni humor crudo; de lenguaje, nada más fuerte que «damn / hell / vete al diablo».
+
+- **Frases:** 66 retiradas (`retirada_clasificacion`): alcohol y tabaco 18, violencia y pleitos 28, miedo 2, sexual 8, humor crudo 4, insultos 6. Quedan 3,587. El avance se conserva. «It needs to be banned» y «Offerings» pasaron a los temas especializados (política y negocios), que no salen en la rutina.
+- **Imágenes:** 14 fuera (botellas, bar, cenicero, un golpe, esqueleto). La frase se queda sin imagen.
+- **Clips:** 87 fuera de 193. Quedan 106.
+- **Phrasal:** fuera «throw up» y «break out»; quedan 204. Gramática, Aventura, errores y sonidos: se cambió el ejemplo, no el tema.
+- **Audio:** 21 archivos nuevos recortados de grabaciones que ya había, sin pagar. Están solo en `assets/aud` de esta computadora.
+- **Prueba nueva:** `npm run check:clasificacion`. Es una lista de palabras: no ve imágenes nuevas ni entiende dobles sentidos.
+- **Choque pendiente de decidir:** `check:sin-internet` (línea 573) exige que «So / neither» explique «I don't smoke: no fumo», y tabaco se declaró que no hay. No se tocó la prueba.
+- **Lo que esa prueba no cubre:** la plática en vivo con Wero, lo que escribe la persona y el resto del video de YouTube fuera del clip.

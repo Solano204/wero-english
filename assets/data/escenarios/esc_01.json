@@ -306,7 +306,7 @@
     {
       "id": "a2a",
       "titulo": "The kitchen",
-      "situacion": "Estás cocinando. Ella está sentada en la barra con una copa de vino. El ambiente se aflojó, pero sigue frágil.",
+      "situacion": "Estás cocinando. Ella está sentada en la barra con una taza de té. El ambiente se aflojó, pero sigue frágil.",
       "quien": "Ella",
       "voz": "voz_femenina_01",
       "nodos": [

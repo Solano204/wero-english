@@ -106,9 +106,9 @@
               "texto_es": "¿Por qué me lo dices a mí y no a él?",
               "audio": "esc07_a1n3_b_op.mp3",
               "puntos": 0,
-              "respuesta_audio": "esc07_a1n3_b.mp3",
-              "respuesta_texto": "I told him. He said to mind my business and poured me a drink.",
-              "respuesta_es": "A él ya se lo dije. Me dijo que no me metiera y me sirvió un trago."
+              "respuesta_audio": "esc07_a1n3_b_v2.mp3",
+              "respuesta_texto": "I told him.",
+              "respuesta_es": "A él ya se lo dije."
             },
             {
               "texto": "Then don't. Go back inside.",

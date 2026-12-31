@@ -1,6 +1,6 @@
 {
  "version": 1,
- "total": 206,
+ "total": 204,
  "nota": "Van agrupados por verbo. Lo que hay que aprender no es una palabra sino que el mismo verbo cambia de significado por completo según la partícula.",
  "grupos": [
   {
@@ -114,13 +114,12 @@
   },
   {
    "verbo": "break",
-   "cuantos": 6,
+   "cuantos": 5,
    "ids": [
     33,
     34,
     35,
     103,
-    104,
     105
    ]
   },
@@ -371,10 +370,9 @@
   },
   {
    "verbo": "throw",
-   "cuantos": 4,
+   "cuantos": 3,
    "ids": [
     67,
-    149,
     150,
     151
    ]
@@ -11339,15 +11337,15 @@
    "verbo": "put",
    "particula": "out",
    "frase": "put out",
-   "significado": "apagar fuego o un cigarro",
+   "significado": "apagar fuego",
    "ejemplo": "Firefighters put out the fire.",
    "traduccion": "Los bomberos apagaron el fuego.",
    "vulgaridad": 0,
    "separable": true,
-   "nota": "Solo fuego o cigarros. La luz se apaga con turn off.",
+   "nota": "Solo fuego. La luz se apaga con turn off.",
    "audio_frase": "aud/phrasal/87_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/87_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/87_significado_es.mp3",
+   "audio_significado": "aud/phrasal/87_significado_b_es.mp3",
    "audio_ejemplo": "aud/phrasal/87_ejemplo_en.mp3",
    "audio_ejemplo_lento": "aud/phrasal/87_ejemplo_en_lento.mp3",
    "audio_traduccion": "aud/phrasal/87_traduccion_es.mp3",
@@ -11426,8 +11424,8 @@
     },
     {
      "nombre": "Futuro con going to",
-     "en": "He's going to put out his cigarette.",
-     "es": "Va a apagar su cigarro.",
+     "en": "He's going to put out the fire.",
+     "es": "Va a apagar el fuego.",
      "audio": "aud/phrasal/87_going_en.mp3",
      "audio_es": "aud/phrasal/87_going_es.mp3"
     },
@@ -11449,7 +11447,7 @@
     {
      "mal": "Put out the light.",
      "bien": "Turn off the light.",
-     "porque": "La luz se apaga con turn off. Put out es solo fuego o cigarros.",
+     "porque": "La luz se apaga con turn off. Put out es solo fuego.",
      "audio_bien": "aud/phrasal/87_err2_en.mp3"
     },
     {
@@ -13492,133 +13490,6 @@
     }
    ],
    "se_confunde": "break up (terminar una relación, por acuerdo o no) y call off (cancelar un evento planeado). Break off es cortar de golpe y unilateral."
-  },
-  {
-   "id": 104,
-   "verbo": "break",
-   "particula": "out",
-   "frase": "break out",
-   "significado": "escaparse, o brotarle granos a alguien",
-   "ejemplo": "He broke out in a rash.",
-   "traduccion": "Le salió un sarpullido.",
-   "vulgaridad": 0,
-   "separable": false,
-   "nota": "De la cárcel es break out of prison.",
-   "audio_frase": "aud/phrasal/104_frase_en.mp3",
-   "audio_frase_lento": "aud/phrasal/104_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/104_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/104_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/104_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/104_traduccion_es.mp3",
-   "formas": {
-    "afirmativa": [
-     {
-      "en": "Fights break out at that bar every weekend.",
-      "es": "Se arman pleitos en ese bar cada fin.",
-      "audio": "aud/phrasal/104_afi1_en.mp3",
-      "audio_es": "aud/phrasal/104_afi1_es.mp3"
-     },
-     {
-      "en": "He broke out in a rash.",
-      "es": "Le salió un sarpullido.",
-      "audio": "aud/phrasal/104_afi2_en.mp3",
-      "audio_es": "aud/phrasal/104_afi2_es.mp3"
-     }
-    ],
-    "negativa": [
-     {
-      "en": "War doesn't break out overnight.",
-      "es": "Una guerra no estalla de un día para otro.",
-      "audio": "aud/phrasal/104_neg1_en.mp3",
-      "audio_es": "aud/phrasal/104_neg1_es.mp3"
-     },
-     {
-      "en": "The fire didn't break out in the kitchen.",
-      "es": "El incendio no empezó en la cocina.",
-      "audio": "aud/phrasal/104_neg2_en.mp3",
-      "audio_es": "aud/phrasal/104_neg2_es.mp3"
-     }
-    ],
-    "interrogativa": [
-     {
-      "en": "Where do these fires break out?",
-      "es": "¿Dónde empiezan estos incendios?",
-      "audio": "aud/phrasal/104_int1_en.mp3",
-      "audio_es": "aud/phrasal/104_int1_es.mp3"
-     },
-     {
-      "en": "Did anyone break out of the jail?",
-      "es": "¿Alguien se escapó de la cárcel?",
-      "audio": "aud/phrasal/104_int2_en.mp3",
-      "audio_es": "aud/phrasal/104_int2_es.mp3"
-     }
-    ]
-   },
-   "tiempos": [
-    {
-     "nombre": "Presente continuo",
-     "en": "A fight is breaking out outside.",
-     "es": "Se está armando un pleito afuera.",
-     "audio": "aud/phrasal/104_presc_en.mp3",
-     "audio_es": "aud/phrasal/104_presc_es.mp3"
-    },
-    {
-     "nombre": "Pasado continuo",
-     "en": "Protests were breaking out all over the city.",
-     "es": "Estaban estallando protestas por toda la ciudad.",
-     "audio": "aud/phrasal/104_pasc_en.mp3",
-     "audio_es": "aud/phrasal/104_pasc_es.mp3"
-    },
-    {
-     "nombre": "Presente perfecto",
-     "en": "A fire has broken out downtown.",
-     "es": "Se desató un incendio en el centro.",
-     "audio": "aud/phrasal/104_perf_en.mp3",
-     "audio_es": "aud/phrasal/104_perf_es.mp3"
-    },
-    {
-     "nombre": "Futuro con will",
-     "en": "A fight will break out if they keep drinking.",
-     "es": "Se va a armar un pleito si siguen tomando.",
-     "audio": "aud/phrasal/104_will_en.mp3",
-     "audio_es": "aud/phrasal/104_will_es.mp3"
-    },
-    {
-     "nombre": "Futuro con going to",
-     "en": "Something is going to break out tonight.",
-     "es": "Algo se va a armar en la noche.",
-     "audio": "aud/phrasal/104_going_en.mp3",
-     "audio_es": "aud/phrasal/104_going_es.mp3"
-    },
-    {
-     "nombre": "Condicional",
-     "en": "A riot would break out in that case.",
-     "es": "Se desataría un motín en ese caso.",
-     "audio": "aud/phrasal/104_would_en.mp3",
-     "audio_es": "aud/phrasal/104_would_es.mp3"
-    }
-   ],
-   "errores": [
-    {
-     "mal": "He broke out the prison.",
-     "bien": "He broke out of the prison.",
-     "porque": "Si dices de dónde se escapó, lleva of.",
-     "audio_bien": "aud/phrasal/104_err1_en.mp3"
-    },
-    {
-     "mal": "He broke out a rash.",
-     "bien": "He broke out in a rash.",
-     "porque": "Con granos o sarpullido lleva in.",
-     "audio_bien": "aud/phrasal/104_err2_en.mp3"
-    },
-    {
-     "mal": "A fire breaked out.",
-     "bien": "A fire broke out.",
-     "porque": "El pasado de break es broke.",
-     "audio_bien": "aud/phrasal/104_err3_en.mp3"
-    }
-   ],
-   "se_confunde": "break into (meterse a la fuerza, de afuera hacia adentro) y break down (descomponerse). Break out es de adentro hacia afuera."
   },
   {
    "id": 105,
@@ -19211,133 +19082,6 @@
    "se_confunde": "clean up (recoger el desorden) y empty (vaciar, sin limpiar). Clean out es vaciar y limpiar, sacando lo que ya no sirve."
   },
   {
-   "id": 149,
-   "verbo": "throw",
-   "particula": "up",
-   "frase": "throw up",
-   "significado": "vomitar",
-   "ejemplo": "The baby threw up on my shirt.",
-   "traduccion": "El bebé vomitó en mi camisa.",
-   "vulgaridad": 0,
-   "separable": false,
-   "nota": "Directo, sin rodeos. Be sick es la versión más suave.",
-   "audio_frase": "aud/phrasal/149_frase_en.mp3",
-   "audio_frase_lento": "aud/phrasal/149_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/149_significado_es.mp3",
-   "audio_ejemplo": "aud/phrasal/149_ejemplo_en.mp3",
-   "audio_ejemplo_lento": "aud/phrasal/149_ejemplo_en_lento.mp3",
-   "audio_traduccion": "aud/phrasal/149_traduccion_es.mp3",
-   "formas": {
-    "afirmativa": [
-     {
-      "en": "He throws up on every flight.",
-      "es": "Vomita en cada vuelo.",
-      "audio": "aud/phrasal/149_afi1_en.mp3",
-      "audio_es": "aud/phrasal/149_afi1_es.mp3"
-     },
-     {
-      "en": "The baby threw up on my shirt.",
-      "es": "El bebé vomitó en mi camisa.",
-      "audio": "aud/phrasal/149_afi2_en.mp3",
-      "audio_es": "aud/phrasal/149_afi2_es.mp3"
-     }
-    ],
-    "negativa": [
-     {
-      "en": "She doesn't throw up on boats.",
-      "es": "No vomita en los barcos.",
-      "audio": "aud/phrasal/149_neg1_en.mp3",
-      "audio_es": "aud/phrasal/149_neg1_es.mp3"
-     },
-     {
-      "en": "He didn't throw up, luckily.",
-      "es": "No vomitó, por suerte.",
-      "audio": "aud/phrasal/149_neg2_en.mp3",
-      "audio_es": "aud/phrasal/149_neg2_es.mp3"
-     }
-    ],
-    "interrogativa": [
-     {
-      "en": "Do you throw up when you fly?",
-      "es": "¿Vomitas cuando vuelas?",
-      "audio": "aud/phrasal/149_int1_en.mp3",
-      "audio_es": "aud/phrasal/149_int1_es.mp3"
-     },
-     {
-      "en": "Did he throw up?",
-      "es": "¿Vomitó?",
-      "audio": "aud/phrasal/149_int2_en.mp3",
-      "audio_es": "aud/phrasal/149_int2_es.mp3"
-     }
-    ]
-   },
-   "tiempos": [
-    {
-     "nombre": "Presente continuo",
-     "en": "She's throwing up in the bathroom.",
-     "es": "Está vomitando en el baño.",
-     "audio": "aud/phrasal/149_presc_en.mp3",
-     "audio_es": "aud/phrasal/149_presc_es.mp3"
-    },
-    {
-     "nombre": "Pasado continuo",
-     "en": "He was throwing up all night.",
-     "es": "Estuvo vomitando toda la noche.",
-     "audio": "aud/phrasal/149_pasc_en.mp3",
-     "audio_es": "aud/phrasal/149_pasc_es.mp3"
-    },
-    {
-     "nombre": "Presente perfecto",
-     "en": "He's thrown up twice today.",
-     "es": "Hoy ya vomitó dos veces.",
-     "audio": "aud/phrasal/149_perf_en.mp3",
-     "audio_es": "aud/phrasal/149_perf_es.mp3"
-    },
-    {
-     "nombre": "Futuro con will",
-     "en": "I think I'll throw up.",
-     "es": "Creo que voy a vomitar.",
-     "audio": "aud/phrasal/149_will_en.mp3",
-     "audio_es": "aud/phrasal/149_will_es.mp3"
-    },
-    {
-     "nombre": "Futuro con going to",
-     "en": "I'm going to throw up.",
-     "es": "Voy a vomitar.",
-     "audio": "aud/phrasal/149_going_en.mp3",
-     "audio_es": "aud/phrasal/149_going_es.mp3"
-    },
-    {
-     "nombre": "Condicional",
-     "en": "I would throw up on that ride.",
-     "es": "Yo vomitaría en ese juego.",
-     "audio": "aud/phrasal/149_would_en.mp3",
-     "audio_es": "aud/phrasal/149_would_es.mp3"
-    }
-   ],
-   "errores": [
-    {
-     "mal": "He threw up himself.",
-     "bien": "He threw up.",
-     "porque": "No lleva pronombre reflexivo. Va solo.",
-     "audio_bien": "aud/phrasal/149_err1_en.mp3"
-    },
-    {
-     "mal": "He throwed up.",
-     "bien": "He threw up.",
-     "porque": "El pasado de throw es threw.",
-     "audio_bien": "aud/phrasal/149_err2_en.mp3"
-    },
-    {
-     "mal": "He has threw up.",
-     "bien": "He has thrown up.",
-     "porque": "El participio de throw es thrown.",
-     "audio_bien": "aud/phrasal/149_err3_en.mp3"
-    }
-   ],
-   "se_confunde": "be sick (la versión suave, más británica) y puke (más vulgar). Throw up es directo pero no grosero."
-  },
-  {
    "id": 150,
    "verbo": "throw",
    "particula": "out",
@@ -20206,10 +19950,10 @@
    ],
    "errores": [
     {
-     "mal": "I gave up to smoke.",
-     "bien": "I gave up smoking.",
-     "porque": "Después de give up va -ing, no infinitivo.",
-     "audio_bien": "aud/phrasal/156_err1_en.mp3"
+     "mal": "He gave up himself after two tries.",
+     "bien": "He gave up after two tries.",
+     "porque": "No lleva pronombre reflexivo: rendirse es give up, sin himself.",
+     "audio_bien": "aud/phrasal/156_afi2_en.mp3"
     },
     {
      "mal": "I gave up on sugar.",
@@ -24708,8 +24452,8 @@
     ],
     "negativa": [
      {
-      "en": "He doesn't pass out at the sight of blood.",
-      "es": "No se desmaya al ver sangre.",
+      "en": "He doesn't pass out.",
+      "es": "No se desmaya.",
       "audio": "aud/phrasal/192_neg1_en.mp3",
       "audio_es": "aud/phrasal/192_neg1_es.mp3"
      },

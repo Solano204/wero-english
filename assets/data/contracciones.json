@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total_reducciones": 75,
+  "total_reducciones": 73,
   "total_cazala": 20,
   "nota_opciones": "El campo opciones ya viene ordenado por id y mezcla reducciones con distractores. La app lo baraja antes de mostrarlo.",
   "grupos": [
@@ -48,7 +48,7 @@
       "nombre": "La G que desaparece",
       "descripcion": "workin', talkin', nothin'",
       "orden": 2,
-      "total": 10,
+      "total": 9,
       "entradas": [
         1013,
         1014,
@@ -58,8 +58,7 @@
         1018,
         1019,
         1020,
-        1021,
-        1022
+        1021
       ]
     },
     {
@@ -90,13 +89,12 @@
       "nombre": "Fusiones",
       "descripcion": "gotcha, whatcha, betcha",
       "orden": 4,
-      "total": 11,
+      "total": 10,
       "entradas": [
         1037,
         1038,
         1039,
         1040,
-        1041,
         1042,
         1043,
         1044,

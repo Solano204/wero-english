@@ -10,7 +10,7 @@ México tiene límites y la Profeco sigue siendo competente.
 
 Estos términos son el acuerdo entre tú y Carlos Josué López Solano («nosotros») para usar Wero. Al continuar en la app los aceptas. Si no estás de acuerdo, no la uses.
 
-**Wero enseña inglés coloquial real, incluidas algunas expresiones fuertes o vulgares.** Se incluyen con fines educativos, marcadas como tales y con la explicación de cuándo no usarlas. Puedes filtrarlas en los ajustes de la app.
+**Wero enseña inglés coloquial real, incluidas algunas expresiones informales.** El contenido no trae insultos ni groserías fuertes. Las expresiones que pueden sonar groseras van marcadas y con la explicación de cuándo no usarlas. Puedes filtrarlas en los ajustes de la app.
 
 ## Qué es Wero
 

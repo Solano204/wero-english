@@ -55,7 +55,7 @@ Se queda en el teléfono: avance, repasos, notas, «Mis difíciles», historial 
 | ID de publicidad | **No** lo usa |
 | Acceso a la app | Se entra con Google. Hay que darle a Google una cuenta de prueba con instrucciones: **la creas tú** y la escribes solo en Play Console |
 | Público objetivo | Decisión tuya. Si incluyes menores de 13 se aplican las reglas de Familias; no lo recomiendo con chat de IA y anuncios |
-| Clasificación de contenido | Llena el cuestionario diciendo que hay conversación con IA |
+| Clasificación de contenido | Enviada el 30 dic: PEGI 3 / ESRB Todos. Violencia, miedo, sexo, drogas, alcohol, tabaco y humor crudo: **No**. Lenguaje: solo ligeramente obsceno. Lo cuida `npm run check:clasificacion` |
 
 ## Cuando enciendas los cobros
 

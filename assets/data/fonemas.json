@@ -2660,17 +2660,6 @@
      "contrasta_con": "/ʃ/",
      "audio_a": "aud/fon/fon_036_par2a.mp3",
      "audio_b": "aud/fon/fon_036_par2b.mp3"
-    },
-    {
-     "a": "chin",
-     "a_ipa": "/tʃɪn/",
-     "a_es": "barbilla",
-     "b": "gin",
-     "b_ipa": "/dʒɪn/",
-     "b_es": "ginebra",
-     "contrasta_con": "/dʒ/",
-     "audio_a": "aud/fon/fon_036_par3a.mp3",
-     "audio_b": "aud/fon/fon_036_par3b.mp3"
     }
    ],
    "escena_imagen": "Wero staring intently at a friend who is instead scrubbing a dirty plate under running water in the sink",
@@ -2744,17 +2733,6 @@
      "contrasta_con": "/j/",
      "audio_a": "aud/fon/fon_037_par2a.mp3",
      "audio_b": "aud/fon/fon_037_par2b.mp3"
-    },
-    {
-     "a": "gin",
-     "a_ipa": "/dʒɪn/",
-     "a_es": "ginebra",
-     "b": "chin",
-     "b_ipa": "/tʃɪn/",
-     "b_es": "barbilla",
-     "contrasta_con": "/tʃ/",
-     "audio_a": "aud/fon/fon_037_par3a.mp3",
-     "audio_b": "aud/fon/fon_037_par3b.mp3"
     }
    ],
    "escena_imagen": "Wero telling a story with a wide grin while a friend cracks an egg into a bowl right beside him",
@@ -3193,7 +3171,7 @@
    "existe_en_espanol": true,
    "dificultad": 1,
    "como_producirlo": "Los labios se redondean y se cierran casi del todo, como para una u, y se abren deslizando hacia la vocal que sigue. La lengua se va atrás. Es el sonido de hueso, huevo o cuando en español, así que ya lo traes.",
-   "el_error_tipico": "Producirlo no cuesta. El problema es el contrario: como suena parecido a la v inglesa, terminas usando uno por el otro y wine sale vine o west sale vest. La diferencia es que la w no usa los dientes para nada.",
+   "el_error_tipico": "Producirlo no cuesta. El problema es el contrario: como suena parecido a la v inglesa, terminas usando uno por el otro y wet sale vet o west sale vest. La diferencia es que la w no usa los dientes para nada.",
    "ejemplos": [
     {
      "palabra": "water",
@@ -3228,17 +3206,6 @@
    ],
    "pares_minimos": [
     {
-     "a": "wine",
-     "a_ipa": "/waɪn/",
-     "a_es": "vino",
-     "b": "vine",
-     "b_ipa": "/vaɪn/",
-     "b_es": "enredadera",
-     "contrasta_con": "/v/",
-     "audio_a": "aud/fon/fon_043_par1a.mp3",
-     "audio_b": "aud/fon/fon_043_par1b.mp3"
-    },
-    {
      "a": "west",
      "a_ipa": "/wɛst/",
      "a_es": "oeste",
@@ -3266,7 +3233,7 @@
    "audio": "aud/fon/fon_043.mp3",
    "audio_manual": false,
    "audio_lento": "aud/fon/fon_043_lento.mp3",
-   "imagen": "img/fon/fon_043.webp",
+   "imagen": null,
    "palabra_ancla": "water"
   },
   {
@@ -3460,7 +3427,7 @@
    "nombre": "La i con r",
    "existe_en_espanol": false,
    "dificultad": 3,
-   "como_producirlo": "Empieza con la i corta y relajada de sit y la lengua se recoge hacia atrás para la r, sin llegar a tocar el paladar. Es el sonido de ear, here, near y beer. La vocal es más floja que la i española y se mezcla con la r.",
+   "como_producirlo": "Empieza con la i corta y relajada de sit y la lengua se recoge hacia atrás para la r, sin llegar a tocar el paladar. Es el sonido de ear, here, near y dear. La vocal es más floja que la i española y se mezcla con la r.",
    "el_error_tipico": "Dices una i española tensa y una r vibrante, así que here suena jír con erre. La i es corta y relajada, y la r no se marca: se desliza desde la vocal.",
    "ejemplos": [],
    "pares_minimos": [],

@@ -410,19 +410,9 @@
   "grupo": "Fonemas"
  },
  {
-  "n": 87,
-  "archivo": "img/fon/fon_043.webp",
-  "grupo": "Fonemas"
- },
- {
   "n": 88,
   "archivo": "img/fon/fon_044.webp",
   "grupo": "Fonemas"
- },
- {
-  "n": 89,
-  "archivo": "img/err/err_001.webp",
-  "grupo": "Tarjetas de error"
  },
  {
   "n": 90,
@@ -1257,11 +1247,6 @@
  {
   "n": 257,
   "archivo": "img/err/err_169.webp",
-  "grupo": "Tarjetas de error"
- },
- {
-  "n": 258,
-  "archivo": "img/err/err_170.webp",
   "grupo": "Tarjetas de error"
  },
  {

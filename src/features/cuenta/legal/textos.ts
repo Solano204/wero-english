@@ -885,11 +885,11 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero enseña inglés coloquial real, incluidas algunas expresiones fuertes o vulgares.",
+            "texto": "Wero enseña inglés coloquial real, incluidas algunas expresiones informales.",
             "negrita": true
           },
           {
-            "texto": " Se incluyen con fines educativos, marcadas como tales y con la explicación de cuándo no usarlas. Puedes filtrarlas en los ajustes de la app."
+            "texto": " El contenido no trae insultos ni groserías fuertes. Las expresiones que pueden sonar groseras van marcadas y con la explicación de cuándo no usarlas. Puedes filtrarlas en los ajustes de la app."
           }
         ]
       },

@@ -2385,7 +2385,7 @@
    "al_hablar": [
     "La -s del plural suena /s/, /z/ o /ɪz/: books /s/, dogs /z/, boxes /ɪz/.",
     "Clothes se pronuncia casi como close: /kloʊz/. La th casi no se oye.",
-    "Al pedir bebidas sí se pluralizan: two coffees, three beers."
+    "Al pedir bebidas sí se pluralizan: two coffees, three teas."
    ],
    "se_confunde": [
     {
@@ -2425,8 +2425,8 @@
    ],
    "glosas": [
     {
-     "en": "two coffees, three beers",
-     "es": "dos cafés, tres cervezas"
+     "en": "two coffees, three teas",
+     "es": "dos cafés, tres tés"
     },
     {
      "en": "my hair is long",
@@ -2740,7 +2740,7 @@
    ],
    "al_hablar": [
     "A lot of funciona para los dos y te saca del apuro siempre.",
-    "Al pedir bebidas sí se cuentan: two coffees, three beers. Es habla real y es correcta.",
+    "Al pedir bebidas sí se cuentan: two coffees, three teas. Es habla real y es correcta.",
     "A bit of es la versión hablada de a little: a bit of help, a bit of time."
    ],
    "se_confunde": [
@@ -2754,7 +2754,7 @@
     },
     {
      "con": "Los que cambian de bando",
-     "como": "Coffee, water, beer y time son incontables de base pero se cuentan cuando hablas de porciones."
+     "como": "Coffee, water, tea y time son incontables de base pero se cuentan cuando hablas de porciones."
     }
    ],
    "ejercicios": [
@@ -2781,8 +2781,8 @@
    ],
    "glosas": [
     {
-     "en": "two coffees, three beers",
-     "es": "dos cafés, tres cervezas"
+     "en": "two coffees, three teas",
+     "es": "dos cafés, tres tés"
     },
     {
      "en": "a bit of help, a bit of time",
@@ -2921,12 +2921,6 @@
       }
      ],
      "ejemplos": [
-      {
-       "en": "I don't drink or smoke.",
-       "es": "No bebo ni fumo.",
-       "audio": "aud/gram/g_120_neg1.mp3",
-       "audio_es": "aud/gram/g_120_neg1_es.mp3"
-      },
       {
        "en": "She doesn't eat meat or fish.",
        "es": "No come carne ni pescado.",
@@ -6283,12 +6277,6 @@
      ],
      "ejemplos": [
       {
-       "en": "You don't smoke, do you?",
-       "es": "¿No fumas, verdad?",
-       "audio": "aud/gram/g_60_neg1.mp3",
-       "audio_es": "aud/gram/g_60_neg1_es.mp3"
-      },
-      {
        "en": "She isn't coming, is she?",
        "es": "¿No viene, verdad?",
        "audio": "aud/gram/g_60_neg2.mp3",
@@ -6336,14 +6324,6 @@
      "audio_pregunta": "aud/gram/g_60_c1_p.mp3",
      "audio_si": "aud/gram/g_60_c1_s.mp3",
      "audio_no": "aud/gram/g_60_c1_n.mp3"
-    },
-    {
-     "pregunta": "You don't smoke, do you?",
-     "si": "Yes, I do.",
-     "no": "No, I don't.",
-     "audio_pregunta": "aud/gram/g_60_c2_p.mp3",
-     "audio_si": "aud/gram/g_60_c2_s.mp3",
-     "audio_no": "aud/gram/g_60_c2_n.mp3"
     }
    ],
    "formacion": [
@@ -6574,9 +6554,9 @@
     },
     {
      "nombre": "Yo tampoco, tras algo negativo",
-     "ejemplo": "I don't smoke. — Neither do I.",
+     "ejemplo": "I don't like it. — Neither do I.",
      "audio": "aud/gram/g_61_uso2.mp3",
-     "ejemplo_es": "No fumo. — Yo tampoco."
+     "ejemplo_es": "No me gusta. — A mí tampoco."
     },
     {
      "nombre": "Estar de acuerdo con otro sujeto",
@@ -6653,9 +6633,9 @@
       },
       {
        "sujeto": "con presente simple",
-       "forma": "I don't smoke. — **Neither do I.**",
-       "audio": "aud/gram/g_61_tneg2.mp3",
-       "voz": "I don't smoke. Neither do I."
+       "forma": "I don't like it. — **Neither do I.**",
+       "audio": "aud/gram/g_61_tneg2_v2.mp3",
+       "voz": "I don't like it. Neither do I."
       },
       {
        "sujeto": "con can",
@@ -6725,13 +6705,6 @@
      "no": "—",
      "audio_pregunta": "aud/gram/g_61_c1_p.mp3",
      "audio_si": "aud/gram/g_61_c1_s.mp3"
-    },
-    {
-     "pregunta": "I don't drink.",
-     "si": "Neither do I.",
-     "no": "—",
-     "audio_pregunta": "aud/gram/g_61_c2_p.mp3",
-     "audio_si": "aud/gram/g_61_c2_s.mp3"
     }
    ],
    "formacion": [
@@ -6749,9 +6722,9 @@
     },
     {
      "regla": "Either también sirve, pero con el auxiliar en negativo y al final",
-     "ejemplo": "I don't smoke. — I don't either.",
-     "audio": "aud/gram/g_61_for3.mp3",
-     "voz": "I don't smoke. I don't either."
+     "ejemplo": "I don't like it. — I don't either.",
+     "audio": "aud/gram/g_61_for3_v2.mp3",
+     "voz": "I don't like it. I don't either."
     },
     {
      "regla": "Me too y Me neither son la versión corta y sirven siempre",
@@ -6774,10 +6747,10 @@
      "audio_bien": "aud/gram/g_61_err2.mp3"
     },
     {
-     "mal": "I don't smoke. — So do I.",
-     "bien": "I don't smoke. — Neither do I.",
+     "mal": "I don't like it. — So do I.",
+     "bien": "I don't like it. — Neither do I.",
      "por_que": "Tras una frase negativa va neither, no so.",
-     "audio_bien": "aud/gram/g_61_err3.mp3"
+     "audio_bien": "aud/gram/g_61_err3_v2.mp3"
     },
     {
      "mal": "I'm tired. — So do I.",
@@ -6867,8 +6840,8 @@
      "es": "yo también"
     },
     {
-     "en": "I don't smoke",
-     "es": "no fumo"
+     "en": "I don't like it",
+     "es": "no me gusta"
     },
     {
      "en": "I went",
@@ -7371,12 +7344,6 @@
      "audio_es": "aud/gram/g_05_ej08_es.mp3"
     },
     {
-     "en": "Have you been drinking?",
-     "es": "¿Has estado tomando?",
-     "audio": "aud/gram/g_05_ej09.mp3",
-     "audio_es": "aud/gram/g_05_ej09_es.mp3"
-    },
-    {
      "en": "She's been looking for a job.",
      "es": "Ha estado buscando trabajo.",
      "audio": "aud/gram/g_05_ej10.mp3",
@@ -7852,12 +7819,6 @@
     }
    ],
    "ejemplos": [
-    {
-     "en": "It is said that the building is haunted.",
-     "es": "Se dice que el edificio está embrujado.",
-     "audio": "aud/gram/g_84_ej01.mp3",
-     "audio_es": "aud/gram/g_84_ej01_es.mp3"
-    },
     {
      "en": "He is believed to be in Mexico.",
      "es": "Se cree que está en México.",
@@ -8726,7 +8687,7 @@
    "gancho": "Antes sí, ahora ya no",
    "nivel": 2,
    "gratis": true,
-   "idea": "Para costumbres o situaciones que duraron años y ya se acabaron. En español sería 'antes yo...' o el imperfecto: 'yo fumaba', 'vivíamos ahí'.",
+   "idea": "Para costumbres o situaciones que duraron años y ya se acabaron. En español sería 'antes yo...' o el imperfecto: 'yo jugaba', 'vivíamos ahí'.",
    "cuando": "Costumbres de antes",
    "formula": "sujeto + **used to** + verbo en **presente**",
    "ejemplos": [
@@ -8741,12 +8702,6 @@
      "es": "Antes había una tienda aquí.",
      "audio": "aud/gram/g_09_ej02.mp3",
      "audio_es": "aud/gram/g_09_ej02_es.mp3"
-    },
-    {
-     "en": "He didn't use to drink.",
-     "es": "Antes no tomaba.",
-     "audio": "aud/gram/g_09_ej03.mp3",
-     "audio_es": "aud/gram/g_09_ej03_es.mp3"
     },
     {
      "en": "Did you use to have long hair?",
@@ -8796,9 +8751,9 @@
    "usos": [
     {
      "nombre": "Costumbres de antes",
-     "ejemplo": "I used to smoke.",
+     "ejemplo": "I used to play soccer.",
      "audio": "aud/gram/g_09_uso1.mp3",
-     "ejemplo_es": "Antes fumaba."
+     "ejemplo_es": "Antes jugaba futbol."
     },
     {
      "nombre": "Situaciones que ya no son",
@@ -8916,10 +8871,10 @@
    },
    "cortas": [
     {
-     "pregunta": "Did you use to smoke?",
+     "pregunta": "Did you use to live here?",
      "si": "Yes, I did.",
      "no": "No, I didn't.",
-     "audio_pregunta": "aud/gram/g_09_c1_p.mp3",
+     "audio_pregunta": "aud/gram/g_09_int1.mp3",
      "audio_si": "aud/gram/g_09_c1_s.mp3",
      "audio_no": "aud/gram/g_09_c1_n.mp3"
     }
@@ -9002,8 +8957,8 @@
    ],
    "ejercicios": [
     {
-     "pide": "Antes fumaba.",
-     "hueco": "I ______ ______ smoke.",
+     "pide": "Antes jugaba futbol.",
+     "hueco": "I ______ ______ play soccer.",
      "respuesta": "used / to"
     },
     {
@@ -14961,9 +14916,9 @@
    "usos": [
     {
      "nombre": "Obligación personal",
-     "ejemplo": "I must stop smoking.",
+     "ejemplo": "I must call my mom.",
      "audio": "aud/gram/g_19_uso1.mp3",
-     "ejemplo_es": "Tengo que dejar de fumar."
+     "ejemplo_es": "Tengo que marcarle a mi mamá."
     },
     {
      "nombre": "Regla externa",
@@ -15046,8 +15001,8 @@
      "tabla": [
       {
        "sujeto": "prohibición",
-       "forma": "You **mustn't** smoke here",
-       "audio": "aud/gram/g_19_tneg1.mp3"
+       "forma": "You **mustn't** touch that",
+       "audio": "aud/gram/g_19_tneg1_v2.mp3"
       },
       {
        "sujeto": "no necesario",
@@ -16632,8 +16587,8 @@
     },
     {
      "regla": "Lo mismo con prefer, pero con it if",
-     "ejemplo": "I'd prefer it if you didn't smoke.",
-     "audio": "aud/gram/g_85_for3.mp3"
+     "ejemplo": "I'd prefer it if you didn't.",
+     "audio": "aud/gram/g_85_for3_v2.mp3"
     },
     {
      "regla": "Para algo del pasado: would rather have + participio",
@@ -16665,12 +16620,6 @@
      "es": "Prefiero no entrar en eso.",
      "audio": "aud/gram/g_85_ej03.mp3",
      "audio_es": "aud/gram/g_85_ej03_es.mp3"
-    },
-    {
-     "en": "He'd rather die than apologize.",
-     "es": "Preferiría morir antes que disculparse.",
-     "audio": "aud/gram/g_85_ej04.mp3",
-     "audio_es": "aud/gram/g_85_ej04_es.mp3"
     },
     {
      "en": "I'd prefer to handle it myself.",
@@ -16828,8 +16777,8 @@
      "es": "preferiría que él no viniera"
     },
     {
-     "en": "I'd prefer it if you didn't smoke",
-     "es": "preferiría que no fumaras"
+     "en": "I'd prefer it if you didn't",
+     "es": "preferiría que no lo hicieras"
     },
     {
      "en": "I'd rather have stayed home",
@@ -18448,12 +18397,6 @@
      "es": "Más le vale tener una buena excusa.",
      "audio": "aud/gram/g_65_ej06.mp3",
      "audio_es": "aud/gram/g_65_ej06_es.mp3"
-    },
-    {
-     "en": "I'd better not drink any more.",
-     "es": "Mejor ya no tomo más.",
-     "audio": "aud/gram/g_65_ej07.mp3",
-     "audio_es": "aud/gram/g_65_ej07_es.mp3"
     },
     {
      "en": "You'd better hurry or you'll miss it.",
@@ -20602,12 +20545,6 @@
      ],
      "ejemplos": [
       {
-       "en": "I gave up smoking.",
-       "es": "Dejé de fumar.",
-       "audio": "aud/gram/g_30_afi1.mp3",
-       "audio_es": "aud/gram/g_30_afi1_es.mp3"
-      },
-      {
        "en": "She looks after her mom.",
        "es": "Cuida a su mamá.",
        "audio": "aud/gram/g_30_afi2.mp3",
@@ -20734,10 +20671,10 @@
    ],
    "errores": [
     {
-     "mal": "I gave up to smoke.",
-     "bien": "I gave up smoking.",
-     "por_que": "Después de give up va -ing, no to.",
-     "audio_bien": "aud/gram/g_30_err1.mp3"
+     "mal": "He kept on to talk.",
+     "bien": "He kept on talking.",
+     "por_que": "Después de un phrasal verb va -ing, no to.",
+     "audio_bien": "aud/gram/g_80_err3.mp3"
     },
     {
      "mal": "Look her after.",
@@ -23115,9 +23052,8 @@
    "formacion": [
     {
      "regla": "Después de give up y keep on va -ing",
-     "ejemplo": "I gave up smoking. · He kept on talking.",
-     "audio": "aud/gram/g_80_for1.mp3",
-     "voz": "I gave up smoking. He kept on talking."
+     "ejemplo": "He kept on talking.",
+     "audio": "aud/gram/g_80_for1_v2.mp3"
     },
     {
      "regla": "Inseparables: put up with, stick with, get over, stand up to, back out",
@@ -23145,10 +23081,10 @@
    ],
    "errores": [
     {
-     "mal": "I gave up to smoke.",
-     "bien": "I gave up smoking.",
-     "por_que": "Después de give up va -ing.",
-     "audio_bien": "aud/gram/g_80_err1.mp3"
+     "mal": "He kept on to ask until I said yes.",
+     "bien": "He kept on asking until I said yes.",
+     "por_que": "Después de keep on, como después de give up, va -ing.",
+     "audio_bien": "aud/gram/g_80_err1_v2.mp3"
     },
     {
      "mal": "I can't put up this.",
@@ -23201,9 +23137,9 @@
      "respuesta": "with"
     },
     {
-     "pide": "Dejé de fumar.",
+     "pide": "Dejé de intentar.",
      "hueco": "I gave up ______.",
-     "respuesta": "smoking"
+     "respuesta": "trying"
     },
     {
      "pide": "No te rindas.",
@@ -23242,8 +23178,8 @@
      "es": "no lo soporto"
     },
     {
-     "en": "I gave up smoking",
-     "es": "dejé de fumar"
+     "en": "I gave up trying",
+     "es": "dejé de intentar"
     },
     {
      "en": "He kept on talking",
@@ -32030,8 +31966,8 @@
      "tabla": [
       {
        "sujeto": "during + sustantivo",
-       "forma": "**during** the meeting, **during** the movie, **during** the war",
-       "audio": "aud/gram/g_97_tafi1.mp3"
+       "forma": "**during** the meeting, **during** the movie",
+       "audio": "aud/gram/g_97_tafi1_v2.mp3"
       },
       {
        "sujeto": "for + cantidad",
@@ -34526,9 +34462,9 @@
     },
     {
      "regla": "Posición: entre auxiliar y verbo",
-     "ejemplo": "I have never seen it. · I don't usually drink.",
-     "audio": "aud/gram/g_100_for4.mp3",
-     "voz": "I have never seen it. I don't usually drink."
+     "ejemplo": "I have never seen it. · I don't usually go.",
+     "audio": "aud/gram/g_100_for4_v2.mp3",
+     "voz": "I have never seen it. I don't usually go."
     },
     {
      "regla": "sometimes, usually y normally también pueden ir al principio",
@@ -34711,8 +34647,8 @@
      "es": "nunca lo he visto"
     },
     {
-     "en": "I don't usually drink",
-     "es": "normalmente no tomo"
+     "en": "I don't usually go",
+     "es": "normalmente no voy"
     },
     {
      "en": "Sometimes I just stay home",
@@ -38991,12 +38927,6 @@
      "audio_es": "aud/gram/g_73_ej03_es.mp3"
     },
     {
-     "en": "I stopped smoking last year.",
-     "es": "Dejé de fumar el año pasado.",
-     "audio": "aud/gram/g_73_ej04.mp3",
-     "audio_es": "aud/gram/g_73_ej04_es.mp3"
-    },
-    {
      "en": "I stopped to buy coffee.",
      "es": "Me paré a comprar café.",
      "audio": "aud/gram/g_73_ej05.mp3",
@@ -39264,10 +39194,10 @@
      "audio_bien": "aud/gram/g_73_err4.mp3"
     },
     {
-     "mal": "I stopped to smoke last year.",
-     "bien": "I stopped smoking last year.",
+     "mal": "He would chill out if you stopped to push.",
+     "bien": "He would chill out if you stopped pushing.",
      "por_que": "Stop + -ing es dejar el hábito; stop + to es detenerse para hacer algo.",
-     "audio_bien": "aud/gram/g_73_err5.mp3"
+     "audio_bien": "aud/phrasal/43_would_en.mp3"
     }
    ],
    "al_hablar": [
@@ -39278,7 +39208,7 @@
    "se_confunde": [
     {
      "con": "stop to y stop -ing",
-     "como": "Stop smoking es dejar de fumar; stop to smoke es detenerse para fumar. Opuestos."
+     "como": "Stop running es dejar de correr; stop to run es detenerse para echarse a correr. Opuestos."
     },
     {
      "con": "remember to y remember -ing",
@@ -39301,9 +39231,9 @@
      "respuesta": "to / go"
     },
     {
-     "pide": "Dejé de fumar.",
+     "pide": "Dejé de correr.",
      "hueco": "I stopped ______.",
-     "respuesta": "smoking"
+     "respuesta": "running"
     },
     {
      "pide": "Es bueno explicando.",
@@ -39313,12 +39243,12 @@
    ],
    "glosas": [
     {
-     "en": "stop to smoke",
-     "es": "parar para fumar"
+     "en": "stop to run",
+     "es": "parar para correr"
     },
     {
-     "en": "stop smoking",
-     "es": "dejar de fumar"
+     "en": "stop running",
+     "es": "dejar de correr"
     },
     {
      "en": "instead of waiting",
@@ -44838,8 +44768,8 @@
     },
     {
      "regla": "grab es el verbo informal para quedar a comer o tomar algo",
-     "ejemplo": "grab coffee, grab lunch, grab a beer",
-     "audio": "aud/gram/g_56_for4.mp3"
+     "ejemplo": "grab coffee, grab lunch",
+     "audio": "aud/gram/g_56_for4_v2.mp3"
     },
     {
      "regla": "Las frases de confirmación",
@@ -44967,8 +44897,8 @@
      "es": "claro, ¿por qué no?"
     },
     {
-     "en": "grab coffee, grab lunch, grab a beer",
-     "es": "ir por un café, ir a comer, ir por una cerveza"
+     "en": "grab coffee, grab lunch",
+     "es": "ir por un café, ir a comer"
     },
     {
      "en": "See you then",

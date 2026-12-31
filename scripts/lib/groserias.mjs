@@ -60,15 +60,26 @@ export const RETIRADOS = new Set([
   'Wy0e_WJNnOc-40', 'ctk2W2t2JI8-06', 'ctk2W2t2JI8-15', 'ctk2W2t2JI8-18', 'exG6L0bEj_U-06', 'hcaF30IQ4D0-21',
   'iHY-QSfuBEU-07', 'ir9WTMrHm-M-14', 'ir9WTMrHm-M-15', 'oNrQO8fDEeY-13', 'tKnxJHb0tKc-11', 'tKnxJHb0tKc-18',
   'tKnxJHb0tKc-26', 'w7anJwkBdUY-07', 'w7anJwkBdUY-15',
+  // 30 dic 2026: lo que no coincide con la clasificación que se declaró en Google Play (violencia, miedo, sexo, bares, humor crudo, insultos).
+  '1GLeSU4sjDI-03', '1GLeSU4sjDI-05', '1GLeSU4sjDI-07', '46l2HlRQHk8-09', '46l2HlRQHk8-15', 'GiMMazGduIc-01',
+  'GiMMazGduIc-08', 'GiMMazGduIc-15', 'GiMMazGduIc-16', 'In-9PXSFN_4-01', 'In-9PXSFN_4-04', 'JoJYnIRMQUM-07',
+  'JoJYnIRMQUM-12', 'JoJYnIRMQUM-13', 'KeOdkD6BySo-01', 'KeOdkD6BySo-09', 'KeOdkD6BySo-10', 'KeOdkD6BySo-11',
+  'KeOdkD6BySo-13', 'KeOdkD6BySo-14', 'LlPI28aMndI-01', 'LlPI28aMndI-05', 'RbXldwe_UzI-02', 'RbXldwe_UzI-03',
+  'RbXldwe_UzI-08', 'RbXldwe_UzI-10', 'RbXldwe_UzI-11', 'RbXldwe_UzI-12', 'Wy0e_WJNnOc-06', 'Wy0e_WJNnOc-07',
+  'Wy0e_WJNnOc-09', 'Wy0e_WJNnOc-15', 'Wy0e_WJNnOc-18', 'Wy0e_WJNnOc-19', 'Wy0e_WJNnOc-21', 'Wy0e_WJNnOc-25',
+  'Wy0e_WJNnOc-26', 'Wy0e_WJNnOc-33', 'Wy0e_WJNnOc-41', 'ctk2W2t2JI8-07', 'ctk2W2t2JI8-14', 'ctk2W2t2JI8-19',
+  'exG6L0bEj_U-01', 'exG6L0bEj_U-04', 'exG6L0bEj_U-07', 'exG6L0bEj_U-08', 'hcaF30IQ4D0-01', 'hcaF30IQ4D0-05',
+  'hcaF30IQ4D0-07', 'hcaF30IQ4D0-11', 'hcaF30IQ4D0-18', 'hcaF30IQ4D0-22', 'iHY-QSfuBEU-05', 'iHY-QSfuBEU-06',
+  'ir9WTMrHm-M-01', 'ir9WTMrHm-M-02', 'ir9WTMrHm-M-04', 'ir9WTMrHm-M-09', 'ir9WTMrHm-M-10', 'ir9WTMrHm-M-11',
+  'ir9WTMrHm-M-17', 'oNrQO8fDEeY-02', 'oNrQO8fDEeY-05', 'oNrQO8fDEeY-06', 'oNrQO8fDEeY-08', 'oNrQO8fDEeY-12',
+  'osvaJ8qO_5M-03', 'osvaJ8qO_5M-05', 'tKnxJHb0tKc-02', 'tKnxJHb0tKc-03', 'tKnxJHb0tKc-08', 'tKnxJHb0tKc-10',
+  'tKnxJHb0tKc-14', 'tKnxJHb0tKc-16', 'tKnxJHb0tKc-20', 'tKnxJHb0tKc-25', 'tKnxJHb0tKc-27', 'tKnxJHb0tKc-28',
+  'tKnxJHb0tKc-29', 'tKnxJHb0tKc-30', 'tKnxJHb0tKc-31', 'tKnxJHb0tKc-37', 'w7anJwkBdUY-08', 'wn7PP2FpOPQ-02',
+  'yUGVEbevKi0-01', 'yUGVEbevKi0-09', 'yUGVEbevKi0-10',
 ]);
 
 /** Clips que se quedan pero el Modo Limpio esconde, aunque la lista de palabras no los atrape (28 dic 2026). */
-export const NO_LIMPIOS = new Set([
-  '1GLeSU4sjDI-03', 'GiMMazGduIc-16', 'KeOdkD6BySo-01', 'KeOdkD6BySo-10', 'KeOdkD6BySo-11', 'KeOdkD6BySo-14',
-  'RbXldwe_UzI-05', 'Wy0e_WJNnOc-06', 'Wy0e_WJNnOc-15', 'ctk2W2t2JI8-07', 'exG6L0bEj_U-07', 'hcaF30IQ4D0-01',
-  'hcaF30IQ4D0-22', 'iHY-QSfuBEU-05', 'ir9WTMrHm-M-02', 'oNrQO8fDEeY-06', 'osvaJ8qO_5M-03', 'tKnxJHb0tKc-03',
-  'tKnxJHb0tKc-08', 'yUGVEbevKi0-01', 'yUGVEbevKi0-10', 'yUGVEbevKi0-17',
-]);
+export const NO_LIMPIOS = new Set(['RbXldwe_UzI-05', 'yUGVEbevKi0-17']);
 
 /** ¿Se ve con el Modo Limpio? Una lista de ids no esconde clips inocentes, como lo haría agregar «kill» o «gun» a las palabras. */
 export const clipLimpio = (clip) => !NO_LIMPIOS.has(clip.id) && groseriasDeClip(clip).length === 0;
