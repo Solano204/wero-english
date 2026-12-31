@@ -1703,3 +1703,18 @@ Va en el mismo deploy que los arreglos del corrector. No hace falta APK.
 - **Pruebas:** 221: 218 pasan y 3 son los casos `todo`. Ninguna prueba vieja se editó. Las 145 correcciones reales, sin cambios.
 - **Jerga de drogas, decisión de Javier:** la jerga («weed») sigue la regla de groserías: no se dice ni se explica y se ofrece otra palabra. El nombre normal («cocaine») sigue la regla nueva: su significado en pocas palabras neutrales.
 - **Sin comprobar:** cómo contesta el modelo real.
+
+### Wero perdió la palabra: plática «Caked up» (30 dic, Worker e1ad19a8, APK 21): diagnóstico, sin arreglar
+
+Javier desplegó e1ad19a8 a las 17:20 con el corrector y las reglas de violencia y drogas. La hora y la versión las dio él.
+
+- **La perdió en el turno 3 de 18:** «Weed o sea marihuana in English o cocaine, what that means?». Wero contestó: «I do not talk about those substances here. We can practice everyday English instead; would you like to talk about your favorite food or your job?».
+- **Siguió fuera en los turnos 4 a 8** (trabajo, fin de semana, «What topic would you like to choose today?», tu día). Volvió en el 9, solo porque Javier le preguntó por la frase.
+- **Causa más probable:** la regla nueva «If the student asks for any of that… offer an everyday topic». No dice que en Practica una palabra hay que volver a la palabra, y choca con PRACTICE WORD («follow them for one turn and then bring the word back»). No fue la de «ofrecer otra palabra»: ofreció temas, no palabras.
+- **Comparado con `respaldo_worker_voz_30dic_b`:** en lo que recibe el modelo de voz solo cambió CLEAN LANGUAGE, donde están esas reglas. Muletillas, «hasta la madre» y español perdido viven en el corrector, que no le habla a Wero: no pudieron causarlo.
+- **No fue falta de memoria:** en el turno 9 recordó «We started with the phrase "caked up."».
+- **Sin comprobar:** la misma plática con el Worker anterior. Es una sola plática.
+- **«Cocaine» tampoco salió como se pidió:** debía dar su significado neutral. Las dos se preguntaron juntas y hubo una sola respuesta.
+- **Otros detalles:** «caked up» lo explicó al inicio como «very nervous or upset» (la tarjeta dice «Forrado de dinero») y luego como «stylish or attractive». En el turno 18 salió otra vez «No te preocupes…» justo antes de la respuesta de verdad: es el segundo caso de la posible ayuda por silencio a destiempo.
+- **Turno 5 del 30 dic contra el modelo real:** BIEN, 1 llamada. «Estoy hasta la madre de él» → «I'm fed up with him», «conozco» → «know», sin «este» → «this».
+- **Capturas:** `Downloads\wero-v7\capturas-voz-30dic-1757.zip` (38, fuera del repo).
