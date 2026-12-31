@@ -375,15 +375,16 @@ export function precargar(rutas: readonly (string | null | undefined)[]): void {
 /** Quita del teléfono un archivo bajado de R2. Quién borra todo: borrarMedios.ts. */
 export function borrarArchivo(ruta: string): void {
   // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
-  quitar(fileFor(ruta));
-  quitar(new File(MEDIA_DIR, ruta));
+  quitar(fileFor(ruta), new File(MEDIA_DIR, ruta));
 }
 
-function quitar(archivo: File): void {
-  try {
-    if (archivo.exists) archivo.delete();
-  } catch {
-    // Uno que no se pudo borrar solo ocupa lugar y no detiene a los demás.
+function quitar(...archivos: File[]): void {
+  for (const f of archivos) {
+    try {
+      if (f.exists) f.delete();
+    } catch {
+      // Uno que no se pudo borrar solo ocupa lugar y no detiene a los demás.
+    }
   }
 }
 
