@@ -49,7 +49,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | EST-error | pantallas que cargan datos sin estado de error | 0 |
 | TXT-1 | texto de contenido cortado con `numberOfLines={1}` | 4 |
 | TXT-2 | texto de contenido variable en una fila con ícono, botón o badge sin poder encogerse | 3 |
-| RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 11 |
+| RND-1 | listas sin `keyExtractor` estable, con ítem sin `memo` o con separador inline | 12 |
 | RND-2 | hooks con dependencias que cambian en cada render | 0 |
 | RND-3 | estado por intervalo, cuadro o scroll que repinta toda la pantalla | 1 |
 | AUD-1 | audios de los JSON que no están en el bundle o están vacíos | 22439 |
@@ -310,7 +310,7 @@ Pantallas (`*/screens/*Screen.tsx`) que leen de la base (`@/data/`). Cada celda 
 | `progreso/screens/LogrosScreen.tsx` | ✓ `:92` | ✓ `:122` | ✓ `:112` |
 | `progreso/screens/PerfilRachaScreen.tsx` | ✓ `:112` | ✓ `:156` | ✓ `:147` |
 | `progreso/screens/ProgressScreen.tsx` | ✓ `:53` | ✓ `:236` | ✓ `:53` |
-| `sonidos/screens/ContractionsScreen.tsx` | ✓ `:13` | ✓ `:15` | ✓ `:44` |
+| `sonidos/screens/ContractionsScreen.tsx` | ✓ `:20` | ✓ `:22` | ✓ `:51` |
 | `vocabulario/screens/ExploreScreen.tsx` | ✓ `:31` | ✗ | ✓ `:31` |
 | `vocabulario/screens/PackDetailScreen.tsx` | ✓ `:34` | ✓ `:72` | ✓ `:34` |
 | `vocabulario/screens/WorldDetailScreen.tsx` | ✓ `:20` | ✗ | ✓ `:20` |
@@ -345,6 +345,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/progreso/screens/LogrosScreen.tsx:128` — FlatList: el ítem `<Text>` no está envuelto en `memo`
 - `src/features/progreso/screens/PerfilRachaScreen.tsx:69` — FlatList: el ítem `<Card>` no está envuelto en `memo`
 - `src/features/progreso/screens/PerfilRachaScreen.tsx:162` — FlatList: el ítem `<View>` no está envuelto en `memo`
+- `src/features/sonidos/screens/ContractionsScreen.tsx:70` — FlatList: el ítem `<TarjetaReduccion>` no está envuelto en `memo`
 - `src/shared/ui/Chip.tsx:43` — FlatList: el ítem `<Chip>` no está envuelto en `memo`
 
 **Dependencias que cambian en cada render** (el efecto o el callback se vuelve a disparar sin necesidad, como pasaba con `grupos` en `ContractionsScreen`):
@@ -403,7 +404,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/phrasal/components/ChipsFormas.tsx:30` — key por índice
 - `src/features/phrasal/components/RuletaParticulas.tsx:169` — key por índice
 - `src/features/sonidos/components/MapaBoca.tsx:187` — key por índice
-- `src/features/sonidos/screens/ContractionsScreen.tsx:50` — key por índice
+- `src/features/sonidos/screens/ContractionsScreen.tsx:62` — key por índice
 - `src/features/vocabulario/screens/ExploreScreen.tsx:36` — key por índice
 - `src/features/vocabulario/screens/PackDetailScreen.tsx:40` — key por índice
 - `src/features/vocabulario/screens/WorldDetailScreen.tsx:25` — key por índice
@@ -474,4 +475,4 @@ Archivos que pintan `<AudioButton>`: `features/detalle/components/HeroeFrase.tsx
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":52,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":22439,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":52,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":12,"RND-2":0,"RND-3":1,"AUD-1":22439,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->

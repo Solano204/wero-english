@@ -20,21 +20,23 @@ export function usePresion(resultado?: Resultado | null) {
   const reducido = useMovimientoReducido();
   const escala = useSharedValue(1);
   const [abajo, setAbajo] = useState(false);
-  const { dx, pulso, disparar } = useValoresResultado();
+  const { dx, pulso, movido, disparar } = useValoresResultado();
 
   useEffect(() => {
     disparar(resultado);
   }, [resultado, disparar]);
 
-  const animado = useAnimatedStyle(() => ({
-    transform: [{ translateX: dx.get() }, { scale: escala.get() * pulso.get() }],
-  }));
+  // Vacío hasta el primer toque: ver `movido` en `useEfectoResultado`.
+  const animado = useAnimatedStyle(() =>
+    movido.get() ? { transform: [{ translateX: dx.get() }, { scale: escala.get() * pulso.get() }] } : {}
+  );
 
   const alPresionar = () => {
     if (reducido) {
       setAbajo(true);
       return;
     }
+    movido.set(true);
     escala.set(withTiming(motionPresion.escala, {
       duration: motionDuration.rapido,
       easing: motionEasing.entrar,

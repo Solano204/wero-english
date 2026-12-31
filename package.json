@@ -102,6 +102,7 @@
     "check:grabaciones": "node scripts/check-grabaciones.mjs",
     "check:grabacion-unica": "node scripts/check-grabacion-unica.mjs",
     "check:perf": "node scripts/check-perf.mjs",
+    "check:boton-reposo": "node --no-warnings scripts/check-boton-reposo.mjs",
     "check:worklets": "node scripts/check-worklets.mjs",
     "check:arbol-por-tag": "node scripts/check-arbol-por-tag.mjs",
     "check:aventura": "node scripts/check-aventura.mjs",

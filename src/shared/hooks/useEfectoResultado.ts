@@ -27,14 +27,20 @@ export const estiloResultado = {
  *
  * `useValoresResultado` da solo los valores (lo usa `Presionable`, que arma su
  * propia transformación); `useEfectoResultado` añade el estilo listo.
+ *
+ * `movido` dice si la pieza ya se movió alguna vez. Hasta entonces el estilo animado va VACÍO: una transformación en
+ * reposo se encola en Reanimated al montar, y cada icono que se dibuja vuelve a aplicar toda la cola. Con 150 botones
+ * en pantalla eso congeló la app más de 5 s (31 dic 2026).
  */
 export function useValoresResultado() {
   const reducido = useMovimientoReducido();
   const dx = useSharedValue(0);
   const pulso = useSharedValue(1);
+  const movido = useSharedValue(false);
 
   const acierto = () => {
     if (reducido) return;
+    movido.set(true);
     const mitad = motionDuration.base / 2;
     pulso.set(withSequence(
       withTiming(motionPulso.escala, { duration: mitad, easing: motionEasing.entrar }),
@@ -44,6 +50,7 @@ export function useValoresResultado() {
 
   const fallo = () => {
     if (reducido) return;
+    movido.set(true);
     const pasos = motionSacudida.oscilaciones * 2 + 1;
     const duracion = motionDuration.base / pasos;
     const tramo = (a: number) => withTiming(a, { duration: duracion, easing: motionEasing.entrar });
@@ -58,15 +65,15 @@ export function useValoresResultado() {
     else if (r === 'fallo') fallo();
   };
 
-  return { dx, pulso, acierto, fallo, disparar };
+  return { dx, pulso, movido, acierto, fallo, disparar };
 }
 
 /** Para una vista que no es tocable: `<Animated.View style={estilo}>`. */
 export function useEfectoResultado() {
   const valores = useValoresResultado();
-  const { dx, pulso } = valores;
-  const estilo = useAnimatedStyle(() => ({
-    transform: [{ translateX: dx.get() }, { scale: pulso.get() }],
-  }));
+  const { dx, pulso, movido } = valores;
+  const estilo = useAnimatedStyle(() =>
+    movido.get() ? { transform: [{ translateX: dx.get() }, { scale: pulso.get() }] } : {}
+  );
   return { ...valores, estilo };
 }

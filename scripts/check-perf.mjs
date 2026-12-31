@@ -25,7 +25,6 @@ const SRC = path.join(ROOT, 'src');
 /** 1 · Archivos con .map() en JSX dentro de un ScrollView, revisados: cuántos se permiten y por qué. */
 const MAP_EN_SCROLL = {
   'src/features/estudio/components/TileBuilder.tsx': [5, 'fichas de una frase (≤ 12)'],
-  'src/features/sonidos/screens/ContractionsScreen.tsx': [3, 'pestañas de grupo y las reducciones del grupo abierto (≤ 20)'],
   'src/features/sonidos/components/IndiceFonemas.tsx': [3, '44 fonemas en su cuadrícula, sin imágenes'],
   'src/features/sonidos/components/PaginaFonema.tsx': [2, 'ejemplos de un fonema (≤ 8)'],
   'src/features/juegos/pares/screens/ParesScreen.tsx': [2, 'fichas del tablero (≤ 16)'],

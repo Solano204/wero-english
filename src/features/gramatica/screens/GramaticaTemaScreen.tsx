@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { origenDeTema } from '@/domain/notas';
@@ -56,7 +56,7 @@ export function GramaticaTemaScreen() {
   }
 
   let orden = 0;
-  const paso = () => escalon(++orden);
+  const paso = () => ++orden;
 
   const cuerpo = (
     <ConAyuda tema={tema}>
@@ -81,62 +81,62 @@ export function GramaticaTemaScreen() {
       </Animated.View>
 
       {tema.idea ? (
-        <Bloque titulo="Qué es" retraso={paso()}>
+        <Bloque titulo="Qué es" turno={paso()}>
           <TextoNegrita texto={tema.idea} estilo={styles.parrafo} />
           <Glosas texto={tema.idea} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.usos) ? (
-        <Bloque titulo="Cuándo se usa" retraso={paso()}>
+        <Bloque titulo="Cuándo se usa" turno={paso()}>
           <ListaUsos usos={tema.usos} />
         </Bloque>
       ) : null}
 
       {tema.formas && hayFormas(tema.formas) ? (
-        <Bloque titulo="Cómo se arma" retraso={paso()}>
+        <Bloque titulo="Cómo se arma" turno={paso()}>
           <ListaFormas formas={tema.formas} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.cortas) ? (
-        <Bloque titulo="Respuestas cortas" retraso={paso()}>
+        <Bloque titulo="Respuestas cortas" turno={paso()}>
           <RespuestasCortas cortas={tema.cortas} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.formacion) ? (
-        <Bloque titulo="Cómo se forma" retraso={paso()}>
+        <Bloque titulo="Cómo se forma" turno={paso()}>
           <ListaFormacion formacion={tema.formacion} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.ejemplos) ? (
-        <Bloque titulo="Así se dice" retraso={paso()}>
+        <Bloque titulo="Así se dice" turno={paso()}>
           <ListaEjemplos ejemplos={tema.ejemplos} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.errores) ? (
-        <Bloque titulo="Aquí te vas a equivocar" retraso={paso()}>
+        <Bloque titulo="Aquí te vas a equivocar" turno={paso()}>
           <ListaErrores errores={tema.errores} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.al_hablar) ? (
-        <Bloque titulo="Al hablar" retraso={paso()}>
+        <Bloque titulo="Al hablar" turno={paso()}>
           <ListaAlHablar notas={tema.al_hablar} />
         </Bloque>
       ) : null}
 
       {conDatos(tema.se_confunde) ? (
-        <Bloque titulo="Se confunde con" retraso={paso()}>
+        <Bloque titulo="Se confunde con" turno={paso()}>
           <ListaSeConfunde pares={tema.se_confunde} />
         </Bloque>
       ) : null}
 
       {tema.ojo ? (
-        <Bloque titulo="Ojo" retraso={paso()}>
+        <Bloque titulo="Ojo" turno={paso()}>
           <NotaInfo>
             <TextoNegrita texto={tema.ojo} estilo={styles.ojoTexto} />
             <Glosas texto={tema.ojo} />
@@ -145,12 +145,12 @@ export function GramaticaTemaScreen() {
       ) : null}
 
       {conDatos(tema.ejercicios) ? (
-        <Bloque titulo="Practica" retraso={paso()} alMedir={(y) => yEjercicios.set(y)}>
+        <Bloque titulo="Practica" turno={paso()} alMedir={(y) => yEjercicios.set(y)}>
           <ListaEjercicios temaId={tema.id} ejercicios={tema.ejercicios} />
         </Bloque>
       ) : null}
 
-      <Bloque titulo="Mis notas" retraso={paso()}>
+      <Bloque titulo="Mis notas" turno={paso()}>
         <MisNotas tema={tema} />
       </Bloque>
     </Screen>
@@ -175,13 +175,29 @@ export function GramaticaTemaScreen() {
   );
 }
 
-function Bloque({ titulo, retraso, alMedir, children }: {
-  titulo: string; retraso: number; alMedir?: (y: number) => void; children: React.ReactNode;
+/** Las secciones que entran con la pantalla; las demás se montan después, una por turno. */
+const SECCIONES_AL_ABRIR = 2;
+const TURNO_MS = 60;
+
+/**
+ * Una sección del tema. Las que no caben al abrir se montan por turnos: un tema trae hasta 79 botones de audio y,
+ * todos en el mismo cuadro, la pantalla tardaba en responder.
+ */
+function Bloque({ titulo, turno, alMedir, children }: {
+  titulo: string; turno: number; alMedir?: (y: number) => void; children: React.ReactNode;
 }) {
   const reducido = useMovimientoReducido();
+  const [listo, setListo] = useState(turno <= SECCIONES_AL_ABRIR);
+  useEffect(() => {
+    if (listo) return;
+    const reloj = setTimeout(() => setListo(true), (turno - SECCIONES_AL_ABRIR) * TURNO_MS);
+    return () => clearTimeout(reloj);
+  }, [listo, turno]);
+
+  if (!listo) return null;
   return (
     <Animated.View
-      entering={reducido ? undefined : aparecerSubiendo(retraso)}
+      entering={reducido ? undefined : aparecerSubiendo(turno <= SECCIONES_AL_ABRIR ? escalon(turno) : 0)}
       onLayout={alMedir ? (e) => alMedir(e.nativeEvent.layout.y) : undefined}
       style={styles.seccion}
     >
