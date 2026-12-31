@@ -1741,3 +1741,16 @@ Sin anuncios y sin R8: eso pasa a la 24 (prueba interna) y la 25 (final).
 - **Frases:** 11 retiradas por doble sentido, con OK de Javier (145, 196, 201, 367, 546, 570, 1154, 1424, 1747, 2072, 2750). Quedan 3,576. El avance se conserva. Las de coqueteo se quedan.
 - **«Turn off»:** solo «apagar algo». El audio se recortó de la grabación que ya había; está solo en `assets/aud` de esta computadora.
 - **Catálogo:** `schema_version` 14. Retirar una frase no cambia la huella por sí solo: sin subir ese número, quien actualiza se queda con las frases viejas.
+
+### Versión 24: correcciones de la 23 (31 dic)
+
+Sin anuncios y sin R8: siguen después. Lista completa en `Downloads\wero-v7\correcciones-v23\CORRECCIONES-V23.md`.
+
+- **A1:** «Cómo suena de verdad» ya no congela la app.
+- **A3:** con internet, mientras baja una imagen se ve el hueso, nunca Wero. Sin internet sigue saliendo Wero, como estaba aprobado.
+- **A4:** la tarjeta de phrasal verbs cambia al instante al elegir otro.
+- **A5:** la etiqueta «Voz del teléfono» no tapa el título.
+- **A6:** gramática, un botón por forma y todas las personas escritas en 12 temas (430 botones). 394 audios nuevos de Polly (Matthew), dentro del APK; están solo en `assets/aud` de esta computadora y los originales en `Downloads\wero-v7\polly_gram_a6_31dic`.
+- **A2 (fluidez):** falta medirla en el POCO con la 24 instalada. Comparte causa con A1.
+- **Prueba nueva:** `npm run check:correcciones-v24`.
+- **Worker de voz (Parte B):** listo en `wero-voz-worker`, sin desplegar; lo despliega Javier. Respaldo del código de hoy: `respaldo_worker_voz_31dic`.
