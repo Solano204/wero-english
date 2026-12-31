@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { PAQUETE_MINIMO_ARCHIVOS, esRutaDeMedio, pesoEstimado, rutaRemota } from '@/config/medios';
+import { IMAGENES_RENOVADAS, PAQUETE_MINIMO_ARCHIVOS, esRutaDeMedio, pesoEstimado, rutaRemota } from '@/config/medios';
 import { loadContent } from '@/data/contenido';
 import { getEscenarios } from '@/data/escenarios';
 import { getMediosPorPack } from '@/data/repos/frases';
@@ -130,12 +130,15 @@ export async function rutasDelPaquete(): Promise<string[]> {
 /** Cada corrida tiene su número: pausar o empezar otra lo cambia, y los que iban bajando se detienen al terminar su archivo. */
 let corrida = 0;
 let pendientes: string[] = [];
+/** De las pendientes, las que ya estaban y cambiaron: bajan sueltas, no traen un zip entero. */
+let renovadas: ReadonlySet<string> = new Set();
 let enMarcha = false;
 
 async function contarPendientes(): Promise<void> {
   const [rutas, bajadas] = await Promise.all([rutasDelPaquete(), rutasDescargadas()]);
   const yaEstan = new Set(bajadas);
-  pendientes = rutas.filter((r) => !yaEstan.has(r));
+  renovadas = new Set(Object.keys(IMAGENES_RENOVADAS).filter((r) => yaEstan.has(r) && !media.estaLocal(r)));
+  pendientes = rutas.filter((r) => !yaEstan.has(r) || renovadas.has(r));
   poner({
     total: rutas.length,
     hechos: rutas.length - pendientes.length,
@@ -184,13 +187,14 @@ async function traerPaquete({ paquete, faltan }: PlanPaquete, preparando: Estado
 
 /** False si hay que detenerse aquí: se pausó, se fue la red o un paquete no se pudo bajar. */
 async function bajarPaquetes(mia: number): Promise<boolean> {
-  if (pendientes.length < PAQUETE_MINIMO_ARCHIVOS) return true;
+  const deZip = pendientes.filter((r) => !renovadas.has(r)).map(rutaRemota);
+  if (deZip.length < PAQUETE_MINIMO_ARCHIVOS) return true;
   const publicados = await pedirPaquetes();
   if (mia !== corrida) return false;
   if (publicados === 'no_existe') return true;
   let bien = Array.isArray(publicados);
   if (Array.isArray(publicados)) {
-    for (const plan of elegirPaquetes(publicados, new Set(pendientes.map(rutaRemota)), PAQUETE_MINIMO_ARCHIVOS)) {
+    for (const plan of elegirPaquetes(publicados, new Set(deZip), PAQUETE_MINIMO_ARCHIVOS)) {
       bien = await traerPaquete(plan, { paquete: publicados.indexOf(plan.paquete) + 1, de: publicados.length }, mia);
       if (!bien) break;
     }

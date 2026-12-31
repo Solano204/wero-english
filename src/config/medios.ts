@@ -45,6 +45,13 @@ export function esRutaDeMedio(ruta: string): boolean {
 export const MEDIOS_VERSION: Readonly<Record<'aud' | 'img', string>> = { aud: 'v2', img: '' };
 
 /**
+ * Las imágenes que cambiaron después de publicarse, cada una con su versión: `'img/200.webp': 'v2'` vive en
+ * `img/v2/200.webp`. Va una por una y no toda la carpeta para que quien ya bajó todo solo baje esas, no los 128 MB.
+ * Cómo cambiar una: docs/MEDIOS.md.
+ */
+export const IMAGENES_RENOVADAS: Readonly<Record<string, string>> = {};
+
+/**
  * La ruta en el bucket. Es la misma de la app salvo dos cosas: el audio de las frases del catálogo, que en la app va
  * suelto (`aud/12_en.mp3`) y en el bucket vive en `aud/frases/12_en.mp3`, y la versión de la carpeta
  * (`aud/v2/frases/12_en.mp3`).
@@ -52,7 +59,7 @@ export const MEDIOS_VERSION: Readonly<Record<'aud' | 'img', string>> = { aud: 'v
 export function rutaRemota(ruta: string): string {
   const enBucket = /^aud\/[^/]+$/.test(ruta) ? `aud/frases/${ruta.slice(4)}` : ruta;
   const corte = enBucket.indexOf('/');
-  const version = MEDIOS_VERSION[enBucket.slice(0, corte) as keyof typeof MEDIOS_VERSION];
+  const version = IMAGENES_RENOVADAS[ruta] ?? MEDIOS_VERSION[enBucket.slice(0, corte) as keyof typeof MEDIOS_VERSION];
   return version ? `${enBucket.slice(0, corte)}/${version}${enBucket.slice(corte)}` : enBucket;
 }
 

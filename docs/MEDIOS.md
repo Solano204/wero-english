@@ -10,6 +10,16 @@ Los nombres NO los inventas: ya están escritos dentro de tus JSON. Lo
 > después del lanzamiento: súbelo con **nombre nuevo** y cambia la ruta en el
 > JSON. Antes de la fase 2 no aplica porque todo viaja en el APK.
 
+## Cambiar una imagen que ya está publicada
+
+1. Sube la nueva a `img/v2/<nombre>.webp` en R2 (o `v3`, si ya iba en `v2`). La de antes no se toca.
+2. Anótala en `IMAGENES_RENOVADAS` de `src/config/medios.ts` (y en `scripts/fase2.mjs`, que usa la misma regla):
+   `'img/200.webp': 'v2'`.
+3. Saca APK nuevo. Quien ya bajó todo solo baja esas imágenes; los zips no se vuelven a pedir.
+
+Si la imagen viene **dentro del APK** (frases 1 a 150, `img/reg`, `img/sit`), R2 no cuenta: reemplaza el archivo en
+`assets/img`. Esa carpeta no está en git: `check:perro` avisa si regresa una del golden.
+
 ## APK o R2: quién declara, quién separa, quién verifica
 
 - **Declara:** `scripts/empaquetado.json`, por reglas (carpeta y rango de ids de

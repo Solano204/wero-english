@@ -88,12 +88,13 @@ function lado(ruta) {
   if (frase && Number(frase[1]) >= desde && Number(frase[1]) <= hasta) return 'apk';
   return reglas.porDefecto;
 }
-/** Misma regla que rutaRemota() y MEDIOS_VERSION en src/config/medios.ts. */
+/** Misma regla que rutaRemota(), MEDIOS_VERSION e IMAGENES_RENOVADAS en src/config/medios.ts. */
 const MEDIOS_VERSION = { aud: 'v2', img: '' };
+const IMAGENES_RENOVADAS = {};
 function rutaRemota(ruta) {
   const enBucket = /^aud\/[^/]+$/.test(ruta) ? `aud/frases/${ruta.slice(4)}` : ruta;
   const corte = enBucket.indexOf('/');
-  const version = MEDIOS_VERSION[enBucket.slice(0, corte)];
+  const version = IMAGENES_RENOVADAS[ruta] ?? MEDIOS_VERSION[enBucket.slice(0, corte)];
   return version ? `${enBucket.slice(0, corte)}/${version}${enBucket.slice(corte)}` : enBucket;
 }
 

@@ -269,6 +269,7 @@ async function bajar(relPath: string): Promise<boolean> {
     return soltar(relPath, parte, fin);
   }
 
+  borrarSinVersion(relPath);
   fallidos.delete(relPath);
   invalidateOne(relPath);
   try {
@@ -278,6 +279,17 @@ async function bajar(relPath: string): Promise<boolean> {
     if (__DEV__) console.warn('[medios] no se pudo registrar', relPath, err);
   }
   return true;
+}
+
+/** La copia de antes de que este medio tuviera versión: ya nadie la lee. */
+function borrarSinVersion(relPath: string): void {
+  if (rutaRemota(relPath) === relPath) return;
+  try {
+    const vieja = new File(MEDIA_DIR, relPath);
+    if (vieja.exists) vieja.delete();
+  } catch {
+    // Solo ocupa lugar; «Borrar lo descargado» también la quita.
+  }
 }
 
 /** Los que ya puso en su lugar un paquete (paquetesZip.ts): entran a la cuenta y dejan de contar como fallidos. */
