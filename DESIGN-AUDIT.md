@@ -1,7 +1,7 @@
 # Auditoría de diseño
 
 Qué reglas de `DESIGN.md` incumple hoy el código y cómo se comporta en pantallas, texto, rendimiento y audio. **No se corrigió nada.**
-Se regenera con `npm run audit:diseno` (análisis estático de 673 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
+Se regenera con `npm run audit:diseno` (análisis estático de 672 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
 
 <!-- PLAN:start -->
 ## Top 10
@@ -34,7 +34,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 | COLOR-3 | colores de marca (acento, primario, neutro) sin escala 50–900 | 0 |
 | COLOR-4 | pares texto/superficie bajo AA | 22 |
 | TIPO-1 | familias: fuente del sistema, `CharisSIL` sin cargar, `monospace` | 0 |
-| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 54 |
+| TIPO-2 | cuerpo < 16 px (estilos de cuerpo en 15, 13 o 12, salvo los descartados a mano) | 52 |
 | TIPO-2b | line-height del cuerpo fuera de 1.4–1.6 | 13 |
 | TIPO-4 | títulos ≥ 28 px sin letterSpacing negativo | 6 |
 | ESP-1 | espaciado fuera de 4/8 | 1 |
@@ -118,10 +118,10 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 **TIPO-1 · Máximo 2 familias; prohibidas Inter, Roboto, Arial y Space Grotesk como default.** Familias de `font.family` (`tokens.ts`), incrustadas en el APK por el plugin de `expo-font` en `app.json`: Bricolage Grotesque (títulos), Instrument Sans (cuerpo) y Charis SIL (IPA). Un `fontFamily` que no salga de `font.family`, o un texto sin familia, cae a la fuente del sistema (en Android, **Roboto**). Ocurrencias fuera de `font.family`:
 - (ninguno)
 
-**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (54):
+**TIPO-2 · Cuerpo de 16 px mínimo.** El token de cuerpo `font.size.md` vale **16** (`tokens.ts`) y `text.body` y `text.bodyMuted` lo usan. Estilos de cuerpo o descripción por debajo de 16 px (52):
 - `src/features/ajustes/components/SeccionSesion.tsx:82` — nivelTexto: fontSize sm = 13
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:253` — intro: fontSize sm = 13
-- `src/features/ajustes/screens/PerfilScreen.tsx:128` — cambiarTexto: fontSize sm = 13
+- `src/features/ajustes/screens/PerfilScreen.tsx:110` — cambiarTexto: fontSize sm = 13
 - `src/features/ajustes/screens/SettingsScreen.tsx:215` — versionTexto: fontSize xs = 12
 - `src/features/aventura/components/BloqueShadowing.tsx:92` — rondaTexto: fontSize sm = 13
 - `src/features/aventura/components/TarjetaEscenario.tsx:77` — gancho: fontSize sm = 13
@@ -138,7 +138,6 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/conversacion/screens/ResumenVozScreen.tsx:120` — porque: fontSize sm = 13
 - `src/features/cuenta/components/ProgresoPerfil.tsx:55` — texto: fontSize xs = 12
 - `src/features/cuenta/components/ResumenPerfil.tsx:117` — cambiarTexto: fontSize sm = 13
-- `src/features/cuenta/screens/OnboardingScreen.tsx:197` — metaPasoTexto: fontSize xs = 12
 - `src/features/detalle/components/EscalaRegistro.tsx:58` — texto: fontSize sm = 13
 - `src/features/detalle/screens/DetailScreen.tsx:223` — pildoraTexto: fontSize sm = 13
 - `src/features/errores/screens/ErrorsScreen.tsx:111` — cambiarTexto: fontSize sm = 13
@@ -172,11 +171,10 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/shared/ui/Chip.tsx:70` — texto: fontSize sm = 13
 - `src/shared/ui/OptionButton.tsx:210` — traduccion: fontSize sm = 13
 - `src/shared/ui/PasoCuantas.tsx:135` — chipTexto: fontSize sm = 13
-- `src/shared/ui/PreguntaPerfil.tsx:113` — nota: fontSize xs = 12
 
 Se quedan en 12–13 px, revisados a mano (12):
 - `src/features/ajustes/components/ControlesAjustes.tsx:150` — horaTexto: fontSize sm = 13 — etiqueta de una línea (metadato o chip)
-- `src/features/cuenta/components/Presentacion.tsx:103` — nota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
+- `src/features/cuenta/components/Presentacion.tsx:104` — nota: fontSize xs = 12 — nota al pie o leyenda: información secundaria de una o dos líneas, no lo que se estudia
 - `src/features/cuenta/screens/AuthScreen.tsx:174` — legalTexto: fontSize xs = 12 — nota al pie o leyenda: «Al continuar aceptas los Términos y el Aviso de privacidad», una línea bajo los botones
 - `src/features/gramatica/components/BloqueGramatica.tsx:136` — resumen: fontSize sm = 13 — una línea de lo que reúne el bloque, como `FilaModo.corta` de Practicar: apoya al título, no es lo que se estudia
 - `src/features/gramatica/components/RenglonTema.tsx:154` — gancho: fontSize sm = 13 — una o dos líneas que apoyan al título del renglón, como `FilaModo.corta` de Practicar; el gancho del tema se lee en 16 px en su pantalla
@@ -365,7 +363,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/conversacion/components/Dicho.tsx:31` — key por índice
 - `src/features/conversacion/components/Dicho.tsx:123` — key por índice
 - `src/features/conversacion/components/PanelVoz.tsx:32` — key por índice
-- `src/features/cuenta/components/Presentacion.tsx:78` — key por índice
+- `src/features/cuenta/components/Presentacion.tsx:79` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:12` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:34` — key por índice
 - `src/features/cuenta/components/TextoLegal.tsx:41` — key por índice
@@ -476,4 +474,4 @@ Archivos que pintan `<AudioButton>`: `features/detalle/components/HeroeFrase.tsx
 - Los bucles anteriores a la v5.0 (`Skeleton` mientras carga) quedan fuera de MOT-4 y MOT-5: MOT-3 a MOT-5 se miden sobre la señal (`src/components/fx/`, Practicar y la barra de pestañas).
 - Los conteos salen de análisis estático: resuelve expresiones con los tokens `space` y `font.size`, no valores calculados en ejecución.
 
-<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":54,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":22440,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
+<!-- conteos: {"COLOR-1":0,"COLOR-3":0,"COLOR-4":22,"TIPO-1":0,"TIPO-2":52,"TIPO-2b":13,"TIPO-4":6,"ESP-1":1,"ACC-1":3,"ACC-3":7,"MOV-1":0,"IA-1":2,"IA-1b":4,"IA-3":0,"EST-carga":1,"EST-vacio":6,"EST-error":0,"TXT-1":4,"TXT-2":3,"RND-1":11,"RND-2":0,"RND-3":1,"AUD-1":22440,"MOT-1":0,"MOT-2":0,"MOT-3":0,"MOT-4":0,"MOT-5":0,"MOT-6":0} -->
