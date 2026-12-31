@@ -34,6 +34,7 @@
     "check:componentes": "node scripts/check-componentes.mjs",
     "check:inicio-palabra": "node --no-warnings scripts/check-inicio-palabra.mjs",
     "check:conexion": "node --no-warnings scripts/check-conexion.mjs",
+    "check:perro": "node --no-warnings scripts/check-perro.mjs",
     "check:reportar": "node scripts/check-reportar.mjs",
     "check:detalles-avion": "node --no-warnings scripts/check-detalles-avion.mjs",
     "check:inicio": "node scripts/check-inicio.mjs",
