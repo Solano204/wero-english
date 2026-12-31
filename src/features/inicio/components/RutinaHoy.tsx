@@ -56,7 +56,7 @@ export function RutinaHoy({ datos, onEstudiar, onAlAzar }: Props) {
 }
 
 const styles = StyleSheet.create({
-  tarjeta: { borderWidth: 2, borderColor: color.primario, paddingBottom: space.sm },
+  tarjeta: { borderWidth: 2, borderColor: color.primario, gap: space.sm, paddingTop: space.md, paddingBottom: 0 },
   arriba: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   textos: { flex: 1 },
   meta: { gap: space.sm },

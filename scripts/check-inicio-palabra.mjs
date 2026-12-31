@@ -3,7 +3,8 @@
  *
  *  - va justo debajo de «Hablar con Wero» y antes de la rutina, compacta como la cabecera de la rutina:
  *    ícono a la izquierda del texto, sin alto mínimo ni hueco entre los dos;
- *  - al tocarla se abre el modo, sin pasar por otra pantalla.
+ *  - al tocarla se abre el modo, sin pasar por otra pantalla;
+ *  - la fila de Clips y Shadowing cabe completa sobre la barra de pestañas en un teléfono de 390×844.
  */
 import assert from 'node:assert/strict';
 import { crearMundo, cualquiera } from './lib/montar.mjs';
@@ -53,4 +54,59 @@ const dentro = mundo.aplanar(tarjeta('Practica una palabra').hijos);
 const icono = dentro.findIndex((n) => n.type === 'FichaIcono');
 assert.ok(icono >= 0 && icono < dentro.findIndex((n) => n.texto === 'Practica una palabra'), 'primero el ícono y luego el título');
 console.log('  ok  compacta: ícono a la izquierda del texto, sin hueco');
-console.log('check-inicio-palabra: 3 pruebas en verde');
+
+/*
+ * Alto de Inicio con el tema y los componentes reales. Suma como Yoga: en columna se suman los hijos, en fila gana el
+ * más alto. Los renglones van a mano: son los que ocupa cada texto a 390 dp de ancho, medidos en el teléfono.
+ */
+const ALTO_PANTALLA = 844;
+const BARRA_ESTADO = 40;
+const BARRA_PESTANAS = 64 + 8;
+const AIRE = 8;
+const DOS_RENGLONES = ['¿Qué practicamos hoy?', 'Platica en inglés. Te corrijo al momento y te explico por qué.', 'Elige una palabra o frase corta y Wero te ayuda a usarla'];
+const caja = (width, height) => () => real.jsx('View', { style: { width, height } });
+const real = crearMundo({
+  'react-native': { View: 'View', Text: 'Text', Platform: { OS: 'android', select: (o) => o.android ?? o.default }, StyleSheet: { create: (x) => x, hairlineWidth: 0.5, absoluteFill: {} } },
+  'src/features/inicio/hooks/useInicio.ts': { useInicio: () => ({ nav, carga: { estado: 'listo', datos: { ...datos, racha: 1 }, refrescar() {}, reintentar() {} }, pendientes: null, nombre: 'Ana', falloMigracion: false }) },
+  'src/features/inicio/components/OfertaDescarga.tsx': { OfertaDescarga: () => null },
+  'src/services/haptics.ts': cualquiera(),
+  'src/shared/navegacion/iconosModo.ts': { ICONO_MODO: {} },
+  'src/shared/navegacion/modos.ts': { MODOS: { gramatica: {}, phrasal: {} } },
+  'src/shared/ui/SectionTitle.tsx': { SectionTitle: () => null },
+  'src/shared/ui/esqueleto/index.ts': { Hueso: () => null, ProveedorEsqueleto: hijos },
+  'src/shared/ui/esqueleto.tsx': { Hueso: () => null, ProveedorEsqueleto: hijos },
+  'src/shared/ui/Presionable.tsx': { Presionable: 'View' },
+  'src/shared/ui/Icon.tsx': { Icon: caja(22, 22) },
+  'src/shared/ui/index.ts': {
+    Screen: ({ children, style }) => real.jsx('View', { id: 'pantalla', style: [{ padding: 16 }, style], children }),
+    Card: ({ children, style }) => real.jsx('View', { style: [{ padding: 16, gap: 12 }, style], children }),
+    TituloGrande: (p) => real.cargar('src/shared/ui/TituloGrande.tsx').TituloGrande(p),
+    Button: (p) => real.cargar('src/shared/ui/Button.tsx').Button(p),
+    Presionable: 'View', FichaIcono: caja(40, 40), AvanceSesion: caja(300, 6), IconButton: caja(48, 48), Icon: caja(22, 22),
+    ListaFilas: () => null, Fila: () => null, ErrorCarga: () => null, ProgressBar: () => null,
+  },
+});
+const plano = (n) => Object.assign({}, ...[n.props?.style].flat(Infinity).filter(Boolean));
+const borde = (e, lado) => (e[`padding${lado}`] ?? e.paddingVertical ?? e.padding ?? 0) + (e.borderWidth ?? 0);
+function alto(n) {
+  const e = plano(n);
+  if (e.height !== undefined) return e.height;
+  if (n.type === 'Text') {
+    const renglones = DOS_RENGLONES.includes(real.textoDe(n)) ? 2 : 1;
+    return renglones * (e.lineHeight ?? e.fontSize * 1.25) + borde(e, 'Top') + borde(e, 'Bottom');
+  }
+  const altos = (n.hijos ?? []).map(alto);
+  const dentro = e.flexDirection === 'row' ? Math.max(0, ...altos) : altos.reduce((a, b) => a + b, 0) + (e.gap ?? 0) * Math.max(0, altos.length - 1);
+  return Math.max(e.minHeight ?? 0, dentro + borde(e, 'Top') + borde(e, 'Bottom'));
+}
+const arbol = [real.montar(real.jsx(real.cargar('src/features/inicio/screens/InicioScreen.tsx').InicioScreen, {}))].flat();
+const pantalla = real.aplanar(arbol).find((n) => n.props?.id === 'pantalla');
+const fila = pantalla.hijos.at(-1);
+const [clips, shadowing] = fila.hijos;
+assert.deepEqual([clips, shadowing].map((n) => n.props.accessibilityLabel.split('. ')[0]), ['Clips', 'Shadowing'], 'la última fila visible es Clips y Shadowing');
+assert.deepEqual([clips, shadowing].map((n) => [plano(n).flex, alto(n)]), [[1, alto(clips)], [1, alto(clips)]], 'las dos del mismo tamaño');
+const finFila = BARRA_ESTADO + alto(pantalla) - borde(plano(pantalla), 'Bottom');
+const tope = ALTO_PANTALLA - BARRA_PESTANAS - AIRE;
+assert.ok(finFila <= tope, `Clips y Shadowing terminan en ${finFila.toFixed(0)} dp y la barra las tapa desde ${tope + AIRE}: achica espacios en Inicio`);
+console.log(`  ok  Clips y Shadowing caben completas en 390×844 (terminan en ${finFila.toFixed(0)}, la barra empieza en ${tope + AIRE})`);
+console.log('check-inicio-palabra: 4 pruebas en verde');

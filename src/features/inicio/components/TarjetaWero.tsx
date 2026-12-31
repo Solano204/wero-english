@@ -29,7 +29,7 @@ export function TarjetaWero({ minutos, onEmpezar }: Props) {
 }
 
 const styles = StyleSheet.create({
-  tarjeta: { backgroundColor: color.primario, borderRadius: radius.lg, padding: space.xl, gap: space.lg },
+  tarjeta: { backgroundColor: color.primario, borderRadius: radius.lg, paddingHorizontal: space.xl, paddingVertical: space.lg, gap: space.md },
   arriba: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   etiqueta: {
     fontFamily: font.family.bodyStrong,

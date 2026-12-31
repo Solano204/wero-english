@@ -1,31 +1,29 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FichaIcono, Presionable, type IconName } from '@/shared/ui';
-import { color, font, radius, space, type Tono } from '@/theme';
+import { color, font, radius, space } from '@/theme';
 
 interface Props {
   titulo: string;
   detalle: string;
-  icono: IconName;
-  tinte: Tono;
+  /** Con ícono va a todo lo ancho, con el texto a su derecha; sin él es de media pantalla. */
+  icono?: IconName;
   /** Sobre tinta en vez de blanco. */
   oscuro?: boolean;
-  /** A todo lo ancho y compacta: ícono a la izquierda del texto. */
-  enFila?: boolean;
   onPress: () => void;
 }
 
-/** Un acceso de Inicio: de media pantalla con el ícono arriba, o en fila con el ícono a la izquierda. */
-export function Mosaico({ titulo, detalle, icono, tinte, oscuro = false, enFila = false, onPress }: Props) {
+/** Un acceso de Inicio: a todo lo ancho con su ícono, o de media pantalla con solo título y una línea. */
+export function Mosaico({ titulo, detalle, icono, oscuro = false, onPress }: Props) {
   return (
     <Presionable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${titulo}. ${detalle}`}
-      style={[styles.mosaico, enFila ? styles.fila : styles.alto, oscuro && styles.oscuro]}
+      style={[styles.mosaico, icono ? styles.fila : styles.media, oscuro && styles.oscuro]}
     >
-      <FichaIcono icono={icono} tinte={tinte} />
-      <View style={[styles.textos, enFila && styles.textosFila]}>
+      {icono ? <FichaIcono icono={icono} /> : null}
+      <View style={[styles.textos, icono ? styles.textosFila : null]}>
         <Text style={[styles.titulo, oscuro && styles.sobreOscuro]}>{titulo}</Text>
         <Text style={[styles.detalle, oscuro && styles.detalleOscuro]}>{detalle}</Text>
       </View>
@@ -35,13 +33,12 @@ export function Mosaico({ titulo, detalle, icono, tinte, oscuro = false, enFila 
 
 const styles = StyleSheet.create({
   mosaico: {
-    gap: space.md,
-    padding: space.lg,
+    padding: space.md,
     borderRadius: radius.lg,
     backgroundColor: color.cardVidrio,
   },
-  alto: { flex: 1, minHeight: 160, justifyContent: 'space-between' },
-  fila: { flexDirection: 'row', alignItems: 'center' },
+  media: { flex: 1 },
+  fila: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg },
   oscuro: { backgroundColor: color.contraste },
   textos: { gap: space.xs },
   textosFila: { flex: 1 },

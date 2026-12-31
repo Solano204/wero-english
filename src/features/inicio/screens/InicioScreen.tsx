@@ -16,7 +16,7 @@ import { SectionTitle } from '@/shared/ui/SectionTitle';
 import { acento, color, font, layout, radius, space } from '@/theme';
 
 /** El alto de la tarjeta de la rutina: el hueco se reserva para que nada salte al cargar. */
-const ALTO_RUTINA = 232;
+const ALTO_RUTINA = 206;
 
 function ChipRacha({ dias, onPress }: { dias: number; onPress: () => void }) {
   return (
@@ -69,7 +69,7 @@ export function InicioScreen() {
       ) : null}
 
       <TarjetaWero minutos={datos?.minutos} onEmpezar={() => nav.navigate('ConversacionVoz')} />
-      <Mosaico enFila titulo={NOMBRE_MODO.palabra} detalle="Elige una palabra o frase corta y Wero te ayuda a usarla" icono="target" tinte="marca" onPress={() => nav.navigate('PracticaPalabra')} />
+      <Mosaico titulo={NOMBRE_MODO.palabra} detalle="Elige una palabra o frase corta y Wero te ayuda a usarla" icono="target" onPress={() => nav.navigate('PracticaPalabra')} />
 
       {carga.estado === 'error' ? (
         <ErrorCarga onReintentar={carga.reintentar} />
@@ -89,12 +89,13 @@ export function InicioScreen() {
         </View>
       )}
 
+      <View style={styles.mosaicos}>
+        <Mosaico titulo="Clips" detalle="Inglés de películas" oscuro onPress={() => nav.navigate('Clips')} />
+        <Mosaico titulo="Shadowing" detalle="Repite y suena natural" onPress={() => nav.navigate('Shadowing')} />
+      </View>
+
       <OfertaDescarga onVer={() => nav.navigate('Downloads')} />
 
-      <View style={styles.mosaicos}>
-        <Mosaico titulo="Clips" detalle="Escenas de series con subtítulos en los dos idiomas" icono="play" tinte="oscuro" oscuro onPress={() => nav.navigate('Clips')} />
-        <Mosaico titulo="Shadowing" detalle="Repite al mismo tiempo que un nativo" icono="repeat" tinte="marca" onPress={() => nav.navigate('Shadowing')} />
-      </View>
       <ListaFilas>
         <Fila
           titulo={pendientes?.aventura?.titulo ?? 'Modo aventura'}
@@ -119,7 +120,8 @@ export function InicioScreen() {
 }
 
 const styles = StyleSheet.create({
-  contenido: { gap: space.md },
+  // Espacios cortos: hasta la fila de Clips y Shadowing cabe sin deslizar en un teléfono de 390×844.
+  contenido: { gap: space.sm, paddingTop: space.sm },
   racha: {
     minHeight: layout.tapMin,
     flexDirection: 'row',
