@@ -10,6 +10,11 @@ import { Card } from './Card';
 import { Icon } from './Icon';
 
 const CLAVE_AVISADA = 'wero:voz-faltante-avisada';
+/**
+ * Alto de la marca. Entre la barra de estado y el título de una pantalla hay unos 20 dp (el margen de `Screen` más lo que
+ * el encabezado deja al centrar): con más alto que eso tapaba el título de la historia en Aventura.
+ */
+const ALTO_MARCA = 18;
 const NOMBRE_IDIOMA: Readonly<Record<IdiomaVoz, string>> = { en: 'inglés', es: 'español' };
 
 /** Abre «Texto a voz» de Android; si ese teléfono no tiene la pantalla, los ajustes de la app. */
@@ -52,10 +57,10 @@ export function AvisoVozTelefono() {
   return (
     <>
       {suena ? (
-        <View pointerEvents="none" style={[styles.arriba, { top: insets.top + space.xs }]}>
+        <View pointerEvents="none" style={[styles.arriba, { top: insets.top }]}>
           <View style={styles.marca}>
             <Icon name="phone" size="sm" color={color.textMuted} />
-            <Text style={styles.marcaTexto}>Voz del teléfono</Text>
+            <Text style={styles.marcaTexto} maxFontSizeMultiplier={1}>Voz del teléfono</Text>
           </View>
         </View>
       ) : null}
@@ -91,13 +96,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.xs,
     paddingHorizontal: space.md,
-    paddingVertical: space.xs,
+    height: ALTO_MARCA,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: color.border,
     backgroundColor: color.surface,
   },
-  marcaTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
+  marcaTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, lineHeight: ALTO_MARCA - 2, color: color.textMuted },
   abajo: { position: 'absolute', left: space.md, right: space.md },
   tarjeta: { gap: space.sm, backgroundColor: color.surface },
   titulo: { fontFamily: font.family.heading, fontSize: font.size.md, color: color.text },

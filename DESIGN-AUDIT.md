@@ -1,7 +1,7 @@
 # Auditoría de diseño
 
 Qué reglas de `DESIGN.md` incumple hoy el código y cómo se comporta en pantallas, texto, rendimiento y audio. **No se corrigió nada.**
-Se regenera con `npm run audit:diseno` (análisis estático de 672 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
+Se regenera con `npm run audit:diseno` (análisis estático de 674 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
 
 <!-- PLAN:start -->
 ## Top 10
@@ -82,7 +82,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/shared/ui/fx/CableTrazo.tsx:80`
 - `src/shared/ui/fx/OndaVoz.tsx:124`
 - `src/shared/ui/Hoja.tsx:109`
-- `src/shared/ui/MarcoImagen.tsx:158`
+- `src/shared/ui/MarcoImagen.tsx:171`
 - `src/shared/ui/MuroDesbloqueo.tsx:73`
 
 **COLOR-3 · Cada color de marca con escala 50–900.** Se exige a `accent`, `contraste` (primario) y `neutral`, con los diez pasos en `tokens.ts`. Sin escala completa: ninguno. Los colores de estado y los de mundo no llevan escala.
@@ -166,8 +166,8 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/shared/ui/Ads.tsx:206` — cuerpo: fontSize sm = 13
 - `src/shared/ui/Ads.tsx:220` — enlaceTexto: fontSize sm = 13
 - `src/shared/ui/AvisoApagados.tsx:26` — texto: fontSize sm = 13
-- `src/shared/ui/AvisoVozTelefono.tsx:100` — marcaTexto: fontSize xs = 12
-- `src/shared/ui/AvisoVozTelefono.tsx:104` — texto: fontSize sm = 13
+- `src/shared/ui/AvisoVozTelefono.tsx:105` — marcaTexto: fontSize xs = 12
+- `src/shared/ui/AvisoVozTelefono.tsx:109` — texto: fontSize sm = 13
 - `src/shared/ui/Chip.tsx:70` — texto: fontSize sm = 13
 - `src/shared/ui/OptionButton.tsx:210` — traduccion: fontSize sm = 13
 - `src/shared/ui/PasoCuantas.tsx:135` — chipTexto: fontSize sm = 13
@@ -258,7 +258,7 @@ Estilos interactivos con alto menor a 48 (verificar si llevan `hitSlop`):
 - `src/features/ajustes/screens/DiagnosticoAudioScreen.tsx:169` — →
 - `src/features/cuenta/components/ResumenPerfil.tsx:37` — →
 - `src/features/sonidos/logic/origenReduccion.ts:15` — →
-- `src/shared/ui/AvisoVozTelefono.tsx:67` — →
+- `src/shared/ui/AvisoVozTelefono.tsx:72` — →
 
 **IA-3 · Sombras discretas y consistentes; ninguna de color.** El halo de color (`glow`) se eliminó: `primary` usa `shadow.soft` (negra) y la barra de pestañas usa `shadow.card`. `shadow.card` (opacidad 0.55, radio 20) y `shadow.raised` (0.7, radio 32) no son discretas. Sombras definidas fuera de los tokens:
 - (ninguno)
