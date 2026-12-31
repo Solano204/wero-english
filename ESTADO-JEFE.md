@@ -1729,5 +1729,4 @@ Javier mandó el cuestionario IARC y se revisó todo el contenido contra lo que 
 - **Phrasal:** fuera «throw up» y «break out»; quedan 204. Gramática, Aventura, errores y sonidos: se cambió el ejemplo, no el tema.
 - **Audio:** 21 archivos nuevos recortados de grabaciones que ya había, sin pagar. Están solo en `assets/aud` de esta computadora.
 - **Prueba nueva:** `npm run check:clasificacion`. Es una lista de palabras: no ve imágenes nuevas ni entiende dobles sentidos.
-- **Choque pendiente de decidir:** `check:sin-internet` (línea 573) exige que «So / neither» explique «I don't smoke: no fumo», y tabaco se declaró que no hay. No se tocó la prueba.
 - **Lo que esa prueba no cubre:** la plática en vivo con Wero, lo que escribe la persona y el resto del video de YouTube fuera del clip.

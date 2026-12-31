@@ -570,7 +570,7 @@ await prueba('el tema «So / neither» en pantalla: botón en cada renglón, IPA
   assert.equal(texto.split('/ˈniðər/').length, 2, 'la pronunciación de neither sale una vez');
   assert.ok(suenan.has('aud/gram/pal_neither.mp3'));
   assert.match(texto, /Neither don't I :\s+está mal dicho/);
-  assert.match(texto, /I don't smoke :\s+no fumo/);
+  assert.match(texto, /I don't like it :\s+no me gusta/);
 });
 
 await prueba('Cázala: un botón grande que suena y pasa a «Otra vez»; en la ronda siguiente vuelve a «Escuchar»', () => {
