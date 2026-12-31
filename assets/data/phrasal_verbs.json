@@ -13115,15 +13115,15 @@
    "verbo": "turn",
    "particula": "off",
    "frase": "turn off",
-   "significado": "apagar algo, o quitarle las ganas a alguien",
+   "significado": "apagar algo",
    "ejemplo": "Turn off the lights before bed.",
    "traduccion": "Apaga las luces antes de dormir.",
    "vulgaridad": 0,
    "separable": true,
-   "nota": "Con una persona es lo opuesto de turn on: le baja el interés.",
+   "nota": "Sirve para luces, aparatos y máquinas. Lo contrario es turn on.",
    "audio_frase": "aud/phrasal/101_frase_en.mp3",
    "audio_frase_lento": "aud/phrasal/101_frase_en_lento.mp3",
-   "audio_significado": "aud/phrasal/101_significado_es.mp3",
+   "audio_significado": "aud/phrasal/101_significado_b_es.mp3",
    "audio_ejemplo": "aud/phrasal/101_ejemplo_en.mp3",
    "audio_ejemplo_lento": "aud/phrasal/101_ejemplo_en_lento.mp3",
    "audio_traduccion": "aud/phrasal/101_traduccion_es.mp3",
@@ -13235,7 +13235,7 @@
      "audio_bien": "aud/phrasal/101_err3_en.mp3"
     }
    ],
-   "se_confunde": "put out (apagar fuego) y turn on (prender, lo contrario). Con una persona, turn someone off es quitarle el interés."
+   "se_confunde": "put out (apagar fuego) y turn on (prender, lo contrario)."
   },
   {
    "id": 102,

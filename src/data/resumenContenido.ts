@@ -8,7 +8,7 @@ export const PHRASAL_VERBOS: number = 204;
 export const ENTRADAS_CATALOGO: number = 3784;
 
 /** Cuántas de esas puede ver la persona: las mismas que cuenta la base (data/repos/cola.ts), sin duplicadas ni retiradas. */
-export const FRASES_VISIBLES: number = 3587;
+export const FRASES_VISIBLES: number = 3576;
 
 /** La huella del catálogo: si la base guardó otra, Boot vuelve a sembrar desde catalogo.db. */
-export const HUELLA_CATALOGO: string = "13:3784:111508";
+export const HUELLA_CATALOGO: string = "14:3784:111508";

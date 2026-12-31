@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generado": "2026-08-30",
-  "total_entradas": 3587,
+  "total_entradas": 3576,
   "total_packs": 24,
   "mundos": [
     {
@@ -15,7 +15,7 @@
         "conversation",
         "cars"
       ],
-      "total_entradas": 983,
+      "total_entradas": 982,
       "total_packs": 5,
       "tiene_lenguaje_fuerte": false
     },
@@ -29,7 +29,7 @@
         "street",
         "media"
       ],
-      "total_entradas": 198,
+      "total_entradas": 193,
       "total_packs": 3,
       "tiene_lenguaje_fuerte": false
     },
@@ -43,7 +43,7 @@
         "money",
         "work"
       ],
-      "total_entradas": 403,
+      "total_entradas": 402,
       "total_packs": 4,
       "tiene_lenguaje_fuerte": false
     },
@@ -57,7 +57,7 @@
         "relations",
         "emotions"
       ],
-      "total_entradas": 614,
+      "total_entradas": 612,
       "total_packs": 3,
       "tiene_lenguaje_fuerte": false
     },
@@ -71,7 +71,7 @@
         "culture",
         "school"
       ],
-      "total_entradas": 1029,
+      "total_entradas": 1027,
       "total_packs": 5,
       "tiene_lenguaje_fuerte": false
     },
@@ -190,11 +190,11 @@
         "v12_verbos_expresiones_accion",
         "v16_conectores_frases_trabajo"
       ],
-      "total_entradas": 79,
-      "nivel_1": 14,
+      "total_entradas": 78,
+      "nivel_1": 13,
       "nivel_2": 35,
       "nivel_3": 30,
-      "vulgaridad_0": 79,
+      "vulgaridad_0": 78,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 81,
@@ -214,11 +214,11 @@
         "v06_hip_hop_credibilidad",
         "v07_streaming_drama_jerga"
       ],
-      "total_entradas": 66,
+      "total_entradas": 65,
       "nivel_1": 10,
-      "nivel_2": 34,
+      "nivel_2": 33,
       "nivel_3": 22,
-      "vulgaridad_0": 66,
+      "vulgaridad_0": 65,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 75,
@@ -267,11 +267,11 @@
         "v12_calle_riesgo_supervivencia",
         "v12_estados_animo_sustancias"
       ],
-      "total_entradas": 64,
+      "total_entradas": 60,
       "nivel_1": 22,
-      "nivel_2": 29,
-      "nivel_3": 13,
-      "vulgaridad_0": 64,
+      "nivel_2": 27,
+      "nivel_3": 11,
+      "vulgaridad_0": 60,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 96,
@@ -402,11 +402,11 @@
         "v16_narrativa_tension",
         "v16_salud_cuidados_crisis"
       ],
-      "total_entradas": 79,
+      "total_entradas": 78,
       "nivel_1": 25,
       "nivel_2": 38,
-      "nivel_3": 16,
-      "vulgaridad_0": 79,
+      "nivel_3": 15,
+      "vulgaridad_0": 78,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 87,
@@ -456,11 +456,11 @@
         "v15_autenticidad_ego",
         "v15_escuela_trabajo"
       ],
-      "total_entradas": 89,
+      "total_entradas": 88,
       "nivel_1": 15,
-      "nivel_2": 42,
+      "nivel_2": 41,
       "nivel_3": 32,
-      "vulgaridad_0": 89,
+      "vulgaridad_0": 88,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 94,
@@ -583,11 +583,11 @@
       "pack_ids_origen": [
         "v17_modismos"
       ],
-      "total_entradas": 738,
+      "total_entradas": 737,
       "nivel_1": 26,
       "nivel_2": 579,
-      "nivel_3": 133,
-      "vulgaridad_0": 734,
+      "nivel_3": 132,
+      "vulgaridad_0": 733,
       "vulgaridad_1": 4,
       "vulgaridad_2": 0,
       "archivos_audio": 1492,
@@ -667,11 +667,11 @@
       "pack_ids_origen": [
         "v21_cortesia"
       ],
-      "total_entradas": 127,
+      "total_entradas": 126,
       "nivel_1": 42,
       "nivel_2": 72,
-      "nivel_3": 13,
-      "vulgaridad_0": 127,
+      "nivel_3": 12,
+      "vulgaridad_0": 126,
       "vulgaridad_1": 0,
       "vulgaridad_2": 0,
       "archivos_audio": 254,
@@ -709,11 +709,11 @@
       "pack_ids_origen": [
         "v23_gente_trato"
       ],
-      "total_entradas": 460,
+      "total_entradas": 459,
       "nivel_1": 169,
-      "nivel_2": 261,
+      "nivel_2": 260,
       "nivel_3": 30,
-      "vulgaridad_0": 450,
+      "vulgaridad_0": 449,
       "vulgaridad_1": 10,
       "vulgaridad_2": 0,
       "archivos_audio": 938,

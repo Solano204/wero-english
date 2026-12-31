@@ -1730,3 +1730,14 @@ Javier mandó el cuestionario IARC y se revisó todo el contenido contra lo que 
 - **Audio:** 21 archivos nuevos recortados de grabaciones que ya había, sin pagar. Están solo en `assets/aud` de esta computadora.
 - **Prueba nueva:** `npm run check:clasificacion`. Es una lista de palabras: no ve imágenes nuevas ni entiende dobles sentidos.
 - **Lo que esa prueba no cubre:** la plática en vivo con Wero, lo que escribe la persona y el resto del video de YouTube fuera del clip.
+
+### APK 23: solo textos y limpieza de doble sentido (31 dic)
+
+Sin anuncios y sin R8: eso pasa a la 24 (prueba interna) y la 25 (final).
+
+- **Bienvenida y Mi perfil:** fuera la pregunta de jerga. Quedan dos preguntas (avisos y meta). «Modo limpio» sigue en Ajustes, apagado.
+- **Edad:** 18 años en la app, el aviso (versión 7) y los términos. `wero-legal` lo publica Javier.
+- **Número de frases:** la bienvenida usa `FRASES_VISIBLES`, que se cuenta al generar el catálogo.
+- **Frases:** 11 retiradas por doble sentido, con OK de Javier (145, 196, 201, 367, 546, 570, 1154, 1424, 1747, 2072, 2750). Quedan 3,576. El avance se conserva. Las de coqueteo se quedan.
+- **«Turn off»:** solo «apagar algo». El audio se recortó de la grabación que ya había; está solo en `assets/aud` de esta computadora.
+- **Catálogo:** `schema_version` 14. Retirar una frase no cambia la huella por sí solo: sin subir ese número, quien actualiza se queda con las frases viejas.
