@@ -4,7 +4,7 @@ y la página web (docs/web/terminos.html): después de editarlo, corre `npm run 
 No incluimos cláusula de arbitraje: en contratos con consumidores en
 México tiene límites y la Profeco sigue siendo competente.
 -->
-<!-- fecha: 2026-12-30 -->
+<!-- fecha: 2026-12-31 -->
 
 # Términos y condiciones
 
@@ -29,7 +29,7 @@ Wero es ofrecida por Carlos Josué López Solano, con domicilio en Av. Jacaranda
 
 ## Quién puede usarla
 
-Debes tener al menos 16 años para usar Wero. Si eres menor de edad, úsala con el permiso de tu madre, padre o tutor.
+Debes tener al menos 18 años para usar Wero.
 
 ## Cómo puedes usar la app
 
@@ -37,7 +37,7 @@ Te damos permiso de usar Wero para aprender, para ti, sin fines comerciales. No 
 
 ## El contenido
 
-- Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más atrevidas van marcadas y el **modo limpio** las esconde.
+- Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más informales van marcadas y el **modo limpio** las esconde.
 - Hacemos lo posible porque las traducciones y explicaciones sean correctas, pero pueden tener errores. Wero es para aprender, no para traducir documentos ni para decisiones importantes.
 - Las expresiones coloquiales o fuertes se muestran para que las entiendas, no como recomendación de usarlas. Tú decides cómo y cuándo usar lo que aprendes.
 - El reconocimiento de voz de los ejercicios de pronunciación puede equivocarse; su resultado es orientativo.

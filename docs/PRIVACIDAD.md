@@ -4,7 +4,7 @@ Fuente del aviso de privacidad. De aquí salen el texto que se lee dentro de la 
 corre `npm run legal:generar`. Si cambia algo de fondo, sube VERSION_AVISO y FECHA_AVISO
 en src/config/legal.ts (la fecha de abajo tiene que ser la misma).
 -->
-<!-- fecha: 2026-12-30 -->
+<!-- fecha: 2026-12-31 -->
 
 # Aviso de privacidad
 
@@ -144,7 +144,7 @@ Todavía no se puede comprar nada en Wero y la app no muestra anuncios propios. 
 
 ## Menores de edad
 
-Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas. No recopilamos a sabiendas datos de menores de 16 años.
+Wero es para mayores de 18 años. Algunas frases son jerga de la calle; el modo limpio esconde las más informales. No recopilamos a sabiendas datos de menores de 18 años.
 
 ## Cambios a este aviso
 

@@ -4,7 +4,7 @@ import type { DocLegal, TextoLegal } from '@/types/legal';
 export const TEXTOS: Record<DocLegal, TextoLegal> = {
   "privacidad": {
     "titulo": "Aviso de privacidad",
-    "fecha": "2026-12-30",
+    "fecha": "2026-12-31",
     "bloques": [
       {
         "t": "p",
@@ -847,7 +847,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Wero no está dirigida a menores de 16 años. Algunas frases son jerga de la calle; el modo limpio esconde las más atrevidas. No recopilamos a sabiendas datos de menores de 16 años."
+            "texto": "Wero es para mayores de 18 años. Algunas frases son jerga de la calle; el modo limpio esconde las más informales. No recopilamos a sabiendas datos de menores de 18 años."
           }
         ]
       },
@@ -871,7 +871,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
   },
   "terminos": {
     "titulo": "Términos y condiciones",
-    "fecha": "2026-12-30",
+    "fecha": "2026-12-31",
     "bloques": [
       {
         "t": "p",
@@ -977,7 +977,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "p",
         "partes": [
           {
-            "texto": "Debes tener al menos 16 años para usar Wero. Si eres menor de edad, úsala con el permiso de tu madre, padre o tutor."
+            "texto": "Debes tener al menos 18 años para usar Wero."
           }
         ]
       },
@@ -1009,7 +1009,7 @@ export const TEXTOS: Record<DocLegal, TextoLegal> = {
         "t": "li",
         "partes": [
           {
-            "texto": "Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más atrevidas van marcadas y el "
+            "texto": "Las frases enseñan inglés tal como se habla, y algunas son jerga de la calle. Las más informales van marcadas y el "
           },
           {
             "texto": "modo limpio",

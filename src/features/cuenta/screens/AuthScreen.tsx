@@ -104,7 +104,7 @@ export function AuthScreen() {
           </View>
           <Text style={styles.legalTexto}>
             Wero enseña inglés coloquial, como se habla de verdad. Algunas expresiones son informales; puedes esconderlas con el
-            Modo limpio. Para mayores de 16 años.
+            Modo limpio. Para mayores de 18 años.
           </Text>
         </Animated.View>
       </View>
