@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AudioButton, Card, Icon } from '@/shared/ui';
 import { TextoNegrita } from '@/shared/ui/TextoNegrita';
 import { Explicacion, Glosas, PalabrasDificiles } from '@/features/gramatica/components/Explicacion';
+import { TablaPersonas } from '@/features/gramatica/components/TablaPersonas';
 import { conDatos } from '@/domain/gramatica';
 import { color, font, space, tono } from '@/theme';
 import type { GramaticaEjemplo, GramaticaForma, GramaticaTema, TipoForma } from '@/types';
@@ -71,7 +72,14 @@ function FormaTema({ tipo, forma }: { tipo: TipoForma; forma: GramaticaForma }) 
     <Card>
       <Text style={styles.subtitulo}>{NOMBRE_FORMA[tipo]}</Text>
       <TextoNegrita texto={forma.formula} estilo={styles.formula} />
-      {conDatos(forma.tabla) ? (
+      {conDatos(forma.personas) ? (
+        <>
+          <TablaPersonas personas={forma.personas} />
+          {forma.tabla.map((f, i) => (
+            <PalabrasDificiles key={i} audio={f.audio} />
+          ))}
+        </>
+      ) : conDatos(forma.tabla) ? (
         <View style={styles.tabla}>
           {forma.tabla.map((f, i) => (
             <View key={i} style={[styles.fila, i > 0 && styles.separado]}>

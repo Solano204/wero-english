@@ -161,9 +161,18 @@ export interface GramaticaEjemplo {
 
 export type TipoForma = 'afirmativa' | 'negativa' | 'interrogativa';
 
+/** Una persona (o un auxiliar) con cada una de sus formas: la completa y las contraídas, cada una con su audio. */
+export interface GramaticaPersona {
+  /** Rótulo del grupo que empieza en este renglón («Con verbo irregular»). */
+  grupo?: string;
+  formas: { texto: string; audio: string }[];
+}
+
 export interface GramaticaForma {
   formula: string;
   tabla: { sujeto: string; forma: string; audio?: string; voz?: string }[];
+  /** Todas las personas escritas, un botón por forma. Si viene, se pinta en lugar de `tabla`. */
+  personas?: GramaticaPersona[];
   ejemplos: GramaticaEjemplo[];
   nota?: string;
 }

@@ -198542,5 +198542,2763 @@
   "grupo": "Gramática · lo correcto",
   "recurso": "g_80_err1",
   "texto": "He kept on asking until I said yes."
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_i",
+  "texto": "I am"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_i2",
+  "texto": "I'm"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_you",
+  "texto": "you are"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_you2",
+  "texto": "you're"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_he",
+  "texto": "he is"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_he2",
+  "texto": "he's"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_she",
+  "texto": "she is"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_she2",
+  "texto": "she's"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_it",
+  "texto": "it is"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_it2",
+  "texto": "it's"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_we",
+  "texto": "we are"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_we2",
+  "texto": "we're"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_they",
+  "texto": "they are"
+ },
+ {
+  "archivo": "aud/gram/g_114_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_afi_they2",
+  "texto": "they're"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_i",
+  "texto": "I am not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_i2",
+  "texto": "I'm not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_you",
+  "texto": "you are not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_you2",
+  "texto": "you aren't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_you3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_you3",
+  "texto": "you're not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_he",
+  "texto": "he is not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_he2",
+  "texto": "he isn't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_he3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_he3",
+  "texto": "he's not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_she",
+  "texto": "she is not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_she2",
+  "texto": "she isn't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_she3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_she3",
+  "texto": "she's not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_it",
+  "texto": "it is not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_it2",
+  "texto": "it isn't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_it3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_it3",
+  "texto": "it's not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_we",
+  "texto": "we are not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_we2",
+  "texto": "we aren't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_we3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_we3",
+  "texto": "we're not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_they",
+  "texto": "they are not"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_they2",
+  "texto": "they aren't"
+ },
+ {
+  "archivo": "aud/gram/g_114_neg_they3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_neg_they3",
+  "texto": "they're not"
+ },
+ {
+  "archivo": "aud/gram/g_114_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_int_she",
+  "texto": "Is she here?"
+ },
+ {
+  "archivo": "aud/gram/g_114_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_int_it",
+  "texto": "Is it here?"
+ },
+ {
+  "archivo": "aud/gram/g_114_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_int_we",
+  "texto": "Are we ready?"
+ },
+ {
+  "archivo": "aud/gram/g_114_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_114_int_they",
+  "texto": "Are they ready?"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_i",
+  "texto": "I have got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_you",
+  "texto": "you have got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_you2",
+  "texto": "you've got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_he",
+  "texto": "he has got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_he2",
+  "texto": "he's got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_she",
+  "texto": "she has got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_she2",
+  "texto": "she's got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_it",
+  "texto": "it has got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_it2",
+  "texto": "it's got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_we",
+  "texto": "we have got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_we2",
+  "texto": "we've got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_they",
+  "texto": "they have got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_afi_they2",
+  "texto": "they've got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_i",
+  "texto": "I have not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_i2",
+  "texto": "I haven't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_you",
+  "texto": "you have not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_you2",
+  "texto": "you haven't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_he",
+  "texto": "he has not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_he2",
+  "texto": "he hasn't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_she",
+  "texto": "she has not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_she2",
+  "texto": "she hasn't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_it",
+  "texto": "it has not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_it2",
+  "texto": "it hasn't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_we",
+  "texto": "we have not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_we2",
+  "texto": "we haven't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_they",
+  "texto": "they have not got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_neg_they2",
+  "texto": "they haven't got a car"
+ },
+ {
+  "archivo": "aud/gram/g_115_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_int_i",
+  "texto": "Have I got a car?"
+ },
+ {
+  "archivo": "aud/gram/g_115_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_int_she",
+  "texto": "Has she got a car?"
+ },
+ {
+  "archivo": "aud/gram/g_115_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_int_it",
+  "texto": "Has it got a car?"
+ },
+ {
+  "archivo": "aud/gram/g_115_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_int_we",
+  "texto": "Have we got a car?"
+ },
+ {
+  "archivo": "aud/gram/g_115_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_115_int_they",
+  "texto": "Have they got a car?"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_i",
+  "texto": "I work"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_you",
+  "texto": "you work"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_he",
+  "texto": "he works"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_she",
+  "texto": "she works"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_it",
+  "texto": "it works"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_we",
+  "texto": "we work"
+ },
+ {
+  "archivo": "aud/gram/g_01_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_afi_they",
+  "texto": "they work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_i",
+  "texto": "I do not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_i2",
+  "texto": "I don't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_you",
+  "texto": "you do not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_you2",
+  "texto": "you don't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_he",
+  "texto": "he does not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_he2",
+  "texto": "he doesn't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_she",
+  "texto": "she does not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_she2",
+  "texto": "she doesn't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_it",
+  "texto": "it does not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_it2",
+  "texto": "it doesn't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_we",
+  "texto": "we do not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_we2",
+  "texto": "we don't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_they",
+  "texto": "they do not work"
+ },
+ {
+  "archivo": "aud/gram/g_01_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_neg_they2",
+  "texto": "they don't work"
+ },
+ {
+  "archivo": "aud/gram/g_01_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_int_i",
+  "texto": "Do I work?"
+ },
+ {
+  "archivo": "aud/gram/g_01_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_int_she",
+  "texto": "Does she work?"
+ },
+ {
+  "archivo": "aud/gram/g_01_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_int_it",
+  "texto": "Does it work?"
+ },
+ {
+  "archivo": "aud/gram/g_01_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_int_we",
+  "texto": "Do we work?"
+ },
+ {
+  "archivo": "aud/gram/g_01_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_01_int_they",
+  "texto": "Do they work?"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_i",
+  "texto": "I am working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_you",
+  "texto": "you are working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_you2",
+  "texto": "you're working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_he",
+  "texto": "he is working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_he2",
+  "texto": "he's working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_she",
+  "texto": "she is working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_she2",
+  "texto": "she's working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_it",
+  "texto": "it is working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_it2",
+  "texto": "it's working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_we",
+  "texto": "we are working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_we2",
+  "texto": "we're working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_they",
+  "texto": "they are working"
+ },
+ {
+  "archivo": "aud/gram/g_02_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_afi_they2",
+  "texto": "they're working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_i",
+  "texto": "I am not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_you",
+  "texto": "you are not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_you2",
+  "texto": "you aren't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_you3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_you3",
+  "texto": "you're not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_he",
+  "texto": "he is not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_he2",
+  "texto": "he isn't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_he3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_he3",
+  "texto": "he's not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_she",
+  "texto": "she is not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_she2",
+  "texto": "she isn't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_she3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_she3",
+  "texto": "she's not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_it",
+  "texto": "it is not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_it2",
+  "texto": "it isn't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_it3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_it3",
+  "texto": "it's not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_we",
+  "texto": "we are not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_we2",
+  "texto": "we aren't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_we3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_we3",
+  "texto": "we're not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_they",
+  "texto": "they are not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_they2",
+  "texto": "they aren't working"
+ },
+ {
+  "archivo": "aud/gram/g_02_neg_they3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_neg_they3",
+  "texto": "they're not working"
+ },
+ {
+  "archivo": "aud/gram/g_02_int_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_int_you",
+  "texto": "Are you working?"
+ },
+ {
+  "archivo": "aud/gram/g_02_int_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_int_he",
+  "texto": "Is he working?"
+ },
+ {
+  "archivo": "aud/gram/g_02_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_int_it",
+  "texto": "Is it working?"
+ },
+ {
+  "archivo": "aud/gram/g_02_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_02_int_we",
+  "texto": "Are we working?"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_i",
+  "texto": "I know"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_you",
+  "texto": "you know"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_he",
+  "texto": "he knows"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_she",
+  "texto": "she knows"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_it",
+  "texto": "it knows"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_we",
+  "texto": "we know"
+ },
+ {
+  "archivo": "aud/gram/g_03_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_afi_they",
+  "texto": "they know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_i",
+  "texto": "I do not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_i2",
+  "texto": "I don't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_you",
+  "texto": "you do not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_you2",
+  "texto": "you don't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_he",
+  "texto": "he does not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_he2",
+  "texto": "he doesn't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_she",
+  "texto": "she does not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_she2",
+  "texto": "she doesn't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_it",
+  "texto": "it does not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_it2",
+  "texto": "it doesn't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_we",
+  "texto": "we do not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_we2",
+  "texto": "we don't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_they",
+  "texto": "they do not know"
+ },
+ {
+  "archivo": "aud/gram/g_03_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_neg_they2",
+  "texto": "they don't know"
+ },
+ {
+  "archivo": "aud/gram/g_03_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_int_i",
+  "texto": "Do I know?"
+ },
+ {
+  "archivo": "aud/gram/g_03_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_int_she",
+  "texto": "Does she know?"
+ },
+ {
+  "archivo": "aud/gram/g_03_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_int_it",
+  "texto": "Does it know?"
+ },
+ {
+  "archivo": "aud/gram/g_03_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_int_we",
+  "texto": "Do we know?"
+ },
+ {
+  "archivo": "aud/gram/g_03_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_03_int_they",
+  "texto": "Do they know?"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_i",
+  "texto": "I have worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_i2",
+  "texto": "I've worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_you",
+  "texto": "you have worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_you2",
+  "texto": "you've worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_he",
+  "texto": "he has worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_he2",
+  "texto": "he's worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_she",
+  "texto": "she has worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_she2",
+  "texto": "she's worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_it",
+  "texto": "it has worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_it2",
+  "texto": "it's worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_we",
+  "texto": "we have worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_we2",
+  "texto": "we've worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_they",
+  "texto": "they have worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_afi_they2",
+  "texto": "they've worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_i",
+  "texto": "I have not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_i2",
+  "texto": "I haven't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_you",
+  "texto": "you have not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_you2",
+  "texto": "you haven't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_he",
+  "texto": "he has not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_he2",
+  "texto": "he hasn't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_she",
+  "texto": "she has not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_she2",
+  "texto": "she hasn't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_it",
+  "texto": "it has not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_it2",
+  "texto": "it hasn't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_we",
+  "texto": "we have not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_we2",
+  "texto": "we haven't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_they",
+  "texto": "they have not worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_neg_they2",
+  "texto": "they haven't worked"
+ },
+ {
+  "archivo": "aud/gram/g_04_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_int_i",
+  "texto": "Have I worked?"
+ },
+ {
+  "archivo": "aud/gram/g_04_int_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_int_he",
+  "texto": "Has he worked?"
+ },
+ {
+  "archivo": "aud/gram/g_04_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_int_it",
+  "texto": "Has it worked?"
+ },
+ {
+  "archivo": "aud/gram/g_04_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_int_we",
+  "texto": "Have we worked?"
+ },
+ {
+  "archivo": "aud/gram/g_04_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_04_int_they",
+  "texto": "Have they worked?"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_i",
+  "texto": "I have been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_i2",
+  "texto": "I've been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_you",
+  "texto": "you have been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_you2",
+  "texto": "you've been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_he",
+  "texto": "he has been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_he2",
+  "texto": "he's been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_she",
+  "texto": "she has been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_she2",
+  "texto": "she's been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_it",
+  "texto": "it has been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_it2",
+  "texto": "it's been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_we",
+  "texto": "we have been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_we2",
+  "texto": "we've been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_they",
+  "texto": "they have been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_afi_they2",
+  "texto": "they've been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_i",
+  "texto": "I have not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_i2",
+  "texto": "I haven't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_you",
+  "texto": "you have not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_you2",
+  "texto": "you haven't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_he",
+  "texto": "he has not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_he2",
+  "texto": "he hasn't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_she",
+  "texto": "she has not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_she2",
+  "texto": "she hasn't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_it",
+  "texto": "it has not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_it2",
+  "texto": "it hasn't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_we",
+  "texto": "we have not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_we2",
+  "texto": "we haven't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_they",
+  "texto": "they have not been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_neg_they2",
+  "texto": "they haven't been working"
+ },
+ {
+  "archivo": "aud/gram/g_05_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_int_i",
+  "texto": "Have I been working?"
+ },
+ {
+  "archivo": "aud/gram/g_05_int_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_int_he",
+  "texto": "Has he been working?"
+ },
+ {
+  "archivo": "aud/gram/g_05_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_int_it",
+  "texto": "Has it been working?"
+ },
+ {
+  "archivo": "aud/gram/g_05_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_int_we",
+  "texto": "Have we been working?"
+ },
+ {
+  "archivo": "aud/gram/g_05_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_05_int_they",
+  "texto": "Have they been working?"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_i",
+  "texto": "I worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_you",
+  "texto": "you worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_he",
+  "texto": "he worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_she",
+  "texto": "she worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_it",
+  "texto": "it worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_we",
+  "texto": "we worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_afi_they",
+  "texto": "they worked"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_i",
+  "texto": "I went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_you",
+  "texto": "you went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_he",
+  "texto": "he went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_she",
+  "texto": "she went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_it",
+  "texto": "it went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_we",
+  "texto": "we went"
+ },
+ {
+  "archivo": "aud/gram/g_07_irr_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_irr_they",
+  "texto": "they went"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_i",
+  "texto": "I did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_i2",
+  "texto": "I didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_you",
+  "texto": "you did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_you2",
+  "texto": "you didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_he",
+  "texto": "he did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_he2",
+  "texto": "he didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_she",
+  "texto": "she did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_she2",
+  "texto": "she didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_it",
+  "texto": "it did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_it2",
+  "texto": "it didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_we",
+  "texto": "we did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_we2",
+  "texto": "we didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_they",
+  "texto": "they did not work"
+ },
+ {
+  "archivo": "aud/gram/g_07_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_neg_they2",
+  "texto": "they didn't work"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_i",
+  "texto": "Did I work?"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_he",
+  "texto": "Did he work?"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_she",
+  "texto": "Did she work?"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_it",
+  "texto": "Did it work?"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_we",
+  "texto": "Did we work?"
+ },
+ {
+  "archivo": "aud/gram/g_07_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_07_int_they",
+  "texto": "Did they work?"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_i",
+  "texto": "I was working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_you",
+  "texto": "you were working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_he",
+  "texto": "he was working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_she",
+  "texto": "she was working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_it",
+  "texto": "it was working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_we",
+  "texto": "we were working"
+ },
+ {
+  "archivo": "aud/gram/g_08_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_afi_they",
+  "texto": "they were working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_i",
+  "texto": "I was not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_i2",
+  "texto": "I wasn't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_you",
+  "texto": "you were not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_you2",
+  "texto": "you weren't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_he",
+  "texto": "he was not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_he2",
+  "texto": "he wasn't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_she",
+  "texto": "she was not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_she2",
+  "texto": "she wasn't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_it",
+  "texto": "it was not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_it2",
+  "texto": "it wasn't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_we",
+  "texto": "we were not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_we2",
+  "texto": "we weren't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_they",
+  "texto": "they were not working"
+ },
+ {
+  "archivo": "aud/gram/g_08_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_neg_they2",
+  "texto": "they weren't working"
+ },
+ {
+  "archivo": "aud/gram/g_08_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_int_i",
+  "texto": "Was I working?"
+ },
+ {
+  "archivo": "aud/gram/g_08_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_int_she",
+  "texto": "Was she working?"
+ },
+ {
+  "archivo": "aud/gram/g_08_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_int_it",
+  "texto": "Was it working?"
+ },
+ {
+  "archivo": "aud/gram/g_08_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_int_we",
+  "texto": "Were we working?"
+ },
+ {
+  "archivo": "aud/gram/g_08_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_08_int_they",
+  "texto": "Were they working?"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_i2",
+  "texto": "I'm going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_you",
+  "texto": "you are going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_you2",
+  "texto": "you're going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_he",
+  "texto": "he is going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_he2",
+  "texto": "he's going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_she",
+  "texto": "she is going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_she2",
+  "texto": "she's going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_it",
+  "texto": "it is going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_it2",
+  "texto": "it's going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_we",
+  "texto": "we are going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_we2",
+  "texto": "we're going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_they",
+  "texto": "they are going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_afi_they2",
+  "texto": "they're going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_i",
+  "texto": "I am not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_you",
+  "texto": "you are not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_you2",
+  "texto": "you aren't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_you3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_you3",
+  "texto": "you're not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_he",
+  "texto": "he is not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_he2",
+  "texto": "he isn't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_he3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_he3",
+  "texto": "he's not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_she",
+  "texto": "she is not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_she2",
+  "texto": "she isn't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_she3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_she3",
+  "texto": "she's not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_it",
+  "texto": "it is not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_it2",
+  "texto": "it isn't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_it3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_it3",
+  "texto": "it's not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_we",
+  "texto": "we are not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_we2",
+  "texto": "we aren't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_we3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_we3",
+  "texto": "we're not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_they",
+  "texto": "they are not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_they2",
+  "texto": "they aren't going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_neg_they3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_neg_they3",
+  "texto": "they're not going to go"
+ },
+ {
+  "archivo": "aud/gram/g_14_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_int_she",
+  "texto": "Is she going to go?"
+ },
+ {
+  "archivo": "aud/gram/g_14_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_int_it",
+  "texto": "Is it going to go?"
+ },
+ {
+  "archivo": "aud/gram/g_14_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_int_we",
+  "texto": "Are we going to go?"
+ },
+ {
+  "archivo": "aud/gram/g_14_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_14_int_they",
+  "texto": "Are they going to go?"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_you",
+  "texto": "you are about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_you2",
+  "texto": "you're about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_he",
+  "texto": "he is about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_he2",
+  "texto": "he's about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_she",
+  "texto": "she is about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_she2",
+  "texto": "she's about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_it",
+  "texto": "it is about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_it2",
+  "texto": "it's about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_we",
+  "texto": "we are about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_we2",
+  "texto": "we're about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_they",
+  "texto": "they are about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_afi_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_afi_they2",
+  "texto": "they're about to eat"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_i",
+  "texto": "I am not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_you",
+  "texto": "you are not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_you2",
+  "texto": "you aren't about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_you3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_you3",
+  "texto": "you're not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_he",
+  "texto": "he is not about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_he2",
+  "texto": "he isn't about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_he3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_he3",
+  "texto": "he's not about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_she",
+  "texto": "she is not about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_she2",
+  "texto": "she isn't about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_she3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_she3",
+  "texto": "she's not about to apologize"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_it",
+  "texto": "it is not about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_it2",
+  "texto": "it isn't about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_it3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_it3",
+  "texto": "it's not about to start"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_we",
+  "texto": "we are not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_we2",
+  "texto": "we aren't about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_we3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_we3",
+  "texto": "we're not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_they",
+  "texto": "they are not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_they2",
+  "texto": "they aren't about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_neg_they3.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_neg_they3",
+  "texto": "they're not about to leave"
+ },
+ {
+  "archivo": "aud/gram/g_76_int_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_int_i",
+  "texto": "Am I about to leave?"
+ },
+ {
+  "archivo": "aud/gram/g_76_int_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_int_he",
+  "texto": "Is he about to start?"
+ },
+ {
+  "archivo": "aud/gram/g_76_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_int_she",
+  "texto": "Is she about to start?"
+ },
+ {
+  "archivo": "aud/gram/g_76_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_int_we",
+  "texto": "Are we about to leave?"
+ },
+ {
+  "archivo": "aud/gram/g_76_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_76_int_they",
+  "texto": "Are they about to leave?"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_i",
+  "texto": "I need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_you",
+  "texto": "you need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_he",
+  "texto": "he needs to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_she",
+  "texto": "she needs to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_it",
+  "texto": "it needs to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_we",
+  "texto": "we need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_afi_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_afi_they",
+  "texto": "they need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_i",
+  "texto": "I do not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_you",
+  "texto": "you do not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_you2",
+  "texto": "you don't need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_he",
+  "texto": "he does not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_she",
+  "texto": "she does not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_she2",
+  "texto": "she doesn't need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_it",
+  "texto": "it does not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_it2",
+  "texto": "it doesn't need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_we",
+  "texto": "we do not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_we2",
+  "texto": "we don't need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_they",
+  "texto": "they do not need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_neg_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_neg_they2",
+  "texto": "they don't need to go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_i.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_i",
+  "texto": "I need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_i2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_i2",
+  "texto": "I needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_you",
+  "texto": "you need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_you2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_you2",
+  "texto": "you needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_he.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_he",
+  "texto": "he need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_he2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_he2",
+  "texto": "he needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_she",
+  "texto": "she need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_she2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_she2",
+  "texto": "she needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_it",
+  "texto": "it need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_it2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_it2",
+  "texto": "it needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_we",
+  "texto": "we need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_we2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_we2",
+  "texto": "we needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_they",
+  "texto": "they need not go"
+ },
+ {
+  "archivo": "aud/gram/g_86_mod_they2.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_mod_they2",
+  "texto": "they needn't go"
+ },
+ {
+  "archivo": "aud/gram/g_86_int_you.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_int_you",
+  "texto": "Do you need to go?"
+ },
+ {
+  "archivo": "aud/gram/g_86_int_she.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_int_she",
+  "texto": "Does she need to go?"
+ },
+ {
+  "archivo": "aud/gram/g_86_int_it.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_int_it",
+  "texto": "Does it need to go?"
+ },
+ {
+  "archivo": "aud/gram/g_86_int_we.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_int_we",
+  "texto": "Do we need to go?"
+ },
+ {
+  "archivo": "aud/gram/g_86_int_they.mp3",
+  "tipo": "audio",
+  "grupo": "Gramática · tablas",
+  "recurso": "g_86_int_they",
+  "texto": "Do they need to go?"
  }
 ]

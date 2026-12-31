@@ -120,6 +120,7 @@ if (!ids.length) {
       want(e.audio_es, `gramática ${t.id}`);
     }
     for (const e of [...(t.formacion ?? []), ...Object.values(t.formas ?? {}).flatMap((f) => f?.tabla ?? [])]) want(e.audio, `gramática ${t.id}`);
+    for (const e of Object.values(t.formas ?? {}).flatMap((f) => f?.personas ?? []).flatMap((p) => p.formas)) want(e.audio, `gramática ${t.id}`);
     for (const e of t.errores ?? []) want(e.audio_bien, `gramática ${t.id}`);
     for (const c of t.cortas ?? []) for (const r of [c.audio_pregunta, c.audio_si, c.audio_no]) want(r, `gramática ${t.id}`);
   }

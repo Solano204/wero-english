@@ -5,7 +5,10 @@
  *  - con internet, mientras una imagen se baja se ve el hueso y no el ícono de Wero; Wero sale solo si no va a llegar
  *    (sin red, sin permiso, falló), y si el permiso o la red llegan después, otra vez el hueso;
  *  - la marca «Voz del teléfono» cabe entre la barra de estado y el título.
+ *  - gramática: todas las personas escritas y un botón por forma (la contracción aparte), que suena, se pausa y se
+ *    repite desde el inicio.
  */
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { crearMundo, cualquiera } from './lib/montar.mjs';
 
@@ -143,6 +146,60 @@ await prueba('«Voz del teléfono» cabe entre la barra de estado y el título',
   const renglones = (font.size.md + font.size.xs) * 1.3 + 2;
   const hueco = layout.screenPad + (layout.tapMin - renglones) / 2;
   assert.ok(marca.height > 0 && lugar.top + marca.height <= 40 + hueco, `baja hasta el título (hueco de ${hueco} dp)`);
+});
+
+const leer = (archivo) => JSON.parse(fs.readFileSync(new URL(`../assets/${archivo}`, import.meta.url), 'utf8'));
+const TEMAS_CON_PERSONAS = ['g_114', 'g_115', 'g_01', 'g_02', 'g_03', 'g_04', 'g_05', 'g_07', 'g_08', 'g_14', 'g_76', 'g_86'];
+const PERSONAS = ['i', 'you', 'he', 'she', 'it', 'we', 'they'];
+const temas = leer('data/gramatica.json').temas;
+
+await prueba('gramática: las siete personas en cada forma, y cada audio dice justo lo que dice su botón', () => {
+  const declarado = new Map(leer('medios.json').map((m) => [m.archivo, m.texto]));
+  const igual = (t) => t.toLowerCase().replace(/[.!?]$/, '');
+  for (const id of TEMAS_CON_PERSONAS) {
+    for (const [tipo, forma] of Object.entries(temas.find((t) => t.id === id).formas)) {
+      const formas = (forma.personas ?? []).flatMap((p) => p.formas);
+      const escritas = new Set(formas.flatMap((f) => f.texto.toLowerCase().match(/[a-z]+/g)));
+      assert.deepEqual(PERSONAS.filter((p) => !escritas.has(p)), [], `${id} ${tipo}: faltan personas`);
+      for (const f of formas) assert.equal(igual(declarado.get(f.audio) ?? ''), igual(f.texto), f.audio);
+      assert.equal(new Set(formas.map((f) => f.audio)).size, formas.length, `${id} ${tipo}: un audio repetido`);
+    }
+  }
+});
+
+await prueba('gramática: cada forma es un botón; un toque suena, otro lo pausa y otro lo repite', async () => {
+  const g = { pedidos: [], suena: false, avisar: null };
+  const mundo = crearMundo({
+    'src/theme/index.ts': new Proxy({}, { get: (_, k) => mundo.cargar('src/theme/tokens.ts')[k] ?? cualquiera() }),
+    'src/shared/ui/index.ts': { AudioButton: () => null, Card: caja('View'), Icon: caja('Icono'), Presionable: caja('Pressable') },
+    'src/shared/ui/TextoNegrita.tsx': { TextoNegrita: () => null },
+    'src/features/gramatica/components/Explicacion.tsx': { Explicacion: () => null, Glosas: () => null, PalabrasDificiles: ({ audio }) => ({ type: 'Dificil', props: { audio } }) },
+    'src/shared/hooks/useHaySonido.ts': { useHaySonido: () => true },
+    'src/services/haptics.ts': { tapLight() {} },
+    'src/services/audio.ts': {
+      isPlaying: () => g.suena, stop: () => void (g.suena = false), alReproducir: (f) => ((g.avisar = f), () => {}),
+      play: async (ruta) => { g.pedidos.push(ruta); g.suena = true; g.avisar({ ruta, rate: 1 }); },
+    },
+  });
+  const { ListaFormas } = mundo.cargar('src/features/gramatica/components/SeccionesV3.tsx');
+  const { formas } = temas.find((t) => t.id === 'g_114');
+  const { afirmativa } = formas;
+  const ver = () => mundo.aplanar(mundo.montar(mundo.jsx(ListaFormas, { formas: { afirmativa } })));
+  const boton = (texto) => ver().find((n) => n.type === 'Pressable' && mundo.textoDe(n) === texto);
+  const icono = (texto) => mundo.aplanar([boton(texto)]).find((n) => n.type === 'Icono').props.name;
+  assert.deepEqual(ver().filter((n) => n.type === 'Pressable').map(mundo.textoDe), ['I am', "I'm", 'you are', "you're", 'he is', "he's", 'she is', "she's", 'it is', "it's", 'we are', "we're", 'they are', "they're"]);
+  const dificiles = ver().filter((n) => n.type === 'Dificil').map((n) => n.props.audio);
+  for (const f of afirmativa.tabla) assert.ok(dificiles.includes(f.audio), 'se perdieron las palabras difíciles');
+
+  boton("he's").props.onPress();
+  assert.deepEqual([icono("he's"), icono('he is')], ['pause', 'play'], 'solo el que suena se vuelve pausa');
+  boton("he's").props.onPress();
+  assert.equal(g.suena, false, 'el segundo toque no lo pausó');
+  assert.equal(icono("he's"), 'play');
+  boton("he's").props.onPress();
+  assert.deepEqual(g.pedidos, ['aud/gram/g_114_afi_he2.mp3', 'aud/gram/g_114_afi_he2.mp3']);
+  g.suena = false;
+  await new Promise((r) => setTimeout(r, 1700));
 });
 
 console.log(`\ncheck:correcciones-v24: ${total} pruebas ok`);

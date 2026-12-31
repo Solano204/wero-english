@@ -627,6 +627,92 @@
        "voz": "you are, we are, they are, you're, we're, they're"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am",
+         "audio": "aud/gram/g_114_afi_i.mp3"
+        },
+        {
+         "texto": "I'm",
+         "audio": "aud/gram/g_114_afi_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are",
+         "audio": "aud/gram/g_114_afi_you.mp3"
+        },
+        {
+         "texto": "you're",
+         "audio": "aud/gram/g_114_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is",
+         "audio": "aud/gram/g_114_afi_he.mp3"
+        },
+        {
+         "texto": "he's",
+         "audio": "aud/gram/g_114_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is",
+         "audio": "aud/gram/g_114_afi_she.mp3"
+        },
+        {
+         "texto": "she's",
+         "audio": "aud/gram/g_114_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is",
+         "audio": "aud/gram/g_114_afi_it.mp3"
+        },
+        {
+         "texto": "it's",
+         "audio": "aud/gram/g_114_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are",
+         "audio": "aud/gram/g_114_afi_we.mp3"
+        },
+        {
+         "texto": "we're",
+         "audio": "aud/gram/g_114_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are",
+         "audio": "aud/gram/g_114_afi_they.mp3"
+        },
+        {
+         "texto": "they're",
+         "audio": "aud/gram/g_114_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm from Monterrey.",
@@ -671,6 +757,116 @@
        "voz": "you are not, we are not, they are not, you aren't, we aren't, they aren't, you're not, we're not, they're not"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am not",
+         "audio": "aud/gram/g_114_neg_i.mp3"
+        },
+        {
+         "texto": "I'm not",
+         "audio": "aud/gram/g_114_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are not",
+         "audio": "aud/gram/g_114_neg_you.mp3"
+        },
+        {
+         "texto": "you aren't",
+         "audio": "aud/gram/g_114_neg_you2.mp3"
+        },
+        {
+         "texto": "you're not",
+         "audio": "aud/gram/g_114_neg_you3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is not",
+         "audio": "aud/gram/g_114_neg_he.mp3"
+        },
+        {
+         "texto": "he isn't",
+         "audio": "aud/gram/g_114_neg_he2.mp3"
+        },
+        {
+         "texto": "he's not",
+         "audio": "aud/gram/g_114_neg_he3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is not",
+         "audio": "aud/gram/g_114_neg_she.mp3"
+        },
+        {
+         "texto": "she isn't",
+         "audio": "aud/gram/g_114_neg_she2.mp3"
+        },
+        {
+         "texto": "she's not",
+         "audio": "aud/gram/g_114_neg_she3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is not",
+         "audio": "aud/gram/g_114_neg_it.mp3"
+        },
+        {
+         "texto": "it isn't",
+         "audio": "aud/gram/g_114_neg_it2.mp3"
+        },
+        {
+         "texto": "it's not",
+         "audio": "aud/gram/g_114_neg_it3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are not",
+         "audio": "aud/gram/g_114_neg_we.mp3"
+        },
+        {
+         "texto": "we aren't",
+         "audio": "aud/gram/g_114_neg_we2.mp3"
+        },
+        {
+         "texto": "we're not",
+         "audio": "aud/gram/g_114_neg_we3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are not",
+         "audio": "aud/gram/g_114_neg_they.mp3"
+        },
+        {
+         "texto": "they aren't",
+         "audio": "aud/gram/g_114_neg_they2.mp3"
+        },
+        {
+         "texto": "they're not",
+         "audio": "aud/gram/g_114_neg_they3.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm not ready.",
@@ -710,6 +906,64 @@
        "sujeto": "you / we / they",
        "forma": "**Are** you ready?",
        "audio": "aud/gram/g_114_tint3.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Am I late?",
+         "audio": "aud/gram/g_114_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are you ready?",
+         "audio": "aud/gram/g_45_uso3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is he here?",
+         "audio": "aud/gram/g_114_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is she here?",
+         "audio": "aud/gram/g_114_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is it here?",
+         "audio": "aud/gram/g_114_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are we ready?",
+         "audio": "aud/gram/g_114_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are they ready?",
+         "audio": "aud/gram/g_114_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -1002,6 +1256,92 @@
        "voz": "he's got a car, she's got a car, it's got a car"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have got a car",
+         "audio": "aud/gram/g_115_afi_i.mp3"
+        },
+        {
+         "texto": "I've got a car",
+         "audio": "aud/gram/g_115_uso1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have got a car",
+         "audio": "aud/gram/g_115_afi_you.mp3"
+        },
+        {
+         "texto": "you've got a car",
+         "audio": "aud/gram/g_115_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has got a car",
+         "audio": "aud/gram/g_115_afi_he.mp3"
+        },
+        {
+         "texto": "he's got a car",
+         "audio": "aud/gram/g_115_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has got a car",
+         "audio": "aud/gram/g_115_afi_she.mp3"
+        },
+        {
+         "texto": "she's got a car",
+         "audio": "aud/gram/g_115_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has got a car",
+         "audio": "aud/gram/g_115_afi_it.mp3"
+        },
+        {
+         "texto": "it's got a car",
+         "audio": "aud/gram/g_115_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have got a car",
+         "audio": "aud/gram/g_115_afi_we.mp3"
+        },
+        {
+         "texto": "we've got a car",
+         "audio": "aud/gram/g_115_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have got a car",
+         "audio": "aud/gram/g_115_afi_they.mp3"
+        },
+        {
+         "texto": "they've got a car",
+         "audio": "aud/gram/g_115_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I've got a meeting at three.",
@@ -1040,6 +1380,92 @@
        "voz": "he hasn't got a car, she hasn't got a car, it hasn't got a car"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have not got a car",
+         "audio": "aud/gram/g_115_neg_i.mp3"
+        },
+        {
+         "texto": "I haven't got a car",
+         "audio": "aud/gram/g_115_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have not got a car",
+         "audio": "aud/gram/g_115_neg_you.mp3"
+        },
+        {
+         "texto": "you haven't got a car",
+         "audio": "aud/gram/g_115_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has not got a car",
+         "audio": "aud/gram/g_115_neg_he.mp3"
+        },
+        {
+         "texto": "he hasn't got a car",
+         "audio": "aud/gram/g_115_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has not got a car",
+         "audio": "aud/gram/g_115_neg_she.mp3"
+        },
+        {
+         "texto": "she hasn't got a car",
+         "audio": "aud/gram/g_115_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has not got a car",
+         "audio": "aud/gram/g_115_neg_it.mp3"
+        },
+        {
+         "texto": "it hasn't got a car",
+         "audio": "aud/gram/g_115_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have not got a car",
+         "audio": "aud/gram/g_115_neg_we.mp3"
+        },
+        {
+         "texto": "we haven't got a car",
+         "audio": "aud/gram/g_115_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have not got a car",
+         "audio": "aud/gram/g_115_neg_they.mp3"
+        },
+        {
+         "texto": "they haven't got a car",
+         "audio": "aud/gram/g_115_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I haven't got any cash.",
@@ -1074,6 +1500,64 @@
        "sujeto": "he / she / it",
        "forma": "**Has** he **got** a car?",
        "audio": "aud/gram/g_115_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Have I got a car?",
+         "audio": "aud/gram/g_115_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have you got a car?",
+         "audio": "aud/gram/g_115_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has he got a car?",
+         "audio": "aud/gram/g_115_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has she got a car?",
+         "audio": "aud/gram/g_115_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has it got a car?",
+         "audio": "aud/gram/g_115_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have we got a car?",
+         "audio": "aud/gram/g_115_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have they got a car?",
+         "audio": "aud/gram/g_115_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -4059,6 +4543,64 @@
        "voz": "he works, she works, it works"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I work",
+         "audio": "aud/gram/g_01_afi_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you work",
+         "audio": "aud/gram/g_01_afi_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he works",
+         "audio": "aud/gram/g_01_afi_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she works",
+         "audio": "aud/gram/g_01_afi_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it works",
+         "audio": "aud/gram/g_01_afi_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we work",
+         "audio": "aud/gram/g_01_afi_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they work",
+         "audio": "aud/gram/g_01_afi_they.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I work from home on Fridays.",
@@ -4097,6 +4639,92 @@
        "voz": "he doesn't work, she doesn't work, it doesn't work"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I do not work",
+         "audio": "aud/gram/g_01_neg_i.mp3"
+        },
+        {
+         "texto": "I don't work",
+         "audio": "aud/gram/g_01_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you do not work",
+         "audio": "aud/gram/g_01_neg_you.mp3"
+        },
+        {
+         "texto": "you don't work",
+         "audio": "aud/gram/g_01_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he does not work",
+         "audio": "aud/gram/g_01_neg_he.mp3"
+        },
+        {
+         "texto": "he doesn't work",
+         "audio": "aud/gram/g_01_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she does not work",
+         "audio": "aud/gram/g_01_neg_she.mp3"
+        },
+        {
+         "texto": "she doesn't work",
+         "audio": "aud/gram/g_01_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it does not work",
+         "audio": "aud/gram/g_01_neg_it.mp3"
+        },
+        {
+         "texto": "it doesn't work",
+         "audio": "aud/gram/g_01_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we do not work",
+         "audio": "aud/gram/g_01_neg_we.mp3"
+        },
+        {
+         "texto": "we don't work",
+         "audio": "aud/gram/g_01_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they do not work",
+         "audio": "aud/gram/g_01_neg_they.mp3"
+        },
+        {
+         "texto": "they don't work",
+         "audio": "aud/gram/g_01_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I don't work on weekends.",
@@ -4131,6 +4759,64 @@
        "sujeto": "he / she / it",
        "forma": "**Does** he work?",
        "audio": "aud/gram/g_01_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Do I work?",
+         "audio": "aud/gram/g_01_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do you work?",
+         "audio": "aud/gram/g_01_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does he work?",
+         "audio": "aud/gram/g_01_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does she work?",
+         "audio": "aud/gram/g_01_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does it work?",
+         "audio": "aud/gram/g_01_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do we work?",
+         "audio": "aud/gram/g_01_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do they work?",
+         "audio": "aud/gram/g_01_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -4419,6 +5105,92 @@
        "voz": "you are working, we are working, they are working, you're working, we're working, they're working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am working",
+         "audio": "aud/gram/g_02_afi_i.mp3"
+        },
+        {
+         "texto": "I'm working",
+         "audio": "aud/gram/g_114_uso5.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are working",
+         "audio": "aud/gram/g_02_afi_you.mp3"
+        },
+        {
+         "texto": "you're working",
+         "audio": "aud/gram/g_02_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is working",
+         "audio": "aud/gram/g_02_afi_he.mp3"
+        },
+        {
+         "texto": "he's working",
+         "audio": "aud/gram/g_02_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is working",
+         "audio": "aud/gram/g_02_afi_she.mp3"
+        },
+        {
+         "texto": "she's working",
+         "audio": "aud/gram/g_02_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is working",
+         "audio": "aud/gram/g_02_afi_it.mp3"
+        },
+        {
+         "texto": "it's working",
+         "audio": "aud/gram/g_02_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are working",
+         "audio": "aud/gram/g_02_afi_we.mp3"
+        },
+        {
+         "texto": "we're working",
+         "audio": "aud/gram/g_02_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are working",
+         "audio": "aud/gram/g_02_afi_they.mp3"
+        },
+        {
+         "texto": "they're working",
+         "audio": "aud/gram/g_02_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm working right now.",
@@ -4462,6 +5234,116 @@
        "voz": "you aren't working, we aren't working, they aren't working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am not working",
+         "audio": "aud/gram/g_02_neg_i.mp3"
+        },
+        {
+         "texto": "I'm not working",
+         "audio": "aud/gram/g_02_tneg1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are not working",
+         "audio": "aud/gram/g_02_neg_you.mp3"
+        },
+        {
+         "texto": "you aren't working",
+         "audio": "aud/gram/g_02_neg_you2.mp3"
+        },
+        {
+         "texto": "you're not working",
+         "audio": "aud/gram/g_02_neg_you3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is not working",
+         "audio": "aud/gram/g_02_neg_he.mp3"
+        },
+        {
+         "texto": "he isn't working",
+         "audio": "aud/gram/g_02_neg_he2.mp3"
+        },
+        {
+         "texto": "he's not working",
+         "audio": "aud/gram/g_02_neg_he3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is not working",
+         "audio": "aud/gram/g_02_neg_she.mp3"
+        },
+        {
+         "texto": "she isn't working",
+         "audio": "aud/gram/g_02_neg_she2.mp3"
+        },
+        {
+         "texto": "she's not working",
+         "audio": "aud/gram/g_02_neg_she3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is not working",
+         "audio": "aud/gram/g_02_neg_it.mp3"
+        },
+        {
+         "texto": "it isn't working",
+         "audio": "aud/gram/g_02_neg_it2.mp3"
+        },
+        {
+         "texto": "it's not working",
+         "audio": "aud/gram/g_02_neg_it3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are not working",
+         "audio": "aud/gram/g_02_neg_we.mp3"
+        },
+        {
+         "texto": "we aren't working",
+         "audio": "aud/gram/g_02_neg_we2.mp3"
+        },
+        {
+         "texto": "we're not working",
+         "audio": "aud/gram/g_02_neg_we3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are not working",
+         "audio": "aud/gram/g_02_neg_they.mp3"
+        },
+        {
+         "texto": "they aren't working",
+         "audio": "aud/gram/g_02_neg_they2.mp3"
+        },
+        {
+         "texto": "they're not working",
+         "audio": "aud/gram/g_02_neg_they3.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm not working today.",
@@ -4501,6 +5383,64 @@
        "sujeto": "you / we / they",
        "forma": "**Are** they working?",
        "audio": "aud/gram/g_02_tint3.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Am I working?",
+         "audio": "aud/gram/g_02_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are you working?",
+         "audio": "aud/gram/g_02_int_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is he working?",
+         "audio": "aud/gram/g_02_int_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is she working?",
+         "audio": "aud/gram/g_02_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is it working?",
+         "audio": "aud/gram/g_02_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are we working?",
+         "audio": "aud/gram/g_02_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are they working?",
+         "audio": "aud/gram/g_02_tint3.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -5153,6 +6093,64 @@
        "voz": "he knows, she knows, it knows"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I know",
+         "audio": "aud/gram/g_03_afi_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you know",
+         "audio": "aud/gram/g_03_afi_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he knows",
+         "audio": "aud/gram/g_03_afi_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she knows",
+         "audio": "aud/gram/g_03_afi_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it knows",
+         "audio": "aud/gram/g_03_afi_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we know",
+         "audio": "aud/gram/g_03_afi_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they know",
+         "audio": "aud/gram/g_03_afi_they.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I know what you mean.",
@@ -5190,6 +6188,92 @@
        "voz": "he doesn't know, she doesn't know, it doesn't know"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I do not know",
+         "audio": "aud/gram/g_03_neg_i.mp3"
+        },
+        {
+         "texto": "I don't know",
+         "audio": "aud/gram/g_03_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you do not know",
+         "audio": "aud/gram/g_03_neg_you.mp3"
+        },
+        {
+         "texto": "you don't know",
+         "audio": "aud/gram/g_03_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he does not know",
+         "audio": "aud/gram/g_03_neg_he.mp3"
+        },
+        {
+         "texto": "he doesn't know",
+         "audio": "aud/gram/g_03_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she does not know",
+         "audio": "aud/gram/g_03_neg_she.mp3"
+        },
+        {
+         "texto": "she doesn't know",
+         "audio": "aud/gram/g_03_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it does not know",
+         "audio": "aud/gram/g_03_neg_it.mp3"
+        },
+        {
+         "texto": "it doesn't know",
+         "audio": "aud/gram/g_03_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we do not know",
+         "audio": "aud/gram/g_03_neg_we.mp3"
+        },
+        {
+         "texto": "we don't know",
+         "audio": "aud/gram/g_03_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they do not know",
+         "audio": "aud/gram/g_03_neg_they.mp3"
+        },
+        {
+         "texto": "they don't know",
+         "audio": "aud/gram/g_03_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I don't understand.",
@@ -5223,6 +6307,64 @@
        "sujeto": "he / she / it",
        "forma": "**Does** he know?",
        "audio": "aud/gram/g_03_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Do I know?",
+         "audio": "aud/gram/g_03_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do you know?",
+         "audio": "aud/gram/g_102_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does he know?",
+         "audio": "aud/gram/g_03_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does she know?",
+         "audio": "aud/gram/g_03_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does it know?",
+         "audio": "aud/gram/g_03_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do we know?",
+         "audio": "aud/gram/g_03_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do they know?",
+         "audio": "aud/gram/g_03_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -5506,6 +6648,92 @@
        "voz": "he has worked, she has worked, it has worked, he's worked, she's worked, it's worked"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have worked",
+         "audio": "aud/gram/g_04_afi_i.mp3"
+        },
+        {
+         "texto": "I've worked",
+         "audio": "aud/gram/g_04_afi_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have worked",
+         "audio": "aud/gram/g_04_afi_you.mp3"
+        },
+        {
+         "texto": "you've worked",
+         "audio": "aud/gram/g_04_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has worked",
+         "audio": "aud/gram/g_04_afi_he.mp3"
+        },
+        {
+         "texto": "he's worked",
+         "audio": "aud/gram/g_04_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has worked",
+         "audio": "aud/gram/g_04_afi_she.mp3"
+        },
+        {
+         "texto": "she's worked",
+         "audio": "aud/gram/g_04_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has worked",
+         "audio": "aud/gram/g_04_afi_it.mp3"
+        },
+        {
+         "texto": "it's worked",
+         "audio": "aud/gram/g_04_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have worked",
+         "audio": "aud/gram/g_04_afi_we.mp3"
+        },
+        {
+         "texto": "we've worked",
+         "audio": "aud/gram/g_04_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have worked",
+         "audio": "aud/gram/g_04_afi_they.mp3"
+        },
+        {
+         "texto": "they've worked",
+         "audio": "aud/gram/g_04_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I've finished the report.",
@@ -5544,6 +6772,92 @@
        "voz": "he hasn't worked, she hasn't worked, it hasn't worked"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have not worked",
+         "audio": "aud/gram/g_04_neg_i.mp3"
+        },
+        {
+         "texto": "I haven't worked",
+         "audio": "aud/gram/g_04_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have not worked",
+         "audio": "aud/gram/g_04_neg_you.mp3"
+        },
+        {
+         "texto": "you haven't worked",
+         "audio": "aud/gram/g_04_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has not worked",
+         "audio": "aud/gram/g_04_neg_he.mp3"
+        },
+        {
+         "texto": "he hasn't worked",
+         "audio": "aud/gram/g_04_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has not worked",
+         "audio": "aud/gram/g_04_neg_she.mp3"
+        },
+        {
+         "texto": "she hasn't worked",
+         "audio": "aud/gram/g_04_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has not worked",
+         "audio": "aud/gram/g_04_neg_it.mp3"
+        },
+        {
+         "texto": "it hasn't worked",
+         "audio": "aud/gram/g_04_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have not worked",
+         "audio": "aud/gram/g_04_neg_we.mp3"
+        },
+        {
+         "texto": "we haven't worked",
+         "audio": "aud/gram/g_04_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have not worked",
+         "audio": "aud/gram/g_04_neg_they.mp3"
+        },
+        {
+         "texto": "they haven't worked",
+         "audio": "aud/gram/g_04_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I haven't seen that movie.",
@@ -5577,6 +6891,64 @@
        "sujeto": "he / she / it",
        "forma": "**Has** she worked?",
        "audio": "aud/gram/g_04_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Have I worked?",
+         "audio": "aud/gram/g_04_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have you worked?",
+         "audio": "aud/gram/g_04_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has he worked?",
+         "audio": "aud/gram/g_04_int_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has she worked?",
+         "audio": "aud/gram/g_04_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has it worked?",
+         "audio": "aud/gram/g_04_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have we worked?",
+         "audio": "aud/gram/g_04_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have they worked?",
+         "audio": "aud/gram/g_04_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -7395,6 +8767,92 @@
        "voz": "he has been working, she has been working, it has been working, he's been working, she's been working, it's been working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have been working",
+         "audio": "aud/gram/g_05_afi_i.mp3"
+        },
+        {
+         "texto": "I've been working",
+         "audio": "aud/gram/g_05_afi_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have been working",
+         "audio": "aud/gram/g_05_afi_you.mp3"
+        },
+        {
+         "texto": "you've been working",
+         "audio": "aud/gram/g_05_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has been working",
+         "audio": "aud/gram/g_05_afi_he.mp3"
+        },
+        {
+         "texto": "he's been working",
+         "audio": "aud/gram/g_05_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has been working",
+         "audio": "aud/gram/g_05_afi_she.mp3"
+        },
+        {
+         "texto": "she's been working",
+         "audio": "aud/gram/g_05_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has been working",
+         "audio": "aud/gram/g_05_afi_it.mp3"
+        },
+        {
+         "texto": "it's been working",
+         "audio": "aud/gram/g_05_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have been working",
+         "audio": "aud/gram/g_05_afi_we.mp3"
+        },
+        {
+         "texto": "we've been working",
+         "audio": "aud/gram/g_05_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have been working",
+         "audio": "aud/gram/g_05_afi_they.mp3"
+        },
+        {
+         "texto": "they've been working",
+         "audio": "aud/gram/g_05_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I've been waiting for an hour.",
@@ -7432,6 +8890,92 @@
        "voz": "he hasn't been working, she hasn't been working, it hasn't been working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I have not been working",
+         "audio": "aud/gram/g_05_neg_i.mp3"
+        },
+        {
+         "texto": "I haven't been working",
+         "audio": "aud/gram/g_05_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you have not been working",
+         "audio": "aud/gram/g_05_neg_you.mp3"
+        },
+        {
+         "texto": "you haven't been working",
+         "audio": "aud/gram/g_05_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he has not been working",
+         "audio": "aud/gram/g_05_neg_he.mp3"
+        },
+        {
+         "texto": "he hasn't been working",
+         "audio": "aud/gram/g_05_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she has not been working",
+         "audio": "aud/gram/g_05_neg_she.mp3"
+        },
+        {
+         "texto": "she hasn't been working",
+         "audio": "aud/gram/g_05_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it has not been working",
+         "audio": "aud/gram/g_05_neg_it.mp3"
+        },
+        {
+         "texto": "it hasn't been working",
+         "audio": "aud/gram/g_05_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we have not been working",
+         "audio": "aud/gram/g_05_neg_we.mp3"
+        },
+        {
+         "texto": "we haven't been working",
+         "audio": "aud/gram/g_05_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they have not been working",
+         "audio": "aud/gram/g_05_neg_they.mp3"
+        },
+        {
+         "texto": "they haven't been working",
+         "audio": "aud/gram/g_05_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I haven't been sleeping well.",
@@ -7465,6 +9009,64 @@
        "sujeto": "he / she / it",
        "forma": "**Has** she **been** working?",
        "audio": "aud/gram/g_05_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Have I been working?",
+         "audio": "aud/gram/g_05_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have you been working?",
+         "audio": "aud/gram/g_05_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has he been working?",
+         "audio": "aud/gram/g_05_int_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has she been working?",
+         "audio": "aud/gram/g_05_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Has it been working?",
+         "audio": "aud/gram/g_05_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have we been working?",
+         "audio": "aud/gram/g_05_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Have they been working?",
+         "audio": "aud/gram/g_05_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -8107,6 +9709,122 @@
        "voz": "I went, you went, he went, we went, they went"
       }
      ],
+     "personas": [
+      {
+       "grupo": "Verbo regular",
+       "formas": [
+        {
+         "texto": "I worked",
+         "audio": "aud/gram/g_07_afi_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you worked",
+         "audio": "aud/gram/g_07_afi_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he worked",
+         "audio": "aud/gram/g_07_afi_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she worked",
+         "audio": "aud/gram/g_07_afi_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it worked",
+         "audio": "aud/gram/g_07_afi_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we worked",
+         "audio": "aud/gram/g_07_afi_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they worked",
+         "audio": "aud/gram/g_07_afi_they.mp3"
+        }
+       ]
+      },
+      {
+       "grupo": "Verbo irregular",
+       "formas": [
+        {
+         "texto": "I went",
+         "audio": "aud/gram/g_07_irr_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you went",
+         "audio": "aud/gram/g_07_irr_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he went",
+         "audio": "aud/gram/g_07_irr_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she went",
+         "audio": "aud/gram/g_07_irr_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it went",
+         "audio": "aud/gram/g_07_irr_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we went",
+         "audio": "aud/gram/g_07_irr_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they went",
+         "audio": "aud/gram/g_07_irr_they.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I worked there for two years.",
@@ -8139,6 +9857,92 @@
        "voz": "I didn't work, he didn't work, they didn't work"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I did not work",
+         "audio": "aud/gram/g_07_neg_i.mp3"
+        },
+        {
+         "texto": "I didn't work",
+         "audio": "aud/gram/g_07_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you did not work",
+         "audio": "aud/gram/g_07_neg_you.mp3"
+        },
+        {
+         "texto": "you didn't work",
+         "audio": "aud/gram/g_07_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he did not work",
+         "audio": "aud/gram/g_07_neg_he.mp3"
+        },
+        {
+         "texto": "he didn't work",
+         "audio": "aud/gram/g_07_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she did not work",
+         "audio": "aud/gram/g_07_neg_she.mp3"
+        },
+        {
+         "texto": "she didn't work",
+         "audio": "aud/gram/g_07_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it did not work",
+         "audio": "aud/gram/g_07_neg_it.mp3"
+        },
+        {
+         "texto": "it didn't work",
+         "audio": "aud/gram/g_07_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we did not work",
+         "audio": "aud/gram/g_07_neg_we.mp3"
+        },
+        {
+         "texto": "we didn't work",
+         "audio": "aud/gram/g_07_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they did not work",
+         "audio": "aud/gram/g_07_neg_they.mp3"
+        },
+        {
+         "texto": "they didn't work",
+         "audio": "aud/gram/g_07_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I didn't work yesterday.",
@@ -8168,6 +9972,64 @@
        "sujeto": "todos",
        "forma": "**Did** you work?",
        "audio": "aud/gram/g_07_tint1.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Did I work?",
+         "audio": "aud/gram/g_07_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did you work?",
+         "audio": "aud/gram/g_07_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did he work?",
+         "audio": "aud/gram/g_07_int_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did she work?",
+         "audio": "aud/gram/g_07_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did it work?",
+         "audio": "aud/gram/g_07_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did we work?",
+         "audio": "aud/gram/g_07_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Did they work?",
+         "audio": "aud/gram/g_07_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -8447,6 +10309,64 @@
        "voz": "you were working, we were working, they were working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I was working",
+         "audio": "aud/gram/g_08_afi_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you were working",
+         "audio": "aud/gram/g_08_afi_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he was working",
+         "audio": "aud/gram/g_08_afi_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she was working",
+         "audio": "aud/gram/g_08_afi_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it was working",
+         "audio": "aud/gram/g_08_afi_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we were working",
+         "audio": "aud/gram/g_08_afi_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they were working",
+         "audio": "aud/gram/g_08_afi_they.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I was working late.",
@@ -8484,6 +10404,92 @@
        "voz": "you weren't working, we weren't working, they weren't working"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I was not working",
+         "audio": "aud/gram/g_08_neg_i.mp3"
+        },
+        {
+         "texto": "I wasn't working",
+         "audio": "aud/gram/g_08_neg_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you were not working",
+         "audio": "aud/gram/g_08_neg_you.mp3"
+        },
+        {
+         "texto": "you weren't working",
+         "audio": "aud/gram/g_08_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he was not working",
+         "audio": "aud/gram/g_08_neg_he.mp3"
+        },
+        {
+         "texto": "he wasn't working",
+         "audio": "aud/gram/g_08_neg_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she was not working",
+         "audio": "aud/gram/g_08_neg_she.mp3"
+        },
+        {
+         "texto": "she wasn't working",
+         "audio": "aud/gram/g_08_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it was not working",
+         "audio": "aud/gram/g_08_neg_it.mp3"
+        },
+        {
+         "texto": "it wasn't working",
+         "audio": "aud/gram/g_08_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we were not working",
+         "audio": "aud/gram/g_08_neg_we.mp3"
+        },
+        {
+         "texto": "we weren't working",
+         "audio": "aud/gram/g_08_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they were not working",
+         "audio": "aud/gram/g_08_neg_they.mp3"
+        },
+        {
+         "texto": "they weren't working",
+         "audio": "aud/gram/g_08_neg_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I wasn't listening.",
@@ -8517,6 +10523,64 @@
        "sujeto": "you / we / they",
        "forma": "**Were** you working?",
        "audio": "aud/gram/g_08_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Was I working?",
+         "audio": "aud/gram/g_08_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Were you working?",
+         "audio": "aud/gram/g_08_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Was he working?",
+         "audio": "aud/gram/g_08_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Was she working?",
+         "audio": "aud/gram/g_08_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Was it working?",
+         "audio": "aud/gram/g_08_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Were we working?",
+         "audio": "aud/gram/g_08_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Were they working?",
+         "audio": "aud/gram/g_08_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -11648,6 +13712,92 @@
        "voz": "you are going to go, we are going to go, they are going to go"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am going to go",
+         "audio": "aud/gram/g_14_tafi1.mp3"
+        },
+        {
+         "texto": "I'm going to go",
+         "audio": "aud/gram/g_14_afi_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are going to go",
+         "audio": "aud/gram/g_14_afi_you.mp3"
+        },
+        {
+         "texto": "you're going to go",
+         "audio": "aud/gram/g_14_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is going to go",
+         "audio": "aud/gram/g_14_afi_he.mp3"
+        },
+        {
+         "texto": "he's going to go",
+         "audio": "aud/gram/g_14_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is going to go",
+         "audio": "aud/gram/g_14_afi_she.mp3"
+        },
+        {
+         "texto": "she's going to go",
+         "audio": "aud/gram/g_14_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is going to go",
+         "audio": "aud/gram/g_14_afi_it.mp3"
+        },
+        {
+         "texto": "it's going to go",
+         "audio": "aud/gram/g_14_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are going to go",
+         "audio": "aud/gram/g_14_afi_we.mp3"
+        },
+        {
+         "texto": "we're going to go",
+         "audio": "aud/gram/g_14_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are going to go",
+         "audio": "aud/gram/g_14_afi_they.mp3"
+        },
+        {
+         "texto": "they're going to go",
+         "audio": "aud/gram/g_14_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm going to call her later.",
@@ -11690,6 +13840,116 @@
        "voz": "you aren't going to go, we aren't going to go, they aren't going to go"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am not going to go",
+         "audio": "aud/gram/g_14_neg_i.mp3"
+        },
+        {
+         "texto": "I'm not going to go",
+         "audio": "aud/gram/g_14_tneg1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are not going to go",
+         "audio": "aud/gram/g_14_neg_you.mp3"
+        },
+        {
+         "texto": "you aren't going to go",
+         "audio": "aud/gram/g_14_neg_you2.mp3"
+        },
+        {
+         "texto": "you're not going to go",
+         "audio": "aud/gram/g_14_neg_you3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is not going to go",
+         "audio": "aud/gram/g_14_neg_he.mp3"
+        },
+        {
+         "texto": "he isn't going to go",
+         "audio": "aud/gram/g_14_neg_he2.mp3"
+        },
+        {
+         "texto": "he's not going to go",
+         "audio": "aud/gram/g_14_neg_he3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is not going to go",
+         "audio": "aud/gram/g_14_neg_she.mp3"
+        },
+        {
+         "texto": "she isn't going to go",
+         "audio": "aud/gram/g_14_neg_she2.mp3"
+        },
+        {
+         "texto": "she's not going to go",
+         "audio": "aud/gram/g_14_neg_she3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is not going to go",
+         "audio": "aud/gram/g_14_neg_it.mp3"
+        },
+        {
+         "texto": "it isn't going to go",
+         "audio": "aud/gram/g_14_neg_it2.mp3"
+        },
+        {
+         "texto": "it's not going to go",
+         "audio": "aud/gram/g_14_neg_it3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are not going to go",
+         "audio": "aud/gram/g_14_neg_we.mp3"
+        },
+        {
+         "texto": "we aren't going to go",
+         "audio": "aud/gram/g_14_neg_we2.mp3"
+        },
+        {
+         "texto": "we're not going to go",
+         "audio": "aud/gram/g_14_neg_we3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are not going to go",
+         "audio": "aud/gram/g_14_neg_they.mp3"
+        },
+        {
+         "texto": "they aren't going to go",
+         "audio": "aud/gram/g_14_neg_they2.mp3"
+        },
+        {
+         "texto": "they're not going to go",
+         "audio": "aud/gram/g_14_neg_they3.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm not going to argue.",
@@ -11728,6 +13988,64 @@
        "sujeto": "you / we / they",
        "forma": "**Are** you **going to** go?",
        "audio": "aud/gram/g_14_tint3.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Am I going to go?",
+         "audio": "aud/gram/g_14_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are you going to go?",
+         "audio": "aud/gram/g_14_tint3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is he going to go?",
+         "audio": "aud/gram/g_14_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is she going to go?",
+         "audio": "aud/gram/g_14_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is it going to go?",
+         "audio": "aud/gram/g_14_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are we going to go?",
+         "audio": "aud/gram/g_14_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are they going to go?",
+         "audio": "aud/gram/g_14_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -12392,6 +14710,92 @@
        "voz": "you are about to eat, we are about to eat, they are about to eat"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am about to leave",
+         "audio": "aud/gram/g_76_tafi1.mp3"
+        },
+        {
+         "texto": "I'm about to leave",
+         "audio": "aud/gram/g_76_afi1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are about to eat",
+         "audio": "aud/gram/g_76_afi_you.mp3"
+        },
+        {
+         "texto": "you're about to eat",
+         "audio": "aud/gram/g_76_afi_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is about to start",
+         "audio": "aud/gram/g_76_afi_he.mp3"
+        },
+        {
+         "texto": "he's about to start",
+         "audio": "aud/gram/g_76_afi_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is about to start",
+         "audio": "aud/gram/g_76_afi_she.mp3"
+        },
+        {
+         "texto": "she's about to start",
+         "audio": "aud/gram/g_76_afi_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is about to start",
+         "audio": "aud/gram/g_76_afi_it.mp3"
+        },
+        {
+         "texto": "it's about to start",
+         "audio": "aud/gram/g_76_afi_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are about to eat",
+         "audio": "aud/gram/g_76_afi_we.mp3"
+        },
+        {
+         "texto": "we're about to eat",
+         "audio": "aud/gram/g_76_afi_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are about to eat",
+         "audio": "aud/gram/g_76_afi_they.mp3"
+        },
+        {
+         "texto": "they're about to eat",
+         "audio": "aud/gram/g_76_afi_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm about to leave.",
@@ -12428,6 +14832,116 @@
        "voz": "he isn't about to apologize, she isn't about to apologize, it isn't about to apologize"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I am not about to leave",
+         "audio": "aud/gram/g_76_neg_i.mp3"
+        },
+        {
+         "texto": "I'm not about to leave",
+         "audio": "aud/gram/g_76_tneg1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you are not about to leave",
+         "audio": "aud/gram/g_76_neg_you.mp3"
+        },
+        {
+         "texto": "you aren't about to leave",
+         "audio": "aud/gram/g_76_neg_you2.mp3"
+        },
+        {
+         "texto": "you're not about to leave",
+         "audio": "aud/gram/g_76_neg_you3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he is not about to apologize",
+         "audio": "aud/gram/g_76_neg_he.mp3"
+        },
+        {
+         "texto": "he isn't about to apologize",
+         "audio": "aud/gram/g_76_neg_he2.mp3"
+        },
+        {
+         "texto": "he's not about to apologize",
+         "audio": "aud/gram/g_76_neg_he3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she is not about to apologize",
+         "audio": "aud/gram/g_76_neg_she.mp3"
+        },
+        {
+         "texto": "she isn't about to apologize",
+         "audio": "aud/gram/g_76_neg_she2.mp3"
+        },
+        {
+         "texto": "she's not about to apologize",
+         "audio": "aud/gram/g_76_neg_she3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it is not about to start",
+         "audio": "aud/gram/g_76_neg_it.mp3"
+        },
+        {
+         "texto": "it isn't about to start",
+         "audio": "aud/gram/g_76_neg_it2.mp3"
+        },
+        {
+         "texto": "it's not about to start",
+         "audio": "aud/gram/g_76_neg_it3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we are not about to leave",
+         "audio": "aud/gram/g_76_neg_we.mp3"
+        },
+        {
+         "texto": "we aren't about to leave",
+         "audio": "aud/gram/g_76_neg_we2.mp3"
+        },
+        {
+         "texto": "we're not about to leave",
+         "audio": "aud/gram/g_76_neg_we3.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they are not about to leave",
+         "audio": "aud/gram/g_76_neg_they.mp3"
+        },
+        {
+         "texto": "they aren't about to leave",
+         "audio": "aud/gram/g_76_neg_they2.mp3"
+        },
+        {
+         "texto": "they're not about to leave",
+         "audio": "aud/gram/g_76_neg_they3.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I'm not about to apologize.",
@@ -12456,6 +14970,64 @@
        "sujeto": "you / we / they",
        "forma": "**Are** you **about to** leave?",
        "audio": "aud/gram/g_76_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Am I about to leave?",
+         "audio": "aud/gram/g_76_int_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are you about to leave?",
+         "audio": "aud/gram/g_76_int1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is he about to start?",
+         "audio": "aud/gram/g_76_int_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is she about to start?",
+         "audio": "aud/gram/g_76_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Is it about to start?",
+         "audio": "aud/gram/g_76_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are we about to leave?",
+         "audio": "aud/gram/g_76_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Are they about to leave?",
+         "audio": "aud/gram/g_76_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
@@ -16091,6 +18663,64 @@
        "voz": "he needs to go, she needs to go, it needs to go"
       }
      ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "I need to go",
+         "audio": "aud/gram/g_86_afi_i.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you need to go",
+         "audio": "aud/gram/g_86_afi_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he needs to go",
+         "audio": "aud/gram/g_86_afi_he.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she needs to go",
+         "audio": "aud/gram/g_86_afi_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it needs to go",
+         "audio": "aud/gram/g_86_afi_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we need to go",
+         "audio": "aud/gram/g_86_afi_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they need to go",
+         "audio": "aud/gram/g_86_afi_they.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "I need to talk to you.",
@@ -16133,6 +18763,178 @@
        "voz": "I needn't go, he needn't go"
       }
      ],
+     "personas": [
+      {
+       "grupo": "Lo normal: con don't / doesn't",
+       "formas": [
+        {
+         "texto": "I do not need to go",
+         "audio": "aud/gram/g_86_neg_i.mp3"
+        },
+        {
+         "texto": "I don't need to go",
+         "audio": "aud/gram/g_86_tneg1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you do not need to go",
+         "audio": "aud/gram/g_86_neg_you.mp3"
+        },
+        {
+         "texto": "you don't need to go",
+         "audio": "aud/gram/g_86_neg_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he does not need to go",
+         "audio": "aud/gram/g_86_neg_he.mp3"
+        },
+        {
+         "texto": "he doesn't need to go",
+         "audio": "aud/gram/g_86_tneg2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she does not need to go",
+         "audio": "aud/gram/g_86_neg_she.mp3"
+        },
+        {
+         "texto": "she doesn't need to go",
+         "audio": "aud/gram/g_86_neg_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it does not need to go",
+         "audio": "aud/gram/g_86_neg_it.mp3"
+        },
+        {
+         "texto": "it doesn't need to go",
+         "audio": "aud/gram/g_86_neg_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we do not need to go",
+         "audio": "aud/gram/g_86_neg_we.mp3"
+        },
+        {
+         "texto": "we don't need to go",
+         "audio": "aud/gram/g_86_neg_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they do not need to go",
+         "audio": "aud/gram/g_86_neg_they.mp3"
+        },
+        {
+         "texto": "they don't need to go",
+         "audio": "aud/gram/g_86_neg_they2.mp3"
+        }
+       ]
+      },
+      {
+       "grupo": "Más formal: need not",
+       "formas": [
+        {
+         "texto": "I need not go",
+         "audio": "aud/gram/g_86_mod_i.mp3"
+        },
+        {
+         "texto": "I needn't go",
+         "audio": "aud/gram/g_86_mod_i2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "you need not go",
+         "audio": "aud/gram/g_86_mod_you.mp3"
+        },
+        {
+         "texto": "you needn't go",
+         "audio": "aud/gram/g_86_mod_you2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "he need not go",
+         "audio": "aud/gram/g_86_mod_he.mp3"
+        },
+        {
+         "texto": "he needn't go",
+         "audio": "aud/gram/g_86_mod_he2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "she need not go",
+         "audio": "aud/gram/g_86_mod_she.mp3"
+        },
+        {
+         "texto": "she needn't go",
+         "audio": "aud/gram/g_86_mod_she2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "it need not go",
+         "audio": "aud/gram/g_86_mod_it.mp3"
+        },
+        {
+         "texto": "it needn't go",
+         "audio": "aud/gram/g_86_mod_it2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "we need not go",
+         "audio": "aud/gram/g_86_mod_we.mp3"
+        },
+        {
+         "texto": "we needn't go",
+         "audio": "aud/gram/g_86_mod_we2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "they need not go",
+         "audio": "aud/gram/g_86_mod_they.mp3"
+        },
+        {
+         "texto": "they needn't go",
+         "audio": "aud/gram/g_86_mod_they2.mp3"
+        }
+       ]
+      }
+     ],
      "ejemplos": [
       {
        "en": "You don't need to apologize.",
@@ -16167,6 +18969,64 @@
        "sujeto": "tercera persona",
        "forma": "**Does** he **need to** go?",
        "audio": "aud/gram/g_86_tint2.mp3"
+      }
+     ],
+     "personas": [
+      {
+       "formas": [
+        {
+         "texto": "Do I need to go?",
+         "audio": "aud/gram/g_86_tint1.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do you need to go?",
+         "audio": "aud/gram/g_86_int_you.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does he need to go?",
+         "audio": "aud/gram/g_86_tint2.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does she need to go?",
+         "audio": "aud/gram/g_86_int_she.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Does it need to go?",
+         "audio": "aud/gram/g_86_int_it.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do we need to go?",
+         "audio": "aud/gram/g_86_int_we.mp3"
+        }
+       ]
+      },
+      {
+       "formas": [
+        {
+         "texto": "Do they need to go?",
+         "audio": "aud/gram/g_86_int_they.mp3"
+        }
+       ]
       }
      ],
      "ejemplos": [
