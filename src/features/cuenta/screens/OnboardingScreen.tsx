@@ -7,7 +7,6 @@ import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { textoProgreso } from '@/domain/perfilInicial';
 import { usePrimerosPasos } from '@/features/cuenta/hooks/usePrimerosPasos';
 import { PasoCuantas } from '@/shared/ui/PasoCuantas';
-import { PreguntaPerfil } from '@/shared/ui/PreguntaPerfil';
 import { PasoMeta } from '@/features/cuenta/components/PasoMeta';
 import { PRESENTACION, Presentacion } from '@/features/cuenta/components/Presentacion';
 import { ProgresoPerfil } from '@/features/cuenta/components/ProgresoPerfil';
@@ -19,7 +18,7 @@ const DESLIZA_MS = 220;
 /**
  * P-01, la entrada.
  *
- * Presentación, dos preguntas (una por pantalla) y «Revisa tus respuestas». Se puede regresar a cualquier
+ * Presentación, dos preguntas (una por pantalla: los avisos y la meta) y «Revisa tus respuestas». Se puede regresar a cualquier
  * pregunta, cambiar la respuesta y seguir: las demás se conservan, y si cierra la app a la mitad continúa donde
  * iba. Un «Saltar» siempre visible.
  *
@@ -53,11 +52,7 @@ export function OnboardingScreen() {
   }, []);
 
   const anunciar = useEffectEvent(() => {
-    if (paso === 'meta') {
-      AccessibilityInfo.announceForAccessibility('¿Cuántas frases quieres por sesión?');
-    } else if (paso !== 'intro') {
-      AccessibilityInfo.announceForAccessibility(textoProgreso(paso));
-    }
+    if (paso !== 'intro') AccessibilityInfo.announceForAccessibility(textoProgreso(paso));
   });
   useEffect(() => {
     anunciar();
@@ -84,13 +79,7 @@ export function OnboardingScreen() {
             ) : (
               <View style={styles.atras} />
             )}
-            {paso !== 'meta' ? (
-              <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
-            ) : (
-              <View style={styles.metaProgreso}>
-                <Text style={styles.metaPasoTexto}>Meta diaria</Text>
-              </View>
-            )}
+            <ProgresoPerfil paso={paso} alcanzado={p.alcanzado} onIr={p.irA} />
             <Presionable
               onPress={p.saltarTodo}
               hitSlop={12}
@@ -113,22 +102,7 @@ export function OnboardingScreen() {
             />
           ) : null}
 
-          {paso === 'p1' ? (
-            <PreguntaPerfil
-              titulo="¿Te enseñamos jerga atrevida?"
-              bajada="Unas cuantas expresiones son picantes. Tú decides si aparecen."
-              opciones={[
-                { label: 'Sí, para eso vine', valor: false },
-                { label: 'No, déjalo limpio', valor: true },
-              ]}
-              valor={p.respuestas.limpio}
-              onElegir={p.elegirLimpio}
-              onSiguiente={p.siguiente}
-              nota="Aunque salgan, cada frase trae su aviso de dónde no decirla."
-            />
-          ) : null}
-
-          {paso === 'p2' ? (
+          {paso === 'avisos' ? (
             <PasoCuantas
               valor={p.respuestas.porDia}
               onChange={p.cambiarPorDia}
@@ -144,7 +118,7 @@ export function OnboardingScreen() {
             <PasoMeta
               metaDiaria={p.metaDiaria}
               onElegir={p.setMetaDiaria}
-              onSiguiente={p.continuarDesdeMeta}
+              onSiguiente={p.siguiente}
             />
           ) : null}
 
@@ -155,7 +129,7 @@ export function OnboardingScreen() {
               notifEstado={p.notifEstado}
               permisoNegado={p.permisoNegado}
               onCambiar={p.cambiarDesdeResumen}
-              onCambiarMeta={p.cambiarMetaDesdeResumen}
+              onCambiarMeta={() => p.cambiarDesdeResumen('meta')}
               onListo={p.respuestas.porDia > 0 && p.notifEstado.ok && !p.permisoNegado ? p.pedirNotificaciones : p.terminar}
               onSinAvisos={p.terminar}
             />
@@ -193,6 +167,4 @@ const styles = StyleSheet.create({
   },
   atras: { width: layout.tapMin, height: layout.tapMin, alignItems: 'center', justifyContent: 'center' },
   saltar: { color: color.textMuted, fontFamily: font.family.body, fontSize: font.size.sm },
-  metaProgreso: { flex: 1, alignItems: 'center' },
-  metaPasoTexto: { fontFamily: font.family.bodyStrong, fontSize: font.size.xs, color: color.textMuted },
 });

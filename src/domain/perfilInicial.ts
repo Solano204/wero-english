@@ -1,12 +1,12 @@
 /**
  * Las preguntas del perfil que Wero hace al entrar (y que se editan después en Ajustes → Mi perfil).
  * Lógica pura: qué paso sigue, cuál es el anterior, si se puede avanzar y qué valores de ajustes salen
- * de las respuestas. Las respuestas no deciden qué frases te tocan: solo el filtro de lenguaje y los avisos.
+ * de las respuestas. Las respuestas no deciden qué frases te tocan: solo cuántas y los avisos.
  */
 
-export type PasoPerfil = 'p1' | 'p2' | 'resumen';
+export type PasoPerfil = 'avisos' | 'meta' | 'resumen';
 
-export const PASOS_PERFIL: readonly PasoPerfil[] = ['p1', 'p2', 'resumen'];
+export const PASOS_PERFIL: readonly PasoPerfil[] = ['avisos', 'meta', 'resumen'];
 /** Las preguntas (el resumen no cuenta). El texto «Pregunta X de N» y los segmentos de la barra salen de esta lista. */
 export const PREGUNTAS_PERFIL: readonly PasoPerfil[] = PASOS_PERFIL.filter((p) => p !== 'resumen');
 export const TOTAL_PREGUNTAS = PREGUNTAS_PERFIL.length;
@@ -19,8 +19,6 @@ export const AVISOS_INICIO: readonly { label: string; porDia: number }[] = [
 ];
 
 export interface RespuestasPerfil {
-  /** null = todavía no contesta «¿Te enseñamos jerga atrevida?». true = quiere el catálogo limpio. */
-  limpio: boolean | null;
   porDia: number;
   desde: string;
   hasta: string;
@@ -53,11 +51,6 @@ export const pasoSiguiente = (paso: PasoPerfil): PasoPerfil =>
 
 export const pasoAnterior = (paso: PasoPerfil): PasoPerfil => PASOS_PERFIL[Math.max(indicePaso(paso) - 1, 0)] ?? paso;
 
-/** «Siguiente» se activa cuando hay respuesta. «Cuántas al día» ya viene con un valor elegido. */
-export function puedeAvanzar(r: RespuestasPerfil, paso: PasoPerfil): boolean {
-  return paso === 'p1' ? r.limpio !== null : true;
-}
-
 /** Solo se salta a un paso que ya se alcanzó. */
 export const puedeSaltarA = (alcanzado: number, destino: PasoPerfil): boolean => indicePaso(destino) <= alcanzado;
 
@@ -71,26 +64,13 @@ export function destinoSiguiente(paso: PasoPerfil, volverAlResumen: boolean): Pa
 }
 
 export interface ValoresPerfil {
-  modoLimpio: boolean;
   notifPorDia: number;
   notifDesde: string;
   notifHasta: string;
 }
 
 export function valoresFinales(r: RespuestasPerfil): ValoresPerfil {
-  return { modoLimpio: r.limpio ?? false, notifPorDia: r.porDia, notifDesde: r.desde, notifHasta: r.hasta };
-}
-
-/** Lo que de verdad contestó (para «Saltar»): lo que no vio se queda como estaba. */
-export function valoresContestados(r: RespuestasPerfil, alcanzado: number): Partial<ValoresPerfil> {
-  const out: Partial<ValoresPerfil> = {};
-  if (r.limpio !== null) out.modoLimpio = r.limpio;
-  if (alcanzado >= indicePaso('p2')) {
-    out.notifPorDia = r.porDia;
-    out.notifDesde = r.desde;
-    out.notifHasta = r.hasta;
-  }
-  return out;
+  return { notifPorDia: r.porDia, notifDesde: r.desde, notifHasta: r.hasta };
 }
 
 export interface RenglonResumen {
@@ -106,14 +86,7 @@ export function textoAvisos(porDia: number, desde: string, hasta: string): strin
 }
 
 export function resumenRespuestas(r: RespuestasPerfil): RenglonResumen[] {
-  return [
-    {
-      paso: 'p1',
-      pregunta: '¿Te enseñamos jerga atrevida?',
-      respuesta: r.limpio === null ? 'Sin contestar' : r.limpio ? 'No, déjalo limpio' : 'Sí, para eso vine',
-    },
-    { paso: 'p2', pregunta: 'Frases todo el día', respuesta: textoAvisos(r.porDia, r.desde, r.hasta) },
-  ];
+  return [{ paso: 'avisos', pregunta: 'Frases todo el día', respuesta: textoAvisos(r.porDia, r.desde, r.hasta) }];
 }
 
 /** Lee un borrador guardado; si está dañado o incompleto, null (se empieza de cero). */
@@ -122,11 +95,10 @@ export function leerBorrador(raw: unknown): BorradorPerfil | null {
   const b = raw as Partial<BorradorPerfil>;
   const r = b.respuestas as Partial<RespuestasPerfil> | undefined;
   if (!b.paso || !PASOS_PERFIL.includes(b.paso) || typeof b.alcanzado !== 'number' || !r) return null;
-  if (!(r.limpio === null || typeof r.limpio === 'boolean')) return null;
   if (typeof r.porDia !== 'number' || typeof r.desde !== 'string' || typeof r.hasta !== 'string') return null;
   return {
     paso: b.paso,
     alcanzado: Math.min(Math.max(0, b.alcanzado), PASOS_PERFIL.length - 1),
-    respuestas: { limpio: r.limpio, porDia: r.porDia, desde: r.desde, hasta: r.hasta },
+    respuestas: { porDia: r.porDia, desde: r.desde, hasta: r.hasta },
   };
 }

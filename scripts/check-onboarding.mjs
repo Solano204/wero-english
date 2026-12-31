@@ -3,7 +3,7 @@
  *
  *   node scripts/check-onboarding.mjs
  *
- *  - el orden: intro → p1 → p2 → meta → resumen;
+ *  - el orden: intro → avisos → meta → resumen;
  *  - atras() desde cada paso, también cuando se entra a meta (o a una pregunta) desde el resumen con «Cambiar»;
  *  - al cerrar se guarda metaDiaria en la misma escritura que el resto del perfil.
  *
@@ -58,6 +58,7 @@ const ajustes = {
   notifDesde: '09:00',
   notifHasta: '21:00',
   notifPorDia: 4,
+  modoLimpio: false,
   onboardingBorrador: null,
   set: async () => {},
   setVarios: async (usuarioId, valores) => void escrituras.push({ usuarioId, valores }),
@@ -97,44 +98,35 @@ const paso = (h) => h().paso;
 /** Lleva el hook hasta el resumen por el camino normal. */
 function hastaResumen(h) {
   h().empezar();
-  h().elegirLimpio(true);
   h().siguiente();
   h().siguiente();
-  h().continuarDesdeMeta();
   assert.equal(paso(h), 'resumen');
 }
 
 /* ---------- pruebas ---------- */
 
-await prueba('orden: intro → p1 → p2 → meta → resumen', () => {
+await prueba('orden: intro → avisos → meta → resumen', () => {
   const h = montar();
   const vistos = [paso(h)];
   h().empezar();
   vistos.push(paso(h));
   h().siguiente();
-  assert.equal(paso(h), 'p1', 'sin contestar p1 no avanza');
-  h().elegirLimpio(false);
-  h().siguiente();
   vistos.push(paso(h));
   h().siguiente();
   vistos.push(paso(h));
-  h().siguiente();
-  assert.equal(paso(h), 'meta', 'en meta solo avanza continuarDesdeMeta');
-  h().continuarDesdeMeta();
-  vistos.push(paso(h));
-  assert.deepEqual(vistos, ['intro', 'p1', 'p2', 'meta', 'resumen']);
+  assert.deepEqual(vistos, ['intro', 'avisos', 'meta', 'resumen']);
   assert.equal(h().alcanzado, perfil.indicePaso('resumen'));
 });
 
-await prueba('atras() desde cada paso: resumen → meta → p2 → p1, y ahí se queda', () => {
+await prueba('atras() desde cada paso: resumen → meta → avisos, y ahí se queda', () => {
   const h = montar();
   hastaResumen(h);
   const vistos = [];
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     h().atras();
     vistos.push(paso(h));
   }
-  assert.deepEqual(vistos, ['meta', 'p2', 'p1', 'p1']);
+  assert.deepEqual(vistos, ['meta', 'avisos', 'avisos']);
   assert.equal(h().direccion, 'atras');
   const nuevo = montar();
   nuevo().atras();
@@ -144,24 +136,24 @@ await prueba('atras() desde cada paso: resumen → meta → p2 → p1, y ahí se
 await prueba('«Cambiar» la meta desde el resumen: atras() y continuar regresan al resumen', () => {
   const h = montar();
   hastaResumen(h);
-  h().cambiarMetaDesdeResumen();
+  h().cambiarDesdeResumen('meta');
   assert.equal(paso(h), 'meta');
   h().atras();
   assert.equal(paso(h), 'resumen');
-  h().cambiarMetaDesdeResumen();
+  h().cambiarDesdeResumen('meta');
   h().setMetaDiaria(30);
-  h().continuarDesdeMeta();
+  h().siguiente();
   assert.equal(paso(h), 'resumen');
   assert.equal(h().metaDiaria, 30);
-  // De vuelta en el resumen, atras() es el camino normal: a meta y luego a p2 (no al resumen otra vez).
+  // De vuelta en el resumen, atras() es el camino normal: a meta y luego a avisos (no al resumen otra vez).
   h().atras();
   assert.equal(paso(h), 'meta');
   h().atras();
-  assert.equal(paso(h), 'p2');
+  assert.equal(paso(h), 'avisos');
 });
 
-await prueba('«Cambiar» una pregunta desde el resumen: atras() y siguiente() regresan al resumen, sin pasar por meta', () => {
-  for (const destino of ['p1', 'p2']) {
+await prueba('«Cambiar» una pregunta desde el resumen: atras() y siguiente() regresan al resumen', () => {
+  for (const destino of ['avisos', 'meta']) {
     const h = montar();
     hastaResumen(h);
     h().cambiarDesdeResumen(destino);
@@ -172,14 +164,14 @@ await prueba('«Cambiar» una pregunta desde el resumen: atras() y siguiente() r
     h().siguiente();
     assert.equal(paso(h), 'resumen', `${destino}: siguiente`);
   }
-  // Cambiar p1 y luego saltar a p2 por la barra: ya no "regresa al resumen" de la vez anterior.
+  // Cambiar los avisos y luego saltar a la meta por la barra: ya no "regresa al resumen" de la vez anterior.
   const h = montar();
   hastaResumen(h);
-  h().cambiarDesdeResumen('p1');
-  h().irA('p2');
-  assert.equal(paso(h), 'p2');
+  h().cambiarDesdeResumen('avisos');
+  h().irA('meta');
+  assert.equal(paso(h), 'meta');
   h().atras();
-  assert.equal(paso(h), 'p1');
+  assert.equal(paso(h), 'avisos');
 });
 
 await prueba('al cerrar con «Listo» se guarda metaDiaria en la misma escritura que el perfil', async () => {
@@ -187,15 +179,15 @@ await prueba('al cerrar con «Listo» se guarda metaDiaria en la misma escritura
   hastaResumen(h);
   h().cambiarPorDia(6);
   h().cambiarVentana('15:00', '21:00');
-  h().cambiarMetaDesdeResumen();
+  h().cambiarDesdeResumen('meta');
   h().setMetaDiaria(5);
-  h().continuarDesdeMeta();
+  h().siguiente();
   await h().terminar();
   assert.equal(escrituras.length, 1);
   assert.deepEqual(escrituras[0], {
     usuarioId: USUARIO.id,
+    // Sin `modoLimpio`: la entrada ya no pregunta por la jerga y no toca ese ajuste.
     valores: {
-      modoLimpio: true,
       notifPorDia: 6,
       notifDesde: '15:00',
       notifHasta: '21:00',
@@ -218,13 +210,13 @@ await prueba('al cerrar por el camino de avisos también va metaDiaria (sin avis
     permiso = otorga;
     const h = montar();
     hastaResumen(h);
-    h().cambiarMetaDesdeResumen();
+    h().cambiarDesdeResumen('meta');
     h().setMetaDiaria(30);
-    h().continuarDesdeMeta();
+    h().siguiente();
     await h().pedirNotificaciones();
     assert.equal(escrituras.length, 1, `disponible=${disponible} acepta=${acepta}`);
     const v = escrituras[0].valores;
-    assert.deepEqual([v.metaDiaria, v.modoLimpio, v.onboardingHecho, v.notificaciones], [30, true, true, notificaciones]);
+    assert.deepEqual([v.metaDiaria, 'modoLimpio' in v, v.onboardingHecho, v.notificaciones], [30, false, true, notificaciones]);
   }
   notifDisponible = consiente = permiso = false;
 });

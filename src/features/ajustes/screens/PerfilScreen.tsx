@@ -5,7 +5,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useShallow } from 'zustand/react/shallow';
 import { Card, Header, Presionable, Screen } from '@/shared/ui';
 import { PasoCuantas } from '@/shared/ui/PasoCuantas';
-import { PreguntaPerfil } from '@/shared/ui/PreguntaPerfil';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
 import { resumenRespuestas, valoresFinales, type PasoPerfil, type RespuestasPerfil } from '@/domain/perfilInicial';
@@ -16,7 +15,7 @@ type Nav = NativeStackNavigationProp<RootStackParams>;
 
 /**
  * Ajustes → Mi perfil: las respuestas del onboarding, con «Cambiar» en cada una. Cambiar abre la misma pantalla
- * de pregunta de la entrada; al guardar se aplica a lo que usa esa respuesta (el filtro de lenguaje, los avisos)
+ * de pregunta de la entrada; al guardar se aplica a lo que usa esa respuesta (los avisos)
  * sin tocar el avance.
  */
 export function PerfilScreen() {
@@ -24,14 +23,13 @@ export function PerfilScreen() {
   const user = useAuthStore((s) => s.user);
   const s = useSettingsStore(
     useShallow((st) => ({
-      modoLimpio: st.modoLimpio,
       notifPorDia: st.notifPorDia,
       notifDesde: st.notifDesde,
       notifHasta: st.notifHasta,
       setVarios: st.setVarios,
     }))
   );
-  const actuales: RespuestasPerfil = { limpio: s.modoLimpio, porDia: s.notifPorDia, desde: s.notifDesde, hasta: s.notifHasta };
+  const actuales: RespuestasPerfil = { porDia: s.notifPorDia, desde: s.notifDesde, hasta: s.notifHasta };
   const [editando, setEditando] = useState<PasoPerfil | null>(null);
   const [borrador, setBorrador] = useState<RespuestasPerfil>(actuales);
 
@@ -45,9 +43,7 @@ export function PerfilScreen() {
     const v = valoresFinales(borrador);
     await s.setVarios(
       user.id,
-      editando === 'p1'
-        ? { modoLimpio: v.modoLimpio }
-        : { notifPorDia: v.notifPorDia, notifDesde: v.notifDesde, notifHasta: v.notifHasta }
+      { notifPorDia: v.notifPorDia, notifDesde: v.notifDesde, notifHasta: v.notifHasta }
     );
     setEditando(null);
   };
@@ -68,21 +64,7 @@ export function PerfilScreen() {
     <Screen scroll>
       <Header onBack={() => (editando ? setEditando(null) : nav.goBack())} title="Mi perfil" />
 
-      {editando === 'p1' ? (
-        <PreguntaPerfil
-          titulo="¿Te enseñamos jerga atrevida?"
-          bajada="Unas cuantas expresiones son picantes. Tú decides si aparecen."
-          opciones={[
-            { label: 'Sí, para eso vine', valor: false },
-            { label: 'No, déjalo limpio', valor: true },
-          ]}
-          valor={borrador.limpio}
-          onElegir={(v) => setBorrador({ ...borrador, limpio: Boolean(v) })}
-          onSiguiente={() => void guardar()}
-          textoBoton="Guardar"
-          nota="Aunque salgan, cada frase trae su aviso de dónde no decirla."
-        />
-      ) : editando === 'p2' ? (
+      {editando ? (
         <PasoCuantas
           valor={borrador.porDia}
           onChange={(n) => setBorrador({ ...borrador, porDia: n })}

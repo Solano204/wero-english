@@ -49,7 +49,7 @@ export function SettingsScreen() {
         <ListaFilas>
           <Toggle
             label="Modo limpio"
-            hint="Esconde las expresiones picantes o delicadas"
+            hint="Esconde las expresiones más informales"
             value={s.modoLimpio}
             onChange={(v) => void cambiar('modoLimpio', v as never)}
           />
@@ -85,7 +85,7 @@ export function SettingsScreen() {
 
         <SectionTitle title="Mi perfil" variante="etiqueta" />
         <ListaFilas>
-          {resumenRespuestas({ limpio: s.modoLimpio, porDia: s.notifPorDia, desde: s.notifDesde, hasta: s.notifHasta }).map((r) => (
+          {resumenRespuestas({ porDia: s.notifPorDia, desde: s.notifDesde, hasta: s.notifHasta }).map((r) => (
             <Fila key={r.paso} titulo={r.pregunta} detalle={r.respuesta} />
           ))}
           <FilaLibre>
