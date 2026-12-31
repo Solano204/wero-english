@@ -146,6 +146,9 @@ export const PHRASAL_VERBOS: number = ${verbos};
 /** Cuántas entradas trae el catálogo (assets/data/catalogo.db). */
 export const ENTRADAS_CATALOGO: number = ${catalogo.entries.length};
 
+/** Cuántas de esas puede ver la persona: las mismas que cuenta la base (data/repos/cola.ts), sin duplicadas ni retiradas. */
+export const FRASES_VISIBLES: number = ${catalogo.entries.filter((e) => e.is_canonical && !e.revisar).length};
+
 /** La huella del catálogo: si la base guardó otra, Boot vuelve a sembrar desde catalogo.db. */
 export const HUELLA_CATALOGO: string = ${JSON.stringify(huellaCatalogo(catalogo))};
 `;

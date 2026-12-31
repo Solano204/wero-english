@@ -2,7 +2,8 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { loadContent } from '@/data/contenido';
-import { ENTRADAS_CATALOGO } from '@/data/resumenContenido';
+import { FRASES_VISIBLES } from '@/data/resumenContenido';
+import { TOTAL_PREGUNTAS } from '@/domain/perfilInicial';
 import { miles } from '@/domain/texto';
 import { Button } from '@/shared/ui';
 import { aparecer, color, font, radius, space } from '@/theme';
@@ -33,7 +34,7 @@ export const PRESENTACION: {
   {
     titulo: 'Inglés del que de verdad se oye',
     cuerpo:
-      `Nada de "the cat is on the table". Aquí está lo que dicen en los streams, en el trabajo y en la calle: ${miles(ENTRADAS_CATALOGO)} frases con audio, imagen y su pronunciación.`,
+      `Nada de "the cat is on the table". Aquí está lo que dicen en los streams, en el trabajo y en la calle: ${miles(FRASES_VISIBLES)} frases con audio y su pronunciación.`,
     get pie() {
       return pieMundos();
     },
@@ -50,7 +51,7 @@ export const PRESENTACION: {
     titulo: 'Tres minutos al día, sin castigos',
     cuerpo:
       'Sin vidas y sin cronómetro. Si un día no entras, la app no te lo menciona. Tu avance se queda guardado en tu teléfono aunque vuelvas en un mes.',
-    pie: 'Ahora sí, tres preguntas rápidas.',
+    pie: `Ahora sí, ${TOTAL_PREGUNTAS} preguntas rápidas.`,
     tinte: color.correct,
   },
 ];
