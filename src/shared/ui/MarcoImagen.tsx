@@ -13,6 +13,7 @@ import Animated, {
 import { Hueso, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { PuntoMundo } from '@/shared/ui/PuntoMundo';
 import { useHayMedio } from '@/shared/hooks/useHayMedio';
+import { useBajandoMedio } from '@/shared/hooks/useBajandoMedio';
 import { CACHE_IMAGEN, imageSource } from '@/services/media';
 import { FONDO_TARJETA_IMAGEN, color, font, motionDuration, radius, space } from '@/theme';
 import { useSinConexion } from '@/shared/hooks/useSinConexion';
@@ -61,8 +62,9 @@ interface Props {
  * ella, para que nada "brinque" al cargar. Un solo componente para Estudio, Detalle y
  * Frases sueltas.
  *
- * Sin archivo: Wero sobre un fondo sobrio (degradado + patrón diagonal al 4 %) y, si no hay internet para bajarla,
- * «Imagen sin descargar»; nunca un hueco gris. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
+ * Sin archivo y sin forma de que llegue (sin red, sin permiso o falló): Wero sobre un fondo sobrio (degradado + patrón
+ * diagonal al 4 %) y, si no hay internet para bajarla, «Imagen sin descargar»; nunca un hueco gris. Mientras se baja, el
+ * hueso: con internet Wero ya no aparece un segundo antes de cada foto. Con archivo: mientras la foto carga, un hueso con brillo (del mismo
  * `surfaceAlt` que el fondo del marco, así que no hay salto de color) y luego un fundido sobre el beige del arte
  * de 220 ms; si falla, el estado vacío.
  * `scrollY`/`zoomEntrada` son solo de Detalle. Con reducir movimiento no hay fundido,
@@ -119,12 +121,10 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
 
   return (
     <View style={[styles.marco, caja, style]} accessible={false} importantForAccessibility="no-hide-descendants">
-      {conImagen ? null : <EstadoVacio tinte={tinte} mundo={mundo} conLetrero={Boolean(path) && (!ancho || ancho >= ANCHO_AVISO)} />}
-      {conImagen && !cargada ? (
-        <ProveedorEsqueleto etiqueta="Cargando la imagen" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
-          <Hueso radius={0} style={StyleSheet.absoluteFill} />
-        </ProveedorEsqueleto>
-      ) : null}
+      {conImagen ? null : (
+        <SinImagen path={path} tinte={tinte} mundo={mundo} conLetrero={Boolean(path) && (!ancho || ancho >= ANCHO_AVISO)} />
+      )}
+      {conImagen && !cargada ? <HuesoImagen /> : null}
       {conImagen ? (
         // Se anima la vista, no la imagen: el Image de expo-image envuelto con
         // createAnimatedComponent lleva onLoad/onError al hilo de UI y revienta con
@@ -149,6 +149,19 @@ export function MarcoImagen({ path, tinte, mundo, ancho, alto, razon: razonPedid
       ) : null}
     </View>
   );
+}
+
+function HuesoImagen() {
+  return (
+    <ProveedorEsqueleto etiqueta="Cargando la imagen" mostrarEtiqueta={false} style={StyleSheet.absoluteFill}>
+      <Hueso radius={0} style={StyleSheet.absoluteFill} />
+    </ProveedorEsqueleto>
+  );
+}
+
+/** Todavía no hay archivo: si viene en camino, el mismo hueso con el que carga la foto; si no va a llegar, Wero. */
+function SinImagen({ path, ...vacio }: { path: string | null; tinte?: string; mundo?: string; conLetrero: boolean }) {
+  return useBajandoMedio(path) ? <HuesoImagen /> : <EstadoVacio {...vacio} />;
 }
 
 function EstadoVacio({ tinte, mundo, conLetrero }: { tinte?: string; mundo?: string; conLetrero: boolean }) {

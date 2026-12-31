@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { cancelAnimation, runOnJS, runOnUI, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { BordePunteado } from '@/shared/ui/fx/BordePunteado';
+import { precargar } from '@/services/media';
 import { PrecargaImagen } from '@/shared/ui/PrecargaImagen';
 import { MAZO, alturaImagen, amortiguar, decidirGesto, giroDeArrastre, giroDeSalida, indicesVisibles } from '@/domain/mazo';
 import { aparecerRapido, color, font, motionEasing, motionMazo, motionSpring, space } from '@/theme';
@@ -16,6 +17,8 @@ import { CartaEnMazo } from './CartaEnMazo';
 const RESTA_ANCHO_TEXTO = 2 + space.lg * 2;
 /** Lo que sale de más una carta lanzada, en dp, para que quede del todo fuera de la pantalla aunque gire. */
 const SALIDA_EXTRA = 96;
+/** Cuántas imágenes se bajan por adelantado, contando desde la carta de arriba. */
+const IMAGENES_ADELANTE = 8;
 
 export interface ManejadorMazo {
   /** Lanza la carta de arriba como un deslizamiento a la izquierda (el botón «Siguiente» y la acción del lector de pantalla). */
@@ -67,6 +70,10 @@ export const MazoCartas = forwardRef<ManejadorMazo, Props>(function MazoCartas(
   // Dónde estaba la carta al tomarla con el dedo (puede venir de un regreso a medias).
   const origenX = useSharedValue(0);
   const origenY = useSharedValue(0);
+
+  useEffect(() => {
+    precargar(entradas.slice(actual, actual + IMAGENES_ADELANTE).map((e) => e.imagen));
+  }, [entradas, actual]);
 
   // Los avisos van por una referencia: el gesto no se rearma cada vez que la pantalla cambia de frase.
   const avisos = useRef({ alLanzar, alAvanzar, onGuardarDeslizando });

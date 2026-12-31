@@ -10,9 +10,11 @@ import { alGuardar, vigente } from '@/services/cuenta/consentimiento';
 import { esWifi, escucharRed, sinConexion, suscribirRed } from '@/services/conexion';
 import { avisarFalta } from '@/services/faltaAudio';
 import { avanceBorrado } from '@/services/estadoBorrado';
+import { avisar } from '@/services/avisoMedios';
 
 // Lo empaquetado se pregunta aquí: features y shared no importan el mapa generado directo.
 export { BUNDLED_COUNT, isBundled } from '@/assets/bundled';
+export { suscribir } from '@/services/avisoMedios';
 
 /** ¿El pack viene completo en el APK? Sale del mapa de assets, no de un campo de packs.json. */
 export function packIncluido(packId: string): boolean {
@@ -162,6 +164,15 @@ export function hayArchivo(relPath: string | null): boolean {
   return out;
 }
 
+/**
+ * ¿Falta y viene en camino (en la cola o bajando)? Falso si ya está, si no hay red, si espera permiso o wifi, o si
+ * falló. Quien pinta una imagen lo usa para no enseñar «no hay» durante el segundo que tarda en llegar.
+ */
+export function estaBajando(relPath: string | null): boolean {
+  if (!relPath || estaLocal(relPath) || sinConexion()) return false;
+  return !enEspera.has(relPath) && !enfriando.has(relPath);
+}
+
 /* ── Lo que no se pudo bajar: por qué, y cuándo se vuelve a intentar ── */
 
 /** Rutas que no se pidieron por falta de permiso o de wifi: se reabren con `invalidate` (al aceptar, al llegar el wifi). */
@@ -188,27 +199,6 @@ function reabrir(): void {
   }
   if (enfriando.size > 0) relojReintento = setTimeout(reabrir, MEDIOS_REINTENTO_MS);
   if (sueltas > 0) avisar();
-}
-
-/* ── Avisos: quien pinta un medio se entera cuando llega uno nuevo ── */
-
-let version = 0;
-const oyentes = new Set<() => void>();
-
-export function suscribir(oyente: () => void): () => void {
-  oyentes.add(oyente);
-  return () => {
-    oyentes.delete(oyente);
-  };
-}
-
-export function versionMedios(): number {
-  return version;
-}
-
-function avisar(): void {
-  version += 1;
-  oyentes.forEach((o) => o());
 }
 
 /** Limpia la caché y lo que estaba en espera. Tras descargar o borrar un pack, al aceptar las descargas, al llegar el wifi. */
@@ -295,7 +285,10 @@ alGuardar((tipo, aceptado) => {
 
 /** No se pidió (sin permiso, sin wifi, ruta que no es de medio): queda en espera hasta el siguiente `invalidate`. */
 function esperar(relPath: string): false {
-  enEspera.add(relPath);
+  if (!enEspera.has(relPath)) {
+    enEspera.add(relPath);
+    avisar();
+  }
   return false;
 }
 
@@ -306,6 +299,7 @@ function esperar(relPath: string): false {
 function soltar(relPath: string, parte: File, fin: Exclude<Fin, 'ok'>): false {
   if (fin !== 'lento') fallidos.set(relPath, Date.now());
   enfriar(relPath);
+  avisar();
   quitar(parte);
   if (__DEV__) console.warn('[medios] no se pudo bajar', relPath, fin);
   return false;
