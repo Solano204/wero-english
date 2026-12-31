@@ -29,6 +29,7 @@ interface Detalle {
   abrible: boolean;
 }
 
+const RETIRADA = 'Esta frase ya no está en Wero.';
 const PUNTO_FINAL = /[.?!…]+$/;
 
 /** La frase del catálogo de una nota: por su id o, si salió de un clip o de una conversación, la que diga exactamente lo mismo. */
@@ -61,6 +62,10 @@ async function leerDetalle(usuarioId: number, id: number): Promise<Detalle | nul
       const visibles = clipsVisibles(todosLosClips(), useSettingsStore.getState().modoLimpio);
       return { ...base, abrible: visibles.some((c) => c.id === origen.id) };
     }
+    case 'frase':
+      // La nota guardó su propia copia del texto: si la frase se retiró, tampoco se enseña.
+      if (origen.id !== null && !entry) return { ...base, nota: { ...leida, origen: { ...origen, en: RETIRADA, es: '' } }, abrible: false };
+      return { ...base, audio: entry?.audio_en ?? null, abrible: entry !== null };
     default:
       return { ...base, audio: entry?.audio_en ?? null, abrible: entry !== null };
   }

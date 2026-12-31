@@ -22,8 +22,8 @@ import type { ContentFilter, Entry } from '@/types';
 export async function getEntry(id: number): Promise<Entry | null> {
   const db = await getDb();
   const row = await db.getFirstAsync<EntryRow>(
-    // Una de la comunidad que se retiró no se abre ni desde una nota: ya no tiene texto.
-    `SELECT * FROM entrada WHERE id = ? AND NOT (id >= ${ID_COMUNIDAD} AND revisar = 1);`,
+    // Una frase retirada no se abre ni desde una nota vieja.
+    'SELECT * FROM entrada WHERE id = ? AND revisar = 0;',
     [id]
   );
   return row ? toEntry(row) : null;
