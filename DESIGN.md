@@ -112,7 +112,7 @@ No hay blanco puro en la app: el texto sobre el azul es el blanco frío `#F4F6FA
 
 Ajuste respecto a los valores de partida: solo `textFaint` (`#717A8A` → `#7F8899`) y, con él, `barraInactivo` (`#747E8E`).
 
-**Ícono y splash.** `app.json` pone el fondo del splash y del ícono adaptable en `#07080B` y el tinte de las notificaciones en `#1F5BFF`. La app no trae arte propio de ícono ni de splash (usa el de Expo). Cuando se haga, va sobre `#07080B` con la marca en `#1F5BFF` y `#F4F6FA`: `assets/icon.png` (1024×1024), `assets/adaptive-icon.png` (primer plano de 1024×1024 con fondo transparente y la marca dentro del círculo seguro de 66 %) y `assets/splash-icon.png`, y sus rutas en `app.json` (`icon`, `android.adaptiveIcon.foregroundImage`, `splash.image`).
+**Ícono y splash.** Wero (bulldog con audífonos) sobre `#2F5BEA`: `assets/icon.png` (1024), `assets/adaptive-icon.png` (primer plano al 70 %, dentro del círculo seguro), `assets/splash-wero.png` (círculo con el borde desvanecido: Android recorta la entrada en círculo) y `assets/icono-wero-512.png` (ficha de Play). El tinte de las notificaciones sigue en `#1F5BFF`. Al cambiarlos hay que correr `npx expo prebuild --platform android`, que vuelve a crear `android/`: guarda antes el APK que quieras conservar.
 
 ## 1.3 Tipografía
 

@@ -23,10 +23,10 @@
     },
     "android": {
       "package": "app.wero.mobile",
-      "versionCode": 21,
+      "versionCode": 22,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1F5BFF"
+        "backgroundColor": "#2F5BEA"
       },
       "permissions": [
         "RECEIVE_BOOT_COMPLETED",
@@ -131,7 +131,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-wero.png",
-          "backgroundColor": "#1F5BFF",
+          "backgroundColor": "#2F5BEA",
           "imageWidth": 200,
           "resizeMode": "contain"
         }

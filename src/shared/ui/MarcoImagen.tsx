@@ -18,8 +18,8 @@ import { FONDO_TARJETA_IMAGEN, color, font, motionDuration, radius, space } from
 import { useSinConexion } from '@/shared/hooks/useSinConexion';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 
-/** Wero, con mucho aire alrededor: por eso se pinta más grande que su hueco. */
-const WERO = require('../../../assets/adaptive-icon.png') as number;
+/** Wero en su ícono de la app. */
+const WERO = require('../../../assets/icon.png') as number;
 /** Las ilustraciones son cuadradas: sin medidas fijas, el marco también. */
 const RAZON = 1;
 /** Cuánto puede alejarse la imagen (en proporción) de la del marco para seguir llenándolo sin recortarla de más. */
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
   },
   fondoImagen: { ...StyleSheet.absoluteFill, backgroundColor: FONDO_TARJETA_IMAGEN },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  wero: { height: '62%', aspectRatio: 1, transform: [{ scale: 1.4 }] },
+  wero: { height: '62%', aspectRatio: 1, borderRadius: radius.lg },
   letrero: { fontFamily: font.family.body, fontSize: font.size.sm, color: color.textMuted, paddingBottom: space.sm, textAlign: 'center' },
   puntoWrap: { position: 'absolute', left: 10, bottom: 10 },
 });
