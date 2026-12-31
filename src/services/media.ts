@@ -269,7 +269,8 @@ async function bajar(relPath: string): Promise<boolean> {
     return soltar(relPath, parte, fin);
   }
 
-  borrarSinVersion(relPath);
+  // La copia de antes de que este medio tuviera versión: ya nadie la lee.
+  if (rutaRemota(relPath) !== relPath) quitar(new File(MEDIA_DIR, relPath));
   fallidos.delete(relPath);
   invalidateOne(relPath);
   try {
@@ -279,17 +280,6 @@ async function bajar(relPath: string): Promise<boolean> {
     if (__DEV__) console.warn('[medios] no se pudo registrar', relPath, err);
   }
   return true;
-}
-
-/** La copia de antes de que este medio tuviera versión: ya nadie la lee. */
-function borrarSinVersion(relPath: string): void {
-  if (rutaRemota(relPath) === relPath) return;
-  try {
-    const vieja = new File(MEDIA_DIR, relPath);
-    if (vieja.exists) vieja.delete();
-  } catch {
-    // Solo ocupa lugar; «Borrar lo descargado» también la quita.
-  }
 }
 
 /** Los que ya puso en su lugar un paquete (paquetesZip.ts): entran a la cuenta y dejan de contar como fallidos. */
@@ -316,11 +306,7 @@ function esperar(relPath: string): false {
 function soltar(relPath: string, parte: File, fin: Exclude<Fin, 'ok'>): false {
   if (fin !== 'lento') fallidos.set(relPath, Date.now());
   enfriar(relPath);
-  try {
-    if (parte.exists) parte.delete();
-  } catch {
-    // Si no se pudo borrar, el siguiente intento lo pisa.
-  }
+  quitar(parte);
   if (__DEV__) console.warn('[medios] no se pudo bajar', relPath, fin);
   return false;
 }
@@ -388,11 +374,16 @@ export function precargar(rutas: readonly (string | null | undefined)[]): void {
 
 /** Quita del teléfono un archivo bajado de R2. Quién borra todo: borrarMedios.ts. */
 export function borrarArchivo(ruta: string): void {
+  // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
+  quitar(fileFor(ruta));
+  quitar(new File(MEDIA_DIR, ruta));
+}
+
+function quitar(archivo: File): void {
   try {
-    // También la copia de antes de las versiones (media/<ruta>), que ya nadie lee.
-    for (const f of [fileFor(ruta), new File(MEDIA_DIR, ruta)]) if (f.exists) f.delete();
+    if (archivo.exists) archivo.delete();
   } catch {
-    // Uno que no se pudo borrar no detiene a los demás.
+    // Uno que no se pudo borrar solo ocupa lugar y no detiene a los demás.
   }
 }
 
