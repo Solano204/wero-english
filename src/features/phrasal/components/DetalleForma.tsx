@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react';
+import React, { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { cancelAnimation, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { Badge, Card, NotaInfo, Presionable } from '@/shared/ui';
 import { AudioButton } from '@/shared/ui/AudioButton';
 import { GrupoAudio, type ControlAudio } from '@/shared/ui/GrupoAudio';
@@ -17,6 +17,8 @@ import type { PhrasalVerb } from '@/types';
 /** Cuánto se desplaza el contenido al cambiar de forma, en dp. */
 const DESPLAZA = space.md;
 const PERSPECTIVA = 600;
+/** De dónde arranca la entrada (1 = invisible): a la mitad, para que la forma nueva se lea desde el primer cuadro. */
+const ENTRA_DESDE = 0.5;
 
 /**
  * Si el usuario ya tocó algún botón de audio desde que abrió la app. Solo entonces la frase suena sola al cambiar de
@@ -37,42 +39,29 @@ interface Props {
  * su audio en español, el ejemplo en una sub-tarjeta (la partícula resaltada; tocar la frase la reproduce; Inglés ·
  * Lento · Español) y la nota. «Cuidado» y «Fuerte» van junto a la frase.
  *
- * Al cambiar de forma el contenido sale (`rapido`, en la dirección del giro), cambia y entra (`base`) desde el lado
- * contrario, y el significado da un giro vertical: todo sale de un solo valor compartido en el hilo de UI, y no de
- * animaciones de montaje, para que lo que sale y lo que entra nunca ocupen lugar a la vez. Con «reducir movimiento»
- * cambia sin más. Si el usuario ya usó el audio, la frase nueva suena sola cuando aparece.
+ * Al cambiar de forma el contenido cambia EN EL ACTO y solo se anima su entrada (`base`, desde el lado del giro; el
+ * significado da medio giro vertical). Antes esperaba a que terminara la salida: si esa animación se cortaba, la
+ * tarjeta se quedaba con la forma anterior. Con «reducir movimiento» cambia sin más. Si el usuario ya usó el audio, la
+ * frase nueva suena sola cuando aparece.
  */
 export function DetalleForma({ forma, direccion, eje }: Props) {
   const reducido = useMovimientoReducido();
-  const [mostrada, setMostrada] = useState(forma);
-  const mostradaId = useRef(forma.id);
-  useLayoutEffect(() => {
-    mostradaId.current = mostrada.id;
-  }, [mostrada]);
   const v = useSharedValue(0);
   const ejeY = useSharedValue(eje === 'y' ? 1 : 0);
 
-  useEffect(() => {
-    if (forma.id === mostradaId.current) {
-      // Volvió a la que se ve: se termina de mostrar.
-      v.set(reducido ? 0 : withTiming(0, { duration: motionDuration.rapido, easing: motionEasing.entrar }));
-      return;
-    }
-    if (reducido) {
-      setMostrada(forma);
-      return;
-    }
+  const entrar = useEffectEvent(() => {
+    if (reducido) return;
     ejeY.set(eje === 'y' ? 1 : 0);
-    const cambiar = () => {
-      setMostrada(forma);
-      v.set(direccion);
-      v.set(withTiming(0, { duration: motionDuration.base, easing: motionEasing.entrar }));
-    };
-    v.set(withTiming(-direccion, { duration: motionDuration.rapido, easing: motionEasing.salir }, (fin) => {
-      if (fin) runOnJS(cambiar)();
-    }));
-    return () => cancelAnimation(v);
-  }, [forma, direccion, eje, reducido, v, ejeY]);
+    v.set(direccion * ENTRA_DESDE);
+    v.set(withTiming(0, { duration: motionDuration.base, easing: motionEasing.entrar }));
+  });
+  const vista = useRef(forma.id);
+  useLayoutEffect(() => {
+    if (vista.current === forma.id) return;
+    vista.current = forma.id;
+    entrar();
+  }, [forma.id]);
+  useEffect(() => () => cancelAnimation(v), [v]);
 
   const contenido = useAnimatedStyle(() => ({
     opacity: 1 - Math.abs(v.get()),
@@ -83,9 +72,9 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
     transform: [{ perspective: PERSPECTIVA }, { rotateX: `${v.get() * 90}deg` }],
   }));
 
-  const frase = useVozFrase(mostrada.frase, mostrada.audio_frase, mostrada.audio_frase_lento);
-  const ejemplo = useVozFrase(mostrada.ejemplo, mostrada.audio_ejemplo, mostrada.audio_ejemplo_lento);
-  const vozTraduccion = useVozEnVivo(mostrada.audio_traduccion);
+  const frase = useVozFrase(forma.frase, forma.audio_frase, forma.audio_frase_lento);
+  const ejemplo = useVozFrase(forma.ejemplo, forma.audio_ejemplo, forma.audio_ejemplo_lento);
+  const vozTraduccion = useVozEnVivo(forma.audio_traduccion);
 
   // La frase nueva suena sola al aparecer (después del cambio, para que su karaoke ya esté escuchando).
   const primera = useRef(true);
@@ -94,17 +83,17 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
       primera.current = false;
       return;
     }
-    if (escuchoAlgunaVez) void audio.play(mostrada.audio_frase);
-  }, [mostrada.id, mostrada.audio_frase]);
+    if (escuchoAlgunaVez) void audio.play(forma.audio_frase);
+  }, [forma.id, forma.audio_frase]);
   useEffect(() => () => audio.stop(), []);
 
   const destacadas = useMemo(() => {
-    const rango = rangoEnFrase(mostrada.ejemplo, mostrada.particula);
+    const rango = rangoEnFrase(forma.ejemplo, forma.particula);
     if (!rango) return undefined;
     const indices = new Set<number>();
     for (let i = rango[0]; i <= rango[1]; i++) indices.add(i);
     return indices;
-  }, [mostrada.ejemplo, mostrada.particula]);
+  }, [forma.ejemplo, forma.particula]);
 
   const marcarEscucho = () => {
     escuchoAlgunaVez = true;
@@ -116,13 +105,13 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
   };
 
   const controlesFrase: ControlAudio[] = [
-    { clave: 'frase', etiqueta: 'Escuchar', descripcion: `Escuchar ${mostrada.frase}`, icono: 'play', ruta: mostrada.audio_frase, lento: false, suena: frase.sonandoNormal },
-    { clave: 'frase-lento', etiqueta: 'Lento', descripcion: `Escuchar ${mostrada.frase} lento`, icono: 'slow', ruta: mostrada.audio_frase_lento, lento: true, suena: frase.sonandoLenta },
+    { clave: 'frase', etiqueta: 'Escuchar', descripcion: `Escuchar ${forma.frase}`, icono: 'play', ruta: forma.audio_frase, lento: false, suena: frase.sonandoNormal },
+    { clave: 'frase-lento', etiqueta: 'Lento', descripcion: `Escuchar ${forma.frase} lento`, icono: 'slow', ruta: forma.audio_frase_lento, lento: true, suena: frase.sonandoLenta },
   ];
   const controlesEjemplo: ControlAudio[] = [
-    { clave: 'en', etiqueta: 'Inglés', descripcion: 'Escuchar el ejemplo en inglés', icono: 'play', ruta: mostrada.audio_ejemplo, lento: false, suena: ejemplo.sonandoNormal },
-    { clave: 'lento', etiqueta: 'Lento', descripcion: 'Escuchar el ejemplo lento', icono: 'slow', ruta: mostrada.audio_ejemplo_lento, lento: true, suena: ejemplo.sonandoLenta },
-    { clave: 'es', etiqueta: 'Español', descripcion: 'Escuchar el ejemplo en español', icono: 'play', ruta: mostrada.audio_traduccion, lento: false, suena: vozTraduccion.sonando },
+    { clave: 'en', etiqueta: 'Inglés', descripcion: 'Escuchar el ejemplo en inglés', icono: 'play', ruta: forma.audio_ejemplo, lento: false, suena: ejemplo.sonandoNormal },
+    { clave: 'lento', etiqueta: 'Lento', descripcion: 'Escuchar el ejemplo lento', icono: 'slow', ruta: forma.audio_ejemplo_lento, lento: true, suena: ejemplo.sonandoLenta },
+    { clave: 'es', etiqueta: 'Español', descripcion: 'Escuchar el ejemplo en español', icono: 'play', ruta: forma.audio_traduccion, lento: false, suena: vozTraduccion.sonando },
   ];
 
   return (
@@ -130,9 +119,9 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
       <Animated.View style={[styles.bloque, contenido]}>
         <View style={styles.fraseFila}>
           <FraseKaraoke palabras={frase.palabras} voz={frase.voz} tamano="lg" alinear="inicio" />
-          {mostrada.vulgaridad === 2 ? (
+          {forma.vulgaridad === 2 ? (
             <Badge label="Fuerte" tone="strong" />
-          ) : mostrada.vulgaridad === 1 ? (
+          ) : forma.vulgaridad === 1 ? (
             <Badge label="Cuidado" tone="warn" />
           ) : null}
         </View>
@@ -140,9 +129,9 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
       </Animated.View>
 
       <Animated.View style={[styles.significadoFila, flip]}>
-        <Text style={styles.significado}>{mostrada.significado}</Text>
+        <Text style={styles.significado}>{forma.significado}</Text>
         <AudioButton
-          path={mostrada.audio_significado}
+          path={forma.audio_significado}
           size="sm"
           descripcion="Escuchar el significado en español"
           onBeforePlay={marcarEscucho}
@@ -152,9 +141,9 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
       <Animated.View style={[styles.bloque, contenido]}>
         <View style={styles.ejemplo}>
           <Presionable
-            onPress={() => sonar(mostrada.audio_ejemplo, false)}
+            onPress={() => sonar(forma.audio_ejemplo, false)}
             accessibilityRole="button"
-            accessibilityLabel={mostrada.ejemplo}
+            accessibilityLabel={forma.ejemplo}
             accessibilityHint="Escuchar el ejemplo en inglés"
             style={styles.ejemploFrase}
           >
@@ -167,15 +156,15 @@ export function DetalleForma({ forma, direccion, eje }: Props) {
               apagada={vozTraduccion.sonando}
             />
           </Presionable>
-          <Text style={[styles.traduccion, vozTraduccion.sonando && styles.traduccionSuena]}>{mostrada.traduccion}</Text>
+          <Text style={[styles.traduccion, vozTraduccion.sonando && styles.traduccionSuena]}>{forma.traduccion}</Text>
           <GrupoAudio controles={controlesEjemplo} alSonar={sonar} />
         </View>
         <NotaInfo>
-          <Text style={styles.nota}>{mostrada.nota}</Text>
+          <Text style={styles.nota}>{forma.nota}</Text>
         </NotaInfo>
-        {mostrada.separable ? (
+        {forma.separable ? (
           <Text style={styles.separable}>
-            Separable: el objeto puede ir en medio ({mostrada.verbo} it {mostrada.particula})
+            Separable: el objeto puede ir en medio ({forma.verbo} it {forma.particula})
           </Text>
         ) : null}
       </Animated.View>
