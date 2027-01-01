@@ -69,6 +69,9 @@ export function ReproductorYoutube({ clip, desde, onMensaje, pedidoVolver = 0, o
           return false;
         }}
         onRenderProcessGone={() => onMensaje({ tipo: 'sin_red' })}
+        // El play lo manda la app solo cuando la persona toca «Repetir esta línea» o «Volver al clip»: sin esto, Android lo ignora
+        // hasta el primer toque dentro del video y se queda la portada.
+        mediaPlaybackRequiresUserAction={false}
         scrollEnabled={false}
         allowFileAccess={false}
       />

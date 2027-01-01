@@ -79,6 +79,7 @@
     "check:clasificacion": "node scripts/check-clasificacion.mjs",
     "check:especializados": "node scripts/check-especializados.mjs",
     "check:clips": "node scripts/check-clips.mjs",
+    "check:clips-repetir": "node scripts/check-clips-repetir.mjs",
     "check:conversacion": "node scripts/check-conversacion.mjs",
     "check:palabra": "node scripts/check-palabra.mjs",
     "check:cobros": "node scripts/check-cobros.mjs",
