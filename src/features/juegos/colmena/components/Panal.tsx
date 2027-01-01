@@ -17,9 +17,9 @@ export interface RechazoFicha extends Rechazo {
   ficha: number;
 }
 
-/** El panal se arma del centro hacia afuera: cada ficha espera 20 ms más que la anterior, sin pasar de 300 ms. */
+/** El panal se arma del centro hacia afuera: cada ficha espera 20 ms más que la anterior, sin pasar de 120 ms. */
 const ENTRADA_PASO_MS = 20;
-const ENTRADA_TOPE_MS = 300;
+const ENTRADA_TOPE_MS = 120;
 /** Los señuelos caen de uno en uno, sin pasar de 150 ms en total. */
 const CAE_PASO_MS = 15;
 export const CAE_TOPE_MS = 150;

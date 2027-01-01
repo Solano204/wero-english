@@ -128,7 +128,8 @@ export const motionColmena = {
   ondaTope: 450,
   cae: 260,
   caeDp: 28,
-  salida: 300,
+  // 150 desde la v26 (antes 300): la ronda nueva llegaba en ~1 s (check:colmena-ritmo).
+  salida: 150,
   salidaPaso: 20,
 } as const;
 

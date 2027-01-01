@@ -96,7 +96,7 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
     const espera = reducido ? 0 : entrada;
     const abrir = (valor: number) => (espera > 0 ? withDelay(espera, valor) : valor);
     opacidad.set(abrir(
-      withTiming(1, { duration: reducido ? motionDuration.rapido : motionDuration.base, easing: motionEasing.entrar })
+      withTiming(1, { duration: motionDuration.rapido, easing: motionEasing.entrar })
     ));
     if (!reducido) entra.set(abrir(withSpring(1, motionSpring.rebote)));
     // Solo cuenta la entrada del montaje.
