@@ -112,7 +112,8 @@ export function StudyCardView({
   // Ya contestada, la lista se desliza sola hasta la elegida y la correcta y les guarda lugar (check:rutina-veredicto).
   const listaRef = useRef<ScrollView>(null);
   const lugares = useRef<Record<string, LugarOpcion>>({});
-  const altoLista = useRef(0);
+  // El alto de la lista es estado: al contestar, la explicación la encoge y la vista se vuelve a calcular.
+  const [altoLista, setAltoLista] = useState(0);
   const [altoMinimo, setAltoMinimo] = useState<number | null>(null);
   const { alAcomodar: acomodarCapa, desfase, ref: capaRef } = useDesfaseVentana();
   const [vuelo, setVuelo] = useState<{ palabra: string; de: Rect; a: Rect } | null>(null);
@@ -139,12 +140,12 @@ export function StudyCardView({
 
   const mostrarVeredicto = useEffectEvent(() => {
     if (!locked || modo !== 'choice' || chosen === null) return;
-    const vista = vistaVeredicto({ correcta: lugares.current[card.answer], elegida: lugares.current[chosen], visible: altoLista.current, hueco: space.sm });
+    const vista = vistaVeredicto({ correcta: lugares.current[card.answer], elegida: lugares.current[chosen], visible: altoLista, hueco: space.sm });
     if (!vista) return;
     setAltoMinimo(vista.altoMinimo);
     requestAnimationFrame(() => listaRef.current?.scrollTo({ y: vista.y, animated: !reducido }));
   });
-  useEffect(() => mostrarVeredicto(), [locked, chosen]);
+  useEffect(() => mostrarVeredicto(), [locked, chosen, altoLista]);
 
   // Id estable de la tarjeta. `card` es un objeto nuevo en cada
   // respuesta (el store lo reconstruye), así que depender de él directo
@@ -318,7 +319,7 @@ export function StudyCardView({
         <ScrollView
           ref={listaRef}
           style={[styles.zona, altoMinimo ? { minHeight: Math.max(MINIMO_ZONA, altoMinimo) } : null]}
-          onLayout={(e) => void (altoLista.current = e.nativeEvent.layout.height)}
+          onLayout={(e) => setAltoLista(e.nativeEvent.layout.height)}
           contentContainerStyle={styles.options}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"

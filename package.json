@@ -94,6 +94,7 @@
     "check:rutina-distinta": "node scripts/check-rutina-distinta.mjs",
     "check:rutina-sesiones": "node scripts/check-rutina-sesiones.mjs",
     "check:rutina-veredicto": "node scripts/check-rutina-veredicto.mjs",
+    "check:rutina-veredicto-alto": "node scripts/check-rutina-veredicto-alto.mjs",
     "check:revision-oculta": "node scripts/check-revision-oculta.mjs",
     "check:dificultad": "node scripts/check-dificultad.mjs",
     "check:packs-incluidos": "node scripts/check-packs-incluidos.mjs",
