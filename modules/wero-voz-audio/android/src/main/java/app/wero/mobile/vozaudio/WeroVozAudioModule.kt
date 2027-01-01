@@ -1,6 +1,7 @@
 package app.wero.mobile.vozaudio
 
 import android.content.Context
+import android.media.AudioDeviceCallback
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
@@ -11,6 +12,8 @@ import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Base64
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
@@ -41,6 +44,7 @@ class WeroVozAudioModule : Module() {
   private val cola = LinkedBlockingQueue<ByteArray>()
   private var modoAnterior = AudioManager.MODE_NORMAL
   private var altavozAnterior = false
+  private var vigiaSalidas: AudioDeviceCallback? = null
 
   override fun definition() = ModuleDefinition {
     Name("WeroVozAudio")
@@ -113,8 +117,11 @@ class WeroVozAudioModule : Module() {
     }
 
     modoAnterior = am.mode
+    @Suppress("DEPRECATION")
+    altavozAnterior = am.isSpeakerphoneOn
     am.mode = AudioManager.MODE_IN_COMMUNICATION
-    ponerAltavoz(am)
+    elegirSalida(am)
+    vigilarSalidas(am)
     if (AcousticEchoCanceler.isAvailable()) eco = AcousticEchoCanceler.create(g.audioSessionId)?.also { it.enabled = true }
     if (NoiseSuppressor.isAvailable()) ruido = NoiseSuppressor.create(g.audioSessionId)?.also { it.enabled = true }
 
@@ -156,26 +163,58 @@ class WeroVozAudioModule : Module() {
     }
   }
 
-  /** Con audífonos (cable o Bluetooth) se respeta la salida; sin ellos se pasa del auricular al altavoz. */
+  /**
+   * Con audífonos conectados (Bluetooth o cable) Wero sale por ellos; sin ellos, por el altavoz. Hay que PEDIR los
+   * Bluetooth: en modo de llamada Android no los usa solo, y preguntarle por la salida actual contestaba el auricular
+   * (31 dic 2026: con audífonos puestos la voz salía por la bocina). El micrófono sigue a la salida elegida.
+   */
   @Suppress("DEPRECATION")
-  private fun ponerAltavoz(am: AudioManager) {
+  private fun elegirSalida(am: AudioManager) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-      val actual = am.communicationDevice?.type
-      if (actual == null || actual == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) {
-        am.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-          ?.let { am.setCommunicationDevice(it) }
+      val salidas = am.availableCommunicationDevices
+      val preferida = PREFERENCIA_SALIDA.firstNotNullOfOrNull { tipo -> salidas.firstOrNull { it.type == tipo } } ?: return
+      if (am.communicationDevice?.id == preferida.id) return
+      // Si los audífonos no contestan, que se oiga por el altavoz antes que por el auricular.
+      if (!am.setCommunicationDevice(preferida)) {
+        salidas.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }?.let { am.setCommunicationDevice(it) }
       }
-    } else {
-      altavozAnterior = am.isSpeakerphoneOn
-      if (!am.isWiredHeadsetOn && !am.isBluetoothScoOn) am.isSpeakerphoneOn = true
+      return
     }
+    val conectadas = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map { it.type }
+    val conBluetooth = am.isBluetoothScoAvailableOffCall && AudioDeviceInfo.TYPE_BLUETOOTH_SCO in conectadas
+    if (conBluetooth) {
+      am.isSpeakerphoneOn = false
+      am.startBluetoothSco()
+      am.isBluetoothScoOn = true
+    } else {
+      am.isSpeakerphoneOn = conectadas.none { it in CON_CABLE }
+    }
+  }
+
+  /** Se conectan o se quitan los audífonos a media plática: la voz se pasa sola. */
+  private fun vigilarSalidas(am: AudioManager) {
+    val vigia = object : AudioDeviceCallback() {
+      override fun onAudioDevicesAdded(nuevos: Array<out AudioDeviceInfo>) = cambio()
+      override fun onAudioDevicesRemoved(quitados: Array<out AudioDeviceInfo>) = cambio()
+      private fun cambio() {
+        if (vigiaSalidas === this) elegirSalida(am)
+      }
+    }
+    vigiaSalidas = vigia
+    am.registerAudioDeviceCallback(vigia, Handler(Looper.getMainLooper()))
   }
 
   @Suppress("DEPRECATION")
   private fun restaurar(am: AudioManager) {
+    vigiaSalidas?.let { am.unregisterAudioDeviceCallback(it) }
+    vigiaSalidas = null
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       am.clearCommunicationDevice()
     } else {
+      if (am.isBluetoothScoOn) {
+        am.isBluetoothScoOn = false
+        am.stopBluetoothSco()
+      }
       am.isSpeakerphoneOn = altavozAnterior
     }
     am.mode = modoAnterior
@@ -217,5 +256,15 @@ class WeroVozAudioModule : Module() {
     hiloMicrofono = null
     hiloPista = null
     try { restaurar(administrador()) } catch (ignorada: CodedException) { }
+  }
+
+  private companion object {
+    val CON_CABLE = listOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET)
+    /** Por dónde sale Wero, de la primera que esté conectada. Los números son tipos de Android más nuevos que el mínimo. */
+    val PREFERENCIA_SALIDA = listOf(
+      AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+      26, // TYPE_BLE_HEADSET (Android 12)
+      23, // TYPE_HEARING_AID (Android 9)
+    ) + CON_CABLE + AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
   }
 }
