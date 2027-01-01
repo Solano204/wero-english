@@ -23,6 +23,7 @@ import type { StudyCard } from '@/types';
 import { useEfectoResultado } from '@/shared/hooks/useEfectoResultado';
 import { useDesfaseVentana, type Rect } from '@/shared/ui/fx/useDesfaseVentana';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
+import { vistaVeredicto, type LugarOpcion } from '@/features/estudio/logic/opcionesVisibles';
 
 /**
  * La tarjeta que se va sale hacia la izquierda con un fundido (`base`) y la nueva
@@ -108,6 +109,11 @@ export function StudyCardView({
   const reducido = useMovimientoReducido();
   const esCompletar = card.kind === 'completar';
   const huecoRef = useRef<View>(null);
+  // Ya contestada, la lista se desliza sola hasta la elegida y la correcta y les guarda lugar (check:rutina-veredicto).
+  const listaRef = useRef<ScrollView>(null);
+  const lugares = useRef<Record<string, LugarOpcion>>({});
+  const altoLista = useRef(0);
+  const [altoMinimo, setAltoMinimo] = useState<number | null>(null);
   const { alAcomodar: acomodarCapa, desfase, ref: capaRef } = useDesfaseVentana();
   const [vuelo, setVuelo] = useState<{ palabra: string; de: Rect; a: Rect } | null>(null);
   const [aterrizo, setAterrizo] = useState(false);
@@ -130,6 +136,15 @@ export function StudyCardView({
     // Solo al bloquearse la tarjeta.
   });
   useEffect(() => efectoLocked(), [locked]);
+
+  const mostrarVeredicto = useEffectEvent(() => {
+    if (!locked || modo !== 'choice' || chosen === null) return;
+    const vista = vistaVeredicto({ correcta: lugares.current[card.answer], elegida: lugares.current[chosen], visible: altoLista.current, hueco: space.sm });
+    if (!vista) return;
+    setAltoMinimo(vista.altoMinimo);
+    requestAnimationFrame(() => listaRef.current?.scrollTo({ y: vista.y, animated: !reducido }));
+  });
+  useEffect(() => mostrarVeredicto(), [locked, chosen]);
 
   // Id estable de la tarjeta. `card` es un objeto nuevo en cada
   // respuesta (el store lo reconstruye), así que depender de él directo
@@ -301,24 +316,30 @@ export function StudyCardView({
         />
       ) : (
         <ScrollView
-          style={styles.zona}
+          ref={listaRef}
+          style={[styles.zona, altoMinimo ? { minHeight: Math.max(MINIMO_ZONA, altoMinimo) } : null]}
+          onLayout={(e) => void (altoLista.current = e.nativeEvent.layout.height)}
           contentContainerStyle={styles.options}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           overScrollMode="never"
         >
           {card.options.map((opt, i) => (
-            <OptionButton
+            <View
               key={`${card.entry.id}-${opt}`}
-              label={opt}
-              index={i}
-              state={stateFor(opt)}
-              disabled={locked}
-              compacta={compacto}
-              alMedir={(r) => alMedirOpcion(opt, r)}
-              vaciada={esCompletar && chosen === opt && vuelo !== null}
-              onPress={() => handleChoice(opt)}
-            />
+              onLayout={(e) => void (lugares.current = { ...lugares.current, [opt]: { y: e.nativeEvent.layout.y, alto: e.nativeEvent.layout.height } })}
+            >
+              <OptionButton
+                label={opt}
+                index={i}
+                state={stateFor(opt)}
+                disabled={locked}
+                compacta={compacto}
+                alMedir={(r) => alMedirOpcion(opt, r)}
+                vaciada={esCompletar && chosen === opt && vuelo !== null}
+                onPress={() => handleChoice(opt)}
+              />
+            </View>
           ))}
         </ScrollView>
       )}
@@ -349,6 +370,9 @@ function firstWords(answer: string): string {
   return parts.slice(0, Math.min(2, parts.length - 1)).join(' ');
 }
 
+/** Lo menos que mide la zona de opciones cuando no cabe todo. */
+const MINIMO_ZONA = 120;
+
 const styles = StyleSheet.create({
   wrap: { flex: 1, gap: space.md },
   wrapCompacto: { gap: space.sm },
@@ -368,6 +392,6 @@ const styles = StyleSheet.create({
   conBotones: { gap: space.sm },
   imagen: { borderRadius: radius.md },
   // Lo que se toca: no crece, y si no cabe es lo único que se acorta (y scrollea).
-  zona: { flexGrow: 0, flexShrink: 1, minHeight: 120 },
+  zona: { flexGrow: 0, flexShrink: 1, minHeight: MINIMO_ZONA },
   options: { gap: space.sm, paddingBottom: space.sm },
 });

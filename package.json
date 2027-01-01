@@ -93,6 +93,7 @@
     "check:rutina": "node scripts/check-rutina.mjs",
     "check:rutina-distinta": "node scripts/check-rutina-distinta.mjs",
     "check:rutina-sesiones": "node scripts/check-rutina-sesiones.mjs",
+    "check:rutina-veredicto": "node scripts/check-rutina-veredicto.mjs",
     "check:dificultad": "node scripts/check-dificultad.mjs",
     "check:packs-incluidos": "node scripts/check-packs-incluidos.mjs",
     "check:orden-opciones": "node --no-warnings scripts/check-orden-opciones.mjs",
