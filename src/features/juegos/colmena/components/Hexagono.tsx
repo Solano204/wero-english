@@ -7,42 +7,24 @@ import Animated, {
   withSequence,
   withSpring,
   withTiming,
-  type SharedValue,
 } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Polygon, Stop } from 'react-native-svg';
 import { Icon } from '@/shared/ui/Icon';
 import { Presionable } from '@/shared/ui/Presionable';
-import { color, font, motionColmena, motionDuration, motionEasing, motionSpring, radius, senal } from '@/theme';
+import { color, font, motionColmena, motionDuration, motionEasing, motionSpring, senal } from '@/theme';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { puntosHexagono } from '@/features/juegos/colmena/logic/geometria';
+import { ARCO, CapaLuz, PuntoRastro, RanuraFundida, fundido, type Vuelo } from './CapasHexagono';
 
 /** Lo que tarda una ficha en llegar a su ranura. */
 export const DURACION_VUELO = motionDuration.base;
-/** Cuánto se levanta la ficha a media trayectoria. */
-const ARCO = 14;
 /** Una letra que no va llega hasta aquí del camino (0 a 1) y vuelve. */
 const LLEGA = 0.55;
 /** La ficha entra al panal creciendo desde esta escala. */
 const ENTRA_DESDE = 0.5;
 const FILO = 1.5;
-/** Desde qué punto del vuelo (0 a 1) el hexágono se funde con la ranura. */
-const FUNDE_DESDE = 0.45;
 /** Margen, pasada la entrada, antes de encender a la fuerza una ficha que la animación dejó apagada. */
 const SOBRA_ENTRADA_MS = 150;
-
-/** Una ficha que vuela a su ranura: por un toque, por una pista o porque la ayuda completó la frase. */
-export interface Vuelo {
-  /** Del centro del hexágono al centro de su ranura. */
-  dx: number;
-  dy: number;
-  /** El tamaño de la ranura, y el de su letra: el hexágono se aplasta hasta esa proporción. */
-  ranuraAncho: number;
-  ranuraAlto: number;
-  fuente: number;
-  /** Cuánto espera antes de salir (el brillo de la pista, o el escalón de «No me sale»). */
-  retraso: number;
-  tipo: 'toque' | 'pista' | 'ayuda';
-}
 
 /** Una letra que no va: la ficha va hacia la ranura que sigue y regresa. */
 export interface Rechazo {
@@ -53,30 +35,6 @@ export interface Rechazo {
 
 const CARA = { fondo: color.surface, borde: color.borderStrong, letra: color.text };
 const CARA_AYUDA = { fondo: color.wrongSoft, borde: color.wrong, letra: color.wrong };
-
-interface RastroProps {
-  /** El mismo avance (0 a 1) que mueve la ficha: cada punto va un poco atrás en el camino. */
-  avance: SharedValue<number>;
-  vx: SharedValue<number>;
-  vy: SharedValue<number>;
-  atraso: number;
-  opacidad: number;
-}
-
-function PuntoRastro({ avance, vx, vy, atraso, opacidad }: RastroProps) {
-  const estilo = useAnimatedStyle(() => {
-    const p = avance.get();
-    const q = Math.max(0, p - atraso);
-    return {
-      opacity: p > 0 && p < 1 ? opacidad * (1 - p) : 0,
-      transform: [
-        { translateX: (q - p) * vx.get() },
-        { translateY: (q - p) * vy.get() - ARCO * (Math.sin(Math.PI * q) - Math.sin(Math.PI * p)) },
-      ],
-    };
-  });
-  return <Animated.View pointerEvents="none" style={[styles.punto, estilo]} />;
-}
 
 interface Props {
   indice: number;
@@ -247,15 +205,10 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
   });
   // El hexágono se aplasta hasta la proporción de la ranura y se funde con ella en la segunda mitad del vuelo.
   const cara = useAnimatedStyle(() => {
-    const q = morph.get() * Math.min(1, Math.max(0, (avance.get() - FUNDE_DESDE) / (1 - FUNDE_DESDE)));
+    const q = fundido(morph.get(), avance.get());
     return { opacity: 1 - q, transform: [{ scaleX: 1 + (rx.get() - 1) * q }, { scaleY: 1 + (ry.get() - 1) * q }] };
   });
-  const ranura = useAnimatedStyle(() => ({
-    opacity: morph.get() * Math.min(1, Math.max(0, (avance.get() - FUNDE_DESDE) / (1 - FUNDE_DESDE))),
-  }));
   const texto = useAnimatedStyle(() => ({ transform: [{ scale: 1 + (fr.get() - 1) * avance.get() }] }));
-  const luz = useAnimatedStyle(() => ({ opacity: brillo.get() }));
-  const aviso = useAnimatedStyle(() => ({ opacity: destello.get() }));
 
   const paleta = vuelo?.tipo === 'ayuda' ? CARA_AYUDA : CARA;
   const enPanal = vuelo === null;
@@ -281,25 +234,11 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
       </Animated.View>
 
       {vuelo ? (
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            styles.ranura,
-            {
-              left: (ancho - vuelo.ranuraAncho) / 2,
-              top: (alto - vuelo.ranuraAlto) / 2,
-              width: vuelo.ranuraAncho,
-              height: vuelo.ranuraAlto,
-              backgroundColor: vuelo.tipo === 'ayuda' ? color.wrongSoft : color.accentSoft,
-              borderBottomColor: vuelo.tipo === 'ayuda' ? color.wrong : color.accent,
-            },
-            ranura,
-          ]}
-        />
+        <RanuraFundida vuelo={vuelo} ancho={ancho} alto={alto} morph={morph} avance={avance} />
       ) : null}
 
       {conAviso ? (
-        <Animated.View pointerEvents="none" style={[styles.abs, styles.llena, aviso]}>
+        <CapaLuz opacidad={destello}>
           <Svg width={ancho} height={alto}>
             <Polygon
               points={puntosHexagono(ancho, alto, FILO / 2)}
@@ -312,7 +251,7 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
           <View style={styles.icono}>
             <Icon name="close" size="sm" color={color.wrong} />
           </View>
-        </Animated.View>
+        </CapaLuz>
       ) : null}
 
       <Animated.Text allowFontScaling={false} style={[styles.letra, { lineHeight: alto, color: paleta.letra }, texto]}>
@@ -321,7 +260,7 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
 
       {vuelo?.tipo === 'pista' ? (
         <>
-          <Animated.View pointerEvents="none" style={[styles.abs, styles.llena, luz]}>
+          <CapaLuz opacidad={brillo}>
             <Svg width={ancho} height={alto}>
               <Defs>
                 <LinearGradient id="senal" x1="0" y1="0" x2="1" y2="1">
@@ -332,7 +271,7 @@ export const Hexagono = memo(function Hexagono({ indice, letra, x, y, ancho, alt
               </Defs>
               <Polygon points={puntosHexagono(ancho, alto, 2)} fill="none" stroke="url(#senal)" strokeWidth={3} strokeLinejoin="round" />
             </Svg>
-          </Animated.View>
+          </CapaLuz>
           <PuntoRastro avance={avance} vx={vx} vy={vy} atraso={0.1} opacidad={0.7} />
           <PuntoRastro avance={avance} vx={vx} vy={vy} atraso={0.2} opacidad={0.45} />
           <PuntoRastro avance={avance} vx={vx} vy={vy} atraso={0.3} opacidad={0.25} />
@@ -364,22 +303,6 @@ const styles = StyleSheet.create({
     fontFamily: font.family.heading,
     fontSize: font.size.xl,
   },
-  ranura: {
-    position: 'absolute',
-    borderRadius: radius.sm,
-    borderBottomWidth: 2,
-  },
   icono: { position: 'absolute', left: 0, right: 0, top: 4, alignItems: 'center' },
   toque: { position: 'absolute', left: 0, right: 0 },
-  punto: {
-    position: 'absolute',
-    left: '50%',
-    top: '50%',
-    width: 8,
-    height: 8,
-    marginLeft: -4,
-    marginTop: -4,
-    borderRadius: radius.pill,
-    backgroundColor: senal[1],
-  },
 });

@@ -3,7 +3,8 @@ import { View } from 'react-native';
 import { ordenDesdeCentro, retrasoVuelo, type DisposicionPanal } from '@/features/juegos/colmena/logic/geometria';
 import { motionColmena } from '@/theme';
 import { ContornoHex } from './ContornoHex';
-import { Hexagono, type Rechazo, type Vuelo } from './Hexagono';
+import type { Vuelo } from './CapasHexagono';
+import { Hexagono, type Rechazo } from './Hexagono';
 
 /** Una ficha que ya se puso (o va camino a su ranura): su vuelo, y a qué ranura llega. */
 export interface Colocada extends Vuelo {

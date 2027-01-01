@@ -32,8 +32,10 @@ export const ContornoHex = memo(function ContornoHex({ x, y, ancho, alto, atenua
   const tenue = useSharedValue(0);
   const salida = useSharedValue(0);
 
+  // En juego no hay nada que mover: 26 contornos animándose de 0 a 0 solo retrasaban la entrada del panal.
   useEffect(() => {
-    tenue.set(withTiming(atenuado ? 1 : 0, {
+    if (!atenuado) return;
+    tenue.set(withTiming(1, {
       duration: reducido ? motionDuration.rapido : motionDuration.base,
       easing: motionEasing.entrar,
     }));
@@ -48,10 +50,15 @@ export const ContornoHex = memo(function ContornoHex({ x, y, ancho, alto, atenua
     salida.set(reducido || retrasoSalida <= 0 ? ir : withDelay(retrasoSalida, ir));
   }, [saliendo, reducido, retrasoSalida, salida]);
 
-  const estilo = useAnimatedStyle(() => ({
-    opacity: (1 - (1 - OPACIDAD_TENUE) * tenue.get()) * (1 - salida.get()),
-    transform: [{ translateY: reducido ? 0 : salida.get() * motionColmena.caeDp * 1.5 }],
-  }));
+  const estilo = useAnimatedStyle(() => {
+    const t = tenue.get();
+    const s = salida.get();
+    if (t === 0 && s === 0) return {};
+    return {
+      opacity: (1 - (1 - OPACIDAD_TENUE) * t) * (1 - s),
+      transform: [{ translateY: reducido ? 0 : s * motionColmena.caeDp * 1.5 }],
+    };
+  });
 
   return (
     <Animated.View

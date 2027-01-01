@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { DURACION_VUELO, type Vuelo } from '@/features/juegos/colmena/components/Hexagono';
+import type { Vuelo } from '@/features/juegos/colmena/components/CapasHexagono';
+import { DURACION_VUELO } from '@/features/juegos/colmena/components/Hexagono';
 import type { Colocada, RechazoFicha } from '@/features/juegos/colmena/components/Panal';
 import { fuenteDeRanura } from '@/features/juegos/colmena/components/RanurasPalabra';
 import { disposicionPanal, distribuirRanuras, fichasParaCompletar, retrasoVuelo } from '@/features/juegos/colmena/logic/geometria';
