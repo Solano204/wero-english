@@ -20,6 +20,7 @@
     "lint": "eslint src",
     "verify": "node scripts/verify.mjs",
     "check:data": "node --no-warnings scripts/check-data.mjs",
+    "check:catalogo-imagenes": "node scripts/check-catalogo-imagenes.mjs",
     "check:media": "node scripts/check-media.mjs",
     "check:imports": "node scripts/check-imports.mjs",
     "check:capas": "depcruise src --config .dependency-cruiser.cjs",

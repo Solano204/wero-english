@@ -4923,7 +4923,7 @@
       "audio_es": "aud/103_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/103.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -9264,7 +9264,7 @@
       "audio_es": "aud/192_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/192.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -22646,7 +22646,7 @@
       "audio_es": "aud/472_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/472.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -24422,7 +24422,7 @@
       "audio_es": "aud/509_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/509.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -49730,7 +49730,7 @@
       "audio_es": "aud/1023_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1023.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -50065,7 +50065,7 @@
       "audio_es": "aud/1028_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1028.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -56454,7 +56454,7 @@
       "audio_es": "aud/1150_b_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1150.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -78153,7 +78153,7 @@
       "audio_es": "aud/1603_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1603.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -85337,7 +85337,7 @@
       "audio_es": "aud/1751_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1751.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -91003,7 +91003,7 @@
       "audio_es": "aud/1868_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/1868.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -100039,7 +100039,7 @@
       "audio_es": "aud/2054_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/2054.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -102933,7 +102933,7 @@
       "audio_es": "aud/2113_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/2113.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
@@ -140958,7 +140958,7 @@
       "audio_es": "aud/2902_es.mp3",
       "audio_bytes": null,
       "audio_sha256": null,
-      "imagen": null,
+      "imagen": "img/2902.webp",
       "imagen_bytes": null,
       "imagen_sha256": null
     },
