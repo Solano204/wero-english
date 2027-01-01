@@ -9,7 +9,7 @@ import { aparecerZoom, color, font, space } from '@/theme';
 import { conteo, plural } from '@/domain/texto';
 import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import { useCelebracion } from '@/estado/useCelebracion';
-import { diasQueQuedan, textoDiasReto } from '@/features/practicar/logic/reto';
+import { contadorReto, diasQueQuedan, textoDiasReto } from '@/features/practicar/logic/reto';
 
 interface Props {
   llevas: number;
@@ -54,11 +54,11 @@ export function RetoSemana({ llevas, meta, cumplido, desde, hoy, usuarioId, scro
           style={styles.avance}
           accessible
           accessibilityRole="progressbar"
-          accessibilityLabel={`${llevas} de ${meta} ${plural(meta, 'acierto')} esta semana`}
+          accessibilityLabel={`${contadorReto(llevas, meta)} de ${meta} ${plural(meta, 'acierto')} esta semana`}
           accessibilityValue={{ min: 0, max: meta, now: Math.min(llevas, meta) }}
         >
           <View style={styles.contador}>
-            <Marcador valor={visto ? llevas : 0} tamano={font.size.xxl} color={color.text} />
+            <Marcador valor={visto ? contadorReto(llevas, meta) : 0} tamano={font.size.xxl} color={color.text} />
             <Text style={styles.de}>{`de ${conteo(meta, 'acierto')}`}</Text>
           </View>
           <ProgressBar value={visto ? llevas : 0} total={meta} height={8} />

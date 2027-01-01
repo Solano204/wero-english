@@ -21,3 +21,6 @@ export function diasQueQuedan(desde: string, hoy: string): number {
 export function textoDiasReto(restantes: number): string {
   return `${plural(restantes, 'Queda', 'Quedan')} ${conteo(restantes, 'día')}`;
 }
+
+/** Lo que muestra el contador del reto: lo que llevas, sin pasar de la meta («40 de 40», nunca «64 de 40»). */
+export const contadorReto = (llevas: number, meta: number): number => Math.min(llevas, meta);
