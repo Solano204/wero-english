@@ -8,13 +8,13 @@ import { sinEsperar } from '@/services/fallas';
 import type { Entry } from '@/types';
 import { origenDeFrase } from '@/domain/notas';
 import { Badge, BotonNota, Button, Card, Carga, EmptyState, Header, LevelBadge, RiskBadge, Screen } from '@/shared/ui';
-import { Hueso, HuesoImagen, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
+import { Hueso, HuesoTexto, ProveedorEsqueleto } from '@/shared/ui/esqueleto';
 import { Aparece } from '@/features/detalle/components/Aparece';
 import { BotonGuardar } from '@/shared/ui/BotonGuardar';
 import { CuandoNoDecirla } from '@/features/detalle/components/CuandoNoDecirla';
 import { EscalaRegistro } from '@/features/detalle/components/EscalaRegistro';
 import { FilaDondeVive } from '@/features/detalle/components/FilaDondeVive';
-import { HeroeFrase } from '@/features/detalle/components/HeroeFrase';
+import { HeroeFrase, LADO_IMAGEN } from '@/features/detalle/components/HeroeFrase';
 import { color, font, layout, motionEntrada, radius, space } from '@/theme';
 import { mismoTexto } from '@/domain/texto';
 import { useDetalleFrase } from '@/features/detalle/hooks/useDetalleFrase';
@@ -60,7 +60,7 @@ export function DetailScreen() {
           esqueleto={
             <ProveedorEsqueleto etiqueta="Cargando la frase" style={styles.esqueletoRaiz}>
               <View style={styles.esqueletoCard}>
-                <HuesoImagen style={styles.esqueletoImagen} />
+                <Hueso width={LADO_IMAGEN} height={LADO_IMAGEN} style={styles.esqueletoImagen} />
                 <Hueso width="85%" height={26} />
                 <Hueso width="60%" height={18} />
                 <HuesoTexto lineas={2} />
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   cuerpo: { gap: space.md },
   esqueletoRaiz: { gap: space.md },
   esqueletoCard: { backgroundColor: color.cardVidrio, borderRadius: radius.lg, padding: space.lg, gap: space.md },
-  esqueletoImagen: { aspectRatio: 1.9 },
+  esqueletoImagen: { alignSelf: 'center' },
   cabeza: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   contexto: { gap: space.md },
   bloqueInterno: { gap: space.xs },

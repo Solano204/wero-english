@@ -16,8 +16,8 @@ import { color, font, space } from '@/theme';
 import type { Entry } from '@/types';
 import { NotaPlegable } from './NotaPlegable';
 
-/** Proporción del hueco de la ilustración: apaisado, para que la frase quede a la vista sin bajar. */
-const RAZON_IMAGEN = 1.9;
+/** Lado de la ilustración: cuadrada, como el arte, y baja, para que la frase quede a la vista sin bajar. */
+export const LADO_IMAGEN = 168;
 
 interface Props {
   entry: Entry;
@@ -38,7 +38,7 @@ export function HeroeFrase({ entry, scrollY }: Props) {
     <Card>
       {/* Una de la comunidad sin imagen lleva la ilustración de Wero. */}
       {(entry.imagen && hayImagen) || esComunidad(entry.id) ? (
-        <MarcoImagen path={entry.imagen} mundo={entry.mundo} razon={RAZON_IMAGEN} scrollY={scrollY} zoomEntrada />
+        <MarcoImagen path={entry.imagen} mundo={entry.mundo} ancho={LADO_IMAGEN} alto={LADO_IMAGEN} scrollY={scrollY} zoomEntrada style={styles.imagen} />
       ) : null}
       {entry.vulgaridad > 0 ? <Badge label="Muy coloquial" tone="warn" /> : null}
 
@@ -61,6 +61,7 @@ export function HeroeFrase({ entry, scrollY }: Props) {
 }
 
 const styles = StyleSheet.create({
+  imagen: { alignSelf: 'center' },
   textos: { gap: space.sm },
   ipa: { fontFamily: font.family.ipa, fontSize: font.size.fila, letterSpacing: 0.3, color: color.textMuted },
   traduccion: { fontFamily: font.family.body, fontSize: font.size.lg, lineHeight: font.size.lg * 1.4, color: color.text },

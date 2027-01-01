@@ -1,10 +1,11 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { MarcoImagen } from '@/shared/ui/MarcoImagen';
 import { rutaImagenActo } from '@/domain/aventura';
 import type { ActoId } from '@/types/aventura';
 
-/** Apaisado: la ilustración se ve entera y las opciones caben sin tanto scroll. */
-const RAZON_ESCENA = 16 / 9;
+/** Cuadrada, como la ilustración, y del alto que tenía el marco apaisado: las opciones caben igual sin tanto scroll. */
+const LADO_ESCENA = 200;
 
 interface Props {
   escenarioId: string;
@@ -16,5 +17,7 @@ interface Props {
  * en el mismo hueco: la pantalla no brinca cuando llega y nunca queda un cuadro gris.
  */
 export function EscenaActo({ escenarioId, actoId }: Props) {
-  return <MarcoImagen path={rutaImagenActo(escenarioId, actoId)} razon={RAZON_ESCENA} />;
+  return <MarcoImagen path={rutaImagenActo(escenarioId, actoId)} ancho={LADO_ESCENA} alto={LADO_ESCENA} style={styles.escena} />;
 }
+
+const styles = StyleSheet.create({ escena: { alignSelf: 'center' } });

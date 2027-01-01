@@ -81,7 +81,7 @@ export function CartaFrase({ entry, activa, alto, ancho, sonando, onSonar, guard
   return (
     <Card llena compacta={densidad !== 'normal'} style={{ height: alto }}>
       <View style={styles.marcoZona}>
-        <MarcoImagen path={entry.imagen} tinte={tinte} mundo={entry.mundo} ancho={ancho} alto={altoImagen} />
+        <MarcoImagen path={entry.imagen} tinte={tinte} mundo={entry.mundo} ancho={altoImagen} alto={altoImagen} />
       </View>
 
       <ScrollView
@@ -138,7 +138,7 @@ export function CartaFrase({ entry, activa, alto, ancho, sonando, onSonar, guard
 }
 
 const styles = StyleSheet.create({
-  marcoZona: { marginBottom: space.sm },
+  marcoZona: { marginBottom: space.sm, alignItems: 'center' },
   scroll: { flex: 1 },
   cuerpo: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
   frase: { alignItems: 'center', gap: space.sm },
