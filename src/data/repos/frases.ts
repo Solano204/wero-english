@@ -33,7 +33,8 @@ export async function getEntriesByIds(ids: number[]): Promise<Entry[]> {
   if (ids.length === 0) return [];
   const db = await getDb();
   const rows = await db.getAllAsync<EntryRow>(
-    `SELECT * FROM entrada WHERE id IN (${ids.map(() => '?').join(',')});`,
+    // Las que están en revisión no le llegan a nadie, tampoco pedidas por id (check:revision-oculta).
+    `SELECT * FROM entrada WHERE id IN (${ids.map(() => '?').join(',')}) AND revisar = 0;`,
     ids
   );
   const byId = new Map(rows.map((r) => [r.id, toEntry(r)]));
