@@ -12,7 +12,7 @@ import Animated, {
   withSequence,
   withTiming } from 'react-native-reanimated';
 import { InicioScreen } from '@/features/inicio/screens/InicioScreen';
-import { color, font, shadow, space, motionDuration, motionEasing } from '@/theme';
+import { color, font, shadow, space, motionEasing } from '@/theme';
 import { Icon, Presionable, type IconName } from '@/shared/ui';
 import { PildoraLiquida } from '@/app/navegacion/PildoraLiquida';
 import * as haptics from '@/services/haptics';
@@ -22,6 +22,9 @@ import type { MainTabParams } from '@/types/rutas';
 import { limitePorPantalla } from './limitePantalla';
 
 const Tab = createBottomTabNavigator<MainTabParams>();
+
+/** Cada mitad del pulso del ícono que se vuelve activo: la barra queda quieta en ~0.5 s (check:barra-rapida). */
+const PULSO_MS = 100;
 
 /** Cinco pestañas, cada una con una sola pantalla. Progreso y Ajustes se abren desde Inicio. */
 const ICONO: Record<keyof MainTabParams, IconName> = {
@@ -79,8 +82,8 @@ function Icono({ nombre, activo, tint, indice }: IconoProps) {
     }
     if (!enfocada || !activo || reducido) return;
     escala.set(withSequence(
-      withTiming(1.12, { duration: motionDuration.rapido, easing: motionEasing.entrar }),
-      withTiming(1, { duration: motionDuration.rapido, easing: motionEasing.entrar })
+      withTiming(1.12, { duration: PULSO_MS, easing: motionEasing.entrar }),
+      withTiming(1, { duration: PULSO_MS, easing: motionEasing.entrar })
     ));
   }, [enfocada, activo, reducido, escala]);
 

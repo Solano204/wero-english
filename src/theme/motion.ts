@@ -49,8 +49,8 @@ export const motionEasing = {
 export const motionSpring = {
   /** Único preset: para lo que rebota a propósito (una ficha que llega, una estrella que se enciende). */
   rebote: { damping: 10, stiffness: 180, mass: 1 } satisfies WithSpringConfig,
-  /** La píldora de la barra de pestañas: llega con holgura, sin rebote de más. */
-  liquido: { damping: 16, stiffness: 190, mass: 1.1 } satisfies WithSpringConfig,
+  /** La píldora de la barra de pestañas: llega en 300 ms, sin rebote de más (antes tardaba ~0.8 s; check:barra-rapida). */
+  liquido: { duration: 300, dampingRatio: 0.9 } satisfies WithSpringConfig,
   /** El punto del mapa de la boca viaja despacio de la vocal española a la inglesa y se asienta sin rebote de más. */
   viaje: { duration: 900, dampingRatio: 0.75 } satisfies WithSpringConfig,
   /** La ruleta de partículas se asienta en la que queda al centro: rápida, con un asomo de rebote. */

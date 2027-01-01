@@ -116,6 +116,7 @@
     "check:boton-reposo": "node --no-warnings scripts/check-boton-reposo.mjs",
     "check:worklets": "node scripts/check-worklets.mjs",
     "check:arbol-por-tag": "node scripts/check-arbol-por-tag.mjs",
+    "check:barra-rapida": "node scripts/check-barra-rapida.mjs",
     "check:aventura": "node scripts/check-aventura.mjs",
     "check:error-escena": "node scripts/check-error-escena.mjs",
     "check:medio-en-v2": "node scripts/check-medio-en-v2.mjs",
