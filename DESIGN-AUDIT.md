@@ -1,7 +1,7 @@
 # Auditoría de diseño
 
 Qué reglas de `DESIGN.md` incumple hoy el código y cómo se comporta en pantallas, texto, rendimiento y audio. **No se corrigió nada.**
-Se regenera con `npm run audit:diseno` (análisis estático de 676 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
+Se regenera con `npm run audit:diseno` (análisis estático de 677 archivos de `src/`). Las reglas que dependen de juicio visual van en "Revisión manual".
 
 <!-- PLAN:start -->
 ## Top 10
@@ -75,7 +75,7 @@ Orden: primero lo que se nota en los primeros 10 segundos (tipografía, jerarqu�
 - `src/features/juegos/caida/components/PistaCaida.tsx:62`
 - `src/features/juegos/cazala/components/PieCaza.tsx:45`
 - `src/features/juegos/cazala/components/ResultadoCaza.tsx:94`
-- `src/features/juegos/colmena/components/Hexagono.tsx:327`
+- `src/features/juegos/colmena/components/Hexagono.tsx:266`
 - `src/features/juegos/dulces/components/SimboloPieza.tsx:56`
 - `src/shared/ui/Card.tsx:75`
 - `src/shared/ui/esqueleto/Hueso.tsx:114`
@@ -391,7 +391,7 @@ Otros 8 `numberOfLines={1}` en etiquetas, contadores y similares no se listan.
 - `src/features/juegos/caida/screens/CaidaScreen.tsx:155` — key por índice
 - `src/features/juegos/colmena/components/EsqueletoColmena.tsx:24` — key por índice
 - `src/features/juegos/colmena/components/EsqueletoColmena.tsx:31` — key por índice
-- `src/features/juegos/colmena/components/Panal.tsx:64` — key por índice
+- `src/features/juegos/colmena/components/Panal.tsx:65` — key por índice
 - `src/features/juegos/colmena/components/ProgresoHex.tsx:88` — key por índice
 - `src/features/juegos/comun/FilaEstrellas.tsx:22` — key por índice
 - `src/features/juegos/dulces/components/CapaDepuracion.tsx:36` — key por índice
