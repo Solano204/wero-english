@@ -92,11 +92,12 @@ prueba('las tres partes van rotuladas con palabras y ninguna tarjeta lleva barra
   }
 });
 
-prueba('el marco es apaisado: la ilustración cuadrada no empuja «Lo correcto» fuera de la pantalla', () => {
+// 31 dic 2026 (autorizado por Javier): el marco apaisado dejaba bandas a los lados de la ilustración cuadrada.
+prueba('el marco es cuadrado (1:1), como la ilustración', () => {
   for (const e of conIlustracion) {
     const [marco] = secuencia(e).marcos;
     const razon = marco.props.ancho && marco.props.alto ? marco.props.ancho / marco.props.alto : marco.props.razon;
-    assert.ok(Number(razon) >= 1.5, `${e.id}: el marco mide ${razon ?? 'cuadrado'} de ancho por 1 de alto`);
+    assert.equal(Number(razon), 1, `${e.id}: el marco mide ${razon} de ancho por 1 de alto`);
   }
 });
 

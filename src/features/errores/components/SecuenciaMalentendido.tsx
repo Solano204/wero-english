@@ -43,8 +43,8 @@ import { useMovimientoReducido } from '@/shared/hooks/useMovimientoReducido';
 import type { ErrorCard } from '@/types';
 import { SenalRota } from './SenalRota';
 
-/** El marco de la escena: apaisado, para que la ilustración cuadrada no empuje «Lo correcto» fuera de la pantalla. */
-const RAZON_ESCENA = 16 / 9;
+/** Cuadrada, como la ilustración, y del alto que tenía el marco apaisado: no empuja «Lo correcto» fuera de la pantalla. */
+const LADO_ESCENA = 200;
 
 /** Espera antes de arrancar, para que termine la transición de la pantalla. */
 const RETRASO_ENTRADA = motionDuration.base;
@@ -299,7 +299,7 @@ export function SecuenciaMalentendido({ error: e }: Props) {
               </View>
               <SenalRota texto={e.lo_que_entienden} estilo={styles.textoEntienden} disparo={glitch} />
               {/* La escena dibuja justo esto: lo que la otra persona entendió. */}
-              {e.imagen ? <MarcoImagen path={e.imagen} razon={RAZON_ESCENA} /> : null}
+              {e.imagen ? <MarcoImagen path={e.imagen} ancho={LADO_ESCENA} alto={LADO_ESCENA} style={styles.escena} /> : null}
             </Card>
           </Animated.View>
 
@@ -350,6 +350,7 @@ const styles = StyleSheet.create({
   bloque: { position: 'relative' },
   // Lo que hay entre las dos tarjetas es por donde baja el cable.
   entienden: { marginTop: space.xxxl },
+  escena: { alignSelf: 'center' },
   correcto: { marginTop: space.md },
   textos: { gap: space.sm },
   rotuloFila: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
