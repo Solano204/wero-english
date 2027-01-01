@@ -35,3 +35,15 @@ export function alternarMarca(marcadas: number[], id: number, max: number): numb
   if (marcadas.includes(id)) return marcadas.filter((x) => x !== id);
   return marcadas.length < max ? [...marcadas, id] : marcadas;
 }
+
+/** Lo que lleva la partida: rondas revisadas y cuántas se ganaron. */
+export type PartidaCazala = { jugadas: number; ganadas: number };
+
+export const PARTIDA_VACIA: PartidaCazala = { jugadas: 0, ganadas: 0 };
+
+/** La partida con una ronda revisada más. */
+export const sumarRonda = (p: PartidaCazala, gano: boolean): PartidaCazala => ({ jugadas: p.jugadas + 1, ganadas: p.ganadas + (gano ? 1 : 0) });
+
+/** Lo que se guarda en el registro de partidas al cerrar la pantalla; null si no se revisó ninguna ronda. */
+export const partidaCazala = (p: PartidaCazala): { rondas: number; aciertos: number } | null =>
+  p.jugadas > 0 ? { rondas: p.jugadas, aciertos: p.ganadas } : null;

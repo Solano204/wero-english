@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { RONDA_INICIAL, alternarMarca, rondaCazala } from '@/features/juegos/cazala/logic/ronda';
+import { PARTIDA_VACIA, RONDA_INICIAL, alternarMarca, partidaCazala, rondaCazala, sumarRonda } from '@/features/juegos/cazala/logic/ronda';
 import { AccessibilityInfo, AppState, useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { ItemMorph } from '@/features/juegos/cazala/components/FraseMorph';
 import { useVozCaza } from '@/features/juegos/cazala/hooks/useVozCaza';
 import { applyGameGrade } from '@/data/repos/juegos';
+import { logGame } from '@/data/repos/partidas';
 import { itemsCazalaValidos, reduccionesDe } from '@/domain/cazala';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
@@ -55,6 +56,8 @@ export function useRondaCazala() {
   // El candado de "Siguiente" de verdad: `esperando` solo deshabilita el
   // botón, y dos toques en el mismo cuadro todavía lo ven en false.
   const candadoAvanzar = useRef(false);
+  // Las rondas revisadas de esta visita: al cerrar la pantalla se guardan como una partida (Progreso las cuenta).
+  const partida = useRef(PARTIDA_VACIA);
   const autoAudio = useSettingsStore((s) => s.autoAudio);
   const { height: alto } = useWindowDimensions();
   const compacta = alto < ALTO_COMPACTO;
@@ -96,6 +99,9 @@ export function useRondaCazala() {
     return () => {
       sub.remove();
       audio.stop();
+      const jugada = partidaCazala(partida.current);
+      const usuario = useAuthStore.getState().user;
+      if (jugada && usuario) sinEsperar(logGame(usuario.id, 'cazala', jugada.rondas, jugada.aciertos), 'juego:cazala-partida');
       if (esperaTimer.current) clearTimeout(esperaTimer.current);
     };
   }, []);
@@ -121,6 +127,7 @@ export function useRondaCazala() {
     despachar({ tipo: 'revisar', marcas: MARCAS });
     const bien = picked.filter((p) => item.reducciones.includes(p)).length;
     const gano = bien === 3;
+    partida.current = sumarRonda(partida.current, gano);
     if (gano) {
       haptics.success();
     } else {

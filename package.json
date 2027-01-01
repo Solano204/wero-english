@@ -27,6 +27,7 @@
     "check:measure": "node scripts/check-measure.mjs",
     "check:audio": "node scripts/check-audio.mjs",
     "check:cazala": "node scripts/valida-cazala.mjs",
+    "check:cazala-partida": "node scripts/check-cazala-partida.mjs",
     "check:phrasal": "node scripts/valida-phrasal.mjs",
     "check:ruleta": "node scripts/check-ruleta.mjs",
     "check:mazo": "node scripts/check-mazo.mjs",
