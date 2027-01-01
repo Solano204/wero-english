@@ -31,11 +31,12 @@ prueba('cada ronda revisada cuenta, y las ganadas aparte', () => {
 
 prueba('la pantalla guarda la partida al cerrarse, terminada o a medias', () => {
   const hook = leer('src/features/juegos/cazala/hooks/useRondaCazala.ts');
-  assert.match(hook, /import \{ logGame \} from '@\/data\/repos\/partidas'/);
+  assert.match(hook, /import \{ applyGameGrade, registrarPartida \} from '@\/data\/repos\/juegos'/);
+  assert.match(leer('src/data/repos/juegos.ts'), /return logGame\(usuarioId, juego, rondas, aciertos\);/, 'registrarPartida no escribe en el registro de partidas');
   assert.match(hook, /partida\.current = sumarRonda\(partida\.current, gano\)/, 'revisar no cuenta la ronda');
   const limpieza = hook.slice(hook.indexOf('return () => {'), hook.indexOf('}, []);', hook.indexOf('return () => {')));
   assert.match(limpieza, /partidaCazala\(partida\.current\)/, 'al cerrar la pantalla no se mira la partida');
-  assert.match(limpieza, /logGame\(usuario\.id, 'cazala', jugada\.rondas, jugada\.aciertos\)/, 'al cerrar la pantalla no se guarda la partida');
+  assert.match(limpieza, /registrarPartida\(usuario\.id, 'cazala', jugada\.rondas, jugada\.aciertos\)/, 'al cerrar la pantalla no se guarda la partida');
 });
 
 console.log(`\ncheck:cazala-partida ${total} pruebas ok`);

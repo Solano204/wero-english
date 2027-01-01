@@ -5,8 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { ItemMorph } from '@/features/juegos/cazala/components/FraseMorph';
 import { useVozCaza } from '@/features/juegos/cazala/hooks/useVozCaza';
-import { applyGameGrade } from '@/data/repos/juegos';
-import { logGame } from '@/data/repos/partidas';
+import { applyGameGrade, registrarPartida } from '@/data/repos/juegos';
 import { itemsCazalaValidos, reduccionesDe } from '@/domain/cazala';
 import { useAuthStore } from '@/estado/useAuthStore';
 import { useSettingsStore } from '@/estado/useSettingsStore';
@@ -58,6 +57,10 @@ export function useRondaCazala() {
   const candadoAvanzar = useRef(false);
   // Las rondas revisadas de esta visita: al cerrar la pantalla se guardan como una partida (Progreso las cuenta).
   const partida = useRef(PARTIDA_VACIA);
+  const usuarioRef = useRef(user);
+  useLayoutEffect(() => {
+    usuarioRef.current = user;
+  }, [user]);
   const autoAudio = useSettingsStore((s) => s.autoAudio);
   const { height: alto } = useWindowDimensions();
   const compacta = alto < ALTO_COMPACTO;
@@ -100,8 +103,8 @@ export function useRondaCazala() {
       sub.remove();
       audio.stop();
       const jugada = partidaCazala(partida.current);
-      const usuario = useAuthStore.getState().user;
-      if (jugada && usuario) sinEsperar(logGame(usuario.id, 'cazala', jugada.rondas, jugada.aciertos), 'juego:cazala-partida');
+      const usuario = usuarioRef.current;
+      if (jugada && usuario) sinEsperar(registrarPartida(usuario.id, 'cazala', jugada.rondas, jugada.aciertos), 'juego:cazala-partida');
       if (esperaTimer.current) clearTimeout(esperaTimer.current);
     };
   }, []);

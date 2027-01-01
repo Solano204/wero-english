@@ -1,6 +1,7 @@
 import { getCardState, upsertCardState } from './tarjetas';
 import { gradeFrom, newCardState, review } from '@/domain/sm2';
-import type { Grade } from '@/types';
+import type { Grade, JuegoId } from '@/types';
+import { logGame } from './partidas';
 
 /**
  * Puente entre los juegos y SM-2.
@@ -31,4 +32,9 @@ export async function applyGameGrade(
 
   const { state } = review(previo, grade);
   await upsertCardState(usuarioId, state);
+}
+
+/** Una partida terminada o dejada a medias, para el registro que cuenta Progreso (Cázala no pasa por la pantalla de fin). */
+export function registrarPartida(usuarioId: number, juego: JuegoId, rondas: number, aciertos: number): Promise<void> {
+  return logGame(usuarioId, juego, rondas, aciertos);
 }
