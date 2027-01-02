@@ -87,7 +87,9 @@ await prueba('quien tiene plan de paga nunca carga un anuncio, ni quien no dio s
   assert.deepEqual([s.hayAnuncios(), s.tomarNativo()], [false, null], 'al comprar un plan se van en ese momento');
 });
 
-await prueba('pantalla completa: uno cada 5 minutos, también si se cierra y se abre la app; y siempre se sigue', async () => {
+// 1 ene 2027 (OK de Javier): the 5 minutes count only time with the app on screen, never with it closed or while talking
+// with Wero (Hablar con Wero and Practica una palabra), and they survive closing and opening the app.
+await prueba('pantalla completa: uno cada 5 minutos de uso en pantalla, sin contar la app cerrada ni la voz; y siempre se sigue', async () => {
   const disco = {};
   const s = await servicio({ disco });
   const m = adMob();
@@ -96,28 +98,40 @@ await prueba('pantalla completa: uno cada 5 minutos, también si se cierra y se 
   const salir = async (x) => { x.entreActividades(() => siguio++); await vaciar(); };
   const veces = (x) => x.pasos.filter((p) => p === 'pantalla').length;
   await salir(s);
+  assert.equal(veces(m), 0, 'al empezar a usar la app no sale uno');
   ahora += 5 * MIN - 1;
   await salir(s);
-  assert.deepEqual([veces(m), siguio], [1, 2]);
+  assert.equal(veces(m), 0, 'antes de 5 minutos de uso');
+  ahora += 1;
+  await salir(s);
+  await salir(s);
+  assert.deepEqual([veces(m), siguio], [1, 4]);
+  for (const motivo of ['fondo', 'voz']) {
+    s.pausarUso(motivo);
+    ahora += 30 * MIN;
+    s.reanudarUso(motivo);
+    await salir(s);
+    assert.equal(veces(m), 1, `el tiempo en ${motivo} contó`);
+  }
+  ahora += 3 * MIN;
+  s.pausarUso('fondo');
   const otra = await servicio({ disco });
   const m2 = adMob();
   await otra.prepararAnuncios(gratis, m2.p);
+  ahora += 2 * MIN;
   await salir(otra);
-  assert.deepEqual([veces(m2), siguio], [0, 3]);
-  ahora += 1;
-  await salir(otra);
-  assert.deepEqual([veces(m2), siguio], [1, 4]);
+  assert.equal(veces(m2), 1, 'lo usado antes de cerrar la app se pierde');
   // Not loaded, or it breaks: the person goes on, and that does not count as having seen one.
   for (const como of [{ cierra: false }, { truena: true }]) {
-    ahora += 5 * MIN;
     const z = await servicio();
     const mal = adMob(como);
     await z.prepararAnuncios(gratis, mal.p);
+    ahora += 5 * MIN;
     await salir(z);
     await salir(z);
     assert.equal(veces(mal), 2);
   }
-  assert.equal(siguio, 8);
+  assert.equal(siguio, 11);
 });
 
 await prueba('dos toques seguidos no navegan dos veces, y si Google nunca avisa que cerró, otro toque sí sigue', async () => {
@@ -126,6 +140,7 @@ await prueba('dos toques seguidos no navegan dos veces, y si Google nunca avisa 
   let cerrar;
   m.p.pantalla = () => new Promise((r) => (cerrar = r));
   await s.prepararAnuncios(gratis, m.p);
+  ahora += 5 * MIN;
   let siguio = 0;
   const toque = () => s.entreActividades(() => siguio++);
   toque();
@@ -172,8 +187,8 @@ await prueba('el premio: 30 minutos sin ningún anuncio, solo si se vio entero',
 await prueba('un reloj movido o un dato roto no dan una pausa eterna ni quitan los anuncios para siempre', async () => {
   const d = await importarTs('src/domain/anuncios.ts');
   assert.equal(d.enPausa({ sinHasta: INICIO + 365 * 24 * 60 * MIN, ultimoPantalla: 0 }, INICIO, 30 * MIN), false);
-  assert.equal(d.tocaPantalla({ sinHasta: 0, ultimoPantalla: INICIO + 60 * MIN }, INICIO, 5 * MIN), true);
-  for (const roto of [null, '', '{', 'null', '[]', '{"sinHasta":"mañana"}']) assert.deepEqual(d.leerMarcas(roto), { sinHasta: 0, ultimoPantalla: 0 });
+  assert.deepEqual([d.tocaPantalla(5 * MIN, 5 * MIN), d.tocaPantalla(5 * MIN - 1, 5 * MIN), d.leerMarcas('{"usoMs":-9999999}').usoMs], [true, false, 0]);
+  for (const roto of [null, '', '{', 'null', '[]', '{"sinHasta":"mañana"}']) assert.deepEqual(d.leerMarcas(roto), { sinHasta: 0, ultimoPantalla: 0, usoMs: 0 });
 });
 
 /** The real provider, with Google's library made up. Events are fired by hand. */

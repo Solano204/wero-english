@@ -25,6 +25,7 @@ import { escucharRed } from '@/services/conexion';
 import { prepararVoces } from '@/services/audio/vozTelefono';
 import { reanudarPaquete } from '@/services/paqueteCompleto';
 import { revisarComunidad } from '@/services/comunidad';
+import { pausarUso, reanudarUso } from '@/services/anuncios';
 import { trasArranque } from '@/services/trasArranque';
 import { AvisoVozTelefono } from '@/shared/ui/AvisoVozTelefono';
 import { instalarManejadoresDeFallas, setPantallaActual, sinEsperar } from '@/services/fallas';
@@ -67,6 +68,9 @@ export default function App() {
   useEffect(() => {
     const sub = AppState.addEventListener('change', (estado) => {
       if (estado === 'background') audio.detenerTodo();
+      // Los 5 minutos entre anuncios cuentan solo con la app en pantalla.
+      if (estado === 'active') reanudarUso('fondo');
+      else pausarUso('fondo');
       // Pudo volver de instalar una voz en los ajustes de Android.
       if (estado === 'active') {
         void prepararVoces();
@@ -102,6 +106,9 @@ export default function App() {
             onStateChange={() => {
               const actual = navigationRef.getCurrentRoute()?.name;
               const previa = rutaPrevia.current;
+              // Hablar con Wero y Practica una palabra (la misma pantalla) no cuentan para el siguiente anuncio.
+              if (actual === 'ConversacionVoz') pausarUso('voz');
+              else reanudarUso('voz');
               // Cualquier cambio de ruta (pantalla nueva encima, atrás, el
               // gesto de atrás o cambio de pestaña) corta TODO el audio antes
               // de que la pantalla que entra reproduzca lo suyo: el corte va
