@@ -1,7 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnuncioNativo, AvisoApagados, Button, OfertaPremio } from '@/shared/ui';
+import { AvisoApagados, Button } from '@/shared/ui';
 import { entreActividades } from '@/services/anuncios';
 import type { RepasosApagados } from '@/domain/cola';
 import type { ListaEstudio } from '@/types';
@@ -57,8 +57,6 @@ export function FinDelDia({
   onVolver,
 }: Props) {
   const reducido = useMovimientoReducido();
-  const [premio, setPremio] = useState(false);
-  const cerrarPremio = useCallback(() => setPremio(false), []);
   const quedan = pendientes > 0;
   const sinNuevas = nuevasCatalogo === 0;
   const linea = resumen && resumen.total > 0 ? (
@@ -67,8 +65,6 @@ export function FinDelDia({
     </Text>
   ) : null;
   // Only after having practiced: opening Estudiar with nothing to review is not finishing an activity.
-  const anuncio = resumen ? <AnuncioNativo onPremio={() => setPremio(true)} /> : null;
-  const oferta = resumen ? <OfertaPremio visible={premio} onCerrar={cerrarPremio} /> : null;
   const alSalir = (ir: () => void) => () => (resumen ? entreActividades(ir) : ir());
 
   if (lista) {
@@ -81,10 +77,8 @@ export function FinDelDia({
           </Text>
           {linea}
         </View>
-        {anuncio}
         <Button label={lista === 'mazo' ? 'Volver a mi mazo' : 'Volver a Se me atoran'} onPress={alSalir(onVolver)} full size="lg" />
         </ScrollView>
-        {oferta}
       </Animated.View>
     );
   }
@@ -113,7 +107,6 @@ export function FinDelDia({
         ) : null}
         <AvisoApagados apagados={apagadas} onAjustes={onAjustes} />
       </View>
-      {anuncio}
 
       <View style={styles.acciones}>
         {quedan ? (
@@ -127,7 +120,6 @@ export function FinDelDia({
         <Button label="Volver" variant="ghost" onPress={onVolver} full />
       </View>
       </ScrollView>
-      {oferta}
     </Animated.View>
   );
 }

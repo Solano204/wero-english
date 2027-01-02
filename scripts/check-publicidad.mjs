@@ -311,12 +311,8 @@ await prueba('nunca en Hablar con Wero, clips, entrada, Planes, Ajustes ni texto
   recorrer(path.join(ROOT, 'src'));
   assert.deepEqual(con.sort(), [
     'src/estado/useUnlockStore.ts',
-    'src/features/errores/screens/ErrorsScreen.tsx',
     'src/features/estudio/components/FinDelDia.tsx',
-    'src/features/gramatica/screens/GramaticaScreen.tsx',
     'src/features/juegos/fin/screens/GameEndScreen.tsx',
-    'src/features/phrasal/screens/PhrasalScreen.tsx',
-    'src/features/vocabulario/screens/WorldDetailScreen.tsx',
     'src/services/anuncios.ts',
     'src/shared/ui/Ads.tsx',
     'src/shared/ui/index.ts',

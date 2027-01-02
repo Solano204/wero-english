@@ -1,6 +1,6 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { AnuncioBanner, EmptyState, Header, Screen } from '@/shared/ui';
+import { EmptyState, Header, Screen } from '@/shared/ui';
 import { Buscador } from '@/shared/ui/Buscador';
 import { RenglonVerbo } from '@/features/phrasal/components/RenglonVerbo';
 import { conteo } from '@/domain/texto';
@@ -57,7 +57,7 @@ export function PhrasalScreen() {
   );
 
   return (
-    <Screen style={styles.pantalla} banner={<AnuncioBanner />}>
+    <Screen style={styles.pantalla}>
       <Header onBack={() => nav.goBack()} title="Phrasal verbs" subtitle={`${conteo(content.phrasal.total, 'frase')} en ${conteo(grupos.length, 'verbo')}`} />
       <Buscador valor={consulta} onCambio={setConsulta} pista="Busca un verbo o una partícula" />
       <FlatList

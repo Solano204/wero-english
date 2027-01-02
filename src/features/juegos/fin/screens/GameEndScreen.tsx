@@ -1,8 +1,8 @@
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import { conteo } from '@/domain/texto';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnuncioNativo, Button, Card, Header, OfertaPremio, Screen } from '@/shared/ui';
+import { Button, Card, Header, Screen } from '@/shared/ui';
 import { entreActividades } from '@/services/anuncios';
 import { FilaEstrellas } from '@/features/juegos/comun/FilaEstrellas';
 import { Confetti } from '@/shared/ui/feedback/Confetti';
@@ -27,8 +27,6 @@ import { useFinJuego } from '@/features/juegos/fin/hooks/useFinJuego';
  */
 export function GameEndScreen() {
   const { nav, juego, rondas, aciertos, nivel, umbrales, estrellas, salir, pct, merece, perfecta, tresEstrellas } = useFinJuego();
-  const [premio, setPremio] = useState(false);
-  const cerrarPremio = useCallback(() => setPremio(false), []);
 
   return (
     <View style={styles.raiz}>
@@ -100,7 +98,6 @@ export function GameEndScreen() {
         </Animated.View>
       ) : null}
 
-      <AnuncioNativo onPremio={() => setPremio(true)} />
 
       <View style={styles.acciones}>
         {/* Terminar abre el siguiente, saques las estrellas que saques.
@@ -149,7 +146,6 @@ export function GameEndScreen() {
         />
       </View>
     </Screen>
-    <OfertaPremio visible={premio} onCerrar={cerrarPremio} />
     </View>
   );
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnuncioBanner, Buscador, EmptyState, Header, Screen } from '@/shared/ui';
+import { Buscador, EmptyState, Header, Screen } from '@/shared/ui';
 import { AvanceTemas } from '@/features/gramatica/components/AvanceTemas';
 import { BloqueGramatica } from '@/features/gramatica/components/BloqueGramatica';
 import { RenglonTema } from '@/features/gramatica/components/RenglonTema';
@@ -28,7 +28,7 @@ export function GramaticaScreen() {
   const { nav, reducido, gramatica, clavesVistas, conNota, vistos, totalVistos, esperando, consulta, setConsulta, buscando, abierto, setAbierto, niveles, bloques, abrirTema } = useGramatica();
 
   return (
-    <Screen scroll banner={<AnuncioBanner />}>
+    <Screen scroll>
       <Header title="Gramática" subtitle={conteo(gramatica.temas.length, 'tema')} onBack={() => nav.goBack()} />
 
       <View style={styles.tope}>
