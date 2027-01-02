@@ -125,6 +125,7 @@
       "./plugins/withFirmaRelease.js",
       "./plugins/withCmakeNativo.js",
       "./plugins/withRespaldo.js",
+      "./plugins/withR8.js",
       [
         "expo-splash-screen",
         {

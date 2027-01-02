@@ -56,6 +56,7 @@
     "check:perfil": "node scripts/check-perfil.mjs",
     "check:caida": "node scripts/check-caida.mjs",
     "check:cmake": "node scripts/check-cmake.mjs",
+    "check:r8": "node scripts/check-r8.mjs",
     "check:colmena": "node scripts/check-colmena.mjs",
     "check:colmena-ritmo": "node scripts/check-colmena-ritmo.mjs",
     "check:sonidos": "node scripts/check-sonidos.mjs",
