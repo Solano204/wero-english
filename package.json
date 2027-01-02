@@ -24,6 +24,7 @@
     "check:imports": "node scripts/check-imports.mjs",
     "check:capas": "depcruise src --config .dependency-cruiser.cjs",
     "check:anuncios": "node scripts/check-anuncios.mjs",
+    "check:ajustes-anuncios": "node scripts/check-ajustes-anuncios.mjs",
     "check:measure": "node scripts/check-measure.mjs",
     "check:audio": "node scripts/check-audio.mjs",
     "check:cazala": "node scripts/valida-cazala.mjs",
