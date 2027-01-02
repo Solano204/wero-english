@@ -326,14 +326,23 @@ await prueba('los candados de antes siguen apagados; comprar un plan quita los a
   assert.match(leer('src/services/cuenta/borrado.ts'), /multiRemove\(\[[^\]]*\bCLAVE_ANUNCIOS\b/);
 });
 
-await prueba('la app: la biblioteca no se carga al abrir, el id de la app está, y el de publicidad solo se pide con anuncios', () => {
+await prueba('la app: la biblioteca no se carga al abrir, el id de la app está, y el de publicidad solo se pide con anuncios', async () => {
   const app = JSON.parse(leer('app.json'));
   assert.match(app['react-native-google-mobile-ads'].android_app_id, /^ca-app-pub-\d{16}~\d{10}$/, 'sin él la app se cierra al abrir');
   const activos = /ANUNCIOS_ACTIVOS = true;/.test(leer('src/config/monetizacion.ts'));
   assert.equal(app.expo.android.blockedPermissions.includes('com.google.android.gms.permission.AD_ID'), !activos);
-  // Test units together with a real app id (or the other way around) would either not pay or put the account at risk.
+  // 1 ene 2027 (OK de Javier): the app id is the real one in every build; the full screen unit is real only in release
+  // and every unit is Google's test one in development (__DEV__), so testing never touches real ads.
   const dePrueba = (id) => id.startsWith('ca-app-pub-3940256099942544');
-  assert.equal(new Set([app['react-native-google-mobile-ads'].android_app_id, ...Object.values(ANUNCIOS.unidades)].map(dePrueba)).size, 1);
+  assert.equal(app['react-native-google-mobile-ads'].android_app_id, 'ca-app-pub-4703469984786134~4573741492');
+  assert.equal(ANUNCIOS.unidades.pantalla, 'ca-app-pub-4703469984786134/3455412583', 'en release la pantalla completa no es la real');
+  const config = leer('src/config/anuncios.ts');
+  const dePruebaBloque = config.slice(config.indexOf('const DE_PRUEBA = {'), config.indexOf('};', config.indexOf('const DE_PRUEBA = {')));
+  const unidadesDev = [...dePruebaBloque.matchAll(/'(ca-app-pub-[^']+)'/g)].map((m) => m[1]);
+  assert.equal(unidadesDev.length, 4);
+  assert.ok(unidadesDev.every(dePrueba), 'en desarrollo salen unidades reales');
+  assert.match(config, /unidades: enDesarrollo \? DE_PRUEBA : /, 'en desarrollo no se usan las de prueba');
+  assert.match(config, /const enDesarrollo = \(globalThis as \{ __DEV__\?: boolean \}\)\.__DEV__ === true;/);
   assert.match(leer('src/services/admob.ts'), /await import\('react-native-google-mobile-ads'\)/);
   assert.doesNotMatch(leer('src/services/admob.ts').replace(/import type [^\n]+/g, ''), /^import .*react-native-google-mobile-ads/m);
 });
