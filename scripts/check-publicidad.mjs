@@ -53,8 +53,8 @@ function adMob({ consiente = true, cierra = true, truena = false } = {}) {
 }
 const gratis = async () => false;
 
-await prueba('la bandera está apagada, y apagada nada arranca ni se pregunta', async () => {
-  assert.match(leer('src/config/monetizacion.ts'), /export const ANUNCIOS_ACTIVOS = false;/);
+await prueba('con la bandera apagada nada arranca ni se pregunta; cobrar sigue apagado', async () => {
+  assert.match(leer('src/config/monetizacion.ts'), /export const COBROS_ACTIVOS = false as boolean;/);
   const s = await servicio({ activos: false });
   const m = adMob();
   let pregunto = false;

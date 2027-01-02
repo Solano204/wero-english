@@ -5,7 +5,7 @@
  * Antes de poner esto en `true`: GUIA-ADMOB.md, paso a paso. Hay que cambiar los ids de prueba por los reales, quitar
  * el bloqueo del identificador de publicidad en app.json y declarar los anuncios en Play Console y en el aviso.
  */
-export const ANUNCIOS_ACTIVOS = false;
+export const ANUNCIOS_ACTIVOS = true;
 
 /**
  * Vender los planes con Google Play. En `false` (hoy) la pantalla Planes dice «Muy pronto» y la biblioteca de cobros

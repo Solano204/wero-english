@@ -339,7 +339,7 @@ prueba('gratis es un campo del tema: los 3 más fáciles de cada bloque, y el mu
   assert.match(pantalla, /if \(tema\.gratis\) return cuerpo;/);
   assert.match(pantalla, /<MuroDesbloqueo/);
   for (const src of [lista, pantalla]) assert.ok(!/GRATIS_POR_BLOQUE|posicion/.test(src), 'el muro no cuenta posiciones');
-  assert.match(leer('src/config/monetizacion.ts'), /export const ANUNCIOS_ACTIVOS = false;/);
+  assert.match(leer('src/config/anuncios.ts'), /export const MUROS_ACTIVOS = false as boolean;/);
 });
 
 /* ---------- ejercicios ---------- */
