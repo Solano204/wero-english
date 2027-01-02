@@ -193,7 +193,7 @@ await prueba('Planes: los tres con su precio, Plus elegido y recomendado, se pue
   p.radios()[2].props.onPress();
   assert.deepEqual(elegidos(), [false, false, true]);
   assert.equal(p.boton('Muy pronto').props.disabled, true, 'el botón de comprar quedó prendido');
-  assert.ok(!t.join(' ').includes('con anuncios'), 'todavía no hay anuncios en la app');
+  assert.ok(t.join(' ').includes('con anuncios'), 'con anuncios encendidos, Planes debe decirlo');
 });
 
 console.log(`\ncheck:conversacion ${total} pruebas ok`);
